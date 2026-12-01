@@ -15,6 +15,14 @@ from typing import Any, Dict, Iterable, Iterator, List, Optional, Tuple
 
 ARRAY_LEN_KEY = "HFW_ArrayLenXXX"
 CLASS_NAME_KEY = "HFW_classNameXXX"
+# HFX (Hero Fighter X) ships the same object graphs through an older AMF
+# export: the class tag rides alongside the fields instead of standing alone.
+CLASS_NAME_KEYS = (
+    CLASS_NAME_KEY,
+    "__AMF3_OBJECT_CLASSNAME__",
+    "__AMF0_OBJECT_CLASSNAME__",
+)
+CLASS_FIELD = "__class__"
 
 # Data/Attack.as — Attack.effect enum
 EFFECT_NAMES: Dict[int, str] = {
@@ -109,8 +117,27 @@ AI_ROTATE, AI_ROTATE_END = 17, 24
 AI_BASIC_GUARD = 26
 
 
+def _strip_class_tag(obj: Dict[str, Any]) -> Any:
+    """Normalise a class tag into ``__class__``.
+
+    HFW writes a standalone ``{"HFW_classNameXXX": "Data.X"}`` placeholder for
+    an object reference; HFX writes ``__AMF*_OBJECT_CLASSNAME__`` next to the
+    real fields.  Both collapse to ``__class__`` (or ``None`` when it is the
+    only member) so downstream readers see one shape.
+    """
+    tag = next((key for key in CLASS_NAME_KEYS if key in obj), None)
+    rest = {
+        key: hfw_norm(value) for key, value in obj.items() if key != tag
+    }
+    if tag is None:
+        return rest
+    if not rest:
+        return None
+    return {CLASS_FIELD: obj[tag], **rest}
+
+
 def hfw_norm(obj: Any) -> Any:
-    """Normalise a decoded HFW JSON document into plain Python structures."""
+    """Normalise a decoded HFW/HFX JSON document into plain Python structures."""
     if isinstance(obj, dict):
         if ARRAY_LEN_KEY in obj:
             # Sparse arrays omit null slots entirely (e.g. Frame.lmat), so a
@@ -120,9 +147,7 @@ def hfw_norm(obj: Any) -> Any:
                 hfw_norm(obj[str(i)]) if str(i) in obj else None
                 for i in range(length)
             ]
-        if len(obj) == 1 and CLASS_NAME_KEY in obj:
-            return None
-        return {key: hfw_norm(value) for key, value in obj.items()}
+        return _strip_class_tag(obj)
     if isinstance(obj, list):
         return [hfw_norm(value) for value in obj]
     return obj
@@ -156,6 +181,14 @@ def data_dir(root: Path) -> Path:
     return root / "research" / "hf-objects" / "phase-1" / "extracted" / "hf-pc" / "data"
 
 
+def hfx_data_dir(root: Path) -> Path:
+    return root / "research" / "hf-objects" / "phase-1" / "extracted" / "hfx" / "data"
+
+
+def extracted_dir(root: Path) -> Path:
+    return root / "research" / "hf-objects" / "phase-1" / "extracted"
+
+
 def scripts_dir(root: Path) -> Path:
     return (
         root
@@ -182,11 +215,21 @@ def zip_class_name(zip_name: str) -> str:
 
 
 def load_spt_zip(path: Path) -> Dict[str, Any]:
-    """Return the ``Data.Spt`` record held by an ``*Spt.zip`` archive."""
+    """Return the ``Data.Spt`` record held by an ``*Spt.zip`` archive.
+
+    HFW wraps the record in ``{"Data.Spt": {...}}``; HFX stores the bare
+    record (tagged ``__class__ = Data.Spt``) under an arbitrary member name.
+    """
     _, doc = read_first_json(path)
-    if not isinstance(doc, dict) or "Data.Spt" not in doc:
+    if not isinstance(doc, dict):
         raise ValueError(f"{path} does not contain Data.Spt")
-    return doc["Data.Spt"]
+    if "Data.Spt" in doc:
+        return doc["Data.Spt"]
+    if doc.get(CLASS_FIELD) == "Data.Spt" or (
+        "actionGroup" in doc and "id" in doc and "action" in doc
+    ):
+        return doc
+    raise ValueError(f"{path} does not contain Data.Spt")
 
 
 def load_all_spts(data: Path) -> Dict[str, Dict[str, Any]]:
@@ -202,6 +245,17 @@ def load_all_spts(data: Path) -> Dict[str, Dict[str, Any]]:
         if isinstance(spt_id, str) and spt_id:
             out[spt_id] = spt
     return out
+
+
+def _attack_record(doc: Any) -> Optional[Dict[str, Any]]:
+    """Pull the ``Data.Attack`` payload out of either export shape."""
+    if not isinstance(doc, dict):
+        return None
+    if "Data.Attack" in doc and isinstance(doc["Data.Attack"], dict):
+        return doc["Data.Attack"]
+    if doc.get(CLASS_FIELD) == "Data.Attack" and "hp" in doc:
+        return doc
+    return None
 
 
 def load_attacks(data: Path) -> List[Dict[str, Any]]:
@@ -221,8 +275,7 @@ def load_attacks(data: Path) -> List[Dict[str, Any]]:
             if not match:
                 continue
             index = int(match.group(1))
-            doc = decode_json_bytes(archive.read(name))
-            record = doc.get("Data.Attack")
+            record = _attack_record(decode_json_bytes(archive.read(name)))
             if isinstance(record, dict):
                 attacks[index] = record
     if not attacks:
