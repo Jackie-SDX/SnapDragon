@@ -24,12 +24,12 @@ All line references point at the FFDec 26.6.0 export described in
 | --- | --- | --- |
 | 1 | `Game/World.as:9724` `OnKeyDown` | `keyCode → Global.keysP[keycode]` (player slot) and `Global.keysB[keycode]` (bit index 0–7: `u,d,l,r,a,j,g,c`). Writes into `ManList.ks[clock+latency]` (max 8 chars, `World.as:9741`) and flips the opposing direction bit (`World.as:9746-9760`). |
 | 2 | `Game/World.as:1087` `keyI2C` | Bit → letter: `["u","d","l","r","a","j","g","c"]` (mirrored variant swaps `l`/`r`). |
-| 3 | `Game/World.as:9762` | Appends the letter; a 3-char chord containing `g` or `j`/`a` is **re-ordered** so the modifier letter ends up at index 0 (`World.as:9763-9782`). This is what makes `g`+direction readable as a rotated 3-letter sequence. |
+| 3 | `Game/World.as:9762` | Appends the letter; a 3-char chord containing `g` or `j`/`a` is **re-ordered** so the modifier letter ends up at index 0 (`World.as:9763-9795`). This is what makes `g`+direction readable as a rotated 3-letter sequence. |
 | 4 | `Game/World.as:9166-9213` | Per-frame, `ManList.ks[clock]` is shifted into `ObjH.keyS_r` (right-facing) / `keyS_l` (left-facing, mirrored via `FlipKey`). |
 | 5 | `Game/ObjH.as:5667/5671` | The fighter picks `keyS = keyS_r` or `keyS_l` by facing. |
-| 6 | `Game/ObjH.as:5675-5689` | `keyS1 = keyS.substr(9,1)` (newest key), `keyS2 = keyS.substr(8,2)`, `keyS3 = keyS.substr(7,3)`. `keyS` is a fixed 10-char history seeded `"----------"` (`ObjH.as:267`). Stale keys age out because `InsertDummyKeyS` (`ObjH.as:8120`) shifts `-` into the tail. |
+| 6 | `Game/ObjH.as:5675-5689` | `keyS1 = keyS.substr(9,1)` (newest key), `keyS2 = keyS.substr(8,2)`, `keyS3 = keyS.substr(7,3)`. `keyS` is a fixed 10-char history seeded `"----------"` (`ObjH.as:264`). Stale keys age out because `InsertDummyKeyS` (`ObjH.as:8120`) shifts `-` into the tail. |
 
-**[CODE]** `keyP` is the bit mask of currently-held keys (`ObjH.as:265`);
+**[CODE]** `keyP` is the bit mask of currently-held keys (`ObjH.as:262`);
 `pU/pD/pL/pR/pA/pJ/pG/pC` booleans are derived from it and drive the
 directional branches inside every `A_*` pose function.
 
@@ -69,7 +69,7 @@ returns `true` (consuming the cascade) whenever `_basic_guard` exists for the
 current pose. That single fact explains why only one character can whirlwind —
 see §7.
 
-In the running pose the order is reshuffled (`ObjH.as:3013-3081`): guard/roll
+In the running pose the order is reshuffled (`ObjH.as:3017-3081`): guard/roll
 first, then `CheckRotate` (3019), then attack (3074).
 
 ---
@@ -123,7 +123,7 @@ ab.x1..z2 = body[0] bounds;
 object into the fighter:
 
 ```as3
-// World.as:6571-6590
+// World.as:6566-6586
 if (victim.ix > attacker.ix) ite_td = victim.ix - attacker.ix;
 else                          ite_td = attacker.ix - victim.ix;
 if (victim.iz > attacker.iz) ite_td += (victim.ix - attacker.ix) * 0.7;
@@ -143,20 +143,41 @@ target a fighter with `con < 0`.
 
 ### 3.3 The pickup action
 
-**[CODE]** `CheckAttack` sets `nextAgi = _hea`, `nextAti = _basic`,
-`nextAi = _pick_item` (the branch beginning `ObjH.as:2331`).
+**[CODE]** `CheckAttack` (`Game/ObjH.as:2337-2343`) only sets the **AI slot**,
+leaving `agi`/`ati` at their current values (normally `_nor`/`_basic`,
+re-seeded every frame at `ObjH.as:6622`):
 
-**[CODE]** `ObjH.A_pick_item` (`Game/ObjH.as:3836-3851`) fires at the last
-frame of the pose:
+```as3
+if (ite_t != null && ite_t != standOn && rid == null && cat == null
+    && ite == null && (heavyAg != null || ite_t.ite_type == C._itemType_potion))
+{
+    world.PlaySfx(Console.sfxRun_stop, ix, iy, iz, !quiet);
+    this.nextAi = C._pick_item;     // ObjH.as:2340
+    this.InsertDummyKeyS();
+    return true;
+}
+```
+
+**[DATA]** `_pick_item = 28` (`Game/C.as:188`). Slot 28 of the `_nor`
+`_basic` row is **not** an authored pickup animation: across all 37 humans
+that define it, `actionIndex[0][28]` resolves to the sprite's **`JUMP_START`**
+action and `actionIndex[0][29]` to **`JUMP_LAND`**
+(`Action.ActionOriginName` slot table: `Data/Action.as:6`;
+restore path `Data/Spt.as:1002-1048`). The reach-down/stand-up read is
+therefore produced by reusing the jump poses. `kids` has `-1` in both slots.
+
+**[CODE]** `ObjH.A_pick_item` (`Game/ObjH.as:3836-3851`) is bound to
+`funcs[_basic][_pick_item]` (`ObjH.as:8221`) and fires on the last frame of
+that pose:
 
 ```as3
 if (dur == f.duration && f.last && y >= landY
     && (heavyAg != null || ite_t.ite_type == C._itemType_potion))
 {
-    if (ag.action[_basic][_picked_item] == null) nextAgi = C._nor;
-    nextAi = _picked_item;
+    if (ag.action[_basic][_picked_item] == null) nextAgi = C._nor;   // 3840-3842
+    nextAi = C._picked_item;                                        // 3844
     if (ite_t != null && !ite_t.deleted)
-        aList.push(new AttackingInfo(Global.atk_pick, ite_t, ix,ix,ix, iz, iy));
+        aList.push(new AttackingInfo(Global.atk_pick, ite_t, ix,ix,ix, iz, iy)); // 3847
 }
 ```
 
@@ -167,20 +188,26 @@ if (dur == f.duration && f.last && y >= landY
   `sfxGuard` selects the effect (`_potion_MP` refills MP to `mMp`,
   `_potion_HP` adds `dura * mHp / 500`, `_potion_puppet`/`_potion_puppet_hp`
   spawn puppets); object `dura` set to 0.
-* **Everything else** (`World.as:6692`):
+* **Everything else** — and here is the **only** place a fighter ever enters
+  the `_hea` group (`Game/World.as:6692-6700`):
 
 ```as3
-attackerH.SetA(C._hea, C._basic, C._picked_item);
+attackerH.SetA(C._hea, C._basic, C._picked_item);   // World.as:6692
 if (attackerH.ite != null && attackerH.ite.hdr == attackerH)
     attackerH.ite.hdr = null;      // drop whatever was held, no throw
 attackerH.ite = victimI;
 victimI.hdr    = attackerH;
 victimI.str    = attackerH.str;    // held object inherits the holder's STR
-attackerH.brk  = attackerH.brk0;   // guard meter reset on pickup
+attackerH.brk  = attackerH.brk0;   // guard meter reset on pickup  (World.as:6700)
 ```
 
 **[CODE]** `A_picked_item` (`ObjH.as:3852`) is an **empty body** — the hold
 pose itself does nothing; all per-frame work happens in `ObjH.PosItem`.
+
+**[CODE]** Entering `_hea` is therefore a *direct* `SetA` from hit resolution,
+not a key-driven `nextAgi`. The `_hea` group's `actionIndex[3][29]` is
+`_HEA_PICKED_ITEM` (or a shared stand/land action where the character has no
+dedicated one), which is exactly what `heavyAg` at `ObjH.as:479` tests.
 
 ---
 
@@ -195,8 +222,8 @@ and:
 | `f_ite` field | Effect | Line |
 | --- | --- | --- |
 | `o` | object rotation copied to `ite.o` | 7781, 7807 |
-| `int1 > 0` | `iteAb = ite.ab` (the object's own attack box) becomes **active**; `ref` set to `ag.ite_atk1` if `int1==1`, else `ite_atk2`; box bounds copied from `f.body[0]` | 7784-7806 |
-| `int1 == -1` | `aedList`/`aedListT` cleared, `useAb = false` — object **cannot** hit while held on this frame | 7808-7816 |
+| `int1 > 0` | `iteAb = ite.ab` (the object's own attack box) becomes **active**; `ref` set to `ag.ite_atk1` if `int1==1`, else `ite_atk2`; box bounds copied from `f.body[0]` | 7782-7806 |
+| `int1 == -1` | `aedList`/`aedListT` cleared, `useAb = false` — object **cannot** hit while held on this frame | 7809-7817 |
 | `vy != 0` | **throw** (see §5) | 7819 |
 | `vx`/`z` | positional offset relative to the holder, split by `pU`/`keyS1=="u"` | 7827+ |
 
@@ -230,10 +257,10 @@ how potions and flags behave. **[DATA+CODE]**
 Three independent exits:
 
 1. **Guard break on the holder** — see §6.2.
-2. **Guard-break attack landing on the holder** — `World.as:7808-7841`.
-3. **Automatic** — `ObjI.A_held` (`ObjI.as:1410-1418`): if `hdr == null ||
+2. **Guard-break attack landing on the holder** — `World.as:7806-7841`.
+3. **Automatic** — `ObjI.A_held` (`ObjI.as:1406-1418`): if `hdr == null ||
    hdr.ite != this` the object flips to `_sky`; and while the holder is not in
-   `_basic[_run]`, `useAb` is disabled (`ObjI.as:1415`), so a walking holder's
+   `_basic[_run]`, `useAb` is disabled (`ObjI.as:1414`), so a walking holder's
    object does not deal contact damage.
 
 ---
@@ -319,14 +346,14 @@ shields only from one side. **[OPEN]** the per-character shield table is in
 ### 6.2 Guarded hits deal 10 %
 
 **[CODE]** `World.ImplementAttack` computes `victimG`
-(`Game/World.as:6304-6362`):
+(`Game/World.as:6309-6362`):
 
 | Condition | `victimG` | Line |
 | --- | --- | --- |
 | `victim.brkin0 > 0` and (`a2 == null` or `a2.fall < 500`) — guard already broken | `0` | 6311 |
 | `a1.fall >= fallStrong(300)` **and** `a1.brk > a2.brk` — hit-out-of-guard | `0` | 6311 |
 | `a2 != null` (a second, guarding attack record is present) | `1` | 6323 |
-| otherwise | `victim.g1` if facing matches the hit, else `victim.g0` | 6353-6362 |
+| otherwise | `victim.g1` if facing matches the hit, else `victim.g0` | 6337-6362 |
 
 Then in `SetVictimCounters` (`Game/World.as:7271`):
 
@@ -344,12 +371,17 @@ v0.7+ code exactly — see [`historical-crosscheck.md`](historical-crosscheck.md
 ### 6.3 Guard meter, and dropping the held object
 
 **[CODE]** Hitting a **held object** also charges the *holder's* guard meter.
-`SetVictimCounters`, `victim.type == Spt.ITEM` branch (`World.as:7232-7259`):
+`SetVictimCounters`, `victim.type == Spt.ITEM` branch (`World.as:7232-7267`):
 
 ```as3
-victim.hp -= a1.hp;                       // World.as:7251 — raw, no effStr
-if (victim.type != HUMAN) ...             // stun mirroring
-if (vhdr != null) { vhdr.stun = victim.stun; vhdr.brk += a1.brk; }   // 7254-7258
+victim.fall = 0;                                   // World.as:7234
+if (vhdr != null) {                                // World.as:7241
+    vhdr.stun = victim.stun;                       // holder mirrors the stun
+    vhdr.brk  += a1.brk;                           // World.as:7244 — HOLDER's guard meter
+}
+...
+victim.hp -= a1.hp;                                // World.as:7251 — raw, no effStr
+if (attacker.cau != null) attacker.hp -= 5;        // World.as:7252-7260
 ```
 
 `vhdr = victim.hdr` is the fighter holding the object (`World.as:6257`).
@@ -388,7 +420,7 @@ Guard-meter constants (`Game/World.as:427-455`):
 
 ### 6.4 Guard pose selection
 
-**[CODE]** `CheckGuard` (`ObjH.as:2629-2654`):
+**[CODE]** `CheckGuard` (`ObjH.as:2629-2655`):
 
 ```as3
 if ((keyP & C._kG) == C._kG) {
@@ -413,7 +445,7 @@ the current pose has no guard slot. This is the hinge of §7.
 
 ### 7.1 Entering the rotate
 
-**[CODE]** `ObjH.CheckRotate` (`Game/ObjH.as:2607-2627`):
+**[CODE]** `ObjH.CheckRotate` (`Game/ObjH.as:2607-2628`):
 
 ```as3
 if (nextAi != -1 || agi == _nor || agi == _gua || agi == _rid
@@ -425,9 +457,9 @@ if (keyS1 == "g" && mp > 20)
 return false;
 ```
 
-`rotateC0 = 1`, `rotateCmin = −1` (`ObjH.as:203/206`).
+`rotateC0 = 1`, `rotateCmin = −1` (`ObjH.as:202/206`).
 
-**[CODE]** The guard key is `g` (`C._kG = 64`, `Game/C.as:26`). So the trigger
+**[CODE]** The guard key is `g` (`C._kG = 64`, `Game/C.as:44`). So the trigger
 is: **hold/press guard while in a non-`normal`, non-`guard`, non-`ride` pose,
 in a pose that defines `action[_attack][_rotate]`, with more than 20 MP.**
 
@@ -439,12 +471,12 @@ in a pose that defines `action[_attack][_rotate]`, with more than 20 MP.**
 
 **[CODE]** And `CheckGuard` (§6.4) would normally swallow the guard key first:
 for `agi != _nor` it needs `ag.action[_basic][_basic_guard] != null`.
-`_basic_guard = 26` (`Game/C.as:34`).
+`_basic_guard = 26` (`Game/C.as:184`).
 
 **[DATA]** Across all 38 human sprites, `_basic_guard` is **empty (−1) in every
 `cat` and `hea` group**. Therefore:
 
-* `CheckGuard` hits its `return false` at `ObjH.as:2643` → the cascade
+* `CheckGuard` hits its `return false` at `ObjH.as:2644` → the cascade
   continues → `CheckRotate` runs.
 * In `normal` (`agi == _nor`) the guard key instead enters the `gua` group
   (`nextAgi = _gua`), which never defines `_rotate`.
@@ -457,7 +489,7 @@ must produce a guard pose (or a no-op), never a spin.
 
 ### 7.3 Staying in and leaving the rotate
 
-**[CODE]** `ObjH.A_rotate` (`Game/ObjH.as:4218-4257`), evaluated at the end of
+**[CODE]** `ObjH.A_rotate` (`Game/ObjH.as:4218-4246`), evaluated at the end of
 each rotation frame:
 
 ```as3
@@ -486,7 +518,7 @@ impossible.
 ### 7.4 The alternate trigger: `A_KeyTgr`
 
 **[CODE]** `Data/A_KeyTgr.as` (66 lines) is a per-Action special-move trigger
-consumed in `ObjH.Run` (`Game/ObjH.as:7108-7150`, `mp -= atgr.mp`).
+consumed in `ObjH.Run` (`Game/ObjH.as:7106-7150`, `mp -= atgr.mp`).
 
 Schema (`Data/A_KeyTgr.as`): `k` (base key), `kl` (left modifier),
 `kr` (right modifier), `atf` (action index frame?), `rkt`, `mp`, `hp`,
@@ -517,33 +549,70 @@ Neither is an attack box on a fighter. Both are pairwise checks run from
 
 ### 8.1 Catch
 
-**[CODE]** `World.CheckCatch(param1, param2)` (`Game/World.as:8854-8869`),
-pushing `Global.atk_catch` at `World.as:8862` when all of:
+**[CODE]** `World.CheckCatch(param1, param2)` (`Game/World.as:8854-8868`),
+pushing `Global.atk_catch` at `World.as:8862`. Full predicate
+(`World.as:8856`):
 
-* `param1` (the catcher) is `ati == _basic`, `agi <= _gua`, team differs, and
-  `param1.catchAg != null`;
-* `param2` (the victim) satisfies **one** of:
-  * `ai == _dizzy` or `ai == _breakguard` while `ati == _hurt`, or
-  * `walkGrab && victim.isSoldier`, or
-  * `victim.brkin > attacker.brkin`.
+```
+victim:  (ai == _dizzy || ai == _breakguard) && ati == _hurt
+     ||  (attacker.walkGrab && victim.isSoldier && <pose/facing guards>)
+     ||  (victim.brkin > attacker.brkin && victim.ati == _basic && victim.ai <= _walk)
+  AND   victim.invC == 0
+attacker: ai ∈ {_walk, _run}  &&  ati == _basic  &&  agi <= _gua
+  AND   (team differs || team == -1)
+  AND   a direction key is held TOWARD the victim            // World.as:8858
+            (pL && ix > v.ix) || (pR && ix < v.ix)
+         || (pD && iz < v.iz) || (pU && iz < v.iz)
+  AND   attacker.catchAg != null                             // World.as:8860
+```
 
 `catchAg` = `spt.actionGroup[_cat]` (`ObjH.as:477`). **[DATA]** 25/38 humans
-have a `cat` group.
+have a `cat` group. `walkGrab` comes from the sprite
+(`Obj.as:328/436`).
+
+> **[CODE]** The grab is **not** an attack box and **not** the guard key — it
+> is a proximity+direction test that only fires while the catcher is walking
+> or running toward the victim.
 
 ### 8.2 Mount
 
-**[CODE]** `World.CheckRide(param1, param2)` (`Game/World.as:8841-8848`),
-pushing `Global.atk_ride` at `World.as:8847` when
-`param1.rideAg != null` (`ObjH.as:483`), the target is a rideable `ObjH`, and
-the usual team/pose predicates hold. **[DATA]** 30/38 humans have a `rid`
-group.
+**[CODE]** `World.CheckRide(param1, param2)` (`Game/World.as:8841-8852`),
+pushing `Global.atk_ride` at `World.as:8847`. Full predicate
+(`World.as:8843`):
+
+```
+victim   must be Spt.HORSE          (never another fighter)
+attacker must be Spt.HUMAN, not a soldier, ati == _basic
+clock > attacker.lastRide + 45      (≈0.75 s cooldown at 60 fps)
+victim.rod == null && victim.horseOwner == null
+attacker pose ∈ { _run, _sky_roll,
+                  _jump_start.._dash_air_back while airborne,
+                  _walk while |z| differs && keyS2 is "uu"/"dd" }
+attacker.agi <= _gua || agi == _cat
+attacker.rideAg != null             (ObjH.as:483)
+```
+
+**[DATA]** 30/38 humans have a `rid` group. **[INFER]** `lastRide` makes
+double-mounting impossible within 45 ticks.
 
 ### 8.3 The `_basic_catch` pose (ai 27)
 
-**[DATA]** `_basic_catch = 27` (`Game/C.as:34`) is defined **only inside the
-`rid` ActionGroup**, for 24 humans (and absent for `kids` and most `z_*`
-soldiers). **[INFER]** It is a *mounted* grab pose, not the standing grab —
-the standing grab uses the `cat` group's own actions.
+**[DATA]** `_basic_catch = 27` (`Game/C.as:186`) is **empty (−1) in the `_nor`
+group for all 38 humans** and is defined **only inside the `rid` ActionGroup**
+for 24 humans (absent for `kids` and most `z_*` soldiers). **[INFER]** It is a
+*mounted* grab pose; the standing grab uses the `cat` group's own actions.
+
+### 8.3b AI-slot collisions worth knowing
+
+`Game/C.as` re-uses the same integer in different ATI rows — always cite the
+pair `(ati, ai)`, never the AI constant alone:
+
+| Value | `_basic` meaning | `_attack` meaning | lines |
+| ---: | --- | --- | --- |
+| 17 | `_dash_air` | `_rotate` | `C.as:164`, `C.as:302` |
+| 24 | `_rotate_end` | `_rid_get_on` | `C.as:178`, `C.as:180` |
+| 16 | — | `_run_attack` | `C.as:300` |
+| 18 | — | `_back_attack` | `C.as:304` |
 
 ### 8.4 Dead code
 
@@ -586,7 +655,7 @@ ground truth for gameplay claims; do not infer them from character names.
    live HP numbers — the `hsd` decay tiers (`/2 /4 /6 /8`, `World.as:7383-7401`)
    interact with it and are easy to mis-read as the guard coefficient.
 3. **[OPEN]** Is `vhdr.brk` reset when the holder releases the object normally
-   (`brk = brk0` happens on pickup, `World.as:6697`, but not on throw)?
+   (`brk = brk0` happens on pickup, `World.as:6700`, but not on throw)?
 4. **[OPEN]** Does a non-Drew fighter holding a rock (`_itemType_heavy`) get
    `cat`-group throw frames? §5 says only `cat` and `rotate_end` have
    `ite.vy != 0`, so a `hea`-group charge must resolve through
@@ -595,4 +664,4 @@ ground truth for gameplay claims; do not infer them from character names.
    a 0-durability potion can never be drunk and whether it is then destroyed.
 6. **[OPEN]** `cau` (the `effectAttackToCatch` link, `World.as:7874`): verify
    that an attacker carrying a `cau` loses 5 HP per object hit
-   (`World.as:7254-7258` region — `World.as:7255-7260`).
+   (`World.as:7241-7246` and `World.as:7252-7260`).
