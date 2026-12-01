@@ -1,0 +1,8 @@
+{
+  "cwd": "extracted/hfx/hfw2019-try",
+  "file": "/home/runner/work/_temp/opencode-agent-2596-1/research/hf-objects/phase-1/extracted/hfx/apk-assets/HeroFighterX_FullVer.swf",
+  "steps": [
+    {"expect": "What do you wish to do|Error", "send": "5"}
+  ],
+  "final_timeout": 15
+}

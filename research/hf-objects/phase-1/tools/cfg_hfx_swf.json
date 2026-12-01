@@ -1,0 +1,12 @@
+{
+  "cwd": "extracted/hfx/swf",
+  "hfw": "/home/runner/work/_temp/opencode-agent-2596-1/research/hf-objects/phase-1/tools/hf-workshop/HFWorkshop_build_f9d84931_linux_x64",
+  "file": "/home/runner/work/_temp/opencode-agent-2596-1/research/hf-objects/phase-1/sources/hfx/HeroFighterX_FullVer-armv8.apk",
+  "steps": [
+    {"expect": "What do you wish to do", "send": "6", "timeout": 120},
+    {"expect": "Pick option", "send": "1"},
+    {"expect": "Path to output file", "send": "HeroFighterX_extracted.swf"},
+    {"expect": "What do you wish to do", "send": "0", "timeout": 600}
+  ],
+  "final_timeout": 60
+}

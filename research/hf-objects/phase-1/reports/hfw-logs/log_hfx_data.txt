@@ -1,0 +1,225 @@
+
+===== HEADER =====
+]0;HF Workshop  _   _ _____  __        _____  ____  _  ______  _   _  ___  ____  
+ | | | |  ___| \ \      / / _ \|  _ \| |/ / ___|| | | |/ _ \|  _ \ 
+ | |_| | |_     \ \ /\ / / | | | |_) | ' /\___ \| |_| | | | | |_) |
+ |  _  |  _|     \ V  V /| |_| |  _ <| . \ ___) |  _  | |_| |  __/ 
+ |_| |_|_|        \_/\_/  \___/|_| \_\_|\_\____/|_| |_|\___/|_|    
+
+Hello there, hero!
+Which file do you wish to modify?
+
+
+===== AFTER STEP 0 (matched What do you wish to do) =====
+ <1/extracted/hfx/apk-assets/HeroFighterX_FullVer.swf
+
+===== AFTER STEP 1 (matched What do you wish to do) =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export EXE
+0. Exit
+5
+
+===== AFTER STEP 2 (matched What do you wish to do) =====
+?
+1. List data files
+2. Export data file(s)
+3. Replace data file
+0. Back
+1
+Data file with ID=136 not found inside the game.
+Data file with ID=140 not found inside the game.
+Data file with ID=141 not found inside the game.
+Data file with ID=142 not found inside the game.
+Data file with ID=144 not found inside the game.
+Data file with ID=149 not found inside the game.
+Data file with ID=150 not found inside the game.
+Data file with ID=156 not found inside the game.
+Data file with ID=163 not found inside the game.
+Data file with ID=167 not found inside the game.
+Data file with ID=175 not found inside the game.
+Data file with ID=179 not found inside the game.
+Data file with ID=180 not found inside the game.
+Data file with ID=181 not found inside the game.
+Data file with ID=182 not found inside the game.
+Data file with ID=185 not found inside the game.
+Data file with ID=191 not found inside the game.
+Data file with ID=195 not found inside the game.
+Data file with ID=197 not found inside the game.
+Data file with ID=198 not found inside the game.
+Data file with ID=201 not found inside the game.
+Data file with ID=203 not found inside the game.
+Data file with ID=205 not found inside the game.
+Data file with ID=214 not found inside the game.
+Data file with ID=220 not found inside the game.
+Data file with ID=223 not found inside the game.
+Data file with ID=224 not found inside the game.
+Data file with ID=225 not found inside the game.
+Data file with ID=229 not found inside the game.
+Data file with ID=230 not found inside the game.
+Data file with ID=233 not found inside the game.
+Data file with ID=237 not found inside the game.
+Data file with ID=250 not found inside the game.
+277: 
+Data file with ID=278 not found inside the game.
+Data file with ID=279 not found inside the game.
+280: 
+Data file with ID=290 not found inside the game.
+Data file with ID=294 not found inside the game.
+295: 
+Data file with ID=296 not found inside the game.
+Data file with ID=297 not found inside the game.
+Data file with ID=311 not found inside the game.
+Data file with ID=314 not found inside the game.
+Data file with ID=315 not found inside the game.
+316: 
+Data file with ID=318 not found inside the game.
+Data file with ID=326 not found inside the game.
+Data file with ID=330 not found inside the game.
+Data file with ID=332 not found inside the game.
+Data file with ID=335 not found inside the game.
+Data file with ID=336 not found inside the game.
+Data file with ID=338 not found inside the game.
+Data file with ID=340 not found inside the game.
+Data file with ID=341 not found inside the game.
+Data file with ID=347 not found inside the game.
+Data file with ID=348 not found inside the game.
+Data file with ID=363 not found inside the game.
+Data file with ID=369 not found inside the game.
+Data file with ID=371 not found inside the game.
+Data file with ID=380 not found inside the game.
+Data file with ID=385 not found inside the game.
+Data file with ID=390 not found inside the game.
+Data file with ID=394 not found inside the game.
+Data file with ID=396 not found inside the game.
+Data file with ID=397 not found inside the game.
+Data file with ID=411 not found inside the game.
+Data file with ID=415 not found inside the game.
+Data file with ID=421 not found inside the game.
+Data file with ID=425 not found inside the game.
+Data file with ID=433 not found inside the game.
+Data file with ID=441 not found inside the game.
+Data file with ID=442 not found inside the game.
+Data file with ID=444 not found inside the game.
+Data file with ID=445 not found inside the game.
+Data file with ID=448 not found inside the game.
+Data file with ID=465 not found inside the game.
+Data file with ID=468 not found inside the game.
+
+===== AFTER STEP 3 (matched Type 'all') =====
+?
+1. List data files
+2. Export data file(s)
+3. Replace data file
+0. Back
+2
+Which data file(s) do you wish to export?
+
+===== AFTER STEP 4 (matched What do you wish to do) =====
+ or comma separated IDs: all
+Data file with ID=136 not found inside the game.
+Data file with ID=140 not found inside the game.
+Data file with ID=141 not found inside the game.
+Data file with ID=142 not found inside the game.
+Data file with ID=144 not found inside the game.
+Data file with ID=149 not found inside the game.
+Data file with ID=150 not found inside the game.
+Data file with ID=156 not found inside the game.
+Data file with ID=163 not found inside the game.
+Data file with ID=167 not found inside the game.
+Data file with ID=175 not found inside the game.
+Data file with ID=179 not found inside the game.
+Data file with ID=180 not found inside the game.
+Data file with ID=181 not found inside the game.
+Data file with ID=182 not found inside the game.
+Data file with ID=185 not found inside the game.
+Data file with ID=191 not found inside the game.
+Data file with ID=195 not found inside the game.
+Data file with ID=197 not found inside the game.
+Data file with ID=198 not found inside the game.
+Data file with ID=201 not found inside the game.
+Data file with ID=203 not found inside the game.
+Data file with ID=205 not found inside the game.
+Data file with ID=214 not found inside the game.
+Data file with ID=220 not found inside the game.
+Data file with ID=223 not found inside the game.
+Data file with ID=224 not found inside the game.
+Data file with ID=225 not found inside the game.
+Data file with ID=229 not found inside the game.
+Data file with ID=230 not found inside the game.
+Data file with ID=233 not found inside the game.
+Data file with ID=237 not found inside the game.
+Data file with ID=250 not found inside the game.
+Exporting: 277 - 
+Error for data file with ID=277: No such Tag ID: 277Data file with ID=278 not found inside the game.
+Data file with ID=279 not found inside the game.
+Exporting: 280 - 
+Error for data file with ID=280: No such Tag ID: 280Data file with ID=290 not found inside the game.
+Data file with ID=294 not found inside the game.
+Exporting: 295 - 
+Error for data file with ID=295: No such Tag ID: 295Data file with ID=296 not found inside the game.
+Data file with ID=297 not found inside the game.
+Data file with ID=311 not found inside the game.
+Data file with ID=314 not found inside the game.
+Data file with ID=315 not found inside the game.
+Exporting: 316 - 
+Error for data file with ID=316: No such Tag ID: 316Data file with ID=318 not found inside the game.
+Data file with ID=326 not found inside the game.
+Data file with ID=330 not found inside the game.
+Data file with ID=332 not found inside the game.
+Data file with ID=335 not found inside the game.
+Data file with ID=336 not found inside the game.
+Data file with ID=338 not found inside the game.
+Data file with ID=340 not found inside the game.
+Data file with ID=341 not found inside the game.
+Data file with ID=347 not found inside the game.
+Data file with ID=348 not found inside the game.
+Data file with ID=363 not found inside the game.
+Data file with ID=369 not found inside the game.
+Data file with ID=371 not found inside the game.
+Data file with ID=380 not found inside the game.
+Data file with ID=385 not found inside the game.
+Data file with ID=390 not found inside the game.
+Data file with ID=394 not found inside the game.
+Data file with ID=396 not found inside the game.
+Data file with ID=397 not found inside the game.
+Data file with ID=411 not found inside the game.
+Data file with ID=415 not found inside the game.
+Data file with ID=421 not found inside the game.
+Data file with ID=425 not found inside the game.
+Data file with ID=433 not found inside the game.
+Data file with ID=441 not found inside the game.
+Data file with ID=442 not found inside the game.
+Data file with ID=444 not found inside the game.
+Data file with ID=445 not found inside the game.
+Data file with ID=448 not found inside the game.
+Data file with ID=465 not found inside the game.
+Data file with ID=468 not found inside the game.
+
+===== AFTER STEP 5 (matched What do you wish to do) =====
+?
+1. List data files
+2. Export data file(s)
+3. Replace data file
+0. Back
+0
+
+===== FINAL =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export EXE
+0. Exit
+0
+Good bye. o/
+
+EXITSTATUS: 0 signal: None

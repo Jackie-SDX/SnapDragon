@@ -1,0 +1,11 @@
+{
+  "cwd": "extracted/hf-pc/swf",
+  "file": "/home/runner/work/_temp/opencode-agent-2596-1/research/hf-objects/phase-1/sources/hf-pc/work-copy/HFv0.7+.exe",
+  "steps": [
+    {"expect": "What do you wish to do", "send": "6"},
+    {"expect": "Pick option", "send": "1"},
+    {"expect": "Path to output file", "send": "HF_v0.7+.swf"},
+    {"expect": "What do you wish to do", "send": "0", "timeout": 180}
+  ],
+  "final_timeout": 60
+}

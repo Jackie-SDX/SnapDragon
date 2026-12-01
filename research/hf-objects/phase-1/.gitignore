@@ -1,0 +1,22 @@
+# Phase 1: large / proprietary payloads are NOT stored in Git.
+# They are published as the CI artifact `hf-objects-phase1-*` instead
+# (see .github/workflows/hf-objects-phase1-artifacts.yml).
+sources/
+extracted/
+tools/hf-workshop/*.bin
+tools/hf-workshop/*.exe
+tools/hf-workshop/HFWorkshop_build_*
+
+# Safety net: never allow game payloads into the index
+*.apk
+*.swf
+*.exe
+*.bin
+*.zip
+*.7z
+*.png
+*.mp3
+*.wav
+
+# HFW automation transcripts are committed as small text evidence under
+# reports/hfw-logs/ (they are logs, not proprietary payloads).

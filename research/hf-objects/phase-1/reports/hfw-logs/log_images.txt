@@ -1,0 +1,431 @@
+
+===== HEADER =====
+]0;HF Workshop  _   _ _____  __        _____  ____  _  ______  _   _  ___  ____  
+ | | | |  ___| \ \      / / _ \|  _ \| |/ / ___|| | | |/ _ \|  _ \ 
+ | |_| | |_     \ \ /\ / / | | | |_) | ' /\___ \| |_| | | | | |_) |
+ |  _  |  _|     \ V  V /| |_| |  _ <| . \ ___) |  _  | |_| |  __/ 
+ |_| |_|_|        \_/\_/  \___/|_| \_\_|\_\____/|_| |_|\___/|_|    
+
+Hello there, hero!
+Which file do you wish to modify?
+
+
+===== AFTER STEP 0 (matched What do you wish to do) =====
+ <objects/phase-1/sources/hf-pc/work-copy/HFv0.7+.exe
+
+===== AFTER STEP 1 (matched What do you wish to do) =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export EXE
+0. Exit
+4
+
+===== AFTER STEP 2 (matched What do you wish to do) =====
+?
+1. List images
+2. Export image(s)
+3. Replace image
+0. Back
+1
+97: .png
+135: Web_misc.TroopGadget_cmdtroop_blackCls.png
+137: Web_misc.Gadget__embed_mxml_______assets_icon_music_png_2113015077.png
+139: Web_misc.Gadget__embed_mxml_______assets_premium_star_gadget_gold_png_2044114260.png
+143: Web_misc.AdPremiumGadget__embed_mxml_______assets_premium_ad_en_png_1127036856.png
+145: Game.World_cmdfail_enCls.png
+146: Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_lf2_png_1001227739.png
+147: Web_misc.StoryLangTable__embed_mxml_______assets_flag_hr_png_2137698226.png
+151: Page.TitleScreen__embed_mxml_______assets_newVersionBig_png_805033307.png
+152: Web_misc.StoryLangTable__embed_mxml_______assets_flag_br_png_1259622154.png
+153: Web_misc.BannerGadget__embed_mxml_______assets_ingame_bottom_phygame_gif_548813102.png
+155: Game.World_pLabelT1P1H.png
+158: Web_misc.Gadget__embed_mxml_______assets_gadget_tip3_en_png_255737307.png
+164: Page.BattleSettingMenu__embed_mxml_______assets_posT1_png_30825125.png
+169: Console__embed_css____assets_datagridadjust_png_509114487.png
+173: Page.MemberRegister__embed_mxml_______assets_title_small_png_778843483.png
+176: Web_misc.TroopGadget_cmdtroop_menu1Cls.png
+177: Game.World_pLabelT3P1H.png
+183: Web_misc.Gadget__embed_mxml_______assets_icon_help_png_382356315.png
+184: Web_misc.Gadget__embed_mxml_______assets_gadget_tip7_b5_png_205151579.png
+186: Web_misc.Gadget__embed_mxml_______assets_premium_star_gadget_dim_png_1368755214.png
+188: Web_misc.Gadget__embed_mxml_______assets_icon_kb_png_920871589.png
+189: Game.World_cmdmenu_enClsH.png
+190: Game.World_pLabelT4P3.png
+192: Web_misc.Gadget__embed_mxml_______assets_icon_sound_png_1925275813.png
+193: Game.World_pLabelT4P2.png
+194: Game.World_pLabelT4P1.png
+196: Game.World_pLabelT3P3H.png
+199: Web_misc.StoryLangTable__embed_mxml_______assets_flag_tr_png_1888813238.png
+202: Game.World_pLabelT3P2H.png
+204: Web_misc.TroopGadget_cmdtroop_use_up_blackCls.png
+206: Web_misc.StoryLangTable__embed_mxml_______assets_flag_il_png_1667940276.png
+207: Web_misc.AdPremiumGadget__embed_mxml_______assets_premium_close_png_341231830.png
+208: Web_misc.TroopGadget_cmdtroop_use_upCls.png
+209: Game.World_goGoGo_RightCls.png
+210: Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_lf2_b5_png_1917921957.png
+211: Web_misc.Gadget__embed_mxml_______assets_gadget_tip6_en_png_1879433509.png
+213: Page.CharMenu__embed_mxml_______assets_char_menu_tip_png_1539380517.png
+216: Page.BattleSettingMenu__embed_mxml_______assets_icon_zoom_png_515525979.png
+217: Web_misc.Gadget__embed_mxml_______assets_gadget_tip1_png_1347658021.png
+221: Web_misc.StoryLangTable__embed_mxml_______assets_flag_th_png_1889489070.png
+222: Game.World_cmdmenu_enCls.png
+227: Web_misc.StoryLangTable__embed_mxml_______assets_flag_pl_png_2070591570.png
+231: Web_misc.Gadget__embed_mxml_______assets_gadget_tip4_b5_png_1879416997.png
+232: Web_misc.BannerGadget__embed_mxml_______assets_ingame_bottom_ffwc_gif_664683802.png
+238: Web_misc.TroopGadget_cmdtroop_refillCls.png
+239: Console_banC39.png
+240: Web_misc.Gadget__embed_mxml_______assets_icon_quit_png_922356571.png
+241: Console_banC37.png
+242: Console_banC38.png
+243: Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_b5_png_501179867.png
+244: Page.TitleScreen__embed_mxml_______assets_icon_roommate_png_1387862181.png
+245: Web_misc.Gadget__embed_mxml_______assets_gadget_tip5_en_png_1891977893.png
+246: Console_banC42.png
+247: Web_misc.StoryLangTable__embed_mxml_______assets_flag_zb_png_76369990.png
+248: Console_banC41.png
+249: Console_banC40.png
+251: Console_banC27.png
+252: Console_banC26.png
+253: Console_banC29.png
+254: Console_banC28.png
+255: Web_misc.Gadget__embed_mxml_______assets_icon_res_low_png_705281061.png
+256: Web_misc.StoryLangTable__embed_mxml_______assets_flag_b5_png_1131106196.png
+257: Game.World_pLabelT1P3H.png
+258: Game.World_cmdstayCls.png
+259: Web_misc.ChatGadget__embed_mxml_______assets_icon_chat_png_491424603.png
+260: Console_banC30.png
+261: Web_misc.StoryLangTable__embed_mxml_______assets_flag_my_png_1868853170.png
+262: Web_misc.StoryLangTable__embed_mxml_______assets_flag_en_png_1130954680.png
+263: Console_banC31.png
+264: Console_banC32.png
+265: Console_banC33.png
+266: Console_banC34.png
+267: Console_banC35.png
+268: Console_banC36.png
+269: Page.CharMenu__embed_mxml_______assets_char_menu_tip2_png_1879723173.png
+270: Console_banC18.png
+271: Console_banC17.png
+272: Console_banC16.png
+273: Console_banC15.png
+276: Console_banC19.png
+281: Web_misc.Gadget__embed_mxml_______assets_gadget_tip3_b5_png_255505755.png
+282: Web_misc.StoryLangTable__embed_mxml_______assets_flag_select_png_1917529902.png
+283: Game.World_pLabelT1P2H.png
+284: Console_banC20.png
+285: Console_banC21.png
+286: Console_skip_this_adClass.png
+287: Page.CharList_starCls.png
+288: Console_banC24.png
+289: Console_banC25.png
+291: Console_banC22.png
+292: Console_banC23.png
+298: Web_misc.StoryLangTable__embed_mxml_______assets_flag_es_png_1131072586.png
+300: Console_banC11.png
+301: Console_banC12.png
+302: Console_banC13.png
+303: Console_banC14.png
+304: Web_misc.Gadget__embed_mxml_______assets_gadget_tip7_en_png_204883675.png
+306: Web_misc.StoryLangTable__embed_mxml_______assets_flag_fr_png_2138263090.png
+307: Console_banC10.png
+309: Game.World_goGoGo_LeftCls.png
+312: Page.CharMenu__embed_mxml____assets_infantry_tips_png_309974954.png
+313: Web_misc.TroopGadget_cmdtroop_refill0Cls.png
+317: Game.World_cmdmenu_b5Cls.png
+321: Web_misc.SelectCharPanel__embed_mxml_______assets_soldier_archer_png_236321829.png
+322: Page.StoryMenu__embed_mxml_______assets_lock_png_2145138853.png
+324: Game.World_pLabelT1P2.png
+325: Game.World_pLabelT1P3.png
+327: Game.World_pLabelT1P1.png
+328: Game.World_pLabelT0P1.png
+329: Game.World_pLabelT0P2.png
+333: Game.World_pLabelT0P3.png
+334: Web_misc.StoryLangTable__embed_mxml_______assets_flag_lt_png_1802162106.png
+342: Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_ztage_png_876441563.png
+344: Web_misc.Gadget__embed_mxml_______assets_gadget_tip6_b5_png_1937931301.png
+345: Game.ObjH_bars.png
+352: Web_misc.Gadget__embed_mxml_______assets_gadget_tip2_png_1350296101.png
+353: Web_misc.StoryLangTable__embed_mxml_______assets_flag_cz_png_1332260444.png
+354: Game.World_clear1Cls.png
+356: Web_misc.StoryLangTable__embed_mxml_______assets_flag_hu_png_2137702328.png
+357: Game.World_clear2Cls.png
+359: Game.World_pLabelT0P3H.png
+361: Page.TitleScreen__embed_mxml_______assets_title_screen_gif_840300709.png
+365: Console_ffwcAdClass.png
+367: Web_misc.SelectCharPanel__embed_mxml_______assets_soldier_cavalry_png_662551387.png
+370: Web_misc.Gadget__embed_mxml_______assets_icon_forum_png_37222107.png
+373: Web_misc.Gadget__embed_mxml_______assets_gadget_tip5_b5_png_1942092325.png
+376: Page.CharList_star2Cls.png
+377: Game.World_cmdfail_b5Cls.png
+378: Game.World_pLabelT0P1H.png
+382: Game.World_cmdmenu_b5ClsH.png
+383: Web_misc.Gadget__embed_mxml_______assets_gadget_tip4_en_png_259937115.png
+387: Web_misc.TroopGadget_cmdtroop_menu3Cls.png
+389: Web_misc.TroopGadget_cmdtroop_menu2Cls.png
+391: Game.World_pLabelT0P2H.png
+393: Web_misc.StoryLangTable__embed_mxml_______assets_flag_in_png_1667284920.png
+395: Web_misc.StoryLangTable__embed_mxml_______assets_flag_id_png_2137706388.png
+401: Game.World_cmdcomeCls.png
+402: Page.CharList_unavCls.png
+403: Game.World_pLabelT2P3H.png
+406: Game.World_pLabelT2P3.png
+407: Game.World_pLabelT4P3H.png
+409: Game.World_pLabelT2P1.png
+410: Game.World_pLabelT2P2.png
+412: Game.World_pLabelT3P2.png
+413: Game.World_pLabelT3P3.png
+414: Game.World_pLabelT3P1.png
+417: Game.World_clear3Cls.png
+419: Game.World_pLabelT4P2H.png
+422: Game.ObjH_barsH.png
+423: Web_misc.StoryLangTable__embed_mxml_______assets_flag_de_png_1332957112.png
+424: Game.World_pLabelT4P1H.png
+427: Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_png_85957797.png
+428: Console_banC3.png
+429: Console_banC2.png
+430: Console_banC1.png
+431: Console_banC0.png
+432: Web_misc.ChatGadget__embed_mxml_______assets_icon_chat_go_png_771074597.png
+434: Web_misc.AdPremiumGadget__embed_mxml_______assets_premium_ad_b5_png_1555134300.png
+435: Console_banC9.png
+436: Console_banC8.png
+437: Console_banC7.png
+438: Console_banC6.png
+439: Console_banC5.png
+440: Console_banC4.png
+446: Game.World_cmdmoveCls.png
+449: Web_misc.BannerGadget__embed_mxml_______assets_ingame_bottom_gametug_gif_1559378924.png
+450: Web_misc.ComboBoxM__embed_mxml_______assets_comboDownArrow_png_399127899.png
+451: Console_this_game_is_sponsored_byClass.png
+452: Game.World_clear4Cls.png
+455: Web_misc.StoryLangTable__embed_mxml_______assets_flag_fi_png_2137702196.png
+456: Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_ztage_b5_png_111156699.png
+457: Game.World_pLabelT2P1H.png
+458: Web_misc.StoryLangTable__embed_mxml_______assets_flag_it_png_1667809204.png
+459: Game.World_cmdgoleftCls.png
+461: Game.World_clear5Cls.png
+462: Web_misc.SelectCharPanel__embed_mxml_______assets_soldier_infantry_png_484797605.png
+464: Game.World_cmdgorightCls.png
+466: Game.World_pLabelT2P2H.png
+467: Web_misc.Gadget__embed_mxml_______assets_icon_res_high_png_238619301.png
+469: Web_misc.TroopGadget_cmdtroopCls.png
+
+===== AFTER STEP 3 (matched Type 'all') =====
+?
+1. List images
+2. Export image(s)
+3. Replace image
+0. Back
+2
+Which image(s) do you wish to export?
+
+===== AFTER STEP 4 (matched What do you wish to do) =====
+ or comma separated IDs: all
+Exporting: 97.png
+Exporting: 135 - Web_misc.TroopGadget_cmdtroop_blackCls.png
+Exporting: 137 - Web_misc.Gadget__embed_mxml_______assets_icon_music_png_2113015077.png
+Exporting: 139 - Web_misc.Gadget__embed_mxml_______assets_premium_star_gadget_gold_png_2044114260.png
+Exporting: 143 - Web_misc.AdPremiumGadget__embed_mxml_______assets_premium_ad_en_png_1127036856.png
+Exporting: 145 - Game.World_cmdfail_enCls.png
+Exporting: 146 - Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_lf2_png_1001227739.png
+Exporting: 147 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_hr_png_2137698226.png
+Exporting: 151 - Page.TitleScreen__embed_mxml_______assets_newVersionBig_png_805033307.png
+Exporting: 152 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_br_png_1259622154.png
+Exporting: 153 - Web_misc.BannerGadget__embed_mxml_______assets_ingame_bottom_phygame_gif_548813102.png
+Exporting: 155 - Game.World_pLabelT1P1H.png
+Exporting: 158 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip3_en_png_255737307.png
+Exporting: 164 - Page.BattleSettingMenu__embed_mxml_______assets_posT1_png_30825125.png
+Exporting: 169 - Console__embed_css____assets_datagridadjust_png_509114487.png
+Exporting: 173 - Page.MemberRegister__embed_mxml_______assets_title_small_png_778843483.png
+Exporting: 176 - Web_misc.TroopGadget_cmdtroop_menu1Cls.png
+Exporting: 177 - Game.World_pLabelT3P1H.png
+Exporting: 183 - Web_misc.Gadget__embed_mxml_______assets_icon_help_png_382356315.png
+Exporting: 184 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip7_b5_png_205151579.png
+Exporting: 186 - Web_misc.Gadget__embed_mxml_______assets_premium_star_gadget_dim_png_1368755214.png
+Exporting: 188 - Web_misc.Gadget__embed_mxml_______assets_icon_kb_png_920871589.png
+Exporting: 189 - Game.World_cmdmenu_enClsH.png
+Exporting: 190 - Game.World_pLabelT4P3.png
+Exporting: 192 - Web_misc.Gadget__embed_mxml_______assets_icon_sound_png_1925275813.png
+Exporting: 193 - Game.World_pLabelT4P2.png
+Exporting: 194 - Game.World_pLabelT4P1.png
+Exporting: 196 - Game.World_pLabelT3P3H.png
+Exporting: 199 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_tr_png_1888813238.png
+Exporting: 202 - Game.World_pLabelT3P2H.png
+Exporting: 204 - Web_misc.TroopGadget_cmdtroop_use_up_blackCls.png
+Exporting: 206 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_il_png_1667940276.png
+Exporting: 207 - Web_misc.AdPremiumGadget__embed_mxml_______assets_premium_close_png_341231830.png
+Exporting: 208 - Web_misc.TroopGadget_cmdtroop_use_upCls.png
+Exporting: 209 - Game.World_goGoGo_RightCls.png
+Exporting: 210 - Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_lf2_b5_png_1917921957.png
+Exporting: 211 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip6_en_png_1879433509.png
+Exporting: 213 - Page.CharMenu__embed_mxml_______assets_char_menu_tip_png_1539380517.png
+Exporting: 216 - Page.BattleSettingMenu__embed_mxml_______assets_icon_zoom_png_515525979.png
+Exporting: 217 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip1_png_1347658021.png
+Exporting: 221 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_th_png_1889489070.png
+Exporting: 222 - Game.World_cmdmenu_enCls.png
+Exporting: 227 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_pl_png_2070591570.png
+Exporting: 231 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip4_b5_png_1879416997.png
+Exporting: 232 - Web_misc.BannerGadget__embed_mxml_______assets_ingame_bottom_ffwc_gif_664683802.png
+Exporting: 238 - Web_misc.TroopGadget_cmdtroop_refillCls.png
+Exporting: 239 - Console_banC39.png
+Exporting: 240 - Web_misc.Gadget__embed_mxml_______assets_icon_quit_png_922356571.png
+Exporting: 241 - Console_banC37.png
+Exporting: 242 - Console_banC38.png
+Exporting: 243 - Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_b5_png_501179867.png
+Exporting: 244 - Page.TitleScreen__embed_mxml_______assets_icon_roommate_png_1387862181.png
+Exporting: 245 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip5_en_png_1891977893.png
+Exporting: 246 - Console_banC42.png
+Exporting: 247 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_zb_png_76369990.png
+Exporting: 248 - Console_banC41.png
+Exporting: 249 - Console_banC40.png
+Exporting: 251 - Console_banC27.png
+Exporting: 252 - Console_banC26.png
+Exporting: 253 - Console_banC29.png
+Exporting: 254 - Console_banC28.png
+Exporting: 255 - Web_misc.Gadget__embed_mxml_______assets_icon_res_low_png_705281061.png
+Exporting: 256 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_b5_png_1131106196.png
+Exporting: 257 - Game.World_pLabelT1P3H.png
+Exporting: 258 - Game.World_cmdstayCls.png
+Exporting: 259 - Web_misc.ChatGadget__embed_mxml_______assets_icon_chat_png_491424603.png
+Exporting: 260 - Console_banC30.png
+Exporting: 261 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_my_png_1868853170.png
+Exporting: 262 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_en_png_1130954680.png
+Exporting: 263 - Console_banC31.png
+Exporting: 264 - Console_banC32.png
+Exporting: 265 - Console_banC33.png
+Exporting: 266 - Console_banC34.png
+Exporting: 267 - Console_banC35.png
+Exporting: 268 - Console_banC36.png
+Exporting: 269 - Page.CharMenu__embed_mxml_______assets_char_menu_tip2_png_1879723173.png
+Exporting: 270 - Console_banC18.png
+Exporting: 271 - Console_banC17.png
+Exporting: 272 - Console_banC16.png
+Exporting: 273 - Console_banC15.png
+Exporting: 276 - Console_banC19.png
+Exporting: 281 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip3_b5_png_255505755.png
+Exporting: 282 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_select_png_1917529902.png
+Exporting: 283 - Game.World_pLabelT1P2H.png
+Exporting: 284 - Console_banC20.png
+Exporting: 285 - Console_banC21.png
+Exporting: 286 - Console_skip_this_adClass.png
+Exporting: 287 - Page.CharList_starCls.png
+Exporting: 288 - Console_banC24.png
+Exporting: 289 - Console_banC25.png
+Exporting: 291 - Console_banC22.png
+Exporting: 292 - Console_banC23.png
+Exporting: 298 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_es_png_1131072586.png
+Exporting: 300 - Console_banC11.png
+Exporting: 301 - Console_banC12.png
+Exporting: 302 - Console_banC13.png
+Exporting: 303 - Console_banC14.png
+Exporting: 304 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip7_en_png_204883675.png
+Exporting: 306 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_fr_png_2138263090.png
+Exporting: 307 - Console_banC10.png
+Exporting: 309 - Game.World_goGoGo_LeftCls.png
+Exporting: 312 - Page.CharMenu__embed_mxml____assets_infantry_tips_png_309974954.png
+Exporting: 313 - Web_misc.TroopGadget_cmdtroop_refill0Cls.png
+Exporting: 317 - Game.World_cmdmenu_b5Cls.png
+Exporting: 321 - Web_misc.SelectCharPanel__embed_mxml_______assets_soldier_archer_png_236321829.png
+Exporting: 322 - Page.StoryMenu__embed_mxml_______assets_lock_png_2145138853.png
+Exporting: 324 - Game.World_pLabelT1P2.png
+Exporting: 325 - Game.World_pLabelT1P3.png
+Exporting: 327 - Game.World_pLabelT1P1.png
+Exporting: 328 - Game.World_pLabelT0P1.png
+Exporting: 329 - Game.World_pLabelT0P2.png
+Exporting: 333 - Game.World_pLabelT0P3.png
+Exporting: 334 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_lt_png_1802162106.png
+Exporting: 342 - Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_ztage_png_876441563.png
+Exporting: 344 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip6_b5_png_1937931301.png
+Exporting: 345 - Game.ObjH_bars.png
+Exporting: 352 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip2_png_1350296101.png
+Exporting: 353 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_cz_png_1332260444.png
+Exporting: 354 - Game.World_clear1Cls.png
+Exporting: 356 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_hu_png_2137702328.png
+Exporting: 357 - Game.World_clear2Cls.png
+Exporting: 359 - Game.World_pLabelT0P3H.png
+Exporting: 361 - Page.TitleScreen__embed_mxml_______assets_title_screen_gif_840300709.png
+Exporting: 365 - Console_ffwcAdClass.png
+Exporting: 367 - Web_misc.SelectCharPanel__embed_mxml_______assets_soldier_cavalry_png_662551387.png
+Exporting: 370 - Web_misc.Gadget__embed_mxml_______assets_icon_forum_png_37222107.png
+Exporting: 373 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip5_b5_png_1942092325.png
+Exporting: 376 - Page.CharList_star2Cls.png
+Exporting: 377 - Game.World_cmdfail_b5Cls.png
+Exporting: 378 - Game.World_pLabelT0P1H.png
+Exporting: 382 - Game.World_cmdmenu_b5ClsH.png
+Exporting: 383 - Web_misc.Gadget__embed_mxml_______assets_gadget_tip4_en_png_259937115.png
+Exporting: 387 - Web_misc.TroopGadget_cmdtroop_menu3Cls.png
+Exporting: 389 - Web_misc.TroopGadget_cmdtroop_menu2Cls.png
+Exporting: 391 - Game.World_pLabelT0P2H.png
+Exporting: 393 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_in_png_1667284920.png
+Exporting: 395 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_id_png_2137706388.png
+Exporting: 401 - Game.World_cmdcomeCls.png
+Exporting: 402 - Page.CharList_unavCls.png
+Exporting: 403 - Game.World_pLabelT2P3H.png
+Exporting: 406 - Game.World_pLabelT2P3.png
+Exporting: 407 - Game.World_pLabelT4P3H.png
+Exporting: 409 - Game.World_pLabelT2P1.png
+Exporting: 410 - Game.World_pLabelT2P2.png
+Exporting: 412 - Game.World_pLabelT3P2.png
+Exporting: 413 - Game.World_pLabelT3P3.png
+Exporting: 414 - Game.World_pLabelT3P1.png
+Exporting: 417 - Game.World_clear3Cls.png
+Exporting: 419 - Game.World_pLabelT4P2H.png
+Exporting: 422 - Game.ObjH_barsH.png
+Exporting: 423 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_de_png_1332957112.png
+Exporting: 424 - Game.World_pLabelT4P1H.png
+Exporting: 427 - Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_png_85957797.png
+Exporting: 428 - Console_banC3.png
+Exporting: 429 - Console_banC2.png
+Exporting: 430 - Console_banC1.png
+Exporting: 431 - Console_banC0.png
+Exporting: 432 - Web_misc.ChatGadget__embed_mxml_______assets_icon_chat_go_png_771074597.png
+Exporting: 434 - Web_misc.AdPremiumGadget__embed_mxml_______assets_premium_ad_b5_png_1555134300.png
+Exporting: 435 - Console_banC9.png
+Exporting: 436 - Console_banC8.png
+Exporting: 437 - Console_banC7.png
+Exporting: 438 - Console_banC6.png
+Exporting: 439 - Console_banC5.png
+Exporting: 440 - Console_banC4.png
+Exporting: 446 - Game.World_cmdmoveCls.png
+Exporting: 449 - Web_misc.BannerGadget__embed_mxml_______assets_ingame_bottom_gametug_gif_1559378924.png
+Exporting: 450 - Web_misc.ComboBoxM__embed_mxml_______assets_comboDownArrow_png_399127899.png
+Exporting: 451 - Console_this_game_is_sponsored_byClass.png
+Exporting: 452 - Game.World_clear4Cls.png
+Exporting: 455 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_fi_png_2137702196.png
+Exporting: 456 - Web_misc.BannerGadget__embed_mxml_______assets_herofighter_in_game_banner_ztage_b5_png_111156699.png
+Exporting: 457 - Game.World_pLabelT2P1H.png
+Exporting: 458 - Web_misc.StoryLangTable__embed_mxml_______assets_flag_it_png_1667809204.png
+Exporting: 459 - Game.World_cmdgoleftCls.png
+Exporting: 461 - Game.World_clear5Cls.png
+Exporting: 462 - Web_misc.SelectCharPanel__embed_mxml_______assets_soldier_infantry_png_484797605.png
+Exporting: 464 - Game.World_cmdgorightCls.png
+Exporting: 466 - Game.World_pLabelT2P2H.png
+Exporting: 467 - Web_misc.Gadget__embed_mxml_______assets_icon_res_high_png_238619301.png
+Exporting: 469 - Web_misc.TroopGadget_cmdtroopCls.png
+
+===== AFTER STEP 5 (matched What do you wish to do) =====
+?
+1. List images
+2. Export image(s)
+3. Replace image
+0. Back
+0
+
+===== FINAL =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export EXE
+0. Exit
+0
+Good bye. o/
+
+EXITSTATUS: 0 signal: None

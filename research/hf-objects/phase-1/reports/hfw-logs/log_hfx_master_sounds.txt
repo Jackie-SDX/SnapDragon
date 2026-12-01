@@ -1,0 +1,336 @@
+
+===== HEADER =====
+]0;HF Workshop  _   _ _____  __        _____  ____  _  ______  _   _  ___  ____  
+ | | | |  ___| \ \      / / _ \|  _ \| |/ / ___|| | | |/ _ \|  _ \ 
+ | |_| | |_     \ \ /\ / / | | | |_) | ' /\___ \| |_| | | | | |_) |
+ |  _  |  _|     \ V  V /| |_| |  _ <| . \ ___) |  _  | |_| |  __/ 
+ |_| |_|_|        \_/\_/  \___/|_| \_\_|\_\____/|_| |_|\___/|_|    
+
+Hello there, hero!
+Which file do you wish to modify?
+
+
+===== AFTER STEP 0 (matched What do you wish to do) =====
+ /home/runner/work/_temp/opencode-agent-2596-1/research/hf-objects/phase-1/sources/hfx/HeroFighterX_FullVer-armv8.apk
+
+Hero Fighter X detected!
+
+
+===== AFTER STEP 1 (matched What do you wish to do) =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export APK
+0. Exit
+3
+
+===== AFTER STEP 2 (matched What do you wish to do) =====
+?
+1. List sounds
+2. Export sound(s)
+3. Replace sound
+0. Back
+1
+911: Data.G_Assets_mp3_000
+912: Data.G_Assets_mp3_001
+913: Data.G_Assets_mp3_002
+906: Data.G_Assets_mp3_003
+907: Data.G_Assets_mp3_004
+908: Data.G_Assets_mp3_005
+909: Data.G_Assets_mp3_006
+900: Data.G_Assets_mp3_007
+902: Data.G_Assets_mp3_008
+904: Data.G_Assets_mp3_009
+986: Data.G_Assets_mp3_010
+985: Data.G_Assets_mp3_011
+983: Data.G_Assets_mp3_012
+982: Data.G_Assets_mp3_013
+991: Data.G_Assets_mp3_014
+990: Data.G_Assets_mp3_015
+989: Data.G_Assets_mp3_016
+988: Data.G_Assets_mp3_017
+994: Data.G_Assets_mp3_018
+993: Data.G_Assets_mp3_019
+980: Data.G_Assets_mp3_020
+1003: Data.G_Assets_mp3_021
+1002: Data.G_Assets_mp3_022
+1005: Data.G_Assets_mp3_023
+1004: Data.G_Assets_mp3_024
+1009: Data.G_Assets_mp3_025
+1007: Data.G_Assets_mp3_026
+1012: Data.G_Assets_mp3_027
+1010: Data.G_Assets_mp3_028
+1013: Data.G_Assets_mp3_029
+1000: Data.G_Assets_mp3_030
+1001: Data.G_Assets_mp3_031
+948: Data.G_Assets_mp3_032
+946: Data.G_Assets_mp3_033
+944: Data.G_Assets_mp3_034
+942: Data.G_Assets_mp3_035
+941: Data.G_Assets_mp3_036
+940: Data.G_Assets_mp3_037
+939: Data.G_Assets_mp3_038
+938: Data.G_Assets_mp3_039
+937: Data.G_Assets_mp3_040
+934: Data.G_Assets_mp3_041
+935: Data.G_Assets_mp3_042
+973: Data.G_Assets_mp3_043
+972: Data.G_Assets_mp3_044
+975: Data.G_Assets_mp3_045
+974: Data.G_Assets_mp3_046
+969: Data.G_Assets_mp3_047
+968: Data.G_Assets_mp3_048
+970: Data.G_Assets_mp3_049
+961: Data.G_Assets_mp3_050
+962: Data.G_Assets_mp3_051
+963: Data.G_Assets_mp3_052
+964: Data.G_Assets_mp3_053
+1064: Data.G_Assets_mp3_054
+1065: Data.G_Assets_mp3_055
+1068: Data.G_Assets_mp3_056
+1069: Data.G_Assets_mp3_057
+1071: Data.G_Assets_mp3_058
+1072: Data.G_Assets_mp3_059
+1076: Data.G_Assets_mp3_060
+1080: Data.G_Assets_mp3_061
+1079: Data.G_Assets_mp3_062
+1083: Data.G_Assets_mp3_063
+1082: Data.G_Assets_mp3_064
+1100: Data.G_Assets_mp3_065
+1101: Data.G_Assets_mp3_066
+1096: Data.G_Assets_mp3_067
+1098: Data.G_Assets_mp3_068
+1102: Data.G_Assets_mp3_069
+1104: Data.G_Assets_mp3_070
+1103: Data.G_Assets_mp3_071
+1108: Data.G_Assets_mp3_072
+1107: Data.G_Assets_mp3_073
+1106: Data.G_Assets_mp3_074
+1105: Data.G_Assets_mp3_075
+1018: Data.G_Assets_mp3_076
+1019: Data.G_Assets_mp3_077
+1020: Data.G_Assets_mp3_078
+1022: Data.G_Assets_mp3_079
+1028: Data.G_Assets_mp3_080
+1032: Data.G_Assets_mp3_081
+1031: Data.G_Assets_mp3_082
+1025: Data.G_Assets_mp3_083
+1023: Data.G_Assets_mp3_084
+1027: Data.G_Assets_mp3_085
+1026: Data.G_Assets_mp3_086
+1043: Data.G_Assets_mp3_087
+1044: Data.G_Assets_mp3_088
+1042: Data.G_Assets_mp3_089
+1054: Data.G_Assets_mp3_090
+1053: Data.G_Assets_mp3_091
+1052: Data.G_Assets_mp3_092
+1051: Data.G_Assets_mp3_093
+1049: Data.G_Assets_mp3_094
+1048: Data.G_Assets_mp3_095
+1047: Data.G_Assets_mp3_096
+1045: Data.G_Assets_mp3_097
+1130: Data.G_Assets_mp3_098
+1129: Data.G_Assets_mp3_099
+896: Data.G_Assets_mp3_100
+897: Data.G_Assets_mp3_101
+899: Data.G_Assets_mp3_102
+901: Data.G_Assets_mp3_103
+903: Data.G_Assets_mp3_104
+905: Data.G_Assets_mp3_105
+840: Data.Global_bgm_01
+839: Data.Global_bgm_02
+842: Data.Global_bgm_03
+841: Data.Global_bgm_04
+845: Data.Global_bgm_05
+844: Data.Global_bgm_06
+847: Data.Global_bgm_07
+846: Data.Global_bgm_08
+848: Data.Global_bgm_09
+854: Data.Global_bgm_10
+855: Data.Global_bgm_11
+868: Data.Global_bgm_12
+866: Data.Global_bgm_13
+864: Data.Global_bgm_14
+863: Data.Global_bgm_15
+862: Data.Global_bgm_16
+860: Data.Global_bgm_17
+9: sfx_brick_burst
+8: sfx_bubble
+7: sfx_chicken_head
+6: sfx_click
+5: sfx_click2
+4: sfx_hire
+1: sfx_levelup
+3: sfx_loadgame
+2: sfx_resume
+
+===== AFTER STEP 3 (matched Type 'all') =====
+?
+1. List sounds
+2. Export sound(s)
+3. Replace sound
+0. Back
+2
+Which sound(s) do you wish to export?
+
+===== AFTER STEP 4 (matched What do you wish to do) =====
+ or comma separated IDs: all
+Exporting: 1 - sfx_levelup.mp3
+Exporting: 2 - sfx_resume.mp3
+Exporting: 3 - sfx_loadgame.mp3
+Exporting: 4 - sfx_hire.mp3
+Exporting: 5 - sfx_click2.mp3
+Exporting: 6 - sfx_click.mp3
+Exporting: 7 - sfx_chicken_head.mp3
+Exporting: 8 - sfx_bubble.mp3
+Exporting: 9 - sfx_brick_burst.mp3
+Exporting: 839 - Data.Global_bgm_02.mp3
+Exporting: 840 - Data.Global_bgm_01.mp3
+Exporting: 841 - Data.Global_bgm_04.mp3
+Exporting: 842 - Data.Global_bgm_03.mp3
+Exporting: 844 - Data.Global_bgm_06.mp3
+Exporting: 845 - Data.Global_bgm_05.mp3
+Exporting: 846 - Data.Global_bgm_08.mp3
+Exporting: 847 - Data.Global_bgm_07.mp3
+Exporting: 848 - Data.Global_bgm_09.mp3
+Exporting: 854 - Data.Global_bgm_10.mp3
+Exporting: 855 - Data.Global_bgm_11.mp3
+Exporting: 860 - Data.Global_bgm_17.mp3
+Exporting: 862 - Data.Global_bgm_16.mp3
+Exporting: 863 - Data.Global_bgm_15.mp3
+Exporting: 864 - Data.Global_bgm_14.mp3
+Exporting: 866 - Data.Global_bgm_13.mp3
+Exporting: 868 - Data.Global_bgm_12.mp3
+Exporting: 896 - Data.G_Assets_mp3_100.mp3
+Exporting: 897 - Data.G_Assets_mp3_101.mp3
+Exporting: 899 - Data.G_Assets_mp3_102.mp3
+Exporting: 900 - Data.G_Assets_mp3_007.mp3
+Exporting: 901 - Data.G_Assets_mp3_103.mp3
+Exporting: 902 - Data.G_Assets_mp3_008.mp3
+Exporting: 903 - Data.G_Assets_mp3_104.mp3
+Exporting: 904 - Data.G_Assets_mp3_009.mp3
+Exporting: 905 - Data.G_Assets_mp3_105.mp3
+Exporting: 906 - Data.G_Assets_mp3_003.mp3
+Exporting: 907 - Data.G_Assets_mp3_004.mp3
+Exporting: 908 - Data.G_Assets_mp3_005.mp3
+Exporting: 909 - Data.G_Assets_mp3_006.mp3
+Exporting: 911 - Data.G_Assets_mp3_000.mp3
+Exporting: 912 - Data.G_Assets_mp3_001.mp3
+Exporting: 913 - Data.G_Assets_mp3_002.mp3
+Exporting: 934 - Data.G_Assets_mp3_041.mp3
+Exporting: 935 - Data.G_Assets_mp3_042.mp3
+Exporting: 937 - Data.G_Assets_mp3_040.mp3
+Exporting: 938 - Data.G_Assets_mp3_039.mp3
+Exporting: 939 - Data.G_Assets_mp3_038.mp3
+Exporting: 940 - Data.G_Assets_mp3_037.mp3
+Exporting: 941 - Data.G_Assets_mp3_036.mp3
+Exporting: 942 - Data.G_Assets_mp3_035.mp3
+Exporting: 944 - Data.G_Assets_mp3_034.mp3
+Exporting: 946 - Data.G_Assets_mp3_033.mp3
+Exporting: 948 - Data.G_Assets_mp3_032.mp3
+Exporting: 961 - Data.G_Assets_mp3_050.mp3
+Exporting: 962 - Data.G_Assets_mp3_051.mp3
+Exporting: 963 - Data.G_Assets_mp3_052.mp3
+Exporting: 964 - Data.G_Assets_mp3_053.mp3
+Exporting: 968 - Data.G_Assets_mp3_048.mp3
+Exporting: 969 - Data.G_Assets_mp3_047.mp3
+Exporting: 970 - Data.G_Assets_mp3_049.mp3
+Exporting: 972 - Data.G_Assets_mp3_044.mp3
+Exporting: 973 - Data.G_Assets_mp3_043.mp3
+Exporting: 974 - Data.G_Assets_mp3_046.mp3
+Exporting: 975 - Data.G_Assets_mp3_045.mp3
+Exporting: 980 - Data.G_Assets_mp3_020.mp3
+Exporting: 982 - Data.G_Assets_mp3_013.mp3
+Exporting: 983 - Data.G_Assets_mp3_012.mp3
+Exporting: 985 - Data.G_Assets_mp3_011.mp3
+Exporting: 986 - Data.G_Assets_mp3_010.mp3
+Exporting: 988 - Data.G_Assets_mp3_017.mp3
+Exporting: 989 - Data.G_Assets_mp3_016.mp3
+Exporting: 990 - Data.G_Assets_mp3_015.mp3
+Exporting: 991 - Data.G_Assets_mp3_014.mp3
+Exporting: 993 - Data.G_Assets_mp3_019.mp3
+Exporting: 994 - Data.G_Assets_mp3_018.mp3
+Exporting: 1000 - Data.G_Assets_mp3_030.mp3
+Exporting: 1001 - Data.G_Assets_mp3_031.mp3
+Exporting: 1002 - Data.G_Assets_mp3_022.mp3
+Exporting: 1003 - Data.G_Assets_mp3_021.mp3
+Exporting: 1004 - Data.G_Assets_mp3_024.mp3
+Exporting: 1005 - Data.G_Assets_mp3_023.mp3
+Exporting: 1007 - Data.G_Assets_mp3_026.mp3
+Exporting: 1009 - Data.G_Assets_mp3_025.mp3
+Exporting: 1010 - Data.G_Assets_mp3_028.mp3
+Exporting: 1012 - Data.G_Assets_mp3_027.mp3
+Exporting: 1013 - Data.G_Assets_mp3_029.mp3
+Exporting: 1018 - Data.G_Assets_mp3_076.mp3
+Exporting: 1019 - Data.G_Assets_mp3_077.mp3
+Exporting: 1020 - Data.G_Assets_mp3_078.mp3
+Exporting: 1022 - Data.G_Assets_mp3_079.mp3
+Exporting: 1023 - Data.G_Assets_mp3_084.mp3
+Exporting: 1025 - Data.G_Assets_mp3_083.mp3
+Exporting: 1026 - Data.G_Assets_mp3_086.mp3
+Exporting: 1027 - Data.G_Assets_mp3_085.mp3
+Exporting: 1028 - Data.G_Assets_mp3_080.mp3
+Exporting: 1031 - Data.G_Assets_mp3_082.mp3
+Exporting: 1032 - Data.G_Assets_mp3_081.mp3
+Exporting: 1042 - Data.G_Assets_mp3_089.mp3
+Exporting: 1043 - Data.G_Assets_mp3_087.mp3
+Exporting: 1044 - Data.G_Assets_mp3_088.mp3
+Exporting: 1045 - Data.G_Assets_mp3_097.mp3
+Exporting: 1047 - Data.G_Assets_mp3_096.mp3
+Exporting: 1048 - Data.G_Assets_mp3_095.mp3
+Exporting: 1049 - Data.G_Assets_mp3_094.mp3
+Exporting: 1051 - Data.G_Assets_mp3_093.mp3
+Exporting: 1052 - Data.G_Assets_mp3_092.mp3
+Exporting: 1053 - Data.G_Assets_mp3_091.mp3
+Exporting: 1054 - Data.G_Assets_mp3_090.mp3
+Exporting: 1064 - Data.G_Assets_mp3_054.mp3
+Exporting: 1065 - Data.G_Assets_mp3_055.mp3
+Exporting: 1068 - Data.G_Assets_mp3_056.mp3
+Exporting: 1069 - Data.G_Assets_mp3_057.mp3
+Exporting: 1071 - Data.G_Assets_mp3_058.mp3
+Exporting: 1072 - Data.G_Assets_mp3_059.mp3
+Exporting: 1076 - Data.G_Assets_mp3_060.mp3
+Exporting: 1079 - Data.G_Assets_mp3_062.mp3
+Exporting: 1080 - Data.G_Assets_mp3_061.mp3
+Exporting: 1082 - Data.G_Assets_mp3_064.mp3
+Exporting: 1083 - Data.G_Assets_mp3_063.mp3
+Exporting: 1096 - Data.G_Assets_mp3_067.mp3
+Exporting: 1098 - Data.G_Assets_mp3_068.mp3
+Exporting: 1100 - Data.G_Assets_mp3_065.mp3
+Exporting: 1101 - Data.G_Assets_mp3_066.mp3
+Exporting: 1102 - Data.G_Assets_mp3_069.mp3
+Exporting: 1103 - Data.G_Assets_mp3_071.mp3
+Exporting: 1104 - Data.G_Assets_mp3_070.mp3
+Exporting: 1105 - Data.G_Assets_mp3_075.mp3
+Exporting: 1106 - Data.G_Assets_mp3_074.mp3
+Exporting: 1107 - Data.G_Assets_mp3_073.mp3
+Exporting: 1108 - Data.G_Assets_mp3_072.mp3
+Exporting: 1129 - Data.G_Assets_mp3_099.mp3
+Exporting: 1130 - Data.G_Assets_mp3_098.mp3
+
+===== AFTER STEP 5 (matched What do you wish to do) =====
+?
+1. List sounds
+2. Export sound(s)
+3. Replace sound
+0. Back
+0
+
+===== FINAL =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export APK
+0. Exit
+0
+Good bye. o/
+
+EXITSTATUS: 0 signal: None

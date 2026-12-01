@@ -1,0 +1,380 @@
+
+===== HEADER =====
+]0;HF Workshop  _   _ _____  __        _____  ____  _  ______  _   _  ___  ____  
+ | | | |  ___| \ \      / / _ \|  _ \| |/ / ___|| | | |/ _ \|  _ \ 
+ | |_| | |_     \ \ /\ / / | | | |_) | ' /\___ \| |_| | | | | |_) |
+ |  _  |  _|     \ V  V /| |_| |  _ <| . \ ___) |  _  | |_| |  __/ 
+ |_| |_|_|        \_/\_/  \___/|_| \_\_|\_\____/|_| |_|\___/|_|    
+
+Hello there, hero!
+Which file do you wish to modify?
+
+
+===== AFTER STEP 0 (matched What do you wish to do) =====
+ /home/runner/work/_temp/opencode-agent-2596-1/research/hf-objects/phase-1/sources/hfx/HeroFighterX_FullVer-armv8.apk
+
+Hero Fighter X detected!
+
+
+===== AFTER STEP 1 (matched What do you wish to do) =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export APK
+0. Exit
+4
+
+===== AFTER STEP 2 (matched What do you wish to do) =====
+?
+1. List images
+2. Export image(s)
+3. Replace image
+0. Back
+1
+44: cover_back
+609: 
+564: 
+567: 
+570: 
+573: 
+576: 
+579: 
+582: 
+585: 
+588: 
+591: 
+594: 
+597: 
+600: 
+603: 
+606: 
+561: 
+612: 
+615: 
+618: 
+621: 
+624: 
+627: 
+630: 
+633: 
+636: 
+639: 
+642: 
+645: 
+648: 
+651: 
+280: 
+669: 
+666: 
+663: 
+660: 
+657: 
+654: 
+257: 
+261: 
+264: 
+267: 
+270: 
+274: 
+277: 
+283: 
+286: 
+289: 
+292: 
+295: 
+298: 
+301: 
+304: 
+307: 
+310: 
+313: 
+316: 
+319: 
+556: 
+1137: Data.G_Assets__ava_azrael
+960: Data.G_Assets__ava_azrael__3
+1034: Data.G_Assets__ava_drew
+996: Data.G_Assets__ava_drew__3
+943: Data.G_Assets__ava_eason
+1062: Data.G_Assets__ava_eason0
+885: Data.G_Assets__ava_eason0__3
+1126: Data.G_Assets__ava_eason__3
+1066: Data.G_Assets__ava_giggs
+898: Data.G_Assets__ava_giggs__3
+945: Data.G_Assets__ava_gordon
+923: Data.G_Assets__ava_gordon__3
+910: Data.G_Assets__ava_heater
+1139: Data.G_Assets__ava_heater__3
+1058: Data.G_Assets__ava_horse__1
+922: Data.G_Assets__ava_horse_monster__1
+1088: Data.G_Assets__ava_horse_triceratops__1
+926: Data.G_Assets__ava_iczzy
+1119: Data.G_Assets__ava_iczzy__3
+1097: Data.G_Assets__ava_jason
+1128: Data.G_Assets__ava_jason__3
+933: Data.G_Assets__ava_jenny
+992: Data.G_Assets__ava_jenny__3
+1070: Data.G_Assets__ava_legge
+936: Data.G_Assets__ava_legge__3
+894: Data.G_Assets__ava_leo
+1110: Data.G_Assets__ava_leo__3
+927: Data.G_Assets__ava_livermore
+925: Data.G_Assets__ava_livermore__0
+920: Data.G_Assets__ava_livermore__3
+919: Data.G_Assets__ava_livermore__4
+976: Data.G_Assets__ava_lucas
+984: Data.G_Assets__ava_lucas__3
+965: Data.G_Assets__ava_raye
+889: Data.G_Assets__ava_raye__3
+971: Data.G_Assets__ava_saws
+1118: Data.G_Assets__ava_saws__3
+1046: Data.G_Assets__ava_shawn
+1132: Data.G_Assets__ava_shawn__3
+959: Data.G_Assets__ava_sinan
+1017: Data.G_Assets__ava_sinan__3
+1061: Data.G_Assets__ava_taylor
+1039: Data.G_Assets__ava_taylor__3
+893: Data.G_Assets__ava_titto
+1055: Data.G_Assets__ava_titto__3
+1122: Data.G_Assets__ava_vivian
+891: Data.G_Assets__ava_vivian__3
+1131: Data.G_Assets__ava_yaga
+1093: Data.G_Assets__ava_yaga__3
+1006: Data.G_Assets__ava_z_archer01__0
+1011: Data.G_Assets__ava_z_archer01__1
+967: Data.G_Assets__ava_z_axeman__0
+966: Data.G_Assets__ava_z_axeman__1
+949: Data.G_Assets__ava_z_bandit01__0
+947: Data.G_Assets__ava_z_bandit01__1
+1113: Data.G_Assets__ava_z_cavalry01__0
+1115: Data.G_Assets__ava_z_cavalry01__1
+950: Data.G_Assets__ava_z_dagger01__0
+951: Data.G_Assets__ava_z_dagger01__1
+1116: Data.G_Assets__ava_z_iceman__0
+1114: Data.G_Assets__ava_z_iceman__1
+1121: Data.G_Assets__ava_z_infantry01__0
+1123: Data.G_Assets__ava_z_infantry01__1
+1133: Data.G_Assets__ava_z_sickle01__0
+1134: Data.G_Assets__ava_z_sickle01__1
+978: Data.G_Assets__ava_z_skull__0
+979: Data.G_Assets__ava_z_skull__1
+921: Data.G_Assets__ava_z_sorcerer01__0
+918: Data.G_Assets__ava_z_sorcerer01__1
+886: Data.G_Assets__ava_z_swordsman01__0
+887: Data.G_Assets__ava_z_swordsman01__1
+1075: Data.G_Assets__ava_z_villager01__0
+1078: Data.G_Assets__ava_z_villager01__1
+997: Data.G_Assets__ava_z_woman01__0
+998: Data.G_Assets__ava_z_woman01__1
+1033: Data.G_Assets__ava_z_wrestler__0
+1024: Data.G_Assets__ava_z_wrestler__1
+1094: Data.G_Assets_clear1Cls
+987: Data.G_Assets_clear2Cls
+1135: Data.G_Assets_clear3Cls
+1085: Data.G_Assets_clear4Cls
+892: Data.G_Assets_clear5Cls
+917: Data.G_Assets_goGoGo_LeftCls
+953: Data.G_Assets_goGoGo_RightCls
+1141: Game.ObjH_bars
+1140: Game.ObjH_barsH
+50: buy_buttons
+49: buy_buttons_white
+48: control_drag
+47: control_enlarge
+46: control_reduce
+34: finger
+33: infinity_sign
+30: video_button
+
+===== AFTER STEP 3 (matched Type 'all') =====
+?
+1. List images
+2. Export image(s)
+3. Replace image
+0. Back
+2
+Which image(s) do you wish to export?
+
+===== AFTER STEP 4 (matched What do you wish to do) =====
+ or comma separated IDs: all
+Exporting: 44 - cover_back.png
+Exporting: 30 - video_button.png
+Exporting: 33 - infinity_sign.png
+Exporting: 34 - finger.png
+Exporting: 46 - control_reduce.png
+Exporting: 47 - control_enlarge.png
+Exporting: 48 - control_drag.png
+Exporting: 49 - buy_buttons_white.png
+Exporting: 50 - buy_buttons.png
+Exporting: 257.png
+Exporting: 261.png
+Exporting: 264.png
+Exporting: 267.png
+Exporting: 270.png
+Exporting: 274.png
+Exporting: 277.png
+Exporting: 280.png
+Exporting: 283.png
+Exporting: 286.png
+Exporting: 289.png
+Exporting: 292.png
+Exporting: 295.png
+Exporting: 298.png
+Exporting: 301.png
+Exporting: 304.png
+Exporting: 307.png
+Exporting: 310.png
+Exporting: 313.png
+Exporting: 316.png
+Exporting: 319.png
+Exporting: 556.png
+Exporting: 561.png
+Exporting: 564.png
+Exporting: 567.png
+Exporting: 570.png
+Exporting: 573.png
+Exporting: 576.png
+Exporting: 579.png
+Exporting: 582.png
+Exporting: 585.png
+Exporting: 588.png
+Exporting: 591.png
+Exporting: 594.png
+Exporting: 597.png
+Exporting: 600.png
+Exporting: 603.png
+Exporting: 606.png
+Exporting: 609.png
+Exporting: 612.png
+Exporting: 615.png
+Exporting: 618.png
+Exporting: 621.png
+Exporting: 624.png
+Exporting: 627.png
+Exporting: 630.png
+Exporting: 633.png
+Exporting: 636.png
+Exporting: 639.png
+Exporting: 642.png
+Exporting: 645.png
+Exporting: 648.png
+Exporting: 651.png
+Exporting: 654.png
+Exporting: 657.png
+Exporting: 660.png
+Exporting: 663.png
+Exporting: 666.png
+Exporting: 669.png
+Exporting: 885 - Data.G_Assets__ava_eason0__3.png
+Exporting: 886 - Data.G_Assets__ava_z_swordsman01__0.png
+Exporting: 887 - Data.G_Assets__ava_z_swordsman01__1.png
+Exporting: 889 - Data.G_Assets__ava_raye__3.png
+Exporting: 891 - Data.G_Assets__ava_vivian__3.png
+Exporting: 892 - Data.G_Assets_clear5Cls.png
+Exporting: 893 - Data.G_Assets__ava_titto.png
+Exporting: 894 - Data.G_Assets__ava_leo.png
+Exporting: 898 - Data.G_Assets__ava_giggs__3.png
+Exporting: 910 - Data.G_Assets__ava_heater.png
+Exporting: 917 - Data.G_Assets_goGoGo_LeftCls.png
+Exporting: 918 - Data.G_Assets__ava_z_sorcerer01__1.png
+Exporting: 919 - Data.G_Assets__ava_livermore__4.png
+Exporting: 920 - Data.G_Assets__ava_livermore__3.png
+Exporting: 921 - Data.G_Assets__ava_z_sorcerer01__0.png
+Exporting: 922 - Data.G_Assets__ava_horse_monster__1.png
+Exporting: 923 - Data.G_Assets__ava_gordon__3.png
+Exporting: 925 - Data.G_Assets__ava_livermore__0.png
+Exporting: 926 - Data.G_Assets__ava_iczzy.png
+Exporting: 927 - Data.G_Assets__ava_livermore.png
+Exporting: 933 - Data.G_Assets__ava_jenny.png
+Exporting: 936 - Data.G_Assets__ava_legge__3.png
+Exporting: 943 - Data.G_Assets__ava_eason.png
+Exporting: 945 - Data.G_Assets__ava_gordon.png
+Exporting: 947 - Data.G_Assets__ava_z_bandit01__1.png
+Exporting: 949 - Data.G_Assets__ava_z_bandit01__0.png
+Exporting: 950 - Data.G_Assets__ava_z_dagger01__0.png
+Exporting: 951 - Data.G_Assets__ava_z_dagger01__1.png
+Exporting: 953 - Data.G_Assets_goGoGo_RightCls.png
+Exporting: 959 - Data.G_Assets__ava_sinan.png
+Exporting: 960 - Data.G_Assets__ava_azrael__3.png
+Exporting: 965 - Data.G_Assets__ava_raye.png
+Exporting: 966 - Data.G_Assets__ava_z_axeman__1.png
+Exporting: 967 - Data.G_Assets__ava_z_axeman__0.png
+Exporting: 971 - Data.G_Assets__ava_saws.png
+Exporting: 976 - Data.G_Assets__ava_lucas.png
+Exporting: 978 - Data.G_Assets__ava_z_skull__0.png
+Exporting: 979 - Data.G_Assets__ava_z_skull__1.png
+Exporting: 984 - Data.G_Assets__ava_lucas__3.png
+Exporting: 987 - Data.G_Assets_clear2Cls.png
+Exporting: 992 - Data.G_Assets__ava_jenny__3.png
+Exporting: 996 - Data.G_Assets__ava_drew__3.png
+Exporting: 997 - Data.G_Assets__ava_z_woman01__0.png
+Exporting: 998 - Data.G_Assets__ava_z_woman01__1.png
+Exporting: 1006 - Data.G_Assets__ava_z_archer01__0.png
+Exporting: 1011 - Data.G_Assets__ava_z_archer01__1.png
+Exporting: 1017 - Data.G_Assets__ava_sinan__3.png
+Exporting: 1024 - Data.G_Assets__ava_z_wrestler__1.png
+Exporting: 1033 - Data.G_Assets__ava_z_wrestler__0.png
+Exporting: 1034 - Data.G_Assets__ava_drew.png
+Exporting: 1039 - Data.G_Assets__ava_taylor__3.png
+Exporting: 1046 - Data.G_Assets__ava_shawn.png
+Exporting: 1055 - Data.G_Assets__ava_titto__3.png
+Exporting: 1058 - Data.G_Assets__ava_horse__1.png
+Exporting: 1061 - Data.G_Assets__ava_taylor.png
+Exporting: 1062 - Data.G_Assets__ava_eason0.png
+Exporting: 1066 - Data.G_Assets__ava_giggs.png
+Exporting: 1070 - Data.G_Assets__ava_legge.png
+Exporting: 1075 - Data.G_Assets__ava_z_villager01__0.png
+Exporting: 1078 - Data.G_Assets__ava_z_villager01__1.png
+Exporting: 1085 - Data.G_Assets_clear4Cls.png
+Exporting: 1088 - Data.G_Assets__ava_horse_triceratops__1.png
+Exporting: 1093 - Data.G_Assets__ava_yaga__3.png
+Exporting: 1094 - Data.G_Assets_clear1Cls.png
+Exporting: 1097 - Data.G_Assets__ava_jason.png
+Exporting: 1110 - Data.G_Assets__ava_leo__3.png
+Exporting: 1113 - Data.G_Assets__ava_z_cavalry01__0.png
+Exporting: 1114 - Data.G_Assets__ava_z_iceman__1.png
+Exporting: 1115 - Data.G_Assets__ava_z_cavalry01__1.png
+Exporting: 1116 - Data.G_Assets__ava_z_iceman__0.png
+Exporting: 1118 - Data.G_Assets__ava_saws__3.png
+Exporting: 1119 - Data.G_Assets__ava_iczzy__3.png
+Exporting: 1121 - Data.G_Assets__ava_z_infantry01__0.png
+Exporting: 1122 - Data.G_Assets__ava_vivian.png
+Exporting: 1123 - Data.G_Assets__ava_z_infantry01__1.png
+Exporting: 1126 - Data.G_Assets__ava_eason__3.png
+Exporting: 1128 - Data.G_Assets__ava_jason__3.png
+Exporting: 1131 - Data.G_Assets__ava_yaga.png
+Exporting: 1132 - Data.G_Assets__ava_shawn__3.png
+Exporting: 1133 - Data.G_Assets__ava_z_sickle01__0.png
+Exporting: 1134 - Data.G_Assets__ava_z_sickle01__1.png
+Exporting: 1135 - Data.G_Assets_clear3Cls.png
+Exporting: 1137 - Data.G_Assets__ava_azrael.png
+Exporting: 1139 - Data.G_Assets__ava_heater__3.png
+Exporting: 1140 - Game.ObjH_barsH.png
+Exporting: 1141 - Game.ObjH_bars.png
+
+===== AFTER STEP 5 (matched What do you wish to do) =====
+?
+1. List images
+2. Export image(s)
+3. Replace image
+0. Back
+0
+
+===== FINAL =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export APK
+0. Exit
+0
+Good bye. o/
+
+EXITSTATUS: 0 signal: None

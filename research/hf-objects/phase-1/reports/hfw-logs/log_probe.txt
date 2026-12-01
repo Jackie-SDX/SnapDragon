@@ -1,0 +1,135 @@
+
+===== HEADER =====
+]0;HF Workshop  _   _ _____  __        _____  ____  _  ______  _   _  ___  ____  
+ | | | |  ___| \ \      / / _ \|  _ \| |/ / ___|| | | |/ _ \|  _ \ 
+ | |_| | |_     \ \ /\ / / | | | |_) | ' /\___ \| |_| | | | | |_) |
+ |  _  |  _|     \ V  V /| |_| |  _ <| . \ ___) |  _  | |_| |  __/ 
+ |_| |_|_|        \_/\_/  \___/|_| \_\_|\_\____/|_| |_|\___/|_|    
+
+Hello there, hero!
+Which file do you wish to modify?
+
+
+===== AFTER STEP 0 (matched What do you wish to do) =====
+ /home/runner/work/_temp/opencode-agent-2596-1/research/hf-objects/phase-1/sources/hf-pc/work-copy/HFv0.7+.exe
+
+===== AFTER STEP 1 (matched What do you wish to do) =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export EXE
+0. Exit
+5
+
+===== AFTER STEP 2 (matched What do you wish to do) =====
+?
+1. List data files
+2. Export data file(s)
+3. Replace data file
+0. Back
+1
+390: Data.Global_animalLmi
+150: Data.Global_bg0Bgi
+347: Data.Global_bgLmi
+223: Data.Global_drewLmi
+229: Data.Global_drewSpt
+311: Data.Global_eason0Spt
+167: Data.Global_easonLmi
+318: Data.Global_easonSpt
+332: Data.Global_giggsLmi
+163: Data.Global_giggsSpt
+142: Data.Global_globalDat
+181: Data.Global_globalLmi
+363: Data.Global_globalSpt
+335: Data.Global_gordonLmi
+315: Data.Global_gordonSpt
+237: Data.Global_heaterLmi
+369: Data.Global_heaterSpt
+149: Data.Global_horseMonsterSpt
+203: Data.Global_horseSpt
+214: Data.Global_horseTriceratopsSpt
+180: Data.Global_iczzyLmi
+441: Data.Global_iczzySpt
+397: Data.Global_itemLmi
+185: Data.Global_itemSpt
+144: Data.Global_jasonLmi
+198: Data.Global_jasonSpt
+336: Data.Global_jennyLmi
+296: Data.Global_jennySpt
+341: Data.Global_kidsSpt
+425: Data.Global_leggeLmi
+330: Data.Global_leggeSpt
+294: Data.Global_leoLmi
+338: Data.Global_leoSpt
+415: Data.Global_livermoreLmi
+225: Data.Global_livermoreSpt
+297: Data.Global_lucas2Lmi
+140: Data.Global_lucas2Spt
+371: Data.Global_lucasLmi
+442: Data.Global_lucasSpt
+348: Data.Global_model0Lmi
+224: Data.Global_model0Spt
+396: Data.Global_rayeLmi
+316: Data.Global_rayeSpt
+141: Data.Global_sawsLmi
+156: Data.Global_sawsSpt
+421: Data.Global_shawnLmi
+295: Data.Global_shawnSpt
+220: Data.Global_sinanLmi
+136: Data.Global_sinanSpt
+465: Data.Global_taylorLmi
+197: Data.Global_taylorSpt
+280: Data.Global_tittoLmi
+277: Data.Global_tittoSpt
+290: Data.Global_vivianLmi
+233: Data.Global_vivianSpt
+448: Data.Global_yagaLmi
+201: Data.Global_yagaSpt
+380: Data.Global_z_archer01Spt
+326: Data.Global_z_axemanSpt
+314: Data.Global_z_bandit01Lmi
+250: Data.Global_z_bandit01Spt
+468: Data.Global_z_cavalry01Spt
+179: Data.Global_z_dagger01Spt
+444: Data.Global_z_icemanLmi
+230: Data.Global_z_icemanSpt
+205: Data.Global_z_infantry01Lmi
+340: Data.Global_z_infantry01Spt
+175: Data.Global_z_sickle01Spt
+195: Data.Global_z_skullLmi
+411: Data.Global_z_skullSpt
+433: Data.Global_z_sorcerer01Spt
+182: Data.Global_z_swordsman01Spt
+394: Data.Global_z_villager01Lmi
+385: Data.Global_z_villager01Spt
+445: Data.Global_z_woman01Lmi
+278: Data.Global_z_woman01Spt
+191: Data.Global_z_wrestlerLmi
+279: Data.Global_z_wrestlerSpt
+
+===== AFTER STEP 3 (matched What do you wish to do) =====
+?
+1. List data files
+2. Export data file(s)
+3. Replace data file
+0. Back
+0
+
+===== FINAL =====
+?
+1. Help
+2. Edit stages
+3. Edit sounds
+4. Edit images
+5. Edit data
+6. Export SWF
+7. Export EXE
+0. Exit
+0
+Good bye. o/
+
+EXITSTATUS: 0 signal: None
