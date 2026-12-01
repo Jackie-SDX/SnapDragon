@@ -383,7 +383,10 @@ def action_exists(spt: Dict[str, Any], agi: int, ati: int, ai: int) -> bool:
 
 # ---------------------------------------------------------------- source scan
 
-CLASS_RE = re.compile(r"^\s*(?:public\s+)?(?:final\s+)?(?:dynamic\s+)?class\s+(\w+)")
+CLASS_RE = re.compile(
+    r"^\s*(?:public\s+)?(?:final\s+)?(?:dynamic\s+)?class\s+(\w+)"
+    r"(?:\s+extends\s+([\w.]+))?(?:\s+implements\s+([\w.,\s]+))?"
+)
 PACKAGE_RE = re.compile(r"^\s*package\s+([\w.]*)")
 FUNC_RE = re.compile(
     r"^\s*(?:(?:public|private|protected|override|static|final|native)\s+)*"
@@ -399,6 +402,7 @@ def parse_source(path: Path) -> Dict[str, Any]:
     """Parse one decompiled ``.as`` file into class/method/field records."""
     package = ""
     class_name = None
+    superclass: Optional[str] = None
     methods: List[Dict[str, Any]] = []
     fields: List[Dict[str, Any]] = []
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -411,6 +415,7 @@ def parse_source(path: Path) -> Dict[str, Any]:
         cls_match = CLASS_RE.match(line)
         if cls_match and class_name is None:
             class_name = cls_match.group(1)
+            superclass = (cls_match.group(2) or "").strip() or None
             continue
         if class_name is None:
             continue
@@ -433,6 +438,7 @@ def parse_source(path: Path) -> Dict[str, Any]:
     return {
         "package": package,
         "class": class_name,
+        "superclass": superclass,
         "path": path,
         "relative": None,
         "methods": methods,

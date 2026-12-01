@@ -29,11 +29,7 @@ sys.path.insert(0, str(SCRIPTS))
 import hfdata  # noqa: E402
 
 PHASE2 = SCRIPTS.parent
-PHASE1 = PHASE2.parent / "phase-1"
 ANALYSIS = PHASE2 / "analysis"
-
-# Game/C.as — ObjI states that expose the ``atk_canBePicked`` box.
-GROUND_STATES = (0, 1)  # _ground, _drop
 
 
 # --------------------------------------------------------------------- helpers
@@ -413,7 +409,7 @@ def build_asset_index(root: Path) -> List[List[Any]]:
     rows: List[List[Any]] = []
     extracted = hfdata.extracted_dir(root)
     roots = [extracted / "hf-pc", extracted / "hfx"]
-    doc_dir = PHASE1 / "documentation"
+    doc_dir = root / "research" / "hf-objects" / "phase-1" / "documentation"
     if doc_dir.is_dir():
         roots.append(doc_dir)
 
