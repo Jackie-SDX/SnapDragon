@@ -282,12 +282,46 @@ def resolve_frame(
     return frames[index]
 
 
+def action_frame_sequence(
+    spt: Dict[str, Any], action: Optional[Dict[str, Any]], limit: int = 4096
+) -> List[Dict[str, Any]]:
+    """Frames belonging to an action.
+
+    ``ObjI.Run``/``ObjH.Run`` advance ``fi`` through the sprite-wide frame
+    table until a frame marked ``last`` is reached, so an action spans the
+    consecutive ``spt.frame`` entries starting at ``Action.frameIndex``.
+    """
+    start = action.get("frameIndex") if action else None
+    if start is None or int(start) < 0:
+        return []
+    frames = spt.get("frame") or []
+    index = int(start)
+    out: List[Dict[str, Any]] = []
+    while 0 <= index < len(frames) and len(out) < limit:
+        frame = frames[index]
+        if not isinstance(frame, dict):
+            break
+        out.append(frame)
+        if frame.get("last"):
+            break
+        index += 1
+    return out
+
+
 def action_frames(
     spt: Dict[str, Any], agi: int, ati: int, ai: int
 ) -> List[Dict[str, Any]]:
-    """All frames of the resolved action (the export stores one frame per slot)."""
-    frame = resolve_frame(spt, resolve_action(spt, agi, ati, ai))
-    return [frame] if isinstance(frame, dict) else []
+    return action_frame_sequence(spt, resolve_action(spt, agi, ati, ai))
+
+
+def frames_with_throw(frames: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Frames whose ``ite`` point carries a non-zero vy (a throw release)."""
+    out = []
+    for frame in frames:
+        point = frame.get("ite")
+        if isinstance(point, dict) and float(point.get("vy") or 0) != 0.0:
+            out.append(frame)
+    return out
 
 
 def action_exists(spt: Dict[str, Any], agi: int, ati: int, ai: int) -> bool:

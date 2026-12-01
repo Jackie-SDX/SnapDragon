@@ -80,12 +80,16 @@ class ArchiveTests(unittest.TestCase):
     def test_drew_can_hold_and_rotate(self):
         spts = hfdata.load_all_spts(DATA)
         drew = spts["drew"]
-        heavy = hfdata.action_group_by_agi(drew, hfdata.AGI_HEA)
-        self.assertIsNotNone(heavy)
-        picked = hfdata.action_at(heavy, hfdata.ATI_BASIC, hfdata.AI_PICKED_ITEM)
-        self.assertIsNotNone(picked)
-        rotate = hfdata.action_at(heavy, hfdata.ATI_ATTACK, hfdata.AI_ROTATE)
+        self.assertTrue(
+            hfdata.action_exists(drew, hfdata.AGI_HEA, hfdata.ATI_BASIC, hfdata.AI_PICKED_ITEM)
+        )
+        rotate = hfdata.resolve_action(drew, hfdata.AGI_HEA, hfdata.ATI_ATTACK, hfdata.AI_ROTATE)
         self.assertIsNotNone(rotate)
+        self.assertEqual(rotate.get("name"), "_CAT_ROTATE")
+        # The normal action group has no rotate attack for Drew.
+        self.assertFalse(
+            hfdata.action_exists(drew, hfdata.AGI_NOR, hfdata.ATI_ATTACK, hfdata.AI_ROTATE)
+        )
 
 
 class SourceScanTests(unittest.TestCase):
