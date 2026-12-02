@@ -241,3 +241,39 @@ confirmed at HEAD `7ceeb87` with Python 3.14.4. No implementation or test
 changes were required. One source-file cross-check remains skipped while
 the Phase 2 decompilation export is absent from the runner; the pinned
 roster assertion still covers the 20-name `charListOrder` contract.
+
+### 9.1 Follow-up: `Global.as` source cross-check completed (2026-12-02)
+
+The §9 skip was resolved without re-decompiling or broad retrieval.
+
+**Restore path (existing preserved input only)**
+
+| item | value |
+|---|---|
+| asset | Release `hf-objects-phase2-2026-12-02` → `hf-objects-phase2-payload.tar.gz` |
+| size | 1,068,597 B |
+| sha256 | `aace78a410d338be541a1e2661917eb7886102b22e982a09f8d42f8014fca0c9` (matches recorded digest) |
+| member | `hf-objects-phase2/decompiled/scripts/Data/Global.as` |
+| restored to | `phase-2/decompilation/exports/pc/scripts/Data/Global.as` (gitignored) |
+| Global.as sha256 | `461f9481d452578d8e8be3486d433e5b0fc4504eb1b7f8c9c81f5e47dd02e639` (274,642 B) |
+| source line | `Data/Global.as:69` — `charListOrder` = the pinned 20 names |
+
+No other payload members were needed; no FFDec re-run; `exports/` remains
+untracked (`phase-2/decompilation/.gitignore`).
+
+**Commands and exit codes (Python 3.14.4, HEAD `a8ffa1b`)**
+
+1. `python3 -m unittest discover -s research/hf-objects/phase-3/scripts/tests -v`
+   - Exit **0** — **Ran 21 tests in 0.005s — OK** (no skips)
+   - `SourceRosterTests.test_global_as_char_list_order_when_present` **ok**
+     (parsed live `Global.as`; matched the 20-name expected roster)
+2. `python3 research/hf-objects/phase-3/scripts/build_equivalence.py --check`
+   - Exit **0** — **CHECK OK**
+   - `roster_source=…/phase-2/decompilation/exports/pc/scripts/Data/Global.as`
+   - `roster_n=20`; `playable_classes=7`; `nonplayable_only_classes=5`;
+     reps `lucas,eason,gordon,raye,legge,drew,sinan`
+
+**Conclusion:** the previously skipped source cross-check now passes
+against the Phase 2 export; suite is 21/21 with zero skips. Repository
+tracked state unchanged (gitignored restore only). Still no gameplay,
+Phase 2 suite, refactor, or release/tag work in this batch.
