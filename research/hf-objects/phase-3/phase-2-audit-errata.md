@@ -56,7 +56,9 @@ above and refuting the Phase 2 prose. See `runtime-test-log.md` RT-1.
 
 **Masks and history** — Phase 2 correct, restated for completeness:
 
-- Masks `Game/C.as:16-44`: `_kU=1,_kD=2,_kL=4,_kR=8,_kA=16,_kJ=32,_kG=64,_kC=128`.
+- Masks `Game/C.as:16-46` — the `_key*` indices are `16-30` and the bit masks
+  are `32-46`: `_kU=1` (32), `_kD=2` (34), `_kL=4` (36), `_kR=8` (38),
+  `_kA=16` (40), `_kJ=32` (42), `_kG=64` (44), **`_kC=128` (46)**.
 - `keyS1 = substr(9,1)` is the newest key, `keyS2 = substr(8,2)`,
   `keyS3 = substr(7,3)`; entries expire after 15 frames (`keyL[9] > clock-15`).
 - OnKeyDown line map: `li = clock+latency` `World.as:9736`; `length>7` guard
