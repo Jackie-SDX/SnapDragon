@@ -77,6 +77,10 @@ key is sent (the camera follows P1, so P1's bar is the one that responds to
 | `b1f76ccc…` | `v_1.png` | Pickup attempt: walk-into-log + simultaneous attack |
 | `e25b2317…` | `w_1.png` | Bar-tracking frame used to identify P1's bar row |
 | `2a46e87f…` | `x_1.png` | Bar-tracking frame after a P1 right-move (P1 bar 633 → 891) |
+| `2a729849…` | `evidence_vt08_oneplayer.png` | VS Mode dialog: **"There is 1 player only."** (1-player start refused) |
+| `b7f18305…` | `evidence_vt08_oneteam.png` | VS Mode dialog: **"There is 1 team only. Need at least 2 teams to start a game."** (1-team start refused) |
+| `8e0dc5f2…` (md5) | `vt03_gameset.png` | Game Setting with **Difficulty = Easy** selected |
+| `f1679c63…` (md5) | `vt03_ingame.png` | VS Easy match **started** (P1 vs P3); result banner never reached |
 
 ---
 
@@ -230,6 +234,29 @@ match if not dismissed).
 *Evidence:* `rt_03_vssetup.png`, `d_p1card.png`, `rt_04_join_p1.png`,
 `rt_05_join_p2.png`.
 
+### RT-8b — VS Mode start validation dialogs — **RUNTIME-PASS**
+
+*Claim:* VS Mode refuses to start with fewer than 2 players or fewer than 2
+teams (`Global` VS-setup validation strings).
+
+*Method:* keyboard-only VS setup (Space activates buttons; **Space is also
+P2's RemoveChar** — `keysB[32]=5` — so tests requiring Space use **P1+P3**,
+whose key arrays do not contain 32). Dialogs dismissed with Return.
+
+*Observation:*
+
+1. **1-player start** → dialog **"There is 1 player only."**
+   *Evidence:* `evidence_vt08_oneplayer.png`
+   SHA-256 `2a729849c31032323d5b0019066537ff50d84cacb296a807dcd9ece3fdc22a7e`
+   (md5 `41ca71c9cfbea3b3cccc8bed17092df5`).
+2. **1-team start** (P1+P3 both on Team 1) → dialog
+   **"There is 1 team only. Need at least 2 teams to start a game."**
+   *Evidence:* `evidence_vt08_oneteam.png`
+   SHA-256 `b7f18305f8bac5a7696b67f4e4b36188f95d991967eacf864dc132c2a959fe43`
+   (md5 `abb949f213f1a71152c0c7f027d630da`).
+
+*Status:* `RUNTIME-PASS` — constrains any automated VS bench.
+
 ### RT-10 — Roster selection reaches a live match with a chosen character — **RUNTIME-PASS**
 
 *Observation:* the flow title → Try the game → VS Mode → join → Game Setting →
@@ -239,6 +266,29 @@ HP/MP bars rendered, stage props (`wood` logs) and a resting Triceratops present
 *Evidence:* `rt_00_title.png`, `rt_01_after_try.png`, `rt_02_mode.png`,
 `rt_06_next.png`, `root_after.png`.
 
+### RT-11 — VS Easy match started; result banner **not** captured — **RUNTIME-ATTEMPTED**
+
+*Claim under test (VT-03):* the VS difficulty selector maps onto `Global.diff`
+so `diff <= 1` branches are reachable; expected banner format from source
+`World.as:4374` is `Team N win! (VS Mode Easy)` when `diff == 3`.
+
+*What was achieved:*
+
+* Game Setting opened with **Difficulty = Easy** already selected
+  (`vt03_gameset.png`, md5 `8e0dc5f2d3fbe33f52002df3ffb1111e`).
+* `Start Fight` produced a live VS match, P1 vs P3
+  (`vt03_ingame.png`, md5 `f1679c63e500c08b0f3d94416bd03e8c`).
+* Long engagement loop (keyboard-only, two human-controlled fighters pinned at
+  the map edge) never produced a KO or result banner before the controlled
+  timebox. No banner string was observed.
+
+*Status:* `RUNTIME-ATTEMPTED`. The reachability claim is **not** upgraded to
+PASS on this evidence. Banner format remains **STATIC** from `World.as:4374`.
+An earlier draft of `runtime-feasibility.md` / `phase-2-audit-errata.md` /
+`manual-test-protocol.md` cited an unlogged `"Team 4 win! (VS Mode Easy)"`
+observation — **retracted**; no such entry or screenshot digest ever existed
+in this log.
+
 ---
 
 ## VT rows exercised at runtime
@@ -247,19 +297,22 @@ HP/MP bars rendered, stage props (`wood` logs) and a resting Triceratops present
 | --- | --- | --- |
 | VT-01 default keys | `RUNTIME-PASS` | = RT-1 |
 | VT-02 roster / join | `RUNTIME-PASS` | = RT-2 |
+| VT-03 difficulty gate (banner) | `RUNTIME-ATTEMPTED` | = RT-11 — Easy+match start only |
 | VT-04 bars observable | `RUNTIME-PASS` | = RT-4 |
-| VT-05 difficulty gate | `RUNTIME-PASS` | = RT-5 |
+| VT-05 difficulty selector UI | `RUNTIME-PASS` | = RT-5 |
 | VT-06 hotkeys | `RUNTIME-PASS` | = RT-6 |
 | VT-07 ads | `RUNTIME-PASS` | = RT-7 |
-| VT-10 whirlwind MP (negative) | `RUNTIME-PASS` | Drew, no item, `g` held 3 s → MP unchanged |
+| VT-08 mode constraints | `RUNTIME-PASS` | = RT-8b, both dialogs + SHA-256 |
+| VT-09 passive human P2 | `RUNTIME-PASS` | = RT-9 |
+| VT-10 whirlwind MP (negative) | `RUNTIME-PASS` | Drew, no item, `g` held 3 s → MP unchanged (= RT-3) |
 | VT-10 whirlwind MP (positive) | `INCONCLUSIVE` | = RT-3 |
 | VT-11 item pickup | `INCONCLUSIVE` | = RT-3a, 6 attempts |
 | VT-12 catch → rotate | `INCONCLUSIVE` | = RT-3b |
 | all other VT rows | unchanged | see `../validation-matrix.csv` |
 
 `../validation-matrix.csv` has **not** been edited to upgrade any row on the
-strength of the two `INCONCLUSIVE` routes. Only rows whose evidence is listed
-above may be marked `RUNTIME-PASS`.
+strength of the two `INCONCLUSIVE` routes or the VT-11 attempt. Only rows whose
+evidence is listed above may be marked `RUNTIME-PASS`.
 
 ---
 

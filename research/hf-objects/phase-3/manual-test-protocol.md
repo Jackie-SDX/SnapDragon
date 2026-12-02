@@ -159,7 +159,11 @@ number you read is the *pre-break* value — note it, do not use it.
 1. In VS setup / Game Setting, cycle **Difficulty** and write down every option
    you see.
 2. Start a match on **Easy**, play to the end, and write down the **result
-   banner verbatim** (the runner saw `Team 4 win! (VS Mode Easy)`).
+   banner verbatim**. (The runner reached Easy + a live match but did **not**
+   capture a banner before timebox — see `runtime-test-log.md` RT-11. The
+   expected format from source is `Team N win! (VS Mode Easy)` at
+   `World.as:4374`; treat any prior claim of having seen that string as
+   unverified until a fresh capture exists.)
 3. Repeat on **Crazy** and record that banner.
 
 **Pass** if the banner names the difficulty you chose. That confirms the

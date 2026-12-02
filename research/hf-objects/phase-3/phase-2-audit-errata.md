@@ -330,10 +330,14 @@ The story-mode branch (`7361-7371`) is the only place `0.8 - diff*0.1` applies.
 guarded `hpDeducted = a1.hp * 0.1 * effStr` at `7521`;
 `victimG = 0` immediately before `Killed()` at `7584`.
 
-**Runtime corroboration.** `[RUNTIME]` The mode banner in the official build
-reads **"Team 4 win! (VS Mode Easy)"**, so the VS difficulty selector maps onto
-`Global.diff` and `Easy` selects a value ≤ 1 — the `Global.diff <= 1` branches
-are genuinely reachable in VS Easy. See `runtime-test-log.md` RT-3.
+**Runtime corroboration.** `[RUNTIME-ATTEMPTED]` Game Setting with **Easy**
+was selected and a VS match was started under the runner, so the difficulty
+selector does reach a live game. The **result banner was never captured**
+(before timebox), so the claim that Easy maps onto `Global.diff <= 1` rests on
+the static read of `World.as:4374` (`diff==3 → easy_text`) plus the selector
+UI (log RT-5), not on a observed banner string. Prior drafts of this paragraph
+cited an unlogged `"Team 4 win! (VS Mode Easy)"` observation — retracted; no
+such entry exists in `runtime-test-log.md`. See log RT-11.
 
 ---
 

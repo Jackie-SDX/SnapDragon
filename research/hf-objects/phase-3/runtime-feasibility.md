@@ -161,13 +161,14 @@ Full detail and IDs are in `runtime-test-log.md`. Summary:
 |---|---|---|
 | RT-1 | **Key Setting screen** renders P1 = numpad `8 2 4 6 5 0 + −`, P2 = `W X A D S Space F R`, P3 = `I , J L K . ; P` | **RUNTIME-PASS** — corroborates errata item 1, refutes Phase 2 prose |
 | RT-2 | Character-select page cycles `Random → Lucas → Drew → Shawn → …` matching `charListOrder`; only the 20 roster entries appear | **RUNTIME-PASS** — corroborates errata item 6 |
-| RT-3 | Result banner reads **`Team 4 win! (VS Mode Easy)`** | **RUNTIME-PASS** — VS difficulty maps onto `Global.diff`, so `diff <= 1` branches are reachable |
+| RT-3 | Whirlwind negative control: Drew empty-handed, `g` held 3 s → MP bar unchanged (68→68 px). Positive −20 MP not observed | **RUNTIME-PASS** (guard) / **INCONCLUSIVE** (−20 MP) — see log RT-3 |
 | RT-4 | Live match renders; HP (red) and MP (blue) bars are HUD bars directly under each fighter and visibly shorten as damage is taken | **RUNTIME-PASS** — bars are a usable measurement channel |
 | RT-5 | Game Setting screen exposes `Difficulty: Easy/Normal/Hard/Crazy`, `Dinosaurs`, `Giant Object(s)`, `Ridee(s)`, `Normalize Level` | **RUNTIME-PASS** — documents the mode gates available to a tester |
 | RT-6 | In-game hotkeys confirmed on the Key Setting overlay: `Backspace` Chat, `Shift+P` Pause, `Shift+R` Restart, `Shift+Q` Quit, `Shift+Z` Auto Zoom, `Shift+H` Resolution High/Low | **RUNTIME-PASS** |
 | RT-7 | An ad overlay (`Skip ✕`) and a `ztage.com` banner appear in-match; `AddClickAwayAd` fires in Story mode | **RUNTIME-PASS** — hazard documented |
-| RT-8 | VS setup requires **≥2 players and ≥2 teams** (`"There is 1 player only."`, `"There is 1 team only. Need at least 2 teams to start a game."`) | **RUNTIME-PASS** — constrains test design |
+| RT-8 | VS setup requires **≥2 players and ≥2 teams**. Observed dialogs verbatim: **"There is 1 player only."** and **"There is 1 team only. Need at least 2 teams to start a game."** | **RUNTIME-PASS** — constrains test design |
 | RT-9 | A **human** Player 2 card can be joined and left idle → a genuinely passive opponent, which is the correct bench for unconfounded measurements | **RUNTIME-PASS** |
+| RT-11 | VS Easy selected and match started (`vt03_gameset` / `vt03_ingame`); **result banner never captured** before timebox | **RUNTIME-ATTEMPTED** — banner format remains STATIC from `World.as:4374` |
 
 **Numeric guard/HP/MP/durability values were not measured.** The HUD exposes
 only bars, no numbers (verified: no numeric HP/MP text draw exists in the
