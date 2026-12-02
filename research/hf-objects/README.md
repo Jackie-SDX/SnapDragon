@@ -45,6 +45,7 @@ release notes.
 | 1 | What official sources exist and what is in them? | [`phase-1/reports/phase-1-report.md`](phase-1/reports/phase-1-report.md) | `hf-objects-phase1-2026-12-01` |
 | 2 | How do objects work in the decompiled build? | [`phase-2/reports/phase-2-report.md`](phase-2/reports/phase-2-report.md) | `hf-objects-phase2-2026-12-02` |
 | 3 | What did Phase 2 get wrong, and what can we prove in the live build? | [`phase-3/reports/phase-3-report.md`](phase-3/reports/phase-3-report.md) | `hf-objects-phase3-2026-12-02` |
+| 3.1 | Correct playable equivalence accounting (7 classes; sinan/vivian; z_wrestler) | [`phase-3/phase-3.1-erratum.md`](phase-3/phase-3.1-erratum.md) | correction release (see PROJECT_HISTORY) |
 
 ---
 
@@ -78,7 +79,11 @@ python3 -m unittest discover -s tests   # expect 28/28
 
 ## Status
 
-**Phases 1–3 complete — awaiting review on #198.**  
+**Phases 1–3 complete; Phase 3.1 equivalence correction applied — awaiting review on #198.**  
 Phase 3 closed with 8 runtime PASS rows, 3 honest ATTEMPTED rows, and a full
 static audit of Phase 2. Numeric HP/MP/guard coefficients remain for a
 user-session manual protocol (`phase-3/manual-test-protocol.md`).
+
+Phase 3.1: playable classes are **7** (Lucas, Eason, Gordon, Legge, Raye,
+Sinan, Drew). `z_wrestler` is non-playable exactly once. See
+[`phase-3/phase-3.1-erratum.md`](phase-3/phase-3.1-erratum.md).

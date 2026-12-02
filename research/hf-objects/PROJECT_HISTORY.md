@@ -105,6 +105,47 @@ static from `World.as:4374`. This entry is the durable record of the retract.
 
 ---
 
+## 2026-12-02 — Phase 3.1 complete (equivalence correction)
+
+**Question:** Is the playable-character equivalence accounting in Phase 3 correct?
+
+**Outcome:**
+
+1. **Independent recompute** from `character-object-matrix.csv` (38×16) +
+   `Global.charListOrder` (20 names, `Data/Global.as:69`) via
+   `phase-3/scripts/build_equivalence.py`.
+2. **7 playable classes confirmed** (not 6): EC-01 lucas(9) · EC-02 eason(4) ·
+   EC-03 gordon(2) · EC-04 raye(1) · EC-05 legge(1) · EC-06 drew(1) ·
+   **EC-07 sinan+vivian(2)** — sinan/vivian were missing from the original CSV.
+3. **`z_wrestler` exactly once**, non-playable only, EC-12 (`n_playable=0`);
+   was previously listed playable in both EC-07 and EC-12.
+4. **5 non-playable-only classes** (EC-08 z_sickle01, EC-09 kids, EC-10
+   projectile NPCs×6, EC-11 rider NPCs×6, EC-12 z_wrestler). kids/z_sickle01
+   corrected from false `n_playable=1` to 0.
+5. **Automated checks:** 21/21 unit tests + `build_equivalence.py --check`.
+6. **Dependent docs updated:** coverage CSV regenerated; VT-34/VT-35 notes;
+   phase-3-report §4; manual-test-protocol T2 note; README phase map.
+
+**Erratum:** `phase-3/phase-3.1-erratum.md`  
+**Untouched:** VT-03 banner retraction; all RT digests; Phase 1/2 artifacts;
+published tags/releases (never moved).
+
+**Release-tag provenance (documented, not repaired by force-push):**
+
+| tag | points at | research commit that should be cited |
+|---|---|---|
+| `hf-objects-phase1-2026-12-01` | `304b2231…` | correct |
+| `hf-objects-phase2-2026-12-02` | `main` `28c69f14…` | `744a639be15394a630ff7cbf80b92048c1e6dc4d` |
+| `hf-objects-phase3-2026-12-02` | `main` `28c69f14…` | `1d02f82ae9fe5fa3622532fd15afc3327ccf389f` |
+
+Phase 3.1 publishes a **new** correction release on `oc/session-198` with the
+corrected payload and these SHAs in the notes. Old tags/releases stay as-is.
+
+**Tests:** Phase 3.1 EC suite 21/21; Phase 2 suite 28/28 with Phase 1 data
+present (restored from the Phase 1 payload when needed).
+
+---
+
 ## Session / runner notes (operational, not phase content)
 
 - Worktrees under `/home/runner/work/_temp/opencode-agent-*` are disposable;

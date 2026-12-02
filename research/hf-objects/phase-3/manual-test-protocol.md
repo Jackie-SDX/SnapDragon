@@ -76,6 +76,12 @@ record exactly what you saw.
 eason, vivian, yaga, leo, giggs, titto, sinan, iczzy, heater, raye, eason0,
 livermore.
 
+**Phase 3.1 note:** object-interaction coverage needs **7** playable-class
+samples — Lucas, Eason, Gordon, Legge, Raye, **Sinan**, Drew
+(`character-equivalence-coverage.csv`). If you only run T2 above, still note
+whether Sinan and Vivian appear in the select list (they are EC-07; the
+original Phase 3 CSV omitted them).
+
 1. Go to character select.
 2. Cycle **right** through the whole list and count. Write down every name in
    order and the total.

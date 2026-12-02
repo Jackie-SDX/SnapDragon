@@ -21,8 +21,9 @@
 | validation set | 43-row `validation-matrix.csv` | 8 `RUNTIME-PASS`, 3 `RUNTIME-ATTEMPTED`, 23 `STATIC-ONLY`, 9 not-runtime-here |
 | evidence log | live captures | `runtime-test-log.md` with SHA-256 digests (screenshots ephemeral) |
 | manual handoff | runner limitations | `manual-test-protocol.md` + `manual-results-template.md` |
-| equivalence coverage | Phase 2 matrix recompute | `character-equivalence-coverage.csv` (12 EC classes) |
+| equivalence coverage | Phase 2 matrix recompute | `character-equivalence-coverage.csv` (12 EC classes; **Phase 3.1**: 7 playable + 5 non-playable-only) |
 | tests | Phase 2 `scripts/tests/` | **28/28 pass** (needs Phase 1 `extracted/hf-pc/data`) |
+| Phase 3.1 EC tests | `phase-3/scripts/tests/` | **21/21 pass** (`build_equivalence.py --check` OK) |
 
 Line numbers throughout are pinned to **FFDec 26.6.0**.
 
@@ -36,7 +37,8 @@ Line numbers throughout are pinned to **FFDec 26.6.0**.
 | 2 | `runtime-feasibility.md` | done — verdict YES; recipe, hazards, observed table |
 | 3 | `runtime-test-log.md` | done — RT-1…RT-11, SHA-256 inventory, honest statuses |
 | 4 | `validation-matrix.csv` | done — 43 × 12 |
-| 5 | `character-equivalence-coverage.csv` | done — EC-01…EC-12 |
+| 5 | `character-equivalence-coverage.csv` | done — EC-01…EC-12 (**Phase 3.1 corrected**: 7 playable classes incl. sinan/vivian; `z_wrestler` once, non-playable) |
+| 5b | `phase-3.1-erratum.md` + `scripts/build_equivalence.py` | done — dated correction + reproducible classifier (Phase 3.1) |
 | 6 | `manual-test-protocol.md` | done — T1…Tn for user-session numeric trials |
 | 7 | `manual-results-template.md` | done — VT-M01…VT-M08 worksheets |
 | 8 | `reports/phase-3-report.md` | this file |
@@ -121,6 +123,13 @@ Equivalence classes EC-01…EC-12 in `character-equivalence-coverage.csv` show
 one representative run per playable class covers the whole roster for
 object-interaction claims.
 
+**Phase 3.1 correction (2026-12-02).** Independent recompute from
+`character-object-matrix.csv` + `Global.charListOrder` confirmed **7**
+playable classes (not 6): EC-01 lucas · EC-02 eason · EC-03 gordon ·
+EC-04 raye · EC-05 legge · EC-06 drew · **EC-07 sinan+vivian (was missing)**.
+`z_wrestler` is non-playable exactly once (EC-12). Full diff and invariants:
+`phase-3.1-erratum.md`. Generator: `scripts/build_equivalence.py` (21 tests).
+
 ---
 
 ## 5. Permanent research pointers
@@ -187,6 +196,7 @@ Phase 1/2 payloads remain on their existing releases and are not re-uploaded.
 | what was actually observed? | `runtime-test-log.md` |
 | which claims are runtime-tested? | `validation-matrix.csv` |
 | which character samples? | `character-equivalence-coverage.csv` |
+| Phase 3.1 EC correction? | `phase-3.1-erratum.md` |
 | how do I run the numeric trials? | `manual-test-protocol.md` + `manual-results-template.md` |
 | project overview | `../README.md` |
 | phase chronology | `../PROJECT_HISTORY.md` |
