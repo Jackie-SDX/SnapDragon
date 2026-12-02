@@ -63,14 +63,18 @@ above and refuting the Phase 2 prose. See `runtime-test-log.md` RT-1.
   `keyS3 = substr(7,3)`; entries expire after 15 frames (`keyL[9] > clock-15`).
 - OnKeyDown line map: `li = clock+latency` `World.as:9736`; `length>7` guard
   `9741`; opposing-direction bit flip `9745-9761`; append `9762`.
-- Chord reorder `World.as:9763-9795`: `g` is moved to the **front** and
-  `j`/`a` are moved to the **end**. Phase 2's phrasing ("the modifier letter
-  ends up at index 0") is only true for `g`.
+- Chord reorder `World.as:9763-9793` (the `length == 3` branch reorders at
+  `9765-9781`, the `length == 2` branch at `9784-9791`): `g` is moved to the
+  **front** and `j`/`a` are moved to the **end**. Phase 2's phrasing ("the
+  modifier letter ends up at index 0") is only true for `g`.
 - `keyI2C = [["u","d","l","r","a","j","g","c"],["u","d","r","l","a","j","g","c"]]`
   (`World.as:1087`); only row 0 is ever used (`World.as:9762`, `9821`, `9837`).
 - `FlipKey` (`World.as:9140-9151`) swaps `l` and `r`; `SetKeyS`
-  (`ObjH.as:5662-5695`) writes the raw string when `facing == 0` and the flipped
-  string when `facing == 1`. Logical `r` = forward, `l` = backward;
+  (`ObjH.as:5663-5692`) writes the raw string when `facing == 0` and the flipped
+  string when `facing == 1`; `keyS1 = substr(9,1)` at `5675`, `keyS2 =
+  substr(8,2)` at `5678` (gated by `keyL[8] > clock-15` at `5676`), `keyS3 =
+  substr(7,3)` at `5689`, all under the 15-frame gate `keyL[9] > clock-15` at
+  `5673`. Logical `r` = forward, `l` = backward;
   `facing 0` = screen-right, `facing 1` = screen-left (from the forward-attack
   test `pL && facing==1 || pR && facing==0`).
 
@@ -130,7 +134,9 @@ in source and must never be compared in one test.
 ### 2d. Guard break and the held object
 
 - `vhdr.ite = null` at **`7840`, and only when `vhdr.brkin0 != 0`**
-  (sub-branch entered at `7836`). Phase 2 presented this as unconditional.
+  (sub-branch entered at the `else` at **`World.as:7825`**; the paired
+  `brkin0 == 0` branch is `7810-7823` and does **not** clear `ite`).
+  Phase 2 presented this as unconditional.
 - `brkin0` is the per-frame snapshot `brkin0 = brkin` executed in `Obj.Run()`
   (`Game/Obj.as:556`; declared `Obj.as:182`).
 - `brkin = brkStart` sites: `World.as:7583` (guarded-death block `7579-7586`:
@@ -183,13 +189,15 @@ and `a_keyTgr` was offered as independent corroboration.
 - `A_rotate_end` `ObjH.as:3755-3778`; **`facing = 1 - facing` is at `3774`**,
   not `3769`.
 
-**Why there is no double charge.** The `a_keyTgr` block (`ObjH.as:7106-7150`)
+**Why there is no double charge.** The `a_keyTgr` block (`ObjH.as:7106-7151`)
 lives inside `ObjH.Run()` (which begins at `5929`) and executes **before**
-`funcs[ati][ai]()` at `ObjH.as:7226`. On a single G press the order is:
+`funcs[ati][ai]()` — the dispatch is `ObjH.as:7226` and the actual invocation
+`aFunc()` is `ObjH.as:7232`. On a single G press the order is:
 
-1. `a_keyTgr` fires, sets `nextAi`, charges `atgr.mp` (`~7127`);
+1. `a_keyTgr` fires, sets `nextAi`, charges `atgr.mp` at **`7124`**
+   (or `7141` in the `atf` facing-flip branch);
 2. `CheckRotate` (reached later from `A_stand`/`A_walk`) sees
-   `nextAi != -1` at `2608` and **returns false immediately**.
+   `nextAi != -1` at **`2609`** and **returns false immediately**.
 
 So the entry charge and the keyTgr charge cannot both land on one press.
 During `_rotate` the `A_stand`/`A_walk` cascade is not running at all, so only
@@ -198,17 +206,21 @@ branch B can charge. **Phase 2's "possible double charge" is retracted.**
 **Reachability (why Drew only).** `A_stand`/`A_walk` call order is
 `CheckJump → CheckAttack → (CheckReleaseGuard || CheckGuard) → CheckRotate`
 (`ObjH.as:2170-2176` and `2227-2233`). `CheckGuard` returns true whenever
-`keyP & _kG` and an action exists. For `agi != _nor` it requires
-`ag.action[_basic][_basic_guard]` (`ObjH.as:2634-2641`), which is **absent for
+`keyP & C._kG` (`ObjH.as:2631`) and an action exists. For `agi != _nor` (or
+when the `_gua` group is null) it enters the branch at **`2633`** and requires
+`ag.action[_basic][_basic_guard]` (`2635-2641`, **`return false` at `2642`**),
+which is **absent for
 every human in `_cat`/`_hea`** (Phase 2 §7.2, matrix column `guard_in_heavy`
 = 0 for all 38). `CheckGuard` therefore returns false and control falls
 through to `CheckRotate`. This is the load-bearing reason the whirlwind is
 reachable at all.
 
-The `a_keyTgr` gate at `ObjH.as:7113` (`atgr.agi != C._cat || cat != null`)
+The `a_keyTgr` gate at **`ObjH.as:7118`** (and **`7134`** in the `atf` branch)
+(`atgr.agi != C._cat || cat != null`)
 does **not** check `ite`.
 
-**MP threshold:** `mp > 20` strictly (`2619`, `4233`), so exactly 20 MP is not
+**MP threshold:** `mp > 20` strictly — test at **`ObjH.as:2617`**, charge at
+`2619`; and the `else if` at `ObjH.as:4233` — so exactly 20 MP is not
 enough to start or continue.
 
 ---
@@ -386,16 +398,19 @@ unchanged, reasoning corrected.
 | `_itemType_heavy` | 202 | **`rock`, `iceLand` only** | carryable heavy |
 | `_itemType_column` | 203 | **`wood`** | **not** heavy — Phase 2's "wood = heavy" is wrong |
 | `_itemType_potion` | 204 | potion_blue, potion_puppet, potion_puppet_hp, potion_red | consumption path |
-| `_weapon` | 220 | (weapon items) | |
-| `_blast` | 250 | 46 items (arrow, stone, wine, shield, bat, …) | 94 damage rows |
+| `_weapon` | 220 | **no rows in `object-damage-values.csv`** — the type exists (`C.as:74`) but no weapon item appears in the PC damage table | |
+| `_blast` | 250 | **47 items** (arrow, stone, wine, shield, bat, …) | 94 damage rows |
 | `_effect` | 299 | 14 items | 28 rows |
 | `_flag` | 380 | flag0, flaga, flagb, flagc, flagd | 10 rows |
 | `_castle` | 400 | castle | 2 rows, `diff`-scaled |
 | `_mine` | 401 | goldmine | 2 rows, `diff`-scaled |
 | `_camp` | 402 | camp | 2 rows, `diff`-scaled |
 
-Damage-table row counts by type: blast 94/46, effect 28/14, flag 10/5,
+Damage-table row counts by type: blast 94/47, effect 28/14, flag 10/5,
 potion 8/4, heavy 4/2, column 2/1, castle 2/1, mine 2/1, camp 2/1.
+(Taxonomy `group_name` counts differ by exactly the names absent from the
+damage table: blast 49 − 2 = 47, where the two are `aura_blue` and
+`aura_purple`.)
 
 **Reachability in `AttackItemVictim`:** `!= blast` → `>= castle` gets the
 `diff`-scaled path (`7669/7673/7677`); everything else (including `_flag` = 380,
@@ -443,6 +458,59 @@ drew's value is `_CAT_ROTATE` even though the column name says "heA".
 
 ---
 
+## 10. Verification pass — every citation re-checked against the restored tree
+
+The Phase 2 decompilation (`decompilation/exports/pc`, 1,128 `.as` files) was
+restored from the Phase 2 Release payload and every line number cited above was
+read back out of the source. This section records what that pass confirmed and
+what it forced *this* document to correct.
+
+**Confirmed exactly (no change):** `Global.as:69/179/193/195/197/743/4876-4885`;
+`C.as:68-86`; `Obj.as:182/556`; `CharList.as:1022/1063`; `World.as:659/955/
+1087/4183/4215/6263-6269/6435/6439/6443/6449-6453/6456/6612/6701/6804-6819/
+6825/6856/7244/7251/7264-7267/7300-7316/7317-7371/7406-7411/7482-7496/7504-7519/
+7521/7579-7586/7644/7648-7655/7669/7673/7677/7682/7693/7802/7819/7840/7848/
+7852/7929/7933/8233/8237/9140-9151/9736/9741/9745-9762/9821/9837`;
+`ObjH.as:202/206/2170-2176/2178/2227-2233/2595/2607-2627/2619/2629-2654/2642/
+3755-3778/3774/4218-4274/5929/7106-7151/7226/7503-7506/7508-7511/7747/7749/
+7751/7754/7780/7819/7865-7866`; `hfdata.py:370-377`; `build_analysis.py:70-88/254`.
+
+The tier block, the `AttackItemVictim` table, the `victimG` FX-only role, the
+blast-only scope of `6443`, the `brkin0 != 0` gating of `7840`, the
+`brkin = 0` pickup site `6701`, the `brkin0 == 0 ? brkStart : brkStart2`
+triplet, and the `hp < mHp * 0.8` `if` (not `else if`) at `7342` were each
+read in full and are stated above exactly as the source has them.
+
+**Self-corrections made by this pass (this errata's first draft was wrong):**
+
+| first draft said | actual | where |
+|---|---|---|
+| masks at `C.as:16-44` incl. `_kC=128` | `_kC` is `C.as:46`; masks span `32-46` | §1 |
+| chord reorder `9763-9795` | block closes at `9793` | §1 |
+| `SetKeyS` `5662-5695` | `5663-5692` | §1 |
+| guard-break sub-branch "entered at 7836" | entered at the `else` `7825`; `7836` is `vy = defVy` | §2d |
+| `a_keyTgr` block `7106-7150` | `7106-7151` | §3 |
+| `atgr.mp` charged at `~7127` | `7124` (keyTgr) / `7141` (atf) | §3 |
+| `funcs[ati][ai]()` at `7226` | dispatch `7226`, invocation `7232` | §3 |
+| `nextAi != -1` test at `2608` | `2609` (2608 is the `{`) | §3 |
+| `mp > 20` test at `2619` | test `2617`, charge `2619` | §3 |
+| `_basic_guard` gate `2634-2641` | `2633-2642` (the `if` is `2633`) | §3 |
+| blast "46 items" | **47** distinct `item_name` values (49 taxonomy − `aura_blue`/`aura_purple`) | §8 |
+
+**Also noted, not previously stated:**
+
+- `A_rotate_end` (`3755-3778`) sets `rotateC = rotateC0` at `3757` and then
+  runs its whole body only inside `if(this.wasHorse)` at `3758`; the facing
+  flip `3774` is additionally gated by `f.allowKeyTrigger && dur == f.duration`
+  and `rod == null || rod.ati == _basic`.
+- `CheckRotate` resets `rotateC = rotateC0` on entry (`2620`), so the entry
+  charge always buys a fresh counter. With `rotateC0 = 1` and `rotateCmin = -1`
+  that yields entry + branch A + branch B = **3 rotations / 60 MP**, exactly as
+  stated in §3.
+- `_itemType_weapon` (220) has **zero rows** in `object-damage-values.csv`.
+
+---
+
 ## Summary of corrections
 
 | # | Phase 2 statement | Verdict |
@@ -474,10 +542,13 @@ drew's value is `_CAT_ROTATE` even though the column name says "heA".
 | 9 | "78 item ActionGroups" | **undefined denominator** — 76/78/79/81 |
 | 9 | two names missing from damage table | **three** — `normal` also absent |
 
-Items **not** changed: all §1 action/line references, the guard 10 % result,
-`floor(base/10)`, `Base × Strength/500`, the `hsd` ramp, `brkGuard = 180`,
-`brkStart = 120` frames, `brk_to_add` +40/+20, `str0/500`, HFX diff figures,
-and the historical cross-check verdicts except where noted in item 5.
+Items **not** changed: the substance of §1 (the binding table, the mask values,
+the chord-reorder behaviour, the `pU/pD/pL/pR` correction), the guard 10 %
+result, `floor(base/10)`, `Base × Strength/500`, the `hsd` ramp,
+`brkGuard = 180`, `brkStart = 120` frames, `brk_to_add` +40/+20, `str0/500`,
+HFX diff figures, and the historical cross-check verdicts except where noted in
+item 5. A handful of *line numbers inside this errata* were tightened by the
+§10 verification pass; no Phase 2 verdict was reversed by it.
 
 ## Where Phase 2 needs a pointer to this errata
 
