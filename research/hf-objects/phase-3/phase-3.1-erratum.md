@@ -186,3 +186,58 @@ to `Data/Global.as:69` is used. Matrix input is always
 - User-session manual numeric trials (VT-M01…VT-M08).
 - Optional: one live Sinan session to upgrade EC-07 from static-only to
   runtime evidence (new in 3.1; not required for the accounting fix).
+
+---
+
+## 9. Independent verification (2026-12-02)
+
+Separate verification run after Phase 3.1 publication. Scope limited to
+the Phase 3.1 equivalence suite only (no gameplay, no Phase 2 suite, no
+refactor, no release/tag changes).
+
+**Repository state**
+
+| item | value |
+|---|---|
+| branch | `oc/session-198` |
+| HEAD | `7ceeb8753e9abfb85aa5c968c64eab3c019985fe` |
+| working tree | clean |
+| `main` (local = origin) | `28c69f147cfcffd39eb68d195b8e38f8c8bc29b4` (unchanged) |
+| Python | `Python 3.14.4` (`/usr/bin/python3`) |
+
+**Commands and exit codes**
+
+1. Equivalence unit tests (intended suite invocation from §6):
+
+   ```bash
+   python3 -m unittest discover -s research/hf-objects/phase-3/scripts/tests -v
+   ```
+
+   - Exit code: **0**
+   - Result: **Ran 21 tests in 0.002s — OK (skipped=1)**
+   - Skip: `SourceRosterTests.test_global_as_char_list_order_when_present`
+     — `Global.as not present on disk` (decompilation export not restored;
+     by design this test self-skips rather than fail). All other 20
+     tests, including pinned-roster match, class counts, roster
+     completeness/uniqueness, representatives, `z_wrestler` once and
+     non-playable-only, CSV accounting, and `--check` CLI exit, passed.
+
+2. Classifier check mode:
+
+   ```bash
+   python3 research/hf-objects/phase-3/scripts/build_equivalence.py --check
+   ```
+
+   - Exit code: **0**
+   - Result: **CHECK OK**
+   - Roster source: pinned `Data/Global.as:69` list (source file not on
+     disk); `roster_n=20`; `playable_classes=7`;
+     `nonplayable_only_classes=5`;
+     reps `lucas,eason,gordon,raye,legge,drew,sinan`;
+     12 classes EC-01…EC-12 as tabulated in §2.
+
+**Conclusion:** Phase 3.1 equivalence invariants independently re-run and
+confirmed at HEAD `7ceeb87` with Python 3.14.4. No implementation or test
+changes were required. One source-file cross-check remains skipped while
+the Phase 2 decompilation export is absent from the runner; the pinned
+roster assertion still covers the 20-name `charListOrder` contract.
