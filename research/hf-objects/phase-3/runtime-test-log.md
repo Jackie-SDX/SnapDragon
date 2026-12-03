@@ -80,7 +80,8 @@ key is sent (the camera follows P1, so P1's bar is the one that responds to
 | `2a729849…` | `evidence_vt08_oneplayer.png` | VS Mode dialog: **"There is 1 player only."** (1-player start refused) |
 | `b7f18305…` | `evidence_vt08_oneteam.png` | VS Mode dialog: **"There is 1 team only. Need at least 2 teams to start a game."** (1-team start refused) |
 | `8e0dc5f2…` (md5) | `vt03_gameset.png` | Game Setting with **Difficulty = Easy** selected |
-| `f1679c63…` (md5) | `vt03_ingame.png` | VS Easy match **started** (P1 vs P3); result banner never reached |
+| `f1679c63…` (md5) | `vt03_ingame.png` | VS Easy match **started** (P1 vs P3); superseded by RT-12 full run |
+| `0e44ca09…` | `vt03_result_banner.png` | **Result banner after Continue:** `Team 4 win! (VS Mode Easy)` (960×540, 228809 B, md5 `10688da5438ba5fd789baf89de12fd14`, capture `2026-12-03T06:42:29Z`) |
 
 ---
 
