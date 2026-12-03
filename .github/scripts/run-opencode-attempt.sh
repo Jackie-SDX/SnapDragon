@@ -188,6 +188,25 @@ fi
 }
 
 start_epoch="$(date +%s)"
+
+runner_memory_snapshot() {
+  local stamp
+  stamp="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  printf '[OC][DIAG] runner memory snapshot at %s\n' "$stamp"
+  free -h | awk 'NR==2 {printf "[OC][DIAG] mem total=%s used=%s free=%s shared=%s cache=%s available=%s\n",$2,$3,$4,$5,$6,$7}'
+  if [[ -r /sys/fs/cgroup/memory.current ]]; then
+    printf '[OC][DIAG] cgroup_memory_current_bytes=%s\n' "$(cat /sys/fs/cgroup/memory.current)"
+  fi
+  if [[ -r /sys/fs/cgroup/memory.max ]]; then
+    printf '[OC][DIAG] cgroup_memory_max_bytes=%s\n' "$(cat /sys/fs/cgroup/memory.max)"
+  fi
+  if [[ -r /sys/fs/cgroup/memory.events ]]; then
+    awk '{printf "[OC][DIAG] cgroup_%s=%s\n",$1,$2}' /sys/fs/cgroup/memory.events
+  fi
+  ps -eo pid,ppid,rss,stat,comm --sort=-rss | head -n 8 | awk 'NR==1 {print "[OC][DIAG] top_processes:"} NR>1 {printf "[OC][DIAG] pid=%s ppid=%s rss_kb=%s stat=%s comm=%s\n",$1,$2,$3,$4,$5}'
+}
+
+runner_memory_snapshot | tee -a "$progress_log"
 echo "[OC][attempt=$attempt] started route=$model_name" | tee -a "$progress_log"
 mkfifo "$fifo"
 mkfifo "$display_fifo"
@@ -210,7 +229,8 @@ heartbeat() {
     sleep "$heartbeat_interval"
     kill -0 "$agent_pid" 2>/dev/null || break
     elapsed=$(( $(date +%s) - start_epoch ))
-    printf '[OC][attempt=%s][elapsed=%ss] heartbeat state=running\n' "$attempt" "$elapsed" >> "$progress_log"
+    printf '[OC][attempt=%s][elapsed=%ss] heartbeat state=running\n' "$attempt" "$elapsed" | tee -a "$progress_log"
+    runner_memory_snapshot | tee -a "$progress_log"
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
     if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
