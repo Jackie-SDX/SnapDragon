@@ -1,0 +1,27 @@
+name: OpenCode controller tests
+
+on:
+  pull_request:
+    paths:
+      - ".github/scripts/**"
+      - ".github/actions/oc-attempt/**"
+      - ".github/workflows/opencode.yml"
+      - ".github/workflows/oc-controller-tests.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Validate controller shell syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n .github/scripts/run-opencode-attempt.sh
+          bash -n .github/scripts/oc-native-session-policy.sh
+          bash -n .github/scripts/test-oc-native-session-policy.sh
+      - name: Test native-session restore policy
+        shell: bash
+        run: bash .github/scripts/test-oc-native-session-policy.sh

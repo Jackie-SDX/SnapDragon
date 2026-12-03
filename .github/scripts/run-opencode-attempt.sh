@@ -38,6 +38,12 @@ agent_cwd="$agent_worktree"
 session_branch="$(printenv OC_SESSION_BRANCH || true)"
 native_session_id="$(printenv OC_NATIVE_SESSION_ID || true)"
 native_restore_file="$(printenv OC_NATIVE_SESSION_EXPORT_FILE || true)"
+native_import_timeout_seconds="$(printenv OPENCODE_NATIVE_IMPORT_TIMEOUT_SECONDS || printf 90)"
+if [[ ! "$native_import_timeout_seconds" =~ ^[0-9]+$ ]] || (( native_import_timeout_seconds < 10 || native_import_timeout_seconds > 240 )); then
+  echo "::warning title=Invalid native import timeout::Using the safe default of 90 seconds."
+  native_import_timeout_seconds=90
+fi
+source "$(dirname "${BASH_SOURCE[0]}")/oc-native-session-policy.sh"
 native_session_export_file=""
 native_session_artifact=""
 
@@ -127,13 +133,34 @@ variant="$(printenv VARIANT || true)"
 restore_native_session() {
   [[ -n "$native_session_id" && -s "$native_restore_file" ]] || return 0
   [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]] || { native_session_id=""; return 0; }
+
+  # A completed batch should start a fresh model turn. Its durable branch and
+  # issue history already carry continuity; importing the finished native
+  # transcript is redundant and can take several minutes on a fresh runner.
+  if ! oc_should_restore_native_session "${OC_SESSION_PHASE:-}" "${OC_SESSION_STATUS:-}"; then
+    echo "[OC] previous task is complete; skipping native import and using durable branch + issue context"
+    native_session_id=""
+    native_restore_file=""
+    : > "$native_session_id_file"
+    return 0
+  fi
+
   printf '%s\n' "$native_session_id" > "$native_session_id_file"
-  if (cd "$agent_cwd" && opencode import "$native_restore_file" >/dev/null 2>&1); then
+  echo "[OC] restoring active native session (limit=${native_import_timeout_seconds}s)"
+  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s "${native_import_timeout_seconds}s" opencode import "$native_restore_file" >/dev/null 2>&1); then
     agent_cmd=(opencode run --session "$native_session_id" --thinking --format json --dir "$agent_cwd" --model "$model_name" --agent build --title "oc ${TARGET_NUMBER:-issue}")
     [[ -n "$variant" ]] && agent_cmd+=(--variant "$variant")
     echo "[OC] native OpenCode session restored"
   else
-    echo "::warning title=Native OpenCode session restore failed::Falling back to durable logical session recovery."
+    import_exit=$?
+    if [[ "$import_exit" -eq 124 || "$import_exit" -eq 137 ]]; then
+      echo "::warning title=Native OpenCode session import timed out::Import exceeded ${native_import_timeout_seconds}s; continuing from durable branch and issue context."
+    else
+      echo "::warning title=Native OpenCode session restore failed::opencode import exited with status $import_exit; continuing from durable branch and issue context."
+    fi
+    native_session_id=""
+    native_restore_file=""
+    : > "$native_session_id_file"
   fi
 }
 restore_native_session
