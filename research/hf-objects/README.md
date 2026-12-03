@@ -79,10 +79,14 @@ python3 -m unittest discover -s tests   # expect 28/28
 
 ## Status
 
-**Phases 1–3 complete; Phase 3.1 equivalence correction applied — awaiting review on #198.**  
-Phase 3 closed with 8 runtime PASS rows, 3 honest ATTEMPTED rows, and a full
-static audit of Phase 2. Numeric HP/MP/guard coefficients remain for a
-user-session manual protocol (`phase-3/manual-test-protocol.md`).
+**Phases 1–3 and the Phase 3.1 equivalence correction are complete; the B5
+documentation closeout is recorded on `oc/session-198`.**  
+The validation matrix records 9 runtime PASS rows and classifies the
+Whirlwind cost and pickup mechanism as source-confirmed `STATIC-ONLY` claims.
+Whirlwind costs 20 MP on entry and each continuation (`ObjH.as:2617-2619`,
+`4224/4235`; Drew `RUN_CATCH` `mp:20`); no manual MP trial is required.
+Remaining VT-M02…VT-M08 user-session checks are optional supplementary
+validation, not prerequisites for the Phase 1–3 research closeout.
 
 Phase 3.1: playable classes are **7** (Lucas, Eason, Gordon, Legge, Raye,
 Sinan, Drew). `z_wrestler` is non-playable exactly once. See

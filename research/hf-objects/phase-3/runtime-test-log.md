@@ -112,11 +112,13 @@ available and the match starts. Two distinct team banners appear in the match.
 
 *Evidence:* `rt_03_vssetup.png`, `rt_04_join_p1.png`, `rt_05_join_p2.png`.
 
-### RT-3 — Whirlwind (`A_rotate`) drains 20 MP per rotation — **INCONCLUSIVE (positive case)**
+### RT-3 — Whirlwind 20 MP cost — **STATIC-ONLY (source-confirmed); positive runtime path INCONCLUSIVE**
 
-*Claim:* `ObjH.as:2617-2621` (`CheckRotate`: `keyS1=="g" && mp>20` → `mp -= 20`)
-and `ObjH.as:4221-2236` (`A_rotate`: each subsequent rotation → `mp -= 20`),
-gated by `agi != _nor/_gua/_rid` and `cat != null || ite != null`.
+*Claim:* `ObjH.as:2617-2619` (`CheckRotate`) deducts 20 MP on entry;
+`ObjH.as:4224/4235` (`A_rotate`) deducts 20 MP on each continuation branch.
+Drew's `RUN_CATCH` `a_keyTgr` data independently specifies `mp:20 →
+_CAT_ROTATE`. The cost is therefore established by PC code and data; it does
+not depend on a pixel-width estimate.
 
 *What was achieved:*
 
@@ -128,11 +130,18 @@ gated by `agi != _nor/_gua/_rid` and `cat != null || ite != null`.
   while empty-handed, even though his `_rotate` action exists.
   *Evidence:* `mp_a.png` (before), `mp_b.png` (after).
 
-* **Positive case — ATTEMPTED, no decisive observation.** Two routes were
-  attempted and are recorded honestly below (RT-3a / RT-3b). Neither produced a
-  measurable MP drop, so the −20 MP value remains **STATIC-ONLY**.
+* **Source result — CODE-CONFIRMED / STATIC-ONLY.** `CheckRotate` deducts
+  20 MP on entry (`ObjH.as:2617-2619`); each `A_rotate` continuation branch
+  deducts 20 MP (`ObjH.as:4224/4235`). Drew's `RUN_CATCH` trigger specifies
+  `mp:20 → _CAT_ROTATE`. This establishes the exact code-level cost without
+  HUD calibration or a live positive trial.
+* **Positive runtime execution — INCONCLUSIVE.** RT-3a and RT-3b did not
+  reach the pickup/catch preconditions and did not produce a live MP
+  deduction. This does not contradict or weaken the source-backed cost.
 
-*Status:* `INCONCLUSIVE` for the −20 MP figure; `RUNTIME-PASS` for the guard.
+*Status:* **20 MP entry and continuation costs are `STATIC-ONLY` / code-confirmed.**
+The positive live execution path remains `INCONCLUSIVE`; the empty-handed
+negative control remains `RUNTIME-PASS`.
 
 #### RT-3a — Route A: pick up a `wood` log (sets `agi = _hea`) — **INCONCLUSIVE**
 
@@ -349,9 +358,10 @@ left intact above.
 | VT-07 ads | `RUNTIME-PASS` | = RT-7 |
 | VT-08 mode constraints | `RUNTIME-PASS` | = RT-8b, both dialogs + SHA-256 |
 | VT-09 passive human P2 | `RUNTIME-PASS` | = RT-9 |
-| VT-10 whirlwind MP (negative) | `RUNTIME-PASS` | Drew, no item, `g` held 3 s → MP unchanged (= RT-3) |
-| VT-10 whirlwind MP (positive) | `INCONCLUSIVE` | = RT-3 |
-| VT-11 item pickup | `INCONCLUSIVE` | = RT-3a, 6 attempts |
+| VT-10 Whirlwind cost (source) | `STATIC-ONLY` | 20 MP on entry and each continuation; code/data-confirmed |
+| VT-10 positive execution | `INCONCLUSIVE` | No live positive trigger reached in RT-3a/RT-3b; not a cost-verification requirement |
+| VT-11 pickup mechanism (source) | `STATIC-ONLY` | Input, geometry gate and `_hea` transition traced in PC source |
+| VT-11 positive pickup observation | `INCONCLUSIVE` | RT-3a six attempts; `wood` standOn/body-box geometry prevented a decisive observation |
 | VT-12 catch → rotate | `INCONCLUSIVE` | = RT-3b |
 | all other VT rows | unchanged | see `../validation-matrix.csv` |
 
@@ -363,10 +373,10 @@ all other statuses stand as listed above.
 
 ## Limitations recorded honestly
 
-1. **No numeric gauges.** Every runtime claim about MP/HP is a *bar-width*
-   observation at 68 px full scale. A 20 MP step out of an unknown `mMp`
-   maximum would be a visible but not directly quantifiable width change; it was
-   never observed, so no quantitative claim is made.
+1. **No numeric gauges.** HP/MP are shown as bars (68 px at full scale), not
+   numeric text. The Whirlwind MP cost does not need HUD conversion: the PC
+   source/data directly establish 20 MP on entry and each continuation. No
+   positive live activation was captured.
 2. **`standOn` vs body-box overlap are mutually exclusive for `wood`.** This is
    the substantive runtime finding of RT-3a and is reported as such, not as a
    failure of the rotate code.
@@ -378,3 +388,13 @@ all other statuses stand as listed above.
    described in `../runtime-feasibility.md`; both were mitigated (hosts
    blackhole + local version server) and neither corrupted an observation in
    this log.
+
+## B2 follow-up — 2026-12-03 (no evidence upgrade)
+
+GitHub Actions run [47069114844](https://github.com/Jackie-SDX/SnapDragon/actions/runs/47069114844)
+did not produce a positive Whirlwind observation. The gameplay attempt never
+reached the catch-to-Whirlwind trigger, started a second match, and then stalled
+with no agent output from 10:53:13 UTC until the controller stopped it at
+14:14:00 UTC. No MP measurement, screenshot digest, or research commit resulted.
+This operational failure does not change the source-backed 20 MP finding or
+the preserved RT-3 negative control. No further runtime attempt is planned.

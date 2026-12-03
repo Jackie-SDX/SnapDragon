@@ -280,3 +280,34 @@ untracked (`phase-2/decompilation/.gitignore`).
 against the Phase 2 export; suite is 21/21 with zero skips. Repository
 tracked state unchanged (gitignored restore only). Still no gameplay,
 Phase 2 suite, refactor, or release/tag work in this batch.
+
+---
+
+## 10. B5 closeout clarification (2026-12-03)
+
+The open-items list in §8 is preserved as the historical state **as of Phase
+3.1**. The following dispositions supersede those items for the Phase 1–3
+research closeout:
+
+1. **VT-10 / Whirlwind MP:** the entry cost (20 MP) and each continuation cost
+   (20 MP) are confirmed directly by PC source at `ObjH.as:2617-2619` and
+   `ObjH.as:4224/4235`; Drew's `RUN_CATCH` data independently supplies
+   `mp:20 → _CAT_ROTATE`. No manual MP-bar trial is required. The positive live
+   activation attempt remains inconclusive and is recorded in RT-3/RT-3a/RT-3b.
+2. **VT-11 / pickup:** the attack-input gate, collision preconditions and
+   `_hea` transition are established by the PC source. Six runtime wood
+   approaches did not produce a decisive pickup observation because
+   `standOn` and body-box overlap could not be satisfied together. No repeat
+   is planned; the matrix classifies the source-backed mechanism
+   `STATIC-ONLY`.
+3. **VT-M01:** retired from the manual worksheet because it duplicates the
+   source-confirmed MP cost. VT-M02…VT-M08 remain optional supplementary
+   user-session checks, not prerequisites for closing Phases 1–3.
+4. **EC-07 / Sinan:** the optional live Sinan sample could add runtime
+   corroboration for its pickup-pose signature, but is not required for the
+   static equivalence result: all 20 selectable characters are covered by
+   the seven data-derived playable classes. No B4 gameplay session is planned.
+
+**Closeout boundary:** no B3/B4 gameplay, no further controller fixes or
+runtime retries, no Phase 4, and no website publication are included in this
+closeout.

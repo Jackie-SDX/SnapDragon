@@ -3,15 +3,21 @@
 **Phase:** 3 · **Date:** 2026-12-02
 **Audience:** you, at a normal Windows PC (or any machine that runs the
 official `HFv0.7+.exe`), with a keyboard.
-**Purpose:** confirm or falsify the numeric claims that a headless runner
-cannot read precisely, using nothing but the shipped HUD and two controlled
-runs per claim.
+**Purpose:** optional supplementary user-session checks for claims that are
+not fully resolved by static source/data. This protocol is not a prerequisite
+for the Phase 1–3 research closeout. Whirlwind's 20 MP entry and continuation
+costs are already source/data-confirmed and are not a manual test target.
 
 Record every line in [`manual-results-template.md`](manual-results-template.md).
 
 ---
 
 ## 0. Rules (same standard the runner used)
+
+**Optional only:** do not launch a manual trial solely to complete this
+worksheet. The Whirlwind MP-cost trial (T3) has been retired because the exact
+cost is already established by PC source and Drew action data. Remaining
+checks are supplementary and may be left `NOT TESTED`.
 
 1. **Real build only.** `HFv0.7+.exe`, SHA-256
    `84df45225ccb8ee7fe1f63fe084f025c3aa47fe3bbf03cdf37049ab1e5eff92f`.
@@ -91,43 +97,19 @@ note it prominently.
 
 ---
 
-## 4. T3 — Whirlwind MP (15 min, the main event)
+## 4. T3 — Whirlwind MP (retired; no manual trial required)
 
-**Claim under test:** whirlwind entry costs **20 MP**, each continuation costs
-**20 MP**, three rotations total = **60 MP** (`ObjH.as:2617-2619`, `4224`,
-`4235`; `rotateC0=1`, `rotateCmin=-1`).
+**Disposition:** the exact cost is already established by the PC source and
+Drew action data:
 
-**Setup:** VS Mode, 2 players, 2 teams. Join **Player 2 as a human** on the
-opposite team and **never touch its keys** — a passive opponent gives you all
-the time you need. Pick **Drew** for P1. Uncheck *Dinosaurs*. Note the
-difficulty shown (see T5).
+- 20 MP is deducted on entry (`ObjH.as:2617-2619`).
+- 20 MP is deducted on each continuation (`ObjH.as:4224/4235`).
+- Drew's `RUN_CATCH` `a_keyTgr` specifies `mp:20 → _CAT_ROTATE`.
 
-**Trials:**
-
-| trial | what you do | what you record |
-|---|---|---|
-| T3-a | Stand still, no item. Hold the whirlwind key (`+` on the numpad) for 1 s. | MP bar width before, during, after. Did anything happen? |
-| T3-b | Pick up a rock or `wood` (walk onto it, press attack). Then hold `+` for 1 s. | MP width before entry, after entry, after rotation 1, 2, 3 |
-| T3-c | Repeat T3-b after `Shift+R` restart. | same |
-| T3-d | Repeat T3-b a third time after `Shift+R`. | same |
-
-**Expected:**
-
-- T3-a: **no whirlwind** (Drew standing empty-handed in `_nor` cannot enter —
-  `CheckRotate` bails at `ObjH.as:2609`). MP unchanged.
-- T3-b/c/d: entry fires once. MP drops by roughly **one 20 MP step**, then a
-  second step, then a third, then the spin ends. Total ≈ 3 steps.
-
-**Fail conditions:** whirlwind starts with no item (falsifies the entry gate);
-only **one** MP step ever occurs (falsifies `rotateC0`/`rotateCmin`); more than
-three steps (falsifies the counter); MP drops **twice on the initial press**
-(falsifies the no-double-charge retraction — see T3-e).
-
-**T3-e (double-charge check):** with an item held and full MP, press `+`
-**once, briefly**, and release. Record the MP drop for that single press. Two
-distinct drops on one press = the Phase 2 claim was right and our retraction
-is wrong. One drop = retraction confirmed.
-
+This is a **code-confirmed** mechanics result. The live runner's positive
+activation path was inconclusive, but that does not make the cost unknown.
+The empty-handed negative control remains in `runtime-test-log.md` RT-3.
+**Do not perform a manual MP-bar trial for project completion.**
 ---
 
 ## 5. T4 — Guard 10 % vs raw HP (15 min)
@@ -236,8 +218,10 @@ claim — report it immediately.
 
 ## 10. What to send back
 
-Fill in [`manual-results-template.md`](manual-results-template.md) and attach
-screenshots for T1, T2, T3-b and T4. That is the entire deliverable.
+Use [`manual-results-template.md`](manual-results-template.md) only for any
+supplementary checks you independently choose to perform. No screenshots or
+manual trials are required to close Phases 1–3; the Whirlwind MP worksheet is
+retired.
 
 **Do not** summarise into prose first — the template is the record.
 

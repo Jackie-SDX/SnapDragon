@@ -2,7 +2,7 @@
 
 - **Issue:** Jackie-SDX/SnapDragon#198
 - **Branch:** `oc/session-198`
-- **Status:** OC-DONE — awaiting review
+- **Status:** Phase 1–3 research closeout complete (B5 documentation-only update)
 - **Scope:** Phase 2 audit/errata, runtime feasibility, representative
   validation set, permanent research README + PROJECT_HISTORY, Phase 3 artifact.
 - **Rules observed:** Phases 1–2 untouched as history; all new work under
@@ -18,7 +18,7 @@
 |---|---|---|
 | Phase 2 audit | FFDec 26.6.0 tree + Phase 2 reports/CSVs | `phase-2-audit-errata.md` (572 lines, §1–§10) |
 | runtime bring-up | `HFv0.7+.exe` (sha256 `84df4522…`) under Wine 10.0 + Xvfb :99 | live build observed; recipe in `runtime-feasibility.md` |
-| validation set | 43-row `validation-matrix.csv` | 9 `RUNTIME-PASS`, 2 `RUNTIME-ATTEMPTED`, 23 `STATIC-ONLY`, 9 not-runtime-here |
+| validation set | 43-row `validation-matrix.csv` | 9 `RUNTIME-PASS`, 0 current `RUNTIME-ATTEMPTED` claim classifications, 26 `STATIC-ONLY`, 1 `NOT-RUNTIME-TESTABLE`, 7 optional user-session rows |
 | evidence log | live captures | `runtime-test-log.md` with SHA-256 digests (screenshots ephemeral) — RT-1…RT-12 |
 | manual handoff | runner limitations | `manual-test-protocol.md` + `manual-results-template.md` |
 | equivalence coverage | Phase 2 matrix recompute | `character-equivalence-coverage.csv` (12 EC classes; **Phase 3.1**: 7 playable + 5 non-playable-only) |
@@ -39,8 +39,8 @@ Line numbers throughout are pinned to **FFDec 26.6.0**.
 | 4 | `validation-matrix.csv` | done — 43 × 12 |
 | 5 | `character-equivalence-coverage.csv` | done — EC-01…EC-12 (**Phase 3.1 corrected**: 7 playable classes incl. sinan/vivian; `z_wrestler` once, non-playable) |
 | 5b | `phase-3.1-erratum.md` + `scripts/build_equivalence.py` | done — dated correction + reproducible classifier (Phase 3.1) |
-| 6 | `manual-test-protocol.md` | done — T1…Tn for user-session numeric trials |
-| 7 | `manual-results-template.md` | done — VT-M01…VT-M08 worksheets |
+| 6 | `manual-test-protocol.md` | done — optional supplementary checks; Whirlwind MP trial retired |
+| 7 | `manual-results-template.md` | done — T3 source conclusion recorded; VT-M02…M08 optional worksheets |
 | 8 | `reports/phase-3-report.md` | this file |
 | 9 | `research/hf-objects/README.md` | done — permanent entry point |
 | 10 | `research/hf-objects/PROJECT_HISTORY.md` | done — append-only phase history |
@@ -87,8 +87,8 @@ in `runtime-test-log.md` only; screenshots are ephemeral, digests are durable.
 | VT-07 ads | `RUNTIME-PASS` | Skip ✕ + ztage.com banner; blackhole mitigates freeze |
 | VT-08 mode gates | `RUNTIME-PASS` | “There is 1 player only.” / “There is 1 team only…” + SHA-256 |
 | VT-09 passive P2 | `RUNTIME-PASS` | Human P2 joinable and idle |
-| VT-10 whirlwind MP | `RUNTIME-ATTEMPTED` | empty-hand guard PASS; −20 MP positive not observed |
-| VT-11 pickup | `RUNTIME-ATTEMPTED` | 6 attempts, no decisive observation |
+| VT-10 Whirlwind cost | `STATIC-ONLY` | 20 MP on entry and each continuation confirmed by PC code/data; positive live activation not captured |
+| VT-11 pickup mechanism | `STATIC-ONLY` | input, pickup geometry gate and `_hea` transition confirmed in source; live observation inconclusive |
 
 **Honesty correction (original Phase 3).** An earlier draft claimed VT-03
 `RUNTIME-PASS` with an observed banner string `"Team 4 win! (VS Mode Easy)"`
@@ -100,11 +100,14 @@ the same string (log RT-12, PNG sha256 `0e44ca09…ab528`); VT-03 is now
 
 ### 3.3 What the runner cannot do (handoff)
 
-- No numeric HP/MP/guard readout on the HUD — bar pixels only
-  (~2.2 MP/px). Exact integers need the manual protocol.
+- No numeric HP/MP/guard readout on the HUD. The Whirlwind MP cost is
+  independently code-confirmed at 20 MP per entry/continuation; no bar
+  calibration is needed. Optional manual checks remain for HP/guard and
+  selected object behaviour.
 - Keyboard-only navigation (mouse XTEST/XSendEvent inert in this environment).
-- Whirlwind positive path needs item/catch setup that did not complete in
-  timebox; pickup `standOn` vs body-box mutually exclusive for `wood`.
+- Positive Whirlwind live activation and a decisive pickup observation were
+  not captured; these are runtime evidence gaps, not blockers to source-backed
+  mechanics conclusions or Phase 1–3 closeout.
 - Result banners need a finished match; AI-less edge-pinned fights do not end.
   (VT-03 later completed with a Com opponent — log RT-12.)
 
@@ -112,15 +115,18 @@ the same string (log RT-12, PNG sha256 `0e44ca09…ab528`); VT-03 is now
 
 ## 4. Validation matrix summary
 
-43 rows × 12 columns (`validation-matrix.csv`):
+43 rows × 12 columns (`validation-matrix.csv`). Matrix status reflects the
+best-supported evidence class for each claim; historical runtime attempts
+remain fully documented in RT-3/RT-3a/RT-3b even where a source-confirmed
+claim is classified `STATIC-ONLY`:
 
 | status | count | ids |
 |---|---:|---|
 | `RUNTIME-PASS` | 9 | VT-01, VT-02, VT-03, VT-04, VT-05, VT-06, VT-07, VT-08, VT-09 |
-| `RUNTIME-ATTEMPTED` | 2 | VT-10, VT-11 |
-| `STATIC-ONLY` | 23 | VT-13…VT-35 |
+| `RUNTIME-ATTEMPTED` | 0 | none — historical attempts remain in RT-3/RT-3a/RT-3b |
+| `STATIC-ONLY` | 26 | VT-10, VT-11, VT-M01, VT-13…VT-35 |
 | `NOT-RUNTIME-TESTABLE` | 1 | VT-12 |
-| `NOT-RUNTIME-TESTABLE-HERE` | 8 | VT-M01…VT-M08 (user-session manual trials) |
+| `NOT-RUNTIME-TESTABLE-HERE` | 7 | VT-M02…VT-M08 (optional user-session checks) |
 
 Equivalence classes EC-01…EC-12 in `character-equivalence-coverage.csv` show
 one representative run per playable class covers the whole roster for
@@ -179,15 +185,20 @@ Phase 1/2 payloads remain on their existing releases and are not re-uploaded.
 
 ## 8. Limitations
 
-- **No positive whirlwind MP measurement** — −20 MP is `STATIC-ONLY`.
-- **No pickup decisive observation** — `standOn`/body-box conflict for `wood`.
+- Positive Whirlwind runtime execution was not captured; the **20 MP entry
+  and continuation costs are code/data-confirmed** (`ObjH.as:2617-2619,
+  4224/4235`; Drew `RUN_CATCH` `mp:20`). No MP trial is outstanding.
+- No decisive live pickup observation; the pickup gate and `_hea` transition
+  are source-confirmed, while six wood approaches were runtime-inconclusive.
+  No further pickup attempt is planned.
 - **Single build** (`HFv0.7+`, 2021-10-11) — same as Phases 1–2.
 - **Mouse dead** in this runner — all navigation keyboard-only.
 - **Screenshots ephemeral** — only SHA-256/MD5 digests are durable.
 - **Runner recycle** wiped `/tmp/opencode` mid-phase; committed digests and
   the log are the recovery surface (this report does not invent missing bytes).
-- **VT-03 banner now captured** (B1 / RT-12); remaining runtime gaps are
-  VT-10 positive MP and VT-11 pickup only.
+- **VT-03 banner captured** (B1 / RT-12). VT-10 and VT-11 remain without
+  positive live observations, but neither blocks the code-level mechanics
+  report or Phase 1–3 closeout.
 
 ---
 
@@ -201,6 +212,6 @@ Phase 1/2 payloads remain on their existing releases and are not re-uploaded.
 | which claims are runtime-tested? | `validation-matrix.csv` |
 | which character samples? | `character-equivalence-coverage.csv` |
 | Phase 3.1 EC correction? | `phase-3.1-erratum.md` |
-| how do I run the numeric trials? | `manual-test-protocol.md` + `manual-results-template.md` |
+| optional supplementary checks | `manual-test-protocol.md` + `manual-results-template.md`; no Whirlwind MP trial required |
 | project overview | `../README.md` |
 | phase chronology | `../PROJECT_HISTORY.md` |

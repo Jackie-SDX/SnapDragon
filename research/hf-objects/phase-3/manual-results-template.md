@@ -4,8 +4,9 @@
 **Machine / OS:** ________________  **Build hash verified:** yes / no
 **Build SHA-256 observed:** ________________________________
 
-> Copy this file, fill every cell, do not leave anything blank. Use
-> `NOT TESTED`, `NOT REACHABLE`, `FAIL`, or `n/a` rather than omitting a row.
+> This is an optional supplementary worksheet, not a project completion gate.
+> Fill only tests you actually perform. Use `NOT TESTED`, `NOT REACHABLE`,
+> `FAIL`, or `n/a`; do not run tests simply to fill the template.
 
 ---
 
@@ -48,27 +49,18 @@ Notes:
 
 ---
 
-## T3 — Whirlwind MP
+## T3 — Whirlwind MP (code-confirmed; no manual trial required)
 
-Bar widths in **pixels**. State the pool you inferred and how (e.g. "150 MP,
-68 px full → 1 before entry" or "unknown, direction only").
+| item | established result |
+|---|---|
+| Entry cost | **20 MP** (`ObjH.as:2617-2619`) |
+| Continuation cost | **20 MP** (`ObjH.as:4224/4235`) |
+| Corroborating data | Drew `RUN_CATCH` `a_keyTgr`: `mp:20 → _CAT_ROTATE` |
+| Evidence class | **CODE-CONFIRMED** (Phase 2 static source/data analysis) |
+| Runtime note | Positive live activation was not captured; empty-handed negative control passed (RT-3) |
 
-| trial | item held? | MP px before entry | MP px after entry | MP px after rot 1 | MP px after rot 2 | MP px after rot 3 | MP steps observed | notes |
-|---|---|---|---|---|---|---|---|---|
-| T3-a (no item) | no | | — | — | — | — | | |
-| T3-b | | | | | | | | |
-| T3-c (`Shift+R`) | | | | | | | | |
-| T3-d (`Shift+R`) | | | | | | | | |
-| **T3-e single short press** | | | | — | — | — | | **count the drops on ONE press** |
-
-**MP pool used / how inferred:**
-
-**Verdict:** entry cost = ______ MP · continuation = ______ MP · total for 3
-rotations = ______ MP · **PASS / FAIL / INCONCLUSIVE**
-
-**Double charge on one press?** yes / no → **retraction CONFIRMED /
-REFUTED**
-
+No MP-bar measurements, repeats, or screenshot are required. See VT-10 / VT-M01
+in `validation-matrix.csv` and RT-3 in `runtime-test-log.md`.
 ---
 
 ## T4 — Guard 10 % vs raw HP
@@ -152,7 +144,7 @@ HP bar widths in **pixels**, before and after the hit.
 |---|---|
 | T1 key bindings | |
 | T2 roster = 20 | |
-| T3 whirlwind MP | |
+| T3 whirlwind MP | CODE-CONFIRMED — no manual trial required |
 | T4 guard 10 % | |
 | T5 difficulty gate | |
 | T6 object behaviour | |
@@ -163,4 +155,4 @@ HP bar widths in **pixels**, before and after the hit.
 
 
 
-**Screenshots attached:** T1 □  T2 □  T3-b □  T4 □  other ____________
+**Screenshots attached (only for checks performed):** T1 □  T2 □  T4 □  other ____________

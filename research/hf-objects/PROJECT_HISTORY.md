@@ -199,3 +199,48 @@ history; main `28c69f14…`.
   on menu-navigation debugging and an unbounded AI-less fight loop; Phase 3
   close-out prioritized honest statuses + deliverables over further combat
   grinding.
+
+---
+
+## 2026-12-03 — B5 documentation closeout (Phases 1–3)
+
+**Purpose:** close the research record without spending more runtime or
+controller resources on claims already established by the official PC source.
+
+**B2 disposition (run 47069114844):** no positive Whirlwind execution or MP
+measurement was obtained. The attempt did not reach the catch-to-Whirlwind
+trigger, entered a second match, and then stalled without agent output from
+10:53:13 UTC to 14:14:00 UTC. No evidence digest or research commit resulted.
+The failure is retained as an operational limitation; it is not treated as
+evidence against the code.
+
+**Source-backed claim corrections:**
+
+1. **Whirlwind cost — code-confirmed:** `ObjH.as:2617-2619` deducts 20 MP
+   on entry; `ObjH.as:4224/4235` deducts 20 MP on each continuation. Drew's
+   `RUN_CATCH` action data independently specifies `mp:20 → _CAT_ROTATE`.
+   VT-10 and VT-M01 are therefore `STATIC-ONLY`; no MP-bar calibration or
+   additional gameplay test is required. RT-3's empty-handed negative
+   control remains `RUNTIME-PASS`; the positive live route remains
+   inconclusive and is explicitly separated from the source conclusion.
+2. **Pickup mechanism — source-confirmed:** the attack-input gate, body-box
+   and `standOn` preconditions, and `_hea` transition are traced in the PC
+   source. The six wood attempts remain runtime-inconclusive; no further
+   attempt is planned. VT-11 is classified `STATIC-ONLY` for the documented
+   mechanism, without claiming a successful live pickup.
+3. **Manual tests:** VT-M01 / the Whirlwind MP worksheet is retired.
+   VT-M02…VT-M08 remain optional supplementary checks; none is required
+   to close the static research phases.
+4. **Character equivalence:** the optional Sinan live sample is not a
+   closeout requirement. The seven data-derived playable equivalence classes
+   already cover all 20 selectable characters.
+
+**Validation matrix:** 43 rows × 12 columns — 9 `RUNTIME-PASS`, 0 current
+`RUNTIME-ATTEMPTED` claim classifications, 26 `STATIC-ONLY`, 1
+`NOT-RUNTIME-TESTABLE`, and 7 `NOT-RUNTIME-TESTABLE-HERE` optional checks.
+Historical runtime attempts remain detailed in `runtime-test-log.md`.
+
+**Scope completed:** matrix, runtime log, manual protocol/template, Phase 3
+report, Phase 3.1 erratum, README and this append-only history updated as a
+documentation-only closeout. No game files, research code, HFX assets, or
+controller workflows were changed. No Phase 4 or website publication.
