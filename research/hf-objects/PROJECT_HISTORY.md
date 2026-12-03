@@ -146,6 +146,48 @@ present (restored from the Phase 1 payload when needed).
 
 ---
 
+## 2026-12-03 — Batch B1 complete (VT-03 result banner)
+
+**Question:** Can the official PC build finish a VS Easy match and show the
+result banner under the runner, with a durable digest?
+
+**Outcome:**
+
+1. **Controlled match** under Wine 10.0 + Xvfb `:99` on unmodified
+   `HFv0.7+.exe` (sha256 `84df4522…`): title → VS Mode → P1 (Team 1) + Com
+   Lucas (Team 4) → Game Setting **Easy** → Start Fight → match ends →
+   **Continue** reveals the banner.
+2. **Banner observed verbatim:** `Team 4 win! (VS Mode Easy)` plus
+   `Play again (Enter) Quit to Game Menu (Esc)`. Source path `World.as:4374`.
+3. **Evidence (ephemeral PNG, not committed):** `vt03_result_banner.png`
+   SHA-256 `0e44ca092acbfc7640763f464178554638e4d04a7f2eec0c0e75a32c2a4ab528`,
+   md5 `10688da5438ba5fd789baf89de12fd14`, 228809 B, 960×540,
+   capture `2026-12-03T06:42:29Z`.
+4. **VT-03 upgraded** `RUNTIME-ATTEMPTED` → `RUNTIME-PASS` in
+   `phase-3/validation-matrix.csv`, evidence `runtime-test-log.md` **RT-12**.
+   Matrix now **9 PASS / 2 ATTEMPTED** (remaining: VT-10, VT-11).
+5. **Mapping correction recorded:** Easy button is `GameSettingMenu.SetDiff(3)`
+   so `Global.diff == 3` (same as default), **not** `diff <= 1`. Old VT-03
+   parenthetical “`diff<=1` reachable via Easy” corrected in matrix/protocol/
+   errata §5; VT-16 note updated (still `STATIC-ONLY`, not upgraded).
+6. **Retraction preserved:** the original unlogged `"Team 4 win! (VS Mode
+   Easy)"` claim remains retracted; RT-12 is a new digest-backed capture and
+   does not restore that claim without evidence. RT-11 stays as the honest
+   first-attempt record.
+
+**Files touched (minimal):** `validation-matrix.csv` (VT-03, VT-16 notes),
+`runtime-test-log.md` (inventory + RT-12 + VT table), `runtime-feasibility.md`,
+`manual-test-protocol.md` §6, `phase-2-audit-errata.md` §5 runtime
+corroboration, `reports/phase-3-report.md`, `phase-3.1-erratum.md` §8 open
+items, this history entry.
+
+**Not started:** B2–B6, Phase 4, website. VT-10 / VT-11 / VT-M* unchanged.
+
+**Untouched:** Phase 1/2 artifacts; published tags/releases; retraction
+history; main `28c69f14…`.
+
+---
+
 ## Session / runner notes (operational, not phase content)
 
 - Worktrees under `/home/runner/work/_temp/opencode-agent-*` are disposable;

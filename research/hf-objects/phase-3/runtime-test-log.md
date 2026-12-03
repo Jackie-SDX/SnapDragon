@@ -267,13 +267,13 @@ HP/MP bars rendered, stage props (`wood` logs) and a resting Triceratops present
 *Evidence:* `rt_00_title.png`, `rt_01_after_try.png`, `rt_02_mode.png`,
 `rt_06_next.png`, `root_after.png`.
 
-### RT-11 — VS Easy match started; result banner **not** captured — **RUNTIME-ATTEMPTED**
+### RT-11 — VS Easy match started; result banner **not** captured (first attempt) — **RUNTIME-ATTEMPTED**
 
-*Claim under test (VT-03):* the VS difficulty selector maps onto `Global.diff`
-so `diff <= 1` branches are reachable; expected banner format from source
-`World.as:4374` is `Team N win! (VS Mode Easy)` when `diff == 3`.
+*Claim under test (VT-03):* the VS difficulty selector maps onto `Global.diff`;
+expected banner format from source `World.as:4374` is `Team N win! (VS Mode
+Easy)` when `diff == 3`.
 
-*What was achieved:*
+*What was achieved (first attempt):*
 
 * Game Setting opened with **Difficulty = Easy** already selected
   (`vt03_gameset.png`, md5 `8e0dc5f2d3fbe33f52002df3ffb1111e`).
@@ -283,12 +283,56 @@ so `diff <= 1` branches are reachable; expected banner format from source
   the map edge) never produced a KO or result banner before the controlled
   timebox. No banner string was observed.
 
-*Status:* `RUNTIME-ATTEMPTED`. The reachability claim is **not** upgraded to
-PASS on this evidence. Banner format remains **STATIC** from `World.as:4374`.
-An earlier draft of `runtime-feasibility.md` / `phase-2-audit-errata.md` /
+*Status:* `RUNTIME-ATTEMPTED` for this attempt only. Superseded by **RT-12**,
+which completed a VS Easy match and captured the banner. An earlier draft of
+`runtime-feasibility.md` / `phase-2-audit-errata.md` /
 `manual-test-protocol.md` cited an unlogged `"Team 4 win! (VS Mode Easy)"`
-observation — **retracted**; no such entry or screenshot digest ever existed
-in this log.
+observation **before any digest existed** — **retracted** at the time; RT-12 is
+a new, independent capture with a recorded SHA-256 and does not restore that
+retracted claim without evidence.
+
+### RT-12 — VS Easy result banner captured — **RUNTIME-PASS**
+
+*Claim under test (VT-03):* selecting **Difficulty = Easy** in Game Setting
+maps onto `Global.diff` and the end-of-match banner names that difficulty
+(`World.as:4374`).
+
+*Method (controlled, one match):* Wine 10.0 + Xvfb `:99`, unmodified
+`HFv0.7+.exe` (SHA-256 `84df45225ccb8ee7fe1f63fe084f025c3aa47fe3bbf03cdf37049ab1e5eff92f`),
+keyboard-only via `xdotool key --window $WID`. Flow: title → Try the game →
+START GAME → VS Mode → join **Player 1 (Team 1)** + **Com (Team 4, Lucas)** →
+Game Setting **Easy**, Dinosaurs off → Start Fight → match ends (P1 Die;
+Com Lucas Hero Kill 1) → **Continue** reveals the question canvas banner.
+Window WID `8388609` (960×540). Capture `2026-12-03T06:42:29Z`.
+
+*Observation:* banner title text (OCR + visual):
+
+```
+Team 4 win! (VS Mode Easy)
+Play again (Enter) Quit to Game Menu (Esc)
+```
+
+Team 4 (Com) won; difficulty token is **Easy** as selected. Source path:
+`World.as:4374` builds `winMan + " win" + " (" + vsMode/battleMode + " " +
+difficultyWord + ")"` where `Global.diff == 3 → easy_text`.
+
+*Difficulty mapping (source, this run):* `Page/GameSettingMenu.as` Easy button
+calls `SetDiff(3)` → `Global.diff = 3` (Normal=2, Hard=1, Crazy=0;
+`UpdateUI_diff` highlights Easy for `diff` not in {0,1,2}). Default
+`Data/Global.as:179` is also `diff = 3`. **Easy is `Global.diff == 3`, not
+`diff <= 1`.** The old VT-03 parenthetical “`diff<=1` branches reachable via
+Easy” is incorrect for this selector; `diff <= 1` damage-tier branches
+(`World.as:7321/7352`) correspond to Hard/Crazy, not Easy. VT-03 PASS is for
+the banner/selector reachability claim only.
+
+*Evidence:* `vt03_result_banner.png` (same bytes as `end_after_cont.png`)
+SHA-256 `0e44ca092acbfc7640763f464178554638e4d04a7f2eec0c0e75a32c2a4ab528`,
+md5 `10688da5438ba5fd789baf89de12fd14`, 228809 B, PNG 960×540.
+Screenshots remain ephemeral under `/tmp/opencode/shots/` (not committed).
+
+*Status:* `RUNTIME-PASS` — VT-03 upgraded in `../validation-matrix.csv` to
+RT-12. Prior RT-11 attempt and the historical unlogged-banner retraction are
+left intact above.
 
 ---
 
@@ -298,7 +342,7 @@ in this log.
 | --- | --- | --- |
 | VT-01 default keys | `RUNTIME-PASS` | = RT-1 |
 | VT-02 roster / join | `RUNTIME-PASS` | = RT-2 |
-| VT-03 difficulty gate (banner) | `RUNTIME-ATTEMPTED` | = RT-11 — Easy+match start only |
+| VT-03 difficulty gate (banner) | `RUNTIME-PASS` | = RT-12 — banner `Team 4 win! (VS Mode Easy)`; Easy=`diff==3` |
 | VT-04 bars observable | `RUNTIME-PASS` | = RT-4 |
 | VT-05 difficulty selector UI | `RUNTIME-PASS` | = RT-5 |
 | VT-06 hotkeys | `RUNTIME-PASS` | = RT-6 |
@@ -312,8 +356,8 @@ in this log.
 | all other VT rows | unchanged | see `../validation-matrix.csv` |
 
 `../validation-matrix.csv` has **not** been edited to upgrade any row on the
-strength of the two `INCONCLUSIVE` routes or the VT-11 attempt. Only rows whose
-evidence is listed above may be marked `RUNTIME-PASS`.
+strength of the two `INCONCLUSIVE` routes. Only VT-03 was upgraded (RT-12);
+all other statuses stand as listed above.
 
 ---
 

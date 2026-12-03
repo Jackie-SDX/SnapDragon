@@ -178,9 +178,12 @@ to `Data/Global.as:69` is used. Matrix input is always
 
 ---
 
-## 8. Open items carried forward (unchanged)
+## 8. Open items carried forward (as of Phase 3.1)
 
-- Finish a VS Easy match and capture the result banner (VT-03).
+- ~~Finish a VS Easy match and capture the result banner (VT-03).~~ **Done
+  Batch B1 (2026-12-03):** log RT-12, `RUNTIME-PASS`, PNG sha256
+  `0e44ca09…ab528`. (This erratum’s §7 “no change to VT-03” remains true of
+  Phase 3.1 scope; B1 is a later batch.)
 - Positive whirlwind −20 MP measurement (VT-10).
 - Decisive pickup observation (VT-11).
 - User-session manual numeric trials (VT-M01…VT-M08).

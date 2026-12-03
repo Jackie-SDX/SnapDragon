@@ -330,14 +330,18 @@ The story-mode branch (`7361-7371`) is the only place `0.8 - diff*0.1` applies.
 guarded `hpDeducted = a1.hp * 0.1 * effStr` at `7521`;
 `victimG = 0` immediately before `Killed()` at `7584`.
 
-**Runtime corroboration.** `[RUNTIME-ATTEMPTED]` Game Setting with **Easy**
-was selected and a VS match was started under the runner, so the difficulty
-selector does reach a live game. The **result banner was never captured**
-(before timebox), so the claim that Easy maps onto `Global.diff <= 1` rests on
-the static read of `World.as:4374` (`diff==3 → easy_text`) plus the selector
-UI (log RT-5), not on a observed banner string. Prior drafts of this paragraph
-cited an unlogged `"Team 4 win! (VS Mode Easy)"` observation — retracted; no
-such entry exists in `runtime-test-log.md`. See log RT-11.
+**Runtime corroboration.** `[RUNTIME-PASS]` (log **RT-12**, 2026-12-03) — VS
+Easy match finished under the runner; banner after Continue observed verbatim
+`Team 4 win! (VS Mode Easy)` (PNG sha256
+`0e44ca092acbfc7640763f464178554638e4d04a7f2eec0c0e75a32c2a4ab528`). This
+confirms the difficulty selector reaches `Global.diff` and the `World.as:4374`
+banner path. **Mapping correction:** `GameSettingMenu.as` Easy button calls
+`SetDiff(3)`, so Easy is `Global.diff == 3` (same as default), **not**
+`diff <= 1`. The `Global.diff <= 1` coefficient branches therefore stay dead
+on Easy; they open only on Hard (`1`) / Crazy (`0`). An earlier draft cited an
+unlogged `"Team 4 win! (VS Mode Easy)"` observation before any digest existed
+— **retracted** (see log RT-11); RT-12 is the first digest-backed capture and
+does not restore that retracted claim without evidence.
 
 ---
 

@@ -159,21 +159,28 @@ number you read is the *pre-break* value — note it, do not use it.
 ## 6. T5 — Difficulty gate (5 min)
 
 **Claim under test:** the VS difficulty selector maps onto `Global.diff`, and
-**Easy** selects a value ≤ 1, making the `Global.diff <= 1` branches reachable
-(`World.as:7321`, `7352`).
+the result banner names the difficulty that was selected
+(`World.as:4374`).
+
+**Source mapping (GameSettingMenu):** Easy → `SetDiff(3)`, Normal → `2`,
+Hard → `1`, Crazy → `0`. Easy is therefore `Global.diff == 3`, **not**
+`diff <= 1`. Default `Data/Global.as:179` is also `diff = 3`.
 
 1. In VS setup / Game Setting, cycle **Difficulty** and write down every option
    you see.
 2. Start a match on **Easy**, play to the end, and write down the **result
-   banner verbatim**. (The runner reached Easy + a live match but did **not**
-   capture a banner before timebox — see `runtime-test-log.md` RT-11. The
-   expected format from source is `Team N win! (VS Mode Easy)` at
-   `World.as:4374`; treat any prior claim of having seen that string as
-   unverified until a fresh capture exists.)
-3. Repeat on **Crazy** and record that banner.
+   banner verbatim**. The runner completed this (log **RT-12**): observed
+   `Team 4 win! (VS Mode Easy)` with PNG SHA-256
+   `0e44ca092acbfc7640763f464178554638e4d04a7f2eec0c0e75a32c2a4ab528`.
+   An earlier unlogged claim of that string was retracted (RT-11 history);
+   RT-12 is the first digest-backed capture. In trial mode the banner is on
+   `question_canvas` and needs **Continue** after the match ends.
+3. Repeat on **Crazy** and record that banner (optional; not required for VT-03).
 
 **Pass** if the banner names the difficulty you chose. That confirms the
 selector reaches the mode variable; it does **not** prove any coefficient.
+Note: `Global.diff <= 1` damage-tier branches (`World.as:7321/7352`) open on
+**Hard/Crazy**, not on Easy.
 
 ---
 

@@ -18,8 +18,8 @@
 |---|---|---|
 | Phase 2 audit | FFDec 26.6.0 tree + Phase 2 reports/CSVs | `phase-2-audit-errata.md` (572 lines, §1–§10) |
 | runtime bring-up | `HFv0.7+.exe` (sha256 `84df4522…`) under Wine 10.0 + Xvfb :99 | live build observed; recipe in `runtime-feasibility.md` |
-| validation set | 43-row `validation-matrix.csv` | 8 `RUNTIME-PASS`, 3 `RUNTIME-ATTEMPTED`, 23 `STATIC-ONLY`, 9 not-runtime-here |
-| evidence log | live captures | `runtime-test-log.md` with SHA-256 digests (screenshots ephemeral) |
+| validation set | 43-row `validation-matrix.csv` | 9 `RUNTIME-PASS`, 2 `RUNTIME-ATTEMPTED`, 23 `STATIC-ONLY`, 9 not-runtime-here |
+| evidence log | live captures | `runtime-test-log.md` with SHA-256 digests (screenshots ephemeral) — RT-1…RT-12 |
 | manual handoff | runner limitations | `manual-test-protocol.md` + `manual-results-template.md` |
 | equivalence coverage | Phase 2 matrix recompute | `character-equivalence-coverage.csv` (12 EC classes; **Phase 3.1**: 7 playable + 5 non-playable-only) |
 | tests | Phase 2 `scripts/tests/` | **28/28 pass** (needs Phase 1 `extracted/hf-pc/data`) |
@@ -35,7 +35,7 @@ Line numbers throughout are pinned to **FFDec 26.6.0**.
 |---|---|---|
 | 1 | `phase-2-audit-errata.md` | done — 10 sections, every Phase 2 citation re-checked |
 | 2 | `runtime-feasibility.md` | done — verdict YES; recipe, hazards, observed table |
-| 3 | `runtime-test-log.md` | done — RT-1…RT-11, SHA-256 inventory, honest statuses |
+| 3 | `runtime-test-log.md` | done — RT-1…RT-12, SHA-256 inventory, honest statuses |
 | 4 | `validation-matrix.csv` | done — 43 × 12 |
 | 5 | `character-equivalence-coverage.csv` | done — EC-01…EC-12 (**Phase 3.1 corrected**: 7 playable classes incl. sinan/vivian; `z_wrestler` once, non-playable) |
 | 5b | `phase-3.1-erratum.md` + `scripts/build_equivalence.py` | done — dated correction + reproducible classifier (Phase 3.1) |
@@ -80,7 +80,7 @@ in `runtime-test-log.md` only; screenshots are ephemeral, digests are durable.
 |---|---|---|
 | VT-01 keys | `RUNTIME-PASS` | Key Setting grid = `Global.defaultKeys` |
 | VT-02 roster | `RUNTIME-PASS` | 20 selectable names, join works |
-| VT-03 difficulty banner | `RUNTIME-ATTEMPTED` | Easy + match start only; **banner never captured** |
+| VT-03 difficulty banner | `RUNTIME-PASS` | Banner **`Team 4 win! (VS Mode Easy)`** captured (RT-12, sha256 `0e44ca09…`); Easy = `Global.diff==3` via `SetDiff(3)` |
 | VT-04 bars | `RUNTIME-PASS` | HP red / MP blue, full width 68 px; only numeric channel |
 | VT-05 Game Setting | `RUNTIME-PASS` | Easy/Normal/Hard/Crazy + Dinosaurs/Giant/Ridee/Normalize |
 | VT-06 hotkeys | `RUNTIME-PASS` | Chat/Pause/Restart/Quit/Zoom/Resolution rows |
@@ -90,11 +90,13 @@ in `runtime-test-log.md` only; screenshots are ephemeral, digests are durable.
 | VT-10 whirlwind MP | `RUNTIME-ATTEMPTED` | empty-hand guard PASS; −20 MP positive not observed |
 | VT-11 pickup | `RUNTIME-ATTEMPTED` | 6 attempts, no decisive observation |
 
-**Honesty correction applied this phase.** An earlier draft claimed VT-03
-`RUNTIME-PASS` with an observed banner string `"Team 4 win! (VS Mode Easy)"`.
-That string never existed in the evidence log or any screenshot digest. It is
-**retracted** everywhere; VT-03 is `RUNTIME-ATTEMPTED`. Banner *format* remains
-static from `World.as:4374`.
+**Honesty correction (original Phase 3).** An earlier draft claimed VT-03
+`RUNTIME-PASS` with an observed banner string `"Team 4 win! (VS Mode Easy)"`
+**before any digest existed**. That claim was **retracted** everywhere.
+**Batch B1 (2026-12-03)** later produced a genuine, digest-backed capture of
+the same string (log RT-12, PNG sha256 `0e44ca09…ab528`); VT-03 is now
+`RUNTIME-PASS` on that new evidence only. Easy maps to `Global.diff == 3`
+(`GameSettingMenu.SetDiff(3)`), not `diff <= 1`.
 
 ### 3.3 What the runner cannot do (handoff)
 
@@ -104,6 +106,7 @@ static from `World.as:4374`.
 - Whirlwind positive path needs item/catch setup that did not complete in
   timebox; pickup `standOn` vs body-box mutually exclusive for `wood`.
 - Result banners need a finished match; AI-less edge-pinned fights do not end.
+  (VT-03 later completed with a Com opponent — log RT-12.)
 
 ---
 
@@ -113,8 +116,8 @@ static from `World.as:4374`.
 
 | status | count | ids |
 |---|---:|---|
-| `RUNTIME-PASS` | 8 | VT-01, VT-02, VT-04, VT-05, VT-06, VT-07, VT-08, VT-09 |
-| `RUNTIME-ATTEMPTED` | 3 | VT-03, VT-10, VT-11 |
+| `RUNTIME-PASS` | 9 | VT-01, VT-02, VT-03, VT-04, VT-05, VT-06, VT-07, VT-08, VT-09 |
+| `RUNTIME-ATTEMPTED` | 2 | VT-10, VT-11 |
 | `STATIC-ONLY` | 23 | VT-13…VT-35 |
 | `NOT-RUNTIME-TESTABLE` | 1 | VT-12 |
 | `NOT-RUNTIME-TESTABLE-HERE` | 8 | VT-M01…VT-M08 (user-session manual trials) |
@@ -176,7 +179,6 @@ Phase 1/2 payloads remain on their existing releases and are not re-uploaded.
 
 ## 8. Limitations
 
-- **No completed VS result banner** — VT-03 stays `RUNTIME-ATTEMPTED`.
 - **No positive whirlwind MP measurement** — −20 MP is `STATIC-ONLY`.
 - **No pickup decisive observation** — `standOn`/body-box conflict for `wood`.
 - **Single build** (`HFv0.7+`, 2021-10-11) — same as Phases 1–2.
@@ -184,6 +186,8 @@ Phase 1/2 payloads remain on their existing releases and are not re-uploaded.
 - **Screenshots ephemeral** — only SHA-256/MD5 digests are durable.
 - **Runner recycle** wiped `/tmp/opencode` mid-phase; committed digests and
   the log are the recovery surface (this report does not invent missing bytes).
+- **VT-03 banner now captured** (B1 / RT-12); remaining runtime gaps are
+  VT-10 positive MP and VT-11 pickup only.
 
 ---
 

@@ -168,7 +168,8 @@ Full detail and IDs are in `runtime-test-log.md`. Summary:
 | RT-7 | An ad overlay (`Skip ✕`) and a `ztage.com` banner appear in-match; `AddClickAwayAd` fires in Story mode | **RUNTIME-PASS** — hazard documented |
 | RT-8 | VS setup requires **≥2 players and ≥2 teams**. Observed dialogs verbatim: **"There is 1 player only."** and **"There is 1 team only. Need at least 2 teams to start a game."** | **RUNTIME-PASS** — constrains test design |
 | RT-9 | A **human** Player 2 card can be joined and left idle → a genuinely passive opponent, which is the correct bench for unconfounded measurements | **RUNTIME-PASS** |
-| RT-11 | VS Easy selected and match started (`vt03_gameset` / `vt03_ingame`); **result banner never captured** before timebox | **RUNTIME-ATTEMPTED** — banner format remains STATIC from `World.as:4374` |
+| RT-11 | First attempt: VS Easy selected and match started (`vt03_gameset` / `vt03_ingame`); **result banner not captured** before timebox | **RUNTIME-ATTEMPTED** (attempt only; superseded by RT-12) |
+| RT-12 | VS Easy match finished; banner after Continue: **`Team 4 win! (VS Mode Easy)`** (`vt03_result_banner.png` sha256 `0e44ca09…ab528`) | **RUNTIME-PASS** — VT-03 upgraded; Easy button is `SetDiff(3)` so `Global.diff==3` |
 
 **Numeric guard/HP/MP/durability values were not measured.** The HUD exposes
 only bars, no numbers (verified: no numeric HP/MP text draw exists in the
