@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objects — Hero Fighter PC Guide</title>
+<meta name="description" content="How battlefield objects work in Hero Fighter PC v0.7+: pickup, holding, throwing, damage, durability, guard, Drew's whirlwind, structures and character differences. Reverse-engineered from the official build.">
+<style>
+/* =========================================
+   HFE ARTICLE DESIGN SYSTEM - START
+   ========================================= */
+
+.hfe-article {
+
+    /* Design variables */
+
+    --hfe-article-accent: #ECA04F;
+    --hfe-article-primary: #AC221F;
+    --hfe-article-text: #FFFFFF;
+    --hfe-article-muted: #E4C8BC;
+
+    --hfe-article-background: rgba(255, 255, 255, 0.035);
+    --hfe-article-border: rgba(255, 255, 255, 0.1);
+    --hfe-article-hover: rgba(255, 255, 255, 0.07);
+
+    --hfe-article-radius: 10px;
+    --hfe-article-gap: 16px;
+
+    color: var(--hfe-article-text);
+    line-height: 1.65;
+}
+
+.hfe-article,
+.hfe-article * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   ARTICLE SECTIONS
+   ========================================= */
+
+.hfe-article .hfe-section {
+    margin: 36px 0;
+}
+
+.hfe-article .hfe-section > h2 {
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+
+    color: var(--hfe-article-accent);
+
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    border-bottom: 1px solid var(--hfe-article-border);
+}
+
+.hfe-article p {
+    margin: 0 0 16px;
+}
+
+.hfe-article p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+
+.hfe-article .hfe-hero {
+    padding: clamp(20px, 4vw, 36px);
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(172, 34, 31, 0.18),
+            transparent 70%
+        ),
+        var(--hfe-article-background);
+
+    border: 1px solid var(--hfe-article-border);
+    border-radius: var(--hfe-article-radius);
+}
+
+.hfe-article .hfe-eyebrow {
+    margin-bottom: 8px;
+
+    color: var(--hfe-article-accent);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hfe-article .hfe-hero-title {
+    margin: 0 0 12px;
+
+    color: var(--hfe-article-accent);
+
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hfe-article .hfe-lead {
+    color: var(--hfe-article-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   ACTION BUTTONS
+   ========================================= */
+
+.hfe-article .hfe-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 24px;
+}
+
+.hfe-article .hfe-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 44px;
+    padding: 12px 20px;
+
+    background: var(--hfe-article-primary);
+    color: #FFFFFF !important;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hfe-article .hfe-btn:hover {
+    background: #C52F2A;
+    color: #FFFFFF !important;
+    text-decoration: none;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.hfe-article .hfe-btn-secondary {
+    background: transparent;
+    border-color: rgba(236, 160, 79, 0.4);
+    color: var(--hfe-article-accent) !important;
+}
+
+.hfe-article .hfe-btn-secondary:hover {
+    background: rgba(236, 160, 79, 0.09);
+    border-color: var(--hfe-article-accent);
+    color: var(--hfe-article-accent) !important;
+}
+
+/* =========================================
+   RESPONSIVE VIDEO
+   ========================================= */
+
+.hfe-article .hfe-video {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+
+    margin: 24px auto;
+
+    background: #170504;
+    border: 1px solid var(--hfe-article-border);
+    border-radius: var(--hfe-article-radius);
+
+    overflow: hidden;
+}
+
+.hfe-article .hfe-video iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+/* =========================================
+   RESPONSIVE GRIDS
+   ========================================= */
+
+.hfe-article .hfe-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--hfe-article-gap);
+}
+
+.hfe-article .hfe-grid-3 {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+.hfe-article .hfe-grid-4 {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+/* =========================================
+   CONTENT CARDS
+   ========================================= */
+
+.hfe-article .hfe-card {
+    min-width: 0;
+    padding: 20px;
+
+    background: var(--hfe-article-background);
+    border: 1px solid var(--hfe-article-border);
+    border-radius: var(--hfe-article-radius);
+}
+
+.hfe-article .hfe-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--hfe-article-accent);
+
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.hfe-article .hfe-card p {
+    color: var(--hfe-article-muted);
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   FEATURE ICONS
+   ========================================= */
+
+.hfe-article .hfe-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    margin-bottom: 16px;
+
+    background: rgba(236, 160, 79, 0.08);
+    color: var(--hfe-article-accent);
+
+    border-radius: 8px;
+    font-size: 22px;
+}
+
+/* =========================================
+   STATISTIC CARDS
+   ========================================= */
+
+.hfe-article .hfe-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px 12px;
+
+    text-align: center;
+}
+
+.hfe-article .hfe-stat > i {
+    margin-bottom: 12px;
+
+    color: var(--hfe-article-accent);
+    font-size: 24px;
+}
+
+.hfe-article .hfe-stat-value {
+    color: var(--hfe-article-accent);
+
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.hfe-article .hfe-stat-label {
+    margin-top: 4px;
+
+    color: var(--hfe-article-muted);
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   INFORMATION CALLOUTS
+   ========================================= */
+
+.hfe-article .hfe-callout {
+    margin: 20px 0;
+    padding: 18px 20px;
+
+    background: rgba(236, 160, 79, 0.05);
+
+    border-left: 3px solid var(--hfe-article-accent);
+    border-radius: 0 var(--hfe-article-radius)
+                   var(--hfe-article-radius) 0;
+}
+
+.hfe-article .hfe-callout-title {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--hfe-article-accent);
+    font-weight: 600;
+}
+
+.hfe-article .hfe-callout p {
+    color: var(--hfe-article-muted);
+}
+
+/* =========================================
+   NAVIGATION CARDS
+   ========================================= */
+
+.hfe-article a.hfe-link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 80px;
+    padding: 16px;
+
+    background: var(--hfe-article-background);
+    color: var(--hfe-article-text) !important;
+
+    border: 1px solid var(--hfe-article-border);
+    border-radius: var(--hfe-article-radius);
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.hfe-article a.hfe-link-card:hover {
+    background: var(--hfe-article-hover);
+    border-color: rgba(236, 160, 79, 0.4);
+    color: var(--hfe-article-text) !important;
+
+    text-decoration: none;
+}
+
+.hfe-article .hfe-link-icon {
+    flex: 0 0 28px;
+
+    color: var(--hfe-article-accent);
+    font-size: 22px;
+
+    text-align: center;
+}
+
+.hfe-article .hfe-link-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.hfe-article .hfe-link-title {
+    display: block;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.hfe-article .hfe-link-description {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--hfe-article-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.hfe-article .hfe-link-arrow {
+    flex-shrink: 0;
+
+    color: var(--hfe-article-accent);
+    font-size: 13px;
+
+    transition: transform 0.2s ease;
+}
+
+.hfe-article .hfe-link-card:hover .hfe-link-arrow {
+    transform: translateX(3px);
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+.hfe-article .hfe-btn:focus-visible,
+.hfe-article .hfe-link-card:focus-visible {
+    outline: 2px solid var(--hfe-article-accent);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .hfe-article .hfe-grid-4 {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .hfe-article .hfe-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hfe-article .hfe-section {
+        margin: 28px 0;
+    }
+
+    .hfe-article .hfe-section > h2 {
+        font-size: 1.3rem;
+    }
+
+    .hfe-article .hfe-lead {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .hfe-article .hfe-grid:not(.hfe-grid-4) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hfe-article .hfe-actions {
+        flex-direction: column;
+    }
+
+    .hfe-article .hfe-btn {
+        width: 100%;
+    }
+
+    .hfe-article .hfe-card {
+        padding: 16px;
+    }
+
+    .hfe-article .hfe-stat {
+        padding: 18px 10px;
+    }
+
+    .hfe-article .hfe-stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hfe-article .hfe-btn,
+    .hfe-article .hfe-link-card,
+    .hfe-article .hfe-link-arrow {
+        transition: none;
+    }
+}
+
+/* HFE ARTICLE DESIGN SYSTEM - END */
+
+/* =========================================
+   HFE ARTICLE DESIGN SYSTEM — EXTENSIONS
+   ========================================= */
+
+/* Platform and feature cards */
+
+.hfe-article .hfe-card-flex {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hfe-article .hfe-card-flex .hfe-actions {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.hfe-article .hfe-card-flex .hfe-btn {
+    width: 100%;
+}
+
+.hfe-article .hfe-card-subtitle {
+    display: block;
+    margin: -4px 0 14px;
+
+    color: var(--hfe-article-muted);
+    font-size: 0.85rem;
+}
+
+/* Platform icons */
+
+.hfe-article .hfe-platform-icon {
+    margin-bottom: 16px;
+    font-size: 36px;
+    line-height: 1;
+}
+
+.hfe-article .hfe-platform-android {
+    color: #A4C639;
+}
+
+.hfe-article .hfe-platform-ios {
+    color: #FFFFFF;
+}
+
+/* Feature lists */
+
+.hfe-article .hfe-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    margin: 16px 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.hfe-article .hfe-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--hfe-article-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.hfe-article .hfe-feature-list li > i {
+    flex: 0 0 16px;
+    margin-top: 4px;
+    text-align: center;
+}
+
+.hfe-article .hfe-feature-list .fa-check {
+    color: #A4C639;
+}
+
+.hfe-article .hfe-feature-list .fa-info-circle {
+    color: var(--hfe-article-accent);
+}
+
+/* Full-width grid item */
+
+.hfe-article .hfe-card-wide {
+    grid-column: 1 / -1;
+}
+
+/* Anchor navigation */
+
+.hfe-article .hfe-section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* HFE ARTICLE DESIGN SYSTEM — EXTENSIONS END */
+
+/* =========================================
+   HFE ARTICLE DESIGN SYSTEM — GALLERY
+   ========================================= */
+
+.hfe-article .hfe-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.hfe-article .hfe-gallery-item {
+    position: relative;
+    display: block;
+
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+
+    background: var(--hfe-article-background);
+    border: 1px solid var(--hfe-article-border);
+    border-radius: 8px;
+
+    overflow: hidden;
+    text-decoration: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hfe-article .hfe-gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    object-fit: cover;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+
+/* Enlargement indicator */
+
+.hfe-article .hfe-gallery-item::after {
+    content: "\f00e";
+
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: rgba(35, 27, 26, 0.85);
+    color: var(--hfe-article-accent);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+
+    font-family: "Font Awesome 6 Free",
+                 "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 13px;
+
+    opacity: 0;
+    transform: translateY(4px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .hfe-article .hfe-gallery-item:hover {
+        border-color: rgba(236, 160, 79, 0.65);
+
+        box-shadow:
+            0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .hfe-article .hfe-gallery-item:hover img {
+        transform: scale(1.05);
+        filter: brightness(1.08);
+    }
+
+    .hfe-article .hfe-gallery-item:hover::after {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyboard accessibility */
+
+.hfe-article .hfe-gallery-item:focus-visible {
+    outline: 2px solid var(--hfe-article-accent);
+    outline-offset: 3px;
+}
+
+.hfe-article .hfe-gallery-item:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Gallery description */
+
+.hfe-article .hfe-gallery-caption {
+    margin-top: 12px;
+
+    color: var(--hfe-article-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Responsive layout */
+
+@media (max-width: 767.98px) {
+
+    .hfe-article .hfe-gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+}
+
+@media (max-width: 359.98px) {
+
+    .hfe-article .hfe-gallery {
+        gap: 6px;
+    }
+}
+
+/* Show enlargement indicator on touch devices */
+
+@media (hover: none), (pointer: coarse) {
+
+    .hfe-article .hfe-gallery-item::after {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hfe-article .hfe-gallery-item,
+    .hfe-article .hfe-gallery-item img,
+    .hfe-article .hfe-gallery-item::after {
+        transition: none;
+    }
+
+    .hfe-article .hfe-gallery-item:hover img {
+        transform: none;
+    }
+}
+
+/* HFE ARTICLE DESIGN SYSTEM — GALLERY END */
+
+/* =========================================
+   RESPONSIVE COMPARISON TABLES
+   ========================================= */
+
+.hfe-article .hfe-table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+
+    background: var(--hfe-article-background);
+    border: 1px solid var(--hfe-article-border);
+    border-radius: var(--hfe-article-radius);
+}
+
+.hfe-article .hfe-comparison {
+    width: 100%;
+    min-width: 500px;
+    margin: 0;
+
+    border-collapse: collapse;
+
+    color: var(--hfe-article-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.hfe-article .hfe-comparison th,
+.hfe-article .hfe-comparison td {
+    padding: 14px 16px;
+
+    border-bottom: 1px solid var(--hfe-article-border);
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.hfe-article .hfe-comparison thead th {
+    background: rgba(236, 160, 79, 0.07);
+    color: var(--hfe-article-accent);
+    font-weight: 600;
+}
+
+.hfe-article .hfe-comparison tbody th {
+    color: var(--hfe-article-text);
+    font-weight: 500;
+    text-align: left;
+}
+
+.hfe-article .hfe-comparison thead th:first-child {
+    text-align: left;
+}
+
+.hfe-article .hfe-comparison tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.hfe-article .hfe-comparison tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+.hfe-article .hfe-comparison tbody tr:hover {
+    background: var(--hfe-article-hover);
+}
+
+.hfe-article .hfe-table-wrapper:focus-visible {
+    outline: 2px solid var(--hfe-article-accent);
+    outline-offset: 3px;
+}
+
+/* =========================================
+
+/* Keep comparison tables within the article */
+
+.hfe-article .hfe-table-wrapper {
+    min-width: 0;
+}
+
+.hfe-article .hfe-code {
+    padding: 2px 6px;
+
+    background: rgba(236, 160, 79, 0.08);
+    color: var(--hfe-article-accent);
+
+    border: 1px solid rgba(236, 160, 79, 0.15);
+    border-radius: 4px;
+
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.9em;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TECHNICAL INFORMATION TABLES
+   ========================================= */
+
+.hfe-article .hfe-config-table {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    border-collapse: collapse;
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.hfe-article .hfe-config-table th,
+.hfe-article .hfe-config-table td {
+    padding: 12px 16px;
+
+    border-bottom: 1px solid var(--hfe-article-border);
+
+    text-align: left;
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+}
+
+.hfe-article .hfe-config-table th {
+    width: 42%;
+
+    color: var(--hfe-article-text);
+    font-weight: 500;
+}
+
+.hfe-article .hfe-config-table td {
+    color: var(--hfe-article-muted);
+}
+
+.hfe-article .hfe-config-table tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.hfe-article .hfe-config-table tr:last-child > * {
+    border-bottom: 0;
+}
+
+/* =========================================================
+   OBJECTS GUIDE — ARTICLE-LOCAL EXTENSIONS
+   Not part of the shared .hfe-article system; scoped additions
+   used only by this guide (preview shell, evidence badges,
+   video placeholders, gallery contain-fit).
+   ========================================================= */
+
+/* Standalone preview shell (strip when pasting into Joomla) */
+body.hfe-guide-preview {
+    margin: 0;
+    padding: 24px 16px 64px;
+    background: #231b1a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+body.hfe-guide-preview .hfe-article {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Evidence badges */
+.hfe-article .hfe-ev {
+    display: inline-block;
+    padding: 1px 7px;
+    margin: 0 2px;
+    border: 1px solid var(--hfe-article-border);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--hfe-article-accent);
+    background: rgba(236, 160, 79, 0.08);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.hfe-article .hfe-ev-code  { color: #8fd0a0; border-color: rgba(143, 208, 160, 0.35); background: rgba(143, 208, 160, 0.08); }
+.hfe-article .hfe-ev-data  { color: #8fb7e0; border-color: rgba(143, 183, 224, 0.35); background: rgba(143, 183, 224, 0.08); }
+.hfe-article .hfe-ev-open  { color: #e0a0a0; border-color: rgba(224, 160, 160, 0.35); background: rgba(224, 160, 160, 0.08); }
+
+/* Video insertion slots (user-supplied footage goes here) */
+.hfe-article .hfe-video-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+    margin: 24px auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: #170504;
+    border: 1px dashed rgba(236, 160, 79, 0.55);
+    border-radius: var(--hfe-article-radius);
+
+    text-align: center;
+}
+.hfe-article .hfe-video-slot-label {
+    color: var(--hfe-article-accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+.hfe-article .hfe-video-slot-note {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--hfe-article-muted);
+    font-size: 0.85rem;
+}
+
+/* Gallery: show full object sprites instead of cropping */
+.hfe-article .hfe-gallery-item img {
+    object-fit: contain;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Mechanic card (same pattern as the Gameplay page) */
+.hfe-article .hfe-mechanic {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Config tables on small screens */
+@media (max-width: 767.98px) {
+    .hfe-article .hfe-config-table th,
+    .hfe-article .hfe-config-table td {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+}
+</style>
+</head>
+<body class="hfe-guide-preview">
+<div class="hfe-article">
+
+    <!-- =====================================
+         HERO SECTION
+         ===================================== -->
+
+    <div class="hfe-hero">
+
+        <div class="hfe-eyebrow">
+            Hero Fighter &bull; PC Guide
+        </div>
+
+        <h1 class="hfe-hero-title">Objects</h1>
+
+        <p class="hfe-lead">
+            Boulders, tree trunks, arrows, potions and structures —
+            how battlefield objects work in Hero Fighter PC v0.7+,
+            reverse-engineered from the official build.
+        </p>
+
+        <p>
+            Fighters can pick up, carry, swing and throw objects found on
+            the battlefield, jump on the ones marked as platforms, and
+            break or drink the rest. This guide explains the full loop —
+            targeting, pickup, holding, release, damage and guard — with
+            source-level evidence and clear limits on what static analysis
+            could not prove.
+        </p>
+
+        <div class="hfe-actions">
+
+            <a class="hfe-btn hfe-btn-secondary"
+               href="#hf-overview">
+
+                <i class="fas fa-cubes"
+                   aria-hidden="true"></i>
+
+                Object types
+
+            </a>
+
+            <a class="hfe-btn hfe-btn-secondary"
+               href="#hf-pickup">
+
+                <i class="fas fa-hand-paper"
+                   aria-hidden="true"></i>
+
+                Pickup &amp; carry
+
+            </a>
+
+            <a class="hfe-btn hfe-btn-secondary"
+               href="#hf-damage">
+
+                <i class="fas fa-heart-broken"
+                   aria-hidden="true"></i>
+
+                Damage &amp; durability
+
+            </a>
+
+            <a class="hfe-btn hfe-btn-secondary"
+               href="#hf-whirlwind">
+
+                <i class="fas fa-sync-alt"
+                   aria-hidden="true"></i>
+
+                Whirlwind
+
+            </a>
+
+            <a class="hfe-btn hfe-btn-secondary"
+               href="#hf-evidence">
+
+                <i class="fas fa-clipboard-check"
+                   aria-hidden="true"></i>
+
+                Evidence
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         HOW TO READ THIS GUIDE
+         ===================================== -->
+
+    <section class="hfe-section">
+
+        <h2>How to read this guide</h2>
+
+        <p>
+            Every claim carries a confidence badge drawn from the
+            project's evidence rules:
+        </p>
+
+        <div class="hfe-grid hfe-grid-4">
+
+            <div class="hfe-card">
+                <h3><span class="hfe-ev hfe-ev-code">CODE</span></h3>
+                <p>
+                    Read directly in the decompiled PC v0.7+ ActionScript,
+                    with a cited line (for example
+                    <span class="hfe-code">World.as:6556</span>).
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3><span class="hfe-ev hfe-ev-data">DATA</span></h3>
+                <p>
+                    Read directly from an official v0.7+ HFW data archive
+                    (sprite groups, attack tables, physics fields).
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3><span class="hfe-ev">INFER</span></h3>
+                <p>
+                    Follows from CODE + DATA, but the exact in-game effect
+                    was not observed in play.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3><span class="hfe-ev hfe-ev-open">OPEN</span></h3>
+                <p>
+                    Not established from static analysis — needs in-game
+                    validation before it can be stated as fact.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-balance-scale"
+                   aria-hidden="true"></i>
+
+                Three quantities, never compared
+            </div>
+
+            <p>
+                Fighter <strong>HP</strong>, object <strong>durability</strong>
+                (<span class="hfe-code">dura</span>) and the holder's
+                <strong>guard meter</strong>
+                (<span class="hfe-code">brk</span>) are three independent
+                numbers with three independent formulas. A guarded hit takes
+                10&nbsp;% of fighter HP — but object durability always drops
+                by the raw attack value, with no 10&nbsp;% factor
+                <span class="hfe-ev hfe-ev-code">CODE</span>.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         WHAT OBJECTS ARE
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-overview">
+
+        <h2>What objects are</h2>
+
+        <p>
+            There is no separate "boulder" or "prop" class in the engine.
+            Every pickup-able battlefield object — rocks, tree trunks,
+            arrows, potions, flags, even castles — is one shared item
+            sprite (type <span class="hfe-code">201</span>) wearing a
+            different <strong>ActionGroup</strong>. The ActionGroup
+            <em>is</em> the object kind: it stores the type constant,
+            weight, durability, hit-box slots, platform and obstacle flags
+            <span class="hfe-ev hfe-ev-code">CODE</span>
+            <span class="hfe-ev hfe-ev-data">DATA</span>.
+        </p>
+
+        <p>
+            On PC v0.7+ the item sprite owns
+            <strong>78 ActionGroups</strong> (79 distinct group names
+            across the whole payload; 81 ActionGroup rows in the full
+            taxonomy including the three horse poses). Of those 78,
+            <strong>76 appear in the damage table</strong> —
+            <span class="hfe-code">aura_blue</span>,
+            <span class="hfe-code">aura_purple</span> and
+            <span class="hfe-code">normal</span> are present as groups but
+            carry no damage rows
+            <span class="hfe-ev hfe-ev-data">DATA</span>.
+        </p>
+
+        <div class="hfe-grid hfe-grid-4">
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-bullseye"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Blast &mdash; 49 groups</h3>
+                <p>
+                    Arrows, stones, daggers, shields, bats, lasers and
+                    thrown explosives. Weight 1 typical; broken by blast
+                    damage when flagged.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-magic"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Effect &mdash; 14 groups</h3>
+                <p>
+                    Explosion and ground effects spawned by skills
+                    (experience bursts, ice columns, hero-sword slashes).
+                    Not pickup-able cargo.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-flag"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Flag &mdash; 5 groups</h3>
+                <p>
+                    Capture flags: weight 3, durability 600, not hitable.
+                    They take the ordinary durability path because their
+                    type value is below the structure tier.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-flask"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Potion &mdash; 4 groups</h3>
+                <p>
+                    Blue (MP), red (HP) and two puppet potions. Consumed
+                    the moment they are picked up — never carried.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-weight-hanging"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Heavy &mdash; 2 groups</h3>
+                <p>
+                    <strong>rock</strong> and <strong>iceLand</strong> only.
+                    The only objects whose attacks route into the charge /
+                    forward-attack slot.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-tree"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Column &mdash; 1 group</h3>
+                <p>
+                    <strong>wood</strong> (the tree trunk). Weight 3 like a
+                    rock, but <em>not</em> heavy — it uses ordinary attack
+                    slots.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-chess-rook"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Structures &mdash; 3 groups</h3>
+                <p>
+                    <strong>castle</strong> (6000),
+                    <strong>goldmine</strong> (2000) and
+                    <strong>camp</strong> (3000). Mission objects with a
+                    difficulty-scaled durability path.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-question"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Type quirks</h3>
+                <p>
+                    <span class="hfe-code">_weapon</span> (220) exists as a
+                    constant but no weapon item appears in the PC damage
+                    table <span class="hfe-ev hfe-ev-data">DATA</span>.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                Heavy means exactly two objects
+            </div>
+
+            <p>
+                <span class="hfe-code">_itemType_heavy</span> covers only
+                <strong>rock</strong> and <strong>iceLand</strong>.
+                Wood is <span class="hfe-code">_itemType_column</span>
+                (203) — an early draft of this research called wood
+                "heavy"; the Phase 3 audit corrected that
+                <span class="hfe-ev hfe-ev-code">CODE</span>
+                <span class="hfe-ev hfe-ev-data">DATA</span>.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         GALLERY
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-gallery">
+
+        <h2>Object gallery</h2>
+
+        <p>
+            Sprites below were extracted from the official PC v0.7+ item
+            payload and mapped group-by-group through the limb-picture
+            tables. Each file's provenance (limb index, source archive
+            name, dimensions, SHA-256) is recorded in
+            <span class="hfe-code">website/asset-map.csv</span>
+            <span class="hfe-ev hfe-ev-data">DATA</span>.
+        </p>
+
+        <div class="hfe-gallery">
+
+            <a class="hfe-gallery-item" href="assets/object-rock.png" target="_blank" rel="noopener">
+                <img src="assets/object-rock.png" alt="Rock object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-wood.png" target="_blank" rel="noopener">
+                <img src="assets/object-wood.png" alt="Wood trunk object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-ice-land.png" target="_blank" rel="noopener">
+                <img src="assets/object-ice-land.png" alt="Ice land object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-stone.png" target="_blank" rel="noopener">
+                <img src="assets/object-stone.png" alt="Stone object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-arrow.png" target="_blank" rel="noopener">
+                <img src="assets/object-arrow.png" alt="Arrow object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-arrow-super.png" target="_blank" rel="noopener">
+                <img src="assets/object-arrow-super.png" alt="Super arrow object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-arrow-up.png" target="_blank" rel="noopener">
+                <img src="assets/object-arrow-up.png" alt="Upward arrow object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-dagger.png" target="_blank" rel="noopener">
+                <img src="assets/object-dagger.png" alt="Dagger object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-potion-blue.png" target="_blank" rel="noopener">
+                <img src="assets/object-potion-blue.png" alt="Blue potion sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-potion-red.png" target="_blank" rel="noopener">
+                <img src="assets/object-potion-red.png" alt="Red potion sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-flag.png" target="_blank" rel="noopener">
+                <img src="assets/object-flag.png" alt="Flag object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-shield.png" target="_blank" rel="noopener">
+                <img src="assets/object-shield.png" alt="Shield object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-bat.png" target="_blank" rel="noopener">
+                <img src="assets/object-bat.png" alt="Bat object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-wine.png" target="_blank" rel="noopener">
+                <img src="assets/object-wine.png" alt="Wine object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-laser.png" target="_blank" rel="noopener">
+                <img src="assets/object-laser.png" alt="Laser object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-boomerang.png" target="_blank" rel="noopener">
+                <img src="assets/object-boomerang.png" alt="Boomerang object sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-heal-ball.png" target="_blank" rel="noopener">
+                <img src="assets/object-heal-ball.png" alt="Heal ball sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-mon-ball.png" target="_blank" rel="noopener">
+                <img src="assets/object-mon-ball.png" alt="Monster ball sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-sor-ball.png" target="_blank" rel="noopener">
+                <img src="assets/object-sor-ball.png" alt="Sorcerer ball sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-castle.png" target="_blank" rel="noopener">
+                <img src="assets/object-castle.png" alt="Castle structure sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-goldmine.png" target="_blank" rel="noopener">
+                <img src="assets/object-goldmine.png" alt="Gold mine structure sprite" loading="lazy">
+            </a>
+
+            <a class="hfe-gallery-item" href="assets/object-camp.png" target="_blank" rel="noopener">
+                <img src="assets/object-camp.png" alt="Camp structure sprite" loading="lazy">
+            </a>
+
+        </div>
+
+        <p class="hfe-gallery-caption">
+            22 showcase sprites from the 78 object groups &mdash; all
+            RGBA PNGs extracted from the official v0.7+ item payload.
+        </p>
+
+    </section>
+
+    <!-- =====================================
+         PICKUP
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-pickup">
+
+        <h2>Picking objects up</h2>
+
+        <p>
+            Pickup is a two-step handshake between the object and the
+            fighter — no "pick up" key exists on its own.
+        </p>
+
+        <div class="hfe-grid hfe-grid-3">
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-bullhorn"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>1. The object advertises</h3>
+                <p>
+                    While grounded and not an obstacle, the object enables
+                    its <span class="hfe-code">atk_canBePicked</span> box
+                    over its body every frame
+                    (<span class="hfe-code">ObjI.as:899-913</span>)
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-crosshairs"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>2. Nearest target is stored</h3>
+                <p>
+                    When that box overlaps a fighter, the world code keeps
+                    the nearest object in
+                    <span class="hfe-code">fighter.ite_t</span>
+                    (<span class="hfe-code">World.as:6556-6586</span>)
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-hand-paper"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>3. Attack key commits</h3>
+                <p>
+                    Pressing attack with a pickable
+                    <span class="hfe-code">ite_t</span> in range queues the
+                    pickup action (<span class="hfe-code">ObjH.as:2337</span>)
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-user-check"
+                   aria-hidden="true"></i>
+
+                Who can carry
+            </div>
+
+            <p>
+                A fighter may pick up heavy objects only when their sprite
+                defines a hold group with a hold pose
+                (<span class="hfe-code">heavyAg</span>,
+                <span class="hfe-code">ObjH.as:476-483</span>). Potions are
+                an OR-condition — anyone can drink them.
+                <strong>All 20 playable characters qualify</strong>
+                <span class="hfe-ev hfe-ev-data">DATA</span>. Among all 38
+                human sprite definitions, 24 qualify;
+                <span class="hfe-code">kids</span> cannot carry anything,
+                and <span class="hfe-code">z_sickle01</span> can drink
+                potions only.
+            </p>
+
+        </div>
+
+        <p>
+            The reach-down animation is not authored as a pickup move —
+            the pickup slot reuses the sprite's
+            <strong>jump-start and jump-land poses</strong>
+            <span class="hfe-ev hfe-ev-data">DATA</span>. On the last frame
+            of that pose the fighter enters the hold state, the held object
+            <strong>inherits the holder's strength</strong>, and the
+            holder's guard meter resets
+            (<span class="hfe-code">World.as:6692-6701</span>)
+            <span class="hfe-ev hfe-ev-code">CODE</span>.
+        </p>
+
+        <p>
+            Potions are different: they are consumed immediately at pickup
+            when durability is at least 1 — blue refills MP, red restores
+            <span class="hfe-code">dura &times; maxHp / 500</span> HP, and
+            the puppet potions spawn puppets
+            (<span class="hfe-code">World.as:6651</span>)
+            <span class="hfe-ev hfe-ev-code">CODE</span>.
+            <span class="hfe-ev hfe-ev-open">OPEN</span> Whether a
+            zero-durability potion can ever be drunk (or is destroyed
+            instead) was not established statically.
+        </p>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-vial"
+                   aria-hidden="true"></i>
+
+                Validation status
+            </div>
+
+            <p>
+                The pickup path is code-traced end to end
+                (VT-11, <span class="hfe-code">STATIC-ONLY</span>): six
+                live wood-pickup approaches were runtime-inconclusive
+                because stand-on and body-box overlap did not coincide.
+                No further runtime pickup trials are planned
+                <span class="hfe-ev">INFER</span>.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         HOLDING
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-hold">
+
+        <h2>Holding and swinging</h2>
+
+        <p>
+            While an object is held, a per-frame routine
+            (<span class="hfe-code">ObjH.PosItem</span>,
+            <span class="hfe-code">ObjH.as:7747</span>) reads anchor data
+            baked into the current animation frame
+            <span class="hfe-ev hfe-ev-code">CODE</span>:
+        </p>
+
+        <div class="hfe-table-wrapper" tabindex="0">
+            <table class="hfe-comparison">
+                <thead>
+                    <tr>
+                        <th>Frame field</th>
+                        <th>Effect while held</th>
+                        <th>Line</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th><span class="hfe-code">int1 == 1</span></th>
+                        <td>Object hit box switches to <span class="hfe-code">ite_atk1</span></td>
+                        <td><span class="hfe-code">ObjH.as:7793</span></td>
+                    </tr>
+                    <tr>
+                        <th><span class="hfe-code">int1 == 2</span></th>
+                        <td>Object hit box switches to <span class="hfe-code">ite_atk2</span></td>
+                        <td><span class="hfe-code">ObjH.as:7797</span></td>
+                    </tr>
+                    <tr>
+                        <th><span class="hfe-code">int1 == -1</span></th>
+                        <td>Hit box disabled — no contact damage this frame</td>
+                        <td><span class="hfe-code">ObjH.as:7809-7817</span></td>
+                    </tr>
+                    <tr>
+                        <th><span class="hfe-code">vy != 0</span></th>
+                        <td><strong>Throw</strong> — release happens on this frame</td>
+                        <td><span class="hfe-code">ObjH.as:7819</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            <strong>The swing's hit box is chosen by the animation frame,
+            not by the player.</strong> <span class="hfe-ev hfe-ev-code">CODE</span>
+            <span class="hfe-code">ite_atk1</span> and
+            <span class="hfe-code">ite_atk2</span> are two slots on the
+            object's ActionGroup; the frame's
+            <span class="hfe-code">int1</span> value picks which one is
+            live.
+        </p>
+
+        <div class="hfe-grid hfe-grid-3">
+
+            <div class="hfe-card">
+                <h3>Heavy objects charge</h3>
+                <p>
+                    Only <span class="hfe-code">_itemType_heavy</span>
+                    (rock, iceLand) route every attack press into the
+                    forward-attack charge
+                    (<span class="hfe-code">ObjH.as:2344-2347</span>).
+                    Everything else — including wood — uses ordinary
+                    directional attack slots.
+                    <span class="hfe-ev hfe-ev-code">CODE</span>
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>Walking is safe</h3>
+                <p>
+                    A held object's contact box is disabled unless the
+                    holder is in the running pose — a walking holder never
+                    deals contact damage by just walking into you
+                    (<span class="hfe-code">ObjI.as:1414</span>).
+                    <span class="hfe-ev hfe-ev-code">CODE</span>
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>Guard break strips it</h3>
+                <p>
+                    Beat on someone's carried object until their guard
+                    meter passes 180 and they are forced into the
+                    guard-break pose — <strong>the object falls out of
+                    their hands</strong>
+                    (<span class="hfe-code">World.as:7806-7841</span>).
+                    <span class="hfe-ev hfe-ev-code">CODE</span>
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         THROWING
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-throw">
+
+        <h2>Throwing</h2>
+
+        <p>
+            <strong>There is no throw key.</strong> The release is authored
+            into the animation: when the current frame carries
+            <span class="hfe-code">f.ite.vy != 0</span>, the hold routine
+            launches the object on that exact frame, credits the thrower,
+            and clears the hold link
+            (<span class="hfe-code">ObjH.as:7819-7867</span>)
+            <span class="hfe-ev hfe-ev-code">CODE</span>.
+        </p>
+
+        <p>
+            Release physics
+            <span class="hfe-ev hfe-ev-code">CODE</span>:
+        </p>
+
+        <ul class="hfe-feature-list">
+            <li>
+                <i class="fas fa-check"
+                   aria-hidden="true"></i>
+
+                Vertical speed is divided by
+                <span class="hfe-code">(weight + 1) / 2</span> and
+                horizontal speed by <span class="hfe-code">weight</span>
+                — heavier objects fly slower and drop sooner.
+            </li>
+            <li>
+                <i class="fas fa-check"
+                   aria-hidden="true"></i>
+
+                The object enters the airborne damage tier
+                (<span class="hfe-code">fall = 200</span>; strong tier is
+                300, super tier is 500).
+            </li>
+            <li>
+                <i class="fas fa-check"
+                   aria-hidden="true"></i>
+
+                Holding the up direction at release aims the object
+                upward; otherwise it goes forward on the holder's facing.
+            </li>
+            <li>
+                <i class="fas fa-check"
+                   aria-hidden="true"></i>
+
+                Spin rate and spin clamp while flying come from the
+                object's ActionGroup (<span class="hfe-code">ite_vo</span> /
+                <span class="hfe-code">ite_lo</span>).
+            </li>
+        </ul>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-wrench"
+                   aria-hidden="true"></i>
+
+                Phase 3 correction — throw frames are wider than first reported
+            </div>
+
+            <p>
+                An early analysis said only the whirlwind exit and the
+                catch-group attacks could release an object. The Phase 3
+                re-scan of all 43 PC sprite archives found
+                <strong>24 human definitions</strong> with authored release
+                frames, including the heavy-hold and mounted-catch groups
+                <span class="hfe-ev hfe-ev-data">DATA</span>.
+            </p>
+
+        </div>
+
+        <div class="hfe-table-wrapper" tabindex="0">
+            <table class="hfe-comparison">
+                <thead>
+                    <tr>
+                        <th>Group</th>
+                        <th>Action</th>
+                        <th>vy</th>
+                        <th>Characters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>normal / catch / hold / ride</th>
+                        <td><span class="hfe-code">ROTATE_END</span></td>
+                        <td>&minus;60</td>
+                        <td>drew, gordon, jenny (per group)</td>
+                    </tr>
+                    <tr>
+                        <th>catch</th>
+                        <td><span class="hfe-code">_CAT_FORWARD_ATTACK</span></td>
+                        <td>&minus;50</td>
+                        <td>23 humans</td>
+                    </tr>
+                    <tr>
+                        <th>catch</th>
+                        <td><span class="hfe-code">_CAT_JUMP_ATTACK</span></td>
+                        <td>&minus;50</td>
+                        <td>20 humans</td>
+                    </tr>
+                    <tr>
+                        <th>hold</th>
+                        <td><span class="hfe-code">_HEA_ATTACK1</span> / <span class="hfe-code">_HEA_FORWARD_ATTACK</span> / <span class="hfe-code">_HEA_JUMP_ATTACK</span></td>
+                        <td>&minus;50</td>
+                        <td>21&ndash;24 humans</td>
+                    </tr>
+                    <tr>
+                        <th>ride</th>
+                        <td><span class="hfe-code">_RID_CATCH_FORWARD_ATTACK</span></td>
+                        <td>&minus;50</td>
+                        <td>eason, heater, iczzy, livermore</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            A guard-break drop is <strong>not</strong> a throw: the object
+            simply falls with no launch velocity
+            <span class="hfe-ev hfe-ev-code">CODE</span>. Release therefore
+            happens on the authored frame, not "on rotate end" as a rule.
+            <span class="hfe-ev hfe-ev-open">OPEN</span> Whether a
+            non-authored release (modded or scripted frames) can exist in
+            play was not established for v0.7+.
+        </p>
+
+        <!-- VIDEO INSERTION POINT: throwing -->
+        <div class="hfe-video-slot" data-video-slot="throw">
+            <i class="fas fa-video fa-2x" aria-hidden="true"></i>
+            <div class="hfe-video-slot-label">
+                Video insertion point &mdash; Throwing
+            </div>
+            <p class="hfe-video-slot-note">
+                Record: pick up a rock, charge, release forward and upward;
+                compare a light arrow vs a heavy rock flight arc.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         DAMAGE & DURABILITY
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-damage">
+
+        <h2>Damage, durability and guard</h2>
+
+        <p>
+            Every hit funnels through one resolver
+            (<span class="hfe-code">World.ImplementAttack</span>,
+            <span class="hfe-code">World.as:6229</span>)
+            <span class="hfe-ev hfe-ev-code">CODE</span>. Three formulas
+            leave it — keep them apart:
+        </p>
+
+        <div class="hfe-grid hfe-grid-3">
+
+            <div class="hfe-card">
+                <h3>Fighter HP, unguarded</h3>
+                <p>
+                    Attack HP &times; difficulty tier &times; effective
+                    strength, with an anti-stunlock decay on top
+                    (<span class="hfe-code">World.as:7271-7411</span>).
+                    At default difficulty the reachable tier set is
+                    {0.8, 0.8, 1.0}
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>Fighter HP, guarded</h3>
+                <p>
+                    Exactly <strong>10&nbsp;%</strong>:
+                    <span class="hfe-code">hp = a1.hp &times; 0.1 &times; effStr</span>
+                    — a single literal at
+                    <span class="hfe-code">World.as:7521</span>
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>Object durability</h3>
+                <p>
+                    Always the raw attack value:
+                    <span class="hfe-code">dura -= a1.hp</span>
+                    (<span class="hfe-code">World.as:7693</span>) — no
+                    strength, no 10&nbsp;% guard factor
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-shield-alt"
+                   aria-hidden="true"></i>
+
+                Guard meter rules that are easy to miss
+            </div>
+
+            <p>
+                Hitting a <em>held object</em> charges the
+                <strong>holder's</strong> guard meter
+                (<span class="hfe-code">World.as:7244</span>). Walking or
+                running into a guard costs extra meter (+20 / +40)
+                <span class="hfe-ev hfe-ev-code">CODE</span>. The meter
+                breaks at <span class="hfe-code">brkGuard = 180</span>,
+                recovers flat at one point per frame above the character's
+                base, and resets on pickup
+                <span class="hfe-ev hfe-ev-code">CODE</span>.
+            </p>
+
+        </div>
+
+        <h3>Showcase values</h3>
+
+        <div class="hfe-table-wrapper" tabindex="0">
+            <table class="hfe-comparison">
+                <thead>
+                    <tr>
+                        <th>Object</th>
+                        <th>Type</th>
+                        <th>Weight</th>
+                        <th>Durability</th>
+                        <th>HP / hit</th>
+                        <th>Guard break</th>
+                        <th>Stun</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>rock</th>
+                        <td>heavy</td>
+                        <td>3</td>
+                        <td>600</td>
+                        <td>66</td>
+                        <td>182</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <th>wood</th>
+                        <td>column</td>
+                        <td>3</td>
+                        <td>480</td>
+                        <td>66 (149 up-swing)</td>
+                        <td>183 / 149</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <th>iceLand</th>
+                        <td>heavy</td>
+                        <td>3</td>
+                        <td>1</td>
+                        <td>66</td>
+                        <td>182</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <th>arrow</th>
+                        <td>blast</td>
+                        <td>1</td>
+                        <td>15</td>
+                        <td>25</td>
+                        <td>50</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <th>arrowsuper</th>
+                        <td>blast</td>
+                        <td>1</td>
+                        <td>90</td>
+                        <td>60</td>
+                        <td>500</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <th>stone</th>
+                        <td>blast</td>
+                        <td>1</td>
+                        <td>5</td>
+                        <td>8</td>
+                        <td>10</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <th>dagger</th>
+                        <td>blast</td>
+                        <td>1</td>
+                        <td>5</td>
+                        <td>13</td>
+                        <td>25</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <th>shield</th>
+                        <td>blast</td>
+                        <td>1</td>
+                        <td>80</td>
+                        <td>25</td>
+                        <td>181</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <th>bat</th>
+                        <td>blast</td>
+                        <td>1</td>
+                        <td>20</td>
+                        <td>20</td>
+                        <td>40</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <th>laser</th>
+                        <td>blast</td>
+                        <td>1</td>
+                        <td>20</td>
+                        <td>20</td>
+                        <td>50</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <th>potion_red</th>
+                        <td>potion</td>
+                        <td>0.7</td>
+                        <td>150</td>
+                        <td colspan="3">dummy attack rows — consumed on pickup</td>
+                    </tr>
+                    <tr>
+                        <th>potion_blue</th>
+                        <td>potion</td>
+                        <td>0.7</td>
+                        <td>300</td>
+                        <td colspan="3">dummy attack rows — consumed on pickup</td>
+                    </tr>
+                    <tr>
+                        <th>flag0</th>
+                        <td>flag</td>
+                        <td>3</td>
+                        <td>600</td>
+                        <td colspan="3">not hitable — ordinary durability path</td>
+                    </tr>
+                    <tr>
+                        <th>castle</th>
+                        <td>structure</td>
+                        <td>immovable</td>
+                        <td>6000</td>
+                        <td colspan="3">difficulty-scaled durability path</td>
+                    </tr>
+                    <tr>
+                        <th>goldmine</th>
+                        <td>structure</td>
+                        <td>immovable</td>
+                        <td>2000</td>
+                        <td colspan="3">difficulty-scaled durability path</td>
+                    </tr>
+                    <tr>
+                        <th>camp</th>
+                        <td>structure</td>
+                        <td>immovable</td>
+                        <td>3000</td>
+                        <td colspan="3">difficulty-scaled durability path</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            Structure durability is difficulty-scaled at
+            <span class="hfe-code">World.as:7669/7673/7677</span>: full
+            damage on difficulty 3 (the default — and what the Easy
+            button sets), one third on difficulty 2, one sixth otherwise
+            <span class="hfe-ev hfe-ev-code">CODE</span>
+            <span class="hfe-ev">INFER</span>. The full 152-row table lives
+            in <span class="hfe-code">object-damage-values.csv</span>.
+        </p>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-tasks"
+                   aria-hidden="true"></i>
+
+                What the runtime tests did and did not prove
+            </div>
+
+            <p>
+                Nine claims are <span class="hfe-code">RUNTIME-PASS</span>
+                (controls, roster, difficulty banner, HUD, hotkeys, VS
+                constraints). The damage and durability formulas themselves
+                are <span class="hfe-code">STATIC-ONLY</span> — the HUD
+                shows no numeric HP, so coefficients could not be read off
+                a live screen
+                <span class="hfe-ev">INFER</span>.
+            </p>
+
+        </div>
+
+        <!-- VIDEO INSERTION POINT: guard break -->
+        <div class="hfe-video-slot" data-video-slot="guard-break">
+            <i class="fas fa-video fa-2x" aria-hidden="true"></i>
+            <div class="hfe-video-slot-label">
+                Video insertion point &mdash; Guard break drops the object
+            </div>
+            <p class="hfe-video-slot-note">
+                Record: hold a rock, let an opponent hit the carried object
+                until the guard-break pose plays and the rock falls.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         WHIRLWIND
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-whirlwind">
+
+        <h2>Drew's whirlwind</h2>
+
+        <p>
+            The whirlwind is the one object-adjacent move that belongs to a
+            single character: <strong>Drew, and only Drew</strong>
+            (1 of 20 playable characters)
+            <span class="hfe-ev hfe-ev-data">DATA</span>.
+        </p>
+
+        <div class="hfe-grid hfe-grid-3">
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-bolt"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Entry — 20 MP</h3>
+                <p>
+                    Press guard while in a non-standard pose that defines
+                    the rotate action, with <strong>more than</strong> 20 MP
+                    (<span class="hfe-code">ObjH.as:2617-2619</span>).
+                    Exactly 20 MP is not enough
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-redo"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Continuation — 20 MP each</h3>
+                <p>
+                    Each extra rotation costs another 20 MP
+                    (<span class="hfe-code">ObjH.as:4224</span>,
+                    <span class="hfe-code">ObjH.as:4235</span>), and the
+                    spin <strong>requires a caught victim or a held
+                    object</strong> to keep going
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-times"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Exit — throws</h3>
+                <p>
+                    The exit frame
+                    (<span class="hfe-code">ROTATE_END</span>) is an
+                    authored throw (vy &minus;60) — the held object is
+                    released as the spin ends
+                    <span class="hfe-ev hfe-ev-code">CODE</span>.
+                </p>
+            </div>
+
+        </div>
+
+        <p>
+            Why nobody else can spin: the rotate action only exists in
+            Drew's catch and hold groups, and in those groups the ordinary
+            guard slot is empty — so the guard key falls through to the
+            rotate check instead of being swallowed by a guard pose
+            (<span class="hfe-code">ObjH.as:2629-2654</span>)
+            <span class="hfe-ev hfe-ev-code">CODE</span>
+            <span class="hfe-ev hfe-ev-data">DATA</span>. In the standing
+            group the same key simply enters the guard stance, which has
+            no rotate action at all.
+        </p>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-clipboard-check"
+                   aria-hidden="true"></i>
+
+                Validation status — VT-10
+            </div>
+
+            <p>
+                The 20 MP entry and continuation costs are
+                <span class="hfe-code">STATIC-ONLY</span>: PC source and
+                data establish them, and a negative-control runtime check
+                passed, but a positive live MP drain was never captured.
+                A bare empty-handed whirlwind has no established entry
+                route in source (VT-12,
+                <span class="hfe-ev hfe-ev-open">OPEN</span>).
+            </p>
+
+        </div>
+
+        <!-- VIDEO INSERTION POINT: whirlwind -->
+        <div class="hfe-video-slot" data-video-slot="whirlwind">
+            <i class="fas fa-video fa-2x" aria-hidden="true"></i>
+            <div class="hfe-video-slot-label">
+                Video insertion point &mdash; Whirlwind with a held object
+            </div>
+            <p class="hfe-video-slot-note">
+                Record: Drew picks up a rock, enters the spin, continues
+                for two rotations, and the rock releases on the exit frame.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         CHARACTERS
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-characters">
+
+        <h2>Character differences</h2>
+
+        <p>
+            The playable roster is exactly <strong>20 characters</strong>
+            (from the game's own character-order list), and every one of
+            them can pick up, hold, throw, catch and mount
+            <span class="hfe-ev hfe-ev-data">DATA</span>. The 38 human
+            sprite definitions in the payload also include 18
+            non-selectable sprites (story NPCs and enemy soldiers) —
+            sprite-definition counts and playable-roster counts are
+            different denominators and are never mixed in this guide.
+        </p>
+
+        <div class="hfe-table-wrapper" tabindex="0">
+            <table class="hfe-comparison">
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Playable roster (20)</th>
+                        <th>All sprite definitions (38)</th>
+                        <th>Code test</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Pick up heavy objects</th>
+                        <td>20 / 20</td>
+                        <td>24 / 38</td>
+                        <td><span class="hfe-code">heavyAg != null</span></td>
+                    </tr>
+                    <tr>
+                        <th>Drink potions</th>
+                        <td>20 / 20</td>
+                        <td>37 / 38</td>
+                        <td>potion branch of the pickup test</td>
+                    </tr>
+                    <tr>
+                        <th>Throw (authored release frames)</th>
+                        <td>20 / 20</td>
+                        <td>24 / 38</td>
+                        <td>frames with <span class="hfe-code">ite.vy != 0</span></td>
+                    </tr>
+                    <tr>
+                        <th>Catch (proximity grab)</th>
+                        <td>20 / 20</td>
+                        <td>25 / 38</td>
+                        <td>catch group present</td>
+                    </tr>
+                    <tr>
+                        <th>Mount</th>
+                        <td>20 / 20</td>
+                        <td>30 / 38</td>
+                        <td>ride group present</td>
+                    </tr>
+                    <tr>
+                        <th>Whirlwind</th>
+                        <td><strong>1 / 20</strong> (drew)</td>
+                        <td>1 / 38</td>
+                        <td>rotate action + empty guard slot</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            For testing purposes the 20 playable characters collapse into
+            <strong>seven object-interaction classes</strong> (one run per
+            class covers the whole roster); the non-selectable sprites add
+            five more classes
+            <span class="hfe-ev">INFER</span>. Guard shielding is also
+            per-pose and directional — a guard stance can protect one side
+            only, and a frame's body box can override the stance value
+            (Drew's spin frame is guarded at 0.8 from both sides)
+            <span class="hfe-ev hfe-ev-data">DATA</span>
+            <span class="hfe-ev">INFER</span>.
+        </p>
+
+        <!-- VIDEO INSERTION POINT: pickup & carry -->
+        <div class="hfe-video-slot" data-video-slot="pickup">
+            <i class="fas fa-video fa-2x" aria-hidden="true"></i>
+            <div class="hfe-video-slot-label">
+                Video insertion point &mdash; Pickup and carry
+            </div>
+            <p class="hfe-video-slot-note">
+                Record: approach a trunk with a playable character, press
+                attack to pick it up, swing once, and drink a potion with a
+                second character.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         STRUCTURES & PLATFORMS
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-structures">
+
+        <h2>Structures, flags and platforms</h2>
+
+        <div class="hfe-grid hfe-grid-3">
+
+            <div class="hfe-card hfe-mechanic">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-chess-rook"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Mission structures</h3>
+                <p>
+                    Castle, goldmine and camp are immovable mission
+                    objects with large durability pools (6000 / 2000 /
+                    3000). They take the difficulty-scaled damage path and
+                    are never pickup-able cargo
+                    <span class="hfe-ev hfe-ev-data">DATA</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card hfe-mechanic">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-flag"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Flags</h3>
+                <p>
+                    Five flag groups, weight 3, durability 600, marked
+                    not-hitable. Because their type value sits below the
+                    structure tier they take the ordinary durability path —
+                    and the not-hitable flag may stop the hit entirely
+                    <span class="hfe-ev hfe-ev-data">DATA</span>
+                    <span class="hfe-ev hfe-ev-open">OPEN</span>.
+                </p>
+            </div>
+
+            <div class="hfe-card hfe-mechanic">
+                <div class="hfe-card-icon">
+                    <i class="fas fa-child"
+                       aria-hidden="true"></i>
+                </div>
+                <h3>Platforms</h3>
+                <p>
+                    Objects flagged standable let fighters land on them
+                    and use them as jump platforms — boulders and trunks
+                    double as terrain
+                    <span class="hfe-ev hfe-ev-data">DATA</span>. Obstacle
+                    objects block movement and never advertise the pickup
+                    box.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-link"
+                   aria-hidden="true"></i>
+
+                See also on this site
+            </div>
+
+            <p>
+                The Gameplay overview's
+                <strong>Interactive objects</strong> card covers the
+                short version (boulders, tree trunks, jump-on platforms).
+                This guide is the full mechanics reference.
+                <a href="/hf-empire/gameplay">Back to Gameplay</a>.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         HFX COMPARISON
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-hfx">
+
+        <h2>HFX comparison</h2>
+
+        <p>
+            HFX (the Android spin-off) is a <strong>secondary</strong>
+            source: it is used only to describe what the PC v0.7+ payload
+            does <em>not</em> contain. Nothing here fills a gap in the PC
+            evidence chain
+            <span class="hfe-ev hfe-ev-data">DATA</span>.
+        </p>
+
+        <div class="hfe-table-wrapper" tabindex="0">
+            <table class="hfe-comparison">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>PC v0.7+</th>
+                        <th>HFX</th>
+                        <th>Delta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Data archives</th>
+                        <td>78</td>
+                        <td>80</td>
+                        <td>+2 (azrael sprite pair)</td>
+                    </tr>
+                    <tr>
+                        <th>Attack records</th>
+                        <td>151</td>
+                        <td>169</td>
+                        <td>+18</td>
+                    </tr>
+                    <tr>
+                        <th>Item ActionGroups</th>
+                        <td>78</td>
+                        <td>90</td>
+                        <td>+12</td>
+                    </tr>
+                    <tr>
+                        <th>Item frames</th>
+                        <td>805</td>
+                        <td>980</td>
+                        <td>+175</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            All 78 PC object groups exist verbatim in HFX — there are no
+            PC-only groups. The 12 HFX-only groups are an Azrael boss kit,
+            two stage hazards (<span class="hfe-code">fence</span>,
+            <span class="hfe-code">gate</span>), a Saws ground object and
+            one yellow object
+            <span class="hfe-ev hfe-ev-data">DATA</span>.
+            <span class="hfe-ev">INFER</span> They are additional content,
+            not modified PC content.
+        </p>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-lock"
+                   aria-hidden="true"></i>
+
+                Reachability is unresolved
+            </div>
+
+            <p>
+                Whether the HFX-only groups are reachable in that build's
+                play is <strong>not established</strong> — they are never
+                labelled "unused" or "unreferenced" here. For PC questions,
+                an Azrael object's answer is "<strong>absent</strong>", not
+                "unknown"
+                <span class="hfe-ev hfe-ev-open">OPEN</span>.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         EVIDENCE & LIMITATIONS
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-evidence">
+
+        <h2>Evidence and limitations</h2>
+
+        <p>
+            This guide summarizes three research phases run against the
+            official PC v0.7+ build (decompiled with a pinned FFDec
+            version, plus the official HFW data archives). The validation
+            matrix tracks 43 claims:
+        </p>
+
+        <div class="hfe-grid hfe-grid-4">
+
+            <div class="hfe-card">
+                <h3>9 &mdash; RUNTIME-PASS</h3>
+                <p>
+                    Controls, roster order, difficulty banner, HUD bars,
+                    hotkeys, ad-overlay workaround, VS start constraints
+                    and the passive-opponent bench design.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>26 &mdash; STATIC-ONLY</h3>
+                <p>
+                    Damage tiers, durability formulas, guard-break drops,
+                    throw-frame coverage, whirlwind costs, taxonomy
+                    denominators — established from source, not from play.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>7 &mdash; not runnable here</h3>
+                <p>
+                    Optional numeric checks that need a full HUD readout
+                    (exact HP removal, per-object durability ticks) —
+                    reserved for supplementary user sessions.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>1 &mdash; not testable</h3>
+                <p>
+                    The hypothetical single empty-handed spin whose entry
+                    route does not exist in source.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hfe-callout">
+
+            <div class="hfe-callout-title">
+                <i class="fas fa-history"
+                   aria-hidden="true"></i>
+
+                Corrections applied from the Phase 3 audit
+            </div>
+
+            <p>
+                Throw frames exist in the hold and ride groups too (not
+                just whirlwind exits and catch attacks); wood is a column,
+                not a heavy object; object durability has no 10&nbsp;%
+                guard branch; damage tiers key off remaining HP percentage,
+                not classlevel steps; the playable roster is 20, not 24 of
+                38; and the whirlwind's empty-handed limit lives in the
+                pose-entry test, not the continuation test.
+            </p>
+
+        </div>
+
+        <ul class="hfe-feature-list">
+            <li>
+                <i class="fas fa-info-circle"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-ev hfe-ev-open">OPEN</span>
+                Nearest-object selection vs frame ordering when several
+                objects overlap a fighter.
+            </li>
+            <li>
+                <i class="fas fa-info-circle"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-ev hfe-ev-open">OPEN</span>
+                Live confirmation of the 10&nbsp;% guard coefficient against
+                counted HP (the HUD has no numbers).
+            </li>
+            <li>
+                <i class="fas fa-info-circle"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-ev hfe-ev-open">OPEN</span>
+                Whether the walking / running guard-meter penalty is felt
+                in play.
+            </li>
+            <li>
+                <i class="fas fa-info-circle"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-ev hfe-ev-open">OPEN</span>
+                HFX-only object reachability inside HFX itself.
+            </li>
+        </ul>
+
+        <p>
+            No gameplay footage was recorded during the research phases —
+            video slots below are intentionally empty until user-supplied
+            clips are dropped in
+            <span class="hfe-ev">INFER</span>.
+        </p>
+
+    </section>
+
+    <!-- =====================================
+         VIDEO INSERTION POINTS
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-videos">
+
+        <h2>Video illustrations</h2>
+
+        <p>
+            Four clips complete this guide. Each slot is a marked
+            placeholder — replace the contents with an embedded player
+            (same <span class="hfe-code">hfe-video</span> pattern the other
+            guides use) once the footage exists.
+        </p>
+
+        <div class="hfe-grid hfe-grid-4">
+
+            <div class="hfe-card">
+                <h3>1. Pickup &amp; carry</h3>
+                <p>
+                    Trunk pickup, swing, potion drink — see the slot in
+                    <a href="#hf-characters">Character differences</a>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>2. Throwing</h3>
+                <p>
+                    Forward vs upward release, light vs heavy arc — see
+                    <a href="#hf-throw">Throwing</a>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>3. Guard break drop</h3>
+                <p>
+                    Carried object hits 180 guard and falls — see
+                    <a href="#hf-damage">Damage &amp; durability</a>.
+                </p>
+            </div>
+
+            <div class="hfe-card">
+                <h3>4. Whirlwind</h3>
+                <p>
+                    Drew's spin with a held rock and the exit throw — see
+                    <a href="#hf-whirlwind">Whirlwind</a>.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         SOURCES
+         ===================================== -->
+
+    <section class="hfe-section" id="hf-sources">
+
+        <h2>Sources and further reading</h2>
+
+        <p>
+            Primary evidence lives in the research tree (branch
+            <span class="hfe-code">oc/session-198</span>):
+        </p>
+
+        <div class="hfe-table-wrapper" tabindex="0">
+            <table class="hfe-config-table">
+                <tbody>
+                    <tr>
+                        <th>Object behaviour in code</th>
+                        <td><span class="hfe-code">research/hf-objects/phase-2/analysis/pc-object-mechanics.md</span></td>
+                    </tr>
+                    <tr>
+                        <th>Damage formulas</th>
+                        <td><span class="hfe-code">research/hf-objects/phase-2/analysis/damage-model.md</span></td>
+                    </tr>
+                    <tr>
+                        <th>Taxonomy &amp; counts</th>
+                        <td><span class="hfe-code">research/hf-objects/phase-2/analysis/object-taxonomy.md</span></td>
+                    </tr>
+                    <tr>
+                        <th>Phase 3 corrections</th>
+                        <td><span class="hfe-code">research/hf-objects/phase-3/phase-2-audit-errata.md</span></td>
+                    </tr>
+                    <tr>
+                        <th>Claim-by-claim status</th>
+                        <td><span class="hfe-code">research/hf-objects/phase-3/validation-matrix.csv</span></td>
+                    </tr>
+                    <tr>
+                        <th>Sprite provenance for this page</th>
+                        <td><span class="hfe-code">research/hf-objects/website/asset-map.csv</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hfe-grid">
+
+            <a class="hfe-link-card"
+               href="/hf-empire/gameplay">
+
+                <i class="fas fa-gamepad hfe-link-icon"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-link-content">
+
+                    <span class="hfe-link-title">
+                        Gameplay
+                    </span>
+
+                    <span class="hfe-link-description">
+                        Controls, combat basics and the
+                        Interactive objects card
+                    </span>
+
+                </span>
+
+                <i class="fas fa-chevron-right hfe-link-arrow"
+                   aria-hidden="true"></i>
+
+            </a>
+
+            <a class="hfe-link-card"
+               href="/hf-empire/gameplay/characters">
+
+                <i class="fas fa-user-shield hfe-link-icon"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-link-content">
+
+                    <span class="hfe-link-title">
+                        Characters
+                    </span>
+
+                    <span class="hfe-link-description">
+                        Character statistics, abilities
+                        and special moves
+                    </span>
+
+                </span>
+
+                <i class="fas fa-chevron-right hfe-link-arrow"
+                   aria-hidden="true"></i>
+
+            </a>
+
+            <a class="hfe-link-card"
+               href="/hf-empire/gameplay/mounts">
+
+                <i class="fas fa-horse hfe-link-icon"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-link-content">
+
+                    <span class="hfe-link-title">
+                        Mounts
+                    </span>
+
+                    <span class="hfe-link-description">
+                        Mounted movement, combat
+                        and special attacks
+                    </span>
+
+                </span>
+
+                <i class="fas fa-chevron-right hfe-link-arrow"
+                   aria-hidden="true"></i>
+
+            </a>
+
+            <a class="hfe-link-card"
+               href="/hf-empire/gameplay/troops">
+
+                <i class="fas fa-flag hfe-link-icon"
+                   aria-hidden="true"></i>
+
+                <span class="hfe-link-content">
+
+                    <span class="hfe-link-title">
+                        Troops
+                    </span>
+
+                    <span class="hfe-link-description">
+                        Soldiers, troop abilities
+                        and battlefield commands
+                    </span>
+
+                </span>
+
+                <i class="fas fa-chevron-right hfe-link-arrow"
+                   aria-hidden="true"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+</body>
+</html>
