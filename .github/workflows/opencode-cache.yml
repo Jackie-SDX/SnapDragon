@@ -24,14 +24,20 @@ jobs:
       - name: Resolve verified OpenCode release
         id: release
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           json="$(mktemp)"
           trap 'rm -f "$json"' EXIT
           if [[ -n "$OPENCODE_VERSION_PIN" ]]; then
-            curl -fsSL --retry 3 --retry-all-errors --connect-timeout 5 --max-time 20 "https://api.github.com/repos/anomalyco/opencode/releases/tags/v$OPENCODE_VERSION_PIN" -o "$json"
+            curl -fsSL --retry 3 --retry-all-errors --connect-timeout 5 --max-time 20 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/anomalyco/opencode/releases/tags/v$OPENCODE_VERSION_PIN" -o "$json"
           else
-            curl -fsSL --retry 3 --retry-all-errors --connect-timeout 5 --max-time 20 https://api.github.com/repos/anomalyco/opencode/releases/latest -o "$json"
+            curl -fsSL --retry 3 --retry-all-errors --connect-timeout 5 --max-time 20 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/anomalyco/opencode/releases/latest -o "$json"
           fi
           tag="$(jq -r ".tag_name" "$json")"
           version="$(printf "%s" "$tag" | sed "s/^v//")"
