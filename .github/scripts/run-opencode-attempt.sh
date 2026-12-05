@@ -8,7 +8,7 @@ agent_timeout_minutes="$(printenv OPENCODE_AGENT_TIMEOUT_MINUTES || printf 330)"
 job_budget_seconds="$(printenv OC_JOB_BUDGET_SECONDS || printf 21600)"
 job_safety_seconds="$(printenv OC_JOB_SAFETY_MARGIN_SECONDS || printf 1800)"
 heartbeat_interval="$(printenv OC_PROGRESS_INTERVAL_SECONDS || printf 10)"
-memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 30)"
+memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 40)"
 
 [[ "$agent_timeout_minutes" =~ ^[0-9]+$ && "$agent_timeout_minutes" -ge 1 && "$agent_timeout_minutes" -lt 360 ]] || {
   echo "::error title=Invalid OpenCode timeout::Expected 1-359 minutes." >&2
@@ -17,7 +17,7 @@ memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 30)"
 command -v timeout >/dev/null 2>&1 || { echo "::error title=Missing timeout utility::GNU timeout is required." >&2; exit 2; }
 command -v mkfifo >/dev/null 2>&1 || { echo "::error title=Missing mkfifo utility::mkfifo is required." >&2; exit 2; }
 [[ "$heartbeat_interval" =~ ^[0-9]+$ && "$heartbeat_interval" -ge 1 ]] || heartbeat_interval=10
-[[ "$memory_reserve_percent" =~ ^[0-9]+$ && "$memory_reserve_percent" -ge 10 && "$memory_reserve_percent" -le 70 ]] || memory_reserve_percent=30
+[[ "$memory_reserve_percent" =~ ^[0-9]+$ && "$memory_reserve_percent" -ge 10 && "$memory_reserve_percent" -le 70 ]] || memory_reserve_percent=40
 
 safe_log="$runner_temp/opencode-$attempt-safe.log"
 progress_log="$runner_temp/opencode-$attempt-progress.log"
@@ -209,27 +209,20 @@ runner_memory_snapshot() {
   ps -eo pid,ppid,rss,stat,comm --sort=-rss | head -n 8 | awk 'NR==1 {print "[OC][DIAG] top_processes:"} NR>1 {printf "[OC][DIAG] pid=%s ppid=%s rss_kb=%s stat=%s comm=%s\n",$1,$2,$3,$4,$5}'
 }
 
-process_descendants() {
-  local parent="$1" child
-  while IFS= read -r child; do
-    [[ "$child" =~ ^[0-9]+$ ]] || continue
-    process_descendants "$child"
-    printf '%s\n' "$child"
-  done < <(ps -o pid= --ppid "$parent" 2>/dev/null)
-}
-
 stop_process_tree() {
-  local root="$1" descendants pid
-  descendants="$(process_descendants "$root" 2>/dev/null || true)"
+  local root="$1" children pid
+  children="$(ps -o pid= --ppid "$root" 2>/dev/null | awk 'NF {print $1}' || true)"
   while IFS= read -r pid; do
     [[ "$pid" =~ ^[0-9]+$ ]] || continue
     kill -TERM "$pid" 2>/dev/null || true
-  done <<< "$descendants"
-  sleep 5
+  done <<< "$children"
+  sleep 2
   while IFS= read -r pid; do
     [[ "$pid" =~ ^[0-9]+$ ]] || continue
     kill -KILL "$pid" 2>/dev/null || true
-  done <<< "$descendants"
+  done <<< "$children"
+  kill -TERM "$root" 2>/dev/null || true
+  sleep 1
   kill -KILL "$root" 2>/dev/null || true
 }
 
@@ -402,10 +395,12 @@ esac
 [[ "$memory_pressure_stop" == true ]] && termination_reason=memory_pressure
 printf 'termination_reason=%s\n' "$termination_reason" >> "$output_file"
 
-if [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
+if [[ "$memory_pressure_stop" == true ]]; then
+  echo "[OC] memory stop checkpointing; skipping native session export" | tee -a "$progress_log"
+elif [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   native_session_export_file="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   native_session_artifact="opencode-native-session-${TARGET_NUMBER:-0}-$native_session_id"
-  if (cd "$agent_cwd" && opencode export "$native_session_id" > "$native_session_export_file" 2>/dev/null) && [[ -s "$native_session_export_file" ]]; then
+  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 30s opencode export "$native_session_id" > "$native_session_export_file" 2>/dev/null) && [[ -s "$native_session_export_file" ]]; then
     printf 'native_session_id=%s\n' "$native_session_id" >> "$output_file"
     printf 'native_session_export_file=%s\n' "$native_session_export_file" >> "$output_file"
     printf 'native_session_artifact=%s\n' "$native_session_artifact" >> "$output_file"
@@ -426,12 +421,15 @@ if [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
       echo "::warning title=Native session archive degraded::$warning_text"
     fi
     rm -f "$archive_err"
+  else
+    rm -f "$native_session_export_file"
+    echo "::warning title=Native session export skipped::OpenCode session export did not finish within 30 seconds."
   fi
 fi
 
 agent_outcome=failure
-[[ "$exit_code" -eq 0 ]] && agent_outcome=success
-[[ "$clarification_required" == true ]] && agent_outcome=clarification
+[[ "$exit_code" -eq 0 && "$memory_pressure_stop" != true ]] && agent_outcome=success
+[[ "$clarification_required" == true && "$memory_pressure_stop" != true ]] && agent_outcome=clarification
 
 final_phase="completed"
 final_status="complete"
@@ -471,6 +469,12 @@ result_state=failed
 [[ "$agent_outcome" == clarification ]] && result_state=awaiting-input
 [[ "$durable_work" == true && "$agent_outcome" != success ]] && result_state=checkpointed
 [[ "$termination_reason" == "memory_pressure" ]] && result_state=checkpointed
+printf 'agent_exit_code=%s\n' "$exit_code" >> "$output_file"
 printf 'result_state=%s\n' "$result_state" >> "$output_file"
 
-exit "$exit_code"
+controller_exit_code="$exit_code"
+if [[ "$memory_pressure_stop" == true ]]; then
+  controller_exit_code=0
+  echo "[OC] memory-pressure stop finalized as a checkpoint; returning control to workflow" | tee -a "$progress_log"
+fi
+exit "$controller_exit_code"
