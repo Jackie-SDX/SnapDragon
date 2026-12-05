@@ -7,7 +7,8 @@ output_file="${GITHUB_OUTPUT:-/dev/null}"
 agent_timeout_minutes="$(printenv OPENCODE_AGENT_TIMEOUT_MINUTES || printf 330)"
 job_budget_seconds="$(printenv OC_JOB_BUDGET_SECONDS || printf 21600)"
 job_safety_seconds="$(printenv OC_JOB_SAFETY_MARGIN_SECONDS || printf 1800)"
-heartbeat_interval="$(printenv OC_PROGRESS_INTERVAL_SECONDS || printf 30)"
+heartbeat_interval="$(printenv OC_PROGRESS_INTERVAL_SECONDS || printf 10)"
+memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 30)"
 
 [[ "$agent_timeout_minutes" =~ ^[0-9]+$ && "$agent_timeout_minutes" -ge 1 && "$agent_timeout_minutes" -lt 360 ]] || {
   echo "::error title=Invalid OpenCode timeout::Expected 1-359 minutes." >&2
@@ -15,19 +16,21 @@ heartbeat_interval="$(printenv OC_PROGRESS_INTERVAL_SECONDS || printf 30)"
 }
 command -v timeout >/dev/null 2>&1 || { echo "::error title=Missing timeout utility::GNU timeout is required." >&2; exit 2; }
 command -v mkfifo >/dev/null 2>&1 || { echo "::error title=Missing mkfifo utility::mkfifo is required." >&2; exit 2; }
-[[ "$heartbeat_interval" =~ ^[0-9]+$ && "$heartbeat_interval" -ge 1 ]] || heartbeat_interval=30
+[[ "$heartbeat_interval" =~ ^[0-9]+$ && "$heartbeat_interval" -ge 1 ]] || heartbeat_interval=10
+[[ "$memory_reserve_percent" =~ ^[0-9]+$ && "$memory_reserve_percent" -ge 10 && "$memory_reserve_percent" -le 70 ]] || memory_reserve_percent=30
 
 safe_log="$runner_temp/opencode-$attempt-safe.log"
 progress_log="$runner_temp/opencode-$attempt-progress.log"
 fifo="$runner_temp/opencode-$attempt.fifo"
 display_fifo="$runner_temp/opencode-$attempt-display.fifo"
 final_response_file="$runner_temp/opencode-final-response-$attempt.md"
+memory_stop_file="$runner_temp/opencode-$attempt-memory-stop"
 native_session_id_file="$runner_temp/opencode-$attempt-native-session-id"
 native_archive_branch="oc-native-session-${TARGET_NUMBER:-0}"
 native_archive_path="session.json.enc"
 native_archive_commit_file="$runner_temp/opencode-$attempt-native-archive-commit"
 
-rm -f "$safe_log" "$progress_log" "$fifo" "$display_fifo" "$final_response_file" "$native_session_id_file"
+rm -f "$safe_log" "$progress_log" "$fifo" "$display_fifo" "$final_response_file" "$native_session_id_file" "$memory_stop_file"
 : > "$native_session_id_file"
 printf 'OC_FINAL_RESPONSE_FILE=%s\n' "$final_response_file" >> "$GITHUB_ENV"
 printf 'OC_FINAL_RESPONSE_FILE=%s\n' "$final_response_file"
@@ -206,6 +209,47 @@ runner_memory_snapshot() {
   ps -eo pid,ppid,rss,stat,comm --sort=-rss | head -n 8 | awk 'NR==1 {print "[OC][DIAG] top_processes:"} NR>1 {printf "[OC][DIAG] pid=%s ppid=%s rss_kb=%s stat=%s comm=%s\n",$1,$2,$3,$4,$5}'
 }
 
+process_descendants() {
+  local parent="$1" child
+  while IFS= read -r child; do
+    [[ "$child" =~ ^[0-9]+$ ]] || continue
+    process_descendants "$child"
+    printf '%s\n' "$child"
+  done < <(ps -o pid= --ppid "$parent" 2>/dev/null)
+}
+
+stop_process_tree() {
+  local root="$1" descendants pid
+  descendants="$(process_descendants "$root" 2>/dev/null || true)"
+  while IFS= read -r pid; do
+    [[ "$pid" =~ ^[0-9]+$ ]] || continue
+    kill -TERM "$pid" 2>/dev/null || true
+  done <<< "$descendants"
+  sleep 5
+  while IFS= read -r pid; do
+    [[ "$pid" =~ ^[0-9]+$ ]] || continue
+    kill -KILL "$pid" 2>/dev/null || true
+  done <<< "$descendants"
+  kill -KILL "$root" 2>/dev/null || true
+}
+
+memory_guard() {
+  local total_kb available_kb
+  [[ -r /proc/meminfo ]] || return 0
+  total_kb="$(awk '/^MemTotal:/ {print $2; exit}' /proc/meminfo 2>/dev/null || true)"
+  available_kb="$(awk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo 2>/dev/null || true)"
+  [[ "$total_kb" =~ ^[0-9]+$ && "$available_kb" =~ ^[0-9]+$ && "$total_kb" -gt 0 ]] || return 0
+
+  if (( available_kb * 100 <= total_kb * memory_reserve_percent )); then
+    printf '[OC][DIAG] memory reserve reached: available_kb=%s total_kb=%s reserve_percent=%s; stopping OpenCode early\n' \
+      "$available_kb" "$total_kb" "$memory_reserve_percent" | tee -a "$progress_log"
+    : > "$memory_stop_file"
+    stop_process_tree "$agent_pid"
+    return 1
+  fi
+  return 0
+}
+
 runner_memory_snapshot | tee -a "$progress_log"
 echo "[OC][attempt=$attempt] started route=$model_name" | tee -a "$progress_log"
 mkfifo "$fifo"
@@ -231,6 +275,7 @@ heartbeat() {
     elapsed=$(( $(date +%s) - start_epoch ))
     printf '[OC][attempt=%s][elapsed=%ss] heartbeat state=running\n' "$attempt" "$elapsed" | tee -a "$progress_log"
     runner_memory_snapshot | tee -a "$progress_log"
+    if ! memory_guard; then break; fi
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
     if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
@@ -325,6 +370,8 @@ wait "$filter_pid" 2>/dev/null || true
 
 wait "$agent_pid"
 exit_code=$?
+memory_pressure_stop=false
+[[ -f "$memory_stop_file" ]] && memory_pressure_stop=true
 
 bash "$controller_root/.github/scripts/checkpoint-oc-working-tree.sh" "$agent_cwd" || true
 agent_branch="$(git -C "$agent_cwd" branch --show-current 2>/dev/null || true)"
@@ -352,6 +399,7 @@ case "$exit_code" in
   *) termination_reason=failed ;;
 esac
 [[ "$clarification_required" == true ]] && termination_reason=clarification
+[[ "$memory_pressure_stop" == true ]] && termination_reason=memory_pressure
 printf 'termination_reason=%s\n' "$termination_reason" >> "$output_file"
 
 if [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
@@ -392,6 +440,10 @@ if [[ "$termination_reason" == "timeout" ]]; then
   final_phase="checkpointed"
   final_status="active"
   final_next="resume with /oc continue; recover the durable branch, native session, and current evidence before continuing"
+elif [[ "$termination_reason" == "memory_pressure" ]]; then
+  final_phase="checkpointed"
+  final_status="active"
+  final_next="resume with /oc continue after reviewing the memory-pressure checkpoint and reduce the active request scope if needed"
 elif [[ "$termination_reason" == "clarification" ]]; then
   final_phase="waiting_for_clarification"
   final_status="waiting"
@@ -407,6 +459,7 @@ timed_out=false
 [[ "$termination_reason" == timeout ]] && timed_out=true
 printf 'agent_outcome=%s\n' "$agent_outcome" >> "$output_file"
 printf 'timed_out=%s\n' "$timed_out" >> "$output_file"
+printf 'memory_pressure_stop=%s\n' "$memory_pressure_stop" >> "$output_file"
 printf 'durable_work=%s\n' "$durable_work" >> "$output_file"
 printf 'safe_log_path=%s\n' "$safe_log" >> "$output_file"
 printf 'native_session_id=%s\n' "${native_session_id:-}" >> "$output_file"
@@ -417,6 +470,7 @@ result_state=failed
 [[ "$agent_outcome" == success ]] && result_state=completed
 [[ "$agent_outcome" == clarification ]] && result_state=awaiting-input
 [[ "$durable_work" == true && "$agent_outcome" != success ]] && result_state=checkpointed
+[[ "$termination_reason" == "memory_pressure" ]] && result_state=checkpointed
 printf 'result_state=%s\n' "$result_state" >> "$output_file"
 
 exit "$exit_code"

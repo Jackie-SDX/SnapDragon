@@ -43,6 +43,13 @@ if [[ -n "$target_repo" && -n "$branch" ]]; then
 fi
 run_id="$GITHUB_RUN_ID"
 run_url="$GITHUB_SERVER_URL/$repo/actions/runs/$run_id"
+if [[ "$termination" == "memory_pressure" ]]; then
+  checkpoint_summary="OpenCode stopped early after memory fell below the configured reserve. This is NOT a success claim."
+  checkpoint_detail="The controller stopped the process while recovery time remained before the GitHub Actions job limit."
+else
+  checkpoint_summary="Controlled time budget reached before task completion. This is NOT a success claim."
+  checkpoint_detail="The OpenCode attempt stopped at the controller budget so the workflow has recovery room before GitHub Actions reaches its hard job limit."
+fi
 
 open_prs="$(
   gh pr list --state open --limit 50 --json number,url,headRefName,headRefOid,baseRefName |
@@ -74,9 +81,9 @@ $target_marker
 <!-- oc-checkpoint-run-id:$run_id issue:$target -->
 ## /oc execution checkpoint
 
-**Controlled budget reached before task completion. This is NOT a success claim.**
+**${checkpoint_summary}**
 
-The OpenCode attempt stopped at the controller budget so the workflow has recovery room before GitHub Actions reaches its hard job limit.
+${checkpoint_detail}
 
 Task:
 ${goal:-OpenCode task}
