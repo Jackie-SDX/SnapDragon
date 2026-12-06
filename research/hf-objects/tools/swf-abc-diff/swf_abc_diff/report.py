@@ -474,22 +474,23 @@ def write_reports(
     out_dir: str | Path,
     *,
     basename: str = "diff",
-    formats: SequenceOrStr = ("text", "html", "json"),
+    formats: Sequence[str] | str = ("text", "html", "json"),
 ) -> List[Path]:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     written: List[Path] = []
     if isinstance(formats, str):
-        formats = [formats]  # type: ignore[assignment]
-    if "text" in formats:
+        formats = [formats]
+    fmt_list = list(formats)
+    if "text" in fmt_list:
         p = out / f"{basename}.txt"
         p.write_text(render_text(result), encoding="utf-8")
         written.append(p)
-    if "html" in formats:
+    if "html" in fmt_list:
         p = out / f"{basename}.html"
         p.write_text(render_html(result), encoding="utf-8")
         written.append(p)
-    if "json" in formats:
+    if "json" in fmt_list:
         p = out / f"{basename}.json"
         p.write_text(
             json.dumps(result_to_json(result), indent=2, ensure_ascii=False) + "\n",
@@ -498,6 +499,3 @@ def write_reports(
         written.append(p)
     return written
 
-
-# typing helper for formats
-from typing import Iterable as SequenceOrStr  # noqa: E402  (alias used above)

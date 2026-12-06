@@ -59,10 +59,10 @@ class ByteReader:
             shift += 7
             if shift > 35:
                 raise AbcError("u30 overflow")
-        # Must fit in 30 bits (AVM2 verifier rule)
-        if result >= (1 << 30):
-            # Some producers encode full u32; mask is safer for analysis tools
-            result &= (1 << 30) - 1
+        # AVM2 requires nonzero bits only below bit 30 for strict u30,
+        # but some compilers encode larger indices; accept up to 32 bits for analysis.
+        if result >= (1 << 32):
+            raise AbcError("u30 exceeds 32 bits")
         return result
 
     def read_s24(self) -> int:
@@ -483,7 +483,7 @@ def parse_traits(r: ByteReader) -> List[Trait]:
             t.method_index = r.read_u30()
         else:
             raise AbcError(f"unknown trait kind {k} at pos {r.pos}")
-        if t.attrs & TRAIT_ATTR_METADATA:
+        if t.kind_byte & TRAIT_ATTR_METADATA:
             mcount = r.read_u30()
             t.metadata = [r.read_u30() for _ in range(mcount)]
         traits.append(t)

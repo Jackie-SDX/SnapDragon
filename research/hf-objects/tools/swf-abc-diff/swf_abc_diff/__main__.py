@@ -1,0 +1,258 @@
+"""CLI for swf-abc-diff."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+from . import __version__
+from .diff import diff_swfs
+from .report import render_html, render_text, result_to_json, write_reports
+from .swf import SwfError, load_swf
+
+
+def _cmd_info(path: str) -> int:
+    swf = load_swf(path)
+    print(f"path         : {swf.path}")
+    print(f"sha256       : {swf.sha256}")
+    print(f"signature    : {swf.signature} (source={swf.source_kind})")
+    print(f"swf version  : {swf.version}")
+    print(f"file_length  : {swf.file_length}")
+    print(f"frames       : count={swf.frame_count} rate={swf.frame_rate}")
+    print(f"tags         : {len(swf.tags)}")
+    blocks = swf.doabc_blocks()
+    print(f"DoABC blocks : {len(blocks)}")
+    for b in blocks:
+        print(
+            f"  [{b.index}] flags=0x{b.flags:x} name={b.name!r} "
+            f"abc_bytes={len(b.abc_bytes)} sha256={b.abc_sha256[:16]}…"
+        )
+    # quick ABC stats
+    from .abc import parse_abc
+
+    for b in blocks:
+        try:
+            abc = parse_abc(b.abc_bytes, source_name=b.name)
+            print(
+                f"  [{b.index}] methods={len(abc.methods)} bodies={len(abc.bodies)} "
+                f"classes={len(abc.instances)} scripts={len(abc.scripts)} "
+                f"strings={len(abc.constant_pool.strings)} "
+                f"abc_version={abc.major_version}.{abc.minor_version}"
+            )
+            if abc.instances:
+                names = abc.class_names()
+                head = ", ".join(names[:8])
+                more = "" if len(names) <= 8 else f" … (+{len(names)-8})"
+                print(f"           classes: {head}{more}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  [{b.index}] ABC parse error: {e}")
+    return 0
+
+
+def _cmd_dump_abc(path: str, out: Optional[str], block: int) -> int:
+    swf = load_swf(path)
+    blocks = swf.doabc_blocks()
+    if not blocks:
+        print("no DoABC tags", file=sys.stderr)
+        return 2
+    if block < 0 or block >= len(blocks):
+        print(f"block index {block} out of range 0..{len(blocks)-1}", file=sys.stderr)
+        return 2
+    b = blocks[block]
+    dest = Path(out) if out else Path(f"{Path(path).stem}.block{block}.abc")
+    dest.write_bytes(b.abc_bytes)
+    print(f"wrote {dest} ({len(b.abc_bytes)} bytes, sha256={b.abc_sha256})")
+    return 0
+
+
+def _cmd_disasm(path: str, block: int, method: Optional[str], limit: int) -> int:
+    from .abc import parse_abc
+    from .disasm import disassemble_lines, method_signature
+
+    swf = load_swf(path)
+    blocks = swf.doabc_blocks()
+    if block < 0 or block >= len(blocks):
+        print(f"block index {block} out of range 0..{len(blocks)-1}", file=sys.stderr)
+        return 2
+    abc = parse_abc(blocks[block].abc_bytes, source_name=blocks[block].name)
+    bodies = abc.bodies
+    if method is None:
+        for i, body in enumerate(bodies[:limit]):
+            sig = method_signature(abc, body.method)
+            lines = disassemble_lines(body.code, abc)
+            print(f"; method body {i} -> {sig} ({len(lines)} insns)")
+            for ln in lines:
+                print(ln)
+            print()
+        if len(bodies) > limit:
+            print(f"; … {len(bodies) - limit} more bodies")
+        return 0
+    # match by method index or name substring
+    matched = 0
+    for i, body in enumerate(bodies):
+        sig = method_signature(abc, body.method)
+        if method == str(body.method) or method.lower() in sig.lower():
+            lines = disassemble_lines(body.code, abc)
+            print(f"; method body {i} -> {sig} ({len(lines)} insns)")
+            for ln in lines:
+                print(ln)
+            print()
+            matched += 1
+            if matched >= limit:
+                break
+    if not matched:
+        print(f"no method matching {method!r}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _cmd_diff(args: argparse.Namespace) -> int:
+    result = diff_swfs(
+        args.before,
+        args.after,
+        include_unchanged=args.include_unchanged,
+        max_body_diff_lines=args.max_body_lines,
+    )
+    counts = result.summary_counts()
+
+    if args.out_dir:
+        written = write_reports(
+            result,
+            args.out_dir,
+            basename=args.basename,
+            formats=args.formats.split(","),
+        )
+        for p in written:
+            print(f"wrote {p}", file=sys.stderr)
+
+    if "text" in args.formats or args.stdout:
+        text = render_text(result, max_unified=args.max_unified)
+        if args.stdout or not args.out_dir:
+            print(text)
+
+    # Exit code: 0 = no interesting changes, 1 = changes found, 2 = error
+    interesting = (
+        counts["classes_added"]
+        + counts["classes_removed"]
+        + counts["classes_changed"]
+        + counts["methods_added"]
+        + counts["methods_removed"]
+        + counts["methods_changed"]
+    )
+    high_risk = any(r.severity in ("critical", "high") for r in result.risks)
+    if args.fail_on_change and interesting:
+        return 1
+    if args.fail_on_risk and high_risk:
+        return 1
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="swf-abc-diff",
+        description=(
+            "Compare two SWF binaries and diff the ActionScript Bytecode (AVM2) "
+            "found in DoABC tags. Built for HF/HFX mod safety review."
+        ),
+        epilog=(
+            "examples:\n"
+            "  swf-abc-diff info game.swf\n"
+            "  swf-abc-diff diff baseline.swf mod.swf -o out/\n"
+            "  swf-abc-diff diff vanilla.swf mod.swf --formats text,json --fail-on-risk\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    pi = sub.add_parser("info", help="Show SWF / DoABC inventory for one file")
+    pi.add_argument("swf", help="Path to .swf or Flash projector .exe")
+    pi.set_defaults(func=lambda a: _cmd_info(a.swf))
+
+    pd = sub.add_parser("dump-abc", help="Extract one DoABC payload as a raw .abc file")
+    pd.add_argument("swf")
+    pd.add_argument("-o", "--out", help="Output path (default: <stem>.blockN.abc)")
+    pd.add_argument("-n", "--block", type=int, default=0, help="DoABC block index")
+    pd.set_defaults(func=lambda a: _cmd_dump_abc(a.swf, a.out, a.block))
+
+    px = sub.add_parser("disasm", help="Disassemble method bodies from one DoABC block")
+    px.add_argument("swf")
+    px.add_argument("-n", "--block", type=int, default=0)
+    px.add_argument("-m", "--method", help="Method index or name substring filter")
+    px.add_argument("--limit", type=int, default=20, help="Max method bodies to print")
+    px.set_defaults(func=lambda a: _cmd_disasm(a.swf, a.block, a.method, a.limit))
+
+    pf = sub.add_parser("diff", help="Diff DoABC/ActionScript bytecode between two SWFs")
+    pf.add_argument("before", help="Baseline SWF (e.g. official HF v0.7+)")
+    pf.add_argument("after", help="Candidate SWF (e.g. a mod)")
+    pf.add_argument(
+        "-o",
+        "--out-dir",
+        help="Directory for report files (text/html/json)",
+    )
+    pf.add_argument(
+        "--basename",
+        default="diff",
+        help="Base filename for reports (default: diff)",
+    )
+    pf.add_argument(
+        "--formats",
+        default="text,html,json",
+        help="Comma list: text,html,json (default: all)",
+    )
+    pf.add_argument(
+        "--stdout",
+        action="store_true",
+        help="Print text report to stdout even when -o is set",
+    )
+    pf.add_argument(
+        "--include-unchanged",
+        action="store_true",
+        help="Include unchanged methods in the report (verbose)",
+    )
+    pf.add_argument(
+        "--max-unified",
+        type=int,
+        default=80,
+        help="Max changed methods with full unified diff in text/HTML",
+    )
+    pf.add_argument(
+        "--max-body-lines",
+        type=int,
+        default=400,
+        help="Truncate any single unified diff beyond this many lines",
+    )
+    pf.add_argument(
+        "--fail-on-change",
+        action="store_true",
+        help="Exit 1 if any class/method changes were detected",
+    )
+    pf.add_argument(
+        "--fail-on-risk",
+        action="store_true",
+        help="Exit 1 if any critical/high risk finding was raised",
+    )
+    pf.set_defaults(func=_cmd_diff)
+    return p
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return args.func(args)
+    except SwfError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    except KeyboardInterrupt:
+        print("interrupted", file=sys.stderr)
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main())

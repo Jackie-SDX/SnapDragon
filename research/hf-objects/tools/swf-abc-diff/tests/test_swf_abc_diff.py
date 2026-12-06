@@ -1,0 +1,257 @@
+"""Tests for swf-abc-diff (stdlib unittest, no external deps)."""
+
+from __future__ import annotations
+
+import struct
+import sys
+import unittest
+import zlib
+from pathlib import Path
+
+# Allow running from repo root or package dir
+PKG_PARENT = Path(__file__).resolve().parents[1]
+if str(PKG_PARENT) not in sys.path:
+    sys.path.insert(0, str(PKG_PARENT))
+
+from swf_abc_diff.abc import ByteReader, parse_abc  # noqa: E402
+from swf_abc_diff.disasm import disassemble, disassemble_lines  # noqa: E402
+from swf_abc_diff.diff import diff_swfs  # noqa: E402
+from swf_abc_diff.opcodes import OPCODES, opcode_name  # noqa: E402
+from swf_abc_diff.report import render_html, render_text, result_to_json  # noqa: E402
+from swf_abc_diff.swf import load_swf  # noqa: E402
+
+
+def _u30(n: int) -> bytes:
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        if n:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            break
+    return bytes(out)
+
+
+def _build_minimal_abc() -> bytes:
+    """Build a tiny valid ABC with one string, one method body (pushbyte/returnvalue)."""
+    parts = bytearray()
+    # version 46.0 (common for AVM2)
+    parts += struct.pack("<HH", 0, 46)
+
+    # constant pool
+    # ints count=0, uints=0, doubles=0
+    parts += _u30(0)  # int_count
+    parts += _u30(0)  # uint_count
+    parts += _u30(0)  # double_count
+    # strings: count = 2 -> ["", "hello"]
+    parts += _u30(2)
+    parts += _u30(5) + b"hello"
+    # namespaces: count=1 -> [None] only (count includes slot 0 =>1 means only None)
+    # Spec: count is number of entries + 1 (index 0 unused). So count=1 => 0 real ns.
+    parts += _u30(1)
+    # ns_sets count=1
+    parts += _u30(1)
+    # multinames count=1
+    parts += _u30(1)
+
+    # methods: 1 method, no params, return *, name="", flags=0
+    parts += _u30(1)  # method_count
+    parts += _u30(0)  # param_count
+    parts += _u30(0)  # return_type = *
+    parts += _u30(0)  # name_index
+    parts += bytes([0])  # flags
+
+    # metadata count=0
+    parts += _u30(0)
+    # class count=0
+    parts += _u30(0)
+    # script count=0
+    parts += _u30(0)
+
+    # method bodies: 1 body for method 0
+    # code: pushbyte 42; returnvalue  => 0x24 0x2A 0x48
+    code = bytes([0x24, 42, 0x48])
+    parts += _u30(1)  # body count
+    parts += _u30(0)  # method index
+    parts += _u30(1)  # max_stack
+    parts += _u30(1)  # local_count
+    parts += _u30(0)  # init_scope
+    parts += _u30(1)  # max_scope
+    parts += _u30(len(code)) + code
+    parts += _u30(0)  # exception_count
+    parts += _u30(0)  # trait_count
+
+    return bytes(parts)
+
+
+def _build_minimal_swf(abc: bytes, *, cws: bool = True) -> bytes:
+    """Build a minimal SWF containing one DoABC tag with the given ABC."""
+    # RECT: nbits=15, all zeros => simple
+    # Use a known-good tiny RECT: 0x00 0x00 0x00 0x00 0x00 (nbits=0 is invalid-ish)
+    # Standard minimal: nbits=15, xmin=xmax=ymin=ymax=0
+    # bits: 11111 (nbits=15) + 4*15 zeros = 65 bits => 9 bytes (with pad)
+    rect = bytes.fromhex("780005000000000000")  # often used placeholder; we'll craft properly
+    # Craft RECT with nbits=1, values 0:
+    # 00001 (nbits=1) + 00 00 00 00 (4 one-bit fields) = 9 bits -> 2 bytes
+    # byte0: 00001000 = 0x08, byte1: 00000000 = 0x00  => xmin=0,xmax=0,ymin=0,ymax=0
+    rect = bytes([0x08, 0x00])
+
+    frame_rate = struct.pack("<H", 0x0C00)  # 12.0 fps as 8.8
+    frame_count = struct.pack("<H", 1)
+    body = rect + frame_rate + frame_count
+
+    # DoABC tag 82: flags(4) + name\0 + abc
+    abc_payload = struct.pack("<I", 0) + b"\x00" + abc
+    # End tag
+    end_payload = b""
+
+    def tag(code: int, data: bytes) -> bytes:
+        rec = (code << 6) | (len(data) if len(data) < 0x3F else 0x3F)
+        if len(data) < 0x3F:
+            return struct.pack("<H", rec) + data
+        return struct.pack("<H", (code << 6) | 0x3F) + struct.pack("<I", len(data)) + data
+
+    body += tag(82, abc_payload)
+    body += tag(0, end_payload)
+
+    # File header after signature
+    # uncompressed length = 8 + len(body)  (signature+version+len field count in file_length)
+    file_length = 8 + len(body)
+    version = 10
+
+    if cws:
+        compressed = zlib.compress(body)
+        header = b"CWS" + bytes([version]) + struct.pack("<I", file_length)
+        return header + compressed
+    else:
+        header = b"FWS" + bytes([version]) + struct.pack("<I", file_length)
+        return header + body
+
+
+class TestOpcodes(unittest.TestCase):
+    def test_known_opcodes(self):
+        self.assertEqual(opcode_name(0x02), "nop")
+        self.assertEqual(opcode_name(0x47), "returnvoid")
+        self.assertEqual(opcode_name(0x48), "returnvalue")
+        self.assertEqual(opcode_name(0x24), "pushbyte")
+        self.assertEqual(opcode_name(0x5D), "findpropstrict")
+        self.assertEqual(opcode_name(0x60), "getlex")
+        self.assertEqual(opcode_name(0x4F), "callpropvoid")
+
+    def test_table_has_essentials(self):
+        for code in (0x03, 0x10, 0x1B, 0x2C, 0x46, 0x55, 0x66, 0xD0, 0xEF):
+            self.assertIn(code, OPCODES)
+
+
+class TestByteReader(unittest.TestCase):
+    def test_u30_roundtrip(self):
+        for n in (0, 1, 127, 128, 300, 16383, 16384, (1 << 20) - 1):
+            buf = _u30(n)
+            r = ByteReader(buf)
+            self.assertEqual(r.read_u30(), n, n)
+
+    def test_s24(self):
+        # -1 as s24
+        r = ByteReader(bytes([0xFF, 0xFF, 0xFF]))
+        self.assertEqual(r.read_s24(), -1)
+        r = ByteReader(bytes([0x00, 0x00, 0x01]))  # 0x010000 = 65536
+        self.assertEqual(r.read_s24(), 65536)
+
+
+class TestAbcParse(unittest.TestCase):
+    def test_minimal_abc(self):
+        abc = parse_abc(_build_minimal_abc())
+        self.assertEqual(abc.major_version, 46)
+        self.assertEqual(len(abc.methods), 1)
+        self.assertEqual(len(abc.bodies), 1)
+        self.assertEqual(abc.constant_pool.strings[1], "hello")
+        self.assertEqual(abc.bodies[0].code, bytes([0x24, 42, 0x48]))
+
+    def test_disasm_minimal(self):
+        abc = parse_abc(_build_minimal_abc())
+        ins = disassemble(abc.bodies[0].code, abc)
+        self.assertEqual([i.name for i in ins], ["pushbyte", "returnvalue"])
+        self.assertEqual(ins[0].operands, (42,))
+        lines = disassemble_lines(abc.bodies[0].code, abc)
+        self.assertIn("pushbyte 42", lines[0])
+        self.assertIn("returnvalue", lines[1])
+
+
+class TestSwf(unittest.TestCase):
+    def test_minimal_cws(self):
+        abc = _build_minimal_abc()
+        data = _build_minimal_swf(abc, cws=True)
+        path = Path("/tmp/opencode/swf-diff/test_min.swf")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        swf = load_swf(path)
+        self.assertEqual(swf.signature, "CWS")
+        blocks = swf.doabc_blocks()
+        self.assertEqual(len(blocks), 1)
+        self.assertEqual(blocks[0].abc_bytes, abc)
+        parsed = parse_abc(blocks[0].abc_bytes)
+        self.assertEqual(len(parsed.bodies), 1)
+
+
+class TestDiff(unittest.TestCase):
+    def test_identical_and_mutated(self):
+        abc1 = _build_minimal_abc()
+        # Mutate: change pushbyte 42 -> 43 and add an extra string + nop
+        abc2 = bytearray(abc1)
+        # find code sequence 0x24 0x2A 0x48 and change 42->43
+        idx = abc2.find(bytes([0x24, 42, 0x48]))
+        self.assertGreaterEqual(idx, 0)
+        abc2[idx + 1] = 43
+        abc2 = bytes(abc2)
+
+        p1 = Path("/tmp/opencode/swf-diff/diff_a.swf")
+        p2 = Path("/tmp/opencode/swf-diff/diff_b.swf")
+        p1.write_bytes(_build_minimal_swf(abc1, cws=True))
+        p2.write_bytes(_build_minimal_swf(abc2, cws=True))
+
+        # Identical
+        r_same = diff_swfs(p1, p1)
+        self.assertEqual(r_same.summary_counts()["methods_changed"], 0)
+        self.assertTrue(any(f.category == "identical" for f in r_same.risks))
+
+        # Mutated
+        r = diff_swfs(p1, p2)
+        counts = r.summary_counts()
+        # method body changed => changed method somewhere (orphan/script)
+        self.assertGreaterEqual(
+            counts["methods_changed"] + counts["methods_added"] + counts["methods_removed"]
+            + counts["classes_added"] + counts["classes_removed"] + counts["classes_changed"],
+            1,
+        )
+        # strings identical in this mutation
+        text = render_text(r)
+        self.assertIn("DIFF REPORT", text)
+        html = render_html(r)
+        self.assertIn("<!DOCTYPE html>", html)
+        js = result_to_json(r)
+        self.assertEqual(js["tool"], "swf-abc-diff")
+        self.assertIn("summary", js)
+
+
+class TestCli(unittest.TestCase):
+    def test_info_and_diff_cli(self):
+        from swf_abc_diff.__main__ import main
+
+        abc = _build_minimal_abc()
+        p1 = Path("/tmp/opencode/swf-diff/cli_a.swf")
+        p2 = Path("/tmp/opencode/swf-diff/cli_b.swf")
+        p1.write_bytes(_build_minimal_swf(abc, cws=True))
+        p2.write_bytes(_build_minimal_swf(abc, cws=False))  # same ABC, FWS container
+        rc = main(["info", str(p1)])
+        self.assertEqual(rc, 0)
+        out_dir = Path("/tmp/opencode/swf-diff/cli_out")
+        rc = main(["diff", str(p1), str(p2), "-o", str(out_dir), "--formats", "text,json"])
+        self.assertIn(rc, (0, 1))
+        self.assertTrue((out_dir / "diff.txt").exists())
+        self.assertTrue((out_dir / "diff.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
