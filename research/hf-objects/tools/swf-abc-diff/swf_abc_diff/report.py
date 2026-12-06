@@ -293,6 +293,7 @@ def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[
             "methods_added": b.methods_added,
             "methods_removed": b.methods_removed,
             "methods_changed": b.methods_changed,
+            "methods_unchanged": b.methods_unchanged,
             "strings_added_count": len(b.strings_added),
             "strings_removed_count": len(b.strings_removed),
             "classes": [],
@@ -549,6 +550,7 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
     <div class="value">{counts['methods_added'] + counts['methods_removed'] + counts['methods_changed']}</div>
     <div class="meta">
       methods +{counts['methods_added']} / −{counts['methods_removed']} / ~{counts['methods_changed']}<br>
+      methods unchanged: {counts['methods_unchanged']}<br>
       classes +{counts['classes_added']} / −{counts['classes_removed']} / ~{counts['classes_changed']}<br>
       strings +{counts['strings_added']} / −{counts['strings_removed']}<br>
       tag content changes: {counts['tag_changes']}

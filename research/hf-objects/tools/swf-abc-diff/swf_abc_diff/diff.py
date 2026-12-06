@@ -169,8 +169,11 @@ class DiffResult:
             "methods_added": sum(1 for m in md if m.status == "added"),
             "methods_removed": sum(1 for m in md if m.status == "removed"),
             "methods_changed": sum(1 for m in md if m.status == "changed"),
-            "methods_unchanged": sum(1 for m in md if m.status == "unchanged")
-            + sum(b.methods_unchanged for b in self.blocks),
+            # Block counters always include unchanged methods even when
+            # include_unchanged=False drops them from class.method_diffs.
+            # Do NOT also sum md unchanged — that double-counts when
+            # include_unchanged=True.
+            "methods_unchanged": sum(b.methods_unchanged for b in self.blocks),
             "strings_added": len(self.strings_added),
             "strings_removed": len(self.strings_removed),
             "risks": len(self.risks),
@@ -202,6 +205,21 @@ class MethodRecord:
 
 def _body_sha(lines: Sequence[str]) -> str:
     return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
+_ANON_SIG_RE = re.compile(r"\banonymous_\d+\b")
+
+
+def _sig_for_compare(sig: str) -> str:
+    """Structural signature for equality checks.
+
+    ``method_signature`` embeds ``anonymous_<method_index>`` when the ABC
+    string pool has no method name. Method indexes shift when a mod inserts
+    or reorders method_info entries, so two byte-identical bodies can get
+    different printed signatures. Normalise those indices away for equality;
+    keep them in reports for human readability.
+    """
+    return _ANON_SIG_RE.sub("anonymous_", sig)
 
 
 def _normalize_body_lines(lines: Sequence[str]) -> List[str]:
@@ -321,8 +339,12 @@ def _extract_class_methods(abc: AbcFile) -> Dict[str, List[MethodRecord]]:
         # Group by (base_name or anon, param_count, return_type)
         groups: Dict[Tuple[str, int, int], List[MethodRecord]] = {}
         for rec in recs:
-            # Orphans without a real name: identity by body content
-            name_part = rec.base_name if rec.base_name else f"#{rec.body_sha[:16]}"
+            # Orphans without a real name: identity by method_info index.
+            # Body-hash keys never match across versions when a mod rewrites
+            # the body — that falsely reports added+removed pairs instead of
+            # a single changed method. method_info order is stable for a
+            # given ABC layout; pass 2/3 still recover if indexes shift.
+            name_part = rec.base_name if rec.base_name else f"#{rec.method_index}"
             gkey = (name_part, rec.param_count, rec.return_type)
             groups.setdefault(gkey, []).append(rec)
 
@@ -376,7 +398,9 @@ def _diff_method_records(
     def _group_by_na(recs: List[MethodRecord]) -> Dict[Tuple[str, int], List[MethodRecord]]:
         g: Dict[Tuple[str, int], List[MethodRecord]] = {}
         for r in recs:
-            name = r.base_name if r.base_name else f"#{r.body_sha[:16]}"
+            # Empty name (anonymous/orphan) groups by arity only so pass-3
+            # can still pair methods whose body hashes diverged.
+            name = r.base_name if r.base_name else ""
             g.setdefault((name, r.param_count), []).append(r)
         return g
 
@@ -417,8 +441,11 @@ def _diff_method_records(
     gb = _group_by_na(still_b)
     ga = _group_by_na(still_a)
     for na in sorted(set(gb) | set(ga)):
-        blist = sorted(gb.get(na, []), key=lambda r: r.body_sha)
-        alist = sorted(ga.get(na, []), key=lambda r: r.body_sha)
+        # Pair by method_info index (stable within a layout), not body hash:
+        # body-hash order flips when a mod rewrites bodies and then reports
+        # false added+removed pairs instead of one changed method.
+        blist = sorted(gb.get(na, []), key=lambda r: r.method_index)
+        alist = sorted(ga.get(na, []), key=lambda r: r.method_index)
         n = min(len(blist), len(alist))
         for i in range(n):
             diffs.append(_compare_records(blist[i], alist[i], class_name, context_lines))
@@ -436,10 +463,11 @@ def _compare_records(
     key = _method_key(class_name, ra.match_key or rb.match_key, ra.method_index)
     # Unchanged when canonical bodies match — ignores offset/label shifts from
     # constant-pool index width differences (same logic, different encoding).
+    # Signature compare uses structural form (anonymous_N indices ignored).
     if (
         rb.complete
         and ra.complete
-        and rb.sig == ra.sig
+        and _sig_for_compare(rb.sig) == _sig_for_compare(ra.sig)
         and _normalize_body_lines(rb.lines) == _normalize_body_lines(ra.lines)
     ):
         return MethodDiff(

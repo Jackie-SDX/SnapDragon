@@ -234,6 +234,133 @@ class TestDiff(unittest.TestCase):
         self.assertEqual(js["tool"], "swf-abc-diff")
         self.assertIn("summary", js)
 
+    def test_label_offset_normalization_unchanged(self):
+        """Offset/label shifts from constant-pool width must not count as changes."""
+        from swf_abc_diff.diff import _normalize_body_lines, _sig_for_compare
+
+        a = [
+            "0000: getlocal_0",
+            "0001: ifne label_000a",
+            "0005: returnvoid",
+            "000a: pushscope",
+        ]
+        b = [
+            "0000: getlocal_0",
+            "0001: ifne label_0010",
+            "0005: returnvoid",
+            "0010: pushscope",
+        ]
+        self.assertEqual(_normalize_body_lines(a), _normalize_body_lines(b))
+
+        # Distinct logic must remain distinct
+        c = a[:3] + ["000a: pushbyte 1", "000c: pushscope"]
+        self.assertNotEqual(_normalize_body_lines(a), _normalize_body_lines(c))
+
+        # anonymous_<index> is structural noise across recompiles
+        self.assertEqual(
+            _sig_for_compare("anonymous_2568(String) -> void"),
+            _sig_for_compare("anonymous_948(String) -> void"),
+        )
+        self.assertNotEqual(
+            _sig_for_compare("foo(int) -> void"),
+            _sig_for_compare("foo(String) -> void"),
+        )
+
+    def test_identical_self_diff_counts_unchanged(self):
+        """Vanilla self-comparison must report unchanged methods, not zero."""
+        p = Path("/tmp/opencode/swf-diff/self.swf")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(_build_minimal_swf(_build_minimal_abc(), cws=True))
+        r = diff_swfs(p, p)
+        counts = r.summary_counts()
+        self.assertEqual(counts["methods_changed"], 0)
+        self.assertEqual(counts["methods_added"], 0)
+        self.assertEqual(counts["methods_removed"], 0)
+        # The sole method body must be counted as unchanged via block counters.
+        self.assertEqual(counts["methods_unchanged"], 1)
+        js = result_to_json(r)
+        self.assertTrue(js["blocks"])
+        self.assertEqual(js["blocks"][0]["methods_unchanged"], 1)
+        self.assertEqual(js["summary"]["methods_unchanged"], 1)
+
+    def test_equal_body_different_anonymous_index_unchanged(self):
+        """Same body + structural sig (only anonymous_N differs) => unchanged."""
+        from swf_abc_diff.diff import (
+            MethodRecord,
+            _compare_records,
+            _diff_method_records,
+        )
+
+        lines = ["0000: getlocal_0", "0001: returnvoid"]
+        rb = MethodRecord(
+            name="fn",
+            base_name="",
+            sig="anonymous_1() -> void",
+            lines=list(lines),
+            body_sha="x",
+            method_index=1,
+            param_count=0,
+            return_type=0,
+            match_key="#1/0",
+        )
+        ra = MethodRecord(
+            name="fn",
+            base_name="",
+            sig="anonymous_99() -> void",
+            lines=list(lines),
+            body_sha="x",
+            method_index=99,
+            param_count=0,
+            return_type=0,
+            match_key="#99/0",
+        )
+        md = _compare_records(rb, ra, "<orphan>", 3)
+        self.assertEqual(md.status, "unchanged")
+
+        # Real body change still detected despite anonymous noise in sig
+        ra2 = MethodRecord(
+            name="fn",
+            base_name="",
+            sig="anonymous_99() -> void",
+            lines=["0000: getlocal_0", "0001: pushbyte 1", "0003: returnvoid"],
+            body_sha="y",
+            method_index=99,
+            param_count=0,
+            return_type=0,
+            match_key="#99/0",
+        )
+        md2 = _compare_records(rb, ra2, "<orphan>", 3)
+        self.assertEqual(md2.status, "changed")
+
+        # Orphan with rewritten body matches as changed (not added+removed)
+        diffs = _diff_method_records([rb], [ra2], "<orphan>")
+        statuses = sorted(d.status for d in diffs)
+        self.assertEqual(statuses, ["changed"])
+
+    def test_orphan_match_not_body_hash_keyed(self):
+        """Orphan match_keys must not embed body hashes (false add/remove)."""
+        from swf_abc_diff.diff import MethodRecord, _diff_method_records
+
+        def rec(idx: int, body: str) -> MethodRecord:
+            return MethodRecord(
+                name=f"fn_{idx}",
+                base_name="",
+                sig=f"anonymous_{idx}() -> void",
+                lines=[body],
+                body_sha=body,
+                method_index=idx,
+                param_count=0,
+                return_type=0,
+                match_key="",
+            )
+
+        # Simulate match_key assignment path via _extract would be heavy;
+        # verify pass-3 pairing by method_index yields one changed, not 1+1.
+        rb, ra = rec(10, "A"), rec(10, "B")
+        rb.match_key, ra.match_key = "#10/0", "#10/0"
+        diffs = _diff_method_records([rb], [ra], "<orphan>")
+        self.assertEqual([d.status for d in diffs], ["changed"])
+
 
 class TestCli(unittest.TestCase):
     def test_info_and_diff_cli(self):
