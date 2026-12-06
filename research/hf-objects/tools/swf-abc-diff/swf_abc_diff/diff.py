@@ -1,11 +1,12 @@
 """Semantic differ for two SWF/ABC binaries.
 
 Produces a multi-level DiffResult:
-  * container / tag census
+  * container / tag census + per-tag content changes
   * DoABC block inventory
-  * class / method inventories (added / removed / changed)
+  * class / method inventories (added / removed / changed) with overload-safe matching
   * per-method bytecode diffs (unified, resolved operands)
   * constant-pool string diffs
+  * analysis completeness (never present a partial parse as complete)
   * risk-oriented highlights (new external APIs, suspicious strings, etc.)
 """
 
@@ -16,8 +17,8 @@ import hashlib
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
-from .abc import AbcFile, parse_abc
-from .disasm import disassemble_lines, method_signature
+from .abc import AbcFile, parse_abc_partial
+from .disasm import DisasmResult, disassemble_result, method_signature
 from .swf import DoAbcBlock, SwfFile, load_swf
 
 
@@ -32,6 +33,9 @@ class MethodDiff:
     unified: List[str] = field(default_factory=list)
     added_lines: int = 0
     removed_lines: int = 0
+    before_disasm_complete: bool = True
+    after_disasm_complete: bool = True
+    disasm_error: str = ""
 
     @property
     def is_interesting(self) -> bool:
@@ -50,6 +54,22 @@ class ClassDiff:
 
 
 @dataclass
+class TagChange:
+    """A content-level difference between individual SWF tags."""
+
+    kind: str  # added | removed | changed
+    code: int
+    name: str
+    index_before: Optional[int] = None
+    index_after: Optional[int] = None
+    size_before: int = 0
+    size_after: int = 0
+    sha_before: str = ""
+    sha_after: str = ""
+    detail: str = ""
+
+
+@dataclass
 class AbcBlockDiff:
     index: int
     name_before: str
@@ -65,6 +85,10 @@ class AbcBlockDiff:
     methods_added: int = 0
     methods_removed: int = 0
     methods_changed: int = 0
+    methods_unchanged: int = 0
+    before_complete: bool = True
+    after_complete: bool = True
+    notes: List[str] = field(default_factory=list)
 
 
 @dataclass
@@ -73,6 +97,28 @@ class RiskFinding:
     category: str
     message: str
     detail: str = ""
+    evidence: str = ""  # affected class/method + bytecode snippet
+    confirmed: bool = False  # True only for structural facts (e.g. byte-identical)
+
+
+@dataclass
+class AnalysisVerdict:
+    """Explicit distinction: 'no suspicious changes' ≠ 'verified safe'."""
+
+    # complete  — both sides fully parsed; conclusion covers the compared scope
+    # partial   — some blocks/bodies failed; conclusion is NOT trustworthy alone
+    # failed    — could not compare
+    status: str  # complete | partial | failed
+    # identical | no_suspicious_changes | changes_detected |
+    # suspicious_changes_detected | analysis_incomplete
+    category: str
+    summary: str
+    limitations: List[str] = field(default_factory=list)
+
+    @property
+    def is_verified_safe(self) -> bool:
+        """Always False. This tool never claims 'verified safe'."""
+        return False
 
 
 @dataclass
@@ -94,6 +140,15 @@ class DiffResult:
     strings_added: List[str] = field(default_factory=list)
     strings_removed: List[str] = field(default_factory=list)
     notes: List[str] = field(default_factory=list)
+    tag_changes: List[TagChange] = field(default_factory=list)
+    verdict: AnalysisVerdict = field(
+        default_factory=lambda: AnalysisVerdict(
+            status="failed", category="analysis_incomplete", summary=""
+        )
+    )
+    # Completeness flags
+    analysis_complete: bool = True
+    incomplete_reasons: List[str] = field(default_factory=list)
 
     # ---- aggregate helpers ----
     def all_method_diffs(self) -> List[MethodDiff]:
@@ -113,11 +168,312 @@ class DiffResult:
             "methods_added": sum(1 for m in md if m.status == "added"),
             "methods_removed": sum(1 for m in md if m.status == "removed"),
             "methods_changed": sum(1 for m in md if m.status == "changed"),
-            "methods_unchanged": sum(1 for m in md if m.status == "unchanged"),
+            "methods_unchanged": sum(1 for m in md if m.status == "unchanged")
+            + sum(b.methods_unchanged for b in self.blocks),
             "strings_added": len(self.strings_added),
             "strings_removed": len(self.strings_removed),
             "risks": len(self.risks),
+            "tag_changes": len(self.tag_changes),
         }
+
+
+# ---------------------------------------------------------------------------
+# Method extraction / matching (overload-safe)
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class MethodRecord:
+    """One method as seen from one ABC file."""
+
+    name: str  # display name (may include get/set/static prefixes)
+    base_name: str  # bare multiname string without prefix
+    sig: str
+    lines: List[str]
+    body_sha: str
+    method_index: int
+    param_count: int
+    return_type: int
+    complete: bool = True
+    disasm_error: str = ""
+    match_key: str = ""  # unique within class after disambiguation
+
+
+def _body_sha(lines: Sequence[str]) -> str:
+    return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
+def _extract_class_methods(abc: AbcFile) -> Dict[str, List[MethodRecord]]:
+    """Return {class_name: [MethodRecord, ...]} with unique match_keys.
+
+    Overloads are preserved: duplicate (name, arity) pairs get disambiguating
+    suffixes instead of overwriting a dict key.
+    """
+    cp = abc.constant_pool
+    bodies_by_method = {b.method: b for b in abc.bodies}
+    out: Dict[str, List[MethodRecord]] = {}
+
+    # Map method index -> (class, display_name, base_name)
+    method_owner: Dict[int, Tuple[str, str, str]] = {}
+
+    for inst, cls in zip(abc.instances, abc.classes):
+        cname = cp.multiname_str(inst.name_index)
+        for t in inst.traits:
+            if t.kind in (1, 2, 3):
+                mname = cp.multiname_str(t.name_index)
+                if t.kind == 2:
+                    display = f"get {mname}"
+                elif t.kind == 3:
+                    display = f"set {mname}"
+                else:
+                    display = mname
+                method_owner[t.method_index] = (cname, display, mname)
+        for t in cls.traits:
+            if t.kind in (1, 2, 3):
+                mname = cp.multiname_str(t.name_index)
+                if t.kind == 2:
+                    display = f"static get {mname}"
+                elif t.kind == 3:
+                    display = f"static set {mname}"
+                else:
+                    display = f"static {mname}"
+                method_owner[t.method_index] = (cname, display, mname)
+        if inst.iinit not in method_owner:
+            method_owner[inst.iinit] = (cname, "<init>", "<init>")
+        if cls.cinit not in method_owner:
+            method_owner[cls.cinit] = (cname, "<cinit>", "<cinit>")
+
+    for si, script in enumerate(abc.scripts):
+        for t in script.traits:
+            if t.kind in (1, 2, 3, 5):
+                mname = cp.multiname_str(t.name_index)
+                if t.kind == 5:
+                    display = mname
+                elif t.kind == 2:
+                    display = f"get {mname}"
+                elif t.kind == 3:
+                    display = f"set {mname}"
+                else:
+                    display = mname
+                method_owner[t.method_index] = (f"<script{si}>", display, mname)
+
+    # Collect records per class
+    per_class: Dict[str, List[MethodRecord]] = {}
+
+    for idx, m in enumerate(abc.methods):
+        if idx in method_owner:
+            cname, display, base = method_owner[idx]
+        else:
+            # anonymous / nested — attribute to <orphan>; keyed later by body hash
+            name_str = cp.string(m.name_index)
+            display = name_str or f"fn_{idx}"
+            base = name_str or ""
+            cname = "<orphan>"
+        sig = method_signature(abc, idx)
+        body = bodies_by_method.get(idx)
+        if body is not None:
+            dr: DisasmResult = disassemble_result(body.code, abc)
+            lines = dr.lines(abc)
+            complete = dr.complete
+            err = dr.error
+        else:
+            lines = ["<abstract — no body>"]
+            complete = True
+            err = ""
+        rec = MethodRecord(
+            name=display,
+            base_name=base,
+            sig=sig,
+            lines=lines,
+            body_sha=_body_sha(lines),
+            method_index=idx,
+            param_count=m.param_count,
+            return_type=m.return_type,
+            complete=complete,
+            disasm_error=err,
+        )
+        per_class.setdefault(cname, []).append(rec)
+
+    # Assign unique match_keys within each class
+    for cname, recs in per_class.items():
+        # Group by (base_name or anon, param_count, return_type)
+        groups: Dict[Tuple[str, int, int], List[MethodRecord]] = {}
+        for rec in recs:
+            # Orphans without a real name: identity by body content
+            name_part = rec.base_name if rec.base_name else f"#{rec.body_sha[:16]}"
+            gkey = (name_part, rec.param_count, rec.return_type)
+            groups.setdefault(gkey, []).append(rec)
+
+        for gkey, group in groups.items():
+            if len(group) == 1:
+                group[0].match_key = _format_match_key(gkey, 0, False)
+            else:
+                # Disambiguate overloads by body hash order for stability
+                ordered = sorted(group, key=lambda r: (r.body_sha, r.method_index))
+                for i, rec in enumerate(ordered):
+                    rec.match_key = _format_match_key(gkey, i, True)
+
+        # Final uniqueness pass (body-hash collisions among identical overloads)
+        seen: Dict[str, int] = {}
+        for rec in sorted(recs, key=lambda r: (r.match_key, r.method_index)):
+            k = rec.match_key
+            if k in seen:
+                seen[k] += 1
+                rec.match_key = f"{k}#{seen[k]}"
+            else:
+                seen[k] = 0
+
+        out[cname] = recs
+
+    return out
+
+
+def _format_match_key(gkey: Tuple[str, int, int], occurrence: int, multi: bool) -> str:
+    name, arity, ret = gkey
+    base = f"{name}/{arity}"
+    if multi:
+        return f"{base}#{occurrence}"
+    return base
+
+
+def _diff_method_records(
+    before: List[MethodRecord],
+    after: List[MethodRecord],
+    class_name: str,
+    context_lines: int = 3,
+) -> List[MethodDiff]:
+    """Match method records across versions without dropping overloads."""
+    diffs: List[MethodDiff] = []
+
+    # Index by match_key (unique within each side)
+    b_by_key = {r.match_key: r for r in before}
+    a_by_key = {r.match_key: r for r in after}
+
+    # Also index unmatched by (name, arity) for recovery when occurrence
+    # numbering shifts (recompile reordered overloads).
+    def _group_by_na(recs: List[MethodRecord]) -> Dict[Tuple[str, int], List[MethodRecord]]:
+        g: Dict[Tuple[str, int], List[MethodRecord]] = {}
+        for r in recs:
+            name = r.base_name if r.base_name else f"#{r.body_sha[:16]}"
+            g.setdefault((name, r.param_count), []).append(r)
+        return g
+
+    matched_b: Set[str] = set()
+    matched_a: Set[str] = set()
+
+    # Pass 1: exact match_key
+    for key in sorted(set(b_by_key) & set(a_by_key)):
+        rb, ra = b_by_key[key], a_by_key[key]
+        matched_b.add(key)
+        matched_a.add(key)
+        diffs.append(_compare_records(rb, ra, class_name, context_lines))
+
+    # Pass 2: recover by (name, arity) + body hash among leftovers
+    leftover_b = [r for r in before if r.match_key not in matched_b]
+    leftover_a = [r for r in after if r.match_key not in matched_a]
+
+    # identical bodies first
+    a_by_sha: Dict[str, List[MethodRecord]] = {}
+    for r in leftover_a:
+        a_by_sha.setdefault(r.body_sha, []).append(r)
+    still_b: List[MethodRecord] = []
+    for rb in leftover_b:
+        candidates = a_by_sha.get(rb.body_sha)
+        if candidates:
+            ra = candidates.pop(0)
+            matched_b.add(rb.match_key)
+            matched_a.add(ra.match_key)
+            diffs.append(_compare_records(rb, ra, class_name, context_lines))
+        else:
+            still_b.append(rb)
+    still_a: List[MethodRecord] = []
+    for r in leftover_a:
+        if r.match_key not in matched_a:
+            still_a.append(r)
+
+    # Pass 3: match remaining by (name, arity) in stable order → changed/added/removed
+    gb = _group_by_na(still_b)
+    ga = _group_by_na(still_a)
+    for na in sorted(set(gb) | set(ga)):
+        blist = sorted(gb.get(na, []), key=lambda r: r.body_sha)
+        alist = sorted(ga.get(na, []), key=lambda r: r.body_sha)
+        n = min(len(blist), len(alist))
+        for i in range(n):
+            diffs.append(_compare_records(blist[i], alist[i], class_name, context_lines))
+        for rb in blist[n:]:
+            diffs.append(_as_removed(rb, class_name))
+        for ra in alist[n:]:
+            diffs.append(_as_added(ra, class_name))
+
+    return diffs
+
+
+def _compare_records(
+    rb: MethodRecord, ra: MethodRecord, class_name: str, context_lines: int
+) -> MethodDiff:
+    key = _method_key(class_name, ra.match_key or rb.match_key, ra.method_index)
+    if rb.lines == ra.lines and rb.sig == ra.sig and rb.complete and ra.complete:
+        return MethodDiff(
+            key=key,
+            status="unchanged",
+            before_sig=rb.sig,
+            after_sig=ra.sig,
+            before_body=rb.lines,
+            after_body=ra.lines,
+            before_disasm_complete=rb.complete,
+            after_disasm_complete=ra.complete,
+        )
+    unified = list(
+        difflib.unified_diff(
+            rb.lines,
+            ra.lines,
+            fromfile=f"before:{class_name}.{rb.match_key}",
+            tofile=f"after:{class_name}.{ra.match_key}",
+            lineterm="",
+            n=context_lines,
+        )
+    )
+    added = sum(1 for ln in unified if ln.startswith("+") and not ln.startswith("+++"))
+    removed = sum(1 for ln in unified if ln.startswith("-") and not ln.startswith("---"))
+    err = rb.disasm_error or ra.disasm_error
+    return MethodDiff(
+        key=key,
+        status="changed",
+        before_sig=rb.sig,
+        after_sig=ra.sig,
+        before_body=rb.lines,
+        after_body=ra.lines,
+        unified=unified,
+        added_lines=added,
+        removed_lines=removed,
+        before_disasm_complete=rb.complete,
+        after_disasm_complete=ra.complete,
+        disasm_error=err,
+    )
+
+
+def _as_removed(rb: MethodRecord, class_name: str) -> MethodDiff:
+    return MethodDiff(
+        key=_method_key(class_name, rb.match_key, rb.method_index),
+        status="removed",
+        before_sig=rb.sig,
+        before_body=rb.lines,
+        removed_lines=len(rb.lines),
+        before_disasm_complete=rb.complete,
+        disasm_error=rb.disasm_error,
+    )
+
+
+def _as_added(ra: MethodRecord, class_name: str) -> MethodDiff:
+    return MethodDiff(
+        key=_method_key(class_name, ra.match_key, ra.method_index),
+        status="added",
+        after_sig=ra.sig,
+        after_body=ra.lines,
+        added_lines=len(ra.lines),
+        after_disasm_complete=ra.complete,
+        disasm_error=ra.disasm_error,
+    )
 
 
 def _method_key(class_name: str, method_name: str, index: int) -> str:
@@ -126,145 +482,160 @@ def _method_key(class_name: str, method_name: str, index: int) -> str:
     return f"{class_name}#{index}"
 
 
-def _extract_class_methods(abc: AbcFile) -> Dict[str, Dict[str, Tuple[str, List[str]]]]:
-    """Return {class_name: {method_name: (signature, disasm_lines)}}."""
-    cp = abc.constant_pool
-    bodies_by_method = {b.method: b for b in abc.bodies}
-    out: Dict[str, Dict[str, Tuple[str, List[str]]]] = {}
-
-    # Map method index -> owning class via instance/class traits
-    method_owner: Dict[int, Tuple[str, str]] = {}  # method_idx -> (class, method_name)
-
-    for inst, cls in zip(abc.instances, abc.classes):
-        cname = cp.multiname_str(inst.name_index)
-        # instance methods from instance traits
-        for t in inst.traits:
-            if t.kind in (1, 2, 3):  # method/getter/setter
-                mname = cp.multiname_str(t.name_index)
-                kind_prefix = {1: "", 2: "get ", 3: "set "}.get(t.kind, "")
-                method_owner[t.method_index] = (cname, f"{kind_prefix}{mname}")
-        for t in cls.traits:
-            if t.kind in (1, 2, 3):
-                mname = cp.multiname_str(t.name_index)
-                kind_prefix = {1: "static ", 2: "static get ", 3: "static set "}.get(t.kind, "")
-                method_owner[t.method_index] = (cname, f"{kind_prefix}{mname}")
-        # constructor
-        if inst.iinit not in method_owner:
-            method_owner[inst.iinit] = (cname, "<init>")
-        if cls.cinit not in method_owner:
-            method_owner[cls.cinit] = (cname, "<cinit>")
-
-    # Also script-level methods
-    script_names: Dict[int, str] = {}
-    for si, script in enumerate(abc.scripts):
-        for t in script.traits:
-            if t.kind in (1, 2, 3, 5):  # method/getter/setter/function
-                mname = cp.multiname_str(t.name_index)
-                if t.kind == 5:
-                    method_owner[t.method_index] = (f"<script{si}>", mname)
-                else:
-                    method_owner[t.method_index] = (f"<script{si}>", mname)
-
-    for idx, m in enumerate(abc.methods):
-        if idx in method_owner:
-            cname, mname = method_owner[idx]
-        else:
-            # anonymous / nested — attribute to <orphan>
-            mname = cp.string(m.name_index) or f"fn_{idx}"
-            cname = "<orphan>"
-        sig = method_signature(abc, idx)
-        body = bodies_by_method.get(idx)
-        if body is not None:
-            lines = disassemble_lines(body.code, abc)
-        else:
-            lines = ["<abstract — no body>"]
-        out.setdefault(cname, {})[mname] = (sig, lines)
-
-    return out
+# ---------------------------------------------------------------------------
+# Tag-level content diff
+# ---------------------------------------------------------------------------
 
 
-def _diff_method_lists(
-    before: Dict[str, Tuple[str, List[str]]],
-    after: Dict[str, Tuple[str, List[str]]],
-    class_name: str,
-    context_lines: int = 3,
-) -> List[MethodDiff]:
-    diffs: List[MethodDiff] = []
-    keys_before = set(before)
-    keys_after = set(after)
-    for key in sorted(keys_before - keys_after):
-        sig, lines = before[key]
-        diffs.append(
-            MethodDiff(
-                key=_method_key(class_name, key, 0),
-                status="removed",
-                before_sig=sig,
-                before_body=lines,
-                removed_lines=len(lines),
-            )
-        )
-    for key in sorted(keys_after - keys_before):
-        sig, lines = after[key]
-        diffs.append(
-            MethodDiff(
-                key=_method_key(class_name, key, 0),
-                status="added",
-                after_sig=sig,
-                after_body=lines,
-                added_lines=len(lines),
-            )
-        )
-    for key in sorted(keys_before & keys_after):
-        sig_b, lines_b = before[key]
-        sig_a, lines_a = after[key]
-        if lines_b == lines_a and sig_b == sig_a:
-            diffs.append(
-                MethodDiff(
-                    key=_method_key(class_name, key, 0),
-                    status="unchanged",
-                    before_sig=sig_b,
-                    after_sig=sig_a,
-                    before_body=lines_b,
-                    after_body=lines_a,
+def diff_tags(before: SwfFile, after: SwfFile) -> List[TagChange]:
+    """Content-level tag comparison (not just histogram counts).
+
+    Aligns tag sequences by (code) via SequenceMatcher, then reports tags
+    whose payload hash changed, plus pure adds/removes.
+    """
+    from .swf import TAG_NAMES
+
+    seq_b = before.tag_sequence()
+    seq_a = after.tag_sequence()
+    codes_b = [t[0] for t in seq_b]
+    codes_a = [t[0] for t in seq_a]
+
+    changes: List[TagChange] = []
+    sm = difflib.SequenceMatcher(a=codes_b, b=codes_a, autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            for k in range(i2 - i1):
+                cb, ca = seq_b[i1 + k], seq_a[j1 + k]
+                if cb[2] != ca[2] or cb[1] != ca[1]:
+                    changes.append(
+                        TagChange(
+                            kind="changed",
+                            code=cb[0],
+                            name=TAG_NAMES.get(cb[0], f"Tag{cb[0]}"),
+                            index_before=i1 + k,
+                            index_after=j1 + k,
+                            size_before=cb[1],
+                            size_after=ca[1],
+                            sha_before=cb[2],
+                            sha_after=ca[2],
+                            detail="same tag code, different payload",
+                        )
+                    )
+        elif op == "replace":
+            # Pair up overlapping region as changes when codes match, else add/remove
+            len_b, len_a = i2 - i1, j2 - j1
+            paired = min(len_b, len_a)
+            for k in range(paired):
+                cb, ca = seq_b[i1 + k], seq_a[j1 + k]
+                if cb[0] == ca[0] and (cb[2] != ca[2] or cb[1] != ca[1]):
+                    changes.append(
+                        TagChange(
+                            kind="changed",
+                            code=cb[0],
+                            name=TAG_NAMES.get(cb[0], f"Tag{cb[0]}"),
+                            index_before=i1 + k,
+                            index_after=j1 + k,
+                            size_before=cb[1],
+                            size_after=ca[1],
+                            sha_before=cb[2],
+                            sha_after=ca[2],
+                            detail="tag replaced during align",
+                        )
+                    )
+                elif cb[0] != ca[0]:
+                    changes.append(
+                        TagChange(
+                            kind="removed",
+                            code=cb[0],
+                            name=TAG_NAMES.get(cb[0], f"Tag{cb[0]}"),
+                            index_before=i1 + k,
+                            size_before=cb[1],
+                            sha_before=cb[2],
+                            detail="replaced by different tag code",
+                        )
+                    )
+                    changes.append(
+                        TagChange(
+                            kind="added",
+                            code=ca[0],
+                            name=TAG_NAMES.get(ca[0], f"Tag{ca[0]}"),
+                            index_after=j1 + k,
+                            size_after=ca[1],
+                            sha_after=ca[2],
+                            detail="replaces a different tag code",
+                        )
+                    )
+            for k in range(paired, len_b):
+                cb = seq_b[i1 + k]
+                changes.append(
+                    TagChange(
+                        kind="removed",
+                        code=cb[0],
+                        name=TAG_NAMES.get(cb[0], f"Tag{cb[0]}"),
+                        index_before=i1 + k,
+                        size_before=cb[1],
+                        sha_before=cb[2],
+                    )
                 )
-            )
-            continue
-        unified = list(
-            difflib.unified_diff(
-                lines_b,
-                lines_a,
-                fromfile=f"before:{class_name}.{key}",
-                tofile=f"after:{class_name}.{key}",
-                lineterm="",
-                n=context_lines,
-            )
-        )
-        added = sum(1 for ln in unified if ln.startswith("+") and not ln.startswith("+++"))
-        removed = sum(1 for ln in unified if ln.startswith("-") and not ln.startswith("---"))
-        diffs.append(
-            MethodDiff(
-                key=_method_key(class_name, key, 0),
-                status="changed",
-                before_sig=sig_b,
-                after_sig=sig_a,
-                before_body=lines_b,
-                after_body=lines_a,
-                unified=unified,
-                added_lines=added,
-                removed_lines=removed,
-            )
-        )
-    return diffs
+            for k in range(paired, len_a):
+                ca = seq_a[j1 + k]
+                changes.append(
+                    TagChange(
+                        kind="added",
+                        code=ca[0],
+                        name=TAG_NAMES.get(ca[0], f"Tag{ca[0]}"),
+                        index_after=j1 + k,
+                        size_after=ca[1],
+                        sha_after=ca[2],
+                    )
+                )
+        elif op == "delete":
+            for k in range(i1, i2):
+                cb = seq_b[k]
+                changes.append(
+                    TagChange(
+                        kind="removed",
+                        code=cb[0],
+                        name=TAG_NAMES.get(cb[0], f"Tag{cb[0]}"),
+                        index_before=k,
+                        size_before=cb[1],
+                        sha_before=cb[2],
+                    )
+                )
+        elif op == "insert":
+            for k in range(j1, j2):
+                ca = seq_a[k]
+                changes.append(
+                    TagChange(
+                        kind="added",
+                        code=ca[0],
+                        name=TAG_NAMES.get(ca[0], f"Tag{ca[0]}"),
+                        index_after=k,
+                        size_after=ca[1],
+                        sha_after=ca[2],
+                    )
+                )
+    return changes
 
 
-def _load_abc_from_swf(swf: SwfFile) -> List[Tuple[DoAbcBlock, AbcFile]]:
+# ---------------------------------------------------------------------------
+# Main diff
+# ---------------------------------------------------------------------------
+
+
+def _load_abc_from_swf(
+    swf: SwfFile,
+) -> List[Tuple[DoAbcBlock, Optional[AbcFile], Optional[str]]]:
+    """Returns (block, abc_or_None, error_or_None)."""
     out = []
     for block in swf.doabc_blocks():
-        try:
-            abc = parse_abc(block.abc_bytes, source_name=block.name or f"block{block.index}")
-            out.append((block, abc))
-        except Exception as e:  # noqa: BLE001 — record parse failure as note
-            out.append((block, None))  # type: ignore[arg-type]
+        abc, err = parse_abc_partial(block.abc_bytes, source_name=block.name or f"block{block.index}")
+        if block.tag_truncated:
+            err = err or "DoABC tag truncated"
+            if abc is not None:
+                abc.complete = False
+                abc.parse_error = abc.parse_error or "DoABC tag truncated"
+        out.append((block, abc, err))
     return out
 
 
@@ -277,6 +648,16 @@ def diff_swfs(
 ) -> DiffResult:
     before = load_swf(before_path)
     after = load_swf(after_path)
+
+    incomplete: List[str] = []
+    if before.truncated_tags:
+        incomplete.append(f"baseline tag stream truncated: {before.path}")
+    if after.truncated_tags:
+        incomplete.append(f"candidate tag stream truncated: {after.path}")
+    for n in before.notes:
+        incomplete.append(f"baseline: {n}")
+    for n in after.notes:
+        incomplete.append(f"candidate: {n}")
 
     result = DiffResult(
         before_path=str(before_path),
@@ -293,25 +674,36 @@ def diff_swfs(
         doabc_after=len(after.doabc_blocks()),
     )
 
+    # Tag content-level diff
+    result.tag_changes = diff_tags(before, after)
+
     abc_pairs_b = _load_abc_from_swf(before)
     abc_pairs_a = _load_abc_from_swf(after)
 
-    for (bb, ab) in abc_pairs_b:
-        if ab is None:
-            result.notes.append(f"before block {bb.index} ({bb.name!r}): ABC parse failed")
-    for (bb, ab) in abc_pairs_a:
-        if ab is None:
-            result.notes.append(f"after block {bb.index} ({bb.name!r}): ABC parse failed")
+    for bb, ab, err in abc_pairs_b:
+        if err or ab is None or (ab is not None and not ab.complete):
+            msg = f"before block {bb.index} ({bb.name!r}): ABC parse failed: {err or (ab.parse_error if ab else '?')}"
+            result.notes.append(msg)
+            incomplete.append(msg)
+    for bb, ab, err in abc_pairs_a:
+        if err or ab is None or (ab is not None and not ab.complete):
+            msg = f"after block {bb.index} ({bb.name!r}): ABC parse failed: {err or (ab.parse_error if ab else '?')}"
+            result.notes.append(msg)
+            incomplete.append(msg)
 
     # Pair blocks by name when possible, else by index
-    names_b = [b.name for b, _ in abc_pairs_b]
-    names_a = [b.name for b, _ in abc_pairs_a]
-    pairs: List[Tuple[int, Optional[Tuple[DoAbcBlock, AbcFile]], Optional[Tuple[DoAbcBlock, AbcFile]]]] = []
+    pairs: List[
+        Tuple[
+            int,
+            Optional[Tuple[DoAbcBlock, Optional[AbcFile]]],
+            Optional[Tuple[DoAbcBlock, Optional[AbcFile]]],
+        ]
+    ] = []
 
     used_a: Set[int] = set()
-    for i, (bb, ab) in enumerate(abc_pairs_b):
+    for i, (bb, ab, _e) in enumerate(abc_pairs_b):
         match_j = None
-        for j, (ba, aa) in enumerate(abc_pairs_a):
+        for j, (ba, aa, _ea) in enumerate(abc_pairs_a):
             if j in used_a:
                 continue
             if ba.name and ba.name == bb.name:
@@ -321,12 +713,13 @@ def diff_swfs(
             match_j = i
         if match_j is not None:
             used_a.add(match_j)
-            pairs.append((i, (bb, ab), abc_pairs_a[match_j]))
+            ba, aa, _ = abc_pairs_a[match_j]
+            pairs.append((i, (bb, ab), (ba, aa)))
         else:
             pairs.append((i, (bb, ab), None))
-    for j, pair in enumerate(abc_pairs_a):
+    for j, (ba, aa, _e) in enumerate(abc_pairs_a):
         if j not in used_a:
-            pairs.append((len(pairs), None, pair))
+            pairs.append((len(pairs), None, (ba, aa)))
 
     for idx, pb, pa in pairs:
         if pb is None and pa is not None:
@@ -338,24 +731,21 @@ def diff_swfs(
                 sha_before="",
                 sha_after=bb.abc_sha256,
                 identical=False,
+                after_complete=bool(ab and ab.complete),
             )
-            # entire block added
+            if ab is None:
+                bd.after_complete = False
+                bd.notes.append("ABC parse failed for added block")
+                result.blocks.append(bd)
+                continue
             classes = _extract_class_methods(ab)
-            for cname, methods in sorted(classes.items()):
+            for cname in sorted(classes):
                 cd = ClassDiff(name=cname, status="added")
-                for mname, (sig, lines) in methods.items():
-                    cd.method_diffs.append(
-                        MethodDiff(
-                            key=_method_key(cname, mname, 0),
-                            status="added",
-                            after_sig=sig,
-                            after_body=lines,
-                            added_lines=len(lines),
-                        )
-                    )
-                    cd.after_methods[mname] = sig
+                for rec in classes[cname]:
+                    cd.method_diffs.append(_as_added(rec, cname))
+                    cd.after_methods[rec.match_key] = rec.sig
                 bd.classes.append(cd)
-                bd.methods_added += len(methods)
+                bd.methods_added += len(classes[cname])
             bd.strings_added = sorted(set(ab.all_strings()))
             result.blocks.append(bd)
             result.strings_added = sorted(set(result.strings_added) | set(bd.strings_added))
@@ -369,23 +759,21 @@ def diff_swfs(
                 sha_before=bb.abc_sha256,
                 sha_after="",
                 identical=False,
+                before_complete=bool(ab and ab.complete),
             )
+            if ab is None:
+                bd.before_complete = False
+                bd.notes.append("ABC parse failed for removed block")
+                result.blocks.append(bd)
+                continue
             classes = _extract_class_methods(ab)
-            for cname, methods in sorted(classes.items()):
+            for cname in sorted(classes):
                 cd = ClassDiff(name=cname, status="removed")
-                for mname, (sig, lines) in methods.items():
-                    cd.method_diffs.append(
-                        MethodDiff(
-                            key=_method_key(cname, mname, 0),
-                            status="removed",
-                            before_sig=sig,
-                            before_body=lines,
-                            removed_lines=len(lines),
-                        )
-                    )
-                    cd.before_methods[mname] = sig
+                for rec in classes[cname]:
+                    cd.method_diffs.append(_as_removed(rec, cname))
+                    cd.before_methods[rec.match_key] = rec.sig
                 bd.classes.append(cd)
-                bd.methods_removed += len(methods)
+                bd.methods_removed += len(classes[cname])
             bd.strings_removed = sorted(set(ab.all_strings()))
             result.blocks.append(bd)
             result.strings_removed = sorted(set(result.strings_removed) | set(bd.strings_removed))
@@ -394,7 +782,7 @@ def diff_swfs(
         assert pb is not None and pa is not None
         bb, ab = pb
         ba, aa = pa
-        identical = bb.abc_sha256 == ba.abc_sha256 and ab.sha256 == aa.sha256
+        identical = bb.abc_sha256 == ba.abc_sha256 and ab is not None and aa is not None and ab.sha256 == aa.sha256
         bd = AbcBlockDiff(
             index=idx,
             name_before=bb.name,
@@ -402,7 +790,18 @@ def diff_swfs(
             sha_before=bb.abc_sha256,
             sha_after=ba.abc_sha256,
             identical=identical,
+            before_complete=bool(ab and ab.complete),
+            after_complete=bool(aa and aa.complete),
         )
+        if ab is None or aa is None:
+            bd.notes.append("ABC parse failed on one side — block diff incomplete")
+            incomplete.append(f"block {idx}: ABC parse failed on one side")
+            result.blocks.append(bd)
+            continue
+        if not ab.complete:
+            incomplete.append(f"block {idx} baseline incomplete: {ab.parse_error}")
+        if not aa.complete:
+            incomplete.append(f"block {idx} candidate incomplete: {aa.parse_error}")
 
         strs_b = set(ab.all_strings())
         strs_a = set(aa.all_strings())
@@ -417,60 +816,45 @@ def diff_swfs(
 
         for cname in sorted(names_ca - names_cb):
             cd = ClassDiff(name=cname, status="added")
-            for mname, (sig, lines) in cls_a[cname].items():
-                md = MethodDiff(
-                    key=_method_key(cname, mname, 0),
-                    status="added",
-                    after_sig=sig,
-                    after_body=lines,
-                    added_lines=len(lines),
-                )
-                if not include_unchanged:
-                    pass  # added is always included
-                cd.method_diffs.append(md)
-                cd.after_methods[mname] = sig
+            for rec in cls_a[cname]:
+                cd.method_diffs.append(_as_added(rec, cname))
+                cd.after_methods[rec.match_key] = rec.sig
             bd.classes.append(cd)
-            bd.methods_added += sum(1 for m in cd.method_diffs if m.status == "added")
+            bd.methods_added += len(cls_a[cname])
 
         for cname in sorted(names_cb - names_ca):
             cd = ClassDiff(name=cname, status="removed")
-            for mname, (sig, lines) in cls_b[cname].items():
-                cd.method_diffs.append(
-                    MethodDiff(
-                        key=_method_key(cname, mname, 0),
-                        status="removed",
-                        before_sig=sig,
-                        before_body=lines,
-                        removed_lines=len(lines),
-                    )
-                )
-                cd.before_methods[mname] = sig
+            for rec in cls_b[cname]:
+                cd.method_diffs.append(_as_removed(rec, cname))
+                cd.before_methods[rec.match_key] = rec.sig
             bd.classes.append(cd)
-            bd.methods_removed += sum(1 for m in cd.method_diffs if m.status == "removed")
+            bd.methods_removed += len(cls_b[cname])
 
         for cname in sorted(names_cb & names_ca):
-            method_diffs = _diff_method_lists(cls_b[cname], cls_a[cname], cname)
-            # super name check
-            # (approximate via class method set equality)
-            status = "unchanged"
+            method_diffs = _diff_method_records(cls_b[cname], cls_a[cname], cname)
             interesting = [m for m in method_diffs if m.status != "unchanged"]
-            if interesting:
-                status = "changed"
-            elif include_unchanged:
-                status = "unchanged"
-            else:
-                continue
-            cd = ClassDiff(
-                name=cname,
-                status=status,
-                before_methods={k: v[0] for k, v in cls_b[cname].items()},
-                after_methods={k: v[0] for k, v in cls_a[cname].items()},
-                method_diffs=method_diffs if include_unchanged else interesting,
-            )
-            bd.classes.append(cd)
+            unchanged_n = sum(1 for m in method_diffs if m.status == "unchanged")
+            bd.methods_unchanged += unchanged_n
             bd.methods_changed += sum(1 for m in method_diffs if m.status == "changed")
             bd.methods_added += sum(1 for m in method_diffs if m.status == "added")
             bd.methods_removed += sum(1 for m in method_diffs if m.status == "removed")
+            # surface disasm incompleteness
+            for m in method_diffs:
+                if not m.before_disasm_complete or not m.after_disasm_complete:
+                    incomplete.append(
+                        f"incomplete disassembly in {m.key}: {m.disasm_error or 'unknown'}"
+                    )
+            if not interesting and not include_unchanged:
+                continue
+            status = "changed" if interesting else "unchanged"
+            cd = ClassDiff(
+                name=cname,
+                status=status,
+                before_methods={r.match_key: r.sig for r in cls_b[cname]},
+                after_methods={r.match_key: r.sig for r in cls_a[cname]},
+                method_diffs=method_diffs if include_unchanged else interesting,
+            )
+            bd.classes.append(cd)
 
         result.blocks.append(bd)
 
@@ -487,9 +871,34 @@ def diff_swfs(
                         + tail
                     )
 
-    from .risk import assess_diff
+    # Completeness
+    if incomplete:
+        # de-dup while preserving order
+        seen: Set[str] = set()
+        for reason in incomplete:
+            if reason not in seen:
+                seen.add(reason)
+                result.incomplete_reasons.append(reason)
+        result.analysis_complete = False
+    else:
+        result.analysis_complete = True
+
+    from .risk import assess_diff, build_verdict
 
     result.risks = assess_diff(result, before, after)
+    result.verdict = build_verdict(result, before, after)
+    if not result.analysis_complete:
+        result.verdict.status = "partial"
+        if result.verdict.category != "identical":
+            result.verdict.category = "analysis_incomplete"
+        for r in result.incomplete_reasons[:20]:
+            if r not in result.verdict.limitations:
+                result.verdict.limitations.append(r)
+        result.verdict.summary = (
+            "Analysis incomplete — partial parse means this result must not be "
+            "treated as a full comparison. "
+            + result.verdict.summary
+        )
     return result
 
 
@@ -499,7 +908,7 @@ def tag_census_diff(before: SwfFile, after: SwfFile) -> List[Tuple[str, int, int
     for k in keys:
         rows.append(
             (
-                before.tags[0].name if False else _tag_name(k),
+                _tag_name(k),
                 before.tag_histogram.get(k, 0),
                 after.tag_histogram.get(k, 0),
             )

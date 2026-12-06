@@ -12,9 +12,39 @@ from .diff import DiffResult, MethodDiff
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
 
+VERDICT_LABELS = {
+    "identical": "IDENTICAL INPUTS",
+    "no_suspicious_changes": "NO SUSPICIOUS CHANGES DETECTED",
+    "changes_detected": "CHANGES DETECTED — REVIEW REQUIRED",
+    "suspicious_changes_detected": "SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED",
+    "analysis_incomplete": "ANALYSIS INCOMPLETE — NO TRUSTWORTHY CONCLUSION",
+}
+
+VERDICT_DISCLAIMER = (
+    "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". "
+    "This tool performs static comparison only and never certifies a file as safe."
+)
+
 
 def _sev_badge(sev: str) -> str:
     return f"[{sev.upper()}]"
+
+
+def render_verdict_text(result: DiffResult) -> List[str]:
+    v = result.verdict
+    lines: List[str] = []
+    w = lines.append
+    w("ANALYSIS VERDICT")
+    w(f"  status   : {v.status}")
+    w(f"  category : {v.category}  ({VERDICT_LABELS.get(v.category, v.category)})")
+    w(f"  summary  : {v.summary}")
+    if v.limitations:
+        w("  limitations:")
+        for lim in v.limitations:
+            w(f"    - {lim}")
+    w(f"  note     : {VERDICT_DISCLAIMER}")
+    w("")
+    return lines
 
 
 def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
@@ -45,11 +75,15 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
         f"{counts['methods_changed']} / {counts['methods_unchanged']}"
     )
     w(f"  Strings  + / −        : {counts['strings_added']} / {counts['strings_removed']}")
+    w(f"  Tag content changes   : {counts['tag_changes']}")
     w(f"  Risk findings         : {counts['risks']}")
+    w(f"  Analysis complete     : {'yes' if result.analysis_complete else 'NO — partial'}")
     w("")
 
+    w.extend(render_verdict_text(result))
+
     # Tag census delta
-    w("SWF TAG CENSUS DELTA (non-zero changes only)")
+    w("SWF TAG CENSUS DELTA (non-zero count changes only)")
     all_codes = sorted(set(result.tag_hist_before) | set(result.tag_hist_after))
     from .swf import TAG_NAMES
 
@@ -65,6 +99,24 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
         w("  (no tag count changes)")
     w("")
 
+    # Tag content-level changes
+    w(f"SWF TAG CONTENT CHANGES ({len(result.tag_changes)} tag(s))")
+    if not result.tag_changes:
+        w("  (no per-tag payload changes)")
+    else:
+        for t in result.tag_changes[:60]:
+            idx_b = f"b#{t.index_before}" if t.index_before is not None else "b#—"
+            idx_a = f"a#{t.index_after}" if t.index_after is not None else "a#—"
+            w(
+                f"  [{t.kind:8s}] {t.name:24s} (#{t.code:3d}) {idx_b} → {idx_a}  "
+                f"size {t.size_before} → {t.size_after}"
+            )
+            if t.sha_before and t.sha_after and t.sha_before != t.sha_after:
+                w(f"             sha {t.sha_before[:16]}… → {t.sha_after[:16]}…")
+        if len(result.tag_changes) > 60:
+            w(f"  … {len(result.tag_changes) - 60} more tag changes (see JSON)")
+    w("")
+
     # Risk findings
     w("RISK FINDINGS (heuristic — manual review required)")
     if not result.risks:
@@ -74,6 +126,9 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
             w(f"  {_sev_badge(f.severity):16s} {f.category:18s} {f.message}")
             if f.detail:
                 w(f"      detail: {f.detail}")
+            if f.evidence and f.category not in ("identical",):
+                ev = f.evidence.replace("\n", "\n      ")
+                w(f"      evidence: {ev}")
     w("")
 
     # Class-level overview
@@ -108,6 +163,8 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
                     w(f"                 sig: {m.after_sig}")
                 if m.status == "removed" and m.before_sig:
                     w(f"                 sig: {m.before_sig}")
+                if m.disasm_error:
+                    w(f"                 disasm: {m.disasm_error}")
     if not any_change:
         w("  (no class/method changes detected)")
     w("")
@@ -118,7 +175,6 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
     if not changed:
         w("  (none)")
     else:
-        # Prefer methods with larger diffs first
         changed_sorted = sorted(changed, key=lambda m: -(m.added_lines + m.removed_lines))
         for m in changed_sorted[:max_unified]:
             w("")
@@ -134,7 +190,6 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
               f"(use --max-unified N or JSON/HTML output)")
     w("")
 
-    # Notable added strings (sample)
     if result.strings_added:
         w(f"ADDED CONSTANT STRINGS (showing {min(40, len(result.strings_added))} of {len(result.strings_added)})")
         for s in result.strings_added[:40]:
@@ -149,13 +204,14 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
         w("")
 
     if result.notes:
-        w("NOTES")
+        w("NOTES / INCOMPLETE ANALYSIS")
         for n in result.notes:
             w(f"  * {n}")
         w("")
 
     w("=" * 78)
     w("End of report. Findings are heuristic indicators, not a verdict.")
+    w(VERDICT_DISCLAIMER)
     w("Always review unified diffs for gameplay-relevant methods before trusting a mod.")
     w("=" * 78)
     return "\n".join(lines)
@@ -163,9 +219,21 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
 
 def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[str, Any]:
     counts = result.summary_counts()
+    v = result.verdict
     data: Dict[str, Any] = {
         "tool": "swf-abc-diff",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "verdict": {
+            "status": v.status,
+            "category": v.category,
+            "label": VERDICT_LABELS.get(v.category, v.category),
+            "summary": v.summary,
+            "limitations": v.limitations,
+            "is_verified_safe": False,
+            "disclaimer": VERDICT_DISCLAIMER,
+        },
+        "analysis_complete": result.analysis_complete,
+        "incomplete_reasons": result.incomplete_reasons,
         "baseline": {
             "path": result.before_path,
             "sha256": result.before_sha256,
@@ -189,8 +257,25 @@ def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[
                 "category": r.category,
                 "message": r.message,
                 "detail": r.detail,
+                "evidence": r.evidence,
+                "confirmed_fact": r.confirmed,
             }
             for r in result.risks
+        ],
+        "tag_changes": [
+            {
+                "kind": t.kind,
+                "code": t.code,
+                "name": t.name,
+                "index_before": t.index_before,
+                "index_after": t.index_after,
+                "size_before": t.size_before,
+                "size_after": t.size_after,
+                "sha_before": t.sha_before,
+                "sha_after": t.sha_after,
+                "detail": t.detail,
+            }
+            for t in result.tag_changes
         ],
         "strings_added": result.strings_added,
         "strings_removed": result.strings_removed,
@@ -316,12 +401,18 @@ def _render_unified_html(unified: List[str]) -> str:
 
 def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
     counts = result.summary_counts()
+    v = result.verdict
+    verdict_label = VERDICT_LABELS.get(v.category, v.category)
+    limitations_html = "".join(f"<li>{_esc(lim)}</li>" for lim in v.limitations)
     risks_html = []
     for f in result.risks:
         detail = f'<div class="meta">{_esc(f.detail)}</div>' if f.detail else ""
+        evidence = (
+            f'<pre class="evidence">{_esc(f.evidence)}</pre>' if f.evidence else ""
+        )
         risks_html.append(
             f"<tr><td><span class='badge sev-{_esc(f.severity)}'>{_esc(f.severity)}</span></td>"
-            f"<td>{_esc(f.category)}</td><td>{_esc(f.message)}{detail}</td></tr>"
+            f"<td>{_esc(f.category)}</td><td>{_esc(f.message)}{detail}{evidence}</td></tr>"
         )
     if not risks_html:
         risks_html.append("<tr><td colspan='3' class='meta'>No heuristic findings.</td></tr>")
@@ -390,7 +481,30 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
     if not tag_rows:
         tag_rows.append("<tr><td colspan='5' class='meta'>No tag count changes.</td></tr>")
 
+    tag_content_rows = []
+    for t in result.tag_changes[:80]:
+        ib = t.index_before if t.index_before is not None else "—"
+        ia = t.index_after if t.index_after is not None else "—"
+        tag_content_rows.append(
+            f"<tr><td>{_esc(t.kind)}</td><td>{_esc(t.name)}</td><td>{t.code}</td>"
+            f"<td>{ib}</td><td>{ia}</td><td>{t.size_before}</td><td>{t.size_after}</td></tr>"
+        )
+    if not tag_content_rows:
+        tag_content_rows.append(
+            "<tr><td colspan='7' class='meta'>No per-tag payload changes.</td></tr>"
+        )
+    elif len(result.tag_changes) > 80:
+        tag_content_rows.append(
+            f"<tr><td colspan='7' class='meta'>… {len(result.tag_changes) - 80} more (see JSON)</td></tr>"
+        )
+
     notes = "".join(f"<li>{_esc(n)}</li>" for n in result.notes)
+    incomplete = "".join(f"<li>{_esc(n)}</li>" for n in result.incomplete_reasons)
+    complete_badge = (
+        "<span class='badge sev-low'>complete</span>"
+        if result.analysis_complete
+        else "<span class='badge sev-critical'>PARTIAL</span>"
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -404,8 +518,16 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
 <header>
   <h1>SWF / ActionScript Bytecode Diff</h1>
   <p class="meta">Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')} UTC ·
-  heuristic risk indicators — not a security verdict</p>
+  heuristic risk indicators — not a security verdict · analysis {complete_badge}</p>
 </header>
+
+<section class="card" style="margin-top:1rem;border-left:4px solid {'#4ade80' if v.category in ('identical','no_suspicious_changes') else '#f87171' if v.category in ('suspicious_changes_detected','analysis_incomplete') else '#fbbf24'}">
+  <h3>Analysis verdict — {_esc(verdict_label)}</h3>
+  <p><strong>Status:</strong> {_esc(v.status)} · <strong>Category:</strong> <code>{_esc(v.category)}</code></p>
+  <p>{_esc(v.summary)}</p>
+  <p class="meta"><strong>{_esc(VERDICT_DISCLAIMER)}</strong></p>
+  <details><summary>Limitations ({len(v.limitations)})</summary><ul>{limitations_html}</ul></details>
+</section>
 
 <section class="grid">
   <div class="card">
@@ -428,7 +550,8 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
     <div class="meta">
       methods +{counts['methods_added']} / −{counts['methods_removed']} / ~{counts['methods_changed']}<br>
       classes +{counts['classes_added']} / −{counts['classes_removed']} / ~{counts['classes_changed']}<br>
-      strings +{counts['strings_added']} / −{counts['strings_removed']}
+      strings +{counts['strings_added']} / −{counts['strings_removed']}<br>
+      tag content changes: {counts['tag_changes']}
     </div>
   </div>
 </section>
@@ -445,6 +568,12 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
 <tbody>{''.join(tag_rows)}</tbody>
 </table>
 
+<h2>SWF tag content changes</h2>
+<table>
+<thead><tr><th>Kind</th><th>Tag</th><th>Code</th><th>Idx before</th><th>Idx after</th><th>Size before</th><th>Size after</th></tr></thead>
+<tbody>{''.join(tag_content_rows)}</tbody>
+</table>
+
 <h2>Class / method changes</h2>
 <table>
 <thead><tr><th>Status</th><th>Class</th><th>Methods</th></tr></thead>
@@ -459,10 +588,12 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
 <ul>{added_str}</ul>
 
 {f'<h2>Notes</h2><ul>{notes}</ul>' if result.notes else ''}
+{f'<h2>Incomplete analysis reasons</h2><ul>{incomplete}</ul>' if result.incomplete_reasons else ''}
 
 <footer>
   Tool: <code>swf-abc-diff</code> · DoABC tag 82 / legacy 72 · AVM2 disassembly with resolved multinames.
   Review critical/high findings manually before trusting a modded binary.
+  <br>{_esc(VERDICT_DISCLAIMER)}
 </footer>
 </body>
 </html>

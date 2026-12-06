@@ -2,14 +2,19 @@
 
 These are *indicators*, not proof of malice. A finding means:
   "inspect this manually before trusting the binary."
+
+Verdict rules (see build_verdict):
+  * "no suspicious changes detected" is NOT "verified safe".
+  * This tool never claims verified-safe; it reports what it compared and
+    what it could not compare.
 """
 
 from __future__ import annotations
 
 import re
-from typing import Dict, List, Sequence, Set
+from typing import Dict, List, Optional, Sequence, Set, Tuple
 
-from .diff import DiffResult, RiskFinding
+from .diff import AnalysisVerdict, DiffResult, RiskFinding
 from .swf import SwfFile
 
 # Flash Player APIs commonly abused for exfiltration / remote load / FS access
@@ -34,7 +39,7 @@ SUSPICIOUS_APIS = {
     "FileReference": "high",
     "FileReferenceList": "high",
     "SharedObject": "medium",
-    # External interface (JS bridge — can reach host browser / projector hooks)
+    # External interface (JS bridge)
     "ExternalInterface": "high",
     # Local connection / cross-sandbox
     "LocalConnection": "medium",
@@ -53,13 +58,13 @@ SUSPICIOUS_APIS = {
     "Security": "low",
     "SecurityDomain": "medium",
     "PolicyFileRequest": "medium",
-    # Clipboard / keylogging-ish
+    # Clipboard
     "Clipboard": "medium",
     "Keyboard": "low",
     "MouseEvent": "low",
 }
 
-# String patterns that deserve attention in added constants
+# String patterns that deserve attention in ADDED constants only
 SUSPICIOUS_STRING_RES: Sequence[tuple[str, str, str]] = (
     (r"https?://", "high", "Added URL string"),
     (r"ftp://", "high", "Added FTP URL string"),
@@ -77,59 +82,293 @@ SUSPICIOUS_STRING_RES: Sequence[tuple[str, str, str]] = (
 URL_RE = re.compile(r"https?://[^\s\"'<>]+", re.I)
 IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 
+# Well-known legitimate hosts that mods often legitimately reference —
+# still reported, but downgraded with an explanatory note.
+BENIGN_URL_HINTS = (
+    "ztage.com",
+    "herofighter.com",
+    "hf-empire.com",
+    "facebook.com",
+    "youtube.com",
+    "github.com",
+    "adobe.com",
+    "macromedia.com",
+    "mozilla.org",
+    "w3.org",
+    "aliyun.com",
+)
 
-def _scan_strings_for_risk(strings: Sequence[str], prefix: str) -> List[RiskFinding]:
+
+def _evidence_from_method(m, *, side: str = "after", max_lines: int = 6) -> str:
+    body = m.after_body if side == "after" else m.before_body
+    head = body[:max_lines]
+    return f"{m.key}\n" + "\n".join(head)
+
+
+def _scan_strings_for_risk(
+    strings: Sequence[str],
+    prefix: str,
+    baseline_strings: Optional[Set[str]] = None,
+) -> List[RiskFinding]:
     findings: List[RiskFinding] = []
     seen_urls: Set[str] = set()
+    base = baseline_strings or set()
     for s in strings:
+        # Only flag strings that are NEW relative to baseline when baseline given
+        if baseline_strings is not None and s in base:
+            continue
         for pattern, severity, message in SUSPICIOUS_STRING_RES:
             if re.search(pattern, s, re.I):
+                detail = prefix
+                sev = severity
+                if severity in ("high", "critical") and any(
+                    h in s.lower() for h in BENIGN_URL_HINTS
+                ):
+                    sev = "medium"
+                    detail = (
+                        prefix
+                        + " — host matches a well-known HF/Adobe/community domain; "
+                        "still confirm it is intentional"
+                    )
                 findings.append(
                     RiskFinding(
-                        severity=severity,
+                        severity=sev,
                         category="suspicious_string",
                         message=f"{message}: {s[:200]!r}",
-                        detail=prefix,
+                        detail=detail,
+                        evidence=repr(s[:300]),
+                        confirmed=True,  # fact: string is present and new
                     )
                 )
-                break  # one finding per string is enough
+                break
         for m in URL_RE.findall(s):
             if m not in seen_urls:
                 seen_urls.add(m)
+                sev = "high"
+                detail = prefix
+                if any(h in m.lower() for h in BENIGN_URL_HINTS):
+                    sev = "medium"
+                    detail = prefix + " — known/community host"
                 findings.append(
                     RiskFinding(
-                        severity="high",
+                        severity=sev,
                         category="url",
                         message=f"URL present: {m}",
-                        detail=prefix,
+                        detail=detail,
+                        evidence=m,
+                        confirmed=True,
                     )
                 )
         for m in IP_RE.findall(s):
+            # Skip version-like 0.0.0.0 noise partially — still report
             findings.append(
                 RiskFinding(
                     severity="medium",
                     category="ip_address",
                     message=f"IP-like literal: {m}",
                     detail=prefix,
+                    evidence=m,
+                    confirmed=True,
                 )
             )
     return findings
 
 
-def _scan_added_strings(result: DiffResult) -> List[RiskFinding]:
-    return _scan_strings_for_risk(result.strings_added, "added constant pool string")
+def _collect_baseline_strings(result: DiffResult) -> Set[str]:
+    """Strings present in before bodies / removed set = baseline universe.
+
+    We approximate the baseline constant-pool universe as:
+      strings_removed ∪ (strings that did not appear as added).
+    Actually we need full baseline pools — reconstruct from method bodies is
+    incomplete; instead use: anything not in strings_added is treated as
+    baseline-present when checking added strings. Full pool comparison uses
+    strings_added as the only new set (by definition strings_added = A - B).
+    So every string in strings_added is new. Baseline set for filtering is
+    empty for added-string scan (they're already new by construction).
+    """
+    return set()
+
+
+def _scan_class_for_apis(cls, direction: str) -> List[RiskFinding]:
+    findings: List[RiskFinding] = []
+    for m in cls.method_diffs:
+        body = m.after_body if direction == "added" else m.before_body
+        for line in body:
+            for api, sev in SUSPICIOUS_APIS.items():
+                if re.search(rf"\b{re.escape(api)}\b", line):
+                    findings.append(
+                        RiskFinding(
+                            severity=sev if sev != "info" else "low",
+                            category="api_reference",
+                            message=f"{direction} code references {api}: {m.key}",
+                            detail=line.strip(),
+                            evidence=_evidence_from_method(m, side=direction),
+                            confirmed=True,
+                        )
+                    )
+    return findings
+
+
+def _diff_api_surface(result: DiffResult) -> List[RiskFinding]:
+    """Count suspicious API mentions in before/after bodies of compared methods."""
+    before_hits: Dict[str, int] = {}
+    after_hits: Dict[str, int] = {}
+    after_locations: Dict[str, str] = {}
+    for b in result.blocks:
+        for c in b.classes:
+            for m in c.method_diffs:
+                for line in m.before_body:
+                    for api in SUSPICIOUS_APIS:
+                        if re.search(rf"\b{re.escape(api)}\b", line):
+                            before_hits[api] = before_hits.get(api, 0) + 1
+                for line in m.after_body:
+                    for api in SUSPICIOUS_APIS:
+                        if re.search(rf"\b{re.escape(api)}\b", line):
+                            after_hits[api] = after_hits.get(api, 0) + 1
+                            after_locations.setdefault(api, f"{m.key}: {line.strip()}")
+
+    findings: List[RiskFinding] = []
+    for api in sorted(set(before_hits) | set(after_hits)):
+        b, a = before_hits.get(api, 0), after_hits.get(api, 0)
+        if a > b:
+            sev = SUSPICIOUS_APIS.get(api, "medium")
+            loc = after_locations.get(api, "")
+            findings.append(
+                RiskFinding(
+                    severity=sev,
+                    category="api_increase",
+                    message=f"API reference count increased for {api}: {b} → {a}",
+                    detail="New occurrences appear in changed/added method bodies relative to baseline.",
+                    evidence=loc,
+                    confirmed=True,
+                )
+            )
+        elif b > a and a == 0:
+            findings.append(
+                RiskFinding(
+                    severity="info",
+                    category="api_decrease",
+                    message=f"API reference removed: {api} ({b} → 0)",
+                    confirmed=True,
+                )
+            )
+    return findings
+
+
+def _debug_opcode_check(result: DiffResult) -> List[RiskFinding]:
+    before_n = after_n = 0
+    for b in result.blocks:
+        for c in b.classes:
+            for m in c.method_diffs:
+                before_n += sum(
+                    1
+                    for ln in m.before_body
+                    if "debugfile" in ln or "debugline" in ln or re.search(r": debug\b", ln)
+                )
+                after_n += sum(
+                    1
+                    for ln in m.after_body
+                    if "debugfile" in ln or "debugline" in ln or re.search(r": debug\b", ln)
+                )
+    if after_n > before_n * 2 and after_n > before_n + 20:
+        return [
+            RiskFinding(
+                severity="low",
+                category="debug_opcodes",
+                message=f"Debug opcode mentions rose {before_n} → {after_n} in changed methods",
+                confirmed=True,
+            )
+        ]
+    return []
+
+
+def _tag_change_findings(result: DiffResult) -> List[RiskFinding]:
+    findings: List[RiskFinding] = []
+    if not result.tag_changes:
+        return findings
+    by_kind: Dict[str, List] = {"added": [], "removed": [], "changed": []}
+    for t in result.tag_changes:
+        by_kind.setdefault(t.kind, []).append(t)
+    # Binary data / DefineBinaryData additions are notable
+    bin_adds = [t for t in by_kind.get("added", []) if t.code == 87]
+    if bin_adds:
+        findings.append(
+            RiskFinding(
+                severity="medium",
+                category="tag_change",
+                message=f"{len(bin_adds)} DefineBinaryData tag(s) added",
+                detail="Embedded binary blobs can carry payloads; inspect extracted data.",
+                evidence="; ".join(f"#{t.index_after} size={t.size_after}" for t in bin_adds[:5]),
+                confirmed=True,
+            )
+        )
+    # Any DoABC add/remove
+    abc_changes = [
+        t
+        for t in result.tag_changes
+        if t.code in (72, 82) and t.kind in ("added", "removed")
+    ]
+    if abc_changes:
+        findings.append(
+            RiskFinding(
+                severity="high",
+                category="tag_change",
+                message=f"{len(abc_changes)} DoABC tag(s) added/removed at container level",
+                evidence="; ".join(
+                    f"{t.kind} {t.name} idx_b={t.index_before} idx_a={t.index_after}"
+                    for t in abc_changes[:6]
+                ),
+                confirmed=True,
+            )
+        )
+    # Changed non-ABC tags (assets) — informational unless many
+    changed_assets = [
+        t
+        for t in by_kind.get("changed", [])
+        if t.code not in (72, 82, 0, 1, 69)
+    ]
+    if changed_assets:
+        codes = sorted({t.code for t in changed_assets})
+        findings.append(
+            RiskFinding(
+                severity="low",
+                category="tag_change",
+                message=(
+                    f"{len(changed_assets)} non-ABC tag payload(s) changed "
+                    f"(codes: {codes[:20]})"
+                ),
+                detail="Asset/timeline changes are common in gameplay mods; review if unexpected.",
+                confirmed=True,
+            )
+        )
+    # Pure count of all tag changes for the summary
+    if len(result.tag_changes) > 0 and not findings:
+        findings.append(
+            RiskFinding(
+                severity="info",
+                category="tag_change",
+                message=f"{len(result.tag_changes)} tag-level content change(s) detected",
+                confirmed=True,
+            )
+        )
+    return findings
 
 
 def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[RiskFinding]:
     findings: List[RiskFinding] = []
 
-    # 1. Container-level notes
+    # 0. Identical files — factual, not a safety claim
     if result.before_sha256 == result.after_sha256:
         findings.append(
             RiskFinding(
                 severity="info",
                 category="identical",
-                message="Files are byte-identical — no code differences.",
+                message="Files are byte-identical — no code differences to analyze.",
+                detail=(
+                    "This is a factual observation about the two inputs only. "
+                    "It is NOT a 'verified safe' verdict about either file."
+                ),
+                confirmed=True,
             )
         )
         return findings
@@ -142,8 +381,12 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
                 message=(
                     f"DoABC tag count changed: {result.doabc_before} → {result.doabc_after}"
                 ),
+                confirmed=True,
             )
         )
+
+    # Tag content changes
+    findings.extend(_tag_change_findings(result))
 
     # 2. New / removed classes
     classes_added = [c for b in result.blocks for c in b.classes if c.status == "added"]
@@ -159,10 +402,11 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
                 category="new_class",
                 message=f"{len(classes_added)} class(es) added: {names}{more}",
                 detail="New classes are the primary vehicle for injected logic in mods.",
+                evidence=names,
+                confirmed=True,
             )
         )
         for c in classes_added:
-            # any method that references suspicious APIs
             findings.extend(_scan_class_for_apis(c, direction="added"))
 
     if classes_removed:
@@ -172,11 +416,11 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
                 severity="medium",
                 category="removed_class",
                 message=f"{len(classes_removed)} class(es) removed: {names}",
+                confirmed=True,
             )
         )
 
     if classes_changed:
-        # Focus on methods with large diffs
         big = []
         for c in classes_changed:
             for m in c.method_diffs:
@@ -192,6 +436,8 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
                     category="modified_logic",
                     message=f"{len(big)} method(s) with substantial bytecode changes: {sample}",
                     detail="Review each unified diff; gameplay mods legitimately touch some methods.",
+                    evidence=sample,
+                    confirmed=True,
                 )
             )
         else:
@@ -200,13 +446,13 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
                     severity="low",
                     category="modified_logic",
                     message=f"{len(classes_changed)} class(es) with method-level changes",
+                    confirmed=True,
                 )
             )
 
-    # 3. Added strings
+    # 3. Added strings (already new vs baseline by construction)
     if result.strings_added:
-        findings.extend(_scan_added_strings(result))
-        # Density heuristic: large batches of new strings
+        findings.extend(_scan_strings_for_risk(result.strings_added, "added constant pool string"))
         if len(result.strings_added) >= 50:
             findings.append(
                 RiskFinding(
@@ -214,13 +460,14 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
                     category="string_flood",
                     message=f"{len(result.strings_added)} new constant-pool strings",
                     detail="Large string additions often accompany injected networking or UI.",
+                    confirmed=True,
                 )
             )
 
-    # 4. API usage across all changed/added method bodies (before vs after)
+    # 4. API usage across changed/added method bodies
     findings.extend(_diff_api_surface(result))
 
-    # 5. Debug opcodes increased (obfuscation / anti-analysis sometimes)
+    # 5. Debug opcodes
     findings.extend(_debug_opcode_check(result))
 
     # Deduplicate by (severity, message)
@@ -238,78 +485,103 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
     return unique
 
 
-def _scan_class_for_apis(cls, direction: str) -> List[RiskFinding]:
-    findings: List[RiskFinding] = []
-    for m in cls.method_diffs:
-        body = m.after_body if direction == "added" else m.before_body
-        for line in body:
-            for api, sev in SUSPICIOUS_APIS.items():
-                # match as word in instruction text
-                if re.search(rf"\b{re.escape(api)}\b", line):
-                    findings.append(
-                        RiskFinding(
-                            severity=sev if sev != "info" else "low",
-                            category="api_reference",
-                            message=f"{direction} code references {api}: {m.key}",
-                            detail=line.strip(),
-                        )
-                    )
-    return findings
+def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> AnalysisVerdict:
+    """Build the explicit analysis verdict.
 
+    Categories:
+      identical                  — same bytes; no comparison needed
+      no_suspicious_changes      — compared fully, no high/critical heuristics
+      changes_detected           — code changes without high/critical risk hits
+      suspicious_changes_detected— high/critical heuristic findings present
+      analysis_incomplete        — parse/disasm failures; no trustworthy conclusion
 
-def _diff_api_surface(result: DiffResult) -> List[RiskFinding]:
-    """Count suspicious API mentions in added/changed after-bodies vs before-bodies."""
-    before_hits: Dict[str, int] = {}
-    after_hits: Dict[str, int] = {}
-    for b in result.blocks:
-        for c in b.classes:
-            for m in c.method_diffs:
-                for line in m.before_body:
-                    for api in SUSPICIOUS_APIS:
-                        if re.search(rf"\b{re.escape(api)}\b", line):
-                            before_hits[api] = before_hits.get(api, 0) + 1
-                for line in m.after_body:
-                    for api in SUSPICIOUS_APIS:
-                        if re.search(rf"\b{re.escape(api)}\b", line):
-                            after_hits[api] = after_hits.get(api, 0) + 1
+    NEVER returns a "verified safe" claim.
+    """
+    limitations: List[str] = [
+        "Static analysis only — no execution, sandboxing, or behavioural monitoring.",
+        "Heuristic findings are indicators, not proof of malware; absence of findings "
+        "is not proof that a mod is safe.",
+        "This tool does not evaluate the trustworthiness of the baseline itself.",
+        "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside "
+        "the SWF, and runtime data files are out of scope.",
+    ]
 
-    findings: List[RiskFinding] = []
-    for api in sorted(set(before_hits) | set(after_hits)):
-        b, a = before_hits.get(api, 0), after_hits.get(api, 0)
-        if a > b:
-            sev = SUSPICIOUS_APIS.get(api, "medium")
-            findings.append(
-                RiskFinding(
-                    severity=sev,
-                    category="api_increase",
-                    message=f"API reference count increased for {api}: {b} → {a}",
-                )
-            )
-        elif b > a and a == 0:
-            findings.append(
-                RiskFinding(
-                    severity="info",
-                    category="api_decrease",
-                    message=f"API reference removed: {api} ({b} → 0)",
-                )
-            )
-    return findings
+    if not result.analysis_complete:
+        for r in result.incomplete_reasons[:15]:
+            limitations.append(f"Incomplete parse: {r}")
 
+    if result.before_sha256 == result.after_sha256:
+        return AnalysisVerdict(
+            status="complete" if result.analysis_complete else "partial",
+            category="identical",
+            summary=(
+                "Inputs are byte-identical. There are no differences to analyze. "
+                "This does NOT mean either file is safe — only that they are the same bytes."
+            ),
+            limitations=limitations,
+        )
 
-def _debug_opcode_check(result: DiffResult) -> List[RiskFinding]:
-    # lightweight: count debug/debugline/debugfile in changed bodies
-    before_n = after_n = 0
-    for b in result.blocks:
-        for c in b.classes:
-            for m in c.method_diffs:
-                before_n += sum(1 for ln in m.before_body if ln.endswith(("debug", "debugline", "debugfile")) or " debug " in ln or ": debug" in ln or "debugfile" in ln or "debugline" in ln)
-                after_n += sum(1 for ln in m.after_body if "debugfile" in ln or "debugline" in ln or re.search(r": debug\b", ln))
-    if after_n > before_n * 2 and after_n > before_n + 20:
-        return [
-            RiskFinding(
-                severity="low",
-                category="debug_opcodes",
-                message=f"Debug opcode mentions rose {before_n} → {after_n} in changed methods",
-            )
-        ]
-    return []
+    if not result.analysis_complete:
+        return AnalysisVerdict(
+            status="partial",
+            category="analysis_incomplete",
+            summary=(
+                "One or both inputs could not be fully parsed. No trustworthy "
+                "conclusion about safety or differences can be drawn from a partial analysis."
+            ),
+            limitations=limitations,
+        )
+
+    high_crit = [
+        f
+        for f in result.risks
+        if f.severity in ("critical", "high") and f.category != "identical"
+    ]
+    counts = result.summary_counts()
+    code_changes = (
+        counts["classes_added"]
+        + counts["classes_removed"]
+        + counts["classes_changed"]
+        + counts["methods_added"]
+        + counts["methods_removed"]
+        + counts["methods_changed"]
+        + counts["tag_changes"]
+        + len(result.strings_added)
+        + len(result.strings_removed)
+    )
+
+    if high_crit:
+        top = "; ".join(f.message[:100] for f in high_crit[:3])
+        return AnalysisVerdict(
+            status="complete",
+            category="suspicious_changes_detected",
+            summary=(
+                f"Changes relative to baseline include {len(high_crit)} high/critical "
+                f"heuristic finding(s) requiring manual review: {top}. "
+                "This is NOT a malware verdict — inspect the evidence before trusting the mod."
+            ),
+            limitations=limitations,
+        )
+
+    if code_changes == 0:
+        return AnalysisVerdict(
+            status="complete",
+            category="no_suspicious_changes",
+            summary=(
+                "No suspicious changes detected relative to the baseline within the "
+                "scope of this static comparison. This is NOT a 'verified safe' result — "
+                "it only means no flagged differences were found under current heuristics."
+            ),
+            limitations=limitations,
+        )
+
+    return AnalysisVerdict(
+        status="complete",
+        category="changes_detected",
+        summary=(
+            f"Differences from baseline detected ({code_changes} counted change units) "
+            "without high/critical heuristic hits. Review the class/method diffs; "
+            "this is NOT a 'verified safe' result."
+        ),
+        limitations=limitations,
+    )

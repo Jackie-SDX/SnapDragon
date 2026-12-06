@@ -131,8 +131,16 @@ def _cmd_diff(args: argparse.Namespace) -> int:
         text = render_text(result, max_unified=args.max_unified)
         if args.stdout or not args.out_dir:
             print(text)
+        elif not args.out_dir:
+            print(text)
 
-    # Exit code: 0 = no interesting changes, 1 = changes found, 2 = error
+    # Always print a one-line verdict to stderr for scripting
+    v = result.verdict
+    print(
+        f"verdict: [{v.status}/{v.category}] {v.summary[:200]}",
+        file=sys.stderr,
+    )
+
     interesting = (
         counts["classes_added"]
         + counts["classes_removed"]
@@ -140,12 +148,49 @@ def _cmd_diff(args: argparse.Namespace) -> int:
         + counts["methods_added"]
         + counts["methods_removed"]
         + counts["methods_changed"]
+        + counts["tag_changes"]
     )
     high_risk = any(r.severity in ("critical", "high") for r in result.risks)
+    if not result.analysis_complete:
+        # Exit 3: analysis incomplete — distinct from policy failure
+        return 3
     if args.fail_on_change and interesting:
         return 1
     if args.fail_on_risk and high_risk:
         return 1
+    return 0
+
+
+def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
+    """Extract the embedded SWF from a projector/raw container to a .swf file."""
+    from .swf import _find_swf_in_bytes
+
+    raw = Path(path).read_bytes()
+    off, sig = _find_swf_in_bytes(raw)
+    if sig == "FWS":
+        # slice by declared length
+        import struct as _struct
+
+        (flen,) = _struct.unpack_from("<I", raw, off + 4)
+        payload = raw[off : off + flen]
+    elif sig == "CWS":
+        # Write CWS as-is (stream from signature to zlib end + use declared)
+        import struct as _struct
+        import zlib as _zlib
+
+        (flen,) = _struct.unpack_from("<I", raw, off + 4)
+        d = _zlib.decompressobj()
+        body = d.decompress(raw[off + 8 :])
+        body = body[: flen - 8]
+        payload = b"CWS" + raw[off + 3 : off + 8] + _zlib.compress(body)
+    else:
+        # ZWS — best-effort raw slice; load_swf can still parse it in place
+        payload = raw[off:]
+        print(f"warning: ZWS written as raw slice ({sig})", file=sys.stderr)
+
+    dest = Path(out) if out else Path(path).with_suffix(".extracted.swf")
+    dest.write_bytes(payload)
+    print(f"wrote {dest} ({len(payload)} bytes, signature={sig}, offset={off})")
     return 0
 
 
@@ -183,6 +228,14 @@ def build_parser() -> argparse.ArgumentParser:
     px.add_argument("-m", "--method", help="Method index or name substring filter")
     px.add_argument("--limit", type=int, default=20, help="Max method bodies to print")
     px.set_defaults(func=lambda a: _cmd_disasm(a.swf, a.block, a.method, a.limit))
+
+    pe = sub.add_parser(
+        "extract-swf",
+        help="Extract the embedded SWF from a Flash projector .exe (or raw container)",
+    )
+    pe.add_argument("swf", help="Path to .exe projector or container")
+    pe.add_argument("-o", "--out", help="Output .swf path (default: <stem>.extracted.swf)")
+    pe.set_defaults(func=lambda a: _cmd_extract_swf(a.swf, a.out))
 
     pf = sub.add_parser("diff", help="Diff DoABC/ActionScript bytecode between two SWFs")
     pf.add_argument("before", help="Baseline SWF (e.g. official HF v0.7+)")
