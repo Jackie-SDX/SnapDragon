@@ -33,6 +33,8 @@ python3 -m swf_abc_diff diff baseline.swf candidate.swf \
   --max-unified 40 --max-body-lines 12
 ```
 
+Long-running `diff` and `extract-swf` runs print **timestamped progress lines to stderr** (load → tag alignment → ABC parse → per-block disassembly/matching → risk assessment → report writing), so a multi-minute analysis is never silent. Add `-q/--quiet` to `diff` to suppress them (the final `verdict:` line and `wrote …` paths are always kept for scripting). Progress goes to stderr only, so stdout stays clean for `--stdout`/piped output.
+
 ### `diff` options
 
 | Option | Meaning |
@@ -42,10 +44,11 @@ python3 -m swf_abc_diff diff baseline.swf candidate.swf \
 | `--max-unified` | Max changed methods with unified bytecode diff |
 | `--max-body-lines` | Max disassembly lines per method body |
 | `--include-unchanged` | Include unchanged methods in JSON |
+| `-q / --quiet` | Suppress timestamped progress lines on stderr |
 | `--fail-on-change` | Exit 1 if any class/method/string change |
 | `--fail-on-risk` | Exit 1 if any risk finding |
 
-Exit codes: `0` success, `1` policy failure (when flags above), `2` usage/parse error.
+Exit codes: `0` success, `1` policy failure (when flags above), `2` usage/parse error, `3` analysis incomplete (parse/disassembly failure or unresolved ambiguous correspondence — reports are still written).
 
 ## Library API
 
@@ -56,6 +59,8 @@ result = diff_swfs("vanilla.swf", "modded.swf")
 write_reports(result, "./out", formats=("text", "html", "json"))
 print(result.summary_counts())
 ```
+
+`diff_swfs(..., progress=print)` emits the same phase messages the CLI prints (each argument is one full message line).
 
 ## Real-world sample (HF)
 

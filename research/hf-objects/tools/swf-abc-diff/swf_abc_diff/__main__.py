@@ -108,16 +108,45 @@ def _cmd_disasm(path: str, block: int, method: Optional[str], limit: int) -> int
     return 0
 
 
+def _make_progress(quiet: bool):
+    """Return a progress callback printing timestamped phase lines to stderr.
+
+    Returns None when progress output is suppressed (--quiet), so the
+    library does no formatting work at all.
+    """
+    if quiet:
+        return None
+    import time as _time
+
+    t0 = _time.monotonic()
+
+    def _progress(msg: str) -> None:
+        elapsed = _time.monotonic() - t0
+        print(
+            f"[{_time.strftime('%H:%M:%S')} +{elapsed:6.1f}s] {msg}",
+            file=sys.stderr,
+            flush=True,
+        )
+
+    return _progress
+
+
 def _cmd_diff(args: argparse.Namespace) -> int:
+    progress = _make_progress(getattr(args, "quiet", False))
+    if progress is not None:
+        progress(f"diff {args.before!r} vs {args.after!r}")
     result = diff_swfs(
         args.before,
         args.after,
         include_unchanged=args.include_unchanged,
         max_body_diff_lines=args.max_body_lines,
+        progress=progress,
     )
     counts = result.summary_counts()
 
     if args.out_dir:
+        if progress is not None:
+            progress(f"writing {args.formats} reports to {args.out_dir} ...")
         written = write_reports(
             result,
             args.out_dir,
@@ -199,6 +228,12 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
         return 2
     version = raw[off + 3]
     (flen,) = _struct.unpack_from("<I", raw, off + 4)
+    print(
+        f"extract-swf: {path} ({len(raw)} bytes) -> {sig} v{version} "
+        f"at offset {off}, declared {flen} bytes",
+        file=sys.stderr,
+        flush=True,
+    )
     if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
         print(f"error: implausible declared SWF length {flen}", file=sys.stderr)
         return 2
@@ -217,6 +252,12 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
         payload = raw[off : off + flen]
     elif sig == "CWS":
         limit = min(MAX_UNCOMPRESSED, flen - 8 + LENGTH_SLACK)
+        print(
+            f"extract-swf: decompressing CWS body ({flen - 8} declared bytes, "
+            f"cap {limit}) ...",
+            file=sys.stderr,
+            flush=True,
+        )
         try:
             body, _consumed, _eof = _zlib_stream(raw[off + 8 :], max_output=limit)
         except SwfError as e:
@@ -231,6 +272,11 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
             return 2
         payload = b"FWS" + bytes([version]) + _struct.pack("<I", flen) + body[: flen - 8]
     elif sig == "ZWS":
+        print(
+            f"extract-swf: decompressing ZWS/LZMA body ({flen - 8} declared bytes) ...",
+            file=sys.stderr,
+            flush=True,
+        )
         try:
             body = _safe_zws_decompress(raw, off, flen)
         except SwfError as e:
@@ -351,6 +397,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=400,
         help="Truncate any single unified diff beyond this many lines",
+    )
+    pf.add_argument(
+        "-q",
+        "--quiet",
+        action="store_true",
+        help="Suppress timestamped progress lines on stderr (verdict line and report paths still print)",
     )
     pf.add_argument(
         "--fail-on-change",

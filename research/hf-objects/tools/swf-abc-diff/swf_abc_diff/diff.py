@@ -16,7 +16,7 @@ import difflib
 import hashlib
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from .abc import AbcError, AbcFile, ByteReader, parse_abc_partial
 from .disasm import DisasmResult, disassemble_result, method_signature
@@ -972,9 +972,24 @@ def diff_swfs(
     *,
     include_unchanged: bool = False,
     max_body_diff_lines: int = 400,
+    progress: Optional[Callable[[str], None]] = None,
 ) -> DiffResult:
+    def _p(msg: str) -> None:
+        if progress is not None:
+            progress(msg)
+
+    _p(f"loading baseline: {before_path}")
     before = load_swf(before_path)
+    _p(
+        f"baseline loaded: {before.signature} v{before.version}, "
+        f"{len(before.tags)} tags, {len(before.doabc_blocks())} DoABC block(s)"
+    )
+    _p(f"loading candidate: {after_path}")
     after = load_swf(after_path)
+    _p(
+        f"candidate loaded: {after.signature} v{after.version}, "
+        f"{len(after.tags)} tags, {len(after.doabc_blocks())} DoABC block(s)"
+    )
 
     incomplete: List[str] = []
     if before.truncated_tags:
@@ -1002,10 +1017,17 @@ def diff_swfs(
     )
 
     # Tag content-level diff
+    _p("aligning tag streams ...")
     result.tag_changes = diff_tags(before, after)
+    _p(f"tag alignment done: {len(result.tag_changes)} changed tag region(s)")
 
+    _p("parsing ABC constant pools / method tables ...")
     abc_pairs_b = _load_abc_from_swf(before)
     abc_pairs_a = _load_abc_from_swf(after)
+    _p(
+        f"ABC parse done: {len(abc_pairs_b)} baseline block(s), "
+        f"{len(abc_pairs_a)} candidate block(s)"
+    )
 
     for bb, ab, err in abc_pairs_b:
         if err or ab is None or (ab is not None and not ab.complete):
@@ -1049,6 +1071,11 @@ def diff_swfs(
             pairs.append((len(pairs), None, (ba, aa)))
 
     for idx, pb, pa in pairs:
+        _label = (pb or pa)[0].name or f"block {idx}"
+        _p(
+            f"disassembling + matching {len(pairs)} block(s): "
+            f"now [{idx + 1}/{len(pairs)}] {_label!r} ..."
+        )
         if pb is None and pa is not None:
             bb, ab = pa
             bd = AbcBlockDiff(
@@ -1245,6 +1272,7 @@ def diff_swfs(
 
     from .risk import assess_diff, build_verdict
 
+    _p("assessing risks and building verdict ...")
     result.risks = assess_diff(result, before, after)
     result.verdict = build_verdict(result, before, after)
     if result.incomplete_reasons:
@@ -1271,6 +1299,13 @@ def diff_swfs(
         )
         if note not in result.verdict.summary:
             result.verdict.summary = note + " " + result.verdict.summary
+    _c = result.summary_counts()
+    _p(
+        "analysis finished: "
+        f"changed={_c['methods_changed']} added={_c['methods_added']} "
+        f"removed={_c['methods_removed']} unchanged={_c['methods_unchanged']} "
+        f"ambiguous={_c['methods_ambiguous']} risks={_c['risks']}"
+    )
     return result
 
 
