@@ -1,9 +1,15 @@
-"""Tests for swf-abc-diff (stdlib unittest, no external deps)."""
+"""Tests for swf-abc-diff (stdlib unittest, no external deps).
+
+Every test creates and removes its own temporary directory — no test depends
+on a pre-existing path, a developer's machine, or leftover files from an
+earlier run.
+"""
 
 from __future__ import annotations
 
 import struct
 import sys
+import tempfile
 import unittest
 import zlib
 from pathlib import Path
@@ -19,6 +25,22 @@ from swf_abc_diff.diff import diff_swfs  # noqa: E402
 from swf_abc_diff.opcodes import OPCODES, opcode_name  # noqa: E402
 from swf_abc_diff.report import render_html, render_text, result_to_json  # noqa: E402
 from swf_abc_diff.swf import load_swf  # noqa: E402
+
+
+class TempDirMixin:
+    """Gives each test class a private temp dir that is always cleaned up."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()  # type: ignore[misc]
+        cls._tmpdir = tempfile.TemporaryDirectory(prefix="swf-abc-diff-")
+        cls.tmpdir = Path(cls._tmpdir.name)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmpdir.cleanup()
+        super().tearDownClass()  # type: ignore[misc]
+
 
 
 def _u30(n: int) -> bytes:
@@ -179,12 +201,11 @@ class TestAbcParse(unittest.TestCase):
         self.assertIn("returnvalue", lines[1])
 
 
-class TestSwf(unittest.TestCase):
+class TestSwf(TempDirMixin, unittest.TestCase):
     def test_minimal_cws(self):
         abc = _build_minimal_abc()
         data = _build_minimal_swf(abc, cws=True)
-        path = Path("/tmp/opencode/swf-diff/test_min.swf")
-        path.parent.mkdir(parents=True, exist_ok=True)
+        path = self.tmpdir / "test_min.swf"
         path.write_bytes(data)
         swf = load_swf(path)
         self.assertEqual(swf.signature, "CWS")
@@ -195,7 +216,7 @@ class TestSwf(unittest.TestCase):
         self.assertEqual(len(parsed.bodies), 1)
 
 
-class TestDiff(unittest.TestCase):
+class TestDiff(TempDirMixin, unittest.TestCase):
     def test_identical_and_mutated(self):
         abc1 = _build_minimal_abc()
         # Mutate: change pushbyte 42 -> 43 and add an extra string + nop
@@ -206,8 +227,8 @@ class TestDiff(unittest.TestCase):
         abc2[idx + 1] = 43
         abc2 = bytes(abc2)
 
-        p1 = Path("/tmp/opencode/swf-diff/diff_a.swf")
-        p2 = Path("/tmp/opencode/swf-diff/diff_b.swf")
+        p1 = self.tmpdir / "diff_a.swf"
+        p2 = self.tmpdir / "diff_b.swf"
         p1.write_bytes(_build_minimal_swf(abc1, cws=True))
         p2.write_bytes(_build_minimal_swf(abc2, cws=True))
 
@@ -268,8 +289,7 @@ class TestDiff(unittest.TestCase):
 
     def test_identical_self_diff_counts_unchanged(self):
         """Vanilla self-comparison must report unchanged methods, not zero."""
-        p = Path("/tmp/opencode/swf-diff/self.swf")
-        p.parent.mkdir(parents=True, exist_ok=True)
+        p = self.tmpdir / "self.swf"
         p.write_bytes(_build_minimal_swf(_build_minimal_abc(), cws=True))
         r = diff_swfs(p, p)
         counts = r.summary_counts()
@@ -362,18 +382,18 @@ class TestDiff(unittest.TestCase):
         self.assertEqual([d.status for d in diffs], ["changed"])
 
 
-class TestCli(unittest.TestCase):
+class TestCli(TempDirMixin, unittest.TestCase):
     def test_info_and_diff_cli(self):
         from swf_abc_diff.__main__ import main
 
         abc = _build_minimal_abc()
-        p1 = Path("/tmp/opencode/swf-diff/cli_a.swf")
-        p2 = Path("/tmp/opencode/swf-diff/cli_b.swf")
+        p1 = self.tmpdir / "cli_a.swf"
+        p2 = self.tmpdir / "cli_b.swf"
         p1.write_bytes(_build_minimal_swf(abc, cws=True))
         p2.write_bytes(_build_minimal_swf(abc, cws=False))  # same ABC, FWS container
         rc = main(["info", str(p1)])
         self.assertEqual(rc, 0)
-        out_dir = Path("/tmp/opencode/swf-diff/cli_out")
+        out_dir = self.tmpdir / "cli_out"
         rc = main(["diff", str(p1), str(p2), "-o", str(out_dir), "--formats", "text,json"])
         self.assertIn(rc, (0, 1))
         self.assertTrue((out_dir / "diff.txt").exists())

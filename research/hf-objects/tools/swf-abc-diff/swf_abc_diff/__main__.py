@@ -164,10 +164,15 @@ def _cmd_diff(args: argparse.Namespace) -> int:
 def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
     """Extract the embedded SWF from a projector/raw container to a .swf file.
 
-    Bounded and validated: declared SWF lengths and the configured safety caps
-    are respected, decompression never runs unbounded, and the payload is
-    structurally validated (signature, declared length, frame header, tag
-    stream) before it is written.
+    Output is normalised to canonical **FWS** (uncompressed) form:
+      * FWS input is sliced byte-for-byte by its declared length;
+      * CWS/ZWS input is decompressed under the declared length + safety cap
+        and re-wrapped as FWS.
+
+    This keeps extraction byte-reproducible (independent of zlib version) and
+    matches the reference extraction hashes recorded in validation/manifest.json.
+    The payload is structurally validated (signature, declared length, frame
+    header, tag stream) before it is written.
     """
     import struct as _struct
 
@@ -175,6 +180,7 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
         LENGTH_SLACK,
         MAX_UNCOMPRESSED,
         _find_swf_in_bytes,
+        _safe_zws_decompress,
         _zlib_stream,
         validate_swf_payload,
     )
@@ -189,9 +195,13 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
     if off + 8 > len(raw):
         print("error: truncated SWF header at candidate offset", file=sys.stderr)
         return 2
+    version = raw[off + 3]
     (flen,) = _struct.unpack_from("<I", raw, off + 4)
     if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
         print(f"error: implausible declared SWF length {flen}", file=sys.stderr)
+        return 2
+    if not (1 <= version <= 50):
+        print(f"error: implausible SWF version {version}", file=sys.stderr)
         return 2
 
     if sig == "FWS":
@@ -206,21 +216,32 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
     elif sig == "CWS":
         limit = min(MAX_UNCOMPRESSED, flen - 8 + LENGTH_SLACK)
         try:
-            _body, consumed, _eof = _zlib_stream(raw[off + 8 :], max_output=limit)
+            body, _consumed, _eof = _zlib_stream(raw[off + 8 :], max_output=limit)
         except SwfError as e:
             print(f"error: cannot decompress embedded CWS: {e}", file=sys.stderr)
             return 2
-        # Preserve the original compressed bytes — extraction is byte-faithful.
-        payload = raw[off : off + 8 + consumed]
-    elif sig == "ZWS":
-        comp_len = _struct.unpack_from("<I", raw, off + 8)[0]
-        if comp_len <= 0 or off + 17 + comp_len > len(raw):
+        if len(body) < flen - 8:
             print(
-                f"error: truncated/implausible ZWS payload (comp_len={comp_len})",
+                f"error: truncated CWS body (declared {flen - 8}, "
+                f"decompressed {len(body)})",
                 file=sys.stderr,
             )
             return 2
-        payload = raw[off : off + 17 + comp_len]
+        payload = b"FWS" + bytes([version]) + _struct.pack("<I", flen) + body[: flen - 8]
+    elif sig == "ZWS":
+        try:
+            body = _safe_zws_decompress(raw, off, flen)
+        except SwfError as e:
+            print(f"error: cannot decompress embedded ZWS: {e}", file=sys.stderr)
+            return 2
+        if len(body) < flen - 8:
+            print(
+                f"error: truncated ZWS body (declared {flen - 8}, "
+                f"decompressed {len(body)})",
+                file=sys.stderr,
+            )
+            return 2
+        payload = b"FWS" + bytes([version]) + _struct.pack("<I", flen) + body[: flen - 8]
     else:
         print(f"error: unsupported signature {sig!r}", file=sys.stderr)
         return 2
@@ -235,8 +256,8 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
     dest.write_bytes(payload)
     suffix = "" if v_end else ", warning: no End tag"
     print(
-        f"wrote {dest} ({len(payload)} bytes, signature={v_sig}, "
-        f"offset={off}, declared_length={v_flen}{suffix})"
+        f"wrote {dest} ({len(payload)} bytes, signature={v_sig} "
+        f"(source container {sig}), offset={off}, declared_length={v_flen}{suffix})"
     )
     return 0
 
