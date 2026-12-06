@@ -72,16 +72,23 @@ def main() -> int:
     mod_run = MANIFEST["runs"]["vanilla_vs_mod"]
     r_mod = diff_swfs(vanilla, mod)
     s_mod = r_mod.summary_counts()
-    check(r_mod.analysis_complete, "mod analysis_complete")
+    # Honest completeness: ambiguous orphan correspondences make the run
+    # partial. analysis_complete must be False while ambiguity remains.
+    check(not r_mod.analysis_complete, "mod analysis_complete is False (ambiguity reported)")
+    check(r_mod.verdict.status == "partial", f"mod verdict status {r_mod.verdict.status}")
     check(
         r_mod.verdict.category == "suspicious_changes_detected",
         f"mod category {r_mod.verdict.category}",
     )
+    check(not r_mod.verdict.is_verified_safe, "mod never verified-safe")
     for k, v in mod_run["summary"].items():
         if k in s_mod:
             check(s_mod[k] == v, f"mod summary[{k}]={s_mod[k]} == {v}")
     check(s_mod["methods_unchanged"] > 0, "mod methods_unchanged > 0")
     check(s_mod["methods_added"] == 0 and s_mod["methods_removed"] == 0, "mod no phantom add/remove")
+    check(s_mod["methods_ambiguous"] > 0, "mod ambiguous correspondences surfaced")
+    amb_note = any("ambiguous" in lim for lim in r_mod.verdict.limitations)
+    check(amb_note, "mod verdict limitations mention ambiguity")
     js_mod = result_to_json(r_mod, include_unified=False)
     check(
         all("methods_unchanged" in b for b in js_mod["blocks"]),
@@ -89,6 +96,19 @@ def main() -> int:
     )
     risk0 = r_mod.risks[0].message if r_mod.risks else ""
     check("<orphan>.<orphan>" not in risk0, "risk example not double-prefixed")
+    # URL dedup: a URL already covered by a suspicious_string finding must
+    # not also get a separate category="url" entry.
+    url_hits = [
+        r for r in r_mod.risks
+        if r.category == "url" and "ztage.com/forum" in (r.message + r.detail)
+    ]
+    str_hits = [
+        r for r in r_mod.risks
+        if r.category == "suspicious_string" and "ztage.com/forum" in (r.message + r.detail)
+    ]
+    check(not url_hits, "no duplicate url finding for ztage.com/forum")
+    check(len(str_hits) == 1, f"exactly one suspicious_string for ztage URL ({len(str_hits)})")
+    check(len(r_mod.risks) == 3, f"mod risk count {len(r_mod.risks)} == 3")
 
     print()
     if failures:

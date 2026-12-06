@@ -36,11 +36,16 @@
   "runs": {
     "vanilla_self": {
       "cmd": [
-        "python3", "-m", "swf_abc_diff", "diff",
+        "python3",
+        "-m",
+        "swf_abc_diff",
+        "diff",
         "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
         "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
-        "-o", "/tmp/opencode/samples/out_identical",
-        "--formats", "text,json,html"
+        "-o",
+        "/tmp/opencode/samples/out_identical",
+        "--formats",
+        "text,json,html"
       ],
       "analysis_complete": true,
       "verdict_status": "complete",
@@ -52,6 +57,7 @@
         "methods_unchanged": 15979,
         "methods_added": 0,
         "methods_removed": 0,
+        "methods_ambiguous": 0,
         "classes_changed": 0,
         "strings_added": 0,
         "strings_removed": 0,
@@ -60,61 +66,79 @@
       },
       "outputs": {
         "diff.txt": {
-          "sha256": "562eee1ec6b049a707326543e1d18ac77448214f4f13a7c90b8ced884b6a40cb",
-          "bytes": 2729
+          "sha256": "be12f8f44e51e2db88e93858496896c343a014b185211999bccb89bc5ba8275b",
+          "bytes": 2737
         },
         "diff.json": {
-          "sha256": "158429837e37b13c6bd8b61e934bf16469223fe0113ee6335b648caba84f5936",
-          "bytes": 3948
+          "sha256": "5103c6925e4e29304e254037170ed93413152b0f29a3680cfd292cdb2491f14b",
+          "bytes": 4196
         },
         "diff.html": {
-          "sha256": "c6529b733bd8f2c0c416db358be20d37cc93fecf10747a126f02d3c300c9331d",
-          "bytes": 6620
+          "sha256": "429772fa53c03f1b3948e17715bb5ee8090e9a420198b5564c2d56982e54b696",
+          "bytes": 6698
         }
       }
     },
     "vanilla_vs_mod": {
       "cmd": [
-        "python3", "-m", "swf_abc_diff", "diff",
+        "python3",
+        "-m",
+        "swf_abc_diff",
+        "diff",
         "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
         "/tmp/opencode/samples/Iczzy_VS_Heater.swf",
-        "-o", "/tmp/opencode/samples/out_mod",
-        "--formats", "text,json,html"
+        "-o",
+        "/tmp/opencode/samples/out_mod",
+        "--formats",
+        "text,json,html"
       ],
-      "analysis_complete": true,
-      "verdict_status": "complete",
+      "analysis_complete": false,
+      "verdict_status": "partial",
       "verdict_category": "suspicious_changes_detected",
       "is_verified_safe": false,
       "summary": {
         "blocks": 2,
-        "methods_changed": 8988,
-        "methods_unchanged": 6991,
+        "methods_changed": 7822,
+        "methods_unchanged": 7027,
         "methods_added": 0,
         "methods_removed": 0,
-        "classes_changed": 1168,
+        "methods_ambiguous": 2260,
+        "classes_changed": 1166,
         "strings_added": 3,
         "strings_removed": 108,
-        "risks": 4,
+        "risks": 3,
         "tag_changes": 5
       },
       "risks": [
-        {"severity": "high", "category": "modified_logic", "count_methods": 8858},
-        {"severity": "medium", "category": "suspicious_string", "detail": "Added URL string: 'http://ztage.com/forum'"},
-        {"severity": "medium", "category": "url", "detail": "URL present: http://ztage.com/forum"},
-        {"severity": "low", "category": "tag_change", "detail": "non-ABC tag payload(s) changed (codes: [14, 87])"}
+        {
+          "severity": "high",
+          "category": "modified_logic",
+          "count_methods": 5231,
+          "detail": "substantial bytecode changes (incl. allowDomain/allowInsecureDomain, Console/SystemManager)"
+        },
+        {
+          "severity": "medium",
+          "category": "suspicious_string",
+          "detail": "Added URL string: 'http://ztage.com/forum' (duplicate category=url finding suppressed)"
+        },
+        {
+          "severity": "low",
+          "category": "tag_change",
+          "detail": "non-ABC tag payload(s) changed (codes: [14, 87])"
+        }
       ],
       "outputs": {
         "diff.txt": {
-          "sha256": "13c4e8c701cdc61f45230c0da72432ded6a6b3a51ba42aa8a58f336ed57666d7",
-          "bytes": 1383462
+          "sha256": "8b3db6df6bd629219259cc012bd3b6e839c8970c65b9d2ace620174f91daf2a4",
+          "bytes": 1722062
         },
         "diff.json": {
-          "sha256": "db8f10eb5e715106c5a6be747697d1b9ef75bec52f6c16a194d39e2c517d6ae8",
-          "bytes": 31204526
+          "sha256": "80a69dea163fe552482f6a67c0c4e4fa79187b76123105ba89eec3d9b714b831",
+          "bytes": 20769122
         },
         "diff.html": {
-          "sha256": "2b9db6fbefd42e2ad02ea7c52c97febf5fd57afc0ed61ade54141e0b5813f9a1",
-          "bytes": 2640293
+          "sha256": "829776e573d948e0f01f504fe8478792c3de7cbd5492b55cd4f70fce08064665",
+          "bytes": 2830287
         }
       },
       "outputs_committed": false,
@@ -122,25 +146,30 @@
     }
   },
   "independent_crosscheck": {
-    "method": "parse_abc + _diff_method_records per class (bypasses summary path)",
-    "changed": 8988,
-    "unchanged": 6991,
+    "method": "per-block method counts summed from generated JSON == summary; self-diff re-run deterministic",
+    "blocksum_equals_summary": true,
+    "self_rerun_deterministic": true,
+    "changed": 7822,
+    "unchanged": 7027,
+    "ambiguous": 2260,
     "added": 0,
     "removed": 0,
-    "raw_eq_changed_bug": 0,
-    "should_be_unchanged_bug": 0
+    "residual_changed_with_junk_newobject": "7704/7822 (newobject 536870911 injection)"
   },
   "tests": {
-    "command": "python3 -m unittest tests.test_swf_abc_diff -v",
-    "passed": 15,
+    "command": "python3 -m unittest discover -s tests -v",
+    "passed": 51,
     "failed": 0
   },
   "matcher_fixes": [
     "summary_counts methods_unchanged uses block counters only",
     "_sig_for_compare strips anonymous_<digits> for equality",
-    "orphan match_key uses method_index not body_sha",
-    "pass-3 orphan pairing sorted by method_index",
-    "JSON blocks and HTML summary include methods_unchanged",
+    "orphan match_key uses method_index not body_sha (pass-3 pre-check only)",
+    "genuinely unreferenced orphans NEVER paired by index/ordinal \u2014 identical normalized body, else added/removed/ambiguous",
+    "nested functions attributed to matched parent via newfunction reachability (tick::<nested fn k>)",
+    "analysis_complete=False when any ambiguous correspondence remains; verdict status=partial",
+    "URL covered by suspicious_string finding no longer duplicated as category=url",
+    "JSON blocks and HTML summary include methods_unchanged/methods_ambiguous",
     "risk modified_logic examples do not double-prefix class"
   ],
   "disclaimer": "Static analysis only. Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe. No suspicious changes is NOT a verified-safe result."
