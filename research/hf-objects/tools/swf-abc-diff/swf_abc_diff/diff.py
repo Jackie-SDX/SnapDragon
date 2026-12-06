@@ -18,8 +18,9 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
-from .abc import AbcFile, parse_abc_partial
+from .abc import AbcError, AbcFile, ByteReader, parse_abc_partial
 from .disasm import DisasmResult, disassemble_result, method_signature
+from .opcodes import OPCODES
 from .swf import DoAbcBlock, SwfFile, load_swf
 
 
@@ -243,6 +244,111 @@ def _normalize_body_lines(lines: Sequence[str]) -> List[str]:
     return out
 
 
+def _scan_newfunction_targets(code: bytes) -> List[int]:
+    """Walk a method body and return ``newfunction`` target indices in order.
+
+    Lightweight single-purpose scan — no Instruction objects are built.
+    Operand layout follows the same rules as the full disassembler
+    (lookupswitch / debug specials included), so targets are read from true
+    instruction boundaries, not raw byte matches. Stops at the first unknown
+    opcode or truncated instruction: the result is best-effort reference
+    evidence; full disassembly reports incompleteness separately.
+    """
+    r = ByteReader(code)
+    targets: List[int] = []
+    try:
+        while not r.eof():
+            op = r.read_u8()
+            info = OPCODES.get(op)
+            if info is None:
+                break
+            for okind in info.operands:
+                if okind == "u8":
+                    r.read_u8()
+                elif okind == "s24":
+                    r.read_s24()
+                elif okind == "special_lookupswitch":
+                    r.read_s24()
+                    n = r.read_u30()
+                    if n > 1_000_000:
+                        return targets
+                    for _ in range(n + 1):
+                        r.read_s24()
+                elif okind == "special_debug":
+                    r.read_u8()
+                    r.read_u30()
+                    r.read_u8()
+                    r.read_u30()
+                else:  # u30
+                    v = r.read_u30()
+                    if info.name == "newfunction":
+                        targets.append(v)
+    except AbcError:
+        return targets
+    return targets
+
+
+def _nested_function_owners(
+    abc: AbcFile,
+    method_owner: Dict[int, Tuple[str, str, str]],
+    bodies_by_method: Dict[int, object],
+) -> Dict[int, Tuple[str, str]]:
+    """Attribute newfunction-reachable nested methods to an owning context.
+
+    Returns ``{method_index: (class_name, display_name)}`` for methods that
+    are NOT class/script trait owners themselves but are reachable from one
+    via ``newfunction`` references (directly or through intermediate nested
+    functions). The display name is ``<owner_display>::<nested fn k>`` where
+    ``k`` is the method's rank among the owner's nested subtree sorted by
+    local method index — an identity anchored to the *matched parent method*,
+    not to cross-file global method indices.
+
+    Methods with no path to an owned method are genuinely unreferenced and
+    are left out (they stay in ``<orphan>``).
+    """
+    children_of: Dict[int, List[int]] = {}
+    for pidx, body in bodies_by_method.items():
+        code = getattr(body, "code", None)
+        if not code:
+            continue
+        kids = _scan_newfunction_targets(code)
+        if kids:
+            children_of.setdefault(pidx, []).extend(kids)
+
+    parent_of: Dict[int, int] = {}
+    for p, kids in children_of.items():
+        for c in kids:
+            parent_of.setdefault(c, p)
+
+    def resolve_root(i: int) -> Optional[int]:
+        """Nearest strict ancestor of ``i`` owned by a class/script trait."""
+        seen: Set[int] = {i}
+        cur = i
+        while cur in parent_of:
+            cur = parent_of[cur]
+            if cur in seen:
+                return None
+            if cur in method_owner:
+                return cur
+            seen.add(cur)
+        return None
+
+    candidates: Dict[int, List[int]] = {}
+    for idx in range(len(abc.methods)):
+        if idx in method_owner:
+            continue
+        root = resolve_root(idx)
+        if root is not None:
+            candidates.setdefault(root, []).append(idx)
+
+    nested: Dict[int, Tuple[str, str]] = {}
+    for root in sorted(candidates):
+        cname, display, _base = method_owner[root]
+        for k, idx in enumerate(sorted(candidates[root])):
+            nested[idx] = (cname, f"{display}::<nested fn {k}>")
+    return nested
+
+
 def _extract_class_methods(abc: AbcFile) -> Dict[str, List[MethodRecord]]:
     """Return {class_name: [MethodRecord, ...]} with unique match_keys.
 
@@ -297,12 +403,20 @@ def _extract_class_methods(abc: AbcFile) -> Dict[str, List[MethodRecord]]:
                     display = mname
                 method_owner[t.method_index] = (f"<script{si}>", display, mname)
 
+    # newfunction-reachable nested functions: attribute to their owning
+    # method's class/context instead of <orphan> (which wrongly paired them
+    # by cross-file method index and mislabeled them "unreferenced").
+    nested_info = _nested_function_owners(abc, method_owner, bodies_by_method)
+
     # Collect records per class
     per_class: Dict[str, List[MethodRecord]] = {}
 
     for idx, m in enumerate(abc.methods):
         if idx in method_owner:
             cname, display, base = method_owner[idx]
+        elif idx in nested_info:
+            cname, display = nested_info[idx]
+            base = display
         else:
             # anonymous / nested — attribute to <orphan>; keyed later by body hash
             name_str = cp.string(m.name_index)
