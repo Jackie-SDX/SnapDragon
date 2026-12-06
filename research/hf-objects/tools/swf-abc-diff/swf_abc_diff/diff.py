@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import difflib
 import hashlib
+import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
@@ -201,6 +202,27 @@ class MethodRecord:
 
 def _body_sha(lines: Sequence[str]) -> str:
     return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
+def _normalize_body_lines(lines: Sequence[str]) -> List[str]:
+    """Canonical form for equality checks.
+
+    Strips per-line byte offsets and rewrites absolute label targets to a
+    relative token. Constant-pool index width differences (multiname #5 is
+    1 byte, #300 is 2 bytes) shift every subsequent offset without changing
+    logic — those must not count as method changes.
+    """
+    out: List[str] = []
+    for ln in lines:
+        # "000a: pushscope" -> "pushscope"; keep any "; TRUNCATED" suffix logic intact
+        if len(ln) >= 6 and ln[4:6] == ": " and all(c in "0123456789abcdef" for c in ln[:4]):
+            body = ln[6:]
+        else:
+            body = ln
+        # label_000a / label_4ca3e1 -> label_
+        body = re.sub(r"\blabel_[0-9a-f]+\b", "label_", body)
+        out.append(body)
+    return out
 
 
 def _extract_class_methods(abc: AbcFile) -> Dict[str, List[MethodRecord]]:
@@ -412,7 +434,14 @@ def _compare_records(
     rb: MethodRecord, ra: MethodRecord, class_name: str, context_lines: int
 ) -> MethodDiff:
     key = _method_key(class_name, ra.match_key or rb.match_key, ra.method_index)
-    if rb.lines == ra.lines and rb.sig == ra.sig and rb.complete and ra.complete:
+    # Unchanged when canonical bodies match — ignores offset/label shifts from
+    # constant-pool index width differences (same logic, different encoding).
+    if (
+        rb.complete
+        and ra.complete
+        and rb.sig == ra.sig
+        and _normalize_body_lines(rb.lines) == _normalize_body_lines(ra.lines)
+    ):
         return MethodDiff(
             key=key,
             status="unchanged",
@@ -423,6 +452,9 @@ def _compare_records(
             before_disasm_complete=rb.complete,
             after_disasm_complete=ra.complete,
         )
+    # Still show unified diff on raw lines (with real offsets) when changed.
+    # If only non-semantic differences remain after normalize failed for
+    # incomplete bodies, fall through to changed with unified diff.
     unified = list(
         difflib.unified_diff(
             rb.lines,
@@ -838,12 +870,19 @@ def diff_swfs(
             bd.methods_changed += sum(1 for m in method_diffs if m.status == "changed")
             bd.methods_added += sum(1 for m in method_diffs if m.status == "added")
             bd.methods_removed += sum(1 for m in method_diffs if m.status == "removed")
-            # surface disasm incompleteness
+            # surface disasm incompleteness — only fail analysis for methods
+            # that are actually owned by a class/script. Unreferenced <orphan>
+            # trailing bodies (padding/packing artifacts) go to notes only.
             for m in method_diffs:
                 if not m.before_disasm_complete or not m.after_disasm_complete:
-                    incomplete.append(
-                        f"incomplete disassembly in {m.key}: {m.disasm_error or 'unknown'}"
+                    msg = (
+                        f"incomplete disassembly in {m.key}: "
+                        f"{m.disasm_error or 'unknown'}"
                     )
+                    if cname == "<orphan>" or m.key.startswith("<orphan>"):
+                        bd.notes.append(msg + " (unreferenced orphan body)")
+                    else:
+                        incomplete.append(msg)
             if not interesting and not include_unchanged:
                 continue
             status = "changed" if interesting else "unchanged"
