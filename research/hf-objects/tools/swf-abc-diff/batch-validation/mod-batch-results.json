@@ -1,0 +1,1293 @@
+{
+ "generated_at": "2026-12-06T20:13:07.544144+00:00",
+ "baseline": {
+  "zip": "HFv0.7+.zip",
+  "zip_sha256": "4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4",
+  "swf_sha256": "42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8",
+  "source": "mediafire:6ik4w1t1qsd4ci1 (official HF v0.7+)"
+ },
+ "forum": "https://hf-empire.com/forum/forumdisplay.php?fid=37",
+ "mods_tested": 20,
+ "results": [
+  {
+   "tid": "472",
+   "mod": "t472_HF-_Lunar_gravity.exe",
+   "src_bytes": 47872179,
+   "src_sha256": "7ee9b07796a6f51a707624256421e46b7260865dd9ad602d72449c2dd2a237cc",
+   "tag": "t472_t472_HF-_Lunar_gravity",
+   "swf_bytes": 41924901,
+   "swf_sha256": "a117979f0758b1b7aea78d40a7487876eb08e554c358fc46e0cbf4af9c8c4207",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 10,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "high:suspicious_string",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "328",
+   "mod": "t328_HFE_v0.7.9__BDE.exe",
+   "src_bytes": 57342971,
+   "src_sha256": "c160c6e5b2769f97029c46d03d491085221fd64cc2743bf065888dbc5cd404bc",
+   "tag": "t328_t328_HFE_v0.7.9__BDE",
+   "swf_bytes": 51407260,
+   "swf_sha256": "c54bc2d0887851a8dfb326695e52508de76b19521ade4ab5eef5e74f84f1a492",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7825,
+   "methods_unchanged": 7024,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 6,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://hf-empire.top/forum",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "high:suspicious_string",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "328",
+   "mod": "t328_HFEv0.7__(BD_Skin).exe",
+   "src_bytes": 150710699,
+   "src_sha256": "4a291ccaa6e42e2a20d77cb90a732903c7fd320c7486d058f338743d5e472904",
+   "tag": "t328_t328_HFEv0.7___BD_Skin_",
+   "swf_bytes": 145437068,
+   "swf_sha256": "2c2f6ad3c96c46550da222447f0947334f4a173cab709322fea932785ff6ecac",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "328",
+   "mod": "t328_HFE_v0.65_(BD_Skin).exe",
+   "src_bytes": 107733271,
+   "src_sha256": "4904cc1ff3f4c95967aca4a8003aff63490d3b6ebc482ddb4af0d942ca8e427b",
+   "tag": "t328_t328_HFE_v0.65__BD_Skin_",
+   "swf_bytes": 98844511,
+   "swf_sha256": "cf958d9f80e832fd5d57fb468d1fcecbeb6c000740b4709f8dab7cca9e212cfc",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "328",
+   "mod": "t328_HFE_v0.3_(BD_Skin).exe",
+   "src_bytes": 83748362,
+   "src_sha256": "382002f2abbb1bee6c8ef238f9b3fc424f9abbbe2a91ee93e18f605561fc76cd",
+   "tag": "t328_t328_HFE_v0.3__BD_Skin_",
+   "swf_bytes": 78111312,
+   "swf_sha256": "4f608f1818acd2befbef20e4ed4ae5dafbb10789e1cc2e2a2d18f6f5c79453ef",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "328",
+   "mod": "t328_HFE0.1.5_(BD_Skin_Beach).exe",
+   "src_bytes": 78041712,
+   "src_sha256": "0c683a94f517bff9b67b11aed5164570969266b78ae43aaf84364779614161c0",
+   "tag": "t328_t328_HFE0.1.5__BD_Skin_Beach_",
+   "swf_bytes": 65121319,
+   "swf_sha256": "097959d4f8bcf8f11d797eaabc7b827b5352be765cc3832ac5bfb14104e5b1eb",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "330",
+   "mod": "t330_HFE_v0.3_(Azreal+).exe",
+   "src_bytes": 51640138,
+   "src_sha256": "9165f6280d7031c41ec6f02859b61744b6b5e140f0095fa179f3e7e31323f16f",
+   "tag": "t330_t330_HFE_v0.3__Azreal+_",
+   "swf_bytes": 45622528,
+   "swf_sha256": "8360ba8cda96f7648d972b0406ecfe6c2cc82dde512e9f9d8a693ef0eaa6dad9",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "337",
+   "mod": "t337_HFZ.exe",
+   "src_bytes": 31560174,
+   "src_sha256": "77f3c818afcad8454bed29b6968040a541a9396c20f923405dfe3695e3136aec",
+   "tag": "t337_t337_HFZ",
+   "swf_bytes": 31166522,
+   "swf_sha256": "851efff5509a899b02bf7239beac4e3568322929a454e2772e70484a2a6c23d1",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=315"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "498",
+   "mod": "t498_HFv0.7+_Epic_Mode_3.9.exe",
+   "src_bytes": 47976238,
+   "src_sha256": "925662dd3dd8d4ca161255450a5c50d837add735afd4dff0043c20728a6900f8",
+   "tag": "t498_t498_HFv0.7+_Epic_Mode_3.9",
+   "swf_bytes": 45345574,
+   "swf_sha256": "f344c2457dc27f1a03f515dc2dc3ece76467766de9b92555ca7a70511ee4e174",
+   "verdict": "complete/suspicious_changes_detected",
+   "analysis_complete": true,
+   "methods_changed": 34,
+   "methods_unchanged": 15945,
+   "methods_ambiguous": 0,
+   "methods_added": 207,
+   "methods_removed": 0,
+   "risks_n": 32,
+   "risks": [
+    {
+     "severity": "critical",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "critical",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "critical",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "critical",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "critical",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "critical",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "new_class",
+     "detail": "New classes are the primary vehicle for injected logic in mods."
+    },
+    {
+     "severity": "medium",
+     "category": "api_reference",
+     "detail": "000f: getlex flash.net::SharedObject"
+    },
+    {
+     "severity": "medium",
+     "category": "api_reference",
+     "detail": "0022: findpropstrict flash.utils::getDefinitionByName"
+    },
+    {
+     "severity": "medium",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase",
+     "detail": "New occurrences appear in changed/added method bodies relative to baseline."
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase",
+     "detail": "New occurrences appear in changed/added method bodies relative to baseline."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0090: getlex flash.events::MouseEvent"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0156: findpropstrict XML"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0010: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0017: coerce flash.events::MouseEvent"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "009b: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "017f: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0015: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "005c: findpropstrict XML"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "001d: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "001f: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0090: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0025: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference",
+     "detail": "0108: findpropstrict flash.utils::getTimer"
+    },
+    {
+     "severity": "low",
+     "category": "api_increase",
+     "detail": "New occurrences appear in changed/added method bodies relative to baseline."
+    },
+    {
+     "severity": "low",
+     "category": "api_increase",
+     "detail": "New occurrences appear in changed/added method bodies relative to baseline."
+    },
+    {
+     "severity": "low",
+     "category": "debug_opcodes",
+     "detail": ""
+    },
+    {
+     "severity": "info",
+     "category": "api_increase",
+     "detail": "New occurrences appear in changed/added method bodies relative to baseline."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [],
+   "risk_categories": [
+    "critical:suspicious_string",
+    "high:new_class",
+    "info:api_increase",
+    "low:api_increase",
+    "low:api_reference",
+    "low:debug_opcodes",
+    "low:tag_change",
+    "medium:api_increase",
+    "medium:api_reference",
+    "medium:modified_logic",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": true
+  },
+  {
+   "tid": "322",
+   "mod": "t322_file.exe",
+   "src_bytes": 36962194,
+   "src_sha256": "90a433aa5c0cd57defbcccf2da38685d60bb7d0bd900df5bc8576b076b75b3c6",
+   "tag": "t322_t322_file",
+   "swf_bytes": 30949460,
+   "swf_sha256": "1c017ea9d3203c57a807c01686bfcfb14a08a1f36cefe3131d11333b65765952",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "326",
+   "mod": "t326_7DN_v0.007b.exe",
+   "src_bytes": 262026817,
+   "src_sha256": "af72adfe2f91c1234c3b9a27128a1e1b1aaf65296d9f0085a043c9b6f08ee11b",
+   "tag": "t326_t326_7DN_v0.007b",
+   "swf_bytes": 253182089,
+   "swf_sha256": "e5ff0e3251fd2bb0767f7396fd84f50061dabe16138da21970827fc88a95fe32",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "242",
+   "mod": "t242_War_HFv0.7.exe",
+   "src_bytes": 34480982,
+   "src_sha256": "8b5adc3cc35c46762e21e8e947713d63848a30d744339b4a8645e901a450b793",
+   "tag": "t242_t242_War_HFv0.7",
+   "swf_bytes": 31158958,
+   "swf_sha256": "315ad0bebd069a9b1270e29d0dca9eaea3c6416f15aa27c0e9e133dbcc816666",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "473",
+   "mod": "t473_HFE_Random_Version_V0.1.1.exe",
+   "src_bytes": 47488653,
+   "src_sha256": "5913c351822665b8fd21ffd0b621b61793ac450def73283ad70e04a8bbf04e95",
+   "tag": "t473_t473_HFE_Random_Version_V0.1.1",
+   "swf_bytes": 41541261,
+   "swf_sha256": "c2980456f8929c62a3fac7fb7dff4ee134278b6da559fe0182e2a4407e7e6fb5",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7836,
+   "methods_unchanged": 7013,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 20,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change",
+     "detail": ""
+    },
+    {
+     "severity": "high",
+     "category": "new_class",
+     "detail": "New classes are the primary vehicle for injected logic in mods."
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure",
+     "detail": ""
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change",
+     "detail": "Embedded binary blobs can carry payloads; inspect extracted data."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase",
+     "detail": "New occurrences appear in changed/added method bodies relative to baseline."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=404",
+    "https://hf-empire.top",
+    "https://hf-empire.top/"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "high:new_class",
+    "high:suspicious_string",
+    "high:tag_change",
+    "low:tag_change",
+    "medium:api_increase",
+    "medium:string_flood",
+    "medium:structure",
+    "medium:suspicious_string",
+    "medium:tag_change"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "460",
+   "mod": "t460_Shining_Shooting_Star_v1.9.6.exe",
+   "src_bytes": 115095955,
+   "src_sha256": "e6f758989df252bcffbd375ccdd34d34d6066235d078ba4d70101350e8d5e000",
+   "tag": "t460_t460_Shining_Shooting_Star_v1.9.6",
+   "swf_bytes": 109992226,
+   "swf_sha256": "9fcf9fc3830c38fe65fdad72c0fd8af183d681ca94d01f9364a65f1111fb77d5",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "459",
+   "mod": "t459_ASL_v1.4.7.exe",
+   "src_bytes": 124520281,
+   "src_sha256": "3330bea999fe24936200f00a4f6937efb2a48a7e11932767acddce36d05f9560",
+   "tag": "t459_t459_ASL_v1.4.7",
+   "swf_bytes": 115150201,
+   "swf_sha256": "c27f290ed617c5be0eed0a55d539de687b04f1c27b7583f785b3c1bd73c7b8ab",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7823,
+   "methods_unchanged": 7026,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "370",
+   "mod": "t370_Promised_Mystery_of_Moisture_V-1.5.6(简洁版).exe",
+   "src_bytes": 82292804,
+   "src_sha256": "1636f0b499f513d0ddf9700c6eda19abe197856cdf0d193f46a5649bfb7a23f3",
+   "tag": "t370_t370_Promised_Mystery_of_Moisture_V-1.5.6_简洁版_",
+   "swf_bytes": 78458530,
+   "swf_sha256": "4d1daba4ffec26083e0706147b3e2fc94a6ba5a857d9356120de85fd4fa7266e",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "370",
+   "mod": "t370_Promised_Mystery_of_Moisture_V-1.8.5.exe",
+   "src_bytes": 86670825,
+   "src_sha256": "7506c8ce863cf5127b93905b2a0f5ce0a340a9f6f1de01dedcd9b5d21c225c3c",
+   "tag": "t370_t370_Promised_Mystery_of_Moisture_V-1.8.5",
+   "swf_bytes": 81181525,
+   "swf_sha256": "809f61aac1d98de03e948a7507b80faff1c496438a37017b1f2ec148459068cd",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "370",
+   "mod": "t370_Promised_Mystery_of_Moisture_V-1.7.0.exe",
+   "src_bytes": 86781422,
+   "src_sha256": "df16cbac840acbf932b4b3d5f2dde4ec1d167ff281522145b511678fce5a6688",
+   "tag": "t370_t370_Promised_Mystery_of_Moisture_V-1.7.0",
+   "swf_bytes": 81282002,
+   "swf_sha256": "2ad20b34ac62a16dc2889043077a0bbed013f1ab1231815df321c57530a4735e",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "370",
+   "mod": "t370_Promised_Mystery_of_Moisture_V-1.5.6.exe",
+   "src_bytes": 86938583,
+   "src_sha256": "8f98385ad3cf7aa7945ab74ba9b7a7d5594b6f670eb8c0bf6c3d47cbb1ddacbe",
+   "tag": "t370_t370_Promised_Mystery_of_Moisture_V-1.5.6",
+   "swf_bytes": 83113781,
+   "swf_sha256": "f55a7f119842d271b0eacc3ce520ac1f19e5a61d56ac9501ed1d7afb74d6101e",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  },
+  {
+   "tid": "382",
+   "mod": "HF-EX V 0.2.5.exe",
+   "src_bytes": 36644947,
+   "src_sha256": "eb89471fc8f3d1ec0d7938ba61172e223e9dcac607c6740a5c4814c3a68287c9",
+   "tag": "t382_HF-EX_V_0.2.5",
+   "swf_bytes": 30684257,
+   "swf_sha256": "628993f642ef02484a59123855c08a38ed4d28581592c391bf05a8c42737e9d4",
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 8,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic",
+     "detail": "Review each unified diff; gameplay mods legitimately touch some methods."
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string",
+     "detail": "added constant pool string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string",
+     "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood",
+     "detail": "Large string additions often accompany injected networking or UI."
+    },
+    {
+     "severity": "low",
+     "category": "tag_change",
+     "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected."
+    }
+   ],
+   "has_report": true,
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "risk_categories": [
+    "high:modified_logic",
+    "high:suspicious_string",
+    "low:tag_change",
+    "medium:string_flood",
+    "medium:suspicious_string"
+   ],
+   "fp_critical_loc": false
+  }
+ ]
+}
