@@ -108,6 +108,8 @@ class SwfError(Exception):
 # Safety caps for malformed / hostile inputs
 MAX_UNCOMPRESSED = 512 * 1024 * 1024  # 512 MiB body cap
 MAX_ZLIB_WINDOW = 1 << 24  # zlib decompressobj max_length chunks
+DECOMPRESS_CHUNK = 1 << 20  # input bytes fed per decompress() call
+LENGTH_SLACK = 1 << 20  # tolerated overshoot past a declared SWF length
 
 
 @dataclass
