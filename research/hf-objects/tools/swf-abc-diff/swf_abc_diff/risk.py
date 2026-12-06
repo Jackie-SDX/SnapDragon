@@ -427,9 +427,9 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
                 if m.status == "changed" and (m.added_lines + m.removed_lines) >= 8:
                     big.append((c.name, m.key, m.added_lines, m.removed_lines))
         if big:
-            sample = "; ".join(
-                f"{ck}.{mk} (+{a}/-{r})" for ck, mk, a, r in big[:15]
-            )
+            # m.key is already "{class}.{match}"; do not prefix class again
+            # (that produced "<orphan>.<orphan>.#N").
+            sample = "; ".join(f"{mk} (+{a}/-{r})" for _ck, mk, a, r in big[:15])
             findings.append(
                 RiskFinding(
                     severity="high" if len(big) > 5 else "medium",

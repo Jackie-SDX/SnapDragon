@@ -1,0 +1,147 @@
+{
+  "issue": 198,
+  "branch": "oc/session-198",
+  "tool": "swf-abc-diff",
+  "date": "2026-12-06",
+  "inputs": {
+    "vanilla_zip": {
+      "source": "mediafire:6ik4w1t1qsd4ci1",
+      "bytes": 30634560,
+      "sha256": "4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4"
+    },
+    "vanilla_swf": {
+      "path_hint": "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
+      "bytes": 30626200,
+      "sha256": "42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8",
+      "signature": "FWS",
+      "swf_version": 10,
+      "tags": 489,
+      "doabc": 2
+    },
+    "mod_exe": {
+      "source": "mediafire:a8cg0nk4wdtn46l",
+      "bytes": 45050758,
+      "sha256": "583702fd84c6a68c2a24dcf58c7df862321fa59c7ea5b02b1b5da5b1db527f6a"
+    },
+    "mod_swf": {
+      "path_hint": "/tmp/opencode/samples/Iczzy_VS_Heater.swf",
+      "bytes": 39321721,
+      "sha256": "50a9d6abf3c70a7e9c163e57ed4694d7aea0c77076c53ace9feced7f42c46d67",
+      "signature": "FWS",
+      "swf_version": 10,
+      "tags": 489,
+      "doabc": 2
+    }
+  },
+  "runs": {
+    "vanilla_self": {
+      "cmd": [
+        "python3", "-m", "swf_abc_diff", "diff",
+        "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
+        "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
+        "-o", "/tmp/opencode/samples/out_identical",
+        "--formats", "text,json,html"
+      ],
+      "analysis_complete": true,
+      "verdict_status": "complete",
+      "verdict_category": "identical",
+      "is_verified_safe": false,
+      "summary": {
+        "blocks": 2,
+        "methods_changed": 0,
+        "methods_unchanged": 15979,
+        "methods_added": 0,
+        "methods_removed": 0,
+        "classes_changed": 0,
+        "strings_added": 0,
+        "strings_removed": 0,
+        "risks": 1,
+        "tag_changes": 0
+      },
+      "outputs": {
+        "diff.txt": {
+          "sha256": "562eee1ec6b049a707326543e1d18ac77448214f4f13a7c90b8ced884b6a40cb",
+          "bytes": 2729
+        },
+        "diff.json": {
+          "sha256": "158429837e37b13c6bd8b61e934bf16469223fe0113ee6335b648caba84f5936",
+          "bytes": 3948
+        },
+        "diff.html": {
+          "sha256": "c6529b733bd8f2c0c416db358be20d37cc93fecf10747a126f02d3c300c9331d",
+          "bytes": 6620
+        }
+      }
+    },
+    "vanilla_vs_mod": {
+      "cmd": [
+        "python3", "-m", "swf_abc_diff", "diff",
+        "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
+        "/tmp/opencode/samples/Iczzy_VS_Heater.swf",
+        "-o", "/tmp/opencode/samples/out_mod",
+        "--formats", "text,json,html"
+      ],
+      "analysis_complete": true,
+      "verdict_status": "complete",
+      "verdict_category": "suspicious_changes_detected",
+      "is_verified_safe": false,
+      "summary": {
+        "blocks": 2,
+        "methods_changed": 8988,
+        "methods_unchanged": 6991,
+        "methods_added": 0,
+        "methods_removed": 0,
+        "classes_changed": 1168,
+        "strings_added": 3,
+        "strings_removed": 108,
+        "risks": 4,
+        "tag_changes": 5
+      },
+      "risks": [
+        {"severity": "high", "category": "modified_logic", "count_methods": 8858},
+        {"severity": "medium", "category": "suspicious_string", "detail": "Added URL string: 'http://ztage.com/forum'"},
+        {"severity": "medium", "category": "url", "detail": "URL present: http://ztage.com/forum"},
+        {"severity": "low", "category": "tag_change", "detail": "non-ABC tag payload(s) changed (codes: [14, 87])"}
+      ],
+      "outputs": {
+        "diff.txt": {
+          "sha256": "13c4e8c701cdc61f45230c0da72432ded6a6b3a51ba42aa8a58f336ed57666d7",
+          "bytes": 1383462
+        },
+        "diff.json": {
+          "sha256": "db8f10eb5e715106c5a6be747697d1b9ef75bec52f6c16a194d39e2c517d6ae8",
+          "bytes": 31204526
+        },
+        "diff.html": {
+          "sha256": "2b9db6fbefd42e2ad02ea7c52c97febf5fd57afc0ed61ade54141e0b5813f9a1",
+          "bytes": 2640293
+        }
+      },
+      "outputs_committed": false,
+      "outputs_note": "Large artifacts live under /tmp/opencode/samples/out_*; regenerate via validate.py or the cmd above."
+    }
+  },
+  "independent_crosscheck": {
+    "method": "parse_abc + _diff_method_records per class (bypasses summary path)",
+    "changed": 8988,
+    "unchanged": 6991,
+    "added": 0,
+    "removed": 0,
+    "raw_eq_changed_bug": 0,
+    "should_be_unchanged_bug": 0
+  },
+  "tests": {
+    "command": "python3 -m unittest tests.test_swf_abc_diff -v",
+    "passed": 15,
+    "failed": 0
+  },
+  "matcher_fixes": [
+    "summary_counts methods_unchanged uses block counters only",
+    "_sig_for_compare strips anonymous_<digits> for equality",
+    "orphan match_key uses method_index not body_sha",
+    "pass-3 orphan pairing sorted by method_index",
+    "JSON blocks and HTML summary include methods_unchanged",
+    "risk modified_logic examples do not double-prefix class"
+  ],
+  "disclaimer": "Static analysis only. Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe. No suspicious changes is NOT a verified-safe result."
+}
