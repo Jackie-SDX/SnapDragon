@@ -41,7 +41,7 @@ jobs:
         startsWith(github.event.comment.body, '/opencode{')
       )
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
+    timeout-minutes: 300
     permissions:
       contents: write
       issues: write
@@ -53,11 +53,11 @@ jobs:
       UNIVERSAL_TOKEN: ${{ secrets.UNIVERSAL_TOKEN }}
       GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
-      OPENCODE_AGENT_TIMEOUT_MINUTES: "59"
+      OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
       COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || github.repository_owner }}
-      OC_JOB_BUDGET_SECONDS: "21600"
+      OC_JOB_BUDGET_SECONDS: "18000"
       OC_JOB_SAFETY_MARGIN_SECONDS: "1800"
       OC_PROGRESS_INTERVAL_SECONDS: "10"
       OC_MEMORY_RESERVE_PERCENT: "40"
@@ -237,7 +237,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
-          OPENCODE_AGENT_TIMEOUT_MINUTES: "59"
+          OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
         shell: bash
         run: bash .github/scripts/post-oc-continuation.sh
 

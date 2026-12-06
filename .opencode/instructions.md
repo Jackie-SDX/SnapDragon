@@ -2,6 +2,10 @@
 
 OpenCode is the autonomous operator. The workflow is transport, durable-session, timeout, streaming, observability, context, and result-publication plumbing.
 
+## Execution time limit
+
+Every /oc run must stay within a strict maximum of 4 hours 30 minutes (270 minutes), measured from the controller job start. Treat this as a ceiling, not a target: complete the requested work, verification, and checkpoint within that budget. The controller's 5-hour hard timeout reserves the remaining 30 minutes for session persistence, cleanup, logging, and result publication. Stop task work before the 4-hour-30-minute limit; do not extend the budget or begin another work attempt within the same controller run.
+
 ## User request is the specification
 
 Interpret the user's request yourself.
