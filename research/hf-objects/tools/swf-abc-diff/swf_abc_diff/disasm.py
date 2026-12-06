@@ -175,10 +175,14 @@ _CALL_ARGC_OPS = frozenset(
         "constructprop",
         "callstatic",
         "callmethod",
-        "constructsuper",
         "call",
         "construct",
     )
+)
+
+# Ops whose single/only u30 is argc (no multiname in the instruction stream).
+_ARGC_ONLY_OPS = frozenset(
+    ("call", "construct", "constructsuper", "newobject", "newarray", "applytype")
 )
 
 
@@ -204,14 +208,15 @@ def _u30_kind(opname: str, operand_index: int) -> str:
     if opname in _MULTINAME0_OPS:
         # operand 0 = multiname; operand 1 (if any) = argc
         return "multiname" if operand_index == 0 else "argc"
+    if opname in _ARGC_ONLY_OPS:
+        # constructsuper / call / construct / newobject / newarray: only argc
+        return "argc"
     if opname in _CALL_ARGC_OPS:
         if operand_index == 0:
             if opname in ("callstatic",):
                 return "method"
             if opname in ("callmethod",):
                 return "u30_raw"  # disp id, not a pool index
-            if opname in ("call", "construct"):
-                return "u30_raw"  # argc-only form: call argc
             return "multiname"
         return "argc"
     if opname == "pushint":
@@ -226,6 +231,10 @@ def _u30_kind(opname: str, operand_index: int) -> str:
         return "method"
     if opname == "newclass":
         return "class"
+    if opname == "pushfloat" or opname == "pushfloat4":
+        return "u30_raw"  # float pool index; float pool not resolved yet
+    if opname in ("finddef", "getouterscope", "bkptline"):
+        return "u30_raw"
     if opname in (
         "getlocal",
         "setlocal",

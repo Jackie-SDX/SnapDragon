@@ -80,7 +80,7 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
     w(f"  Analysis complete     : {'yes' if result.analysis_complete else 'NO — partial'}")
     w("")
 
-    w.extend(render_verdict_text(result))
+    lines.extend(render_verdict_text(result))
 
     # Tag census delta
     w("SWF TAG CENSUS DELTA (non-zero count changes only)")
@@ -219,16 +219,16 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
 
 def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[str, Any]:
     counts = result.summary_counts()
-    v = result.verdict
+    verd = result.verdict
     data: Dict[str, Any] = {
         "tool": "swf-abc-diff",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "verdict": {
-            "status": v.status,
-            "category": v.category,
-            "label": VERDICT_LABELS.get(v.category, v.category),
-            "summary": v.summary,
-            "limitations": v.limitations,
+            "status": verd.status,
+            "category": verd.category,
+            "label": VERDICT_LABELS.get(verd.category, verd.category),
+            "summary": verd.summary,
+            "limitations": verd.limitations,
             "is_verified_safe": False,
             "disclaimer": VERDICT_DISCLAIMER,
         },
