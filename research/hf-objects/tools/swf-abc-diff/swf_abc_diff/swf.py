@@ -109,7 +109,11 @@ MAX_ZLIB_WINDOW = 1 << 24  # zlib decompressobj max_length chunks
 DECOMPRESS_CHUNK = 1 << 20  # input bytes fed per decompress() call
 LENGTH_SLACK = 1 << 20  # tolerated overshoot past a declared SWF length
 # Candidate-scan limits (applied while searching a container for SWF payloads)
-CANDIDATE_MAX_UNCOMPRESSED = 128 * 1024 * 1024  # per-candidate decompress cap
+# Real HF projector builds embed CWS bodies well above 128 MiB (e.g. 145 MB),
+# so the per-candidate cap must match the global MAX_UNCOMPRESSED bound.
+# Hostile inputs are still constrained by the declared-length check
+# (flen <= MAX_UNCOMPRESSED + 8) and the cheap stage-one probe below.
+CANDIDATE_MAX_UNCOMPRESSED = MAX_UNCOMPRESSED
 CANDIDATE_STAGE_ONE = 1 << 20  # cheap first-stage decompression probe
 MAX_CANDIDATE_POSITIONS = 100_000  # signature positions examined per scan
 
