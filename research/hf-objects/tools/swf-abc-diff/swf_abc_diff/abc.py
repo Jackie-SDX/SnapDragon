@@ -621,6 +621,7 @@ def parse_abc(data: bytes, source_name: str = "") -> AbcFile:
             items.append((k, v))
         metadata.append(MetadataInfo(index=i, name_index=name_i, items=items))
 
+    # AVM2 abcFile: all instance_info entries first, then all class_info entries
     instances: List[InstanceInfo] = []
     classes: List[ClassInfo] = []
     ccount = r.read_u30()
@@ -646,6 +647,7 @@ def parse_abc(data: bytes, source_name: str = "") -> AbcFile:
                 traits=itraits,
             )
         )
+    for _ in range(ccount):
         cinit = r.read_u30()
         ctraits = parse_traits(r)
         classes.append(ClassInfo(cinit=cinit, traits=ctraits))
