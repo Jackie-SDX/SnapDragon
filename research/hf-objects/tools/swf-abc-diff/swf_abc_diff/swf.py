@@ -289,54 +289,15 @@ def _parse_rect(buf: bytes, pos: int) -> Tuple[Tuple[int, int, int, int], int]:
     return (values[0], values[1], values[2], values[3]), pos + total_bytes
 
 
-def _validate_swf_candidate(data: bytes, off: int, sig: bytes) -> Optional[Tuple[float, str]]:
-    """Score a potential SWF at data[off:]. Returns (score, signature) or None.
+def _parse_frame_header(body: bytes) -> Optional[Tuple[float, int, int]]:
+    """Parse RECT + frame header from a decompressed SWF body.
 
-    Validation requires a sane header, successful body extraction, a plausible
-    frame header, and a tag stream that reaches End (or consumes the body).
-    This rejects the many false FWS/CWS hits inside PE projectors.
+    Returns (frame_rate, frame_count, pos_after) or None when malformed.
+    Never raises.
     """
-    if off + 8 > len(data):
-        return None
-    ver = data[off + 3]
-    if not (1 <= ver <= 50):
-        return None
-    (flen,) = struct.unpack_from("<I", data, off + 4)
-    if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
-        return None
-    remaining = len(data) - off
-
-    if sig == b"FWS":
-        # Uncompressed: declared length should fit in the remaining file
-        # (allow a small projector trailer of up to 64 bytes).
-        if flen > remaining or remaining - flen > 65536:
-            return None
-        body = data[off + 8 : off + flen]
-    elif sig == b"CWS":
-        try:
-            body = _safe_zlib_decompress(data[off + 8 :])
-        except SwfError:
-            return None
-        # CWS file_length is the *uncompressed* total size
-        if abs(len(body) - (flen - 8)) > 16:
-            # Some producers pad; require at least most of declared size
-            if len(body) < (flen - 8) * 0.99 or len(body) > (flen - 8) + 4096:
-                return None
-        body = body[: flen - 8] if flen - 8 <= len(body) else body
-    elif sig == b"ZWS":
-        try:
-            body = _safe_zws_decompress(data, off, flen)
-        except SwfError:
-            return None
-        body = body[: flen - 8] if flen - 8 <= len(body) else body
-    else:
-        return None
-
-    if len(body) < 8:
-        return None
-
-    # Parse RECT + frame header
     try:
+        if len(body) < 6:
+            return None
         nbits = body[0] >> 3
         if nbits > 31:
             return None
@@ -349,22 +310,29 @@ def _validate_swf_candidate(data: bytes, off: int, sig: bytes) -> Optional[Tuple
         fr_raw = struct.unpack_from("<H", body, pos)[0]
         frame_rate = fr_raw / 256.0
         frame_count = struct.unpack_from("<H", body, pos + 2)[0]
-        if not (0.0 < frame_rate <= 120.0) or frame_count == 0 or frame_count > 1_000_000:
+        if not (0.0 < frame_rate <= 1000.0) or frame_count > 1_000_000:
             return None
-        pos += 4
+        return frame_rate, frame_count, pos + 4
     except struct.error:
         return None
 
-    # Tag walk
+
+def _walk_tags(body: bytes, pos: int) -> Tuple[int, int, bool, bool]:
+    """Walk the tag stream starting at pos.
+
+    Returns (tag_count, doabc_count, end_reached, truncated). Never raises.
+    """
     tags = 0
     doabc = 0
     end = False
+    truncated = False
     while pos + 2 <= len(body):
         rec = struct.unpack_from("<H", body, pos)[0]
         tag_code = rec >> 6
         short_len = rec & 0x3F
         if short_len == 0x3F:
             if pos + 6 > len(body):
+                truncated = True
                 break
             data_len = struct.unpack_from("<I", body, pos + 2)[0]
             hdr_len = 6
@@ -372,6 +340,7 @@ def _validate_swf_candidate(data: bytes, off: int, sig: bytes) -> Optional[Tuple
             data_len = short_len
             hdr_len = 2
         if pos + hdr_len + data_len > len(body):
+            truncated = True
             break
         tags += 1
         if tag_code in (TAG_DO_ABC, TAG_DO_ABC_LEGACY):
@@ -380,11 +349,187 @@ def _validate_swf_candidate(data: bytes, off: int, sig: bytes) -> Optional[Tuple
         if tag_code == TAG_END:
             end = True
             break
+    return tags, doabc, end, truncated
 
-    if tags == 0:
+
+class _DecompressLimit(SwfError):
+    """Raised when decompression would exceed the configured output cap.
+
+    Distinguishes "this stream produces more output than allowed" from a
+    genuinely malformed stream, so candidate scanning can fall back cleanly.
+    """
+
+
+def _zlib_stream(
+    raw: bytes, *, max_output: int = MAX_UNCOMPRESSED, allow_truncated: bool = False
+) -> Tuple[bytes, int, bool]:
+    """Streaming zlib decompression with correct input-position tracking.
+
+    Returns ``(output, input_consumed, end_of_stream_reached)``.
+
+    Correctness rules (the previous implementation violated several):
+
+    * ``decompressobj.unconsumed_tail`` is always a suffix of the byte string
+      passed to *that* ``decompress()`` call — input the decoder could not
+      consume because ``max_length`` was reached.  The cursor therefore
+      advances by ``len(fed) - len(unconsumed_tail)``.  Measuring the tail
+      against the whole remaining buffer (as the old code did) recomputes the
+      position from the wrong base and silently skips input, which surfaces as
+      spurious "invalid block type" errors on legitimate files.
+    * ``unused_data`` is input *after* the zlib stream ended; it must never be
+      fed back into the same stream.
+    * Every malformed-input failure surfaces as :class:`SwfError` — raw
+      ``zlib.error`` never escapes, so an invalid candidate cannot crash a
+      candidate scan.
+    * Output is hard-capped by ``max_output`` so a hostile stream cannot
+      decompress without bound.
+    """
+    if not raw:
+        raise SwfError("empty compressed stream")
+    if max_output <= 0:
+        raise SwfError("decompression limit must be positive")
+    d = zlib.decompressobj()
+    out = bytearray()
+    pos = 0
+    total = len(raw)
+    try:
+        while pos < total and not d.eof:
+            take = min(DECOMPRESS_CHUNK, total - pos)
+            budget = max_output - len(out)
+            if budget <= 0:
+                raise _DecompressLimit(
+                    f"uncompressed output exceeds limit ({max_output} bytes)"
+                )
+            fed = raw[pos : pos + take]
+            piece = d.decompress(fed, min(budget, MAX_ZLIB_WINDOW))
+            if piece:
+                out += piece
+            consumed = take - len(d.unconsumed_tail)
+            if consumed <= 0:
+                # No input consumed and no stream end: would spin forever.
+                raise SwfError("zlib decompression made no progress")
+            pos += consumed
+    except _DecompressLimit:
+        raise
+    except zlib.error as e:
+        raise SwfError(f"invalid zlib stream: {e}") from e
+    if len(out) > max_output:
+        raise _DecompressLimit(
+            f"uncompressed output exceeds limit ({max_output} bytes)"
+        )
+    if not d.eof and not allow_truncated:
+        raise SwfError("truncated zlib stream (no end-of-stream marker)")
+    return bytes(out), pos, d.eof
+
+
+def _safe_zlib_decompress(
+    raw: bytes, *, max_output: int = MAX_UNCOMPRESSED, allow_truncated: bool = False
+) -> bytes:
+    """Decompress a CWS body under a hard size cap; raise SwfError on any defect."""
+    out, _consumed, _eof = _zlib_stream(
+        raw, max_output=max_output, allow_truncated=allow_truncated
+    )
+    return out
+
+
+def _candidate_decompress_limit(flen: int) -> int:
+    """Output cap when decompressing a *candidate* CWS body inside a container.
+
+    Respects the declared SWF length (+ slack) but is additionally capped so a
+    hostile header claiming a huge length cannot force unbounded work while
+    scanning for candidates.
+    """
+    declared = max(flen - 8, 0) + LENGTH_SLACK
+    return min(MAX_UNCOMPRESSED, CANDIDATE_MAX_UNCOMPRESSED, declared)
+
+
+def _validate_swf_candidate(
+    data: bytes, off: int, sig: bytes, *, strict: bool = True
+) -> Optional[Tuple[float, str]]:
+    """Score a potential SWF at ``data[off:]``. Returns ``(score, signature)`` or None.
+
+    Never raises: malformed / decoy candidates fail validation so the caller can
+    keep scanning and still find a genuine SWF that occurs later in the file.
+
+    Validation requires a sane header, a successfully extracted body (under
+    declared-length limits), a plausible frame header, and a tag stream with at
+    least one tag.  ``strict=True`` additionally enforces container length
+    agreement (projector trailer tolerance for FWS, size tolerance for CWS) and
+    tolerates a stream that simply runs out of data; the relaxed tier requires a
+    structurally closed tag stream instead.
+    """
+    try:
+        return _validate_swf_candidate_inner(data, off, sig, strict=strict)
+    except Exception:  # noqa: BLE001 — a candidate scan must never crash
         return None
 
-    # Score: prefer End-reached SWFs with DoABC, larger bodies, exact length fit
+
+def _validate_swf_candidate_inner(
+    data: bytes, off: int, sig: bytes, *, strict: bool
+) -> Optional[Tuple[float, str]]:
+    if off + 8 > len(data):
+        return None
+    ver = data[off + 3]
+    if not (1 <= ver <= 50):
+        return None
+    (flen,) = struct.unpack_from("<I", data, off + 4)
+    if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
+        return None
+    remaining = len(data) - off
+    stream_consumed = 0
+
+    if sig == b"FWS":
+        if flen > remaining:
+            return None
+        if strict and remaining - flen > 65536:
+            # Real projector layouts end at (or near) the declared size.
+            return None
+        body = data[off + 8 : off + flen]
+    elif sig == b"CWS":
+        limit = _candidate_decompress_limit(flen)
+        # Stage 1: cheap probe bounded to CANDIDATE_STAGE_ONE bytes. Genuine
+        # garbage dies here immediately (bad block type / truncated stream)
+        # instead of attempting a full decompression per signature hit.
+        try:
+            body, stream_consumed, _eof = _zlib_stream(
+                data[off + 8 :],
+                max_output=min(limit, CANDIDATE_STAGE_ONE),
+                allow_truncated=False,
+            )
+        except _DecompressLimit:
+            body, stream_consumed, _eof = _zlib_stream(
+                data[off + 8 :], max_output=limit, allow_truncated=False
+            )
+        except SwfError:
+            return None
+        if flen - 8 <= len(body):
+            body = body[: flen - 8]
+        elif strict:
+            return None
+    elif sig == b"ZWS":
+        body = _safe_zws_decompress(data, off, flen)
+        body = body[: flen - 8] if flen - 8 <= len(body) else body
+    else:
+        return None
+
+    if len(body) < 8:
+        return None
+
+    hdr = _parse_frame_header(body)
+    if hdr is None:
+        return None
+    _frame_rate, _frame_count, pos = hdr
+
+    tags, doabc, end, truncated = _walk_tags(body, pos)
+    if tags == 0:
+        return None
+    if strict:
+        if truncated and not end:
+            return None
+    else:
+        if truncated or not end:
+            return None
+
     score = 0.0
     if end:
         score += 100.0
@@ -393,65 +538,15 @@ def _validate_swf_candidate(data: bytes, off: int, sig: bytes) -> Optional[Tuple
     score += min(len(body), 40_000_000) / 1_000_000.0
     if sig == b"FWS" and remaining - flen <= 16:
         score += 40.0  # exact fit → almost certainly the real payload
-    if sig == b"CWS" and off + 8 + _zlib_stream_size(data, off + 8) >= len(data) - 16:
+    if sig == b"CWS" and off + 8 + stream_consumed >= len(data) - 16:
         score += 40.0  # compressed stream ends at EOF (projector layout)
+    if sig == b"ZWS" and remaining - flen <= 16:
+        score += 40.0
     if not end and doabc == 0 and tags < 3:
         score -= 50.0
+    if not strict:
+        score -= 25.0  # relaxed matches rank below strict ones
     return score, sig.decode("ascii")
-
-
-def _zlib_stream_size(data: bytes, start: int) -> int:
-    """Bytes consumed by a zlib stream starting at start (best effort)."""
-    import zlib as _zlib
-
-    try:
-        d = _zlib.decompressobj()
-        d.decompress(data[start:], MAX_UNCOMPRESSED)
-        # unconsumed_tail is what wasn't needed; unused_data is after stream
-        consumed = len(data) - start - len(d.unused_data)
-        return max(0, consumed)
-    except Exception:
-        return 0
-
-
-def _safe_zlib_decompress(raw: bytes) -> bytes:
-    """Decompress CWS body with a hard size cap; raise SwfError on overflow."""
-    import zlib as _zlib
-
-    if len(raw) == 0:
-        raise SwfError("empty CWS body")
-    d = _zlib.decompressobj()
-    # Decompress in capped chunks
-    out = bytearray()
-    chunk = 1 << 20
-    view = memoryview(raw)
-    pos = 0
-    while pos < len(view) and not d.eof:
-        take = min(chunk, len(view) - pos)
-        piece = d.decompress(view[pos : pos + take], max_length=min(MAX_UNCOMPRESSED, chunk + 64))
-        out += piece
-        pos += take - len(d.unconsumed_tail) if d.unconsumed_tail else take
-        if d.unconsumed_tail:
-            # max_length hit — keep feeding
-            pos = len(view) - len(d.unconsumed_tail)
-        if len(out) > MAX_UNCOMPRESSED:
-            raise SwfError(f"CWS uncompressed exceeds cap ({MAX_UNCOMPRESSED} bytes)")
-        if not d.unconsumed_tail and d.eof:
-            break
-        if d.unconsumed_tail is None and not d.eof and pos >= len(view):
-            break
-        # progress guard
-        if take == 0:
-            break
-    if not out and not d.eof:
-        # fallback full decompress for small inputs
-        try:
-            out = bytearray(_zlib.decompress(raw))
-        except _zlib.error as e:
-            raise SwfError(f"CWS zlib error: {e}") from e
-    if len(out) > MAX_UNCOMPRESSED:
-        raise SwfError(f"CWS uncompressed exceeds cap ({MAX_UNCOMPRESSED} bytes)")
-    return bytes(out)
 
 
 def _safe_zws_decompress(raw: bytes, offset: int, flen: int) -> bytes:
@@ -481,12 +576,25 @@ def _safe_zws_decompress(raw: bytes, offset: int, flen: int) -> bytes:
 
 
 def _find_swf_in_bytes(data: bytes) -> Tuple[int, str]:
-    """Locate the most plausible FWS/CWS/ZWS payload. Returns (offset, signature).
+    """Locate the most plausible FWS/CWS/ZWS payload. Returns ``(offset, signature)``.
 
-    Validates candidates (header, frame fields, tag stream) instead of taking
-    the first signature match — PE projectors contain many false hits.
+    Every candidate is *validated* (header, declared length, frame header, tag
+    stream) instead of taking the first signature match — PE projectors contain
+    many false FWS/CWS hits, and a decoy or malformed candidate must neither
+    crash the scan nor hide a genuine SWF that occurs later in the file.
+
+    Two tiers:
+      1. strict validation (container length agreement enforced);
+      2. relaxed validation (length agreement waived, structurally closed tag
+         stream required) — used only when no strict candidate exists.
+
+    The number of signature positions examined is capped so a hostile file
+    full of signature look-alikes cannot make the scan unbounded.
     """
-    candidates: List[Tuple[float, int, str]] = []
+    strict_hits: List[Tuple[float, int, str]] = []
+    relaxed_hits: List[Tuple[float, int, str]] = []
+    positions = 0
+    budget_exhausted = False
     for sig in (b"FWS", b"CWS", b"ZWS"):
         start = 0
         while True:
@@ -494,23 +602,86 @@ def _find_swf_in_bytes(data: bytes) -> Tuple[int, str]:
             if off < 0:
                 break
             start = off + 1
-            result = _validate_swf_candidate(data, off, sig)
+            positions += 1
+            if positions > MAX_CANDIDATE_POSITIONS:
+                budget_exhausted = True
+                break
+            result = _validate_swf_candidate(data, off, sig, strict=True)
             if result is not None:
-                score, sig_str = result
-                candidates.append((score, off, sig_str))
-    if candidates:
-        candidates.sort(key=lambda x: (-x[0], x[1]))
-        _, off, sig_str = candidates[0]
-        return off, sig_str
+                strict_hits.append((result[0], off, result[1]))
+                continue
+            if not relaxed_hits:
+                result = _validate_swf_candidate(data, off, sig, strict=False)
+                if result is not None:
+                    relaxed_hits.append((result[0], off, result[1]))
+        if budget_exhausted:
+            break
 
-    # Fallback: legacy first-hit search with version sanity (may be wrong)
-    for sig in (b"FWS", b"CWS", b"ZWS"):
-        off = data.find(sig)
-        if off >= 0 and off + 8 <= len(data):
-            ver = data[off + 3]
-            if 1 <= ver <= 50:
-                return off, sig.decode("ascii")
+    hits = strict_hits or relaxed_hits
+    if hits:
+        hits.sort(key=lambda x: (-x[0], x[1]))
+        _, off, sig_str = hits[0]
+        return off, sig_str
+    if budget_exhausted:
+        raise SwfError(
+            "SWF candidate scan aborted: examined more than "
+            f"{MAX_CANDIDATE_POSITIONS} signature positions without finding a "
+            "valid SWF"
+        )
     raise SwfError("no plausible SWF signature found (FWS/CWS/ZWS)")
+
+
+def validate_swf_payload(payload: bytes) -> Tuple[str, int, bool]:
+    """Structurally validate a complete SWF payload.
+
+    Returns ``(signature, declared_length, end_tag_reached)`` and raises
+    :class:`SwfError` when the signature, declared length, frame header, or tag
+    stream is structurally invalid.
+    """
+    if len(payload) < 8:
+        raise SwfError(f"SWF payload too small ({len(payload)} bytes)")
+    sig = payload[:3]
+    if sig not in (b"FWS", b"CWS", b"ZWS"):
+        raise SwfError(f"not a SWF payload: {sig!r}")
+    ver = payload[3]
+    if not (1 <= ver <= 50):
+        raise SwfError(f"implausible SWF version {ver}")
+    (flen,) = struct.unpack_from("<I", payload, 4)
+    if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
+        raise SwfError(f"implausible declared length {flen}")
+
+    if sig == b"FWS":
+        if len(payload) < flen:
+            raise SwfError(f"truncated FWS: declared {flen}, have {len(payload)}")
+        body = payload[8:flen]
+    elif sig == b"CWS":
+        body = _safe_zlib_decompress(
+            payload[8:],
+            max_output=min(MAX_UNCOMPRESSED, flen - 8 + LENGTH_SLACK),
+        )
+        if len(body) < flen - 8:
+            raise SwfError(
+                f"truncated CWS body: declared {flen - 8}, decompressed {len(body)}"
+            )
+        body = body[: flen - 8]
+    else:  # ZWS
+        body = _safe_zws_decompress(payload, 0, flen)
+        if len(body) < flen - 8:
+            raise SwfError(
+                f"truncated ZWS body: declared {flen - 8}, decompressed {len(body)}"
+            )
+        body = body[: flen - 8]
+
+    hdr = _parse_frame_header(body)
+    if hdr is None:
+        raise SwfError("malformed SWF frame header (RECT/frame rate/frame count)")
+    _rate, _count, pos = hdr
+    tags, _doabc, end, truncated = _walk_tags(body, pos)
+    if tags == 0:
+        raise SwfError("no tags in SWF body")
+    if truncated and not end:
+        raise SwfError("SWF tag stream is truncated (missing End tag)")
+    return sig.decode("ascii"), flen, end
 
 
 def load_swf(path: str | Path) -> SwfFile:
