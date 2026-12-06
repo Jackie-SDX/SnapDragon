@@ -27,7 +27,11 @@ from .swf import DoAbcBlock, SwfFile, load_swf
 @dataclass
 class MethodDiff:
     key: str  # class.method or script method key
-    status: str  # added | removed | changed | unchanged
+    # added | removed | changed | unchanged | ambiguous
+    # "ambiguous" = a genuinely unreferenced method for which no reliable
+    # cross-file correspondence could be established. It is NEVER counted as
+    # a confirmed change; it is reported so the gap is visible.
+    status: str
     before_sig: str = ""
     after_sig: str = ""
     before_body: List[str] = field(default_factory=list)
@@ -38,6 +42,7 @@ class MethodDiff:
     before_disasm_complete: bool = True
     after_disasm_complete: bool = True
     disasm_error: str = ""
+    note: str = ""  # e.g. why a correspondence is ambiguous
 
     @property
     def is_interesting(self) -> bool:
@@ -47,7 +52,10 @@ class MethodDiff:
 @dataclass
 class ClassDiff:
     name: str
-    status: str  # added | removed | changed | unchanged
+    # added | removed | changed | unchanged | ambiguous
+    # "ambiguous" = the class has only unresolved (ambiguous) method
+    # correspondences — no confirmed add/remove/change.
+    status: str
     before_methods: Dict[str, str] = field(default_factory=dict)
     after_methods: Dict[str, str] = field(default_factory=dict)
     method_diffs: List[MethodDiff] = field(default_factory=list)
@@ -88,6 +96,7 @@ class AbcBlockDiff:
     methods_removed: int = 0
     methods_changed: int = 0
     methods_unchanged: int = 0
+    methods_ambiguous: int = 0  # unresolved orphan correspondences
     before_complete: bool = True
     after_complete: bool = True
     notes: List[str] = field(default_factory=list)
@@ -170,6 +179,9 @@ class DiffResult:
             "methods_added": sum(1 for m in md if m.status == "added"),
             "methods_removed": sum(1 for m in md if m.status == "removed"),
             "methods_changed": sum(1 for m in md if m.status == "changed"),
+            # Unresolved orphan correspondences — reported separately so they
+            # are never mistaken for confirmed changes.
+            "methods_ambiguous": sum(1 for m in md if m.status == "ambiguous"),
             # Block counters always include unchanged methods even when
             # include_unchanged=False drops them from class.method_diffs.
             # Do NOT also sum md unchanged — that double-counts when
@@ -242,6 +254,18 @@ def _normalize_body_lines(lines: Sequence[str]) -> List[str]:
         body = re.sub(r"\blabel_[0-9a-f]+\b", "label_", body)
         out.append(body)
     return out
+
+
+def _normalized_body_sha(lines: Sequence[str]) -> str:
+    """Hash of the canonical body form (offset/label shifts ignored).
+
+    Used to pair genuinely unreferenced orphan bodies across files: two
+    unreferenced methods with identical canonical logic are the same method
+    even when constant-pool width differences moved every byte offset.
+    """
+    return hashlib.sha256(
+        "\n".join(_normalize_body_lines(lines)).encode("utf-8")
+    ).hexdigest()
 
 
 def _scan_newfunction_targets(code: bytes) -> List[int]:
@@ -500,21 +524,43 @@ def _diff_method_records(
     class_name: str,
     context_lines: int = 3,
 ) -> List[MethodDiff]:
-    """Match method records across versions without dropping overloads."""
+    """Match method records across versions without dropping overloads.
+
+    Two pipelines:
+
+    * **Named methods** (class/script traits, initializers, nested functions
+      with a parent-anchored name, or orphans that still carry a string-pool
+      name) have real identity. They are matched by exact match key, then by
+      identical body, then by (name, arity). Ordinal position is only a
+      tie-break *within* the same name — never a cross-file identity.
+
+    * **Genuinely unreferenced anonymous orphans** (no name, no trait, no
+      newfunction owner) have no cross-file identity. They are paired only
+      when their *normalized* bodies are identical. Leftovers become
+      added/removed when one side is exhausted, or ``ambiguous`` when both
+      sides have unmatched bodies — they are never force-paired by method
+      index or ordinal position.
+    """
     diffs: List[MethodDiff] = []
 
-    # Index by match_key (unique within each side)
-    b_by_key = {r.match_key: r for r in before}
-    a_by_key = {r.match_key: r for r in after}
+    named_b = [r for r in before if r.base_name]
+    named_a = [r for r in after if r.base_name]
+    anon_b = [r for r in before if not r.base_name]
+    anon_a = [r for r in after if not r.base_name]
 
-    # Also index unmatched by (name, arity) for recovery when occurrence
-    # numbering shifts (recompile reordered overloads).
+    # ------------------------------------------------------------------
+    # Named pipeline
+    # ------------------------------------------------------------------
+    b_by_key = {r.match_key: r for r in named_b}
+    a_by_key = {r.match_key: r for r in named_a}
+
     def _group_by_na(recs: List[MethodRecord]) -> Dict[Tuple[str, int], List[MethodRecord]]:
         g: Dict[Tuple[str, int], List[MethodRecord]] = {}
         for r in recs:
-            # Empty name (anonymous/orphan) groups by arity only so pass-3
-            # can still pair methods whose body hashes diverged.
-            name = r.base_name if r.base_name else ""
+            # Nested functions: identity is anchored to the matched parent;
+            # the "<nested fn k>" rank may shift when the parent's subtree is
+            # reordered, so group by parent + arity, not by rank.
+            name = re.sub(r"::<nested fn \d+>$", "::<nested fn>", r.base_name)
             g.setdefault((name, r.param_count), []).append(r)
         return g
 
@@ -528,36 +574,35 @@ def _diff_method_records(
         matched_a.add(key)
         diffs.append(_compare_records(rb, ra, class_name, context_lines))
 
-    # Pass 2: recover by (name, arity) + body hash among leftovers
-    leftover_b = [r for r in before if r.match_key not in matched_b]
-    leftover_a = [r for r in after if r.match_key not in matched_a]
+    # Pass 2: recover by body hash among leftovers
+    leftover_b = [r for r in named_b if r.match_key not in matched_b]
+    leftover_a = [r for r in named_a if r.match_key not in matched_a]
 
-    # identical bodies first
     a_by_sha: Dict[str, List[MethodRecord]] = {}
     for r in leftover_a:
         a_by_sha.setdefault(r.body_sha, []).append(r)
     still_b: List[MethodRecord] = []
     for rb in leftover_b:
         candidates = a_by_sha.get(rb.body_sha)
-        if candidates:
-            ra = candidates.pop(0)
+        hit = None
+        for c in candidates or []:
+            if c.match_key not in matched_a:
+                hit = c
+                break
+        if hit is not None:
             matched_b.add(rb.match_key)
-            matched_a.add(ra.match_key)
-            diffs.append(_compare_records(rb, ra, class_name, context_lines))
+            matched_a.add(hit.match_key)
+            diffs.append(_compare_records(rb, hit, class_name, context_lines))
         else:
             still_b.append(rb)
-    still_a: List[MethodRecord] = []
-    for r in leftover_a:
-        if r.match_key not in matched_a:
-            still_a.append(r)
+    still_a = [r for r in leftover_a if r.match_key not in matched_a]
 
-    # Pass 3: match remaining by (name, arity) in stable order → changed/added/removed
+    # Pass 3: match remaining named methods by (name, arity) — identity is
+    # the name itself; method_index order is only a tie-break inside the
+    # same (name, arity) group.
     gb = _group_by_na(still_b)
     ga = _group_by_na(still_a)
     for na in sorted(set(gb) | set(ga)):
-        # Pair by method_info index (stable within a layout), not body hash:
-        # body-hash order flips when a mod rewrites bodies and then reports
-        # false added+removed pairs instead of one changed method.
         blist = sorted(gb.get(na, []), key=lambda r: r.method_index)
         alist = sorted(ga.get(na, []), key=lambda r: r.method_index)
         n = min(len(blist), len(alist))
@@ -568,6 +613,97 @@ def _diff_method_records(
         for ra in alist[n:]:
             diffs.append(_as_added(ra, class_name))
 
+    # ------------------------------------------------------------------
+    # Anonymous orphan pipeline (genuinely unreferenced bodies only)
+    # ------------------------------------------------------------------
+    diffs.extend(_diff_anonymous_orphans(anon_b, anon_a, class_name, context_lines))
+
+    return diffs
+
+
+def _diff_anonymous_orphans(
+    before: List[MethodRecord],
+    after: List[MethodRecord],
+    class_name: str,
+    context_lines: int,
+) -> List[MethodDiff]:
+    """Pair genuinely unreferenced anonymous methods without ordinal guessing.
+
+    Identity evidence available for these bodies:
+
+    1. identical *normalized* body (offset/label shifts from constant-pool
+       width differences do not break the pairing);
+    2. nothing else — no name, no trait, no newfunction owner, and local
+       method indices are file-local, never a cross-file identity.
+
+    So: pair (1); report one-sided leftovers as added/removed; if *both*
+    sides still have unmatched bodies, report every leftover as
+    ``ambiguous`` instead of forcing index/ordinal pairs.
+    """
+    diffs: List[MethodDiff] = []
+    if not before and not after:
+        return diffs
+
+    a_by_norm: Dict[str, List[MethodRecord]] = {}
+    for r in after:
+        a_by_norm.setdefault(_normalized_body_sha(r.lines), []).append(r)
+
+    matched_a: Set[str] = set()
+    still_b: List[MethodRecord] = []
+    for rb in before:
+        hit = None
+        for c in a_by_norm.get(_normalized_body_sha(rb.lines), []):
+            if c.match_key not in matched_a:
+                hit = c
+                break
+        if hit is not None:
+            matched_a.add(hit.match_key)
+            diffs.append(_compare_records(rb, hit, class_name, context_lines))
+        else:
+            still_b.append(rb)
+    still_a = [r for r in after if r.match_key not in matched_a]
+
+    if not still_b or not still_a:
+        # One side exhausted: the rest are unambiguous adds / removes.
+        for rb in sorted(still_b, key=lambda r: r.method_index):
+            diffs.append(_as_removed(rb, class_name))
+        for ra in sorted(still_a, key=lambda r: r.method_index):
+            diffs.append(_as_added(ra, class_name))
+        return diffs
+
+    # Both sides have unmatched unreferenced bodies: no reliable identity
+    # exists, so report the ambiguity explicitly rather than pairing by
+    # method index or ordinal position.
+    note = (
+        f"correspondence ambiguous: {len(still_b)} baseline vs "
+        f"{len(still_a)} candidate unreferenced method(s) with no reliable "
+        f"identity (no name/trait/owner; bodies differ) — not paired, "
+        f"not counted as confirmed changes"
+    )
+    for rb in sorted(still_b, key=lambda r: r.method_index):
+        diffs.append(
+            MethodDiff(
+                key=_method_key(class_name, rb.match_key, rb.method_index),
+                status="ambiguous",
+                before_sig=rb.sig,
+                before_body=rb.lines,
+                before_disasm_complete=rb.complete,
+                disasm_error=rb.disasm_error,
+                note=note,
+            )
+        )
+    for ra in sorted(still_a, key=lambda r: r.method_index):
+        diffs.append(
+            MethodDiff(
+                key=_method_key(class_name, ra.match_key, ra.method_index),
+                status="ambiguous",
+                after_sig=ra.sig,
+                after_body=ra.lines,
+                after_disasm_complete=ra.complete,
+                disasm_error=ra.disasm_error,
+                note=note,
+            )
+        )
     return diffs
 
 
