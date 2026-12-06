@@ -253,7 +253,12 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
         return 2
 
     dest = Path(out) if out else Path(path).with_suffix(".extracted.swf")
-    dest.write_bytes(payload)
+    try:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(payload)
+    except OSError as e:
+        print(f"error: cannot write {dest}: {e}", file=sys.stderr)
+        return 2
     suffix = "" if v_end else ", warning: no End tag"
     print(
         f"wrote {dest} ({len(payload)} bytes, signature={v_sig} "

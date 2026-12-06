@@ -382,6 +382,105 @@ class TestDiff(TempDirMixin, unittest.TestCase):
         self.assertEqual([d.status for d in diffs], ["changed"])
 
 
+def _build_nested_abc(child_code: bytes) -> bytes:
+    """ABC with class Hero{tick} whose body does newfunction <child>.
+
+    Methods: m0 iinit/cinit, m1 tick (trait), m2 nested child,
+    m3 genuinely unreferenced orphan.
+    """
+    parts = bytearray()
+    parts += struct.pack("<HH", 0, 46)
+    parts += _u30(0) + _u30(0) + _u30(0)  # int/uint/double
+    parts += _u30(3)  # strings: "", "Hero", "tick"
+    parts += _u30(4) + b"Hero"
+    parts += _u30(4) + b"tick"
+    parts += _u30(2)  # namespaces: None + Namespace(0x08, "")
+    parts += bytes([0x08]) + _u30(0)
+    parts += _u30(1)  # ns_sets: empty
+    parts += _u30(3)  # multinames: None + qname(Hero) + qname(tick)
+    parts += bytes([0x07]) + _u30(1) + _u30(1)
+    parts += bytes([0x07]) + _u30(1) + _u30(2)
+    parts += _u30(4)  # 4 methods
+    for _ in range(4):
+        parts += _u30(0) + _u30(0) + _u30(0) + bytes([0])
+    parts += _u30(0)  # metadata
+    parts += _u30(1)  # one class
+    # instance: name=Hero, super=*, flags=0, iinit=m0, one TRAIT_METHOD tick->m1
+    parts += _u30(1) + _u30(0) + bytes([0x00])
+    parts += _u30(0)  # interfaces
+    parts += _u30(0)  # iinit
+    parts += _u30(1)  # trait count
+    parts += _u30(2) + bytes([0x01]) + _u30(0) + _u30(1)
+    parts += _u30(0) + _u30(0)  # class_info: cinit=m0, no traits
+    parts += _u30(0)  # scripts
+
+    def body(idx: int, code: bytes) -> bytes:
+        b = bytearray()
+        b += _u30(idx)
+        b += _u30(1) + _u30(1) + _u30(0) + _u30(1)
+        b += _u30(len(code)) + code
+        b += _u30(0) + _u30(0)
+        return bytes(b)
+
+    parts += _u30(4)
+    parts += body(0, bytes([0x47]))  # returnvoid
+    parts += body(1, bytes([0x40, 0x02, 0x48]))  # newfunction 2; returnvalue
+    parts += body(2, child_code)
+    parts += body(3, bytes([0x24, 0x2B, 0x48]))  # pushbyte 43; returnvalue
+    return bytes(parts)
+
+
+class TestNestedFunctionMatching(unittest.TestCase):
+    """Regression: newfunction-reachable methods must not be treated as
+    unreferenced <orphan> bodies paired by cross-file method index."""
+
+    def test_scan_newfunction_targets(self):
+        from swf_abc_diff.diff import _scan_newfunction_targets
+
+        self.assertEqual(_scan_newfunction_targets(bytes([0x40, 0x03, 0x47])), [3])
+        # lookupswitch (case_count=0) before newfunction 5 — operand skip must
+        # land on the real instruction boundary.
+        sw = bytes([0x1B, 0, 0, 0, 0, 0, 0, 0]) + bytes([0x40, 0x05, 0x47])
+        self.assertEqual(_scan_newfunction_targets(sw), [5])
+        # truncated newfunction operand: best-effort, no crash, no bogus target
+        self.assertEqual(_scan_newfunction_targets(bytes([0x40])), [])
+        # unknown opcode stops the scan
+        self.assertEqual(_scan_newfunction_targets(bytes([0xFF, 0x40, 0x01])), [])
+
+    def test_nested_attributed_to_owner_class(self):
+        from swf_abc_diff.diff import _extract_class_methods
+        from swf_abc_diff.abc import parse_abc
+
+        abc = parse_abc(_build_nested_abc(bytes([0x24, 0x2A, 0x48])))
+        cls = _extract_class_methods(abc)
+        self.assertIn("Hero", cls)
+        keys = {r.match_key for r in cls["Hero"]}
+        self.assertIn("tick/0", keys)
+        self.assertIn("tick::<nested fn 0>/0", keys)
+        # only the genuinely unreferenced body stays orphaned
+        orphan_keys = {r.match_key for r in cls.get("<orphan>", [])}
+        self.assertEqual(orphan_keys, {"#3/0"})
+        nested = next(r for r in cls["Hero"] if "nested" in r.match_key)
+        self.assertTrue(nested.base_name.startswith("tick::"))
+
+    def test_nested_body_change_pairs_as_changed(self):
+        from swf_abc_diff.abc import parse_abc
+        from swf_abc_diff.diff import _diff_method_records, _extract_class_methods
+
+        b = parse_abc(_build_nested_abc(bytes([0x24, 0x2A, 0x48])))
+        a = parse_abc(_build_nested_abc(bytes([0x24, 0x2B, 0x48])))
+        diffs = _diff_method_records(
+            _extract_class_methods(b)["Hero"],
+            _extract_class_methods(a)["Hero"],
+            "Hero",
+        )
+        by_key = {d.key: d.status for d in diffs}
+        # nested identity comes from the matched parent, so a rewritten child
+        # body is ONE change — not a phantom add+remove pair.
+        self.assertEqual(by_key.get("Hero.tick::<nested fn 0>/0"), "changed")
+        self.assertEqual(by_key.get("Hero.tick/0"), "unchanged")
+
+
 class TestCli(TempDirMixin, unittest.TestCase):
     def test_info_and_diff_cli(self):
         from swf_abc_diff.__main__ import main

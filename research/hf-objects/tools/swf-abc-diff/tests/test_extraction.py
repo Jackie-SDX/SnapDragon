@@ -218,7 +218,11 @@ class TestCandidateScan(unittest.TestCase):
 
 class TestValidatePayload(unittest.TestCase):
     def test_valid_fws_and_cws(self):
-        body = _swf_body(_tag(82, struct.pack("<I", 0) + b"\x00" + _build_minimal_abc()))
+        # Valid SWFs must terminate with an End tag (0) per spec.
+        body = _swf_body(
+            _tag(82, struct.pack("<I", 0) + b"\x00" + _build_minimal_abc())
+            + _tag(0, b"")
+        )
         for payload in (_make_fws(body), _make_cws(body)):
             sig, flen, end = validate_swf_payload(payload)
             self.assertIn(sig, ("FWS", "CWS"))
