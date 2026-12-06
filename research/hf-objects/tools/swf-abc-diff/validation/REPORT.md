@@ -128,6 +128,11 @@ Ambiguity sources (mod run): two orphan populations with no reliable corresponde
 - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
 - 2,260 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
 
+### Run-level limitations
+
+- A **second** real mod was attempted for extra coverage but not obtained in this run: hf-empire.com serves a bot challenge to plain HTTP clients, and the MediaFire folder (`BEBD'S MOD`) exposes its file list only through a JS session API. The pinned vanilla-vs-Iczzy pair plus synthetic added/removed/ambiguous regression tests cover the matcher paths; a future run with browser-based download can add a second real mod.
+- Mod runs on this pair keep identical method_info counts on both sides, so real-data `added`/`removed` paths are validated by regression tests rather than this particular mod.
+
 ## Code under test
 
 - `swf_abc_diff/diff.py` — matcher (`_diff_method_records`, `_diff_anonymous_orphans`, newfunction reachability, ambiguity accounting, completeness verdict)
