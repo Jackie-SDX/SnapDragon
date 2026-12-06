@@ -153,6 +153,8 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
         if not blk.identical:
             w(f"    abc sha before: {blk.sha_before or '(none)'}")
             w(f"    abc sha after : {blk.sha_after or '(none)'}")
+        for n in blk.notes:
+            w(f"    note: {n}")
         for c in blk.classes:
             if c.status == "unchanged":
                 continue
@@ -302,6 +304,9 @@ def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[
             "methods_changed": b.methods_changed,
             "methods_unchanged": b.methods_unchanged,
             "methods_ambiguous": b.methods_ambiguous,
+            "before_complete": b.before_complete,
+            "after_complete": b.after_complete,
+            "notes": b.notes,
             "strings_added_count": len(b.strings_added),
             "strings_removed_count": len(b.strings_removed),
             "classes": [],
@@ -521,7 +526,8 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
             f"<tr><td colspan='7' class='meta'>… {len(result.tag_changes) - 80} more (see JSON)</td></tr>"
         )
 
-    notes = "".join(f"<li>{_esc(n)}</li>" for n in result.notes)
+    block_notes = [n for b in result.blocks for n in b.notes]
+    notes = "".join(f"<li>{_esc(n)}</li>" for n in result.notes + block_notes)
     incomplete = "".join(f"<li>{_esc(n)}</li>" for n in result.incomplete_reasons)
     complete_badge = (
         "<span class='badge sev-low'>complete</span>"
@@ -612,7 +618,7 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
 <h2>Added constant strings</h2>
 <ul>{added_str}</ul>
 
-{f'<h2>Notes</h2><ul>{notes}</ul>' if result.notes else ''}
+{f'<h2>Notes</h2><ul>{notes}</ul>' if notes else ''}
 {f'<h2>Incomplete analysis reasons</h2><ul>{incomplete}</ul>' if result.incomplete_reasons else ''}
 
 <footer>

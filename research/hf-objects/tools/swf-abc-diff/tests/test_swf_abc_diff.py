@@ -651,6 +651,71 @@ class TestAmbiguousCompleteness(TempDirMixin, unittest.TestCase):
         self.assertEqual(r.verdict.status, "complete")
 
 
+class TestRiskFindings(unittest.TestCase):
+    """URL/string findings: no duplicates, evidence-backed, never verified-safe."""
+
+    def test_url_string_reported_once(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        findings = _scan_strings_for_risk(
+            ["http://ztage.com/forum"], "added constant pool string"
+        )
+        # One finding carries the URL; no second category="url" duplicate.
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].category, "suspicious_string")
+        self.assertIn("http://ztage.com/forum", findings[0].message)
+        # ztage.com is a known HF host → downgraded, not high.
+        self.assertEqual(findings[0].severity, "medium")
+        self.assertTrue(findings[0].confirmed)
+
+    def test_duplicate_url_strings_not_repeated(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        findings = _scan_strings_for_risk(
+            ["http://evil.example/x", "http://evil.example/x"],
+            "added constant pool string",
+        )
+        self.assertEqual(len(findings), 1)
+        self.assertIn("http://evil.example/x", findings[0].message)
+
+    def test_url_with_context_keeps_full_string_evidence(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        findings = _scan_strings_for_risk(
+            ["visit http://evil.example/x now"], "added constant pool string"
+        )
+        self.assertEqual(len(findings), 1)
+        self.assertIn("visit http://evil.example/x now", findings[0].evidence)
+
+    def test_new_shell_string_flagged(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        findings = _scan_strings_for_risk(
+            ["powershell -enc AAAA"], "added constant pool string"
+        )
+        self.assertTrue(any(f.category == "suspicious_string" for f in findings))
+        self.assertTrue(any(f.severity in ("critical", "high") for f in findings))
+
+    def test_baseline_strings_not_flagged(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        findings = _scan_strings_for_risk(
+            ["http://old.example/"], "s", baseline_strings={"http://old.example/"}
+        )
+        self.assertEqual(findings, [])
+
+    def test_verdict_never_verified_safe(self):
+        from swf_abc_diff.diff import AnalysisVerdict
+
+        for status, category in (
+            ("complete", "no_suspicious_changes"),
+            ("partial", "analysis_incomplete"),
+            ("complete", "identical"),
+        ):
+            v = AnalysisVerdict(status=status, category=category, summary="x")
+            self.assertFalse(v.is_verified_safe)
+
+
 class TestCli(TempDirMixin, unittest.TestCase):
     def test_info_and_diff_cli(self):
         from swf_abc_diff.__main__ import main
