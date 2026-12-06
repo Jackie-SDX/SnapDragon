@@ -75,7 +75,7 @@ Self-comparison (vanilla vs vanilla): **`complete/identical`**, 15,979 methods u
 # from repo root
 cd research/hf-abc-diff 2>/dev/null || cd research/hf-objects/tools/swf-abc-diff
 
-# unit + regression tests (60 tests, clean-env safe)
+# unit + regression tests (63 tests, clean-env safe)
 python3 -m unittest discover -s tests
 
 # extract a mod's SWF

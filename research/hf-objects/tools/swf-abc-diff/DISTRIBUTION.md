@@ -20,7 +20,7 @@ python3 -m unittest discover -s tests -v
 
 ## Included
 - Complete CLI and Python library source.
-- Unit and regression tests (60-test suite).
+- Unit and regression tests (63-test suite).
 - Validation script, pinned input/output manifest, and historical validation report.
 - Final employer-facing proof, final batch report, and the CSV/JSON summary for all 20 tested PC mods.
 

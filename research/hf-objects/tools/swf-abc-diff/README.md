@@ -94,7 +94,7 @@ See `validation/REPORT.md` for the full evidence and `python3 validation/validat
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -v   # 51 tests
+python3 -m unittest discover -s tests -v   # 63 tests
 ```
 
 All tests create and clean up their own temporary directories (`tempfile.TemporaryDirectory`) — they pass from a fresh checkout with no pre-existing paths.
@@ -118,4 +118,14 @@ validation/
   validate.py            # end-to-end assertions vs pinned sample hashes
   manifest.json          # input/output hashes, expected counts
   REPORT.md              # evidence report for issue #198
+batch-validation/
+  PROOF.md               # employer-facing proof the tool ran on real mods
+  REPORT.md              # per-mod batch narrative + recurring findings
+  mod-batch-results.csv  # one row per tested mod (hashes, counts, risks)
+  mod-batch-results.json # full structured per-mod results
+  results/               # per-mod diff reports (text/html/json)
 ```
+
+## Final real-mod verification
+
+The regression suite contains **63 tests**. See `batch-validation/PROOF.md` for the real-forum-mod run: every PC mod extracted and diffed against the official vanilla baseline, the verified extraction fixes (large CWS and ZWS/LZMA), and the per-mod CSV/JSON results. `batch-validation/results/` holds the committed text/HTML/JSON diff reports for each tested mod.

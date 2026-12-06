@@ -846,6 +846,87 @@ class TestCli(TempDirMixin, unittest.TestCase):
         self.assertTrue((out_dir / "diff.json").exists())
 
 
+class TestProgress(TempDirMixin, unittest.TestCase):
+    """Progress reporting: phases are visible, ordered, and suppressible."""
+
+    def _pair(self):
+        abc = _build_minimal_abc()
+        p1 = self.tmpdir / "prog_a.swf"
+        p2 = self.tmpdir / "prog_b.swf"
+        p1.write_bytes(_build_minimal_swf(abc, cws=True))
+        p2.write_bytes(_build_minimal_swf(abc, cws=False))
+        return p1, p2
+
+    def test_progress_callback_reports_phases_in_order(self):
+        p1, p2 = self._pair()
+        msgs: list = []
+        diff_swfs(p1, p2, progress=msgs.append)
+        joined = "\n".join(msgs)
+        # Every major phase must be reported.
+        for needle in (
+            "loading baseline",
+            "baseline loaded",
+            "loading candidate",
+            "candidate loaded",
+            "aligning tag streams",
+            "tag alignment done",
+            "parsing ABC",
+            "ABC parse done",
+            "disassembling + matching",
+            "assessing risks",
+            "analysis finished",
+        ):
+            self.assertIn(needle, joined, f"missing progress phase: {needle}")
+        # Phases must be ordered: load -> tag alignment -> parse -> match -> risk.
+        def first(idx: str) -> int:
+            pos = next(i for i, m in enumerate(msgs) if idx in m)
+            return pos
+
+        order = [
+            first("loading baseline"),
+            first("aligning tag streams"),
+            first("parsing ABC"),
+            first("disassembling + matching"),
+            first("assessing risks"),
+            first("analysis finished"),
+        ]
+        self.assertEqual(order, sorted(order))
+        # The finish line carries the real counts.
+        finish = next(m for m in msgs if "analysis finished" in m)
+        self.assertIn("changed=", finish)
+        self.assertIn("ambiguous=", finish)
+
+    def test_no_progress_callback_is_safe(self):
+        p1, p2 = self._pair()
+        r = diff_swfs(p1, p2)  # default: progress=None must not raise
+        self.assertEqual(r.summary_counts()["methods_changed"], 0)
+
+    def test_cli_progress_on_stderr_and_quiet_flag(self):
+        import contextlib
+        import io
+
+        from swf_abc_diff.__main__ import main
+
+        p1, p2 = self._pair()
+
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            rc = main(["diff", str(p1), str(p2), "--formats", "text"])
+        self.assertIn(rc, (0, 1, 3))
+        err_text = err.getvalue()
+        self.assertIn("loading baseline", err_text)
+        self.assertIn("verdict:", err_text)
+
+        err2 = io.StringIO()
+        with contextlib.redirect_stderr(err2), contextlib.redirect_stdout(io.StringIO()):
+            rc2 = main(["diff", str(p1), str(p2), "--formats", "text", "-q"])
+        self.assertIn(rc2, (0, 1, 3))
+        quiet_text = err2.getvalue()
+        self.assertNotIn("loading baseline", quiet_text)
+        # The verdict line must survive --quiet (scripts parse it).
+        self.assertIn("verdict:", quiet_text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 
