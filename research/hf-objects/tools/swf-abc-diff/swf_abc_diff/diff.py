@@ -252,6 +252,11 @@ def _normalize_body_lines(lines: Sequence[str]) -> List[str]:
             body = ln
         # label_000a / label_4ca3e1 -> label_
         body = re.sub(r"\blabel_[0-9a-f]+\b", "label_", body)
+        # method_1212 / method_6148 -> method_# : newfunction/call targets are
+        # method_info indexes that shift when a mod inserts or reorders entries.
+        # Surrounding operands (pushstring keys, resolved multinames) carry the
+        # semantic identity, so index-only differences must not count as change.
+        body = re.sub(r"\bmethod_\d+\b", "method_#", body)
         out.append(body)
     return out
 
@@ -736,13 +741,19 @@ def _compare_records(
             before_disasm_complete=rb.complete,
             after_disasm_complete=ra.complete,
         )
-    # Still show unified diff on raw lines (with real offsets) when changed.
-    # If only non-semantic differences remain after normalize failed for
-    # incomplete bodies, fall through to changed with unified diff.
+    # Unified diff on canonical lines: raw offsets/method indexes shift
+    # together when a prelude or pool rewrite lands earlier in the file, which
+    # would report hundreds of "changed" lines for a handful of real edits.
+    # Raw bodies stay available via before_body/after_body for readers who
+    # need real byte offsets. If only non-semantic differences remain after
+    # normalize failed for incomplete bodies, fall through to changed with an
+    # empty (or near-empty) unified diff.
+    b_norm = _normalize_body_lines(rb.lines)
+    a_norm = _normalize_body_lines(ra.lines)
     unified = list(
         difflib.unified_diff(
-            rb.lines,
-            ra.lines,
+            b_norm,
+            a_norm,
             fromfile=f"before:{class_name}.{rb.match_key}",
             tofile=f"after:{class_name}.{ra.match_key}",
             lineterm="",

@@ -395,6 +395,90 @@ class TestDiff(TempDirMixin, unittest.TestCase):
         self.assertEqual(sorted(d.status for d in diffs), ["ambiguous", "ambiguous"])
         self.assertTrue(all(d.note for d in diffs))
 
+    def test_method_index_shift_and_semantic_counts(self):
+        """method_N index shifts + offset drift must not fake changes/counts.
+
+        A mod that inserts methods renumbers every newfunction target and
+        shifts every later byte offset. Bodies that are logically identical
+        must classify unchanged, and a small real edit (dead-code prelude)
+        must report its true delta instead of the whole renumbered tail.
+        """
+        from swf_abc_diff.diff import (
+            MethodRecord,
+            _compare_records,
+            _normalize_body_lines,
+        )
+
+        # Index + offset drift only: logically identical.
+        a = [
+            "0000: getlocal_0",
+            "0001: newfunction method_1212(-)",
+            "0004: returnvoid",
+        ]
+        b = [
+            "0000: getlocal_0",
+            "0002: newfunction method_6148(-)",
+            "0006: returnvoid",
+        ]
+        self.assertEqual(_normalize_body_lines(a), _normalize_body_lines(b))
+
+        rb = MethodRecord(
+            name="fn",
+            base_name="",
+            sig="fn() -> void",
+            lines=a,
+            body_sha="x",
+            method_index=1,
+            param_count=0,
+            return_type=0,
+            match_key="fn/0",
+        )
+        ra = MethodRecord(
+            name="fn",
+            base_name="",
+            sig="fn() -> void",
+            lines=b,
+            body_sha="y",
+            method_index=99,
+            param_count=0,
+            return_type=0,
+            match_key="fn/0",
+        )
+        md = _compare_records(rb, ra, "Cls", 3)
+        self.assertEqual(md.status, "unchanged")
+
+        # Real edit: 5-line prelude stamped ahead of the same body (later
+        # lines also renumbered). Counts must be +5/-0, not the renumbered
+        # tail of the whole method.
+        stamped = [
+            "0000: getlocal_0",
+            "0001: pushbyte 37",
+            "0003: pushbyte 34",
+            "0005: ifne label_0010",
+            "0009: returnvoid",
+            "000a: newobject 536870911",
+            "0010: newfunction method_6148(-)",
+            "0013: returnvoid",
+        ]
+        ra2 = MethodRecord(
+            name="fn",
+            base_name="",
+            sig="fn() -> void",
+            lines=stamped,
+            body_sha="z",
+            method_index=99,
+            param_count=0,
+            return_type=0,
+            match_key="fn/0",
+        )
+        md2 = _compare_records(rb, ra2, "Cls", 3)
+        self.assertEqual(md2.status, "changed")
+        self.assertEqual(md2.added_lines, 5)
+        self.assertEqual(md2.removed_lines, 0)
+        self.assertTrue(
+            any("pushbyte 37" in ln for ln in md2.unified if ln.startswith("+"))
+        )
+
 
 def _build_nested_abc(child_code: bytes, *, orphan_code: bytes = b"") -> bytes:
     """ABC with class Hero{tick} whose body does newfunction <child>.
