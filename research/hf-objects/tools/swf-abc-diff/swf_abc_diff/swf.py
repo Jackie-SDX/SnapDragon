@@ -25,10 +25,8 @@ TAG_SYMBOL_CLASS = 76
 TAG_METADATA = 77
 TAG_DO_ABC_LEGACY = 72  # undocumented DoABC (ABC only, no name/flags)
 TAG_DO_ABC = 82  # documented DoABC
-TAG_ENABLE_DEBUGGER2 = 82 - 0  # placeholder; real code below
-TAG_DO_ABC_VALUE = 82
 TAG_ENABLE_DEBUGGER = 58
-TAG_DEBUG_ENABLE_DEBUGGER2 = 72  # note: 72 is DoABC legacy per Ruffle errata
+TAG_ENABLE_DEBUGGER2 = 64
 TAG_SCRIPT_LIMITS = 65
 TAG_DEFINE_BINARY_DATA = 87
 
@@ -110,6 +108,10 @@ MAX_UNCOMPRESSED = 512 * 1024 * 1024  # 512 MiB body cap
 MAX_ZLIB_WINDOW = 1 << 24  # zlib decompressobj max_length chunks
 DECOMPRESS_CHUNK = 1 << 20  # input bytes fed per decompress() call
 LENGTH_SLACK = 1 << 20  # tolerated overshoot past a declared SWF length
+# Candidate-scan limits (applied while searching a container for SWF payloads)
+CANDIDATE_MAX_UNCOMPRESSED = 128 * 1024 * 1024  # per-candidate decompress cap
+CANDIDATE_STAGE_ONE = 1 << 20  # cheap first-stage decompression probe
+MAX_CANDIDATE_POSITIONS = 100_000  # signature positions examined per scan
 
 
 @dataclass
@@ -724,9 +726,13 @@ def load_swf(path: str | Path) -> SwfFile:
                 f"FWS truncated: declared body {file_length - 8}, have {len(body)}"
             )
     elif signature == "CWS":
-        body = _safe_zlib_decompress(raw[body_start:])
-        uncompressed_size = len(body)
+        # Respect the declared uncompressed length (+ slack): decompression is
+        # never unbounded, and a stream that overruns the declaration fails
+        # loudly instead of silently allocating.
         declared = file_length - 8
+        limit = min(MAX_UNCOMPRESSED, max(declared, 0) + LENGTH_SLACK)
+        body = _safe_zlib_decompress(raw[body_start:], max_output=limit)
+        uncompressed_size = len(body)
         if abs(len(body) - declared) > 16:
             notes.append(
                 f"CWS size mismatch: declared body {declared}, decompressed {len(body)}"
@@ -751,6 +757,10 @@ def load_swf(path: str | Path) -> SwfFile:
     fr_raw = struct.unpack_from("<H", body, pos)[0]
     frame_rate = fr_raw / 256.0
     frame_count = struct.unpack_from("<H", body, pos + 2)[0]
+    if not (0.0 < frame_rate <= 1000.0):
+        raise SwfError(f"implausible frame rate {frame_rate}")
+    if frame_count == 0:
+        notes.append("frame_count is 0 (degenerate timeline)")
     pos += 4
 
     tags: List[SwfTag] = []
@@ -791,6 +801,8 @@ def load_swf(path: str | Path) -> SwfFile:
 
     if truncated_tags:
         notes.append("tag stream is truncated — analysis of this file is incomplete")
+    if not tags:
+        raise SwfError("no tags parsed from SWF body (structural validation failed)")
 
     declared_length_mismatch = any("mismatch" in n or "truncated" in n for n in notes)
 

@@ -162,35 +162,82 @@ def _cmd_diff(args: argparse.Namespace) -> int:
 
 
 def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
-    """Extract the embedded SWF from a projector/raw container to a .swf file."""
-    from .swf import _find_swf_in_bytes
+    """Extract the embedded SWF from a projector/raw container to a .swf file.
+
+    Bounded and validated: declared SWF lengths and the configured safety caps
+    are respected, decompression never runs unbounded, and the payload is
+    structurally validated (signature, declared length, frame header, tag
+    stream) before it is written.
+    """
+    import struct as _struct
+
+    from .swf import (
+        LENGTH_SLACK,
+        MAX_UNCOMPRESSED,
+        _find_swf_in_bytes,
+        _zlib_stream,
+        validate_swf_payload,
+    )
 
     raw = Path(path).read_bytes()
-    off, sig = _find_swf_in_bytes(raw)
-    if sig == "FWS":
-        # slice by declared length
-        import struct as _struct
+    try:
+        off, sig = _find_swf_in_bytes(raw)
+    except SwfError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
 
-        (flen,) = _struct.unpack_from("<I", raw, off + 4)
+    if off + 8 > len(raw):
+        print("error: truncated SWF header at candidate offset", file=sys.stderr)
+        return 2
+    (flen,) = _struct.unpack_from("<I", raw, off + 4)
+    if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
+        print(f"error: implausible declared SWF length {flen}", file=sys.stderr)
+        return 2
+
+    if sig == "FWS":
+        if off + flen > len(raw):
+            print(
+                f"error: truncated FWS payload (declared {flen}, available "
+                f"{len(raw) - off})",
+                file=sys.stderr,
+            )
+            return 2
         payload = raw[off : off + flen]
     elif sig == "CWS":
-        # Write CWS as-is (stream from signature to zlib end + use declared)
-        import struct as _struct
-        import zlib as _zlib
-
-        (flen,) = _struct.unpack_from("<I", raw, off + 4)
-        d = _zlib.decompressobj()
-        body = d.decompress(raw[off + 8 :])
-        body = body[: flen - 8]
-        payload = b"CWS" + raw[off + 3 : off + 8] + _zlib.compress(body)
+        limit = min(MAX_UNCOMPRESSED, flen - 8 + LENGTH_SLACK)
+        try:
+            _body, consumed, _eof = _zlib_stream(raw[off + 8 :], max_output=limit)
+        except SwfError as e:
+            print(f"error: cannot decompress embedded CWS: {e}", file=sys.stderr)
+            return 2
+        # Preserve the original compressed bytes — extraction is byte-faithful.
+        payload = raw[off : off + 8 + consumed]
+    elif sig == "ZWS":
+        comp_len = _struct.unpack_from("<I", raw, off + 8)[0]
+        if comp_len <= 0 or off + 17 + comp_len > len(raw):
+            print(
+                f"error: truncated/implausible ZWS payload (comp_len={comp_len})",
+                file=sys.stderr,
+            )
+            return 2
+        payload = raw[off : off + 17 + comp_len]
     else:
-        # ZWS — best-effort raw slice; load_swf can still parse it in place
-        payload = raw[off:]
-        print(f"warning: ZWS written as raw slice ({sig})", file=sys.stderr)
+        print(f"error: unsupported signature {sig!r}", file=sys.stderr)
+        return 2
+
+    try:
+        v_sig, v_flen, v_end = validate_swf_payload(payload)
+    except SwfError as e:
+        print(f"error: extracted payload failed validation: {e}", file=sys.stderr)
+        return 2
 
     dest = Path(out) if out else Path(path).with_suffix(".extracted.swf")
     dest.write_bytes(payload)
-    print(f"wrote {dest} ({len(payload)} bytes, signature={sig}, offset={off})")
+    suffix = "" if v_end else ", warning: no End tag"
+    print(
+        f"wrote {dest} ({len(payload)} bytes, signature={v_sig}, "
+        f"offset={off}, declared_length={v_flen}{suffix})"
+    )
     return 0
 
 
