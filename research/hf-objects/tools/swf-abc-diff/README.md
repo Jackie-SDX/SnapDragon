@@ -8,7 +8,8 @@ Professional Python tool that compares two SWF files at the **ActionScript Bytec
 - Full AVM2 ABC parse: constant pool, methods, metadata, **instance/class traits**, scripts, method bodies
 - Disassemble bytecode with operand classification (u30 / s24 / branch targets)
 - Structured **diff** of classes, methods (unified bytecode), and constant-pool strings
-- Heuristic **risk findings** (URLs, file-system / network APIs, credential-like strings, string floods, …)
+- Honest **completeness tracking**: ambiguous method correspondences and failed disassembly are reported, never silently counted as confirmed changes
+- Heuristic **risk findings** (URLs, file-system / network APIs, credential-like strings, string floods, …) with confirmed-vs-heuristic separation
 - Three report formats: **text**, **HTML**, **JSON**
 - Tag-census delta (asset/tag-level changes outside ABC)
 
@@ -58,29 +59,40 @@ print(result.summary_counts())
 
 ## Real-world sample (HF)
 
-On the project’s extracted samples (see session notes):
+Verified against the official HF v0.7+ build and a real mod (hashes pinned in `validation/manifest.json`):
 
 ```bash
-python3 -m swf_abc_diff info /path/to/HF_v0.7+.swf
+python3 -m swf_abc_diff info /path/to/HF_v0.7plus_vanilla.swf
 # → 2 DoABC blocks, 574 + 15405 methods, 38 + 1128 classes
 
-python3 -m swf_abc_diff diff HF_v0.7+.swf HeroFighterX_extracted.swf \
-  -o ./hf_vs_hfx --formats text,html,json
+# vanilla vs itself → complete/identical, 15,979 unchanged, 0 changes
+# vanilla vs "Iczzy VS Heater" → partial/suspicious_changes_detected:
+#   7,822 confirmed changed / 7,027 unchanged / 2,260 ambiguous / 0 phantom add-remove
+python3 -m swf_abc_diff diff HF_v0.7plus_vanilla.swf Iczzy_VS_Heater.swf \
+  -o ./out --formats text,html,json
 ```
 
-Report highlights risk-oriented deltas (e.g. added `flash.filesystem::FileStream` / `navigateToURL` references in HFX) with per-method unified bytecode diffs for manual review.
+See `validation/REPORT.md` for the full evidence and `python3 validation/validate.py` to re-assert it.
 
 ## Design notes
 
 - **AVM2 layout:** `abcFile` stores **all `instance_info` entries first, then all `class_info`** (not interleaved). `option_detail` is `{ u30 val; u8 kind }` (value first). Trait metadata flag is bit `0x40` of the trait *kind byte*.
-- Risk rules are **heuristics**, not a verdict — always review unified diffs for gameplay-relevant methods.
-- Reports are designed for offline review (no network calls).
+- **Method matching:**
+  - *Named* methods (class/script traits, initializers, parent-anchored nested functions) match by identity: exact key → identical normalized body → (name, arity). Method-index order is only a tie-break **within the same name**, never a cross-file identity.
+  - *Nested functions* are attributed to their matched parent via `newfunction` reachability (`<parent>::<nested fn k>`); they are never treated as unreachable merely for lacking class-trait ownership.
+  - *Genuinely unreferenced anonymous orphans* pair **only** on identical normalized bodies. Leftovers become `added`/`removed` when one side is exhausted, or **`ambiguous`** when both sides have unmatched bodies — they are never force-paired by index or ordinal position. Ambiguous rows are excluded from confirmed change counts and are surfaced in `summary.methods_ambiguous` and the verdict.
+- **Completeness has two dimensions:** structural (parse/disassembly/truncation failures → `incomplete_reasons`, category `analysis_incomplete`) and matching (any ambiguity → `analysis_complete=false`, verdict status `partial`). A run is `complete` only when both are clean. **"No suspicious changes" is never "verified safe"** — `is_verified_safe` is always false.
+- **Risk rules are heuristics**, not a verdict — findings carry severity, evidence, and `confirmed_fact` flags; a URL already covered by a `suspicious_string` finding is not duplicated as a separate `url` finding. Always review unified diffs for gameplay-relevant methods.
+- Reports embed a generation timestamp and the input paths, so **report file hashes are run-specific** — compare report *contents*, not hashes, across runs. Analysis results (counts, verdicts, findings) are deterministic for identical inputs. Reports are designed for offline review (no network calls).
+- `extract-swf` scans a container (EXE/projector) for a valid SWF, skipping decoy/malformed signatures; plain `.zip` archives must be unzipped first.
 
 ## Tests
 
 ```bash
-python3 -m unittest tests.test_swf_abc_diff -v
+python3 -m unittest discover -s tests -v   # 51 tests
 ```
+
+All tests create and clean up their own temporary directories (`tempfile.TemporaryDirectory`) — they pass from a fresh checkout with no pre-existing paths.
 
 ## Layout
 
@@ -95,5 +107,10 @@ swf_abc_diff/
   report.py    # text / HTML / JSON writers
   __main__.py  # CLI
 tests/
-  test_swf_abc_diff.py
+  test_swf_abc_diff.py   # matching, completeness, report, CLI
+  test_extraction.py     # SWF container scan / decompression safety
+validation/
+  validate.py            # end-to-end assertions vs pinned sample hashes
+  manifest.json          # input/output hashes, expected counts
+  REPORT.md              # evidence report for issue #198
 ```

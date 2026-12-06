@@ -172,5 +172,6 @@
     "JSON blocks and HTML summary include methods_unchanged/methods_ambiguous",
     "risk modified_logic examples do not double-prefix class"
   ],
-  "disclaimer": "Static analysis only. Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe. No suspicious changes is NOT a verified-safe result."
+  "disclaimer": "Static analysis only. Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe. No suspicious changes is NOT a verified-safe result.",
+  "outputs_hash_note": "Report file SHA-256 values are run-specific: reports embed a generation timestamp and input paths. Regenerate and compare contents/counts, not hashes, across runs. Input SWF/EXE/ZIP hashes are stable and must match exactly."
 }
