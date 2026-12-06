@@ -240,20 +240,26 @@ class TestDiff(TempDirMixin, unittest.TestCase):
         # Mutated
         r = diff_swfs(p1, p2)
         counts = r.summary_counts()
-        # method body changed => changed method somewhere (orphan/script)
-        self.assertGreaterEqual(
-            counts["methods_changed"] + counts["methods_added"] + counts["methods_removed"]
-            + counts["classes_added"] + counts["classes_removed"] + counts["classes_changed"],
-            1,
-        )
+        # The fixture's sole method is a genuinely unreferenced anonymous
+        # orphan: with no cross-file identity (no name/trait/owner), the
+        # rewritten body must be reported as ambiguous — two one-sided
+        # entries — never force-paired into a confident "changed".
+        self.assertEqual(counts["methods_changed"], 0)
+        self.assertEqual(counts["methods_added"], 0)
+        self.assertEqual(counts["methods_removed"], 0)
+        self.assertEqual(counts["methods_ambiguous"], 2)
+        self.assertFalse(r.analysis_complete)
+        self.assertEqual(r.verdict.status, "partial")
         # strings identical in this mutation
         text = render_text(r)
         self.assertIn("DIFF REPORT", text)
+        self.assertIn("ambiguous", text)
         html = render_html(r)
         self.assertIn("<!DOCTYPE html>", html)
         js = result_to_json(r)
         self.assertEqual(js["tool"], "swf-abc-diff")
         self.assertIn("summary", js)
+        self.assertEqual(js["summary"]["methods_ambiguous"], 2)
 
     def test_label_offset_normalization_unchanged(self):
         """Offset/label shifts from constant-pool width must not count as changes."""
@@ -337,7 +343,7 @@ class TestDiff(TempDirMixin, unittest.TestCase):
         md = _compare_records(rb, ra, "<orphan>", 3)
         self.assertEqual(md.status, "unchanged")
 
-        # Real body change still detected despite anonymous noise in sig
+        # Direct pairing API still classifies a real body difference.
         ra2 = MethodRecord(
             name="fn",
             base_name="",
@@ -352,13 +358,21 @@ class TestDiff(TempDirMixin, unittest.TestCase):
         md2 = _compare_records(rb, ra2, "<orphan>", 3)
         self.assertEqual(md2.status, "changed")
 
-        # Orphan with rewritten body matches as changed (not added+removed)
-        diffs = _diff_method_records([rb], [ra2], "<orphan>")
-        statuses = sorted(d.status for d in diffs)
-        self.assertEqual(statuses, ["changed"])
+        # The *matcher* must not force-pair two unreferenced bodies that only
+        # line up by local method index: identical normalized bodies pair
+        # (offset-shifted too), differing bodies are reported ambiguous.
+        diffs = _diff_method_records([rb], [ra], "<orphan>")
+        self.assertEqual([d.status for d in diffs], ["unchanged"])
+
+        diffs2 = _diff_method_records([rb], [ra2], "<orphan>")
+        self.assertEqual(sorted(d.status for d in diffs2), ["ambiguous", "ambiguous"])
 
     def test_orphan_match_not_body_hash_keyed(self):
-        """Orphan match_keys must not embed body hashes (false add/remove)."""
+        """Orphan match_keys must not embed body hashes (false add/remove).
+
+        Two unreferenced bodies that differ are NOT force-paired by sharing
+        a local method index either — they are reported ambiguous.
+        """
         from swf_abc_diff.diff import MethodRecord, _diff_method_records
 
         def rec(idx: int, body: str) -> MethodRecord:
@@ -374,20 +388,22 @@ class TestDiff(TempDirMixin, unittest.TestCase):
                 match_key="",
             )
 
-        # Simulate match_key assignment path via _extract would be heavy;
-        # verify pass-3 pairing by method_index yields one changed, not 1+1.
         rb, ra = rec(10, "A"), rec(10, "B")
         rb.match_key, ra.match_key = "#10/0", "#10/0"
         diffs = _diff_method_records([rb], [ra], "<orphan>")
-        self.assertEqual([d.status for d in diffs], ["changed"])
+        # Same local index, different bodies: no identity evidence → ambiguous
+        self.assertEqual(sorted(d.status for d in diffs), ["ambiguous", "ambiguous"])
+        self.assertTrue(all(d.note for d in diffs))
 
 
-def _build_nested_abc(child_code: bytes) -> bytes:
+def _build_nested_abc(child_code: bytes, *, orphan_code: bytes = b"") -> bytes:
     """ABC with class Hero{tick} whose body does newfunction <child>.
 
     Methods: m0 iinit/cinit, m1 tick (trait), m2 nested child,
-    m3 genuinely unreferenced orphan.
+    m3 genuinely unreferenced orphan (body defaults to pushbyte 43).
     """
+    if not orphan_code:
+        orphan_code = bytes([0x24, 0x2B, 0x48])  # pushbyte 43; returnvalue
     parts = bytearray()
     parts += struct.pack("<HH", 0, 46)
     parts += _u30(0) + _u30(0) + _u30(0)  # int/uint/double
@@ -426,7 +442,7 @@ def _build_nested_abc(child_code: bytes) -> bytes:
     parts += body(0, bytes([0x47]))  # returnvoid
     parts += body(1, bytes([0x40, 0x02, 0x48]))  # newfunction 2; returnvalue
     parts += body(2, child_code)
-    parts += body(3, bytes([0x24, 0x2B, 0x48]))  # pushbyte 43; returnvalue
+    parts += body(3, orphan_code)
     return bytes(parts)
 
 
@@ -479,6 +495,160 @@ class TestNestedFunctionMatching(unittest.TestCase):
         # body is ONE change — not a phantom add+remove pair.
         self.assertEqual(by_key.get("Hero.tick::<nested fn 0>/0"), "changed")
         self.assertEqual(by_key.get("Hero.tick/0"), "unchanged")
+
+
+class TestOrphanMatching(unittest.TestCase):
+    """Genuinely unreferenced methods: no ordinal/index force-pairing.
+
+    Covers reordered bodies (identical logic, shuffled local indices),
+    one-sided leftovers (unambiguous add/remove), identifiable (named)
+    orphans, and ambiguous two-sided leftovers.
+    """
+
+    @staticmethod
+    def _anon(idx: int, lines: list, *, name: str = ""):
+        from swf_abc_diff.diff import MethodRecord
+
+        return MethodRecord(
+            name=name or f"fn_{idx}",
+            base_name=name,
+            sig=(f"{name}/0" if name else f"anonymous_{idx}() -> void"),
+            lines=list(lines),
+            body_sha="\n".join(lines),
+            method_index=idx,
+            param_count=0,
+            return_type=0,
+            match_key=(f"{name}/0" if name else f"#{idx}/0"),
+        )
+
+    def test_reordered_identical_bodies_pair_unchanged(self):
+        from swf_abc_diff.diff import _diff_method_records
+
+        # Same two bodies, local indices and file order completely shuffled.
+        b = [self._anon(2, ["0000: pushbyte 1", "0002: returnvalue"]),
+             self._anon(5, ["0000: returnvoid"])]
+        a = [self._anon(9, ["0000: returnvoid"]),
+             self._anon(4, ["0000: pushbyte 1", "0002: returnvalue"])]
+        diffs = _diff_method_records(b, a, "<orphan>")
+        self.assertEqual(sorted(d.status for d in diffs), ["unchanged", "unchanged"])
+
+    def test_offset_shifted_body_pairs_unchanged(self):
+        from swf_abc_diff.diff import _diff_method_records
+
+        # Identical logic, different byte offsets (constant-pool width shift).
+        b = [self._anon(3, ["0000: getlocal_0", "0001: returnvoid"])]
+        a = [self._anon(77, ["000a: getlocal_0", "000b: returnvoid"])]
+        diffs = _diff_method_records(b, a, "<orphan>")
+        self.assertEqual([d.status for d in diffs], ["unchanged"])
+
+    def test_one_sided_orphans_are_add_remove(self):
+        from swf_abc_diff.diff import _diff_method_records
+
+        b = [self._anon(1, ["A"]), self._anon(2, ["B"])]
+        diffs = _diff_method_records(b, [], "<orphan>")
+        self.assertEqual(sorted(d.status for d in diffs), ["removed", "removed"])
+
+        a = [self._anon(9, ["C"])]
+        diffs = _diff_method_records([], a, "<orphan>")
+        self.assertEqual([d.status for d in diffs], ["added"])
+
+    def test_two_sided_unmatched_reported_ambiguous(self):
+        from swf_abc_diff.diff import _diff_method_records
+
+        b = [self._anon(1, ["A"])]
+        a = [self._anon(9, ["B"])]
+        diffs = _diff_method_records(b, a, "<orphan>")
+        self.assertEqual(sorted(d.status for d in diffs), ["ambiguous", "ambiguous"])
+        before_side = [d for d in diffs if d.before_body]
+        after_side = [d for d in diffs if d.after_body]
+        self.assertEqual(len(before_side), 1)
+        self.assertEqual(len(after_side), 1)
+        for d in diffs:
+            self.assertIn("ambiguous", d.note)
+            self.assertIn("not counted as confirmed changes", d.note)
+        # Uneven pools: every leftover on both sides stays ambiguous —
+        # min(n,m) ordinal pairing is still forbidden.
+        b2 = [self._anon(1, ["A"]), self._anon(2, ["B"])]
+        a2 = [self._anon(9, ["C"])]
+        diffs2 = _diff_method_records(b2, a2, "<orphan>")
+        self.assertEqual(len(diffs2), 3)
+        self.assertTrue(all(d.status == "ambiguous" for d in diffs2))
+
+    def test_identifiable_named_orphan_pairs_by_name(self):
+        from swf_abc_diff.diff import _diff_method_records
+
+        # String-pool name survives even though neither side owns a trait:
+        # identity is the name, so a rewritten body is a confirmed change.
+        b = [self._anon(7, ["0000: returnvoid"], name="helper")]
+        a = [self._anon(40, ["0000: pushbyte 1", "0002: returnvalue"], name="helper")]
+        diffs = _diff_method_records(b, a, "<orphan>")
+        self.assertEqual([d.status for d in diffs], ["changed"])
+        self.assertIn("helper", diffs[0].key)
+
+    def test_mixed_identical_and_differing_orphans(self):
+        from swf_abc_diff.diff import _diff_method_records
+
+        b = [self._anon(1, ["same"]), self._anon(2, ["old"])]
+        a = [self._anon(8, ["same"]), self._anon(9, ["new"])]
+        diffs = _diff_method_records(b, a, "<orphan>")
+        statuses = sorted(d.status for d in diffs)
+        self.assertEqual(statuses, ["ambiguous", "ambiguous", "unchanged"])
+
+
+class TestAmbiguousCompleteness(TempDirMixin, unittest.TestCase):
+    """End-to-end: orphan ambiguity must mark the analysis partial."""
+
+    def test_orphan_rewrite_marks_partial_not_changed(self):
+        p1 = self.tmpdir / "amb_a.swf"
+        p2 = self.tmpdir / "amb_b.swf"
+        p1.write_bytes(
+            _build_minimal_swf(
+                _build_nested_abc(bytes([0x24, 0x2A, 0x48])), cws=False
+            )
+        )
+        p2.write_bytes(
+            _build_minimal_swf(
+                _build_nested_abc(
+                    bytes([0x24, 0x2A, 0x48]),
+                    orphan_code=bytes([0x24, 0x2C, 0x48]),  # pushbyte 44
+                ),
+                cws=False,
+            )
+        )
+        r = diff_swfs(p1, p2)
+        counts = r.summary_counts()
+        # nested child + Hero methods unchanged; only the orphan differs
+        self.assertEqual(counts["methods_changed"], 0)
+        self.assertEqual(counts["methods_added"], 0)
+        self.assertEqual(counts["methods_removed"], 0)
+        self.assertEqual(counts["methods_ambiguous"], 2)
+        self.assertFalse(r.analysis_complete)
+        self.assertEqual(r.verdict.status, "partial")
+        self.assertNotEqual(r.verdict.category, "analysis_incomplete")
+        # ambiguity must not be dressed up as a confirmed high-risk change
+        self.assertFalse(
+            any(
+                f.category == "modified_logic" and f.severity == "high"
+                for f in r.risks
+            )
+        )
+        # reports still render and expose the ambiguity
+        js = result_to_json(r, include_unified=False)
+        self.assertEqual(js["summary"]["methods_ambiguous"], 2)
+        self.assertIn("ambiguous", render_text(r))
+
+    def test_self_diff_of_same_file_stays_complete(self):
+        p = self.tmpdir / "self_nested.swf"
+        p.write_bytes(
+            _build_minimal_swf(_build_nested_abc(bytes([0x24, 0x2A, 0x48])), cws=True)
+        )
+        r = diff_swfs(p, p)
+        counts = r.summary_counts()
+        self.assertEqual(counts["methods_ambiguous"], 0)
+        self.assertEqual(counts["methods_changed"], 0)
+        self.assertTrue(r.analysis_complete)
+        self.assertEqual(r.verdict.category, "identical")
+        self.assertEqual(r.verdict.status, "complete")
 
 
 class TestCli(TempDirMixin, unittest.TestCase):
