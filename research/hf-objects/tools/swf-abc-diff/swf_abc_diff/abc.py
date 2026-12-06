@@ -554,6 +554,11 @@ class AbcFile:
     raw: bytes = b""
     sha256: str = ""
     source_name: str = ""
+    # Completeness: True only when the whole abcFile parsed without error.
+    complete: bool = True
+    parse_error: str = ""
+    bytes_consumed: int = 0
+    trailing_bytes: int = 0
 
     def method_body_for(self, method_index: int) -> Optional[MethodBody]:
         for b in self.bodies:
@@ -569,10 +574,82 @@ class AbcFile:
         return list(self.constant_pool.strings)
 
 
-def parse_abc(data: bytes, source_name: str = "") -> AbcFile:
-    r = ByteReader(data)
+def parse_abc(data: bytes, source_name: str = "", *, strict: bool = True) -> AbcFile:
+    """Parse an AVM2 abcFile.
+
+    strict=True (default): raise AbcError on any malformed structure.
+    strict=False: on failure raise _PartialAbcError carrying a partial AbcFile
+    (complete=False). Prefer parse_abc_partial() for a non-raising API.
+    """
     if len(data) < 4:
         raise AbcError("ABC too small")
+    r = ByteReader(data)
+    try:
+        return _parse_abc_body(r, data, source_name)
+    except AbcError as e:
+        partial = AbcFile(
+            minor_version=0,
+            major_version=0,
+            constant_pool=ConstantPool(),
+            methods=[],
+            metadata=[],
+            instances=[],
+            classes=[],
+            scripts=[],
+            bodies=[],
+            raw=data,
+            sha256=hashlib.sha256(data).hexdigest(),
+            source_name=source_name,
+            complete=False,
+            parse_error=str(e),
+            bytes_consumed=r.pos,
+            trailing_bytes=max(0, len(data) - r.pos),
+        )
+        if strict:
+            raise
+        raise _PartialAbcError(str(e), partial) from e
+
+
+class _PartialAbcError(AbcError):
+    """Carries a partial AbcFile alongside the error for non-strict callers."""
+
+    def __init__(self, message: str, partial: AbcFile) -> None:
+        super().__init__(message)
+        self.partial = partial
+
+
+def parse_abc_partial(data: bytes, source_name: str = "") -> Tuple[AbcFile, Optional[str]]:
+    """Parse without raising. Returns (abc, error_or_None).
+
+    On error, abc.complete is False and abc.parse_error is set. Structure
+    fields on failure may be empty — never present a partial parse as complete.
+    """
+    try:
+        abc = parse_abc(data, source_name=source_name, strict=True)
+        return abc, None
+    except _PartialAbcError as e:
+        return e.partial, str(e)
+    except AbcError as e:
+        partial = AbcFile(
+            minor_version=0,
+            major_version=0,
+            constant_pool=ConstantPool(),
+            methods=[],
+            metadata=[],
+            instances=[],
+            classes=[],
+            scripts=[],
+            bodies=[],
+            raw=data,
+            sha256=hashlib.sha256(data).hexdigest(),
+            source_name=source_name,
+            complete=False,
+            parse_error=str(e),
+        )
+        return partial, str(e)
+
+
+def _parse_abc_body(r: ByteReader, data: bytes, source_name: str) -> AbcFile:
     minor = r.read_u16()
     major = r.read_u16()
     cp = _parse_constant_pool(r)
@@ -707,4 +784,8 @@ def parse_abc(data: bytes, source_name: str = "") -> AbcFile:
         raw=data,
         sha256=hashlib.sha256(data).hexdigest(),
         source_name=source_name,
+        complete=True,
+        parse_error="",
+        bytes_consumed=r.pos,
+        trailing_bytes=max(0, len(data) - r.pos),
     )
