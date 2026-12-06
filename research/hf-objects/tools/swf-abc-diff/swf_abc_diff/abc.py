@@ -336,16 +336,22 @@ METHOD_FLAG_EXPLICIT = 0x20
 METHOD_FLAG_SET_DXNS = 0x40
 METHOD_FLAG_HAS_PARAM_NAMES = 0x80
 
+# option_detail.kind uses CONSTANT_* pool kinds (AVM2 Overview §4.5.1)
 VALUE_KINDS = {
     0x00: "undefined",
-    0x01: "int",
-    0x02: "uint",
-    0x03: "double",
-    0x04: "string",
-    0x05: "namespace",
-    0x06: "false",
-    0x07: "true",
-    0x08: "type",  # used with optional default of typed null etc. — rare
+    0x01: "string",
+    0x03: "int",
+    0x04: "uint",
+    0x06: "double",
+    0x08: "namespace",
+    0x0A: "false",
+    0x0B: "true",
+    0x0C: "null",
+    0x16: "package_namespace",
+    0x17: "package_internal_ns",
+    0x18: "protected_ns",
+    0x19: "explicit_ns",
+    0x1A: "static_protected_ns",
 }
 
 
@@ -583,9 +589,9 @@ def parse_abc(data: bytes, source_name: str = "") -> AbcFile:
         if flags & METHOD_FLAG_HAS_OPTIONAL:
             ocount = r.read_u30()
             for _ in range(ocount):
-                kind = r.read_u8()
-                # value is u30 index into pool (for int/uint/double/string/ns)
+                # AVM2 option_detail is { u30 val; u8 kind } — value first
                 val = r.read_u30()
+                kind = r.read_u8()
                 opts.append(OptionalValue(kind=kind, val=val))
         pnames: List[int] = []
         if flags & METHOD_FLAG_HAS_PARAM_NAMES:
