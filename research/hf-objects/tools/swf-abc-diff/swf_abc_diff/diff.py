@@ -849,16 +849,30 @@ def diff_swfs(
         for cname in sorted(names_ca - names_cb):
             cd = ClassDiff(name=cname, status="added")
             for rec in cls_a[cname]:
-                cd.method_diffs.append(_as_added(rec, cname))
+                md = _as_added(rec, cname)
+                cd.method_diffs.append(md)
                 cd.after_methods[rec.match_key] = rec.sig
+                if not rec.complete:
+                    msg = f"incomplete disassembly in {md.key}: {rec.disasm_error or 'unknown'}"
+                    if cname == "<orphan>":
+                        bd.notes.append(msg + " (unreferenced orphan body)")
+                    else:
+                        incomplete.append(msg)
             bd.classes.append(cd)
             bd.methods_added += len(cls_a[cname])
 
         for cname in sorted(names_cb - names_ca):
             cd = ClassDiff(name=cname, status="removed")
             for rec in cls_b[cname]:
-                cd.method_diffs.append(_as_removed(rec, cname))
+                md = _as_removed(rec, cname)
+                cd.method_diffs.append(md)
                 cd.before_methods[rec.match_key] = rec.sig
+                if not rec.complete:
+                    msg = f"incomplete disassembly in {md.key}: {rec.disasm_error or 'unknown'}"
+                    if cname == "<orphan>":
+                        bd.notes.append(msg + " (unreferenced orphan body)")
+                    else:
+                        incomplete.append(msg)
             bd.classes.append(cd)
             bd.methods_removed += len(cls_b[cname])
 
