@@ -477,11 +477,11 @@ def _extract_class_methods(abc: AbcFile) -> Dict[str, List[MethodRecord]]:
         # Group by (base_name or anon, param_count, return_type)
         groups: Dict[Tuple[str, int, int], List[MethodRecord]] = {}
         for rec in recs:
-            # Orphans without a real name: identity by method_info index.
-            # Body-hash keys never match across versions when a mod rewrites
-            # the body — that falsely reports added+removed pairs instead of
-            # a single changed method. method_info order is stable for a
-            # given ABC layout; pass 2/3 still recover if indexes shift.
+            # Anonymous orphans get a "#<method_index>/<arity>" match_key for
+            # display and intra-file uniqueness ONLY. Cross-file matching for
+            # those bodies is handled by _diff_anonymous_orphans (normalized
+            # body hash, else added/removed/ambiguous) — never by comparing
+            # this local index across files.
             name_part = rec.base_name if rec.base_name else f"#{rec.method_index}"
             gkey = (name_part, rec.param_count, rec.return_type)
             groups.setdefault(gkey, []).append(rec)
@@ -574,16 +574,22 @@ def _diff_method_records(
         matched_a.add(key)
         diffs.append(_compare_records(rb, ra, class_name, context_lines))
 
-    # Pass 2: recover by body hash among leftovers
+    # Pass 2: recover by identical (normalized) body among leftovers that
+    # share the same (name, arity, return type) — occurrence numbering may
+    # shift on recompile, but pairing across *different* names would be a
+    # false identity (e.g. two unrelated `returnvoid` stubs).
     leftover_b = [r for r in named_b if r.match_key not in matched_b]
     leftover_a = [r for r in named_a if r.match_key not in matched_a]
 
-    a_by_sha: Dict[str, List[MethodRecord]] = {}
+    def _ident(r: MethodRecord) -> Tuple[str, int, int]:
+        return (r.base_name, r.param_count, r.return_type)
+
+    a_by_sha: Dict[Tuple[str, int, int, str], List[MethodRecord]] = {}
     for r in leftover_a:
-        a_by_sha.setdefault(r.body_sha, []).append(r)
+        a_by_sha.setdefault(_ident(r) + (_normalized_body_sha(r.lines),), []).append(r)
     still_b: List[MethodRecord] = []
     for rb in leftover_b:
-        candidates = a_by_sha.get(rb.body_sha)
+        candidates = a_by_sha.get(_ident(rb) + (_normalized_body_sha(rb.lines),))
         hit = None
         for c in candidates or []:
             if c.match_key not in matched_a:
@@ -1156,12 +1162,14 @@ def diff_swfs(
 
         for cname in sorted(names_cb & names_ca):
             method_diffs = _diff_method_records(cls_b[cname], cls_a[cname], cname)
-            interesting = [m for m in method_diffs if m.status != "unchanged"]
+            real = [m for m in method_diffs if m.status in ("added", "removed", "changed")]
+            amb = [m for m in method_diffs if m.status == "ambiguous"]
             unchanged_n = sum(1 for m in method_diffs if m.status == "unchanged")
             bd.methods_unchanged += unchanged_n
-            bd.methods_changed += sum(1 for m in method_diffs if m.status == "changed")
-            bd.methods_added += sum(1 for m in method_diffs if m.status == "added")
-            bd.methods_removed += sum(1 for m in method_diffs if m.status == "removed")
+            bd.methods_changed += sum(1 for m in real if m.status == "changed")
+            bd.methods_added += sum(1 for m in real if m.status == "added")
+            bd.methods_removed += sum(1 for m in real if m.status == "removed")
+            bd.methods_ambiguous += len(amb)
             # surface disasm incompleteness — only fail analysis for methods
             # that are actually owned by a class/script. Unreferenced <orphan>
             # trailing bodies (padding/packing artifacts) go to notes only.
@@ -1175,15 +1183,23 @@ def diff_swfs(
                         bd.notes.append(msg + " (unreferenced orphan body)")
                     else:
                         incomplete.append(msg)
-            if not interesting and not include_unchanged:
+            if not real and not amb and not include_unchanged:
                 continue
-            status = "changed" if interesting else "unchanged"
+            # A class with confirmed add/remove/change is "changed"; a class
+            # with only unresolved orphan correspondences is "ambiguous"
+            # (never presented as a confirmed change).
+            if real:
+                status = "changed"
+            elif amb:
+                status = "ambiguous"
+            else:
+                status = "unchanged"
             cd = ClassDiff(
                 name=cname,
                 status=status,
                 before_methods={r.match_key: r.sig for r in cls_b[cname]},
                 after_methods={r.match_key: r.sig for r in cls_a[cname]},
-                method_diffs=method_diffs if include_unchanged else interesting,
+                method_diffs=method_diffs if include_unchanged else (real + amb),
             )
             bd.classes.append(cd)
 
@@ -1202,7 +1218,10 @@ def diff_swfs(
                         + tail
                     )
 
-    # Completeness
+    # Completeness — two independent dimensions:
+    #   * structural: parse / disassembly / truncation failures
+    #   * matching:   unresolved (ambiguous) orphan correspondences
+    # analysis_complete is True only when BOTH are clean.
     if incomplete:
         # de-dup while preserving order
         seen: Set[str] = set()
@@ -1210,15 +1229,15 @@ def diff_swfs(
             if reason not in seen:
                 seen.add(reason)
                 result.incomplete_reasons.append(reason)
-        result.analysis_complete = False
-    else:
-        result.analysis_complete = True
+    ambiguous_total = sum(b.methods_ambiguous for b in result.blocks)
+    result.analysis_complete = not result.incomplete_reasons and ambiguous_total == 0
 
     from .risk import assess_diff, build_verdict
 
     result.risks = assess_diff(result, before, after)
     result.verdict = build_verdict(result, before, after)
-    if not result.analysis_complete:
+    if result.incomplete_reasons:
+        # Structural failure: no trustworthy conclusion at all.
         result.verdict.status = "partial"
         if result.verdict.category != "identical":
             result.verdict.category = "analysis_incomplete"
@@ -1230,6 +1249,17 @@ def diff_swfs(
             "treated as a full comparison. "
             + result.verdict.summary
         )
+    elif ambiguous_total:
+        # Matching gap only: keep the evidence-based risk category, but the
+        # run is partial and the unresolved methods are called out.
+        result.verdict.status = "partial"
+        note = (
+            f"Matching incomplete: {ambiguous_total} unreferenced method "
+            f"correspondence(s) could not be resolved and are reported as "
+            f"ambiguous (excluded from confirmed change counts)."
+        )
+        if note not in result.verdict.summary:
+            result.verdict.summary = note + " " + result.verdict.summary
     return result
 
 

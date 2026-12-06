@@ -71,9 +71,14 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
     w(f"  DoABC blocks          : {result.doabc_before} → {result.doabc_after}")
     w(f"  Classes  + / − / ~    : {counts['classes_added']} / {counts['classes_removed']} / {counts['classes_changed']}")
     w(
-        f"  Methods  + / − / ~ / =: {counts['methods_added']} / {counts['methods_removed']} / "
-        f"{counts['methods_changed']} / {counts['methods_unchanged']}"
+        f"  Methods  + / − / ~ / ? / =: {counts['methods_added']} / {counts['methods_removed']} / "
+        f"{counts['methods_changed']} / {counts['methods_ambiguous']} / {counts['methods_unchanged']}"
     )
+    if counts["methods_ambiguous"]:
+        w(
+            "    (? = ambiguous: unreferenced methods with no reliable cross-file "
+            "correspondence — NOT counted as confirmed changes)"
+        )
     w(f"  Strings  + / −        : {counts['strings_added']} / {counts['strings_removed']}")
     w(f"  Tag content changes   : {counts['tag_changes']}")
     w(f"  Risk findings         : {counts['risks']}")
@@ -163,6 +168,8 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
                     w(f"                 sig: {m.after_sig}")
                 if m.status == "removed" and m.before_sig:
                     w(f"                 sig: {m.before_sig}")
+                if m.note:
+                    w(f"                 note: {m.note}")
                 if m.disasm_error:
                     w(f"                 disasm: {m.disasm_error}")
     if not any_change:
@@ -294,6 +301,7 @@ def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[
             "methods_removed": b.methods_removed,
             "methods_changed": b.methods_changed,
             "methods_unchanged": b.methods_unchanged,
+            "methods_ambiguous": b.methods_ambiguous,
             "strings_added_count": len(b.strings_added),
             "strings_removed_count": len(b.strings_removed),
             "classes": [],
@@ -317,12 +325,21 @@ def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[
                     "added_lines": m.added_lines,
                     "removed_lines": m.removed_lines,
                 }
+                if m.note:
+                    md["note"] = m.note
                 if include_unified and m.unified:
                     md["unified"] = m.unified
                 if m.status == "added" and not include_unified:
                     md["after_body_head"] = m.after_body[:50]
                 if m.status == "removed" and not include_unified:
                     md["before_body_head"] = m.before_body[:50]
+                if m.status == "ambiguous":
+                    # Keep a small body head so the unresolved method can be
+                    # inspected without the full unified-diff payload.
+                    if m.before_body:
+                        md["before_body_head"] = m.before_body[:50]
+                    if m.after_body:
+                        md["after_body_head"] = m.after_body[:50]
                 cd["methods"].append(md)
             bd["classes"].append(cd)
         data["blocks"].append(bd)
@@ -360,6 +377,7 @@ h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #2a3440; pad
 .st-added { color: #4ade80; }
 .st-removed { color: #f87171; }
 .st-changed { color: #fbbf24; }
+.st-ambiguous { color: #c084fc; }
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid #2a3440; vertical-align: top; }
 th { color: #9aa7b5; font-weight: 600; }
@@ -428,10 +446,14 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
                 continue
             method_bits = []
             for m in interesting:
+                note_html = (
+                    f"<br><span class='meta'>{_esc(m.note)}</span>" if m.note else ""
+                )
                 method_bits.append(
                     f"<li><span class='st-{_esc(m.status)}'>[{_esc(m.status)}]</span> "
                     f"<code>{_esc(m.key)}</code>"
                     + (f" <span class='meta'>(+{m.added_lines}/-{m.removed_lines})</span>" if m.status == "changed" else "")
+                    + note_html
                     + "</li>"
                 )
             class_rows.append(
@@ -550,6 +572,7 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
     <div class="value">{counts['methods_added'] + counts['methods_removed'] + counts['methods_changed']}</div>
     <div class="meta">
       methods +{counts['methods_added']} / −{counts['methods_removed']} / ~{counts['methods_changed']}<br>
+      methods ambiguous (unresolved): {counts['methods_ambiguous']}<br>
       methods unchanged: {counts['methods_unchanged']}<br>
       classes +{counts['classes_added']} / −{counts['classes_removed']} / ~{counts['classes_changed']}<br>
       strings +{counts['strings_added']} / −{counts['strings_removed']}<br>

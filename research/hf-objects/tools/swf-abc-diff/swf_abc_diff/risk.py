@@ -112,6 +112,10 @@ def _scan_strings_for_risk(
 ) -> List[RiskFinding]:
     findings: List[RiskFinding] = []
     seen_urls: Set[str] = set()
+    # URLs already reported through the "Added <X> string" pattern findings
+    # below — suppressing the separate category="url" entry for the same URL
+    # avoids duplicate findings for one piece of evidence.
+    urls_in_string_findings: Set[str] = set()
     base = baseline_strings or set()
     for s in strings:
         # Only flag strings that are NEW relative to baseline when baseline given
@@ -119,6 +123,15 @@ def _scan_strings_for_risk(
             continue
         for pattern, severity, message in SUSPICIOUS_STRING_RES:
             if re.search(pattern, s, re.I):
+                s_urls = set(URL_RE.findall(s))
+                # Exact duplicate of an already-reported URL string — one
+                # finding per distinct URL is enough.
+                if (
+                    s_urls
+                    and s_urls <= urls_in_string_findings
+                    and s.strip() in s_urls
+                ):
+                    break
                 detail = prefix
                 sev = severity
                 if severity in ("high", "critical") and any(
@@ -140,25 +153,28 @@ def _scan_strings_for_risk(
                         confirmed=True,  # fact: string is present and new
                     )
                 )
+                # This finding already carries the URL(s) as evidence.
+                urls_in_string_findings |= s_urls
                 break
         for m in URL_RE.findall(s):
-            if m not in seen_urls:
-                seen_urls.add(m)
-                sev = "high"
-                detail = prefix
-                if any(h in m.lower() for h in BENIGN_URL_HINTS):
-                    sev = "medium"
-                    detail = prefix + " — known/community host"
-                findings.append(
-                    RiskFinding(
-                        severity=sev,
-                        category="url",
-                        message=f"URL present: {m}",
-                        detail=detail,
-                        evidence=m,
-                        confirmed=True,
-                    )
+            if m in urls_in_string_findings or m in seen_urls:
+                continue
+            seen_urls.add(m)
+            sev = "high"
+            detail = prefix
+            if any(h in m.lower() for h in BENIGN_URL_HINTS):
+                sev = "medium"
+                detail = prefix + " — known/community host"
+            findings.append(
+                RiskFinding(
+                    severity=sev,
+                    category="url",
+                    message=f"URL present: {m}",
+                    detail=detail,
+                    evidence=m,
+                    confirmed=True,
                 )
+            )
         for m in IP_RE.findall(s):
             # Skip version-like 0.0.0.0 noise partially — still report
             findings.append(
@@ -495,6 +511,13 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
       suspicious_changes_detected— high/critical heuristic findings present
       analysis_incomplete        — parse/disasm failures; no trustworthy conclusion
 
+    Completeness has two independent dimensions:
+      * structural (``incomplete_reasons``): parse/disassembly/truncation
+        failures → category ``analysis_incomplete``, status ``partial``.
+      * matching (ambiguous orphan correspondences): the risk category is
+        still reported from confirmed evidence, but status is ``partial``
+        and the gap is listed as a limitation.
+
     NEVER returns a "verified safe" claim.
     """
     limitations: List[str] = [
@@ -506,13 +529,22 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
         "the SWF, and runtime data files are out of scope.",
     ]
 
-    if not result.analysis_complete:
+    structural_incomplete = bool(result.incomplete_reasons)
+    ambiguous_n = sum(b.methods_ambiguous for b in result.blocks)
+
+    if structural_incomplete:
         for r in result.incomplete_reasons[:15]:
             limitations.append(f"Incomplete parse: {r}")
+    if ambiguous_n:
+        limitations.append(
+            f"{ambiguous_n} unreferenced method correspondence(s) unresolved "
+            f"(ambiguous) — reported separately and excluded from confirmed "
+            f"change counts."
+        )
 
     if result.before_sha256 == result.after_sha256:
         return AnalysisVerdict(
-            status="complete" if result.analysis_complete else "partial",
+            status="complete" if not structural_incomplete else "partial",
             category="identical",
             summary=(
                 "Inputs are byte-identical. There are no differences to analyze. "
@@ -521,7 +553,7 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
             limitations=limitations,
         )
 
-    if not result.analysis_complete:
+    if structural_incomplete:
         return AnalysisVerdict(
             status="partial",
             category="analysis_incomplete",
@@ -532,6 +564,7 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
             limitations=limitations,
         )
 
+    status = "partial" if ambiguous_n else "complete"
     high_crit = [
         f
         for f in result.risks
@@ -553,7 +586,7 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
     if high_crit:
         top = "; ".join(f.message[:100] for f in high_crit[:3])
         return AnalysisVerdict(
-            status="complete",
+            status=status,
             category="suspicious_changes_detected",
             summary=(
                 f"Changes relative to baseline include {len(high_crit)} high/critical "
@@ -565,7 +598,7 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
 
     if code_changes == 0:
         return AnalysisVerdict(
-            status="complete",
+            status=status,
             category="no_suspicious_changes",
             summary=(
                 "No suspicious changes detected relative to the baseline within the "
@@ -576,7 +609,7 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
         )
 
     return AnalysisVerdict(
-        status="complete",
+        status=status,
         category="changes_detected",
         summary=(
             f"Differences from baseline detected ({code_changes} counted change units) "

@@ -152,7 +152,9 @@ def _cmd_diff(args: argparse.Namespace) -> int:
     )
     high_risk = any(r.severity in ("critical", "high") for r in result.risks)
     if not result.analysis_complete:
-        # Exit 3: analysis incomplete — distinct from policy failure
+        # Exit 3: analysis incomplete — structural parse/disasm failures OR
+        # unresolved (ambiguous) method correspondences. Distinct from a
+        # policy failure (exit 1), even when reports were still written.
         return 3
     if args.fail_on_change and interesting:
         return 1
