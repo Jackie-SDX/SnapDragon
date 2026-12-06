@@ -1,0 +1,1312 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-06 23:48:49
+
+BASELINE (before)
+  path     : /tmp/opencode/baseline/vanilla.swf
+  sha256   : 42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t498_HFv0.7+_Epic_Mode_3.9/extracted.swf
+  sha256   : f344c2457dc27f1a03f515dc2dc3ece76467766de9b92555ca7a70511ee4e174
+  signature: FWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 1 / 0 / 13
+  Methods  + / − / ~ / ? / =: 207 / 0 / 34 / 0 / 15945
+  Strings  + / −        : 983 / 0
+  Tag content changes   : 4
+  Risk findings         : 26
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 1 class(es) added: Game::HFMod. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (4 tag(s))
+  [changed ] DefineBinaryData         (# 87) b#156 → a#156  size 6506 → 9483
+             sha c55d55bd95ded5c8… → e78e5915b5800ae5…
+  [changed ] DefineBinaryData         (# 87) b#199 → a#199  size 61338 → 4880150
+             sha 2375fde9f3a4e6a9… → 777ec9dfdb3a1893…
+  [changed ] DefineBinaryData         (# 87) b#411 → a#411  size 4021553 → 13727279
+             sha bc8755048b64cf96… → 49e7d207a66fc97b…
+  [changed ] DoABC                    (# 82) b#485 → a#485  size 2088833 → 2280692
+             sha 1cf6bbf42c8583a7… → 859ed6b8f74c294c…
+
+RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           new_class          1 class(es) added: Game::HFMod
+      detail: New classes are the primary vehicle for injected logic in mods.
+      evidence: Game::HFMod
+  [MEDIUM]         api_reference      added code references SharedObject: Game::HFMod.Game:HFMod::profData/0
+      detail: 000f: getlex flash.net::SharedObject
+      evidence: Game::HFMod.Game:HFMod::profData/0
+      
+  [MEDIUM]         api_reference      added code references getDefinitionByName: Game::HFMod.Game:HFMod::moreLoad/0
+      detail: 0022: findpropstrict flash.utils::getDefinitionByName
+      evidence: Game::HFMod.Game:HFMod::moreLoad/0
+      
+  [MEDIUM]         modified_logic     5 method(s) with substantial bytecode changes: Game::ObjH.Run/0 (+17/-0); Game::World.GenLevelUpMsg/0 (+8/-0); Game::World.KeySynched/0 (+9/-0); Game::World.Run/2 (+17/-0); Page::CharList.OnEnterFrame/0 (+8/-3)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Game::ObjH.Run/0 (+17/-0); Game::World.GenLevelUpMsg/0 (+8/-0); Game::World.KeySynched/0 (+9/-0); Game::World.Run/2 (+17/-0); Page::CharList.OnEnterFrame/0 (+8/-3)
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: '<story>\n\t<storyid>story10</storyid>\n\t<storylevel>16</storylevel>\n\t<bar>\n\t\t<bgm>09.mp3</bgm>\n\t\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>40000'
+      detail: added constant pool string
+      evidence: '<story>\n\t<storyid>story10</storyid>\n\t<storylevel>16</storylevel>\n\t<bar>\n\t\t<bgm>09.mp3</bgm>\n\t\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>40000</right>\n\t\t<effect>showTitle</effect>\n\t\t<drama><state>start</state><o><s>lucas</s><id>lucas</id><f>0'
+  [MEDIUM]         string_flood       983 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [MEDIUM]         api_increase       API reference count increased for SharedObject: 6 → 7
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: Game::HFMod.Game:HFMod::profData/0: 000f: getlex flash.net::SharedObject
+  [MEDIUM]         api_increase       API reference count increased for getDefinitionByName: 0 → 2
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: Game::HFMod.Game:HFMod::moreLoad/0: 0022: findpropstrict flash.utils::getDefinitionByName
+  [LOW]            tag_change         3 non-ABC tag payload(s) changed (codes: [87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [LOW]            api_reference      added code references MouseEvent: Game::HFMod.Game:HFMod::boot2/0
+      detail: 0090: getlex flash.events::MouseEvent
+      evidence: Game::HFMod.Game:HFMod::boot2/0
+      
+  [LOW]            api_reference      added code references XML: Game::HFMod.Game:HFMod::boot2/0
+      detail: 0156: findpropstrict XML
+      evidence: Game::HFMod.Game:HFMod::boot2/0
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.Game:HFMod::inFight/0
+      detail: 0010: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.Game:HFMod::inFight/0
+      
+  [LOW]            api_reference      added code references MouseEvent: Game::HFMod.Game:HFMod::onStageMouse/1
+      detail: 0017: coerce flash.events::MouseEvent
+      evidence: Game::HFMod.Game:HFMod::onStageMouse/1
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.Game:HFMod::drvTick/0
+      detail: 009b: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.Game:HFMod::drvTick/0
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.Game:HFMod::tourScore/1
+      detail: 017f: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.Game:HFMod::tourScore/1
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.Game:HFMod::tourBox/1
+      detail: 0015: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.Game:HFMod::tourBox/1
+      
+  [LOW]            api_reference      added code references XML: Game::HFMod.Game:HFMod::moreLoad/0
+      detail: 005c: findpropstrict XML
+      evidence: Game::HFMod.Game:HFMod::moreLoad/0
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.say/2
+      detail: 001d: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.say/2
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.tick/1
+      detail: 001f: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.tick/1
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.boxTick/1
+      detail: 0090: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.boxTick/1
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.Game:HFMod::onFrame/1
+      detail: 0025: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.Game:HFMod::onFrame/1
+      
+  [LOW]            api_reference      added code references getTimer: Game::HFMod.Game:HFMod::ui/0
+      detail: 0108: findpropstrict flash.utils::getTimer
+      evidence: Game::HFMod.Game:HFMod::ui/0
+      
+  [LOW]            api_increase       API reference count increased for MouseEvent: 0 → 3
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: Game::HFMod.Game:HFMod::boot2/0: 0090: getlex flash.events::MouseEvent
+  [LOW]            api_increase       API reference count increased for XML: 1 → 7
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: Game::HFMod.Game:HFMod::boot2/0: 0156: findpropstrict XML
+  [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 834 in changed methods
+  [INFO]           api_increase       API reference count increased for getTimer: 2 → 28
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: Game::HFMod.Game:HFMod::inFight/0: 0010: findpropstrict flash.utils::getTimer
+
+CLASS / METHOD CHANGES
+  DoABC block #1 name='frame2'
+    abc sha before: 2ff8a9476f13eb816bcecb806dc39f5851eb9528681113b3315841d513f8804b
+    abc sha after : 86d5303c60cdc91e16efd29927d0adec578790f7b0ddefc2bd6a35cb3288e8b1
+    [ADDED   ] Game::HFMod
+      [added    ] Game::HFMod.Game:HFMod::camCalc/1
+                 sig: Game:HFMod/private/camCalc(Game::World) -> void
+      [added    ] Game::HFMod.camX/2
+                 sig: Game:HFMod/camX(Game::World, Number) -> Number
+      [added    ] Game::HFMod.camS/2
+                 sig: Game:HFMod/camS(Game::World, Number) -> Number
+      [added    ] Game::HFMod.roster/0
+                 sig: Game:HFMod/roster() -> void
+      [added    ] Game::HFMod.Game:HFMod::roster2/0
+                 sig: Game:HFMod/private/roster2() -> void
+      [added    ] Game::HFMod.Game:HFMod::portLoad/0
+                 sig: Game:HFMod/private/portLoad() -> void
+      [added    ] Game::HFMod.Game:HFMod::portOne/2
+                 sig: Game:HFMod/private/portOne(flash.utils::ByteArray, String) -> Boolean
+      [added    ] Game::HFMod.pages/0
+                 sig: Game:HFMod/pages() -> int
+      [added    ] Game::HFMod.Game:HFMod::profData/0
+                 sig: Game:HFMod/private/profData() -> Object
+      [added    ] Game::HFMod.Game:HFMod::profC/1
+                 sig: Game:HFMod/private/profC(String) -> int
+      [added    ] Game::HFMod.Game:HFMod::profSave/0
+                 sig: Game:HFMod/private/profSave() -> void
+      [added    ] Game::HFMod.boot/0
+                 sig: Game:HFMod/boot() -> void
+      [added    ] Game::HFMod.Game:HFMod::boot2/0
+                 sig: Game:HFMod/private/boot2() -> void
+      [added    ] Game::HFMod.Game:HFMod::heroByNo/1
+                 sig: Game:HFMod/private/heroByNo(int) -> String
+      [added    ] Game::HFMod.Game:HFMod::unlock/1
+                 sig: Game:HFMod/private/unlock(String) -> void
+      [added    ] Game::HFMod.Game:HFMod::syncLevels/0
+                 sig: Game:HFMod/private/syncLevels() -> void
+      [added    ] Game::HFMod.lu/4
+                 sig: Game:HFMod/lu(Array, Array, int, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::lu2/4
+                 sig: Game:HFMod/private/lu2(Array, Array, int, int) -> void
+      [added    ] Game::HFMod.sMax/0
+                 sig: Game:HFMod/sMax() -> int
+      [added    ] Game::HFMod.noLM/0
+                 sig: Game:HFMod/noLM() -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::frame2/0
+                 sig: Game:HFMod/private/frame2() -> void
+      [added    ] Game::HFMod.Game:HFMod::inFight/0
+                 sig: Game:HFMod/private/inFight() -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::onMenuKey/1
+                 sig: Game:HFMod/private/onMenuKey(flash.events::KeyboardEvent) -> void
+      [added    ] Game::HFMod.Game:HFMod::menuKey/1
+                 sig: Game:HFMod/private/menuKey(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::usable/1
+                 sig: Game:HFMod/private/usable(String) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::menuId/0
+                 sig: Game:HFMod/private/menuId() -> String
+      [added    ] Game::HFMod.Game:HFMod::menuNext/1
+                 sig: Game:HFMod/private/menuNext(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::menuLevel/1
+                 sig: Game:HFMod/private/menuLevel(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::menuStage/1
+                 sig: Game:HFMod/private/menuStage(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::menuGold/0
+                 sig: Game:HFMod/private/menuGold() -> void
+      [added    ] Game::HFMod.Game:HFMod::menuFree/0
+                 sig: Game:HFMod/private/menuFree() -> void
+      [added    ] Game::HFMod.Game:HFMod::onOff/1
+                 sig: Game:HFMod/private/onOff(Boolean) -> String
+      [added    ] Game::HFMod.Game:HFMod::lk/2
+                 sig: Game:HFMod/private/lk(String, String) -> String
+      [added    ] Game::HFMod.Game:HFMod::sw/3
+                 sig: Game:HFMod/private/sw(String, String, Boolean) -> String
+      [added    ] Game::HFMod.Game:HFMod::opt/3
+                 sig: Game:HFMod/private/opt(String, String, Boolean) -> String
+      [added    ] Game::HFMod.Game:HFMod::onMenuLink/1
+                 sig: Game:HFMod/private/onMenuLink(flash.events::TextEvent) -> void
+      [added    ] Game::HFMod.Game:HFMod::menuCmd/1
+                 sig: Game:HFMod/private/menuCmd(String) -> void
+      [added    ] Game::HFMod.Game:HFMod::autoSet/1
+                 sig: Game:HFMod/private/autoSet(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::setSave/0
+                 sig: Game:HFMod/private/setSave() -> void
+      [added    ] Game::HFMod.Game:HFMod::safeSetLoad/0
+                 sig: Game:HFMod/private/safeSetLoad() -> void
+      [added    ] Game::HFMod.Game:HFMod::setLoad/0
+                 sig: Game:HFMod/private/setLoad() -> void
+      [added    ] Game::HFMod.Game:HFMod::allyApply/1
+                 sig: Game:HFMod/private/allyApply(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::allyOrderSet/1
+                 sig: Game:HFMod/private/allyOrderSet(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::allyHas/2
+                 sig: Game:HFMod/private/allyHas(String, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::partyStr/0
+                 sig: Game:HFMod/private/partyStr() -> String
+      [added    ] Game::HFMod.Game:HFMod::allyAdd/1
+                 sig: Game:HFMod/private/allyAdd(String) -> void
+      [added    ] Game::HFMod.Game:HFMod::allyAddAll/0
+                 sig: Game:HFMod/private/allyAddAll() -> void
+      [added    ] Game::HFMod.Game:HFMod::allyRemoveAt/1
+                 sig: Game:HFMod/private/allyRemoveAt(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::allyClear/0
+                 sig: Game:HFMod/private/allyClear() -> void
+      [added    ] Game::HFMod.Game:HFMod::menuApply/1
+                 sig: Game:HFMod/private/menuApply(String) -> void
+      [added    ] Game::HFMod.Game:HFMod::onStageMouse/1
+                 sig: Game:HFMod/private/onStageMouse(flash.events::MouseEvent) -> void
+      [added    ] Game::HFMod.Game:HFMod::mouse2/0
+                 sig: Game:HFMod/private/mouse2() -> void
+      [added    ] Game::HFMod.Game:HFMod::mkBtn/7
+                 sig: Game:HFMod/private/mkBtn(String, String, Number, Number, Number, Number, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::castApply/1
+                 sig: Game:HFMod/private/castApply(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::stMeasure/2
+                 sig: Game:HFMod/private/stMeasure(Object, flash.display::Stage) -> void
+      [added    ] Game::HFMod.Game:HFMod::mkRow/2
+                 sig: Game:HFMod/private/mkRow(String, String) -> void
+      [added    ] Game::HFMod.Game:HFMod::rowDraw/3
+                 sig: Game:HFMod/private/rowDraw(flash.display::Sprite, int, Object) -> void
+      [added    ] Game::HFMod.Game:HFMod::btnTick/0
+                 sig: Game:HFMod/private/btnTick() -> void
+      [added    ] Game::HFMod.Game:HFMod::onDrv/1
+                 sig: Game:HFMod/private/onDrv(flash.events::Event) -> void
+      [added    ] Game::HFMod.Game:HFMod::drvTick/0
+                 sig: Game:HFMod/private/drvTick() -> void
+      [added    ] Game::HFMod.Game:HFMod::vsReady/1
+                 sig: Game:HFMod/private/vsReady(Boolean) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::safeFollow/1
+                 sig: Game:HFMod/private/safeFollow(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::followTick/1
+                 sig: Game:HFMod/private/followTick(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::sideName/1
+                 sig: Game:HFMod/private/sideName(Array) -> String
+      [added    ] Game::HFMod.Game:HFMod::tourName/0
+                 sig: Game:HFMod/private/tourName() -> String
+      [added    ] Game::HFMod.Game:HFMod::tourPool/0
+                 sig: Game:HFMod/private/tourPool() -> Array
+      [added    ] Game::HFMod.Game:HFMod::tourSet/0
+                 sig: Game:HFMod/private/tourSet() -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::tourBegin/0
+                 sig: Game:HFMod/private/tourBegin() -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::tourStart/0
+                 sig: Game:HFMod/private/tourStart() -> void
+      [added    ] Game::HFMod.Game:HFMod::champSave/1
+                 sig: Game:HFMod/private/champSave(String) -> void
+      [added    ] Game::HFMod.Game:HFMod::tourScore/1
+                 sig: Game:HFMod/private/tourScore(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::safeTour/1
+                 sig: Game:HFMod/private/safeTour(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::tourShow/1
+                 sig: Game:HFMod/private/tourShow(Boolean) -> void
+      [added    ] Game::HFMod.Game:HFMod::tourBox/1
+                 sig: Game:HFMod/private/tourBox(Object) -> void
+      [added    ] Game::HFMod.Game:HFMod::btTactic/2
+                 sig: Game:HFMod/private/btTactic(Game::World, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::demonMake/0
+                 sig: Game:HFMod/private/demonMake() -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::demonOpen/0
+                 sig: Game:HFMod/private/demonOpen() -> void
+      [added    ] Game::HFMod.Game:HFMod::fixIds/1
+                 sig: Game:HFMod/private/fixIds(String) -> String
+      [added    ] Game::HFMod.Game:HFMod::moreLoad/0
+                 sig: Game:HFMod/private/moreLoad() -> void
+      [added    ] Game::HFMod.Game:HFMod::safeMore/0
+                 sig: Game:HFMod/private/safeMore() -> void
+      [added    ] Game::HFMod.Game:HFMod::menuPlay/1
+                 sig: Game:HFMod/private/menuPlay(int) -> void
+      [added    ] Game::HFMod.Game:HFMod::safeStory/1
+                 sig: Game:HFMod/private/safeStory(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::storyTick/1
+                 sig: Game:HFMod/private/storyTick(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::safeAura/1
+                 sig: Game:HFMod/private/safeAura(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::auraTick/1
+                 sig: Game:HFMod/private/auraTick(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::extraOne/6
+                 sig: Game:HFMod/private/extraOne(String, String, int, int, int, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::menuDraw/0
+                 sig: Game:HFMod/private/menuDraw() -> void
+      [added    ] Game::HFMod.Game:HFMod::onMenuFrame/1
+                 sig: Game:HFMod/private/onMenuFrame(flash.events::Event) -> void
+      [added    ] Game::HFMod.Game:HFMod::cheat/1
+                 sig: Game:HFMod/private/cheat(Game::World) -> void
+      [added    ] Game::HFMod.noLogin/0
+                 sig: Game:HFMod/noLogin() -> Boolean
+      [added    ] Game::HFMod.noReport/0
+                 sig: Game:HFMod/noReport() -> Boolean
+      [added    ] Game::HFMod.noPause/0
+                 sig: Game:HFMod/noPause() -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::btOn/0
+                 sig: Game:HFMod/private/btOn() -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::safeBattle/1
+                 sig: Game:HFMod/private/safeBattle(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::battle/1
+                 sig: Game:HFMod/private/battle(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::btOrder/1
+                 sig: Game:HFMod/private/btOrder(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::btStuck/1
+                 sig: Game:HFMod/private/btStuck(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::allyValid/3
+                 sig: Game:HFMod/private/allyValid(Game::ObjH, String, Game::World) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::allyName/1
+                 sig: Game:HFMod/private/allyName(String) -> String
+      [added    ] Game::HFMod.Game:HFMod::allyPick/0
+                 sig: Game:HFMod/private/allyPick() -> String
+      [added    ] Game::HFMod.Game:HFMod::safeAllyKey/2
+                 sig: Game:HFMod/private/safeAllyKey(Game::World, Boolean) -> void
+      [added    ] Game::HFMod.Game:HFMod::allyKey/2
+                 sig: Game:HFMod/private/allyKey(Game::World, Boolean) -> void
+      [added    ] Game::HFMod.Game:HFMod::safeAlly/1
+                 sig: Game:HFMod/private/safeAlly(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::teamHero/2
+                 sig: Game:HFMod/private/teamHero(Game::World, int) -> Game::ObjH
+      [added    ] Game::HFMod.Game:HFMod::allyTick/1
+                 sig: Game:HFMod/private/allyTick(Game::World) -> void
+      [added    ] Game::HFMod.pagesText/0
+                 sig: Game:HFMod/pagesText() -> String
+      [added    ] Game::HFMod.noBanner/1
+                 sig: Game:HFMod/noBanner(Object) -> Boolean
+      [added    ] Game::HFMod.noBox/0
+                 sig: Game:HFMod/noBox() -> Boolean
+      [added    ] Game::HFMod.promoHide/1
+                 sig: Game:HFMod/promoHide(int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::optAdd/4
+                 sig: Game:HFMod/private/optAdd(Array, String, int, String) -> void
+      [added    ] Game::HFMod.opts/1
+                 sig: Game:HFMod/opts(Array) -> void
+      [added    ] Game::HFMod.Game:HFMod::zeros/0
+                 sig: Game:HFMod/private/zeros() -> Array
+      [added    ] Game::HFMod.Game:HFMod::nulls/0
+                 sig: Game:HFMod/private/nulls() -> Array
+      [added    ] Game::HFMod.Game:HFMod::resetBrain/0
+                 sig: Game:HFMod/private/resetBrain() -> void
+      [added    ] Game::HFMod.Game:HFMod::brainFail/0
+                 sig: Game:HFMod/private/brainFail() -> void
+      [added    ] Game::HFMod.Game:HFMod::scan/4
+                 sig: Game:HFMod/private/scan(Game::ObjH, Game::World, int, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::errandOK/3
+                 sig: Game:HFMod/private/errandOK(Game::ObjH, Game::Obj, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::watchReset/3
+                 sig: Game:HFMod/private/watchReset(Game::ObjH, int, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::endErrand/4
+                 sig: Game:HFMod/private/endErrand(Game::ObjH, int, int, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::startErrand/6
+                 sig: Game:HFMod/private/startErrand(Game::ObjH, int, int, int, Game::Obj, Number) -> void
+      [added    ] Game::HFMod.Game:HFMod::think/1
+                 sig: Game:HFMod/private/think(Game::ObjH) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::pressRun/3
+                 sig: Game:HFMod/private/pressRun(Game::ObjH, Boolean, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::steer/6
+                 sig: Game:HFMod/private/steer(Game::ObjH, Number, Number, Number, Number, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::act/1
+                 sig: Game:HFMod/private/act(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::chReset/0
+                 sig: Game:HFMod/private/chReset() -> void
+      [added    ] Game::HFMod.Game:HFMod::chPre/1
+                 sig: Game:HFMod/private/chPre(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::chSafe/1
+                 sig: Game:HFMod/private/chSafe(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::chBody/1
+                 sig: Game:HFMod/private/chBody(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::chListed/2
+                 sig: Game:HFMod/private/chListed(Array, String) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chNote/6
+                 sig: Game:HFMod/private/chNote(Game::ObjH, Game::Obj, Data::Attack, int, Number, Number) -> void
+      [added    ] Game::HFMod.Game:HFMod::chMark/6
+                 sig: Game:HFMod/private/chMark(int, int, int, Number, Number, Game::Obj) -> void
+      [added    ] Game::HFMod.Game:HFMod::chScan/2
+                 sig: Game:HFMod/private/chScan(Game::ObjH, Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::chNeutral/2
+                 sig: Game:HFMod/private/chNeutral(Game::ObjH, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::chInsert/3
+                 sig: Game:HFMod/private/chInsert(Game::ObjH, String, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::chDefend/4
+                 sig: Game:HFMod/private/chDefend(Game::ObjH, Game::World, int, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chNear/6
+                 sig: Game:HFMod/private/chNear(Game::ObjH, Game::World, Game::Obj, Number, Number, Boolean) -> Game::Obj
+      [added    ] Game::HFMod.Game:HFMod::chTech/4
+                 sig: Game:HFMod/private/chTech(Game::ObjH, Game::World, int, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::chScore/2
+                 sig: Game:HFMod/private/chScore(Game::ObjH, Data::Action) -> Number
+      [added    ] Game::HFMod.Game:HFMod::chPost/1
+                 sig: Game:HFMod/private/chPost(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::chRanged/1
+                 sig: Game:HFMod/private/chRanged(Game::Obj) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chLegal/2
+                 sig: Game:HFMod/private/chLegal(Game::ObjH, Data::A_KeyTgr) -> Data::Action
+      [added    ] Game::HFMod.Game:HFMod::chInBox/4
+                 sig: Game:HFMod/private/chInBox(Game::ObjH, Data::Action, Number, Number) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chCount/3
+                 sig: Game:HFMod/private/chCount(Game::ObjH, Game::World, Data::Action) -> int
+      [added    ] Game::HFMod.Game:HFMod::chStrike/5
+                 sig: Game:HFMod/private/chStrike(Game::ObjH, Game::Obj, int, int, Boolean) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chEscape/4
+                 sig: Game:HFMod/private/chEscape(Game::ObjH, Game::World, int, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chRetreat/4
+                 sig: Game:HFMod/private/chRetreat(Game::ObjH, Game::World, int, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chSpace/4
+                 sig: Game:HFMod/private/chSpace(Game::ObjH, Game::World, int, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::chLane/2
+                 sig: Game:HFMod/private/chLane(Game::ObjH, Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::chAttack/4
+                 sig: Game:HFMod/private/chAttack(Game::ObjH, Game::World, int, int) -> void
+      [added    ] Game::HFMod.Game:HFMod::chStrongNear/2
+                 sig: Game:HFMod/private/chStrongNear(Game::ObjH, Game::World) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chStats0/0
+                 sig: Game:HFMod/private/chStats0() -> void
+      [added    ] Game::HFMod.Game:HFMod::chAdd/3
+                 sig: Game:HFMod/private/chAdd(int, int, Number) -> void
+      [added    ] Game::HFMod.chReport/0
+                 sig: Game:HFMod/chReport() -> String
+      [added    ] Game::HFMod.Game:HFMod::chMates/1
+                 sig: Game:HFMod/private/chMates(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::chLow/0
+                 sig: Game:HFMod/private/chLow() -> Number
+      [added    ] Game::HFMod.Game:HFMod::chMateOn/2
+                 sig: Game:HFMod/private/chMateOn(Game::ObjH, Game::Obj) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chHold/2
+                 sig: Game:HFMod/private/chHold(Game::ObjH, Game::Obj) -> void
+      [added    ] Game::HFMod.Game:HFMod::chTarget/1
+                 sig: Game:HFMod/private/chTarget(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::chClosest/2
+                 sig: Game:HFMod/private/chClosest(Game::ObjH, Game::ObjH) -> Boolean
+      [added    ] Game::HFMod.chPotWant/3
+                 sig: Game:HFMod/chPotWant(Game::ObjH, Game::Obj, int) -> Boolean
+      [added    ] Game::HFMod.chHorseOK/1
+                 sig: Game:HFMod/chHorseOK(Game::ObjH) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chRange/3
+                 sig: Game:HFMod/private/chRange(Game::ObjH, Game::World, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chReady/2
+                 sig: Game:HFMod/private/chReady(Game::ObjH, Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::chPackPick/1
+                 sig: Game:HFMod/private/chPackPick(Game::World) -> Game::Obj
+      [added    ] Game::HFMod.Game:HFMod::chRegroup/4
+                 sig: Game:HFMod/private/chRegroup(Game::ObjH, Game::World, int, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::chCav/3
+                 sig: Game:HFMod/private/chCav(Game::ObjH, Game::World, int) -> Boolean
+      [added    ] Game::HFMod.say/2
+                 sig: Game:HFMod/say(String, int) -> void
+      [added    ] Game::HFMod.onKey/2
+                 sig: Game:HFMod/onKey(Game::World, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::release/0
+                 sig: Game:HFMod/private/release() -> void
+      [added    ] Game::HFMod.Game:HFMod::talking/1
+                 sig: Game:HFMod/private/talking(Game::World) -> Boolean
+      [added    ] Game::HFMod.isAuto/1
+                 sig: Game:HFMod/isAuto(Game::ObjH) -> Boolean
+      [added    ] Game::HFMod.pre/1
+                 sig: Game:HFMod/pre(Game::ObjH) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::safeThink/1
+                 sig: Game:HFMod/private/safeThink(Game::ObjH) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::safeAct/1
+                 sig: Game:HFMod/private/safeAct(Game::ObjH) -> void
+      [added    ] Game::HFMod.post/1
+                 sig: Game:HFMod/post(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::safeSquadCommand/1
+                 sig: Game:HFMod/private/safeSquadCommand(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::squadFail/0
+                 sig: Game:HFMod/private/squadFail() -> void
+      [added    ] Game::HFMod.Game:HFMod::squadReset/0
+                 sig: Game:HFMod/private/squadReset() -> void
+      [added    ] Game::HFMod.Game:HFMod::hostile/2
+                 sig: Game:HFMod/private/hostile(Game::ObjH, int) -> Boolean
+      [added    ] Game::HFMod.Game:HFMod::localHeroes/1
+                 sig: Game:HFMod/private/localHeroes(Game::World) -> Array
+      [added    ] Game::HFMod.Game:HFMod::squadPlan/1
+                 sig: Game:HFMod/private/squadPlan(Game::World) -> void
+      [added    ] Game::HFMod.Game:HFMod::squadPre/1
+                 sig: Game:HFMod/private/squadPre(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::squadPost/1
+                 sig: Game:HFMod/private/squadPost(Game::ObjH) -> void
+      [added    ] Game::HFMod.Game:HFMod::squadCommand/1
+                 sig: Game:HFMod/private/squadCommand(Game::World) -> void
+      [added    ] Game::HFMod.klen/3
+                 sig: Game:HFMod/klen(Game::World, NetworkData::ManList, int) -> int
+      [added    ] Game::HFMod.tick/1
+                 sig: Game:HFMod/tick(Game::World) -> void
+      [added    ] Game::HFMod.boxTick/1
+                 sig: Game:HFMod/boxTick(Object) -> void
+      [added    ] Game::HFMod.Game:HFMod::onFrame/1
+                 sig: Game:HFMod/private/onFrame(flash.events::Event) -> void
+      [added    ] Game::HFMod.Game:HFMod::ui/0
+                 sig: Game:HFMod/private/ui() -> void
+      [added    ] Game::HFMod.<init>/0
+                 sig: Game:HFMod/HFMod() -> *
+      [added    ] Game::HFMod.<cinit>/0
+                 sig: anonymous_15596() -> *
+    [CHANGED ] <orphan>
+      [added    ] <orphan>.#15405/0
+                 sig: anonymous_15405() -> *
+    [CHANGED ] Console
+      [changed  ] Console.AddClickAwayAd/0  (+4/-0 lines)
+      [changed  ] Console.LevelUpRequestToServer/1  (+4/-0 lines)
+      [changed  ] Console.deactivate/1  (+4/-0 lines)
+    [CHANGED ] Data::Spt
+      [changed  ] Data::Spt.LMall/0  (+4/-0 lines)
+    [CHANGED ] Game::ObjH
+      [changed  ] Game::ObjH.AI/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiApproachCamp/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiApproachCastle/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiApproachHorse/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiApproachItem/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiApproachMelee/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiApproachRange/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiApproachRegion/1  (+7/-0 lines)
+      [changed  ] Game::ObjH.AiApproachWithItem/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiAttackMelee/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiAttackMove/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiAttackRange/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiDefend/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.AiFollowCommanderWhenNoTarget/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.ApproachGoPoint/0  (+6/-0 lines)
+      [changed  ] Game::ObjH.Run/0  (+17/-0 lines)
+      [added    ] Game::ObjH.hfAI/0
+                 sig: anonymous_15597() -> void
+      [added    ] Game::ObjH.hfAiApproachCamp/0
+                 sig: anonymous_15602() -> void
+      [added    ] Game::ObjH.hfAiApproachCastle/0
+                 sig: anonymous_15603() -> void
+      [added    ] Game::ObjH.hfAiApproachHorse/0
+                 sig: anonymous_15604() -> void
+      [added    ] Game::ObjH.hfAiApproachItem/0
+                 sig: anonymous_15601() -> void
+      [added    ] Game::ObjH.hfAiApproachMelee/0
+                 sig: anonymous_15598() -> Boolean
+      [added    ] Game::ObjH.hfAiApproachRange/0
+                 sig: anonymous_15599() -> Boolean
+      [added    ] Game::ObjH.hfAiApproachRegion/1
+                 sig: anonymous_15611(int) -> Boolean
+      [added    ] Game::ObjH.hfAiApproachWithItem/0
+                 sig: anonymous_15600() -> Boolean
+      [added    ] Game::ObjH.hfAiAttackMelee/0
+                 sig: anonymous_15606() -> void
+      [added    ] Game::ObjH.hfAiAttackMove/0
+                 sig: anonymous_15607() -> Boolean
+      [added    ] Game::ObjH.hfAiAttackRange/0
+                 sig: anonymous_15605() -> void
+      [added    ] Game::ObjH.hfAiDefend/0
+                 sig: anonymous_15608() -> void
+      [added    ] Game::ObjH.hfAiFollowCommanderWhenNoTarget/0
+                 sig: anonymous_15609() -> void
+      [added    ] Game::ObjH.hfApproachGoPoint/0
+                 sig: anonymous_15610() -> void
+    [CHANGED ] Game::World
+      [changed  ] Game::World.GenLevelUpMsg/0  (+8/-0 lines)
+      [changed  ] Game::World.KeySynched/0  (+9/-0 lines)
+      [changed  ] Game::World.OnKeyDown/1  (+7/-0 lines)
+      [changed  ] Game::World.Run/2  (+17/-0 lines)
+    [CHANGED ] Page::CharList
+      [changed  ] Page::CharList.NextPage/0  (+2/-1 lines)
+      [changed  ] Page::CharList.OnEnterFrame/0  (+8/-3 lines)
+    [CHANGED ] Page::CharMenu
+      [changed  ] Page::CharMenu.OnClickNext/0  (+1/-1 lines)
+    [CHANGED ] Page::ConfirmBoxWithSummary
+      [changed  ] Page::ConfirmBoxWithSummary.OnEnterFrame/0  (+3/-0 lines)
+    [CHANGED ] Page::GamePlay
+      [changed  ] Page::GamePlay.Init_StoryMode/0  (+3/-1 lines)
+    [CHANGED ] Page::MemberLogin
+      [changed  ] Page::MemberLogin.OnClickOk/0  (+4/-0 lines)
+    [CHANGED ] Page::StoryMenu
+      [changed  ] Page::StoryMenu.RefreshButtons/0  (+3/-1 lines)
+    [CHANGED ] Web_misc::BannerGadget
+      [changed  ] Web_misc::BannerGadget.Animate/0  (+5/-0 lines)
+      [changed  ] Web_misc::BannerGadget.PageChanged/0  (+5/-0 lines)
+    [CHANGED ] Web_misc::SelectCharPanel
+      [changed  ] Web_misc::SelectCharPanel.UpdateFrame/0  (+3/-0 lines)
+
+UNIFIED BYTECODE DIFFS (34 changed method(s); showing up to 80 methods)
+
+  --- Game::ObjH.Run/0 ---
+  before sig: anonymous_10481() -> void
+  after  sig: anonymous_10481() -> void
+  --- before:Game::ObjH.Run/0
+  +++ after:Game::ObjH.Run/0
+  @@ -2994,6 +2994,19 @@
+   jump label_
+   callpropvoid DramaAI 0
+   jump label_
+  +getlex Game::HFMod
+  +getlocal_0
+  +callproperty isAuto 1
+  +iffalse label_
+  +getlex Game::HFMod
+  +getlocal_0
+  +callproperty pre 1
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid AI 0
+  +getlex Game::HFMod
+  +getlocal_0
+  +callpropvoid post 1
+   getlex con
+   pushbyte 255
+   equals
+  @@ -3445,6 +3458,10 @@
+   getlex world
+   getproperty inputIgnored
+   iftrue label_
+  +getlex Game::HFMod
+  +getlocal_0
+  +callproperty isAuto 1
+  +iftrue label_
+   getlex con
+   pushbyte 0
+   ifnge label_
+
+  --- Game::World.Run/2 ---
+  before sig: anonymous_7094(int, int) -> void
+  after  sig: anonymous_7094(int, int) -> void
+  --- before:Game::World.Run/2
+  +++ after:Game::World.Run/2
+  @@ -1,5 +1,8 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getlocal_0
+  +callpropvoid tick 1
+   pushnull
+   coerce Page::ConfirmBoxWithSummary
+   setlocal_3
+  @@ -5298,6 +5301,20 @@
+   pushbyte 2
+   divide
+   initproperty targetSclCY
+  +getlocal_0
+  +getlex Game::HFMod
+  +getlocal_0
+  +getlocal_0
+  +getproperty targetSclCX
+  +callproperty camX 2
+  +initproperty targetSclCX
+  +getlocal_0
+  +getlex Game::HFMod
+  +getlocal_0
+  +getlocal_0
+  +getproperty targetScale
+  +callproperty camS 2
+  +initproperty targetScale
+   getlocal_0
+   jump label_
+   getproperty sclX
+
+  --- Page::CharList.OnEnterFrame/0 ---
+  before sig: anonymous_4558() -> void
+  after  sig: anonymous_4558() -> void
+  --- before:Page::CharList.OnEnterFrame/0
+  +++ after:Page::CharList.OnEnterFrame/0
+  @@ -1,5 +1,7 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +callpropvoid roster 0
+   pushbyte 0
+   setlocal_1
+   pushbyte 0
+  @@ -26,7 +28,8 @@
+   getlocal_0
+   getproperty pageNum
+   add
+  -pushstring '/2'
+  +getlex Game::HFMod
+  +callproperty pagesText 0
+   add
+   setproperty text
+   getlocal_0
+  @@ -892,8 +895,10 @@
+   ifne label_
+   getlocal_0
+   getproperty pageNum
+  -pushbyte 1
+  -ifne label_
+  +getlex Game::HFMod
+  +swap
+  +callproperty promoHide 1
+  +iffalse label_
+   getlex Console
+   getproperty main
+   getproperty adPremiumGadget
+
+  --- Game::World.KeySynched/0 ---
+  before sig: anonymous_7137() -> Boolean
+  after  sig: anonymous_7137() -> Boolean
+  --- before:Game::World.KeySynched/0
+  +++ after:Game::World.KeySynched/0
+  @@ -82,6 +82,15 @@
+   astypelate
+   getproperty length
+   jump label_
+  +initproperty len
+  +getlocal_0
+  +getlex Game::HFMod
+  +getlocal_0
+  +getlocal_0
+  +getproperty ml
+  +getlocal_0
+  +getproperty len
+  +callproperty klen 3
+   initproperty len
+   getlocal_0
+   getproperty len
+
+  --- Game::World.GenLevelUpMsg/0 ---
+  before sig: anonymous_7096() -> void
+  after  sig: anonymous_7096() -> void
+  --- before:Game::World.GenLevelUpMsg/0
+  +++ after:Game::World.GenLevelUpMsg/0
+  @@ -2091,6 +2091,14 @@
+   add
+   callpropvoid trace 1
+   returnvoid
+  +getlex Game::HFMod
+  +getlocal_1
+  +getlocal_3
+  +getlocal l4
+  +getlocal l6
+  +callproperty lu 4
+  +iffalse label_
+  +returnvoid
+   getlex Data::Global
+   getproperty trial
+   iftrue label_
+
+  --- Game::ObjH.AiApproachRegion/1 ---
+  before sig: anonymous_10514(int) -> Boolean
+  after  sig: anonymous_10514(int) -> Boolean
+  --- before:Game::ObjH.AiApproachRegion/1
+  +++ after:Game::ObjH.AiApproachRegion/1
+  @@ -1,6 +1,13 @@
+   getlocal_0
+   jump label_
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +getlocal_1
+  +callproperty hfAiApproachRegion 1
+  +returnvalue
+   findproperty kp1
+   jump label_
+   getlex keypoint
+
+  --- Game::World.OnKeyDown/1 ---
+  before sig: anonymous_7143(flash.events::KeyboardEvent) -> void
+  after  sig: anonymous_7143(flash.events::KeyboardEvent) -> void
+  --- before:Game::World.OnKeyDown/1
+  +++ after:Game::World.OnKeyDown/1
+  @@ -1,5 +1,12 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getlocal_0
+  +getlocal_1
+  +getproperty keyCode
+  +callproperty onKey 2
+  +iffalse label_
+  +returnvoid
+   getlocal_0
+   getlocal_1
+   jump label_
+
+  --- Game::ObjH.AI/0 ---
+  before sig: anonymous_10492() -> void
+  after  sig: anonymous_10492() -> void
+  --- before:Game::ObjH.AI/0
+  +++ after:Game::ObjH.AI/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAI 0
+  +returnvoid
+   getlocal_0
+   getlex Data::Global
+   jump label_
+
+  --- Game::ObjH.AiApproachCamp/0 ---
+  before sig: anonymous_10497() -> void
+  after  sig: anonymous_10497() -> void
+  --- before:Game::ObjH.AiApproachCamp/0
+  +++ after:Game::ObjH.AiApproachCamp/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiApproachCamp 0
+  +returnvoid
+   getlocal_0
+   getproperty tg
+   getproperty team
+
+  --- Game::ObjH.AiApproachCastle/0 ---
+  before sig: anonymous_10498() -> void
+  after  sig: anonymous_10498() -> void
+  --- before:Game::ObjH.AiApproachCastle/0
+  +++ after:Game::ObjH.AiApproachCastle/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiApproachCastle 0
+  +returnvoid
+   getlocal_0
+   jump label_
+   getproperty tg
+
+  --- Game::ObjH.AiApproachHorse/0 ---
+  before sig: anonymous_10499() -> void
+  after  sig: anonymous_10499() -> void
+  --- before:Game::ObjH.AiApproachHorse/0
+  +++ after:Game::ObjH.AiApproachHorse/0
+  @@ -1,6 +1,12 @@
+   getlocal_0
+   jump label_
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiApproachHorse 0
+  +returnvoid
+   getlex rid
+   pushnull
+   equals
+
+  --- Game::ObjH.AiApproachItem/0 ---
+  before sig: anonymous_10496() -> void
+  after  sig: anonymous_10496() -> void
+  --- before:Game::ObjH.AiApproachItem/0
+  +++ after:Game::ObjH.AiApproachItem/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiApproachItem 0
+  +returnvoid
+   getlex ite
+   pushnull
+   jump label_
+
+  --- Game::ObjH.AiApproachMelee/0 ---
+  before sig: anonymous_10493() -> Boolean
+  after  sig: anonymous_10493() -> Boolean
+  --- before:Game::ObjH.AiApproachMelee/0
+  +++ after:Game::ObjH.AiApproachMelee/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callproperty hfAiApproachMelee 0
+  +returnvalue
+   getlocal_0
+   getproperty tg
+   getproperty bt_region
+
+  --- Game::ObjH.AiApproachRange/0 ---
+  before sig: anonymous_10494() -> Boolean
+  after  sig: anonymous_10494() -> Boolean
+  --- before:Game::ObjH.AiApproachRange/0
+  +++ after:Game::ObjH.AiApproachRange/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callproperty hfAiApproachRange 0
+  +returnvalue
+   getlocal_0
+   getproperty tg
+   getproperty bt_region
+
+  --- Game::ObjH.AiApproachWithItem/0 ---
+  before sig: anonymous_10495() -> Boolean
+  after  sig: anonymous_10495() -> Boolean
+  --- before:Game::ObjH.AiApproachWithItem/0
+  +++ after:Game::ObjH.AiApproachWithItem/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callproperty hfAiApproachWithItem 0
+  +returnvalue
+   getlocal_0
+   getproperty tg
+   getproperty bt_region
+
+  --- Game::ObjH.AiAttackMelee/0 ---
+  before sig: anonymous_10501() -> void
+  after  sig: anonymous_10501() -> void
+  --- before:Game::ObjH.AiAttackMelee/0
+  +++ after:Game::ObjH.AiAttackMelee/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiAttackMelee 0
+  +returnvoid
+   getlex Data::Global
+   getproperty r
+   getlex Data::Global
+
+  --- Game::ObjH.AiAttackMove/0 ---
+  before sig: anonymous_10502() -> Boolean
+  after  sig: anonymous_10502() -> Boolean
+  --- before:Game::ObjH.AiAttackMove/0
+  +++ after:Game::ObjH.AiAttackMove/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callproperty hfAiAttackMove 0
+  +returnvalue
+   getlex a
+   getproperty a_keyTgr
+   pushnull
+
+  --- Game::ObjH.AiAttackRange/0 ---
+  before sig: anonymous_10500() -> void
+  after  sig: anonymous_10500() -> void
+  --- before:Game::ObjH.AiAttackRange/0
+  +++ after:Game::ObjH.AiAttackRange/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiAttackRange 0
+  +returnvoid
+   getlex rid
+   pushnull
+   jump label_
+
+  --- Game::ObjH.AiDefend/0 ---
+  before sig: anonymous_10503() -> void
+  after  sig: anonymous_10503() -> void
+  --- before:Game::ObjH.AiDefend/0
+  +++ after:Game::ObjH.AiDefend/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiDefend 0
+  +returnvoid
+   getlex ati
+   getlex Game::C
+   getproperty _hurt
+
+  --- Game::ObjH.AiFollowCommanderWhenNoTarget/0 ---
+  before sig: anonymous_10504() -> void
+  after  sig: anonymous_10504() -> void
+  --- before:Game::ObjH.AiFollowCommanderWhenNoTarget/0
+  +++ after:Game::ObjH.AiFollowCommanderWhenNoTarget/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfAiFollowCommanderWhenNoTarget 0
+  +returnvoid
+   getlocal_0
+   getproperty gor
+   getlex bt_region
+
+  --- Game::ObjH.ApproachGoPoint/0 ---
+  before sig: anonymous_10505() -> void
+  after  sig: anonymous_10505() -> void
+  --- before:Game::ObjH.ApproachGoPoint/0
+  +++ after:Game::ObjH.ApproachGoPoint/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getproperty smart
+  +iffalse label_
+  +getlocal_0
+  +callpropvoid hfApproachGoPoint 0
+  +returnvoid
+   getlocal_0
+   jump label_
+   getproperty hasCommander
+
+  --- Web_misc::BannerGadget.Animate/0 ---
+  before sig: anonymous_4621() -> void
+  after  sig: anonymous_4621() -> void
+  --- before:Web_misc::BannerGadget.Animate/0
+  +++ after:Web_misc::BannerGadget.Animate/0
+  @@ -1,5 +1,10 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getlocal_0
+  +callproperty noBanner 1
+  +iffalse label_
+  +returnvoid
+   getlex Console
+   getproperty gamePlay
+   pushnull
+
+  --- Web_misc::BannerGadget.PageChanged/0 ---
+  before sig: anonymous_4620() -> void
+  after  sig: anonymous_4620() -> void
+  --- before:Web_misc::BannerGadget.PageChanged/0
+  +++ after:Web_misc::BannerGadget.PageChanged/0
+  @@ -1,6 +1,11 @@
+   getlocal_0
+   jump label_
+   pushscope
+  +getlex Game::HFMod
+  +getlocal_0
+  +callproperty noBanner 1
+  +iffalse label_
+  +returnvoid
+   getlocal_0
+   pushfalse
+   jump label_
+
+  --- Console.AddClickAwayAd/0 ---
+  before sig: anonymous_2613() -> void
+  after  sig: anonymous_2613() -> void
+  --- before:Console.AddClickAwayAd/0
+  +++ after:Console.AddClickAwayAd/0
+  @@ -1,5 +1,9 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +callproperty noBox 0
+  +iffalse label_
+  +returnvoid
+   newactivation
+   dup
+   setlocal_1
+
+  --- Console.LevelUpRequestToServer/1 ---
+  before sig: anonymous_2639(String) -> void
+  after  sig: anonymous_2639(String) -> void
+  --- before:Console.LevelUpRequestToServer/1
+  +++ after:Console.LevelUpRequestToServer/1
+  @@ -1,5 +1,9 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +callproperty noReport 0
+  +iffalse label_
+  +returnvoid
+   getlocal_0
+   getlocal_1
+   initproperty levelUpMsg
+
+  --- Console.deactivate/1 ---
+  before sig: anonymous_2600(flash.events::Event) -> void
+  after  sig: anonymous_2600(flash.events::Event) -> void
+  --- before:Console.deactivate/1
+  +++ after:Console.deactivate/1
+  @@ -1,5 +1,9 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +callproperty noPause 0
+  +iffalse label_
+  +returnvoid
+   getlex Data::Global
+   jump label_
+   getproperty connecting
+
+  --- Data::Spt.LMall/0 ---
+  before sig: anonymous_10017() -> void
+  after  sig: anonymous_10017() -> void
+  --- before:Data::Spt.LMall/0
+  +++ after:Data::Spt.LMall/0
+  @@ -1,5 +1,9 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +callproperty noLM 0
+  +iffalse label_
+  +returnvoid
+   pushbyte 0
+   setlocal_1
+   pushnull
+
+  --- Page::GamePlay.Init_StoryMode/0 ---
+  before sig: anonymous_4071() -> void
+  after  sig: anonymous_4071() -> void
+  --- before:Page::GamePlay.Init_StoryMode/0
+  +++ after:Page::GamePlay.Init_StoryMode/0
+  @@ -64,7 +64,9 @@
+   jump label_
+   add
+   getlex Data::Global
+  -getproperty storyChosen_max
+  +pop
+  +getlex Game::HFMod
+  +callproperty sMax 0
+   getlex Data::Global
+   jump label_
+   getproperty storyChosen_i
+
+  --- Page::MemberLogin.OnClickOk/0 ---
+  before sig: anonymous_5696() -> void
+  after  sig: anonymous_5696() -> void
+  --- before:Page::MemberLogin.OnClickOk/0
+  +++ after:Page::MemberLogin.OnClickOk/0
+  @@ -1,6 +1,10 @@
+   getlocal_0
+   jump label_
+   pushscope
+  +getlex Game::HFMod
+  +callproperty noLogin 0
+  +iffalse label_
+  +returnvoid
+   newactivation
+   dup
+   setlocal_1
+
+  --- Page::StoryMenu.RefreshButtons/0 ---
+  before sig: anonymous_6422() -> void
+  after  sig: anonymous_6422() -> void
+  --- before:Page::StoryMenu.RefreshButtons/0
+  +++ after:Page::StoryMenu.RefreshButtons/0
+  @@ -366,7 +366,9 @@
+   add
+   getlex Data::Global
+   jump label_
+  -getproperty storyChosen_max
+  +pop
+  +getlex Game::HFMod
+  +callproperty sMax 0
+   jump label_
+   getlex Data::Global
+   getproperty storyChosen_i
+
+  --- Page::CharList.NextPage/0 ---
+  before sig: anonymous_4555() -> void
+  after  sig: anonymous_4555() -> void
+  --- before:Page::CharList.NextPage/0
+  +++ after:Page::CharList.NextPage/0
+  @@ -2,7 +2,8 @@
+   pushscope
+   getlocal_0
+   getproperty pageNum
+  -pushbyte 2
+  +getlex Game::HFMod
+  +callproperty pages 0
+   ifnlt label_
+   getlocal_0
+   dup
+
+  --- Page::ConfirmBoxWithSummary.OnEnterFrame/0 ---
+  before sig: anonymous_4686() -> void
+  after  sig: anonymous_4686() -> void
+  --- before:Page::ConfirmBoxWithSummary.OnEnterFrame/0
+  +++ after:Page::ConfirmBoxWithSummary.OnEnterFrame/0
+  @@ -1,5 +1,8 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getlocal_0
+  +callpropvoid boxTick 1
+   getlex Console
+   getproperty curPageWebT
+   getlocal_0
+
+  --- Web_misc::SelectCharPanel.UpdateFrame/0 ---
+  before sig: anonymous_9895() -> void
+  after  sig: anonymous_9895() -> void
+  --- before:Web_misc::SelectCharPanel.UpdateFrame/0
+  +++ after:Web_misc::SelectCharPanel.UpdateFrame/0
+  @@ -1,5 +1,8 @@
+   getlocal_0
+   pushscope
+  +getlex Game::HFMod
+  +getlex charOption
+  +callpropvoid opts 1
+   pushbyte 0
+   jump label_
+   setlocal_1
+
+  --- Page::CharMenu.OnClickNext/0 ---
+  before sig: anonymous_3925() -> void
+  after  sig: anonymous_3925() -> void
+  --- before:Page::CharMenu.OnClickNext/0
+  +++ after:Page::CharMenu.OnClickNext/0
+  @@ -128,7 +128,7 @@
+   getlocal_3
+   getlocal_1
+   getproperty ||::[]
+  -pushbyte 5
+  +pushshort 999
+   ifngt label_
+   pushtrue
+   setlocal l7
+
+ADDED CONSTANT STRINGS (showing 40 of 983)
+  + ' \n'
+  + ' \n\n'
+  + ' \n '
+  + '  '
+  + '   '
+  + '    winner: '
+  + '   ('
+  + '   (F8 in game to stop)\n'
+  + '   (battle mode) <br><br>'
+  + '   (locked)'
+  + '   (press Next; you can still change them)'
+  + '   (stages 2 to 7 give them) <br><br>'
+  + '   (story enemies are Team 2) <br>'
+  + "   Azrael's three moves, and <br>   Defend + Down + Attack   Hell Storm (350): the pillar, then a second, wider ring of bursts <br>   Defend + Up + Attack   Dar"
+  + '   Defend + Forward + Attack   Sword Wave (150) <br>   Defend + Up + Attack   Rising Slash (200) <br>   Defend + Down + Attack   Triple Slash (90 a cut; Attack '
+  + '   Defend + Forward + Attack   Sword Wave (150) <br>   Defend + Up + Attack   Rising Slash (200) <br>   Defend + Down + Attack   Triple Slash (90 a cut; Attack '
+  + '   Defend + Forward + Attack   Sword Wave (150) <br>   Defend + Up + Attack   Rising Slash (200) <br>   in the air: Defend + Forward + Attack   Air Slash (90) <'
+  + '   F8: auto-play   F7: smart AI   F6: troop commands   F5: banners   F4 / F3: story ally + / -   F2: menu'
+  + '   v   '
+  + '   |   guards '
+  + '  counters '
+  + '  dodges '
+  + '  took '
+  + '  vs  '
+  + ' + '
+  + ' <br>'
+  + ' <br> '
+  + " <br> <font color='#80D0FF'>"
+  + " <br> <font color='#FFD080'>"
+  + ' <br> Champions so far: <br>'
+  + ' <br> Premium heroes stay locked. Levels and stages are kept on this PC. <br>'
+  + ' <br> These, your party and its orders are remembered for next time. <br>'
+  + ' <br><br>'
+  + ' <br><br> Click a hero to add to '
+  + " <font color='#80FF80'>CHAMPION: "
+  + ' Add to: '
+  + ' Auto-play (F8): '
+  + ' CHAMPION:  '
+  + ' Click, or press 1 2 3 4 and 0 while this is open. <br>'
+  + " Demon Lord, Chris, Sherwood, Trevor: after the game's own heroes when you step through with the arrows. <br>"
+  ... 943 more
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================
