@@ -76,7 +76,9 @@ SUSPICIOUS_STRING_RES: Sequence[tuple[str, str, str]] = (
     (r"keylog|password|passwd|credential|token|cookie", "high", "Added credential-related string"),
     (r"startup|autostart|registry|Run\\", "high", "Added persistence-related string"),
     (r"inject|payload|shellcode|exploit|crack|patch", "medium", "Added security-sensitive keyword"),
-    (r"beacon|c2|exfil", "critical", "Added C2/exfiltration keyword"),
+    # Word-boundary required: bare "c2" matches AS local names like _loc2_/_loc24_.
+    # Lookaround keeps c2_server / C2.example matching while rejecting loc2/xc2/loc24.
+    (r"beacon|(?<![A-Za-z0-9])c2(?![0-9])|\bexfil", "critical", "Added C2/exfiltration keyword"),
 )
 
 URL_RE = re.compile(r"https?://[^\s\"'<>]+", re.I)

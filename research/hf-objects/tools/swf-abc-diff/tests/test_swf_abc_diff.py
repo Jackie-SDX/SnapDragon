@@ -788,6 +788,34 @@ class TestRiskFindings(unittest.TestCase):
         )
         self.assertEqual(findings, [])
 
+    def test_as_local_names_not_flagged_as_c2(self):
+        """Bare 'c2' used to match AS local variables (_loc2_.._loc24_)."""
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        locals_ = [f"_loc{i}_" for i in range(1, 30)] + ["loc2", "xc2", "c24", "abc2"]
+        findings = _scan_strings_for_risk(locals_, "added constant pool string")
+        c2_hits = [
+            f for f in findings
+            if "C2/exfil" in f.message and f.severity == "critical"
+        ]
+        self.assertEqual(c2_hits, [], f"false positives: {c2_hits}")
+
+    def test_real_c2_indicators_still_flagged(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        for s in ("c2", "C2 server", "exfil", "beacon"):
+            findings = _scan_strings_for_risk([s], "added constant pool string")
+            self.assertTrue(
+                any(f.severity == "critical" for f in findings),
+                f"should flag {s!r}: {findings}",
+            )
+        # URL form is reported once as the URL/suspicious_string finding
+        findings = _scan_strings_for_risk(
+            ["http://evil.example/c2/x"], "added constant pool string"
+        )
+        self.assertTrue(findings)
+        self.assertIn("http://evil.example/c2/x", findings[0].message + findings[0].evidence)
+
     def test_verdict_never_verified_safe(self):
         from swf_abc_diff.diff import AnalysisVerdict
 

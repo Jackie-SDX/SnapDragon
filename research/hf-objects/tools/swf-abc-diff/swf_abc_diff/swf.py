@@ -556,7 +556,14 @@ def _validate_swf_candidate_inner(
 
 
 def _safe_zws_decompress(raw: bytes, offset: int, flen: int) -> bytes:
-    """Decompress ZWS (LZMA) body with size cap."""
+    """Decompress ZWS (LZMA) body with a hard output cap.
+
+    Uses ``lzma.LZMADecompressor`` (streaming) rather than
+    ``lzma.decompress(..., max_length=...)``: the latter keyword is not
+    available on all supported Python builds and raised ``TypeError``,
+    which escaped the ``LZMAError`` handlers and caused every ZWS
+    candidate to be rejected during scanning.
+    """
     if offset + 17 > len(raw):
         raise SwfError("truncated ZWS header")
     comp_len = struct.unpack_from("<I", raw, offset + 8)[0]
@@ -573,11 +580,19 @@ def _safe_zws_decompress(raw: bytes, offset: int, flen: int) -> bytes:
         raise SwfError(f"ZWS declared size invalid: {uncomp_size}")
     alone = props + struct.pack("<Q", uncomp_size) + lzma_data
     try:
-        body = lzma.decompress(alone, format=lzma.FORMAT_ALONE, max_length=MAX_UNCOMPRESSED)
-    except (lzma.LZMAError, EOFError, ValueError) as e:
+        d = lzma.LZMADecompressor(format=lzma.FORMAT_ALONE)
+        body = d.decompress(alone, max_length=MAX_UNCOMPRESSED)
+    except (lzma.LZMAError, EOFError, ValueError, TypeError, OSError) as e:
         raise SwfError(f"ZWS lzma error: {e}") from e
     if len(body) > MAX_UNCOMPRESSED:
         raise SwfError("ZWS uncompressed exceeds cap")
+    if not d.eof and len(body) < uncomp_size:
+        # Hit the cap before the declared size, or stream ended early.
+        if len(body) >= MAX_UNCOMPRESSED:
+            raise SwfError("ZWS uncompressed exceeds cap")
+        raise SwfError(
+            f"truncated ZWS stream: got {len(body)} of {uncomp_size} bytes"
+        )
     return body
 
 

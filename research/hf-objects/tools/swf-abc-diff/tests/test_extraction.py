@@ -304,5 +304,99 @@ class TestExtractCli(TempDirMixin, unittest.TestCase):
             load_swf(bad)
 
 
+def _make_zws(body: bytes, version: int = 13) -> bytes:
+    """Build a minimal ZWS (LZMA) SWF payload."""
+    import lzma
+
+    # FORMAT_ALONE output = props(5) + uncomp_size(8) + data.
+    # The size field may be 0xFFFFFFFFFFFFFFFF (unknown); SWF stores the
+    # real declared length in its own header, so we re-anchor it there.
+    compressed = lzma.compress(body, format=lzma.FORMAT_ALONE, filters=[
+        {"id": lzma.FILTER_LZMA1, "dict_size": 1 << 16}
+    ])
+    props, rest = compressed[:5], compressed[5:]
+    lzma_data = rest[8:]  # skip the (possibly unknown) size field
+    flen = 8 + len(body)
+    return (
+        b"ZWS"
+        + bytes([version])
+        + struct.pack("<I", flen)
+        + struct.pack("<I", len(lzma_data))
+        + props
+        + lzma_data
+    )
+
+
+class TestZwsExtraction(unittest.TestCase):
+    """ZWS must decompress via LZMADecompressor (lzma.decompress has no
+    max_length kwarg on all supported builds — TypeError used to reject
+    every ZWS candidate during scanning)."""
+
+    def test_safe_zws_decompress_roundtrip(self):
+        from swf_abc_diff.swf import _safe_zws_decompress
+
+        body = _swf_body(_tag(0, b""))
+        zws = _make_zws(body)
+        out = _safe_zws_decompress(zws, 0, 8 + len(body))
+        self.assertEqual(out, body)
+
+    def test_zws_candidate_validated_in_scan(self):
+        from swf_abc_diff.swf import _find_swf_in_bytes
+
+        body = _swf_body(_tag(82, struct.pack("<I", 0) + b"\x00" + _build_minimal_abc()))
+        zws = _make_zws(body)
+        # Embed in a container with junk before it (projector-like)
+        container = b"\x00" * 64 + zws
+        off, sig = _find_swf_in_bytes(container)
+        self.assertEqual(sig, "ZWS")
+        self.assertEqual(off, 64)
+
+    def test_zws_load_swf(self):
+        body = _swf_body(_tag(82, struct.pack("<I", 0) + b"\x00" + _build_minimal_abc()))
+        zws = _make_zws(body)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "t.swf"
+            p.write_bytes(zws)
+            swf = load_swf(p)
+        self.assertEqual(swf.signature, "ZWS")
+        self.assertEqual(swf.file_length, 8 + len(body))
+
+    def test_truncated_zws_raises_swf_error(self):
+        from swf_abc_diff.swf import _safe_zws_decompress
+
+        body = _swf_body(_tag(0, b""))
+        zws = _make_zws(body)
+        with self.assertRaises(SwfError):
+            _safe_zws_decompress(zws[: len(zws) // 2], 0, 8 + len(body))
+
+    def test_garbage_zws_header_raises_swf_error(self):
+        from swf_abc_diff.swf import _safe_zws_decompress
+
+        # Invalid LZMA properties byte (lc/lp/pb must satisfy lc+lp<=4).
+        garbage = b"ZWS" + bytes([13]) + struct.pack("<I", 100) + b"\xff" * 64
+        with self.assertRaises(SwfError):
+            _safe_zws_decompress(garbage, 0, 100)
+
+
+class TestLargeCandidateCap(unittest.TestCase):
+    """CANDIDATE_MAX_UNCOMPRESSED must admit real HF CWS bodies >128 MiB."""
+
+    def test_candidate_limit_admits_145mb_declared_body(self):
+        from swf_abc_diff.swf import _candidate_decompress_limit
+
+        # Real case: HFEv0.7 BD Skin embeds a 145,437,068-byte CWS body.
+        declared_body = 145_437_068
+        flen = declared_body + 8
+        limit = _candidate_decompress_limit(flen)
+        self.assertGreaterEqual(limit, declared_body)
+
+    def test_candidate_limit_still_bounded_by_global_cap(self):
+        from swf_abc_diff.swf import MAX_UNCOMPRESSED, _candidate_decompress_limit
+
+        # Hostile header claiming more than the global cap is still capped.
+        limit = _candidate_decompress_limit(MAX_UNCOMPRESSED + 8 + 1_000_000)
+        self.assertLessEqual(limit, MAX_UNCOMPRESSED)
+
+
 if __name__ == "__main__":  # pragma: no cover
     unittest.main(verbosity=2)
