@@ -255,3 +255,76 @@ class TestCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestAbcLayout(unittest.TestCase):
+    """Regression: AVM2 stores all instance_info before all class_info."""
+
+    def test_instance_before_class_layout(self):
+        """Two classes: instances must be parsed as a block, then classes."""
+        # Build ABC with 2 classes (instance+class pairs written as
+        # instance[0], instance[1], class[0], class[1] per spec).
+        parts = bytearray()
+        parts += struct.pack("<HH", 0, 46)
+        parts += _u30(0) + _u30(0) + _u30(0)  # int/uint/double
+        parts += _u30(1)  # strings: only implicit ""
+        parts += _u30(1)  # ns
+        parts += _u30(1)  # nsset
+        parts += _u30(1)  # multiname
+        parts += _u30(0)  # methods
+        parts += _u30(0)  # metadata
+        parts += _u30(2)  # class_count = 2
+
+        def instance(name_idx: int, super_idx: int, flags: int, iinit: int) -> bytes:
+            b = bytearray()
+            b += _u30(name_idx) + _u30(super_idx) + bytes([flags])
+            if flags & 0x08:
+                b += _u30(1)
+            b += _u30(0)  # interfaces
+            b += _u30(iinit)
+            b += _u30(0)  # trait_count
+            return bytes(b)
+
+        def class_info(cinit: int) -> bytes:
+            return _u30(cinit) + _u30(0)  # cinit + 0 traits
+
+        # instances first (spec order)
+        parts += instance(1, 0, 0x01, 10)
+        parts += instance(1, 1, 0x00, 11)
+        # then classes
+        parts += class_info(20)
+        parts += class_info(21)
+
+        parts += _u30(0)  # scripts
+        parts += _u30(0)  # bodies
+
+        abc = parse_abc(bytes(parts))
+        self.assertEqual(len(abc.instances), 2)
+        self.assertEqual(len(abc.classes), 2)
+        self.assertEqual(abc.instances[0].iinit, 10)
+        self.assertEqual(abc.instances[1].iinit, 11)
+        self.assertEqual(abc.classes[0].cinit, 20)
+        self.assertEqual(abc.classes[1].cinit, 21)
+
+    def test_option_detail_value_then_kind(self):
+        """AVM2 option_detail is { u30 val; u8 kind } — value first."""
+        parts = bytearray()
+        parts += struct.pack("<HH", 0, 46)
+        parts += _u30(0) + _u30(0) + _u30(0)
+        parts += _u30(1)  # strings
+        parts += _u30(1)  # ns
+        parts += _u30(1)  # nsset
+        parts += _u30(1)  # multiname
+        parts += _u30(1)  # 1 method
+        parts += _u30(1) + _u30(0) + _u30(0) + _u30(0)  # 1 param, ret*, param*, name*
+        parts += bytes([0x08])  # HAS_OPTIONAL
+        parts += _u30(1)  # option_count
+        parts += _u30(3) + bytes([0x0B])  # val=3, kind=true (0x0B)
+        parts += _u30(0)  # metadata
+        parts += _u30(0)  # classes
+        parts += _u30(0)  # scripts
+        parts += _u30(0)  # bodies
+        abc = parse_abc(bytes(parts))
+        opt = abc.methods[0].options[0]
+        self.assertEqual(opt.val, 3)
+        self.assertEqual(opt.kind, 0x0B)
