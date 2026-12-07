@@ -41,6 +41,7 @@ from swf_abc_diff.container import (  # noqa: E402
     MIN_GAME_SWF_BYTES,
     list_zip_swfs,
     select_game_swf,
+    select_zip_nested_swf,
 )
 from swf_abc_diff.diff import diff_swfs  # noqa: E402
 from swf_abc_diff.swf import SwfError, load_swf  # noqa: E402
@@ -341,6 +342,34 @@ class TestZipContainer(TempDirMixin, unittest.TestCase):
             rc = main(["info", str(apk)])
         self.assertEqual(rc, 2)
         self.assertIn("no plausible game SWF", err.getvalue())
+
+    def test_nested_projector_member_in_zip(self):
+        """ZIP with a PE projector (no raw *.swf) still loads via nested scan."""
+        game = _padded_game_swf(_build_minimal_abc())
+        pe = b"MZ" + b"\x00" * 64 + game
+        if len(pe) < MIN_GAME_SWF_BYTES:
+            pe = pe + b"\x00" * (MIN_GAME_SWF_BYTES - len(pe))
+        zpath = self.tmpdir / "nested.zip"
+        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("mod exe.exe", pe)
+            zf.writestr("notes.txt", "asset pack only")
+        self.assertEqual(list_zip_swfs(zpath), [])
+        self.assertEqual(select_zip_nested_swf(zpath), "mod exe.exe")
+        swf = load_swf(zpath)
+        self.assertEqual(swf.signature, "FWS")
+        self.assertIn("projector", swf.source_kind)
+        self.assertTrue(
+            any("nested projector member" in n for n in swf.notes)
+        )
+
+    def test_zip_without_swf_or_pe_still_rejected(self):
+        zpath = self.tmpdir / "assets_only.zip"
+        with zipfile.ZipFile(zpath, "w") as zf:
+            zf.writestr("skin.png", b"\x89PNG\r\n\x1a\n" + b"x" * 4096)
+        self.assertIsNone(select_zip_nested_swf(zpath))
+        with self.assertRaises(SwfError) as ctx:
+            load_swf(zpath)
+        self.assertIn("no plausible game SWF", str(ctx.exception))
 
     def test_load_swf_from_apk(self):
         abc = _build_minimal_abc()
