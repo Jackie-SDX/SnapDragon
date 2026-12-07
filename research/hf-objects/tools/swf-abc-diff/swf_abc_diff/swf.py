@@ -771,9 +771,12 @@ def load_swf(path: str | Path, entry: Optional[str] = None) -> SwfFile:
             f"info: mochicrypt decrypted payload -> swf_sha256={inner_sha} "
             f"bytes={len(inner)}"
         )
-        return _parse_swf_bytes(
-            inner, path, file_sha, inner_notes, swf.source_kind + "+mochicrypt"
-        )
+        inner_swf = _parse_swf_bytes(inner, path, file_sha, inner_notes, "")
+        # The decrypted payload is a raw SWF; report provenance as the *outer*
+        # kind plus "+mochicrypt" (e.g. "swf+mochicrypt", "apk+swf+mochicrypt")
+        # instead of prepending a prefix that would yield "swf+mochicryptswf".
+        inner_swf.source_kind = swf.source_kind + "+mochicrypt"
+        return inner_swf
     if status == "failed":
         swf.notes.append(
             "mochicrypt: payload symbol present but decryption FAILED — "

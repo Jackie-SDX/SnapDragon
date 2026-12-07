@@ -1126,8 +1126,14 @@ def diff_swfs(
             ba, aa, _ = abc_pairs_a[i]
             pairs.append((i, (bb, ab), (ba, aa)))
 
-    # Keep baseline order stable, then append unmatched candidate blocks.
+    # Keep baseline order stable, then append blocks that could not be paired
+    # on either side: unmatched baseline blocks are *removed* blocks, unmatched
+    # candidate blocks are *added* blocks.  (Without the baseline loop a mod
+    # that deletes a DoABC block would silently drop it from the report.)
     pairs.sort(key=lambda t: t[0])
+    for i, (bb, ab, _e) in enumerate(abc_pairs_b):
+        if i not in paired_b:
+            pairs.append((len(pairs), (bb, ab), None))
     for j, (ba, aa, _e) in enumerate(abc_pairs_a):
         if j not in used_a:
             pairs.append((len(pairs), None, (ba, aa)))

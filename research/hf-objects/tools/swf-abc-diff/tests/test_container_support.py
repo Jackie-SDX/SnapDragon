@@ -150,7 +150,8 @@ def _padded_game_swf(abc: bytes) -> bytes:
 
 def _apk_members(abc: bytes, extra=()):
     game = _padded_game_swf(abc)
-    stub = _build_minimal_swf(_build_minimal_abc(), cws=False)
+    # The stub carries a *different* ABC so entry selection is observable.
+    stub = _build_minimal_swf(_abc_with_classes(["AirStub"]), cws=False)
     members = [
         ("assets/game.swf", game),
         ("assets/tiny.swf", stub),
@@ -335,10 +336,11 @@ class TestZipContainer(TempDirMixin, unittest.TestCase):
         with self.assertRaises(SwfError):
             load_swf(apk)
         buf = io.StringIO()
-        with contextlib.redirect_stderr(buf):
+        err = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(err):
             rc = main(["info", str(apk)])
         self.assertEqual(rc, 2)
-        self.assertIn("no plausible game SWF", buf.getvalue())
+        self.assertIn("no plausible game SWF", err.getvalue())
 
     def test_load_swf_from_apk(self):
         abc = _build_minimal_abc()
@@ -360,9 +362,12 @@ class TestZipContainer(TempDirMixin, unittest.TestCase):
         _write_apk(apk, _apk_members(abc))
         swf = load_swf(apk, entry="assets/tiny.swf")
         self.assertEqual(swf.source_kind, "apk+swf")
-        # the stub carries its own (different) minimal ABC
-        self.assertEqual(len(swf.doabc_blocks()), 1)
-        self.assertNotEqual(swf.doabc_blocks()[0].abc_bytes, abc)
+        blocks = swf.doabc_blocks()
+        self.assertEqual(len(blocks), 1)
+        # stub entry, not the padded game SWF
+        self.assertIn(b"AirStub", blocks[0].abc_bytes)
+        self.assertNotEqual(blocks[0].abc_bytes, abc)
+        self.assertLess(swf.uncompressed_size, MIN_GAME_SWF_BYTES)
 
     def test_extract_swf_cli(self):
         abc = _build_minimal_abc()
@@ -500,7 +505,16 @@ class TestMochiCrypt(TempDirMixin, unittest.TestCase):
         self.assertTrue(
             any("decryption FAILED" in n for n in swf.notes), swf.notes
         )
-        r = diff_swfs(str(bad), str(bad))
+        # Self-diff: byte-identical inputs, but the payload was never
+        # decrypted — completeness must still be partial, never "complete".
+        r_self = diff_swfs(str(bad), str(bad))
+        self.assertTrue(r_self.incomplete_reasons)
+        self.assertFalse(r_self.analysis_complete)
+        self.assertEqual(r_self.verdict.status, "partial")
+        # Against a different input the category must be analysis_incomplete.
+        good = self.tmpdir / "mc_good_ref.swf"
+        good.write_bytes(_build_minimal_swf(_build_minimal_abc(), cws=False))
+        r = diff_swfs(str(bad), str(good))
         self.assertTrue(r.incomplete_reasons)
         self.assertFalse(r.analysis_complete)
         self.assertEqual(r.verdict.category, "analysis_incomplete")
@@ -560,16 +574,21 @@ class TestBlockPairing(TempDirMixin, unittest.TestCase):
         )
         r = diff_swfs(str(p1), str(p2))
         by_pair = {(b.name_before, b.name_after) for b in r.blocks}
-        self.assertIn(("", "frame1"), by_pair)
-        self.assertIn(("", "noise"), by_pair)
-        self.assertNotIn(("", ""), by_pair)
-        named = next(b for b in r.blocks if b.name_after == "frame1")
-        self.assertEqual(named.name_before, "frame1")
-        # Alpha was in the baseline "frame1" block, not the decoy: it must
-        # show up as changed/removed only against Beta's block, never as a
-        # positional mis-pairing against "noise".
+        # Pass 1 must pair frame1 with frame1 (not with the positional
+        # decoy "noise"); the leftover baseline block becomes a removed
+        # block and "noise" an added block.
+        self.assertEqual(
+            by_pair, {("frame1", "frame1"), ("", ""), ("", "noise")}
+        )
+        named = next(b for b in r.blocks if b.name_before == "frame1")
+        self.assertEqual(named.name_after, "frame1")
         counts = r.summary_counts()
-        self.assertEqual(counts["methods_removed"], 0)
+        # Alpha (2 methods) + the dropped baseline orphan vs Beta (2) +
+        # the added noise orphan — never a frame1<->noise mis-pairing
+        # (which would report Alpha removed against the decoy *and*
+        # leave Beta unaccounted for at the wrong index).
+        self.assertEqual(counts["methods_removed"], 3)
+        self.assertEqual(counts["methods_added"], 3)
         self.assertEqual(counts["methods_ambiguous"], 0)
         self.assertTrue(r.analysis_complete)
 
