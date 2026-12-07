@@ -36,3 +36,10 @@ __pycache__/
 
 # Pipeline render output (uploaded as CI artifacts, never committed)
 work/
+
+# HF mod binaries and extraction working files (never commit)
+*.swf
+*.exe
+*.apk
+*.zip
+*_unpacked/
