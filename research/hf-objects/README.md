@@ -15,6 +15,12 @@ object mechanics (and a secondary HFX comparison), tracked on
 | [`phase-1/`](phase-1/) | Acquire official sources, inventory, manifests, historical docs |
 | [`phase-2/`](phase-2/) | Static reverse-engineering: FFDec AS3, HFW parse, analysis CSVs, evidence ledger |
 | [`phase-3/`](phase-3/) | Phase 2 audit/errata, runtime feasibility, validation matrix, manual protocol |
+| [`README-HF.md`](README-HF.md) | **PC mod audit** — 74 HF mods vs browser v0.7 baseline (tables, verdicts, risks) |
+| [`README-HFX.md`](README-HFX.md) | **Android mod audit** — 34 HFX APKs vs MangaD Full 1.091 baseline |
+| [`mod-collection/`](mod-collection/) | Per-file diffs, INDEX CSV/JSON, source URL+SHA-256 registers for both platforms |
+| [`boss-duel-swf-probe/`](boss-duel-swf-probe/) | Boss Duel v0.14 lineage probe (browser vs downloadable SWF channels) |
+| [`hfx-mod-audit/`](hfx-mod-audit/) | Prior 11-APK HFX audit deliverables |
+| [`tools/swf-abc-diff/`](tools/swf-abc-diff/) | Structural SWF/APK diff tool (CLI, tests, validation, batch reports) |
 | [`PROJECT_HISTORY.md`](PROJECT_HISTORY.md) | Append-only phase chronology, releases, digests |
 
 Large binaries (SWF, APK, HFW archives, extracted payloads) are **never
