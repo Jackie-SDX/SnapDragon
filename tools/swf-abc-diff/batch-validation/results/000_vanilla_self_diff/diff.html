@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWF DoABC Diff Report</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 2rem; line-height: 1.5;
+  background: #0f1419; color: #e7ecf1;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #2a3440; padding-bottom: .35rem; }
+.meta { color: #9aa7b5; font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+  background: #171e26; border: 1px solid #2a3440; border-radius: 10px; padding: 1rem;
+}
+.card h3 { margin: 0 0 .5rem; font-size: .95rem; color: #9aa7b5; text-transform: uppercase; letter-spacing: .04em; }
+.card .value { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; word-break: break-all; color: #8b9bb0; }
+.badge {
+  display: inline-block; padding: .1rem .45rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.sev-critical { background: #7f1d1d; color: #fecaca; }
+.sev-high { background: #9a3412; color: #ffedd5; }
+.sev-medium { background: #854d0e; color: #fef9c3; }
+.sev-low { background: #1e3a5f; color: #bfdbfe; }
+.sev-info { background: #1f2937; color: #d1d5db; }
+.st-added { color: #4ade80; }
+.st-removed { color: #f87171; }
+.st-changed { color: #fbbf24; }
+.st-ambiguous { color: #c084fc; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid #2a3440; vertical-align: top; }
+th { color: #9aa7b5; font-weight: 600; }
+pre {
+  background: #0b0f14; border: 1px solid #2a3440; border-radius: 8px;
+  padding: .75rem; overflow-x: auto; font-size: .8rem; line-height: 1.45;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.diff-add { color: #4ade80; }
+.diff-del { color: #f87171; }
+.diff-hunk { color: #60a5fa; }
+details { margin: .75rem 0; }
+details summary { cursor: pointer; font-weight: 600; }
+footer { margin-top: 3rem; color: #6b7785; font-size: .85rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 640px) { body { padding: 1rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SWF / ActionScript Bytecode Diff</h1>
+  <p class="meta">Generated 2026-12-07 00:15:13 UTC ·
+  heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
+</header>
+
+<section class="card" style="margin-top:1rem;border-left:4px solid #4ade80">
+  <h3>Analysis verdict — IDENTICAL INPUTS</h3>
+  <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>identical</code></p>
+  <p>Inputs are byte-identical. There are no differences to analyze. This does NOT mean either file is safe — only that they are the same bytes.</p>
+  <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Baseline (before)</h3>
+    <div class="value">v10 FWS</div>
+    <div class="meta">/tmp/opencode/baseline/vanilla.swf</div>
+    <div class="hash">42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Candidate (after)</h3>
+    <div class="value">v10 FWS</div>
+    <div class="meta">/tmp/opencode/baseline/vanilla.swf</div>
+    <div class="hash">42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Change summary</h3>
+    <div class="value">0</div>
+    <div class="meta">
+      methods +0 / −0 / ~0<br>
+      methods ambiguous (unresolved): 0<br>
+      methods unchanged: 15979<br>
+      classes +0 / −0 / ~0<br>
+      strings +0 / −0<br>
+      tag content changes: 0
+    </div>
+  </div>
+</section>
+
+<h2>Risk findings</h2>
+<table>
+<thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
+<tbody><tr><td><span class='badge sev-info'>info</span></td><td>identical</td><td>Files are byte-identical — no code differences to analyze.<div class="meta">This is a factual observation about the two inputs only. It is NOT a &#x27;verified safe&#x27; verdict about either file.</div></td></tr></tbody>
+</table>
+
+<h2>SWF tag census delta</h2>
+<table>
+<thead><tr><th>Tag</th><th>Code</th><th>Before</th><th>After</th><th>Δ</th></tr></thead>
+<tbody><tr><td colspan='5' class='meta'>No tag count changes.</td></tr></tbody>
+</table>
+
+<h2>SWF tag content changes</h2>
+<table>
+<thead><tr><th>Kind</th><th>Tag</th><th>Code</th><th>Idx before</th><th>Idx after</th><th>Size before</th><th>Size after</th></tr></thead>
+<tbody><tr><td colspan='7' class='meta'>No per-tag payload changes.</td></tr></tbody>
+</table>
+
+<h2>Class / method changes</h2>
+<table>
+<thead><tr><th>Status</th><th>Class</th><th>Methods</th></tr></thead>
+<tbody><tr><td colspan='3' class='meta'>No class-level changes.</td></tr></tbody>
+</table>
+
+<h2>Unified bytecode diffs</h2>
+<p class="meta">Showing up to 60 changed methods, largest first. Operands are resolved against each side's constant pool.</p>
+<p class='meta'>No changed method bodies.</p>
+
+<h2>Added constant strings</h2>
+<ul><li class='meta'>none</li></ul>
+
+
+
+
+<footer>
+  Tool: <code>swf-abc-diff</code> · DoABC tag 82 / legacy 72 · AVM2 disassembly with resolved multinames.
+  Review critical/high findings manually before trusting a modded binary.
+  <br>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.
+</footer>
+</body>
+</html>

@@ -1,0 +1,5284 @@
+{
+ "generated_at": "2026-12-07T01:34:13.743753+00:00",
+ "baseline": {
+  "zip": "HFv0.7+.zip",
+  "zip_sha256": "4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4",
+  "swf_sha256": "42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8",
+  "source": "mediafire:6ik4w1t1qsd4ci1 (official HF v0.7+)"
+ },
+ "forum": "https://hf-empire.com/forum/forumdisplay.php?fid=37",
+ "totals": {
+  "planned": 74,
+  "analyzed_ok": 63,
+  "not_analyzed": 11,
+  "verdicts": {
+   "complete/suspicious_changes_detected": 1,
+   "partial/suspicious_changes_detected": 62
+  }
+ },
+ "results": [
+  {
+   "index": 0,
+   "tid": "498",
+   "thread_title": "HF Epic Mode (v0.7+ offline, and Hero Fighter X)",
+   "thread_last": "2026-11-30 18:17",
+   "mod": "HFv0.7+ Epic Mode 3.9.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 47976238,
+   "src_sha256": "925662dd3dd8d4ca161255450a5c50d837add735afd4dff0043c20728a6900f8",
+   "container": "HFv0.7+ Epic Mode 3.9.exe",
+   "swf_bytes": 45345574,
+   "swf_sha256": "f344c2457dc27f1a03f515dc2dc3ece76467766de9b92555ca7a70511ee4e174",
+   "ok": true,
+   "step": "done",
+   "exit_code": 0,
+   "seconds": 20.3,
+   "verdict": "complete/suspicious_changes_detected",
+   "analysis_complete": true,
+   "methods_changed": 34,
+   "methods_unchanged": 15945,
+   "methods_ambiguous": 0,
+   "methods_added": 207,
+   "methods_removed": 0,
+   "risks_n": 26,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "medium",
+     "category": "api_reference"
+    },
+    {
+     "severity": "medium",
+     "category": "api_reference"
+    },
+    {
+     "severity": "medium",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_reference"
+    },
+    {
+     "severity": "low",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "debug_opcodes"
+    },
+    {
+     "severity": "info",
+     "category": "api_increase"
+    }
+   ],
+   "url_findings": [],
+   "reports": {
+    "txt": 54074,
+    "html": 71082,
+    "json": 206190
+   },
+   "detail": "/results/t498_HFv0.7+_Epic_Mode_3.9/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t498_HFv0.7+_Epic_Mode_3.9/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t498_HFv0.7+_Epic_Mode_3.9/diff.json\nverdict: [complete/suspicious_changes_detected] C"
+  },
+  {
+   "index": 1,
+   "tid": "481",
+   "thread_title": "HF Equilibrium Trevor v1.3.8",
+   "thread_last": "2025-06-12 10:46",
+   "mod": "HFE·T v1.4.3.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 98592768,
+   "src_sha256": "541b5b5d26a39c700b434c2fbe64a211fd717db1e37fec7049c1cb887f867506",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "extract-failed",
+   "exit_code": null,
+   "seconds": 0.26104021072387695,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "index": 2,
+   "tid": "481",
+   "thread_title": "HF Equilibrium Trevor v1.3.8",
+   "thread_last": "2025-06-12 10:46",
+   "mod": "HFE·T v1.3.2b.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 55117755,
+   "src_sha256": "435d3d607ec1ef9380813ca19a1c3de3d8ba28fd923ff21fbddb5b0b38993bda",
+   "container": "HFE·T v1.3.2b.exe",
+   "swf_bytes": 49199620,
+   "swf_sha256": "94974ee9b80063685c9b3e5c061b1a60c54e8ccf13dbbe9cf191112f6cf31333",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7836,
+   "methods_unchanged": 7013,
+   "methods_ambiguous": 2269,
+   "methods_added": 23,
+   "methods_removed": 0,
+   "risks_n": 23,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=404",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum",
+    "https://hf-empire.top/showthread.php?tid=88",
+    "https://hf-empire.xyz",
+    "https://hf-empire.xyz/",
+    "https://hf-empire.xyz/showthread.php?tid=88"
+   ],
+   "reports": {
+    "txt": 1742711,
+    "html": 2859089,
+    "json": 20927924
+   },
+   "detail": "abc-diff/batch-validation/results/t481_HFE_T_v1.3.2b/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t481_HFE_T_v1.3.2b/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t481_HFE_T_v1.3.2b/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 3,
+   "tid": "481",
+   "thread_title": "HF Equilibrium Trevor v1.3.8",
+   "thread_last": "2025-06-12 10:46",
+   "mod": "HFE·T 1.3.8.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 109694976,
+   "src_sha256": "8dabfa0604e89a3dc49a5198d912b0c72b13e3b315c2820c415fc8b63bc206a2",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "extract-failed",
+   "exit_code": null,
+   "seconds": 0.2485802173614502,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "index": 4,
+   "tid": "481",
+   "thread_title": "HF Equilibrium Trevor v1.3.8",
+   "thread_last": "2025-06-12 10:46",
+   "mod": "HFET 1.3.2b BDskin_2025_5_22 (2).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 108619776,
+   "src_sha256": "f6e862320d0b1bcec031dc30998b0f243fdbbf6a99adaf4be11aa4c346011c6f",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "extract-failed",
+   "exit_code": null,
+   "seconds": 0.24288487434387207,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "index": 5,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-26 20:56",
+   "mod": "HFE Random Version V0.1.1.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 47488653,
+   "src_sha256": "5913c351822665b8fd21ffd0b621b61793ac450def73283ad70e04a8bbf04e95",
+   "container": "HFE Random Version V0.1.1.exe",
+   "swf_bytes": 41541261,
+   "swf_sha256": "c2980456f8929c62a3fac7fb7dff4ee134278b6da559fe0182e2a4407e7e6fb5",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.5,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7836,
+   "methods_unchanged": 7013,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 20,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=404",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum",
+    "https://hf-empire.top/showthread.php?tid=88"
+   ],
+   "reports": {
+    "txt": 1736949,
+    "html": 2849751,
+    "json": 20896081
+   },
+   "detail": "39_HFE_Random_Version_V0.1.1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_Random_Version_V0.1.1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_Random_Version_V0.1.1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 6,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-26 20:55",
+   "mod": "HF- Lunar gravity.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 47872179,
+   "src_sha256": "7ee9b07796a6f51a707624256421e46b7260865dd9ad602d72449c2dd2a237cc",
+   "container": "HF- Lunar gravity.exe",
+   "swf_bytes": 41924901,
+   "swf_sha256": "a117979f0758b1b7aea78d40a7487876eb08e554c358fc46e0cbf4af9c8c4207",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.6,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 10,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733325,
+    "html": 2835227,
+    "json": 20811566
+   },
+   "detail": "ch-validation/results/t339_HF-_Lunar_gravity/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HF-_Lunar_gravity/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HF-_Lunar_gravity/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 7,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-25 18:30",
+   "mod": "HFE v1.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 54599708,
+   "src_sha256": "a1b2cbc2f16c2bfcc7e19981c5f60d37ea9b5f19701ff5cb46c5fa228c70bbf3",
+   "container": "HFE v1.exe",
+   "swf_bytes": 45764708,
+   "swf_sha256": "d7082c45a44759df691834e1ea39c04e708279cb244be227599e974fd25f038b",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.8,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7835,
+   "methods_unchanged": 7014,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 20,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=404",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum",
+    "https://hf-empire.top/showthread.php?tid=88"
+   ],
+   "reports": {
+    "txt": 1736865,
+    "html": 2849603,
+    "json": 20894551
+   },
+   "detail": "hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 8,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-25 18:30",
+   "mod": "HFE v1.0.2.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 52251956,
+   "src_sha256": "b74e724d78984a96684e92be99314ac63c9c0d757e9b39a377d1d8c3feef6fd9",
+   "container": "HFE v1.0.2.exe",
+   "swf_bytes": 46323369,
+   "swf_sha256": "2ef28b4198b29dc49397e9b274a042c4ea5b8581bf91ab867247400b9cf9f7dc",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 84.2,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7835,
+   "methods_unchanged": 7014,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 23,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=404",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum",
+    "https://hf-empire.top/showthread.php?tid=88",
+    "https://hf-empire.xyz",
+    "https://hf-empire.xyz/",
+    "https://hf-empire.xyz/showthread.php?tid=88"
+   ],
+   "reports": {
+    "txt": 1737463,
+    "html": 2850765,
+    "json": 20897606
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v1.0.2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1.0.2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1.0.2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 9,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-25 18:30",
+   "mod": "HFE v0.8.9.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 52226594,
+   "src_sha256": "53f5b6442738dade361805bd5f13e1054a7d20fe6526a71a7160a4dd713e6f72",
+   "container": "HFE v0.8.9.exe",
+   "swf_bytes": 43391594,
+   "swf_sha256": "7b8486c30195a876fd8603940539f3e7216fb0cfbc5d42e94c99dab92aa61a1a",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733810,
+    "html": 2836953,
+    "json": 20816851
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.9/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.9/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.9/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 10,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-25 18:30",
+   "mod": "HFE v0.8.7.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 51634388,
+   "src_sha256": "cba4c2a681c38d2df4c909767eb8672021d9dd8e33ce6e251b8f4af6d65385b6",
+   "container": "HFE v0.8.7.exe",
+   "swf_bytes": 42799388,
+   "swf_sha256": "ad50ce66cf0d8e90a3d811174766e089f3c2a09ed16f1cdf2c66fcf31f8b731f",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.6,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733701,
+    "html": 2836052,
+    "json": 20813771
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 11,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-25 18:30",
+   "mod": "HFE v0.8.4.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 50760283,
+   "src_sha256": "ca39d4366d3458ed5cdbe479ae9a41275ca0df5b48021b7c4d93a78b53a2a73e",
+   "container": "HFE v0.8.4.exe",
+   "swf_bytes": 41925283,
+   "swf_sha256": "2f03b09505bcd3b580bdfbff86c017884b90ef5e27c97dc3face99a01b4b4fad",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 10,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733293,
+    "html": 2835195,
+    "json": 20812185
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.4/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.4/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.4/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 12,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-25 18:30",
+   "mod": "HFE v0.8.3.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 53299143,
+   "src_sha256": "835a7cda453906c142569c218fed278356feed0ec0414ac9b8524f3ea39de654",
+   "container": "HFE v0.8.3.exe",
+   "swf_bytes": 44464143,
+   "swf_sha256": "3d0ce5d483c156ea9382ec68305a557ac89b657951139045d2d7c4ad30be86dc",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 8,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1732516,
+    "html": 2834070,
+    "json": 20808553
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 13,
+   "tid": "339",
+   "thread_title": "HF Equilibrium",
+   "thread_last": "2024-10-25 18:30",
+   "mod": "HFE v0.8.3 BED.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 111828615,
+   "src_sha256": "a5f1c620e56224626c5aed023f77e8cb978581171dc8a1c851951381152db346",
+   "container": "HFE v0.8.3 BED.exe",
+   "swf_bytes": 105963345,
+   "swf_sha256": "29d1c4bab0b4b5273d02f1fd7011ee5b1e73c38815678fc889cbdcb0077c877e",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 8,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1732585,
+    "html": 2836391,
+    "json": 1169665,
+    "json_gz": true
+   },
+   "detail": "-diff/batch-validation/results/t339_HFE_v0.8.3_BED/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3_BED/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3_BED/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 14,
+   "tid": "466",
+   "thread_title": "XJDL",
+   "thread_last": "2024-09-08 22:27",
+   "mod": "射击版0.2.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 50675674,
+   "src_sha256": "0f4447558916170a35bbd3c4053c1a41e2b4998c6526445e355616934459b6c5",
+   "container": "射击版0.2.exe",
+   "swf_bytes": 41803298,
+   "swf_sha256": "6e60a5185a7ae73ebe750c8958c69cff4dddf924bfdad1b317ec5c3b21d95e49",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.5,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733861,
+    "html": 2836984,
+    "json": 1168875,
+    "json_gz": true
+   },
+   "detail": "research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_0.2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_0.2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_0.2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 15,
+   "tid": "466",
+   "thread_title": "XJDL",
+   "thread_last": "2024-09-08 22:27",
+   "mod": "XJDL 0.11.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 125224928,
+   "src_sha256": "a4f8ae4fee31f7fb19dd6c868cfb57aa51289164ae7652c7f05bf1a840f6724b",
+   "container": "XJDL 0.11.exe",
+   "swf_bytes": 116352552,
+   "swf_sha256": "610ac4dcd1fedac14d11b2f680ba3e9c17c229ed1608c6c0e16d3a57a059a7da",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.2,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 30,
+   "methods_removed": 0,
+   "risks_n": 17,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1739734,
+    "html": 2847684,
+    "json": 1191105,
+    "json_gz": true
+   },
+   "detail": "s/tools/swf-abc-diff/batch-validation/results/t466_XJDL_0.11/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_XJDL_0.11/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_XJDL_0.11/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 16,
+   "tid": "465",
+   "thread_title": "HF Tower Climbing Challenge",
+   "thread_last": "2024-09-08 22:03",
+   "mod": "HF 爬塔版 V666.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 43862474,
+   "src_sha256": "34465d0eaa71a3d416c6334b1c305c122e4b3cbb3ed6f4d60e84202d45a98c42",
+   "container": "HF 爬塔版 V666.exe",
+   "swf_bytes": 37506403,
+   "swf_sha256": "8db80968064cd55cf39dc0c7eba01324e9584c576224e5a596191071c5b73105",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 85.2,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7831,
+   "methods_unchanged": 7018,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 9,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1733914,
+    "html": 2836918,
+    "json": 1167293,
+    "json_gz": true
+   },
+   "detail": "objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V666/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V666/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V666/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 17,
+   "tid": "465",
+   "thread_title": "HF Tower Climbing Challenge",
+   "thread_last": "2024-09-08 22:03",
+   "mod": "HF 爬塔版 V1.zip",
+   "class": "build-archive",
+   "sample": false,
+   "src_bytes": 78131812,
+   "src_sha256": "905251f8c6c199df00a4b14c5f643067dcd81a3360896b860fa707b086cdf8c5",
+   "container": "HF ╬ú╗·╓╪╓╪┼└╦■░µ V1.exe",
+   "swf_bytes": 37488831,
+   "swf_sha256": "7c64e61d03deb509ad04ead40203cbf5197c212b964412d577f1a3d29da95ee5",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 85.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7831,
+   "methods_unchanged": 7018,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 9,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1733775,
+    "html": 2836810,
+    "json": 1167200,
+    "json_gz": true
+   },
+   "detail": "ch/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 18,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-09-08 17:36",
+   "mod": "SW v0.20 bdskin.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 49516564,
+   "src_sha256": "3838c64f041d4120a4289a9f007244a95f72c8b7369eeaf1c5c7ddc7756df0e4",
+   "container": "SW v0.20 bdskin.exe",
+   "swf_bytes": 43574292,
+   "swf_sha256": "b3360ff435ce896c69a1b613f2248451f0e08753ba4d5155d3d1d4c160a6b92f",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1735440,
+    "html": 2840938,
+    "json": 1171074,
+    "json_gz": true
+   },
+   "detail": "ff/batch-validation/results/t439_SW_v0.20_bdskin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_SW_v0.20_bdskin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_SW_v0.20_bdskin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 19,
+   "tid": "463",
+   "thread_title": "HF EYJA",
+   "thread_last": "2024-09-08 16:49",
+   "mod": "HF Eyja 0.1.6(千佂令 奥尔冈).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 159372851,
+   "src_sha256": "19ef33ea3cedc7c1d092b5e9b565b1371293428a604177a2e4cd33f1c59fb846",
+   "container": "HF Eyja 0.1.6(千佂令 奥尔冈).exe",
+   "swf_bytes": 150447739,
+   "swf_sha256": "cec95688aa483a62dd1d09b5ae706debc9e964233b86419e6adc52b6e0e72856",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7784,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 43,
+   "methods_removed": 43,
+   "risks_n": 13,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    },
+    {
+     "severity": "low",
+     "category": "debug_opcodes"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1765387,
+    "html": 2869065,
+    "json": 1148530,
+    "json_gz": true
+   },
+   "detail": "abc-diff/batch-validation/results/t463_HF_Eyja_0.1.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t463_HF_Eyja_0.1.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t463_HF_Eyja_0.1.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 20,
+   "tid": "462",
+   "thread_title": "Hero Fighter with Soldiers",
+   "thread_last": "2024-09-08 16:29",
+   "mod": "HF with Soldier v1（新HFS）.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 37293840,
+   "src_sha256": "e75c1b464316461c149a33afcd8585c446a6239f5873af3d412d4c53989c82b9",
+   "container": "HF with Soldier v1（新HFS）.exe",
+   "swf_bytes": 31282286,
+   "swf_sha256": "28d517aadc326b91a916f781e46286b0434a598f0b0c56df60e31c3f9399ac72",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2261,
+   "methods_added": 2,
+   "methods_removed": 0,
+   "risks_n": 6,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1724980,
+    "html": 2835547,
+    "json": 1161480,
+    "json_gz": true
+   },
+   "detail": "esults/t462_HF_with_Soldier_v1_HFS/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t462_HF_with_Soldier_v1_HFS/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t462_HF_with_Soldier_v1_HFS/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 21,
+   "tid": "460",
+   "thread_title": "Shining Shooting Star",
+   "thread_last": "2024-09-06 15:54",
+   "mod": "Shining Shooting Star v1.9.6.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 115095955,
+   "src_sha256": "e6f758989df252bcffbd375ccdd34d34d6066235d078ba4d70101350e8d5e000",
+   "container": "Shining Shooting Star v1.9.6.exe",
+   "swf_bytes": 109992226,
+   "swf_sha256": "9fcf9fc3830c38fe65fdad72c0fd8af183d681ca94d01f9364a65f1111fb77d5",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1730662,
+    "html": 2839757,
+    "json": 1169744,
+    "json_gz": true
+   },
+   "detail": "g_Shooting_Star_v1.9.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t460_Shining_Shooting_Star_v1.9.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t460_Shining_Shooting_Star_v1.9.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 22,
+   "tid": "459",
+   "thread_title": "Abyss Soul Lotus",
+   "thread_last": "2024-09-06 13:32",
+   "mod": "ASL v1.4.7.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 124520281,
+   "src_sha256": "3330bea999fe24936200f00a4f6937efb2a48a7e11932767acddce36d05f9560",
+   "container": "ASL v1.4.7.exe",
+   "swf_bytes": 115150201,
+   "swf_sha256": "c27f290ed617c5be0eed0a55d539de687b04f1c27b7583f785b3c1bd73c7b8ab",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 84.5,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7823,
+   "methods_unchanged": 7026,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1730441,
+    "html": 2840269,
+    "json": 1171944,
+    "json_gz": true
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t459_ASL_v1.4.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t459_ASL_v1.4.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t459_ASL_v1.4.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 23,
+   "tid": "383",
+   "thread_title": "Hero Fighter Technology",
+   "thread_last": "2024-05-25 18:23",
+   "mod": "龙介的奇妙冒险.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 57149130,
+   "src_sha256": "d672b2e1ad0e180ee9c05b8eeb4641307d8d17a6eff2e68ef27c70853ce73db0",
+   "container": "龙介的奇妙冒险.exe",
+   "swf_bytes": 51402446,
+   "swf_sha256": "7f0e4d1a7a4995f4165eb146d76c830fd3ecec846fcf06195609a1a13cd4b1ca",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.1,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731669,
+    "html": 2832299,
+    "json": 1165836,
+    "json_gz": true
+   },
+   "detail": "research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_mod/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_mod/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_mod/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 24,
+   "tid": "383",
+   "thread_title": "Hero Fighter Technology",
+   "thread_last": "2024-05-25 18:23",
+   "mod": "HFT V0.3.6.zip",
+   "class": "build-archive",
+   "sample": false,
+   "src_bytes": 332620010,
+   "src_sha256": "45b0b2eeb7b42d365e86c5a750cc7a529fc644a152e42ac11b54c3e80810d015",
+   "container": "开始游戏（备用）.exe",
+   "swf_bytes": 83947664,
+   "swf_sha256": "7136f67bf79b0bec33705facf29e03519da001a2d7c2ce9e30b3dea0b986dba9",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 87.6,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7860,
+   "methods_unchanged": 6981,
+   "methods_ambiguous": 2260,
+   "methods_added": 112,
+   "methods_removed": 8,
+   "risks_n": 17,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    },
+    {
+     "severity": "low",
+     "category": "debug_opcodes"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://hf-empire.top/forum",
+    "http://ztage.com/forum",
+    "https://gitee.com/jeatles/YoungMan/raw/master/HFTver.txt",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1783807,
+    "html": 2935455,
+    "json": 1199286,
+    "json_gz": true
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 25,
+   "tid": "383",
+   "thread_title": "Hero Fighter Technology",
+   "thread_last": "2024-05-25 18:23",
+   "mod": "HFT V0.3.2.zip",
+   "class": "build-archive",
+   "sample": false,
+   "src_bytes": 241751382,
+   "src_sha256": "8c530b24dc55a896e3c633cd3a648a555b9dfa2f77be56a41437fcccecd4988c",
+   "container": "开始游戏（备用）.exe",
+   "swf_bytes": 52186953,
+   "swf_sha256": "31edf9c63a8ede68081735061ff4a45a0e95ddff2db95e1a3f47dd24255a1203",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 84.4,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7832,
+   "methods_unchanged": 7016,
+   "methods_ambiguous": 2260,
+   "methods_added": 5,
+   "methods_removed": 1,
+   "risks_n": 7,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://hf-empire.top/forum",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1740032,
+    "html": 2862715,
+    "json": 1183647,
+    "json_gz": true
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 26,
+   "tid": "383",
+   "thread_title": "Hero Fighter Technology",
+   "thread_last": "2024-05-25 18:23",
+   "mod": "HFT V0.3.0.zip",
+   "class": "build-archive",
+   "sample": false,
+   "src_bytes": 239406314,
+   "src_sha256": "887392f7e147a28a9a2bab1bb9b03cee60ee13395b989dcd66b40e3194c8b9b5",
+   "container": "开始游戏（备用）.exe",
+   "swf_bytes": 51020623,
+   "swf_sha256": "5f74d94393c5998ed45697c320c36787d9fe46d30689f9a82fe9a855bb25b197",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.6,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7832,
+   "methods_unchanged": 7016,
+   "methods_ambiguous": 2260,
+   "methods_added": 3,
+   "methods_removed": 1,
+   "risks_n": 7,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://hf-empire.top/forum",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1739889,
+    "html": 2860370,
+    "json": 1183544,
+    "json_gz": true
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.0/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.0/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.0/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 27,
+   "tid": "373",
+   "thread_title": "BEBD's custom characters",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "贴图显示范围扩充工具2.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 10381099,
+   "src_sha256": "d87c474644157c666883541a1014c83db4fb4e1ff90bcf120f1e8e2790328aab",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "extract-failed",
+   "exit_code": null,
+   "seconds": 0.08923029899597168,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "index": 28,
+   "tid": "373",
+   "thread_title": "BEBD's custom characters",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "褚英调色配件包-BEBD.zip",
+   "class": "asset-pack-bebd",
+   "sample": true,
+   "src_bytes": 18296,
+   "src_sha256": "5f62b117638a9c463a4b5f866112225db4b07ea976961b0eb8637553d7bed165",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "no-container",
+   "exit_code": null,
+   "seconds": 0.0013747215270996094,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": ""
+  },
+  {
+   "index": 29,
+   "tid": "373",
+   "thread_title": "BEBD's custom characters",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "艾斯德斯-BEBD.zip",
+   "class": "asset-pack-bebd",
+   "sample": true,
+   "src_bytes": 36161875,
+   "src_sha256": "53269789430d62fdda14bbfe242da7288faf71e16ce782acf12694814008078c",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "extract-failed",
+   "exit_code": null,
+   "seconds": 0.2678797245025635,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "index": 30,
+   "tid": "373",
+   "thread_title": "BEBD's custom characters",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "灰暗小恶魔.zip",
+   "class": "small-archive",
+   "sample": true,
+   "src_bytes": 950296,
+   "src_sha256": "cdec60bf8bcea2cd656de06d1557d6d8a1c888155148d5bd0f06addba62f9f14",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "no-container",
+   "exit_code": null,
+   "seconds": 0.008446216583251953,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": ""
+  },
+  {
+   "index": 31,
+   "tid": "375",
+   "thread_title": "Coronation Wars",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "恶搞56魔改23.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 111386695,
+   "src_sha256": "a882c3085c5dd3e855b167ba0fbdd8da8018d41e68371aa09c47656c3e52570d",
+   "container": "恶搞56魔改23.exe",
+   "swf_bytes": 107099324,
+   "swf_sha256": "0400654ef8bce8f2db782ab73430eda6f2a5c30c8d488f7021df42ad743c9105",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.5,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731556,
+    "html": 2841567,
+    "json": 1175999,
+    "json_gz": true
+   },
+   "detail": "ch/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_56_23/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_56_23/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_56_23/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 32,
+   "tid": "375",
+   "thread_title": "Coronation Wars",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "Iczzy VS Heater.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 45050758,
+   "src_sha256": "583702fd84c6a68c2a24dcf58c7df862321fa59c7ea5b02b1b5da5b1db527f6a",
+   "container": "Iczzy VS Heater.exe",
+   "swf_bytes": 39321721,
+   "swf_sha256": "50a9d6abf3c70a7e9c163e57ed4694d7aea0c77076c53ace9feced7f42c46d67",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1722154,
+    "html": 2830379,
+    "json": 1158159,
+    "json_gz": true
+   },
+   "detail": "ff/batch-validation/results/t375_Iczzy_VS_Heater/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Iczzy_VS_Heater/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Iczzy_VS_Heater/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 33,
+   "tid": "375",
+   "thread_title": "Coronation Wars",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "Coronation Wars v1.1.zip",
+   "class": "build-archive",
+   "sample": false,
+   "src_bytes": 296561874,
+   "src_sha256": "f4cd077ced5fc451c03ecaf8d29a7bdc9fa2ba4dd8b439981395b2da84797cce",
+   "container": "cw1.1.swf",
+   "swf_bytes": 289796821,
+   "swf_sha256": "dd1159d83cfad806cec910925a88d6e2c2413d6aaf817b78c0b7dd7a76b39b88",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 85.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7825,
+   "methods_unchanged": 7024,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1733625,
+    "html": 2836870,
+    "json": 1191613,
+    "json_gz": true
+   },
+   "detail": "tion/results/t375_Coronation_Wars_v1.1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_v1.1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_v1.1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 34,
+   "tid": "375",
+   "thread_title": "Coronation Wars",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "Coronation Wars 0.82.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 69666554,
+   "src_sha256": "ce0d1385b7dade9f767c085d9063679c74cb26a2a110158c61a7f875d63f5ce8",
+   "container": "Coronation Wars 0.82.exe",
+   "swf_bytes": 64453652,
+   "swf_sha256": "2a0fa322a0e7d96ff7ccbde502080989952a76c0afa4332b99878c1b66fc01d8",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.1,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1732256,
+    "html": 2843038,
+    "json": 1175093,
+    "json_gz": true
+   },
+   "detail": "tion/results/t375_Coronation_Wars_0.82/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_0.82/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_0.82/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 35,
+   "tid": "375",
+   "thread_title": "Coronation Wars",
+   "thread_last": "2024-04-22 03:25",
+   "mod": "Boss Duel v0.14.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 75916497,
+   "src_sha256": "198e66d5a009f880ccc9e074050574906f7b15a2af4fef10a79f7263c0a33aa8",
+   "container": "Boss Duel v0.14.exe",
+   "swf_bytes": 70130950,
+   "swf_sha256": "01ae2d8f7ec013c38227c2e2cd1f20bb9fb2fe8b1b31f9d4efab8c4ba6e67989",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.2,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 6,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://hf-empire.top/forum",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1732337,
+    "html": 2835515,
+    "json": 1172908,
+    "json_gz": true
+   },
+   "detail": "ff/batch-validation/results/t375_Boss_Duel_v0.14/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Boss_Duel_v0.14/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Boss_Duel_v0.14/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 36,
+   "tid": "461",
+   "thread_title": "HF Volleyball Championship",
+   "thread_last": "2024-02-02 17:17",
+   "mod": "HF 球王争霸 V1.2.0.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 50273839,
+   "src_sha256": "7ad26e54a161606453823998842944415664c7bc4c7926bf1236bb3d8f3f0d13",
+   "container": "HF 球王争霸 V1.2.0.exe",
+   "swf_bytes": 44362489,
+   "swf_sha256": "b8034390c740835cc3048f3e7f54164dfff517e53929b2e39a9e196ca996df30",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7833,
+   "methods_unchanged": 7016,
+   "methods_ambiguous": 2260,
+   "methods_added": 4,
+   "methods_removed": 0,
+   "risks_n": 17,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1737005,
+    "html": 2848568,
+    "json": 1174086,
+    "json_gz": true
+   },
+   "detail": "s/tools/swf-abc-diff/batch-validation/results/t461_HF_V1.2.0/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t461_HF_V1.2.0/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t461_HF_V1.2.0/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 37,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "funny skin.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 36936475,
+   "src_sha256": "cccd87157e17567d3a8604b93337b30961f5f19b182739f81f3abd299ddf3331",
+   "container": "funny skin.exe",
+   "swf_bytes": 30954124,
+   "swf_sha256": "75e9746a6a77379f0ca7b64273bea8e5676e126d0b0b16a13f23678deb258854",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1729548,
+    "html": 2829655,
+    "json": 1164138,
+    "json_gz": true
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t439_funny_skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_funny_skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_funny_skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 38,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFEv0.2.6 SSS&ASL (BD Skin).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 83288817,
+   "src_sha256": "988b964317ac0af315f02662c351c50b29b445b6a4759d546ccbb033a94f2a49",
+   "container": "HFEv0.2.6 SSS&ASL (BD Skin).exe",
+   "swf_bytes": 77781566,
+   "swf_sha256": "5833194e947d0411059e30cf8dccadf8bc33dcbcce6dac3959aa551350bcfb3e",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.8,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1733214,
+    "html": 2837031,
+    "json": 1179896,
+    "json_gz": true
+   },
+   "detail": "39_HFEv0.2.6_SSS_ASL_BD_Skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFEv0.2.6_SSS_ASL_BD_Skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFEv0.2.6_SSS_ASL_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 39,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.9_BD_22_9_8.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 49815816,
+   "src_sha256": "a19b863418476a2096e08c18e1a644ee0f0dc0c25fdec978eeb8db5ad947a7ec",
+   "container": "HFE v0.8.9_BD_22_9_8.exe",
+   "swf_bytes": 43904247,
+   "swf_sha256": "55466959759aa183ee7acedcf54ec8ad922c06917242226fab1f7f99cf9b9035",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 79.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733802,
+    "html": 2838059,
+    "json": 1169767,
+    "json_gz": true
+   },
+   "detail": "tion/results/t439_HFE_v0.8.9_BD_22_9_8/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_8/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_8/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 40,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.9_BD_22_9_22.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 49994734,
+   "src_sha256": "249c40034db03d6225e6a6a73cd3bf1d8c31ff260ab3ded08c40488c99cbd12f",
+   "container": "HFE v0.8.9_BD_22_9_22.exe",
+   "swf_bytes": 44080734,
+   "swf_sha256": "e732fdfa713526798eb5f3af4178e15a8228406347202a270bb717dc58de2ff4",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733809,
+    "html": 2838397,
+    "json": 1170100,
+    "json_gz": true
+   },
+   "detail": "n/results/t439_HFE_v0.8.9_BD_22_9_22/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_22/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_22/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 41,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.9_BD_22_5_23.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 50352275,
+   "src_sha256": "516cb4887037e0cf5a4fb849f23a4429aad9b7206241bea76101908c94860e87",
+   "container": "HFE v0.8.9_BD_22_5_23.exe",
+   "swf_bytes": 44440988,
+   "swf_sha256": "eb50753d56cf0b7e3df5d860d5c84f262f5259214a60f0f9e346749f5a5e6c8f",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 79.5,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733822,
+    "html": 2837651,
+    "json": 1169330,
+    "json_gz": true
+   },
+   "detail": "n/results/t439_HFE_v0.8.9_BD_22_5_23/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_5_23/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_5_23/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 42,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.9 细米版 (1).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 229049534,
+   "src_sha256": "aa2556b301290467637069455538444f4acccd8c6e21d858fdf8fae1ac482901",
+   "container": "HFE v0.8.9 细米版 (1).exe",
+   "swf_bytes": 180286279,
+   "swf_sha256": "e915299019ebc15757e46516ab920105b9ca835eb1a5eb48fa51226fa0bbdc45",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 30,
+   "methods_removed": 0,
+   "risks_n": 17,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1739669,
+    "html": 2847660,
+    "json": 1187502,
+    "json_gz": true
+   },
+   "detail": "wf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 43,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.9 NL.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 57523973,
+   "src_sha256": "77458b30018b6cbfdb1aedfdf34708a7bf370247c23a7f31d569bb04bf78cb1a",
+   "container": "HFE v0.8.9 NL.exe",
+   "swf_bytes": 51631710,
+   "swf_sha256": "29f0474f41f2786445c2bbad033228a8bc8c1c8920844e704ab65b2c279c119a",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.5,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733823,
+    "html": 2838223,
+    "json": 1169885,
+    "json_gz": true
+   },
+   "detail": "abc-diff/batch-validation/results/t439_HFE_v0.8.9_NL/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_NL/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_NL/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 44,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.9 Dark.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 52121297,
+   "src_sha256": "6f0ec29f1b11548f87ffcec47f2bba6dbb8196d7a766e8f3bd4e01bf430cc670",
+   "container": "HFE v0.8.9 Dark.exe",
+   "swf_bytes": 43286297,
+   "swf_sha256": "e880520b98cdc163a8a9ae6ce9feb67092cc89658fe5b7e69a1dac0b366b0c37",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 12,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733784,
+    "html": 2837164,
+    "json": 1168858,
+    "json_gz": true
+   },
+   "detail": "ff/batch-validation/results/t439_HFE_v0.8.9_Dark/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_Dark/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_Dark/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 45,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.5a BD_skin2_hhg_laugh.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 48209811,
+   "src_sha256": "c79e3bf13e1a44547ac68ae0a6b9433b5e7a22371d8d94e41ee3711eae79647f",
+   "container": "HFE v0.8.5a BD_skin2_hhg_laugh.exe",
+   "swf_bytes": 42314469,
+   "swf_sha256": "f137a5726c0b452241b64c3ead700d70b7b1e7107405041f10617e097acdbc4f",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.6,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 10,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733331,
+    "html": 2836036,
+    "json": 1168274,
+    "json_gz": true
+   },
+   "detail": "BD_skin2_hhg_laugh/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin2_hhg_laugh/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin2_hhg_laugh/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 46,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.8.5a BD_skin.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 48229036,
+   "src_sha256": "cb9947dc7998f42e8700d1e3c68fe508a3b8727dab08b1e06548e747b38f4b32",
+   "container": "HFE v0.8.5a BD_skin.exe",
+   "swf_bytes": 42277533,
+   "swf_sha256": "0254771ceae8ac388d47c605d17aa93cd7bb6e301038ecd6a13316c703e2d2c0",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 10,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733320,
+    "html": 2835567,
+    "json": 1167795,
+    "json_gz": true
+   },
+   "detail": "idation/results/t439_HFE_v0.8.5a_BD_skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 47,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE v0.7.9 BD-skin 8p.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 57352571,
+   "src_sha256": "8d91642e4b6f9870b3f95f3b89fd4a62020d406451e8c037c32a3b6bc5cf6350",
+   "container": "HFE v0.7.9 BD-skin 8p.exe",
+   "swf_bytes": 51407695,
+   "swf_sha256": "ba5b68667bfd5ec7622c40539229822a28a048b2de205dc66d7ae88403adc3e6",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.2,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 6,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://hf-empire.top/forum",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1732213,
+    "html": 2834462,
+    "json": 1167487,
+    "json_gz": true
+   },
+   "detail": "n/results/t439_HFE_v0.7.9_BD-skin_8p/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.7.9_BD-skin_8p/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.7.9_BD-skin_8p/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 48,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE V1_BDskin_2024_1_14.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 53647239,
+   "src_sha256": "845e99e7494a24723ea3c01d31473e9e1d16cde2ce0219d6ff47993eceeca930",
+   "container": "HFE V1_BDskin_2024_1_14.exe",
+   "swf_bytes": 47743543,
+   "swf_sha256": "cb3475e3fb3fb0d17e173a949a5b98bf7fabcc1e48920ff472e8876b4fc07bfe",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.4,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7835,
+   "methods_unchanged": 7014,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 20,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=404",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum",
+    "https://hf-empire.top/showthread.php?tid=88"
+   ],
+   "reports": {
+    "txt": 1736888,
+    "html": 2850395,
+    "json": 1178159,
+    "json_gz": true
+   },
+   "detail": "lts/t439_HFE_V1_BDskin_2024_1_14/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2024_1_14/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2024_1_14/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 49,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HFE V1_BDskin_2023_8_5.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 51239717,
+   "src_sha256": "509013b08d6ea3771463f5e14ecd25fde3b0958386ab9ee72c61dfaf6dd32128",
+   "container": "HFE V1_BDskin_2023_8_5.exe",
+   "swf_bytes": 45343889,
+   "swf_sha256": "002e7b1e03b2179fd70e12a18671fa9365e3b52a9fcf266e4722c76afc36fc46",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.7,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7835,
+   "methods_unchanged": 7014,
+   "methods_ambiguous": 2260,
+   "methods_added": 6,
+   "methods_removed": 0,
+   "risks_n": 20,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "tag_change"
+    },
+    {
+     "severity": "high",
+     "category": "new_class"
+    },
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "structure"
+    },
+    {
+     "severity": "medium",
+     "category": "tag_change"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "medium",
+     "category": "api_increase"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://adobe.com/AS3/2006/builtin",
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://hf-empire.top:8081",
+    "http://hf-empire.top:8081/",
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=404",
+    "https://hf-empire.top",
+    "https://hf-empire.top/",
+    "https://hf-empire.top/forum",
+    "https://hf-empire.top/showthread.php?tid=88"
+   ],
+   "reports": {
+    "txt": 1736887,
+    "html": 2850378,
+    "json": 1177879,
+    "json_gz": true
+   },
+   "detail": "esults/t439_HFE_V1_BDskin_2023_8_5/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2023_8_5/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2023_8_5/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 50,
+   "tid": "439",
+   "thread_title": "HF - skin version",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "HF-EX 0.2.5 - Esdeath SKIN.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 37063439,
+   "src_sha256": "0271828a165f96503d7daccd0643c309e8a5483de80d62c5121c8f2c08801db5",
+   "container": "HF-EX 0.2.5 - Esdeath SKIN.exe",
+   "swf_bytes": 31078614,
+   "swf_sha256": "23b4f0b64f883769b074880c81bd2f5f8496516fb203b50685f41691dec8db3b",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.3,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 8,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733746,
+    "html": 2837507,
+    "json": 1172396,
+    "json_gz": true
+   },
+   "detail": "HF-EX_0.2.5_-_Esdeath_SKIN/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HF-EX_0.2.5_-_Esdeath_SKIN/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HF-EX_0.2.5_-_Esdeath_SKIN/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 51,
+   "tid": "328",
+   "thread_title": "HFE - BD Skin",
+   "thread_last": "2024-01-22 05:54",
+   "mod": "BD SKIN 0.7.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 150710699,
+   "src_sha256": "4a291ccaa6e42e2a20d77cb90a732903c7fd320c7486d058f338743d5e472904",
+   "container": "BD SKIN 0.7.exe",
+   "swf_bytes": 145437068,
+   "swf_sha256": "2c2f6ad3c96c46550da222447f0947334f4a173cab709322fea932785ff6ecac",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.8,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731655,
+    "html": 2834266,
+    "json": 1173564,
+    "json_gz": true
+   },
+   "detail": "s/swf-abc-diff/batch-validation/results/t328_BD_SKIN_0.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_BD_SKIN_0.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_BD_SKIN_0.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 52,
+   "tid": "370",
+   "thread_title": "Promised Mystery of Moisture",
+   "thread_last": "2023-05-19 09:15",
+   "mod": "Promised Mystery of Moisture V-1.8.5.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 86670825,
+   "src_sha256": "7506c8ce863cf5127b93905b2a0f5ce0a340a9f6f1de01dedcd9b5d21c225c3c",
+   "container": "Promised Mystery of Moisture V-1.8.5.exe",
+   "swf_bytes": 81181525,
+   "swf_sha256": "809f61aac1d98de03e948a7507b80faff1c496438a37017b1f2ec148459068cd",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731832,
+    "html": 2845098,
+    "json": 1184060,
+    "json_gz": true
+   },
+   "detail": "-1.8.5/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.8.5/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.8.5/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 53,
+   "tid": "370",
+   "thread_title": "Promised Mystery of Moisture",
+   "thread_last": "2023-05-19 09:15",
+   "mod": "Promised Mystery of Moisture V-1.7.0.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 86781422,
+   "src_sha256": "df16cbac840acbf932b4b3d5f2dde4ec1d167ff281522145b511678fce5a6688",
+   "container": "Promised Mystery of Moisture V-1.7.0.exe",
+   "swf_bytes": 81282002,
+   "swf_sha256": "2ad20b34ac62a16dc2889043077a0bbed013f1ab1231815df321c57530a4735e",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.4,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731400,
+    "html": 2837054,
+    "json": 1183800,
+    "json_gz": true
+   },
+   "detail": "-1.7.0/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.7.0/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.7.0/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 54,
+   "tid": "370",
+   "thread_title": "Promised Mystery of Moisture",
+   "thread_last": "2023-05-19 09:15",
+   "mod": "Promised Mystery of Moisture V-1.5.6.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 86938583,
+   "src_sha256": "8f98385ad3cf7aa7945ab74ba9b7a7d5594b6f670eb8c0bf6c3d47cbb1ddacbe",
+   "container": "Promised Mystery of Moisture V-1.5.6.exe",
+   "swf_bytes": 83113781,
+   "swf_sha256": "f55a7f119842d271b0eacc3ce520ac1f19e5a61d56ac9501ed1d7afb74d6101e",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 91.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731210,
+    "html": 2836987,
+    "json": 1183594,
+    "json_gz": true
+   },
+   "detail": "/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6__2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6__2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 55,
+   "tid": "370",
+   "thread_title": "Promised Mystery of Moisture",
+   "thread_last": "2023-05-19 09:15",
+   "mod": "Promised Mystery of Moisture V-1.5.6(简洁版).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 82292804,
+   "src_sha256": "1636f0b499f513d0ddf9700c6eda19abe197856cdf0d193f46a5649bfb7a23f3",
+   "container": "Promised Mystery of Moisture V-1.5.6(简洁版).exe",
+   "swf_bytes": 78458530,
+   "swf_sha256": "4d1daba4ffec26083e0706147b3e2fc94a6ba5a857d9356120de85fd4fa7266e",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 89.4,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7826,
+   "methods_unchanged": 7023,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731229,
+    "html": 2837008,
+    "json": 1183652,
+    "json_gz": true
+   },
+   "detail": "-1.5.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 56,
+   "tid": "371",
+   "thread_title": "Hero Little Fighter",
+   "thread_last": "2021-11-24 13:49",
+   "mod": "HLF_01.05.21 fixed.zip",
+   "class": "build-archive",
+   "sample": false,
+   "src_bytes": 103835837,
+   "src_sha256": "18e6b1f2cbf8947adceb4bcc8eefed52f3390fede5988ef551280653f24bd858",
+   "container": "HLF_01.05.21 ╨▐╕┤░µ.exe",
+   "swf_bytes": 104349297,
+   "swf_sha256": "2fa6eef2a542a7f61be1f4799f58e68811a2ebf5f0c27c76f083d8b3f6fe6a60",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7828,
+   "methods_unchanged": 7020,
+   "methods_ambiguous": 2260,
+   "methods_added": 4,
+   "methods_removed": 1,
+   "risks_n": 6,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://hf-empire.top/forum/",
+    "http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter",
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1734596,
+    "html": 2841952,
+    "json": 1176139,
+    "json_gz": true
+   },
+   "detail": "validation/results/t371_HLF_01.05.21_fixed/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_HLF_01.05.21_fixed/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_HLF_01.05.21_fixed/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 57,
+   "tid": "371",
+   "thread_title": "Hero Little Fighter",
+   "thread_last": "2021-11-24 13:49",
+   "mod": "7dnV0.007b.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 263004388,
+   "src_sha256": "202a8a4cf9104a5bbce3b012569d09c505aefa9f5f720d0381bcfca0aab40a92",
+   "container": "7dnV0.007b.exe",
+   "swf_bytes": 253182089,
+   "swf_sha256": "e5ff0e3251fd2bb0767f7396fd84f50061dabe16138da21970827fc88a95fe32",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 86.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1730995,
+    "html": 2832369,
+    "json": 1178933,
+    "json_gz": true
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t371_7dnV0.007b/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_7dnV0.007b/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_7dnV0.007b/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 58,
+   "tid": "382",
+   "thread_title": "HF-EX - Hero Fighter X characters ported to PC",
+   "thread_last": "2021-04-17 08:59",
+   "mod": "HF-EX V0.2.5.zip",
+   "class": "build-archive",
+   "sample": false,
+   "src_bytes": 31956120,
+   "src_sha256": "2a45a29bd1e1a7282453daea39428dbe29ab709ae0d348c07baab2ed9dae493d",
+   "container": "HF-EX V 0.2.5.exe",
+   "swf_bytes": 30684257,
+   "swf_sha256": "628993f642ef02484a59123855c08a38ed4d28581592c391bf05a8c42737e9d4",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 80.3,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7827,
+   "methods_unchanged": 7022,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 8,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://herofighter.com/",
+    "http://hf-empire.top/forum",
+    "http://hf-empire.top/forum/",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1733731,
+    "html": 2837492,
+    "json": 1172412,
+    "json_gz": true
+   },
+   "detail": "wf-abc-diff/batch-validation/results/t382_HF-EX_V0.2.5/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t382_HF-EX_V0.2.5/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t382_HF-EX_V0.2.5/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 59,
+   "tid": "242",
+   "thread_title": "Hero Fighter – Story Editor",
+   "thread_last": "2020-08-26 11:13",
+   "mod": "War HFv0.7.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 34480982,
+   "src_sha256": "8b5adc3cc35c46762e21e8e947713d63848a30d744339b4a8645e901a450b793",
+   "container": "War HFv0.7.exe",
+   "swf_bytes": 31158958,
+   "swf_sha256": "315ad0bebd069a9b1270e29d0dca9eaea3c6416f15aa27c0e9e133dbcc816666",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 79.2,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1721997,
+    "html": 2830258,
+    "json": 1158030,
+    "json_gz": true
+   },
+   "detail": "ools/swf-abc-diff/batch-validation/results/t242_War_HFv0.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t242_War_HFv0.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t242_War_HFv0.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 60,
+   "tid": "337",
+   "thread_title": "Balance Project",
+   "thread_last": "2020-02-25 10:42",
+   "mod": "HFZ(2).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 31560174,
+   "src_sha256": "77f3c818afcad8454bed29b6968040a541a9396c20f923405dfe3695e3136aec",
+   "container": "HFZ(2).exe",
+   "swf_bytes": 31166522,
+   "swf_sha256": "851efff5509a899b02bf7239beac4e3568322929a454e2772e70484a2a6c23d1",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 85.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum",
+    "https://hf-empire.com/forum/showthread.php?tid=315"
+   ],
+   "reports": {
+    "txt": 1723968,
+    "html": 2824795,
+    "json": 1158541,
+    "json_gz": true
+   },
+   "detail": "ch/hf-objects/tools/swf-abc-diff/batch-validation/results/t337_HFZ_2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t337_HFZ_2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t337_HFZ_2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 61,
+   "tid": "330",
+   "thread_title": "HFE - Clan War (Yaga + Saws + Azrael)",
+   "thread_last": "2019-12-05 13:02",
+   "mod": "HFE v0.3 (Azreal+).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 51640138,
+   "src_sha256": "9165f6280d7031c41ec6f02859b61744b6b5e140f0095fa179f3e7e31323f16f",
+   "container": "HFE v0.3 (Azreal+).exe",
+   "swf_bytes": 45622528,
+   "swf_sha256": "8360ba8cda96f7648d972b0406ecfe6c2cc82dde512e9f9d8a693ef0eaa6dad9",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.3,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731549,
+    "html": 2832018,
+    "json": 1165439,
+    "json_gz": true
+   },
+   "detail": "batch-validation/results/t330_HFE_v0.3_Azreal+/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t330_HFE_v0.3_Azreal+/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t330_HFE_v0.3_Azreal+/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 62,
+   "tid": "328",
+   "thread_title": "HFE - BD Skin",
+   "thread_last": "2019-09-29 15:56",
+   "mod": "HFE0.1.5 (BD Skin Beach).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 78041712,
+   "src_sha256": "0c683a94f517bff9b67b11aed5164570969266b78ae43aaf84364779614161c0",
+   "container": "HFE0.1.5 (BD Skin Beach).exe",
+   "swf_bytes": 65121319,
+   "swf_sha256": "097959d4f8bcf8f11d797eaabc7b827b5352be765cc3832ac5bfb14104e5b1eb",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1734767,
+    "html": 2836822,
+    "json": 1172142,
+    "json_gz": true
+   },
+   "detail": "esults/t328_HFE0.1.5_BD_Skin_Beach/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE0.1.5_BD_Skin_Beach/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE0.1.5_BD_Skin_Beach/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 63,
+   "tid": "328",
+   "thread_title": "HFE - BD Skin",
+   "thread_last": "2019-09-29 15:56",
+   "mod": "HFE v0.7.9  BDE.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 57342971,
+   "src_sha256": "c160c6e5b2769f97029c46d03d491085221fd64cc2743bf065888dbc5cd404bc",
+   "container": "HFE v0.7.9  BDE.exe",
+   "swf_bytes": 51407260,
+   "swf_sha256": "c54bc2d0887851a8dfb326695e52508de76b19521ade4ab5eef5e74f84f1a492",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 79.3,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7825,
+   "methods_unchanged": 7024,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 6,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "high",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://hf-empire.top/forum",
+    "http://ztage.com/forum",
+    "https://hf-empire.top/forum"
+   ],
+   "reports": {
+    "txt": 1732056,
+    "html": 2834168,
+    "json": 1167297,
+    "json_gz": true
+   },
+   "detail": "-diff/batch-validation/results/t328_HFE_v0.7.9_BDE/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.7.9_BDE/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.7.9_BDE/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 64,
+   "tid": "328",
+   "thread_title": "HFE - BD Skin",
+   "thread_last": "2019-09-29 15:56",
+   "mod": "HFE v0.65 (BD Skin).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 107733271,
+   "src_sha256": "4904cc1ff3f4c95967aca4a8003aff63490d3b6ebc482ddb4af0d942ca8e427b",
+   "container": "HFE v0.65 (BD Skin).exe",
+   "swf_bytes": 98844511,
+   "swf_sha256": "cf958d9f80e832fd5d57fb468d1fcecbeb6c000740b4709f8dab7cca9e212cfc",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.8,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1731676,
+    "html": 2834320,
+    "json": 1169825,
+    "json_gz": true
+   },
+   "detail": "ch-validation/results/t328_HFE_v0.65_BD_Skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.65_BD_Skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.65_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 65,
+   "tid": "328",
+   "thread_title": "HFE - BD Skin",
+   "thread_last": "2019-09-29 15:56",
+   "mod": "HFE v0.3 (BD Skin).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 83748362,
+   "src_sha256": "382002f2abbb1bee6c8ef238f9b3fc424f9abbbe2a91ee93e18f605561fc76cd",
+   "container": "HFE v0.3 (BD Skin).exe",
+   "swf_bytes": 78111312,
+   "swf_sha256": "4f608f1818acd2befbef20e4ed4ae5dafbb10789e1cc2e2a2d18f6f5c79453ef",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.0,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 4,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "medium",
+     "category": "string_flood"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1733048,
+    "html": 2837029,
+    "json": 1179440,
+    "json_gz": true
+   },
+   "detail": "batch-validation/results/t328_HFE_v0.3_BD_Skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.3_BD_Skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.3_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 66,
+   "tid": "326",
+   "thread_title": "HF 7-Day Night",
+   "thread_last": "2019-09-06 14:33",
+   "mod": "7DN v0.007b.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 262026817,
+   "src_sha256": "af72adfe2f91c1234c3b9a27128a1e1b1aaf65296d9f0085a043c9b6f08ee11b",
+   "container": "7DN v0.007b.exe",
+   "swf_bytes": 253182089,
+   "swf_sha256": "e5ff0e3251fd2bb0767f7396fd84f50061dabe16138da21970827fc88a95fe32",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 82.6,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1730996,
+    "html": 2832370,
+    "json": 1178936,
+    "json_gz": true
+   },
+   "detail": "s/swf-abc-diff/batch-validation/results/t326_7DN_v0.007b/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t326_7DN_v0.007b/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t326_7DN_v0.007b/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 67,
+   "tid": "322",
+   "thread_title": "HFv0.7 (Equilibrium) with playable soldiers",
+   "thread_last": "2019-08-09 01:11",
+   "mod": "HFSv2(playable_soldiers).exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 36962194,
+   "src_sha256": "90a433aa5c0cd57defbcccf2da38685d60bb7d0bd900df5bc8576b076b75b3c6",
+   "container": "HFSv2(playable_soldiers).exe",
+   "swf_bytes": 30949460,
+   "swf_sha256": "1c017ea9d3203c57a807c01686bfcfb14a08a1f36cefe3131d11333b65765952",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.5,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1730522,
+    "html": 2830062,
+    "json": 1164525,
+    "json_gz": true
+   },
+   "detail": "lts/t322_HFSv2_playable_soldiers/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t322_HFSv2_playable_soldiers/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t322_HFSv2_playable_soldiers/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 68,
+   "tid": "320",
+   "thread_title": "Vinax Character Skins",
+   "thread_last": "",
+   "mod": "Vinax skins pack A.zip",
+   "class": "small-archive",
+   "sample": false,
+   "src_bytes": 5211228,
+   "src_sha256": "314de5d4e19730c65a2c8aadb11fa060b5a4a1d4672398604733b5029d14a7af",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "no-container",
+   "exit_code": null,
+   "seconds": 0.018825531005859375,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": ""
+  },
+  {
+   "index": 69,
+   "tid": "422",
+   "thread_title": "Amalgam's Advantrue in SSS",
+   "thread_last": "",
+   "mod": "Amalgam Advantrue in SSS.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 109037711,
+   "src_sha256": "126fb7d45c6f3be0a86a774e8a06cd1bb786bb0ac867132e7546b9b9119f0ee2",
+   "container": "Amalgam Advantrue in SSS.exe",
+   "swf_bytes": 102819751,
+   "swf_sha256": "49f695b78a0fb4f5a9950269b3250c4b1f457ee93c71e93c26a32809ae3a9445",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 83.9,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7822,
+   "methods_unchanged": 7027,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1730757,
+    "html": 2837639,
+    "json": 1164353,
+    "json_gz": true
+   },
+   "detail": "/t422_Amalgam_Advantrue_in_SSS/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t422_Amalgam_Advantrue_in_SSS/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t422_Amalgam_Advantrue_in_SSS/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  },
+  {
+   "index": 70,
+   "tid": "320",
+   "thread_title": "Vinax Character Skins",
+   "thread_last": "",
+   "mod": "Vinax skins pack C.zip",
+   "class": "small-archive",
+   "sample": false,
+   "src_bytes": 5284286,
+   "src_sha256": "a3e060aa74da912d5c6926cf1c820d7d4fb6ba839ee9487cab72e46d19e5f847",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "no-container",
+   "exit_code": null,
+   "seconds": 0.017628908157348633,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": ""
+  },
+  {
+   "index": 71,
+   "tid": "320",
+   "thread_title": "Vinax Character Skins",
+   "thread_last": "",
+   "mod": "Vinax skins pack B.zip",
+   "class": "small-archive",
+   "sample": false,
+   "src_bytes": 225979,
+   "src_sha256": "eca9b18cca342617daf0146b88d2011c55f1a206df5fd8054cd74192c6b69adb",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "no-container",
+   "exit_code": null,
+   "seconds": 0.02066183090209961,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": ""
+  },
+  {
+   "index": 72,
+   "tid": "242",
+   "thread_title": "Hero Fighter – Story Editor",
+   "thread_last": "",
+   "mod": "HF Story Editor Setup 1.0.0.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 70634045,
+   "src_sha256": "625bec6d270ff1ae209f7f0bdb02f46edc30d16b1c1ae4468b41110d38006bdc",
+   "container": null,
+   "swf_bytes": null,
+   "swf_sha256": null,
+   "ok": false,
+   "step": "extract-failed",
+   "exit_code": null,
+   "seconds": 0.18252778053283691,
+   "verdict": null,
+   "analysis_complete": null,
+   "methods_changed": null,
+   "methods_unchanged": null,
+   "methods_ambiguous": null,
+   "methods_added": null,
+   "methods_removed": null,
+   "risks_n": null,
+   "risks": [],
+   "url_findings": [],
+   "reports": {},
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "index": 73,
+   "tid": "252",
+   "thread_title": "Hero Fighter Custom MOD",
+   "thread_last": "",
+   "mod": "HF v0.7+.exe",
+   "class": "build-exe",
+   "sample": false,
+   "src_bytes": 39972906,
+   "src_sha256": "89e4778178baaa876bcde4c6a214df56185773f5c8fcbced4fcc685271f2ead9",
+   "container": "HF v0.7+.exe",
+   "swf_bytes": 31059058,
+   "swf_sha256": "c45b2f1385ed731c4eb5eea5d60e7ef77f90d51eee419f0d37ea019dbd06bc6b",
+   "ok": true,
+   "step": "done",
+   "exit_code": 3,
+   "seconds": 81.2,
+   "verdict": "partial/suspicious_changes_detected",
+   "analysis_complete": false,
+   "methods_changed": 7824,
+   "methods_unchanged": 7025,
+   "methods_ambiguous": 2260,
+   "methods_added": 0,
+   "methods_removed": 0,
+   "risks_n": 3,
+   "risks": [
+    {
+     "severity": "high",
+     "category": "modified_logic"
+    },
+    {
+     "severity": "medium",
+     "category": "suspicious_string"
+    },
+    {
+     "severity": "low",
+     "category": "tag_change"
+    }
+   ],
+   "url_findings": [
+    "http://ztage.com/forum"
+   ],
+   "reports": {
+    "txt": 1723799,
+    "html": 2824750,
+    "json": 1159864,
+    "json_gz": true
+   },
+   "detail": "ects/tools/swf-abc-diff/batch-validation/results/t252_HF_v0.7+/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t252_HF_v0.7+/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t252_HF_v0.7+/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+  }
+ ],
+ "not_analyzed_detail": [
+  {
+   "mod": "HFE·T v1.4.3.exe",
+   "step": "extract-failed",
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "mod": "HFE·T 1.3.8.exe",
+   "step": "extract-failed",
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "mod": "HFET 1.3.2b BDskin_2025_5_22 (2).exe",
+   "step": "extract-failed",
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "mod": "贴图显示范围扩充工具2.exe",
+   "step": "extract-failed",
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "mod": "褚英调色配件包-BEBD.zip",
+   "step": "no-container",
+   "detail": ""
+  },
+  {
+   "mod": "艾斯德斯-BEBD.zip",
+   "step": "extract-failed",
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  },
+  {
+   "mod": "灰暗小恶魔.zip",
+   "step": "no-container",
+   "detail": ""
+  },
+  {
+   "mod": "Vinax skins pack A.zip",
+   "step": "no-container",
+   "detail": ""
+  },
+  {
+   "mod": "Vinax skins pack C.zip",
+   "step": "no-container",
+   "detail": ""
+  },
+  {
+   "mod": "Vinax skins pack B.zip",
+   "step": "no-container",
+   "detail": ""
+  },
+  {
+   "mod": "HF Story Editor Setup 1.0.0.exe",
+   "step": "extract-failed",
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
+  }
+ ]
+}

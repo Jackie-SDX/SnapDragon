@@ -1,0 +1,56 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 00:15:13
+
+BASELINE (before)
+  path     : /tmp/opencode/baseline/vanilla.swf
+  sha256   : 42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /tmp/opencode/baseline/vanilla.swf
+  sha256   : 42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8
+  signature: FWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 0
+  Methods  + / − / ~ / ? / =: 0 / 0 / 0 / 0 / 15979
+  Strings  + / −        : 0 / 0
+  Tag content changes   : 0
+  Risk findings         : 1
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : identical  (IDENTICAL INPUTS)
+  summary  : Inputs are byte-identical. There are no differences to analyze. This does NOT mean either file is safe — only that they are the same bytes.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (0 tag(s))
+  (no per-tag payload changes)
+
+RISK FINDINGS (heuristic — manual review required)
+  [INFO]           identical          Files are byte-identical — no code differences to analyze.
+      detail: This is a factual observation about the two inputs only. It is NOT a 'verified safe' verdict about either file.
+
+CLASS / METHOD CHANGES
+  (no class/method changes detected)
+
+UNIFIED BYTECODE DIFFS (0 changed method(s); showing up to 80 methods)
+  (none)
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================
