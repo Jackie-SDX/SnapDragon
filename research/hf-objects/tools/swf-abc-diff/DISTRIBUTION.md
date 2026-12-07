@@ -22,14 +22,15 @@ python3 -m unittest discover -s tests -v
 - Complete CLI and Python library source.
 - Unit and regression tests (63-test suite).
 - Validation script, pinned input/output manifest, and historical validation report.
-- Final employer-facing proof, final batch report, and the CSV/JSON summary for all 20 tested PC mods.
+- Final employer-facing proof, batch report, limitations report, and the CSV/JSON summary for the full forum run (74 entries: 63 analyzed, 11 documented failures).
+- Committed per-mod diff reports (`batch-validation/results/`: text + HTML + gzipped JSON).
 
 ## Intentionally excluded
-- Original HF/HFX game packages, Flash projector EXEs, mod executables, raw SWFs, extracted game data, and per-mod binary/report working directories.
-- These are not required to run the tool and are excluded for size, provenance, and distribution hygiene. The included validation script needs the two reference SWFs listed in `validation/manifest.json`; supply them separately and set `SAMPLES_DIR` if you want to replay that pinned sample validation.
+- Original HF/HFX game packages, Flash projector EXEs, mod executables, raw SWFs, extracted game data, and mod binaries generally.
+- The diff reports themselves ARE included (`batch-validation/results/`) since they are the requested deliverable; binaries are excluded for size, provenance, and distribution hygiene. The validation script needs the two reference SWFs listed in `validation/manifest.json`; supply them separately and set `SAMPLES_DIR` if you want to replay that pinned sample validation.
 - No files from the unrelated HF website, gameplay guide, HFW, or other repository projects.
 
 ## Interpretation and safety limits
-This is static SWF/AVM2 analysis. It does not execute or sandbox executables. Findings are review indicators, not proof of malicious behaviour. A partial or clean-looking result is not a safety certification; the tool never marks inputs verified-safe. Review the included `batch-validation/PROOF.md` and `batch-validation/REPORT.md` before interpreting the benchmark results.
+This is static SWF/AVM2 analysis. It does not execute or sandbox executables. Findings are review indicators, not proof of malicious behaviour. A partial or clean-looking result is not a safety certification; the tool never marks inputs verified-safe. Review the included `batch-validation/PROOF.md`, `batch-validation/REPORT.md`, and `batch-validation/LIMITATIONS.md` before interpreting the benchmark results.
 
 

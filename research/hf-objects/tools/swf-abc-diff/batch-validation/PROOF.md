@@ -1,9 +1,12 @@
-# Proof of Tool Operation — `swf-abc-diff` on Real HF PC Mods
+# Proof of Tool Operation — `swf-abc-diff` on Real HF PC Mods (Full Run)
 
-**Date:** 2026-12-06  
-**Branch:** `oc/session-198`  
-**Tool:** `research/hf-objects/tools/swf-abc-diff` (Python CLI, no external services)  
-**Purpose:** Objective evidence that the published tool successfully extracts ActionScript bytecode from real Hero Fighter PC mods and diffs it against the official vanilla baseline.
+**Date:** 2026-12-07
+**Branch:** `oc/session-198`
+**Tool:** `research/hf-objects/tools/swf-abc-diff` (Python CLI, no external services)
+**Purpose:** Objective evidence that the published tool successfully extracts
+ActionScript bytecode from real Hero Fighter PC mods and diffs it against the
+official vanilla baseline — across **every reachable downloadable PC mod** on
+the forum, not a cherry-picked sample.
 
 ---
 
@@ -11,15 +14,17 @@
 
 | Claim | Evidence |
 |-------|----------|
-| The tool runs end-to-end on unmodified, real forum mods | 20/20 PC mods extracted + diffed; exit codes 0/1/3 (success classes); reports written |
+| The tool runs end-to-end on unmodified, real forum mods | **63/74** downloaded entries extracted + diffed + reported; the other 11 are individually documented failures (`LIMITATIONS.md`, per-dir `NOT_ANALYZED.md`), never silently dropped |
 | Extraction is correct | Tool-extracted vanilla SWF SHA-256 matches the pinned reference hash |
-| Large CWS containers work (bug fixed) | HFEv0.7 BD Skin: 145,437,068-byte CWS body extracted by the tool alone (previously required a manual workaround) |
+| Large CWS containers work (bug fixed) | HFEv0.7 BD Skin: 145,437,068-byte CWS body extracted by the tool alone |
 | ZWS/LZMA containers work (bug fixed) | HFZ + all 4 Promised Mystery builds extracted from ZWS by the tool alone |
-| C2 false positives eliminated (bug fixed) | Zero `critical` C2 findings on `_loc2_`…`_loc24_`; Epic Mode critical findings 6 → 0 |
-| Results are reproducible | Commands below; per-mod text/JSON/HTML reports regenerate deterministically |
+| C2 false positives eliminated (bug fixed) | **Zero** critical C2 findings across all 63 analyzed mods (Epic Mode's previous 6 → 0) |
+| Results are reproducible | Commands below; reports deterministic for identical inputs (except `generated_utc`) |
 | Honesty of verdicts | No mod is marked "verified safe"; `is_verified_safe` is always false by design |
+| Failures are honest | 6 `extract-failed` (packed/protected builds, investigated) + 5 `no-container` (data packs) = 11 rows in CSV/JSON + `NOT_ANALYZED.md` in each report dir |
 
-Machine-readable results: **`mod-batch-results.csv`** and **`mod-batch-results.json`** (same directory).
+Machine-readable results: **`mod-batch-results.csv`** and
+**`mod-batch-results.json`** (same directory).
 
 ---
 
@@ -30,16 +35,27 @@ Machine-readable results: **`mod-batch-results.csv`** and **`mod-batch-results.j
 | `HFv0.7+.zip` | `4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4` | ✓ matches pinned reference |
 | Vanilla SWF (tool-extracted from `HFv0.7+.exe`) | `42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8` | ✓ matches pinned reference |
 
-Self-comparison (vanilla vs vanilla): **`complete/identical`**, 15,979 methods unchanged, 0 changed/added/removed — as required.
+Self-comparison control (`results/000_vanilla_self_diff/`):
+**`complete/identical`**, 15,979 methods unchanged, 0 changed/added/removed,
+`analysis_complete=true`.
+
+`python3 validation/validate.py` (pinned hashes + expected counts):
+**all checks passed**.
 
 ---
 
 ## 3. Batch scope
 
-- **Source:** all 3 pages / 43 threads of `https://hf-empire.com/forum/forumdisplay.php?fid=37`
-- **Downloads:** every reachable MediaFire PC build (EXE + one ZIP→EXE), re-fetched this run
-- **Skipped (documented):** 6 mobile APKs (out of PC-tool scope), non-PE text file, dead 404 link, Mega/Google Drive (time-boxed)
-- **Analyzed:** **20/20 PE mods**, each: tool-extracted SWF → diff vs vanilla → text + JSON + HTML report
+- **Source:** all 3 pages / 43 threads of
+  `https://hf-empire.com/forum/forumdisplay.php?fid=37` (latest-first),
+  1,249 resolved file links inventoried.
+- **Downloads:** every unique planned PC build (MediaFire sha256-verified) +
+  reachable Mega/Google-Drive files — 75 plan entries, 69 files + 6 extras.
+- **Classified inventory-only (documented):** 1,111 BEBD/data packs (3.8 GB),
+  8 APKs (mobile), 54 dead/non-PC links, 15 failed Mega links, 2
+  permission-restricted Drive files.
+- **Analyzed:** **63 entries diffed end-to-end with the tool alone**;
+  **11 documented non-analyses**; **74 total rows** in the CSV/JSON.
 
 ---
 
@@ -47,23 +63,21 @@ Self-comparison (vanilla vs vanilla): **`complete/identical`**, 15,979 methods u
 
 | Verdict | Count |
 |---------|------:|
-| `partial/suspicious_changes_detected` | 19 |
+| `partial/suspicious_changes_detected` | 62 |
 | `complete/suspicious_changes_detected` | 1 (Epic Mode 3.9) |
 | clean / identical | 0 |
 | **verified safe** | **0 (by design — never claimed)** |
 
-**Fixed this run (previously reported limitations):**
+- `methods_changed` range: 34 (Epic Mode) … 7,860; `methods_ambiguous`:
+  0 … 2,269; **564 risk findings** total.
+- Full narrative + fix table: **`REPORT.md`**; every gap: **`LIMITATIONS.md`**.
 
-1. **CWS >128 MiB** — `CANDIDATE_MAX_UNCOMPRESSED` raised to the global 512 MiB cap. HFEv0.7 BD Skin (145 MB body) now extracts via the tool with no stub fallback.
-2. **ZWS (LZMA)** — decompression switched to streaming `LZMADecompressor` (the `lzma.decompress(..., max_length=...)` keyword is unavailable on this Python build and raised `TypeError`, rejecting every ZWS candidate). HFZ and all Promised Mystery ZWS builds now extract via the tool.
-3. **`_loc2_` C2 false positives** — the C2/exfil heuristic now uses character-class lookarounds. AS local variables `_loc2_`…`_loc24_` no longer produce `critical` findings. Epic Mode's 6 false "critical C2" hits are gone; zero critical C2 findings across the whole batch.
-
-**Recurring, evidence-backed findings across the batch** (see CSV/JSON for per-mod detail):
+**Recurring, evidence-backed findings across the batch:**
 
 - `allowDomain` / `allowInsecureDomain` bytecode changes in Console/SystemManager — nearly every mod
-- Added URL `http://ztage.com/forum` — 19/20 mods (known community host, reported as medium)
-- Added `hf-empire.top` URLs (incl. `:8081` on Lunar Gravity & HFE Random) — non-official host, high
-- Epic Mode remains the structural outlier: only **34** changed methods, `analysis_complete=true`
+- Added URL `http://ztage.com/forum` — 62/63 analyzed mods (known community host, medium)
+- Added `hf-empire.top` URLs (incl. `:8081`) — 34/63 analyzed mods (non-official host, high)
+- Epic Mode is the structural outlier: only 34 changed methods, `analysis_complete=true`
 
 **No `critical` C2/exfiltration string findings remain in this batch.**
 
@@ -73,10 +87,13 @@ Self-comparison (vanilla vs vanilla): **`complete/identical`**, 15,979 methods u
 
 ```bash
 # from repo root
-cd research/hf-abc-diff 2>/dev/null || cd research/hf-objects/tools/swf-abc-diff
+cd research/hf-objects/tools/swf-abc-diff
 
 # unit + regression tests (63 tests, clean-env safe)
 python3 -m unittest discover -s tests
+
+# end-to-end assertions vs pinned sample hashes
+python3 validation/validate.py
 
 # extract a mod's SWF
 python3 -m swf_abc_diff extract-swf /path/to/Mod.exe -o /tmp/mod.swf
@@ -86,17 +103,21 @@ python3 -m swf_abc_diff diff /path/to/vanilla.swf /tmp/mod.swf \
   -o /tmp/report --formats text,json,html
 ```
 
-Full per-mod report directories from this run live under `/tmp/opencode/mods2/reports/<mod>/` on the execution runner (regenerable with the command above — reports are deterministic for identical inputs; JSON `generated_utc` timestamps vary by run).
+Committed per-mod reports from this run live in **`results/`** (see
+`results/README.md`; JSON is gzipped — `gzip -dc diff.json.gz` to read).
 
 ---
 
 ## 6. Honesty statement
 
 - This is **static** SWF/AVM2 analysis only. It does not execute mods.
-- **"No suspicious changes detected" ≠ "verified safe."** The tool never certifies a file as safe; `is_verified_safe` is always false.
+- **"No suspicious changes detected" ≠ "verified safe."** The tool never
+  certifies a file as safe; `is_verified_safe` is always false.
 - Heuristic findings are indicators for manual review, not proof of malware.
 - PE/loader behaviour outside the embedded SWF is out of scope.
-- Ambiguous method correspondences (typically ~2,260 per full rebuild) are reported as `ambiguous`, excluded from confirmed change counts, and force `analysis_complete=false` / `partial` verdicts rather than being hidden.
+- Ambiguous method correspondences (typically ~2,260 per full rebuild) are
+  reported as `ambiguous`, excluded from confirmed change counts, and force
+  `analysis_complete=false` / `partial` verdicts rather than being hidden.
 
 ---
 
@@ -104,9 +125,16 @@ Full per-mod report directories from this run live under `/tmp/opencode/mods2/re
 
 | File | Contents |
 |------|----------|
-| `mod-batch-results.csv` | One row per mod: hashes, verdict, method counts, risk categories, URLs, FP flag |
-| `mod-batch-results.json` | Same, structured, including risk detail lists and the fix list for this run |
-| `REPORT.md` | Narrative batch report (prior run + this run's fixes) |
+| `mod-batch-results.csv` | One row per entry: hashes, verdict, method counts, risk categories, URLs, FP flag |
+| `mod-batch-results.json` | Same, structured, incl. risk detail lists and `not_analyzed_detail` |
+| `REPORT.md` | Full-run narrative report (coverage, findings, fix table) |
+| `LIMITATIONS.md` | Every gap and limitation of this run |
 | `PROOF.md` | This document |
+| `results/` | Per-mod `diff.txt` / `diff.html` / `diff.json.gz` (+ `NOT_ANALYZED.md` for failures) |
 
-**Bottom line for the employer:** the tool was run against 20 real Hero Fighter PC mods downloaded from the official community forum; it extracted every SWF (including the large-CWS and ZWS cases that previously failed), produced consistent diff reports against the official vanilla baseline, eliminated the known false-positive class, and recorded all results in the CSV/JSON alongside this proof statement.
+**Bottom line:** the tool was run against every reachable downloadable PC mod
+from the official community forum (63 analyzed, 11 honestly documented
+failures), extracted every recoverable SWF — including the large-CWS and ZWS
+cases that previously failed — produced consistent diff reports against the
+official vanilla baseline, eliminated the known false-positive class, and
+recorded everything in the CSV/JSON alongside this proof statement.

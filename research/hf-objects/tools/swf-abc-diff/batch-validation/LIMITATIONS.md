@@ -36,19 +36,23 @@ They are reported as failures, never as "clean".
 
 ## 3. Coverage gaps (downloads)
 
-- **Mobile / secondary targets skipped:** 6+ Android APKs and HFv0.7+
-  Mobile Support links — out of PC-tool scope (documented in the CSV as
-  not-downloaded).
+- **Mobile / secondary targets skipped:** 8 Android APK links and HFv0.7+
+  Mobile Support threads — out of PC-tool scope (documented as not-downloaded).
 - **Google Drive:** 2 files refused (`gdown` permission error — file sharing
   restricted), remaining reachable ones downloaded and deduplicated by hash.
 - **Mega.nz:** 15/20 links failed (`megadl` — expired/removed or key-invalid);
   5 succeeded. Failures are listed in the run log, not silently dropped.
 - **Dead links:** MediaFire 404s and forum-attachment rot encountered during
   the scrape — recorded as `not_analyzed` rows.
-- **511 small BEBD asset-pack zips were classified but not unpacked/diffed:**
-  sampled files contain stage/model/texture data, not SWF containers. The 2
-  largest were verified as containerless (`no-container` rows). Diffing them
-  against a vanilla SWF is meaningless; they are inventory, not analysis.
+- **1,111 unique ready links were classified but not downloaded (inventory
+  only):** 3.8 GB of mostly-small BEBD character/stage/skin data packs
+  (1,073 BEBD-named/foldered, median 1 MB) in MediaFire folder listings.
+  Two samples were downloaded and attempted: one had no SWF/PE container
+  (`no-container`), one contained only texture-tool EXEs that are themselves
+  packed (`extract-failed`). Diffing data packs against a vanilla SWF is
+  meaningless; they are inventory, not analysis. Every downloaded file was
+  sha256-verified against the MediaFire/Mega hash; 7 cross-host duplicates
+  were deduplicated.
 
 ## 4. Analysis limitations
 

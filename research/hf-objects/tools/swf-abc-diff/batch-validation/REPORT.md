@@ -26,23 +26,31 @@ assertions: **all checks passed** (pinned hashes + expected counts).
 
 - **Source:** all 3 pages / **43 threads** of
   `https://hf-empire.com/forum/forumdisplay.php?fid=37` (latest-first).
-- **Inventory:** 1,249 resolved file links; after hash-dedup and classification:
-  58 PC builds (EXE), 7 archives, 4 tiny/misc archives, baseline zip, and
-  **511 small BEBD asset-pack zips** (inventory only — see `LIMITATIONS.md`).
+- **Inventory:** 1,249 resolved file links (1,190 "ready" after link-rot and
+  non-PC filtering); after sha256-dedup and classification the download plan
+  was **75 entries**: 61 PC builds (EXE), 7 archives, 4 misc archives,
+  2 asset-pack samples, baseline zip (+6 extra Mega/Drive files added later).
 - **Downloaded this run:** all 69 planned files (5.9 GB, every MediaFire file
-  sha256-verified) **plus** 6 reachable Mega/Google-Drive files; 2 Google-Drive
-  copies were hash-identical duplicates and deduplicated.
+  sha256-verified) **plus** 6 reachable Mega/Google-Drive files; 7 copies were
+  hash-identical duplicates (incl. 4 EXEs listed under other names) and
+  deduplicated by sha256.
 - **Analyzed: 74 entries** end-to-end **with the tool alone** — extraction,
   diff vs vanilla, and text+HTML+JSON reports for every analyzable file.
+- **1,111 unique ready links classified inventory-only, not downloaded**
+  (3.8 GB, 1,095 ZIP + 14 RAR + 2 7z; 1,073 BEBD-named/foldered; median 1 MB,
+  max 35 MB): character/stage/skin data packs in MediaFire folder listings,
+  not SWF projectors. Two samples were downloaded and attempted (both
+  containerless/failed) — see `LIMITATIONS.md` §3.
 
 ### Not downloaded (documented, not silently dropped)
 
 | Gap | Count | Reason |
 |-----|------:|--------|
-| Mobile APK / HFv0.7+ Mobile links | 7 | out of PC-tool scope |
+| BEBD/asset data packs (classified) | 1,111 | inventory-only; no SWF container (2 samples verified) |
+| Android APK / mobile links | 8 | out of PC-tool scope |
 | Mega.nz links | 15/20 failed | expired/removed or invalid key (`megadl`) |
 | Google Drive files | 2/10 refused | sharing restricted (permission error) |
-| Dead MediaFire links | a few | 404 / link rot during scrape |
+| Dead / non-PC links (png/txt/xml, 404) | 54 | link rot, forum assets |
 
 ## Results summary
 

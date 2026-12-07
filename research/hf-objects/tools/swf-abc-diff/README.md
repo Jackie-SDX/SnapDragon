@@ -119,13 +119,21 @@ validation/
   manifest.json          # input/output hashes, expected counts
   REPORT.md              # evidence report for issue #198
 batch-validation/
-  PROOF.md               # employer-facing proof the tool ran on real mods
-  REPORT.md              # per-mod batch narrative + recurring findings
-  mod-batch-results.csv  # one row per tested mod (hashes, counts, risks)
-  mod-batch-results.json # full structured per-mod results
-  results/               # per-mod diff reports (text/html/json)
+  PROOF.md               # proof the tool ran on the full real-mod batch
+  REPORT.md              # full-run batch narrative + recurring findings
+  LIMITATIONS.md         # every gap/limitation of the run
+  mod-batch-results.csv  # one row per analyzed entry (hashes, counts, risks)
+  mod-batch-results.json # full structured results
+  results/               # per-mod diff reports (txt/html/json.gz) + README.md
 ```
 
 ## Final real-mod verification
 
-The regression suite contains **63 tests**. See `batch-validation/PROOF.md` for the real-forum-mod run: every PC mod extracted and diffed against the official vanilla baseline, the verified extraction fixes (large CWS and ZWS/LZMA), and the per-mod CSV/JSON results. `batch-validation/results/` holds the committed text/HTML/JSON diff reports for each tested mod.
+The regression suite contains **63 tests**, and `validation/validate.py`
+(pinned hashes + expected counts) passes end-to-end. See
+`batch-validation/PROOF.md` for the full-forum run: every reachable PC mod
+downloaded and diffed against the official vanilla baseline (63 analyzed,
+11 honestly documented failures), the verified extraction fixes (large CWS and
+ZWS/LZMA), and the per-mod CSV/JSON results. `batch-validation/results/`
+holds the committed text/HTML/JSON diff reports for each analyzed mod
+(JSON gzipped — see `results/README.md`).
