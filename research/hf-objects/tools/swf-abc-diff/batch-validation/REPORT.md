@@ -19,7 +19,7 @@
 Self-diff control (`results/000_vanilla_self_diff/`): **`complete/identical`**,
 15,979 methods unchanged, 0 changed/added/removed, `analysis_complete=true`.
 
-Unit + regression tests: **63/63 OK**; `validation/validate.py` end-to-end
+Unit + regression tests: **84/84 OK**; `validation/validate.py` end-to-end
 assertions: **all checks passed** (pinned hashes + expected counts).
 
 ## Coverage

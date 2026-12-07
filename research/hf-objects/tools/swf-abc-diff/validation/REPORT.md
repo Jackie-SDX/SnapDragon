@@ -30,7 +30,7 @@ Note: `HFv0.7+.zip` contains `HFv0.7+.exe` (not a bare SWF) — `extract-swf` mu
 
 ```bash
 cd research/hf-objects/tools/swf-abc-diff
-python3 -m unittest discover -s tests -v        # 63 tests
+python3 -m unittest discover -s tests -v        # 84 tests
 
 # inputs at /tmp/opencode/samples (SAMPLES_DIR overrides)
 python3 -m swf_abc_diff extract-swf "/tmp/opencode/samples/hf_unzipped/HFv0.7+.exe" \
@@ -138,4 +138,4 @@ Ambiguity sources (mod run): two orphan populations with no reliable corresponde
 - `swf_abc_diff/diff.py` — matcher (`_diff_method_records`, `_diff_anonymous_orphans`, newfunction reachability, ambiguity accounting, completeness verdict)
 - `swf_abc_diff/risk.py` — URL/string dedup, verdict builder
 - `swf_abc_diff/report.py` — text/HTML/JSON renderers incl. `methods_ambiguous`
-- `tests/` — 63 tests (extraction, matching, completeness, CLI; all use `tempfile.TemporaryDirectory`)
+- `tests/` — 84 tests (extraction, matching, completeness, CLI, container/APK/MochiCrypt; all use `tempfile.TemporaryDirectory`)

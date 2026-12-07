@@ -89,7 +89,7 @@ Self-comparison control (`results/000_vanilla_self_diff/`):
 # from repo root
 cd research/hf-objects/tools/swf-abc-diff
 
-# unit + regression tests (63 tests, clean-env safe)
+# unit + regression tests (84 tests, clean-env safe)
 python3 -m unittest discover -s tests
 
 # end-to-end assertions vs pinned sample hashes

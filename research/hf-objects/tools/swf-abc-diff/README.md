@@ -94,7 +94,7 @@ See `validation/REPORT.md` for the full evidence and `python3 validation/validat
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -v   # 63 tests
+python3 -m unittest discover -s tests -v   # 84 tests
 ```
 
 All tests create and clean up their own temporary directories (`tempfile.TemporaryDirectory`) — they pass from a fresh checkout with no pre-existing paths.
@@ -129,7 +129,7 @@ batch-validation/
 
 ## Final real-mod verification
 
-The regression suite contains **63 tests**, and `validation/validate.py`
+The regression suite contains **84 tests**, and `validation/validate.py`
 (pinned hashes + expected counts) passes end-to-end. See
 `batch-validation/PROOF.md` for the full-forum run: every reachable PC mod
 downloaded and diffed against the official vanilla baseline (63 analyzed,

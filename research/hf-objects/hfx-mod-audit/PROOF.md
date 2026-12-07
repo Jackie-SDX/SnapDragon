@@ -27,9 +27,9 @@ cd research/hf-objects/tools/swf-abc-diff
 python3 -m unittest discover -s tests
 
 # per-apk (11 times; same as batch script /tmp/opencode/batch_apks.sh)
-python3 -m swf_abc_diff.cli apk-info  <mod.apk> > apk-info.txt
-python3 -m swf_abc_diff.cli extract-swf --entry <game-entry> <mod.apk> -o <game>.swf
-python3 -m swf_abc_diff.cli diff <HFX-FullVer-armv8.apk> <mod.apk> \
+python3 -m swf_abc_diff apk-info  <mod.apk> > apk-info.txt
+python3 -m swf_abc_diff extract-swf --entry <game-entry> <mod.apk> -o <game>.swf
+python3 -m swf_abc_diff diff <HFX-FullVer-armv8.apk> <mod.apk> \
     --json diff.json --text diff.txt --html diff.html
 ```
 
