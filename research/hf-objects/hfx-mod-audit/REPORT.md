@@ -113,8 +113,11 @@ Four signer groups across the 11 APKs:
   "朽歌" mods use deliberately obfuscated package strings
   (e.g. `air.com.martialstudio.herofighjhuterxhopixiugecaaabic0xab`) with
   versionName crediting the author + QQ number.
-- All mods request the same permission set as baseline plus nothing unusual
-  beyond `RECEIVE_BOOT_COMPLETED` (already in baseline) — see
+- Permissions: baseline has 6 (`INTERNET`, `ACCESS_NETWORK_STATE`,
+  `RECEIVE_BOOT_COMPLETED`, `VIBRATE`, `WAKE_LOCK`, `WRITE_EXTERNAL_STORAGE`);
+  every mod has those 6 **plus `com.android.vending.BILLING`** — consistent
+  with retaining the `AndroidIAB` AIR extension the official repack dropped.
+  No other permission differences across the set — see
   `reports/*/apk-info.txt`.
 
 ## 3. What changed overall
