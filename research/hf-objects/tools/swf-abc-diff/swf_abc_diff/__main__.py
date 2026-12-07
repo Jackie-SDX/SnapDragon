@@ -265,10 +265,30 @@ def _cmd_extract_swf(path: str, out: Optional[str], entry: Optional[str] = None)
 
     raw = Path(path).read_bytes()
     if raw[:4] == b"PK\x03\x04":
-        from .container import list_zip_swfs, read_zip_entry, select_game_swf
+        from .container import (
+            list_zip_swfs,
+            read_zip_entry,
+            select_game_swf,
+            select_zip_nested_swf,
+        )
 
         entries = list_zip_swfs(path)
-        chosen = entry or select_game_swf(entries)
+        if entry is not None:
+            chosen = entry
+        elif entries:
+            chosen = select_game_swf(entries)
+        else:
+            nested = select_zip_nested_swf(path)
+            if nested is None:
+                raise SwfError(
+                    "ZIP/APK contains no plausible game SWF (entries seen: none)"
+                )
+            chosen = nested
+            print(
+                f"extract-swf: no raw *.swf member; using nested projector {chosen!r}",
+                file=sys.stderr,
+                flush=True,
+            )
         print(
             f"extract-swf: zip/apk container ({len(entries)} SWF entries) "
             f"-> entry {chosen!r}",

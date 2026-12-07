@@ -741,11 +741,25 @@ def load_swf(path: str | Path, entry: Optional[str] = None) -> SwfFile:
             list_zip_swfs,
             read_zip_entry,
             select_game_swf,
+            select_zip_nested_swf,
             zip_container_note,
         )
 
         entries = list_zip_swfs(path)
-        chosen = entry or select_game_swf(entries)
+        if entry is not None:
+            chosen = entry
+        elif entries:
+            chosen = select_game_swf(entries)
+        else:
+            nested = select_zip_nested_swf(path)
+            if nested is None:
+                raise SwfError(
+                    "ZIP/APK contains no plausible game SWF (entries seen: none)"
+                )
+            chosen = nested
+            notes.append(
+                f"info: no raw *.swf member; using nested projector member {chosen!r}"
+            )
         payload = read_zip_entry(path, chosen)
         notes.append(zip_container_note(path, chosen, payload))
         if entry is None and len(entries) > 1:

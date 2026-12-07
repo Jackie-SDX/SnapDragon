@@ -117,6 +117,50 @@ def select_game_swf(entries: List[ZipSwfEntry]) -> str:
     return candidates[0].name
 
 
+def select_zip_nested_swf(path: str | Path) -> Optional[str]:
+    """Fallback for archives that ship projector EXEs instead of raw ``*.swf``.
+
+    Some PC mod packages are ZIPs whose only payload is a Flash projector
+    executable (e.g. ``HF-EX V0.2.5.zip`` → ``HF-EX V 0.2.5.exe``).  When no
+    ``*.swf`` member exists, scan non-tiny PE members for an embedded
+    FWS/CWS/ZWS payload and return the member whose SWF is largest.
+
+    Returns the member name, or ``None`` when nothing recoverable is found.
+    """
+    from .swf import _find_swf_in_bytes  # deferred: swf.py loads this module
+
+    try:
+        with zipfile.ZipFile(path) as zf:
+            best_name: Optional[str] = None
+            best_size = -1
+            for info in zf.infolist():
+                if info.is_dir() or info.file_size < MIN_GAME_SWF_BYTES:
+                    continue
+                low = info.filename.lower()
+                if low.endswith(".swf") or low.endswith(".png") or low.endswith(
+                    (".jpg", ".jpeg", ".gif", ".mp3", ".mp4", ".txt", ".md")
+                ):
+                    continue
+                try:
+                    with zf.open(info) as fh:
+                        head = fh.read(2)
+                    if head != b"MZ":
+                        continue
+                    data = zf.read(info)
+                except (OSError, RuntimeError, zipfile.BadZipFile):
+                    continue
+                try:
+                    _find_swf_in_bytes(data)
+                except SwfError:
+                    continue
+                if info.file_size > best_size:
+                    best_size = info.file_size
+                    best_name = info.filename
+            return best_name
+    except (zipfile.BadZipFile, OSError) as e:
+        raise SwfError(f"cannot read ZIP/APK container {path}: {e}") from e
+
+
 def read_zip_entry(path: str | Path, name: str) -> bytes:
     """Read one member of a ZIP/APK container."""
     path = Path(path)
