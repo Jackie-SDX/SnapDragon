@@ -152,9 +152,8 @@ def parse_axml(data: bytes) -> Dict[str, object]:
                     strings[name_idx] if name_idx < len(strings) else ""
                 )
                 attrs: Dict[str, object] = {}
-                a0 = pos + 16 + attr_start - 20  # attrStart is from chunk body
-                # Attribute spec: ResXMLTree_attrExt starts at pos+16;
-                # attrStart is relative to the start of attrExt.
+                # ResXMLTree_attrExt starts at pos+16; attributeStart is a
+                # byte offset from the start of that structure.
                 a0 = pos + 16 + attr_start
                 for k in range(attr_count):
                     ao = a0 + k * 20

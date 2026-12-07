@@ -134,6 +134,24 @@ def _cmd_disasm(path: str, block: int, method: Optional[str], limit: int) -> int
     return 0
 
 
+def _cmd_apk_info(path: str) -> int:
+    """Print APK inventory metadata (manifest, permissions, signer, SWFs)."""
+    from .apkmeta import apk_metadata, format_apk_meta
+
+    meta = apk_metadata(path)
+    print(format_apk_meta(meta))
+    # Also show which game SWF the analyzer would pick for diffing.
+    from .container import list_zip_swfs, select_game_swf
+
+    try:
+        entries = list_zip_swfs(path)
+        chosen = select_game_swf(entries)
+        print(f"game swf      : {chosen}")
+    except SwfError as e:
+        print(f"game swf      : none ({e})")
+    return 0
+
+
 def _make_progress(quiet: bool):
     """Return a progress callback printing timestamped phase lines to stderr.
 
@@ -411,6 +429,13 @@ def build_parser() -> argparse.ArgumentParser:
     pi = sub.add_parser("info", help="Show SWF / DoABC inventory for one file")
     pi.add_argument("swf", help="Path to .swf, Flash projector .exe or .apk")
     pi.set_defaults(func=lambda a: _cmd_info(a.swf))
+
+    pa = sub.add_parser(
+        "apk-info",
+        help="Show APK metadata: package, version, permissions, signer, SWFs",
+    )
+    pa.add_argument("apk", help="Path to an .apk")
+    pa.set_defaults(func=lambda a: _cmd_apk_info(a.apk))
 
     pd = sub.add_parser("dump-abc", help="Extract one DoABC payload as a raw .abc file")
     pd.add_argument("swf")
