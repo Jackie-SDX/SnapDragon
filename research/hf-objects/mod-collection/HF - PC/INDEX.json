@@ -1,6 +1,6 @@
 [
  {
-  "dir": "-BEBD.zip",
+  "dir": "褚英调色配件包-BEBD",
   "file": "褚英调色配件包-BEBD.zip",
   "bytes": 18296,
   "sha256": "5f62b117638a9c463a4b5f866112225db4b07ea976961b0eb8637553d7bed165",
@@ -13,7 +13,7 @@
   "old_step": "no-container"
  },
  {
-  "dir": ".exe",
+  "dir": "龙介的奇妙冒险",
   "file": "龙介的奇妙冒险.exe",
   "bytes": 57149130,
   "sha256": "d672b2e1ad0e180ee9c05b8eeb4641307d8d17a6eff2e68ef27c70853ce73db0",
@@ -38,7 +38,7 @@
   "old_step": "done"
  },
  {
-  "dir": ".zip",
+  "dir": "灰暗小恶魔",
   "file": "灰暗小恶魔.zip",
   "bytes": 950296,
   "sha256": "cdec60bf8bcea2cd656de06d1557d6d8a1c888155148d5bd0f06addba62f9f14",
@@ -51,7 +51,7 @@
   "old_step": "no-container"
  },
  {
-  "dir": "0.2.exe",
+  "dir": "射击版0.2",
   "file": "射击版0.2.exe",
   "bytes": 50675674,
   "sha256": "0f4447558916170a35bbd3c4053c1a41e2b4998c6526445e355616934459b6c5",
@@ -86,7 +86,7 @@
   "old_step": "done"
  },
  {
-  "dir": "2.exe",
+  "dir": "贴图显示范围扩充工具2",
   "file": "贴图显示范围扩充工具2.exe",
   "bytes": 10381099,
   "sha256": "d87c474644157c666883541a1014c83db4fb4e1ff90bcf120f1e8e2790328aab",
@@ -99,7 +99,7 @@
   "old_step": "extract-failed"
  },
  {
-  "dir": "56_23.exe",
+  "dir": "恶搞56魔改23",
   "file": "恶搞56魔改23.exe",
   "bytes": 111386695,
   "sha256": "a882c3085c5dd3e855b167ba0fbdd8da8018d41e68371aa09c47656c3e52570d",
@@ -122,7 +122,7 @@
   "old_step": "done"
  },
  {
-  "dir": "7DN_v0.007b.exe",
+  "dir": "7DN_v0.007b",
   "file": "7DN v0.007b.exe",
   "bytes": 262026817,
   "sha256": "af72adfe2f91c1234c3b9a27128a1e1b1aaf65296d9f0085a043c9b6f08ee11b",
@@ -149,7 +149,7 @@
   "old_step": "done"
  },
  {
-  "dir": "7dnV0.007b.exe",
+  "dir": "7dnV0.007b",
   "file": "7dnV0.007b.exe",
   "bytes": 263004388,
   "sha256": "202a8a4cf9104a5bbce3b012569d09c505aefa9f5f720d0381bcfca0aab40a92",
@@ -176,7 +176,7 @@
   "old_step": "done"
  },
  {
-  "dir": "ASL_v1.4.7.exe",
+  "dir": "ASL_v1.4.7",
   "file": "ASL v1.4.7.exe",
   "bytes": 124520281,
   "sha256": "3330bea999fe24936200f00a4f6937efb2a48a7e11932767acddce36d05f9560",
@@ -199,7 +199,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Amalgam_Advantrue_in_SSS.exe",
+  "dir": "Amalgam_Advantrue_in_SSS",
   "file": "Amalgam Advantrue in SSS.exe",
   "bytes": 109037711,
   "sha256": "126fb7d45c6f3be0a86a774e8a06cd1bb786bb0ac867132e7546b9b9119f0ee2",
@@ -222,7 +222,7 @@
   "old_step": "done"
  },
  {
-  "dir": "BD_SKIN_0.7.exe",
+  "dir": "BD_SKIN_0.7",
   "file": "BD SKIN 0.7.exe",
   "bytes": 150710699,
   "sha256": "4a291ccaa6e42e2a20d77cb90a732903c7fd320c7486d058f338743d5e472904",
@@ -249,7 +249,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Boss_Duel_v0.14.exe",
+  "dir": "Boss_Duel_v0.14",
   "file": "Boss Duel v0.14.exe",
   "bytes": 75916497,
   "sha256": "198e66d5a009f880ccc9e074050574906f7b15a2af4fef10a79f7263c0a33aa8",
@@ -278,7 +278,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Coronation_Wars_0.82.exe",
+  "dir": "Coronation_Wars_0.82",
   "file": "Coronation Wars 0.82.exe",
   "bytes": 69666554,
   "sha256": "ce0d1385b7dade9f767c085d9063679c74cb26a2a110158c61a7f875d63f5ce8",
@@ -301,7 +301,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Coronation_Wars_v1.1.zip",
+  "dir": "Coronation_Wars_v1.1",
   "file": "Coronation Wars v1.1.zip",
   "bytes": 296561874,
   "sha256": "f4cd077ced5fc451c03ecaf8d29a7bdc9fa2ba4dd8b439981395b2da84797cce",
@@ -328,7 +328,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF-EX_0.2.5_-_Esdeath_SKIN.exe",
+  "dir": "HF-EX_0.2.5_-_Esdeath_SKIN",
   "file": "HF-EX 0.2.5 - Esdeath SKIN.exe",
   "bytes": 37063439,
   "sha256": "0271828a165f96503d7daccd0643c309e8a5483de80d62c5121c8f2c08801db5",
@@ -360,7 +360,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF-EX_V0.2.5.zip",
+  "dir": "HF-EX_V0.2.5",
   "file": "HF-EX V0.2.5.zip",
   "bytes": 31956120,
   "sha256": "2a45a29bd1e1a7282453daea39428dbe29ab709ae0d348c07baab2ed9dae493d",
@@ -392,7 +392,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF-_Lunar_gravity.exe",
+  "dir": "HF-_Lunar_gravity",
   "file": "HF- Lunar gravity.exe",
   "bytes": 47872179,
   "sha256": "7ee9b07796a6f51a707624256421e46b7260865dd9ad602d72449c2dd2a237cc",
@@ -426,7 +426,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE0.1.5_BD_Skin_Beach_.exe",
+  "dir": "HFE0.1.5_(BD_Skin_Beach)",
   "file": "HFE0.1.5 (BD Skin Beach).exe",
   "bytes": 78041712,
   "sha256": "0c683a94f517bff9b67b11aed5164570969266b78ae43aaf84364779614161c0",
@@ -451,7 +451,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFET_1.3.2b_BDskin_2025_5_22_2_.exe",
+  "dir": "HFET_1.3.2b_BDskin_2025_5_22_(2)",
   "file": "HFET 1.3.2b BDskin_2025_5_22 (2).exe",
   "bytes": 108619776,
   "sha256": "f6e862320d0b1bcec031dc30998b0f243fdbbf6a99adaf4be11aa4c346011c6f",
@@ -464,7 +464,7 @@
   "old_step": "extract-failed"
  },
  {
-  "dir": "HFE_Random_Version_V0.1.1.exe",
+  "dir": "HFE_Random_Version_V0.1.1",
   "file": "HFE Random Version V0.1.1.exe",
   "bytes": 47488653,
   "sha256": "5913c351822665b8fd21ffd0b621b61793ac450def73283ad70e04a8bbf04e95",
@@ -501,7 +501,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_T_1.3.8.exe",
+  "dir": "HFE_T_1.3.8",
   "file": "HFE·T 1.3.8.exe",
   "bytes": 109694976,
   "sha256": "8dabfa0604e89a3dc49a5198d912b0c72b13e3b315c2820c415fc8b63bc206a2",
@@ -514,7 +514,7 @@
   "old_step": "extract-failed"
  },
  {
-  "dir": "HFE_T_v1.3.2b.exe",
+  "dir": "HFE_T_v1.3.2b",
   "file": "HFE·T v1.3.2b.exe",
   "bytes": 55117755,
   "sha256": "435d3d607ec1ef9380813ca19a1c3de3d8ba28fd923ff21fbddb5b0b38993bda",
@@ -551,7 +551,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_T_v1.4.3.exe",
+  "dir": "HFE_T_v1.4.3",
   "file": "HFE·T v1.4.3.exe",
   "bytes": 98592768,
   "sha256": "541b5b5d26a39c700b434c2fbe64a211fd717db1e37fec7049c1cb887f867506",
@@ -564,7 +564,7 @@
   "old_step": "extract-failed"
  },
  {
-  "dir": "HFE_V1_BDskin_2023_8_5.exe",
+  "dir": "HFE_V1_BDskin_2023_8_5",
   "file": "HFE V1_BDskin_2023_8_5.exe",
   "bytes": 51239717,
   "sha256": "509013b08d6ea3771463f5e14ecd25fde3b0958386ab9ee72c61dfaf6dd32128",
@@ -601,7 +601,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_V1_BDskin_2024_1_14.exe",
+  "dir": "HFE_V1_BDskin_2024_1_14",
   "file": "HFE V1_BDskin_2024_1_14.exe",
   "bytes": 53647239,
   "sha256": "845e99e7494a24723ea3c01d31473e9e1d16cde2ce0219d6ff47993eceeca930",
@@ -638,7 +638,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.3_Azreal_.exe",
+  "dir": "HFE_v0.3_(Azreal+)",
   "file": "HFE v0.3 (Azreal+).exe",
   "bytes": 51640138,
   "sha256": "9165f6280d7031c41ec6f02859b61744b6b5e140f0095fa179f3e7e31323f16f",
@@ -663,7 +663,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.3_BD_Skin_.exe",
+  "dir": "HFE_v0.3_(BD_Skin)",
   "file": "HFE v0.3 (BD Skin).exe",
   "bytes": 83748362,
   "sha256": "382002f2abbb1bee6c8ef238f9b3fc424f9abbbe2a91ee93e18f605561fc76cd",
@@ -688,7 +688,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.65_BD_Skin_.exe",
+  "dir": "HFE_v0.65_(BD_Skin)",
   "file": "HFE v0.65 (BD Skin).exe",
   "bytes": 107733271,
   "sha256": "4904cc1ff3f4c95967aca4a8003aff63490d3b6ebc482ddb4af0d942ca8e427b",
@@ -713,7 +713,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.7.9_BD-skin_8p.exe",
+  "dir": "HFE_v0.7.9_BD-skin_8p",
   "file": "HFE v0.7.9 BD-skin 8p.exe",
   "bytes": 57352571,
   "sha256": "8d91642e4b6f9870b3f95f3b89fd4a62020d406451e8c037c32a3b6bc5cf6350",
@@ -742,7 +742,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.7.9_BDE.exe",
+  "dir": "HFE_v0.7.9_BDE",
   "file": "HFE v0.7.9  BDE.exe",
   "bytes": 57342971,
   "sha256": "c160c6e5b2769f97029c46d03d491085221fd64cc2743bf065888dbc5cd404bc",
@@ -771,7 +771,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.3.exe",
+  "dir": "HFE_v0.8.3",
   "file": "HFE v0.8.3.exe",
   "bytes": 53299143,
   "sha256": "835a7cda453906c142569c218fed278356feed0ec0414ac9b8524f3ea39de654",
@@ -803,7 +803,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.3_BED.exe",
+  "dir": "HFE_v0.8.3_BED",
   "file": "HFE v0.8.3 BED.exe",
   "bytes": 111828615,
   "sha256": "a5f1c620e56224626c5aed023f77e8cb978581171dc8a1c851951381152db346",
@@ -835,7 +835,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.4.exe",
+  "dir": "HFE_v0.8.4",
   "file": "HFE v0.8.4.exe",
   "bytes": 50760283,
   "sha256": "ca39d4366d3458ed5cdbe479ae9a41275ca0df5b48021b7c4d93a78b53a2a73e",
@@ -869,7 +869,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.5a_BD_skin.exe",
+  "dir": "HFE_v0.8.5a_BD_skin",
   "file": "HFE v0.8.5a BD_skin.exe",
   "bytes": 48229036,
   "sha256": "cb9947dc7998f42e8700d1e3c68fe508a3b8727dab08b1e06548e747b38f4b32",
@@ -903,7 +903,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.5a_BD_skin2_hhg_laugh.exe",
+  "dir": "HFE_v0.8.5a_BD_skin2_hhg_laugh",
   "file": "HFE v0.8.5a BD_skin2_hhg_laugh.exe",
   "bytes": 48209811,
   "sha256": "c79e3bf13e1a44547ac68ae0a6b9433b5e7a22371d8d94e41ee3711eae79647f",
@@ -937,7 +937,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.7.exe",
+  "dir": "HFE_v0.8.7",
   "file": "HFE v0.8.7.exe",
   "bytes": 51634388,
   "sha256": "cba4c2a681c38d2df4c909767eb8672021d9dd8e33ce6e251b8f4af6d65385b6",
@@ -972,7 +972,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.9.exe",
+  "dir": "HFE_v0.8.9",
   "file": "HFE v0.8.9.exe",
   "bytes": 52226594,
   "sha256": "53f5b6442738dade361805bd5f13e1054a7d20fe6526a71a7160a4dd713e6f72",
@@ -1007,7 +1007,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.9_1_.exe",
+  "dir": "HFE_v0.8.9_细米版_(1)",
   "file": "HFE v0.8.9 细米版 (1).exe",
   "bytes": 229049534,
   "sha256": "aa2556b301290467637069455538444f4acccd8c6e21d858fdf8fae1ac482901",
@@ -1044,7 +1044,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.9_BD_22_5_23.exe",
+  "dir": "HFE_v0.8.9_BD_22_5_23",
   "file": "HFE v0.8.9_BD_22_5_23.exe",
   "bytes": 50352275,
   "sha256": "516cb4887037e0cf5a4fb849f23a4429aad9b7206241bea76101908c94860e87",
@@ -1079,7 +1079,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.9_BD_22_9_22.exe",
+  "dir": "HFE_v0.8.9_BD_22_9_22",
   "file": "HFE v0.8.9_BD_22_9_22.exe",
   "bytes": 49994734,
   "sha256": "249c40034db03d6225e6a6a73cd3bf1d8c31ff260ab3ded08c40488c99cbd12f",
@@ -1114,7 +1114,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.9_BD_22_9_8.exe",
+  "dir": "HFE_v0.8.9_BD_22_9_8",
   "file": "HFE v0.8.9_BD_22_9_8.exe",
   "bytes": 49815816,
   "sha256": "a19b863418476a2096e08c18e1a644ee0f0dc0c25fdec978eeb8db5ad947a7ec",
@@ -1149,7 +1149,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.9_Dark.exe",
+  "dir": "HFE_v0.8.9_Dark",
   "file": "HFE v0.8.9 Dark.exe",
   "bytes": 52121297,
   "sha256": "6f0ec29f1b11548f87ffcec47f2bba6dbb8196d7a766e8f3bd4e01bf430cc670",
@@ -1184,7 +1184,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v0.8.9_NL.exe",
+  "dir": "HFE_v0.8.9_NL",
   "file": "HFE v0.8.9 NL.exe",
   "bytes": 57523973,
   "sha256": "77458b30018b6cbfdb1aedfdf34708a7bf370247c23a7f31d569bb04bf78cb1a",
@@ -1219,7 +1219,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v1.0.2.exe",
+  "dir": "HFE_v1.0.2",
   "file": "HFE v1.0.2.exe",
   "bytes": 52251956,
   "sha256": "b74e724d78984a96684e92be99314ac63c9c0d757e9b39a377d1d8c3feef6fd9",
@@ -1256,7 +1256,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFE_v1.exe",
+  "dir": "HFE_v1",
   "file": "HFE v1.exe",
   "bytes": 54599708,
   "sha256": "a1b2cbc2f16c2bfcc7e19981c5f60d37ea9b5f19701ff5cb46c5fa228c70bbf3",
@@ -1293,7 +1293,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFEv0.2.6_SSS_ASL_BD_Skin_.exe",
+  "dir": "HFEv0.2.6_SSS_ASL_(BD_Skin)",
   "file": "HFEv0.2.6 SSS&ASL (BD Skin).exe",
   "bytes": 83288817,
   "sha256": "988b964317ac0af315f02662c351c50b29b445b6a4759d546ccbb033a94f2a49",
@@ -1318,7 +1318,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFSv2_playable_soldiers_.exe",
+  "dir": "HFSv2(playable_soldiers)",
   "file": "HFSv2(playable_soldiers).exe",
   "bytes": 36962194,
   "sha256": "90a433aa5c0cd57defbcccf2da38685d60bb7d0bd900df5bc8576b076b75b3c6",
@@ -1343,7 +1343,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFT_V0.3.0.zip",
+  "dir": "HFT_V0.3.0",
   "file": "HFT V0.3.0.zip",
   "bytes": 239406314,
   "sha256": "887392f7e147a28a9a2bab1bb9b03cee60ee13395b989dcd66b40e3194c8b9b5",
@@ -1373,7 +1373,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFT_V0.3.2.zip",
+  "dir": "HFT_V0.3.2",
   "file": "HFT V0.3.2.zip",
   "bytes": 241751382,
   "sha256": "8c530b24dc55a896e3c633cd3a648a555b9dfa2f77be56a41437fcccecd4988c",
@@ -1403,7 +1403,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFT_V0.3.6.zip",
+  "dir": "HFT_V0.3.6",
   "file": "HFT V0.3.6.zip",
   "bytes": 332620010,
   "sha256": "45b0b2eeb7b42d365e86c5a750cc7a529fc644a152e42ac11b54c3e80810d015",
@@ -1437,7 +1437,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFZ_2_.exe",
+  "dir": "HFZ(2)",
   "file": "HFZ(2).exe",
   "bytes": 31560174,
   "sha256": "77f3c818afcad8454bed29b6968040a541a9396c20f923405dfe3695e3136aec",
@@ -1466,7 +1466,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF_Eyja_0.1.6_.exe",
+  "dir": "HF_Eyja_0.1.6(千佂令_奥尔冈)",
   "file": "HF Eyja 0.1.6(千佂令 奥尔冈).exe",
   "bytes": 159372851,
   "sha256": "19ef33ea3cedc7c1d092b5e9b565b1371293428a604177a2e4cd33f1c59fb846",
@@ -1501,7 +1501,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF_Story_Editor_Setup_1.0.0.exe",
+  "dir": "HF_Story_Editor_Setup_1.0.0",
   "file": "HF Story Editor Setup 1.0.0.exe",
   "bytes": 70634045,
   "sha256": "625bec6d270ff1ae209f7f0bdb02f46edc30d16b1c1ae4468b41110d38006bdc",
@@ -1514,7 +1514,7 @@
   "old_step": "extract-failed"
  },
  {
-  "dir": "HF_V1.2.0.exe",
+  "dir": "HF_球王争霸_V1.2.0",
   "file": "HF 球王争霸 V1.2.0.exe",
   "bytes": 50273839,
   "sha256": "7ad26e54a161606453823998842944415664c7bc4c7926bf1236bb3d8f3f0d13",
@@ -1551,7 +1551,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF_V1.zip",
+  "dir": "HF_爬塔版_V1",
   "file": "HF 爬塔版 V1.zip",
   "bytes": 78131812,
   "sha256": "905251f8c6c199df00a4b14c5f643067dcd81a3360896b860fa707b086cdf8c5",
@@ -1581,7 +1581,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF_V666.exe",
+  "dir": "HF_爬塔版_V666",
   "file": "HF 爬塔版 V666.exe",
   "bytes": 43862474,
   "sha256": "34465d0eaa71a3d416c6334b1c305c122e4b3cbb3ed6f4d60e84202d45a98c42",
@@ -1611,7 +1611,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF_v0.7_.exe",
+  "dir": "HF_v0.7+",
   "file": "HF v0.7+.exe",
   "bytes": 39972906,
   "sha256": "89e4778178baaa876bcde4c6a214df56185773f5c8fcbced4fcc685271f2ead9",
@@ -1636,7 +1636,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HF_with_Soldier_v1_HFS_.exe",
+  "dir": "HF_with_Soldier_v1_新HFS",
   "file": "HF with Soldier v1（新HFS）.exe",
   "bytes": 37293840,
   "sha256": "e75c1b464316461c149a33afcd8585c446a6239f5873af3d412d4c53989c82b9",
@@ -1662,7 +1662,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HFv0.7_Epic_Mode_3.9.exe",
+  "dir": "HFv0.7+_Epic_Mode_3.9",
   "file": "HFv0.7+ Epic Mode 3.9.exe",
   "bytes": 47976238,
   "sha256": "925662dd3dd8d4ca161255450a5c50d837add735afd4dff0043c20728a6900f8",
@@ -1691,7 +1691,7 @@
   "old_step": "done"
  },
  {
-  "dir": "HLF_01.05.21_fixed.zip",
+  "dir": "HLF_01.05.21_fixed",
   "file": "HLF_01.05.21 fixed.zip",
   "bytes": 103835837,
   "sha256": "18e6b1f2cbf8947adceb4bcc8eefed52f3390fede5988ef551280653f24bd858",
@@ -1720,7 +1720,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Iczzy_VS_Heater.exe",
+  "dir": "Iczzy_VS_Heater",
   "file": "Iczzy VS Heater.exe",
   "bytes": 45050758,
   "sha256": "583702fd84c6a68c2a24dcf58c7df862321fa59c7ea5b02b1b5da5b1db527f6a",
@@ -1743,7 +1743,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Promised_Mystery_of_Moisture_V-1.5.6.exe",
+  "dir": "Promised_Mystery_of_Moisture_V-1.5.6",
   "file": "Promised Mystery of Moisture V-1.5.6.exe",
   "bytes": 86938583,
   "sha256": "8f98385ad3cf7aa7945ab74ba9b7a7d5594b6f670eb8c0bf6c3d47cbb1ddacbe",
@@ -1770,7 +1770,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Promised_Mystery_of_Moisture_V-1.5.6_.exe",
+  "dir": "Promised_Mystery_of_Moisture_V-1.5.6(简洁版)",
   "file": "Promised Mystery of Moisture V-1.5.6(简洁版).exe",
   "bytes": 82292804,
   "sha256": "1636f0b499f513d0ddf9700c6eda19abe197856cdf0d193f46a5649bfb7a23f3",
@@ -1797,7 +1797,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Promised_Mystery_of_Moisture_V-1.7.0.exe",
+  "dir": "Promised_Mystery_of_Moisture_V-1.7.0",
   "file": "Promised Mystery of Moisture V-1.7.0.exe",
   "bytes": 86781422,
   "sha256": "df16cbac840acbf932b4b3d5f2dde4ec1d167ff281522145b511678fce5a6688",
@@ -1824,7 +1824,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Promised_Mystery_of_Moisture_V-1.8.5.exe",
+  "dir": "Promised_Mystery_of_Moisture_V-1.8.5",
   "file": "Promised Mystery of Moisture V-1.8.5.exe",
   "bytes": 86670825,
   "sha256": "7506c8ce863cf5127b93905b2a0f5ce0a340a9f6f1de01dedcd9b5d21c225c3c",
@@ -1851,7 +1851,7 @@
   "old_step": "done"
  },
  {
-  "dir": "SW_v0.20_bdskin.exe",
+  "dir": "SW_v0.20_bdskin",
   "file": "SW v0.20 bdskin.exe",
   "bytes": 49516564,
   "sha256": "3838c64f041d4120a4289a9f007244a95f72c8b7369eeaf1c5c7ddc7756df0e4",
@@ -1886,7 +1886,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Shining_Shooting_Star_v1.9.6.exe",
+  "dir": "Shining_Shooting_Star_v1.9.6",
   "file": "Shining Shooting Star v1.9.6.exe",
   "bytes": 115095955,
   "sha256": "e6f758989df252bcffbd375ccdd34d34d6066235d078ba4d70101350e8d5e000",
@@ -1909,7 +1909,7 @@
   "old_step": "done"
  },
  {
-  "dir": "Vinax_skins_pack_A.zip",
+  "dir": "Vinax_skins_pack_A",
   "file": "Vinax skins pack A.zip",
   "bytes": 5211228,
   "sha256": "314de5d4e19730c65a2c8aadb11fa060b5a4a1d4672398604733b5029d14a7af",
@@ -1922,7 +1922,7 @@
   "old_step": "no-container"
  },
  {
-  "dir": "Vinax_skins_pack_B.zip",
+  "dir": "Vinax_skins_pack_B",
   "file": "Vinax skins pack B.zip",
   "bytes": 225979,
   "sha256": "eca9b18cca342617daf0146b88d2011c55f1a206df5fd8054cd74192c6b69adb",
@@ -1935,7 +1935,7 @@
   "old_step": "no-container"
  },
  {
-  "dir": "Vinax_skins_pack_C.zip",
+  "dir": "Vinax_skins_pack_C",
   "file": "Vinax skins pack C.zip",
   "bytes": 5284286,
   "sha256": "a3e060aa74da912d5c6926cf1c820d7d4fb6ba839ee9487cab72e46d19e5f847",
@@ -1948,7 +1948,7 @@
   "old_step": "no-container"
  },
  {
-  "dir": "War_HFv0.7.exe",
+  "dir": "War_HFv0.7",
   "file": "War HFv0.7.exe",
   "bytes": 34480982,
   "sha256": "8b5adc3cc35c46762e21e8e947713d63848a30d744339b4a8645e901a450b793",
@@ -1971,7 +1971,7 @@
   "old_step": "done"
  },
  {
-  "dir": "XJDL_0.11.exe",
+  "dir": "XJDL_0.11",
   "file": "XJDL 0.11.exe",
   "bytes": 125224928,
   "sha256": "a4f8ae4fee31f7fb19dd6c868cfb57aa51289164ae7652c7f05bf1a840f6724b",
@@ -2008,7 +2008,7 @@
   "old_step": "done"
  },
  {
-  "dir": "_827e__65af__5fb7__65af_-BEBD.zip",
+  "dir": "艾斯德斯-BEBD",
   "file": "艾斯德斯-BEBD.zip",
   "bytes": 36161875,
   "sha256": "53269789430d62fdda14bbfe242da7288faf71e16ce782acf12694814008078c",
@@ -2021,7 +2021,7 @@
   "old_step": "extract-failed"
  },
  {
-  "dir": "funny_skin.exe",
+  "dir": "funny_skin",
   "file": "funny skin.exe",
   "bytes": 36936475,
   "sha256": "cccd87157e17567d3a8604b93337b30961f5f19b182739f81f3abd299ddf3331",

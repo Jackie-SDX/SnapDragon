@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/Boss_Duel_v0.14.exe/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/Boss_Duel_v0.14.exe/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/Boss_Duel_v0.14.exe/diff.json
+verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: Added URL string: 'http://hf-empire.top/forum'; Added URL string: 'https://hf-empire.top/forum'. This

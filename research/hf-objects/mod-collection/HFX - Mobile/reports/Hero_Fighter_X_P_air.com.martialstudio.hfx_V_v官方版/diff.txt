@@ -1,0 +1,476 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:02:27
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HeroFighterX_FullVer-armv8.apk
+  sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
+  signature: FWS  SWF version 28
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero_Fighter_X_P_air.com.martialstudio.hfx_V_v官方版.apk
+  sha256   : 723b5f8e4dc5c6a08ef30e84c75dc43510637a3a371dda7db7cbdac902273c20
+  signature: FWS  SWF version 28
+
+SUMMARY
+  DoABC blocks          : 1 → 1
+  Classes  + / − / ~    : 0 / 0 / 2
+  Methods  + / − / ~ / ? / =: 0 / 0 / 5 / 0 / 5565
+  Strings  + / −        : 0 / 10
+  Tag content changes   : 1
+  Risk findings         : 2
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : changes_detected  (CHANGES DETECTED — REVIEW REQUIRED)
+  summary  : Differences from baseline detected (18 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (1 tag(s))
+  [changed ] DoABC                    (# 82) b#1258 → a#1258  size 1363510 → 1360573
+             sha d005cbee1f14f8f6… → c0b6c1a7aea81ba8…
+
+RISK FINDINGS (heuristic — manual review required)
+  [MEDIUM]         modified_logic     2 method(s) with substantial bytecode changes: Data::Global.<cinit>/0 (+23/-33); Data::Global.LoadGem/0 (+1/-62)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::Global.<cinit>/0 (+23/-33); Data::Global.LoadGem/0 (+1/-62)
+  [INFO]           tag_change         1 tag-level content change(s) detected
+
+CLASS / METHOD CHANGES
+  DoABC block #0
+    abc sha before: 5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b
+    abc sha after : f7872ca1d4e8a5eb50eecc74bcd817c755f170c0566ab2f8c5cde5a781d602ba
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+23/-33 lines)
+      [changed  ] Data::Global.LoadGem/0  (+1/-62 lines)
+    [CHANGED ] HeroFighterX_fla::MainTimeline
+      [changed  ] HeroFighterX_fla::MainTimeline.HeroListRun/0  (+7/-0 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_b5/0  (+2/-2 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_en/0  (+2/-2 lines)
+
+UNIFIED BYTECODE DIFFS (5 changed method(s); showing up to 80 methods)
+
+  --- Data::Global.LoadGem/0 ---
+  before sig: anonymous_315() -> int
+  after  sig: anonymous_315() -> int
+  --- before:Data::Global.LoadGem/0
+  +++ after:Data::Global.LoadGem/0
+  @@ -1,63 +1,2 @@
+  -getlocal_0
+  -pushscope
+  -getlex so
+  -getproperty data
+  -pushstring 'gem'
+  -getproperty ||Data::[]
+  -getlex undefined
+  -ifne label_
+  -getlex so
+  -getproperty data
+  -pushstring 'gem'
+  -getlex gem
+  -setproperty ||Data::[]
+  -getlex so
+  -callpropvoid flush 0
+  -jump label_
+  -findproperty gem
+  -getlex so
+  -getproperty data
+  -pushstring 'gem'
+  -getproperty ||Data::[]
+  -setproperty gem
+  -getlex so
+  -getproperty data
+  -pushstring 'ham'
+  -getproperty ||Data::[]
+  -getlex undefined
+  -ifne label_
+  -getlex so
+  -getproperty data
+  -pushstring 'ham'
+  -getlex ham
+  -setproperty ||Data::[]
+  -getlex so
+  -callpropvoid flush 0
+  -jump label_
+  -findproperty ham
+  -getlex so
+  -getproperty data
+  -pushstring 'ham'
+  -getproperty ||Data::[]
+  -setproperty ham
+  -getlex ham
+  -pushbyte 2
+  -modulo
+  -pushbyte 1
+  -ifne label_
+  -findproperty gem
+  -getlex ham
+  -pushshort 9777
+  -subtract
+  -setproperty gem
+  -jump label_
+  -findproperty gem
+  -getlex ham
+  -pushbyte 4
+  -divide
+  -setproperty gem
+  -getlex gem
+  -negate
+  -pushbyte 3
+  -multiply
+  +pushint 4294958408
+   returnvalue
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_178() -> *
+  after  sig: anonymous_178() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -137,7 +137,7 @@
+   pushbyte 0
+   setproperty total_lose
+   findproperty full_version
+  -pushtrue
+  +pushfalse
+   setproperty full_version
+   findproperty name_changed
+   pushfalse
+  @@ -188,7 +188,7 @@
+   pushbyte 4
+   setproperty energy
+   findproperty gem
+  -pushshort 300
+  +pushint -7496
+   setproperty gem
+   findproperty ham
+   pushshort 300
+  @@ -2185,8 +2185,6 @@
+   getlex r_enemy_1_backup
+   getlex r_enemy_soldier_500_hp
+   add
+  -getlex r_add_4star_hero_when_clear
+  -add
+   pushstring 'titto'
+   pushstring 'z_wrestler'
+   pushstring 'jason'
+  @@ -2259,8 +2257,6 @@
+   getlex s_mission
+   pushbyte 4
+   getlex r_enemy_1_backup
+  -getlex r_add_4star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   pushstring 'drew'
+   pushstring 'shawn'
+  @@ -5772,8 +5768,6 @@
+   getlex r_enemy_2x_hp
+   getlex r_no_jump_attack_to_get_mp
+   add
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   newarray 1
+   newarray 0
+  @@ -6119,8 +6113,6 @@
+   getlex s_duel
+   pushbyte 9
+   getlex r_player_2_backup
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'shawn'
+   pushstring 'eason'
+   pushstring 'leo'
+  @@ -6723,8 +6715,6 @@
+   getlex s_battle
+   pushbyte 8
+   getlex r_get_potion_every_3_defeat_and_you_lose_mp_when_no_hit_7s
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   pushstring 'jenny'
+   pushstring 'leo'
+  @@ -10345,7 +10335,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10387,7 +10377,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10429,7 +10419,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10471,7 +10461,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10513,7 +10503,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10555,7 +10545,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10597,7 +10587,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10639,7 +10629,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10681,7 +10671,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10723,7 +10713,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10765,7 +10755,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10807,7 +10797,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10849,7 +10839,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10891,7 +10881,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10933,7 +10923,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10975,7 +10965,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -11017,7 +11007,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -11059,7 +11049,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -11101,7 +11091,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -11143,7 +11133,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -11185,7 +11175,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+
+  --- HeroFighterX_fla::MainTimeline.HeroListRun/0 ---
+  before sig: anonymous_4699() -> void
+  after  sig: anonymous_4699() -> void
+  --- before:HeroFighterX_fla::MainTimeline.HeroListRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.HeroListRun/0
+  @@ -4091,6 +4091,13 @@
+   getlocal_0
+   getproperty temps
+   getproperty ||http://adobe.com/AS3/2006/builtin::[]
+  +pushstring 'a'
+  +setproperty ||http://adobe.com/AS3/2006/builtin|::state
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty temps
+  +getproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getproperty ||http://adobe.com/AS3/2006/builtin|::state
+   pushstring 'a'
+   ifeq label_
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_b5/0 ---
+  before sig: anonymous_4657() -> void
+  after  sig: anonymous_4657() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  @@ -1829,12 +1829,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '由於你已升級完全版，你擁有無限能量。\n所以你無需擔心能量的問題。'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '由於你已升級完全版，你擁有無限寶石。\n所以你無需擔心寶石的問題。\n所有需要寶石解封的東西都會自動獲得。'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_en/0 ---
+  before sig: anonymous_4656() -> void
+  after  sig: anonymous_4656() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  @@ -1839,12 +1839,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring 'As you have upgraded to full version, you have\nunlimited energy and do not need to worry about it.'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring 'As you have upgraded to full version, you have\nunlimited gems and do not need to worry about it.\nEverything that requires gems will be unlocked automatically.'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+REMOVED CONSTANT STRINGS (showing 10 of 10)
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：hfx@martialstudio.com'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\n贝宝：hfx@martialstudio.com'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！ 贝宝：\nhfx@martialstudio.com'
+
+NOTES / INCOMPLETE ANALYSIS
+  * baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97
+  * baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+  * candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=34998321 entry_sha256=3bdc703ab52a703ecee1859d82d89be4b51494f7f52228684be8164c8dde47ca
+  * candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

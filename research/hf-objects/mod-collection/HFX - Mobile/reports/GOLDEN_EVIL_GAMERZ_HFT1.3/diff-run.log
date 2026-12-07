@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/GOLDEN_EVIL_GAMERZ_HFT1.3.apk/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/GOLDEN_EVIL_GAMERZ_HFT1.3.apk/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/GOLDEN_EVIL_GAMERZ_HFT1.3.apk/diff.json
+verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 79 DoABC tag(s) added/removed at container level; 158 class(es) added: <orphan>, Data::Global_PClucas

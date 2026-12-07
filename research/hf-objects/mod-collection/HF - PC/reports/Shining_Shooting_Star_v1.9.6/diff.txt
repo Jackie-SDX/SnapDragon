@@ -1,0 +1,333 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:30:55
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/Shining Shooting Star v1.9.6.exe
+  sha256   : e6f758989df252bcffbd375ccdd34d34d6066235d078ba4d70101350e8d5e000
+  signature: CWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 5
+  Methods  + / − / ~ / ? / =: 0 / 0 / 5 / 0 / 15974
+  Strings  + / −        : 9 / 0
+  Tag content changes   : 111
+  Risk findings         : 2
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : changes_detected  (CHANGES DETECTED — REVIEW REQUIRED)
+  summary  : Differences from baseline detected (130 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  DefineBitsLossless2      (# 36)     181 →    183   Δ +2
+
+SWF TAG CONTENT CHANGES (111 tag(s))
+  [changed ] DefineSound              (# 14) b#42 → a#42  size 20356 → 365722
+             sha 1534048bebccc38c… → 28ba8f7e92f9abe5…
+  [changed ] DefineSound              (# 14) b#50 → a#50  size 6877 → 52891
+             sha b61bb61dee11d69a… → df70663dd38df884…
+  [changed ] DefineSound              (# 14) b#51 → a#51  size 2958 → 77299
+             sha aa330246c474d691… → e02e1e656dac952f…
+  [changed ] DefineSound              (# 14) b#52 → a#52  size 2488 → 10177
+             sha fe83c3e010fd55f7… → 068c9aacc0537dfa…
+  [changed ] DefineSound              (# 14) b#57 → a#57  size 2018 → 21551
+             sha ccfe9dec79d59853… → 16df45859bc23dfc…
+  [changed ] DefineSound              (# 14) b#84 → a#84  size 2479 → 63061
+             sha cf1939be9cb7e10a… → f5605d42309f222e…
+  [changed ] DefineSound              (# 14) b#93 → a#93  size 4819 → 32551
+             sha e4c76876cd388e7c… → 4071d9a72c3e3ce4…
+  [changed ] DefineSound              (# 14) b#123 → a#123  size 301609 → 7562979
+             sha d6f077d4956cdd3f… → 9a20f794330bc885…
+  [changed ] DefineSound              (# 14) b#124 → a#124  size 314921 → 7232791
+             sha 619e3ffe573f2f75… → d22aedcf79502942…
+  [changed ] DefineSound              (# 14) b#125 → a#125  size 354649 → 6145053
+             sha ff3fc6c881475e72… → 62b4a955f090238d…
+  [changed ] DefineSound              (# 14) b#126 → a#126  size 278729 → 5362424
+             sha b7dc6825cae9cca9… → 94efca8fe612c855…
+  [changed ] DefineSound              (# 14) b#127 → a#127  size 297241 → 6095942
+             sha a26766d0c170d6fa… → de7a6a70fe964746…
+  [changed ] DefineSound              (# 14) b#128 → a#128  size 307641 → 3423093
+             sha 9907b8a80529ef93… → 4a64d265d625b08e…
+  [changed ] DefineSound              (# 14) b#129 → a#129  size 315649 → 6733330
+             sha 55a1e03bc9c05daa… → c0a373744f690045…
+  [changed ] DefineSound              (# 14) b#130 → a#130  size 317001 → 3053200
+             sha c31ed42fc2c67feb… → 3537990c79e921b3…
+  [changed ] DefineSound              (# 14) b#131 → a#131  size 299529 → 4532775
+             sha 4a53bf2ee582b467… → 16f6e151c6623019…
+  [changed ] DefineSound              (# 14) b#132 → a#132  size 161209 → 2718832
+             sha 43689ea634b96c2f… → 5b8cbab16b01d2d6…
+  [changed ] DefineSound              (# 14) b#133 → a#133  size 280393 → 10392563
+             sha 32108ef4e37e39c8… → 52db15e60c9e52ef…
+  [changed ] DefineSound              (# 14) b#134 → a#134  size 294953 → 5644546
+             sha 431e15c73befe33c… → 0b338a6b0db5660d…
+  [changed ] DefineSound              (# 14) b#135 → a#135  size 367753 → 6195208
+             sha 4a8f62e0fd100ded… → 6659fda50dfec0e1…
+  [added   ] DefineBitsLossless2      (# 36) b#— → a#145  size 0 → 301898
+  [added   ] DefineBitsLossless2      (# 36) b#— → a#146  size 0 → 301906
+  [changed ] DefineShape4             (# 32) b#145 → a#147  size 771 → 42
+             sha 665f2991e92d03e3… → 905c45f5c2556a0a…
+  [changed ] DefineBitsLossless2      (# 36) b#157 → a#159  size 128698 → 263685
+             sha 87815ba2afa428cd… → a03099bad2f9c363…
+  [changed ] DefineBitsLossless2      (# 36) b#167 → a#169  size 37287 → 40690
+             sha 39c1f97cc4a8c4b0… → 987eb4ae3d7aef91…
+  [changed ] DefineBitsLossless2      (# 36) b#169 → a#171  size 1063 → 1747
+             sha 5e23d5dfad86d9b2… → d6229c55e31050f1…
+  [changed ] DefineBinaryData         (# 87) b#184 → a#186  size 181312 → 478782
+             sha fe51627ba8062567… → 26e0dbdc5fb5401a…
+  [changed ] DefineBitsLossless2      (# 36) b#187 → a#189  size 27760 → 37830
+             sha e2f8ea172afe7f86… → 606a9dea461f93d6…
+  [changed ] DefineBitsLossless2      (# 36) b#191 → a#193  size 1053 → 1770
+             sha b0e709eff9cd38f0… → 5bcede07f4c63916…
+  [changed ] DefineBitsLossless2      (# 36) b#203 → a#205  size 10254 → 26070
+             sha d757932e0abbf52f… → 669a87237fdb9a85…
+  [changed ] DefineBitsLossless2      (# 36) b#204 → a#206  size 1514 → 5310
+             sha 145cfee32526e8d7… → 04263254bae7c9e8…
+  [changed ] DefineBitsLossless2      (# 36) b#207 → a#209  size 1446 → 5308
+             sha 13dd1bc48bacfca1… → f593e667f95a8854…
+  [changed ] DefineBitsLossless2      (# 36) b#208 → a#210  size 1320 → 5309
+             sha dd17e1695a233223… → 48574c4f5911ccad…
+  [changed ] DefineBitsLossless2      (# 36) b#210 → a#212  size 1139 → 1787
+             sha c4c25e38ebbf1911… → 584fdfce63d8cf9a…
+  [changed ] DefineBitsLossless2      (# 36) b#216 → a#218  size 1124 → 1763
+             sha bba214f3de8e3219… → 77456274e8f10793…
+  [changed ] DefineBinaryData         (# 87) b#233 → a#235  size 23186 → 27049
+             sha b277bffcd5e2aa7d… → f5ef215e0af12e51…
+  [changed ] DefineBitsLossless2      (# 36) b#236 → a#238  size 11270 → 44031
+             sha d8c598852d29e11a… → af1fe3f5e9bb634c…
+  [changed ] DefineBinaryData         (# 87) b#240 → a#242  size 65015 → 30239
+             sha 217dd264ddf197ec… → ecef9cf607823636…
+  [changed ] DefineBitsLossless2      (# 36) b#246 → a#248  size 25937 → 40690
+             sha f6cbb198ab038ba5… → 8098f2efb034ba17…
+  [changed ] DefineBinaryData         (# 87) b#248 → a#250  size 1355 → 1757
+             sha b4b9293e9c6e756a… → 315d0c508e7a8bf6…
+  [changed ] DefineBitsLossless2      (# 36) b#253 → a#255  size 23505 → 130479
+             sha 1d09d634a7dba798… → 16167dad982b599f…
+  [changed ] DefineBitsLossless2      (# 36) b#255 → a#257  size 16566 → 141286
+             sha 4124bdfa244b8483… → 7adddefd49a53d37…
+  [changed ] DefineBitsLossless2      (# 36) b#256 → a#258  size 12902 → 142259
+             sha d360ec68517996ff… → f5d2c25e7e281ee5…
+  [changed ] DefineBitsLossless2      (# 36) b#260 → a#262  size 30178 → 142259
+             sha 7b3b568a416eb1de… → 8f836f73aca583a3…
+  [changed ] DefineBitsLossless2      (# 36) b#262 → a#264  size 15272 → 114533
+             sha 73ec15906a2c655c… → 921db3d5aadfb7eb…
+  [changed ] DefineBitsLossless2      (# 36) b#263 → a#265  size 18236 → 118446
+             sha 74422904c33a584d… → 6a1b778b26327cb7…
+  [changed ] DefineBitsLossless2      (# 36) b#265 → a#267  size 19588 → 127612
+             sha f0a51867411c3e58… → 9aa0863b67e5c440…
+  [changed ] DefineBitsLossless2      (# 36) b#266 → a#268  size 17162 → 140425
+             sha 527aa482946538e3… → 0114d18d9f71b36f…
+  [changed ] DefineBitsLossless2      (# 36) b#267 → a#269  size 49175 → 139548
+             sha ac33aaf3c693d5c0… → b031675cfd0543da…
+  [changed ] DefineBitsLossless2      (# 36) b#268 → a#270  size 15777 → 145780
+             sha 621a3535cd5da055… → 6959eaa244b610f3…
+  [changed ] DefineBitsLossless2      (# 36) b#271 → a#273  size 1153 → 1747
+             sha 1d5a0e879a4e12b4… → cc7fc0d9bb15f9bc…
+  [changed ] DefineBitsLossless2      (# 36) b#274 → a#276  size 37231 → 131478
+             sha 658076e5273e6d8a… → 8a60340bce46d347…
+  [changed ] DefineBitsLossless2      (# 36) b#277 → a#279  size 26479 → 118521
+             sha a19c7862ea701e65… → 6ab6c3a00aa72569…
+  [changed ] DefineBitsLossless2      (# 36) b#278 → a#280  size 25828 → 158531
+             sha 7d982c1bc43e6d60… → 0abffa9566403331…
+  [changed ] DefineBitsLossless2      (# 36) b#279 → a#281  size 21254 → 148172
+             sha 467d8d35d34e6dc6… → a48d081ceff4d733…
+  [changed ] DefineBitsLossless2      (# 36) b#280 → a#282  size 15256 → 166997
+             sha 09d73a3598e6547d… → a8f1164616370edd…
+  [changed ] DefineBitsLossless2      (# 36) b#281 → a#283  size 25402 → 121421
+             sha ba85405246adb1ca… → e2652d5ca6239dcb…
+  [changed ] DefineBitsLossless2      (# 36) b#282 → a#284  size 22329 → 166997
+             sha 816ba3f99f38bb5e… → 0f94f7fb10d29ec7…
+  [changed ] DefineBitsLossless2      (# 36) b#284 → a#286  size 25714 → 146133
+             sha d73f995d3c6d8698… → c1ef6119ed080f6d…
+  [changed ] DefineBitsLossless2      (# 36) b#285 → a#287  size 13912 → 149060
+             sha 3032ac235887e574… → d427009e5c21e4d4…
+  … 51 more tag changes (see JSON)
+
+RISK FINDINGS (heuristic — manual review required)
+  [MEDIUM]         modified_logic     1 method(s) with substantial bytecode changes: Data::Global.<cinit>/0 (+10/-10)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::Global.<cinit>/0 (+10/-10)
+  [LOW]            tag_change         108 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'
+    abc sha before: c00f0b448ee0fd097bc115528e99d54ed2d902b9fdf4482eae9b2d3a7a8051a7
+    abc sha after : 5fbfde6e4b95d9748787892f17740560501af03ba0d1cac1ef2e4674a6d6831c
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+10/-10 lines)
+    [CHANGED ] Page::GamePlay
+      [changed  ] Page::GamePlay.Init_StoryMode/0  (+2/-2 lines)
+    [CHANGED ] Page::StoryMenu
+      [changed  ] Page::StoryMenu.RefreshButtons/0  (+1/-1 lines)
+
+UNIFIED BYTECODE DIFFS (5 changed method(s); showing up to 80 methods)
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_6934() -> *
+  after  sig: anonymous_6934() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -5529,7 +5529,7 @@
+   negate
+   negate_i
+   divide
+  -pushstring '萬能型劍士. 是人類與魔族大戰中幸存下來的孤兒, 亦是八神最年輕的徒弟. 其絕招昇龙斬乃他的哥哥龙奧所傳授.'
+  +pushstring '萬能型劍客. 是人類與魔族大戰中幸存下來的孤兒, 亦是八神最年輕的徒弟. 其絕招昇龙斬乃他的哥哥龙奧所傳授.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5568,7 +5568,7 @@
+   pushstring 'en'
+   pushstring 'Shawn is yet another orphan from the great battle and also a pupil of Yaga along with his friends Lucas and Drew.  His boldness and decisive nature compliments him as a long-ranged archer. '
+   pushstring 'b5'
+  -pushstring '遠攻型射箭手. 戰後孤兒, 八神的徒弟. 勇敢果斷, 與龙介、禇英年紀相若, 感情甚篤.'
+  +pushstring '遠攻型弓箭使. 戰後孤兒, 八神的徒弟. 勇敢果斷, 與龙介、禇英年紀相若, 感情甚篤.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5600,7 +5600,7 @@
+   pushstring 'en'
+   pushstring 'A knife thrower of the tribe of the Dragons, Jason specialises in shooting daggers and boomerangs.  With the death of his family by the clan of the Phoenix to avenge, he hides within the Phoenix realms to seek the perfect opportunity.'
+   pushstring 'b5'
+  -pushstring '龙族飛刀手. 擅長飛刀及回力鏢攻擊. 因其家人死於鳳族軍隊之手, 故匿藏鳳族境內, 等待報復機會.'
+  +pushstring '龙族刺客. 擅長飛刀及回力鏢攻擊. 因其家人死於鳳族軍隊之手, 故匿藏鳳族境內, 等待報復機會.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5736,7 +5736,7 @@
+   pushstring 'en'
+   pushstring "The Phoenix Tribe's cudgel wielder and the underling of Titto.  He is conceited, and is constantly fleeing when fighting the Dragon Tribe."
+   pushstring 'b5'
+  -pushstring '鳳族使棍好手, 滔滔的手下, 自視甚高, 與龙族戰鬥時卻往往經常逃命.'
+  +pushstring '鳳族使棍好手, 滔滔的手下, 自視甚高, 與龙族戰鬥時卻經常逃命.'
+   newobject 2
+   jump label_
+   subtract_i
+  @@ -12739,7 +12739,7 @@
+   pushstring 'en'
+   pushstring 'Easy'
+   pushstring 'b5'
+  -pushstring '容易'
+  +pushstring '牛郎星'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12755,7 +12755,7 @@
+   pushstring 'en'
+   pushstring 'Normal'
+   pushstring 'b5'
+  -pushstring '普通'
+  +pushstring '织女星'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12778,7 +12778,7 @@
+   divide
+   getlocal_3
+   pushstring 'b5'
+  -pushstring '困難'
+  +pushstring '大角星'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12792,9 +12792,9 @@
+   getlex langWords
+   pushstring 'crazy_text'
+   pushstring 'en'
+  -pushstring 'Crazy'
+  -pushstring 'b5'
+  -pushstring '究極'
+  +pushstring 'Lunatic'
+  +pushstring 'b5'
+  +pushstring '天狼星'
+   newobject 2
+   pushfalse
+   iffalse label_
+
+  --- Page::GamePlay.Init_StoryMode/0 ---
+  before sig: anonymous_2950() -> void
+  after  sig: anonymous_2950() -> void
+  --- before:Page::GamePlay.Init_StoryMode/0
+  +++ after:Page::GamePlay.Init_StoryMode/0
+  @@ -108,7 +108,7 @@
+   getlex Data::Global
+   getlex Data::Global
+   getproperty ac_maxLevel
+  -pushbyte 2
+  +pushbyte 1
+   jump label_
+   bitand
+   subtract_i
+  @@ -125,7 +125,7 @@
+   bitand
+   bitnot
+   coerce_a
+  -getproperty storyChosen_i
+  +getproperty storyChosen_max
+   subtract
+   subtract
+   pushfalse
+
+  --- Page::StoryMenu.RefreshButtons/0 ---
+  before sig: anonymous_6717() -> void
+  after  sig: anonymous_6717() -> void
+  --- before:Page::StoryMenu.RefreshButtons/0
+  +++ after:Page::StoryMenu.RefreshButtons/0
+  @@ -638,7 +638,7 @@
+   pushfalse
+   not
+   getlex Data::Global
+  -getproperty storyChosen_i
+  +getproperty storyChosen_max
+   subtract
+   subtract
+   initproperty storylevel
+
+  --- <orphan>.#573/0 ---
+  before sig: anonymous_573() -> *
+  after  sig: anonymous_573() -> *
+
+  --- <orphan>.#15404/0 ---
+  before sig: anonymous_15404() -> *
+  after  sig: anonymous_15404() -> *
+
+ADDED CONSTANT STRINGS (showing 9 of 9)
+  + 'Lunatic'
+  + '大角星'
+  + '天狼星'
+  + '牛郎星'
+  + '织女星'
+  + '萬能型劍客. 是人類與魔族大戰中幸存下來的孤兒, 亦是八神最年輕的徒弟. 其絕招昇龙斬乃他的哥哥龙奧所傳授.'
+  + '遠攻型弓箭使. 戰後孤兒, 八神的徒弟. 勇敢果斷, 與龙介、禇英年紀相若, 感情甚篤.'
+  + '鳳族使棍好手, 滔滔的手下, 自視甚高, 與龙族戰鬥時卻經常逃命.'
+  + '龙族刺客. 擅長飛刀及回力鏢攻擊. 因其家人死於鳳族軍隊之手, 故匿藏鳳族境內, 等待報復機會.'
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

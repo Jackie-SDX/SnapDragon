@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWF DoABC Diff Report</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 2rem; line-height: 1.5;
+  background: #0f1419; color: #e7ecf1;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #2a3440; padding-bottom: .35rem; }
+.meta { color: #9aa7b5; font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+  background: #171e26; border: 1px solid #2a3440; border-radius: 10px; padding: 1rem;
+}
+.card h3 { margin: 0 0 .5rem; font-size: .95rem; color: #9aa7b5; text-transform: uppercase; letter-spacing: .04em; }
+.card .value { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; word-break: break-all; color: #8b9bb0; }
+.badge {
+  display: inline-block; padding: .1rem .45rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.sev-critical { background: #7f1d1d; color: #fecaca; }
+.sev-high { background: #9a3412; color: #ffedd5; }
+.sev-medium { background: #854d0e; color: #fef9c3; }
+.sev-low { background: #1e3a5f; color: #bfdbfe; }
+.sev-info { background: #1f2937; color: #d1d5db; }
+.st-added { color: #4ade80; }
+.st-removed { color: #f87171; }
+.st-changed { color: #fbbf24; }
+.st-ambiguous { color: #c084fc; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid #2a3440; vertical-align: top; }
+th { color: #9aa7b5; font-weight: 600; }
+pre {
+  background: #0b0f14; border: 1px solid #2a3440; border-radius: 8px;
+  padding: .75rem; overflow-x: auto; font-size: .8rem; line-height: 1.45;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.diff-add { color: #4ade80; }
+.diff-del { color: #f87171; }
+.diff-hunk { color: #60a5fa; }
+details { margin: .75rem 0; }
+details summary { cursor: pointer; font-weight: 600; }
+footer { margin-top: 3rem; color: #6b7785; font-size: .85rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 640px) { body { padding: 1rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SWF / ActionScript Bytecode Diff</h1>
+  <p class="meta">Generated 2026-12-07 21:23:46 UTC ·
+  heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
+</header>
+
+<section class="card" style="margin-top:1rem;border-left:4px solid #fbbf24">
+  <h3>Analysis verdict — CHANGES DETECTED — REVIEW REQUIRED</h3>
+  <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>changes_detected</code></p>
+  <p>Differences from baseline detected (483 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a &#x27;verified safe&#x27; result.</p>
+  <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Baseline (before)</h3>
+    <div class="value">v10 FWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf</div>
+    <div class="hash">25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Candidate (after)</h3>
+    <div class="value">v10 CWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/ASL v1.4.7.exe</div>
+    <div class="hash">3330bea999fe24936200f00a4f6937efb2a48a7e11932767acddce36d05f9560</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Change summary</h3>
+    <div class="value">292</div>
+    <div class="meta">
+      methods +0 / −0 / ~292<br>
+      methods ambiguous (unresolved): 0<br>
+      methods unchanged: 15687<br>
+      classes +0 / −0 / ~27<br>
+      strings +33 / −0<br>
+      tag content changes: 131
+    </div>
+  </div>
+</section>
+
+<h2>Risk findings</h2>
+<table>
+<thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
+<tbody><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>2 method(s) with substantial bytecode changes: Data::Global.&lt;cinit&gt;/0 (+34/-34); Data::Global.LoadAllData/1 (+4/-4)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Data::Global.&lt;cinit&gt;/0 (+34/-34); Data::Global.LoadAllData/1 (+4/-4)</pre></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>123 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+</table>
+
+<h2>SWF tag census delta</h2>
+<table>
+<thead><tr><th>Tag</th><th>Code</th><th>Before</th><th>After</th><th>Δ</th></tr></thead>
+<tbody><tr><td>DefineBitsJPEG2</td><td>21</td><td>0</td><td>2</td><td>+2</td></tr><tr><td>DefineBitsLossless2</td><td>36</td><td>181</td><td>186</td><td>+5</td></tr></tbody>
+</table>
+
+<h2>SWF tag content changes</h2>
+<table>
+<thead><tr><th>Kind</th><th>Tag</th><th>Code</th><th>Idx before</th><th>Idx after</th><th>Size before</th><th>Size after</th></tr></thead>
+<tbody><tr><td>changed</td><td>DefineSound</td><td>14</td><td>42</td><td>42</td><td>20356</td><td>365722</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>50</td><td>50</td><td>6877</td><td>52891</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>51</td><td>51</td><td>2958</td><td>77299</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>52</td><td>52</td><td>2488</td><td>10177</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>57</td><td>57</td><td>2018</td><td>21551</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>84</td><td>84</td><td>2479</td><td>63061</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>93</td><td>93</td><td>4819</td><td>32551</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>123</td><td>123</td><td>301609</td><td>9278037</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>124</td><td>124</td><td>314921</td><td>7427142</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>125</td><td>125</td><td>354649</td><td>6525395</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>126</td><td>126</td><td>278729</td><td>8155436</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>127</td><td>127</td><td>297241</td><td>4273640</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>128</td><td>128</td><td>307641</td><td>4836840</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>129</td><td>129</td><td>315649</td><td>5712465</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>130</td><td>130</td><td>317001</td><td>4057346</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>131</td><td>131</td><td>299529</td><td>5368693</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>132</td><td>132</td><td>161209</td><td>8880595</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>133</td><td>133</td><td>280393</td><td>3232922</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>134</td><td>134</td><td>294953</td><td>10066555</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>135</td><td>135</td><td>367753</td><td>3182767</td></tr><tr><td>added</td><td>DefineBitsJPEG2</td><td>21</td><td>—</td><td>145</td><td>0</td><td>547</td></tr><tr><td>added</td><td>DefineBitsLossless2</td><td>36</td><td>—</td><td>146</td><td>0</td><td>2133</td></tr><tr><td>added</td><td>DefineBitsLossless2</td><td>36</td><td>—</td><td>147</td><td>0</td><td>3400</td></tr><tr><td>added</td><td>DefineBitsLossless2</td><td>36</td><td>—</td><td>148</td><td>0</td><td>301906</td></tr><tr><td>added</td><td>DefineBitsLossless2</td><td>36</td><td>—</td><td>149</td><td>0</td><td>10319</td></tr><tr><td>added</td><td>DefineBitsJPEG2</td><td>21</td><td>—</td><td>150</td><td>0</td><td>547</td></tr><tr><td>added</td><td>DefineBitsLossless2</td><td>36</td><td>—</td><td>151</td><td>0</td><td>301906</td></tr><tr><td>changed</td><td>DefineShape4</td><td>32</td><td>145</td><td>152</td><td>771</td><td>42</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>153</td><td>160</td><td>726</td><td>1080</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>157</td><td>164</td><td>128698</td><td>263685</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>160</td><td>167</td><td>112415</td><td>10319</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>167</td><td>174</td><td>37287</td><td>10319</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>169</td><td>176</td><td>1063</td><td>1747</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>187</td><td>194</td><td>27760</td><td>38307</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>191</td><td>198</td><td>1053</td><td>1770</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>204</td><td>211</td><td>1514</td><td>5310</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>207</td><td>214</td><td>1446</td><td>5308</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>208</td><td>215</td><td>1320</td><td>5308</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>210</td><td>217</td><td>1139</td><td>1787</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>216</td><td>223</td><td>1124</td><td>1763</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>224</td><td>231</td><td>111192</td><td>10319</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>227</td><td>234</td><td>26083</td><td>27322</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>233</td><td>240</td><td>23186</td><td>80791</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>240</td><td>247</td><td>65015</td><td>60849</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>246</td><td>253</td><td>25937</td><td>10319</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>248</td><td>255</td><td>1355</td><td>1713</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>253</td><td>260</td><td>23505</td><td>130479</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>255</td><td>262</td><td>16566</td><td>141286</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>256</td><td>263</td><td>12902</td><td>142259</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>257</td><td>264</td><td>85549</td><td>10319</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>260</td><td>267</td><td>30178</td><td>130479</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>262</td><td>269</td><td>15272</td><td>114533</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>263</td><td>270</td><td>18236</td><td>118446</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>265</td><td>272</td><td>19588</td><td>127612</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>266</td><td>273</td><td>17162</td><td>140425</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>267</td><td>274</td><td>49175</td><td>139548</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>268</td><td>275</td><td>15777</td><td>145780</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>271</td><td>278</td><td>1153</td><td>1747</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>274</td><td>281</td><td>37231</td><td>131478</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>277</td><td>284</td><td>26479</td><td>118521</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>278</td><td>285</td><td>25828</td><td>158531</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>279</td><td>286</td><td>21254</td><td>148172</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>280</td><td>287</td><td>15256</td><td>166997</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>281</td><td>288</td><td>25402</td><td>121421</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>282</td><td>289</td><td>22329</td><td>146133</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>283</td><td>290</td><td>18956</td><td>19791</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>284</td><td>291</td><td>25714</td><td>146133</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>285</td><td>292</td><td>13912</td><td>149060</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>286</td><td>293</td><td>32607</td><td>118920</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>287</td><td>294</td><td>17484</td><td>145006</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>290</td><td>297</td><td>6936</td><td>111370</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>297</td><td>304</td><td>1157</td><td>1742</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>298</td><td>305</td><td>17074</td><td>122435</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>299</td><td>306</td><td>25918</td><td>153326</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>301</td><td>308</td><td>984</td><td>1467</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>302</td><td>309</td><td>31247</td><td>130907</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>303</td><td>310</td><td>24541</td><td>122204</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>305</td><td>312</td><td>25478</td><td>135047</td></tr><tr><td>changed</td><td>DefineBitsLossless2</td><td>36</td><td>306</td><td>313</td><td>9302</td><td>119435</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>313</td><td>320</td><td>58080</td><td>280150</td></tr><tr><td colspan='7' class='meta'>… 51 more (see JSON)</td></tr></tbody>
+</table>
+
+<h2>Class / method changes</h2>
+<table>
+<thead><tr><th>Status</th><th>Class</th><th>Methods</th></tr></thead>
+<tbody><tr><td><span class='st-changed'>changed</span></td><td><code>&lt;orphan&gt;</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>&lt;orphan&gt;.#573/0</code> <span class='meta'>(+0/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>&lt;orphan&gt;</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>&lt;orphan&gt;.#15404/0</code> <span class='meta'>(+0/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Data::Global</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+34/-34)</span></li><li><span class='st-changed'>[changed]</span> <code>Data::Global.LoadAllData/1</code> <span class='meta'>(+4/-4)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::AlertBox</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::AlertBox2</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 4&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 7&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 8&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::AlertNews</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::AlertNews.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::AlertNews.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::BattleSettingMenu</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 179&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 180&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 188&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 19&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::CharList</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 22&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 26&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 27&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 31&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 48&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::CharMenu</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 14&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 4&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 62&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 63&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 64&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 65&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 68&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 69&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 6&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 71&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 72&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 78&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::ConfirmBox</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 4&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 6&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::ConfirmBoxWithSummary</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 14&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 19&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 20&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 21&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 22&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 23&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 7&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::GamePlay</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::GamePlay.Init_StoryMode/0</code> <span class='meta'>(+2/-2)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::GameSettingMenu</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 152&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 17&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 20&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 21&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::InputBox</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::InputBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::KeySetting</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::KeySetting.Run/6</code> <span class='meta'>(+2/-2)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MainMenu</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 0&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 19&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 26&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 28&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 35&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 36&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 6&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 7&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MemberChangeName</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangeName.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangeName.&lt;init&gt;::&lt;nested fn 21&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangeName.&lt;init&gt;::&lt;nested fn 48&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangeName.&lt;init&gt;::&lt;nested fn 59&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MemberChangePassword</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 17&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 22&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 36&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 45&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 52&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 53&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 63&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 64&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberChangePassword.&lt;init&gt;::&lt;nested fn 6&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MemberForgetPassword</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 17&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 22&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 32&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 36&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 37&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 47&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 48&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberForgetPassword.&lt;init&gt;::&lt;nested fn 6&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MemberLogin</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 14&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 27&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 40&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 41&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 42&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 43&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 45&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 46&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 48&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 49&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 58&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 59&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 9&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MemberRegister</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 19&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 20&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 24&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 34&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 39&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 48&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 61&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 71&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 77&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 83&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 84&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 8&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 94&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::MemberRegister.&lt;init&gt;::&lt;nested fn 95&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::NetworkGame1</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 14&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 17&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 22&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 31&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 39&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 52&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 58&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 67&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 68&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame1.&lt;init&gt;::&lt;nested fn 69&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::NetworkGame2</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 19&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 21&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 22&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 29&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 30&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame2.&lt;init&gt;::&lt;nested fn 31&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::NetworkGame3</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 25&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 30&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 32&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 34&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 36&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 38&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 40&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 42&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 44&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 47&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 52&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 64&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 65&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 66&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 68&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 70&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 71&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 73&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 74&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 76&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 77&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 79&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 80&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 87&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::NetworkGame3.&lt;init&gt;::&lt;nested fn 9&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::PageWeb</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::PageWeb.&lt;init&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::StoryMenu</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 0&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 111&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 115&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 136&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 143&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 151&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 165&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 179&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 182&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 184&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 19&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 1&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 23&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 24&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 30&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 31&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 37&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 38&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 44&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 45&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 4&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 51&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 52&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 58&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 59&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 65&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 66&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 72&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 73&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 79&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 7&gt;/0</code> <span class='meta'>(+2/-2)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 80&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 86&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 87&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 9&gt;/0</code> <span class='meta'>(+2/-2)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.RefreshButtons/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::TitleScreen</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 100&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 101&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 102&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 103&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 113&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 117&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 118&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 119&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 120&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 123&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 14&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 17&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 23&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 24&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 25&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 26&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 28&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 29&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 36&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 37&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 46&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 47&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 56&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 57&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 65&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 66&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 67&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 68&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 74&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 75&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 7&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 80&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 81&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 82&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 83&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 88&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 89&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 8&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 90&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 91&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 95&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 96&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 9&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr></tbody>
+</table>
+
+<h2>Unified bytecode diffs</h2>
+<p class="meta">Showing up to 60 changed methods, largest first. Operands are resolved against each side's constant pool.</p>
+<details><summary><code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+34/-34)</span></summary><p class='meta'>before: anonymous_6934() -&gt; *<br>after: anonymous_6934() -&gt; *</p><pre><span class="diff-hunk">--- before:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">+++ after:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">@@ -5529,7 +5529,7 @@</span>
+ negate
+ negate_i
+ divide
+<span class="diff-del">-pushstring &#x27;萬能型劍士. 是人類與魔族大戰中幸存下來的孤兒, 亦是八神最年輕的徒弟. 其絕招昇龙斬乃他的哥哥龙奧所傳授.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;剑客&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5545,7 +5545,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;An orphan from the great battle, Drew was taken under Yaga’s wing and has been trained to become the powerful melee type warrior he is today.  Similar to Lucas and Shawn, Drew’s straightforwardness and loyalty binds their friendship together.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;近攻力量型戰士. 戰後孤兒, 八神的徒弟. 爽直重義, 與龙介、承影年紀相若, 感情甚篤. &#x27;</span>
+<span class="diff-add">+pushstring &#x27;战士&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5568,7 +5568,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Shawn is yet another orphan from the great battle and also a pupil of Yaga along with his friends Lucas and Drew.  His boldness and decisive nature compliments him as a long-ranged archer. &#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;遠攻型射箭手. 戰後孤兒, 八神的徒弟. 勇敢果斷, 與龙介、禇英年紀相若, 感情甚篤.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;弓箭使&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5584,7 +5584,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Under the tutorship of Yaga, Jenny is a defence minded lancer with a strong will hidden underneath her deceptively mild appearance.  Also an orphan from the great battle, she sees fellow apprentice Leo as her idol.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;防守型鋼槍手. 戰後孤兒, 八神的徒弟. 外柔內剛, 視師兄龙奧為偶像.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鋼槍手&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5600,7 +5600,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;A knife thrower of the tribe of the Dragons, Jason specialises in shooting daggers and boomerangs.  With the death of his family by the clan of the Phoenix to avenge, he hides within the Phoenix realms to seek the perfect opportunity.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;龙族飛刀手. 擅長飛刀及回力鏢攻擊. 因其家人死於鳳族軍隊之手, 故匿藏鳳族境內, 等待報復機會.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;刺客&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5616,7 +5616,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Gordon is a fierce warrior of the Dragon tribe that uses his battle axe to punish weak defences.  As an seasoned fighter, he and the Hero Fighters are in charge of defending the eastern boarders of the Dragon tribe.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;龙族戰斧悍將, 擅長突破攻擊. 身經百戰, 與聖殿武士團負責龙族東部邊防工作.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;野蛮人&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5632,7 +5632,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Taylor is more of a complimentary type magician and is Yaga’s third apprentice.  His calm demeanour and meticulous attention to detail earns him the title of Master Intellect among the Temple of Hero.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;輔助型魔法師. 八神的第三名徒弟. 冷靜沉著, 心思細密, 為聖殿的第一智囊.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;法師&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5648,7 +5648,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;As Yaga’s second apprentice, Legge is a master with the whip.  Though he sees Eason as his blood brother, he’s always a man of few words.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;使鞭好手. 八神的第二名徒弟. 沉默寡言, 視師兄刃遜為他的親哥哥一般.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鞭挞者&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5664,7 +5664,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;Known as the most powerful fighter in the Temple of Hero, he&#x27;s Yaga&#x27;s oldest apprentice.  His bloodline consists of nobles and lords, his dream is to become the worlds most powerful Hero Fighter.  Noticing Leo&#x27;s potential, Eason sees him as a threat when it comes to accomplishing his dream.  To master the Swordsless state of mind and body, he gave up his blade in order to become more powerful, and he now uses his fists.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;聖殿第一高手, 八神的大弟子, 是貴族的後裔. 夢想成為史上最強的聖殿武士. 意識到師弟龙奧的潛能, 視其為假想敵. 為了領略「無劍勝有劍」的奧義, 放棄用劍.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;武僧&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5696,7 +5696,7 @@</span>
+ instanceof
+ bitand
+ pop
+<span class="diff-del">-pushstring &#x27;聖殿的領袖(大長老), 眾聖殿武士的師傳. 經歷過兩次人類與魔族大戰... 保護著英雄之劍的秘密.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;老人&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5712,7 +5712,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;A talented swordsman.  Has a strong sense of leadership, and is Yaga&#x27;s most valued pupil.  Yaga sees him as his heir as the leader of the Temple of Hero.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;天才型劍士, 領悟力極強, 八神最心愛的弟子, 八神視他為大長老(聖殿領袖)的繼任人.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;剑圣&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5736,7 +5736,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;The Phoenix Tribe&#x27;s cudgel wielder and the underling of Titto.  He is conceited, and is constantly fleeing when fighting the Dragon Tribe.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族使棍好手, 滔滔的手下, 自視甚高, 與龙族戰鬥時卻往往經常逃命.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;判官&#x27;</span>
+ newobject 2
+ jump label_
+ subtract_i
+<span class="diff-hunk">@@ -5776,7 +5776,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Commander of the Phoenix Tribe.  Has an obese body, and uses it as the main means of attack.  He is arrogant as well, and is secretly in love with his superior Sinan.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族將領, 體型肥胖, 擅長體術攻擊. 囂張傲慢, 一直暗戀他的上司善男.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;坦克&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5792,7 +5792,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;A witch of the Phoenix Tribe.  Specialises in dark magic.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族巫師, 擅長黑魔法...&#x27;</span>
+<span class="diff-add">+pushstring &#x27;巫师&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5816,7 +5816,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;One of the Phoenix Tribe&#x27;s Big Three warriors.  Specialises in ice attacks.  He is arrogant and only listens to those more powerful than him.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族三巨頭之一, 擅長冰系攻擊. 心高氣傲, 只聽令比他強勁的人.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;冰系元素使&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5840,7 +5840,7 @@</span>
+ hasnext
+ setlocal_0
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族三巨頭之一, 擅長火系攻擊. 性格火爆衝動, 卻很重情義. &#x27;</span>
+<span class="diff-add">+pushstring &#x27;火系元素使&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5856,7 +5856,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;One of the Phoenix Tribe&#x27;s Big Three warriors.  Specialises in electric attacks.  The most muscular and most quick-witted of the three.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族三巨頭之一, 擅長雷系攻擊. 三巨頭中最為健碩, 不過亦是最機智的一個.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;电系元素使&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5872,7 +5872,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;Eason and Legge&#x27;s childhood friend.  Since she failed her entry test to become a Hero Fighter, she never became one of Yaga&#x27;s apprentices.  She served as a private soldier for the Temple.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;刃遜、萊格自童年至今的好友, 同為戰爭孤兒, 由於未能通過聖殿的測試, 沒有成為聖殿武士. 曾經是聖殿的二等士兵.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;女剑客&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5898,7 +5898,7 @@</span>
+ setlocal_1
+ bitxor
+ nextvalue
+<span class="diff-del">-pushstring &#x27;摩爾族人的首領, 為了迎接大魔王的來臨, 率軍攻打龍族, 與刃遜決一死戰.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;魔剑士&#x27;</span>
+ newobject 2
+ jump label_
+ add_i
+<span class="diff-hunk">@@ -5924,7 +5924,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Eason\&#x27;s younger self, He\&#x27;s yet to master the &quot;Swordless State&quot;. (Shares Experience with &quot;Swordless Eason&quot;)&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;年輕時代的刃遜, 未曾領略「無劍勝有劍」的奧義. (與角色「無劍刃遜」共用經驗).&#x27;</span>
+<span class="diff-add">+pushstring &#x27;剑客&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -7278,7 +7278,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Connecting server... adding experience for your using character(s)...&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;正在連接伺服器中... 為你所選用的角色增加經驗值...&#x27;</span>
+<span class="diff-add">+pushstring &#x27;少女祈祷中……&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -7294,7 +7294,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Server Connection error! Auto Retry in a few seconds...&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;連接伺服器失敗! 幾秒後再自動嘗試連接...&#x27;</span>
+<span class="diff-add">+pushstring &#x27;少女祈祷中…… &#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -9194,7 +9194,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Connecting. Please wait...&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;連線中. 請稍等...&#x27;</span>
+<span class="diff-add">+pushstring &#x27;少女祈祷中……&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12716,7 +12716,7 @@</span>
+ negate_i
+ divide
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;背景音樂:&#x27;</span>
+<span class="diff-add">+pushstring &#x27;回响在深渊的挽歌&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12739,7 +12739,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Easy&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;容易&#x27;</span>
+<span class="diff-add">+pushstring &#x27;三色堇&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12755,7 +12755,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Normal&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;普通&#x27;</span>
+<span class="diff-add">+pushstring &#x27;雪割草&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12778,7 +12778,7 @@</span>
+ divide
+ getlocal_3
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;困難&#x27;</span>
+<span class="diff-add">+pushstring &#x27;腊梅花&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12792,9 +12792,9 @@</span>
+ getlex langWords
+ pushstring &#x27;crazy_text&#x27;
+ pushstring &#x27;en&#x27;
+<span class="diff-del">-pushstring &#x27;Crazy&#x27;</span>
+<span class="diff-del">-pushstring &#x27;b5&#x27;</span>
+<span class="diff-del">-pushstring &#x27;究極&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Lunatic&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;雪绒花&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -14844,7 +14844,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Team 1&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;第 1 組&#x27;</span>
+<span class="diff-add">+pushstring &#x27;幻想结界組&#x27;</span>
+ jump label_
+ popscope
+ lessequals
+<span class="diff-hunk">@@ -14876,7 +14876,7 @@</span>
+ newactivation
+ pushstring &#x27;Team 2&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;第 2 組&#x27;</span>
+<span class="diff-add">+pushstring &#x27;梦幻红魔組&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -14892,7 +14892,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Team 3&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;第 3 組&#x27;</span>
+<span class="diff-add">+pushstring &#x27;幽冥住人組&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -14916,7 +14916,7 @@</span>
+ bitand
+ greaterequals
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;第 4 組&#x27;</span>
+<span class="diff-add">+pushstring &#x27;禁忌咏唱組&#x27;</span>
+ newobject 2
+ jump label_
+ bitand</pre></details><details><summary><code>Data::Global.LoadAllData/1</code> <span class='meta'>(+4/-4)</span></summary><p class='meta'>before: anonymous_6964(flash.display::BitmapData) -&gt; void<br>after: anonymous_6964(flash.display::BitmapData) -&gt; void</p><pre><span class="diff-hunk">--- before:Data::Global.LoadAllData/1</span>
+<span class="diff-hunk">+++ after:Data::Global.LoadAllData/1</span>
+<span class="diff-hunk">@@ -2020,12 +2020,12 @@</span>
+ ifne label_
+ findproperty loadingText
+ getlex loadingText
+<span class="diff-del">-pushstring &#x27;資料載入中.. 請稍候..&#x27;</span>
+<span class="diff-add">+pushstring &#x27;少女祈祷中&#x27;</span>
+ getlex loadingDot
+ add
+ pushstring &#x27;\n&#x27;
+ add
+<span class="diff-del">-pushstring &#x27;載入期間遊戲反應會較慢...&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Now Loading...&#x27;</span>
+ add
+ getlex loadingDot
+ add
+<span class="diff-hunk">@@ -2059,12 +2059,12 @@</span>
+ ifne label_
+ findproperty loadingText
+ getlex loadingText
+<span class="diff-del">-pushstring &#x27;圖像載入中.. 請稍候..&#x27;</span>
+<span class="diff-add">+pushstring &#x27;少女祈祷中&#x27;</span>
+ getlex loadingDot
+ add
+ pushstring &#x27;\n&#x27;
+ add
+<span class="diff-del">-pushstring &#x27;載入期間遊戲反應會較慢...&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Now Loading...&#x27;</span>
+ add
+ getlex loadingDot
+ add</pre></details><details><summary><code>Page::GamePlay.Init_StoryMode/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_2950() -&gt; void<br>after: anonymous_2950() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::GamePlay.Init_StoryMode/0</span>
+<span class="diff-hunk">+++ after:Page::GamePlay.Init_StoryMode/0</span>
+<span class="diff-hunk">@@ -108,7 +108,7 @@</span>
+ getlex Data::Global
+ getlex Data::Global
+ getproperty ac_maxLevel
+<span class="diff-del">-pushbyte 2</span>
+<span class="diff-add">+pushbyte 1</span>
+ jump label_
+ bitand
+ subtract_i
+<span class="diff-hunk">@@ -125,7 +125,7 @@</span>
+ bitand
+ bitnot
+ coerce_a
+<span class="diff-del">-getproperty storyChosen_i</span>
+<span class="diff-add">+getproperty storyChosen_max</span>
+ subtract
+ subtract
+ pushfalse</pre></details><details><summary><code>Page::KeySetting.Run/6</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_2639(String, flash.display::BitmapData, int, int, int, int) -&gt; int<br>after: anonymous_2639(String, flash.display::BitmapData, int, int, int, int) -&gt; int</p><pre><span class="diff-hunk">--- before:Page::KeySetting.Run/6</span>
+<span class="diff-hunk">+++ after:Page::KeySetting.Run/6</span>
+<span class="diff-hunk">@@ -485,7 +485,7 @@</span>
+ pushint 16711680
+ pushbyte 25
+ pushbyte 6
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushbyte 7
+ jump label_
+ pop
+<span class="diff-hunk">@@ -627,7 +627,7 @@</span>
+ increment
+ pushstring &#x27;l&#x27;
+ pushstring &#x27;t&#x27;
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushbyte 25
+ pushbyte 6
+ jump label_</pre></details><details><summary><code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 7&gt;/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_6524() -&gt; Object<br>after: anonymous_6524() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::StoryMenu.&lt;init&gt;::&lt;nested fn 7&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::StoryMenu.&lt;init&gt;::&lt;nested fn 7&gt;/0</span>
+<span class="diff-hunk">@@ -12,12 +12,12 @@</span>
+ pushstring &#x27;verticalCenter&#x27;
+ pushshort 145
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 4194304</span>
+<span class="diff-add">+pushint -64</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 1
+ pushstring &#x27;changeColorWhenMouseOver&#x27;
+ pushtrue
+ pushstring &#x27;hoverColor&#x27;
+<span class="diff-del">-pushint 16776960</span>
+<span class="diff-add">+pushint -64</span>
+ newobject 8
+ returnvalue</pre></details><details><summary><code>Page::StoryMenu.&lt;init&gt;::&lt;nested fn 9&gt;/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_6526() -&gt; Object<br>after: anonymous_6526() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::StoryMenu.&lt;init&gt;::&lt;nested fn 9&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::StoryMenu.&lt;init&gt;::&lt;nested fn 9&gt;/0</span>
+<span class="diff-hunk">@@ -20,7 +20,7 @@</span>
+ pushstring &#x27;verticalCenter&#x27;
+ pushshort 145
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 4194304</span>
+<span class="diff-add">+pushint -64</span>
+ pushstring &#x27;outerStroke&#x27;
+ jump label_
+ bitxor
+<span class="diff-hunk">@@ -58,6 +58,6 @@</span>
+ hasnext
+ equals
+ pushstring &#x27;hoverColor&#x27;
+<span class="diff-del">-pushint 16776960</span>
+<span class="diff-add">+pushint -64</span>
+ newobject 8
+ returnvalue</pre></details><details><summary><code>Page::AlertBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2917() -&gt; Object<br>after: anonymous_2917() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::AlertBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</span>
+<span class="diff-hunk">@@ -18,7 +18,7 @@</span>
+ newactivation
+ convert_s
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ jump label_
+ getlocal_0</pre></details><details><summary><code>Page::AlertBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2918() -&gt; void<br>after: anonymous_2918() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::AlertBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">@@ -40,7 +40,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5573() -&gt; void<br>after: anonymous_5573() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 10&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 10&gt;/0</span>
+<span class="diff-hunk">@@ -4,7 +4,7 @@</span>
+ ifne label_
+ returnvoid
+ newobject 536870911
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5574() -&gt; Object<br>after: anonymous_5574() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">@@ -19,7 +19,7 @@</span>
+ pushstring &#x27;hoverColor&#x27;
+ pushint 16777198
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ jump label_
+ nextvalue</pre></details><details><summary><code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5566() -&gt; Object<br>after: anonymous_5566() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">@@ -16,7 +16,7 @@</span>
+ setlocal_2
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;width&#x27;</pre></details><details><summary><code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 4&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5567() -&gt; void<br>after: anonymous_5567() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 4&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 4&gt;/0</span>
+<span class="diff-hunk">@@ -4,7 +4,7 @@</span>
+ ifne label_
+ returnvoid
+ newobject 536870911
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5568() -&gt; Object<br>after: anonymous_5568() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">@@ -12,7 +12,7 @@</span>
+ pushstring &#x27;hoverColor&#x27;
+ pushint 16777198
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 1
+ pushstring &#x27;alpha&#x27;</pre></details><details><summary><code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 7&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5570() -&gt; void<br>after: anonymous_5570() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 7&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 7&gt;/0</span>
+<span class="diff-hunk">@@ -34,7 +34,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::AlertBox2.&lt;init&gt;::&lt;nested fn 8&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5571() -&gt; Object<br>after: anonymous_5571() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 8&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertBox2.&lt;init&gt;::&lt;nested fn 8&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;horizontalCenter&#x27;</pre></details><details><summary><code>Page::AlertNews.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_6241() -&gt; Object<br>after: anonymous_6241() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::AlertNews.&lt;init&gt;::&lt;nested fn 2&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertNews.&lt;init&gt;::&lt;nested fn 2&gt;/0</span>
+<span class="diff-hunk">@@ -16,7 +16,7 @@</span>
+ lshift
+ pop
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ jump label_
+ increment_i
+ dup</pre></details><details><summary><code>Page::AlertNews.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_6244() -&gt; void<br>after: anonymous_6244() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::AlertNews.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::AlertNews.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">@@ -50,7 +50,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3884() -&gt; void<br>after: anonymous_3884() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</span>
+<span class="diff-hunk">@@ -34,7 +34,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3885() -&gt; Object<br>after: anonymous_3885() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;horizontalCenter&#x27;</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3887() -&gt; void<br>after: anonymous_3887() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</span>
+<span class="diff-hunk">@@ -14,7 +14,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ jump label_
+ nextvalue
+ checkfilter</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3888() -&gt; Object<br>after: anonymous_3888() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</span>
+<span class="diff-hunk">@@ -26,7 +26,7 @@</span>
+ nextname
+ getlocal_2
+ lessthan
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ jump label_</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 179&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4051() -&gt; void<br>after: anonymous_4051() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 179&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 179&gt;/0</span>
+<span class="diff-hunk">@@ -14,7 +14,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ jump label_
+ lessthan
+ negate_i</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 180&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4052() -&gt; Object<br>after: anonymous_4052() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 180&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 180&gt;/0</span>
+<span class="diff-hunk">@@ -16,7 +16,7 @@</span>
+ swap
+ add
+ multiply_i
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 188&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4060() -&gt; Object<br>after: anonymous_4060() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 188&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 188&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ jump label_
+ checkfilter</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3890() -&gt; void<br>after: anonymous_3890() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 18&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 18&gt;/0</span>
+<span class="diff-hunk">@@ -14,7 +14,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 19&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3891() -&gt; Object<br>after: anonymous_3891() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 19&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::BattleSettingMenu.&lt;init&gt;::&lt;nested fn 19&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 10&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3573() -&gt; void<br>after: anonymous_3573() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 10&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 10&gt;/0</span>
+<span class="diff-hunk">@@ -26,7 +26,7 @@</span>
+ popscope
+ lshift
+ nextname
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3574() -&gt; Object<br>after: anonymous_3574() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">@@ -13,7 +13,7 @@</span>
+ convert_d
+ decrement_i
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 18&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3581() -&gt; void<br>after: anonymous_3581() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 18&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 18&gt;/0</span>
+<span class="diff-hunk">@@ -14,7 +14,7 @@</span>
+ jump label_
+ setproperty |Page||::textAlign
+ getlocal_0
+<span class="diff-del">-pushint 16746632</span>
+<span class="diff-add">+pushint 128</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 22&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3585() -&gt; void<br>after: anonymous_3585() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 22&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 22&gt;/0</span>
+<span class="diff-hunk">@@ -21,7 +21,7 @@</span>
+ jump label_
+ setproperty |Page||::textAlign
+ getlocal_0
+<span class="diff-del">-pushint 16746632</span>
+<span class="diff-add">+pushint 128</span>
+ jump label_
+ nextvalue
+ negate_i</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 26&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3589() -&gt; void<br>after: anonymous_3589() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 26&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 26&gt;/0</span>
+<span class="diff-hunk">@@ -44,7 +44,7 @@</span>
+ jump label_
+ setproperty |Page||::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 27&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3590() -&gt; Object<br>after: anonymous_3590() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 27&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 27&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;y&#x27;</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 31&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3594() -&gt; Object<br>after: anonymous_3594() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 31&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 31&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;left&#x27;</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3566() -&gt; Object<br>after: anonymous_3566() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">@@ -18,7 +18,7 @@</span>
+ pushstring &#x27;verticalCenter&#x27;
+ pushshort 145
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 4194304</span>
+<span class="diff-add">+pushint -64</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 1
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 48&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3611() -&gt; void<br>after: anonymous_3611() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 48&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 48&gt;/0</span>
+<span class="diff-hunk">@@ -34,7 +34,7 @@</span>
+ jump label_
+ setproperty |Page||::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3568() -&gt; Object<br>after: anonymous_3568() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">@@ -12,7 +12,7 @@</span>
+ pushstring &#x27;verticalCenter&#x27;
+ pushshort 145
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 4194304</span>
+<span class="diff-add">+pushint -64</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 1
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2700() -&gt; void<br>after: anonymous_2700() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">@@ -42,7 +42,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ jump label_
+ convert_s
+ typeof</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2701() -&gt; Object<br>after: anonymous_2701() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 12&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;horizontalCenter&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2702() -&gt; void<br>after: anonymous_2702() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 13&gt;/0</span>
+<span class="diff-hunk">@@ -34,7 +34,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 14&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2703() -&gt; Object<br>after: anonymous_2703() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 14&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 14&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;horizontalCenter&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2704() -&gt; void<br>after: anonymous_2704() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 15&gt;/0</span>
+<span class="diff-hunk">@@ -40,7 +40,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2705() -&gt; Object<br>after: anonymous_2705() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 16&gt;/0</span>
+<span class="diff-hunk">@@ -13,7 +13,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;horizontalCenter&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 4&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2693() -&gt; Object<br>after: anonymous_2693() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 4&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 4&gt;/0</span>
+<span class="diff-hunk">@@ -20,7 +20,7 @@</span>
+ getlocal_1
+ getlocal_3
+ getlocal_0
+<span class="diff-del">-pushint 4194304</span>
+<span class="diff-add">+pushint -64</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 1
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 62&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2751() -&gt; void<br>after: anonymous_2751() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 62&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 62&gt;/0</span>
+<span class="diff-hunk">@@ -21,7 +21,7 @@</span>
+ typeof
+ convert_b
+ not
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 63&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2752() -&gt; Object<br>after: anonymous_2752() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 63&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 63&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ jump label_
+ multiply_i
+ setlocal_1</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 64&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2753() -&gt; void<br>after: anonymous_2753() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 64&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 64&gt;/0</span>
+<span class="diff-hunk">@@ -14,7 +14,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 65&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2754() -&gt; Object<br>after: anonymous_2754() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 65&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 65&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 68&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2757() -&gt; void<br>after: anonymous_2757() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 68&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 68&gt;/0</span>
+<span class="diff-hunk">@@ -14,7 +14,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 69&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2758() -&gt; Object<br>after: anonymous_2758() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 69&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 69&gt;/0</span>
+<span class="diff-hunk">@@ -14,7 +14,7 @@</span>
+ multiply
+ negate_i
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 6&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2695() -&gt; Object<br>after: anonymous_2695() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 6&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 6&gt;/0</span>
+<span class="diff-hunk">@@ -12,7 +12,7 @@</span>
+ pushstring &#x27;verticalCenter&#x27;
+ pushshort 145
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 4194304</span>
+<span class="diff-add">+pushint -64</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 1
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 71&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2760() -&gt; void<br>after: anonymous_2760() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 71&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 71&gt;/0</span>
+<span class="diff-hunk">@@ -20,7 +20,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 72&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2761() -&gt; Object<br>after: anonymous_2761() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 72&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 72&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ jump label_
+ pushfalse</pre></details><details><summary><code>Page::CharMenu.&lt;init&gt;::&lt;nested fn 78&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_2767() -&gt; Object<br>after: anonymous_2767() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharMenu.&lt;init&gt;::&lt;nested fn 78&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharMenu.&lt;init&gt;::&lt;nested fn 78&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;changeColorWhenMouseOver&#x27;</pre></details><details><summary><code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4318() -&gt; Object<br>after: anonymous_4318() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 2&gt;/0</span>
+<span class="diff-hunk">@@ -15,7 +15,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ jump label_
+ pushfalse</pre></details><details><summary><code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4319() -&gt; void<br>after: anonymous_4319() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">@@ -42,7 +42,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 4&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4320() -&gt; Object<br>after: anonymous_4320() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 4&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 4&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ jump label_
+ lessequals
+ pushscope</pre></details><details><summary><code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 5&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4321() -&gt; void<br>after: anonymous_4321() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 5&gt;/0</span>
+<span class="diff-hunk">@@ -41,7 +41,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 6&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_4322() -&gt; Object<br>after: anonymous_4322() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 6&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::ConfirmBox.&lt;init&gt;::&lt;nested fn 6&gt;/0</span>
+<span class="diff-hunk">@@ -16,7 +16,7 @@</span>
+ decrement_i
+ negate
+ urshift
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ jump label_</pre></details><details><summary><code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 11&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3780() -&gt; void<br>after: anonymous_3780() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 11&gt;/0</span>
+<span class="diff-hunk">@@ -34,7 +34,7 @@</span>
+ jump label_
+ setproperty |||Page::fontSize
+ getlocal_0
+<span class="diff-del">-pushint 15446078</span>
+<span class="diff-add">+pushint 15792383</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 12&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3781() -&gt; Object<br>after: anonymous_3781() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 12&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::ConfirmBoxWithSummary.&lt;init&gt;::&lt;nested fn 12&gt;/0</span>
+<span class="diff-hunk">@@ -8,7 +8,7 @@</span>
+ pushstring &#x27;selectable&#x27;
+ pushfalse
+ pushstring &#x27;outerStrokeColor&#x27;
+<span class="diff-del">-pushint 5111808</span>
+<span class="diff-add">+pushint -50</span>
+ pushstring &#x27;outerStroke&#x27;
+ pushbyte 4
+ pushstring &#x27;horizontalCenter&#x27;</pre></details><p class='meta'>… 232 additional changed methods omitted in HTML (see JSON for full set).</p>
+
+<h2>Added constant strings</h2>
+<ul><li><code>Lunatic</code></li><li><code>Now Loading...</code></li><li><code>三色堇</code></li><li><code>冰系元素使</code></li><li><code>判官</code></li><li><code>刺客</code></li><li><code>剑圣</code></li><li><code>剑客</code></li><li><code>回响在深渊的挽歌</code></li><li><code>坦克</code></li><li><code>女剑客</code></li><li><code>少女祈祷中</code></li><li><code>少女祈祷中……</code></li><li><code>少女祈祷中…… </code></li><li><code>巫师</code></li><li><code>幻想结界組</code></li><li><code>幽冥住人組</code></li><li><code>弓箭使</code></li><li><code>战士</code></li><li><code>梦幻红魔組</code></li><li><code>武僧</code></li><li><code>法師</code></li><li><code>火系元素使</code></li><li><code>电系元素使</code></li><li><code>禁忌咏唱組</code></li><li><code>老人</code></li><li><code>腊梅花</code></li><li><code>野蛮人</code></li><li><code>鋼槍手</code></li><li><code>雪割草</code></li><li><code>雪绒花</code></li><li><code>鞭挞者</code></li><li><code>魔剑士</code></li></ul>
+
+<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+
+
+<footer>
+  Tool: <code>swf-abc-diff</code> · DoABC tag 82 / legacy 72 · AVM2 disassembly with resolved multinames.
+  Review critical/high findings manually before trusting a modded binary.
+  <br>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.
+</footer>
+</body>
+</html>

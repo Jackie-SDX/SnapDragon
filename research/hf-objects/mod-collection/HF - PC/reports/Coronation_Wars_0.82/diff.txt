@@ -1,0 +1,1265 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:24:15
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/Coronation Wars 0.82.exe
+  sha256   : ce0d1385b7dade9f767c085d9063679c74cb26a2a110158c61a7f875d63f5ce8
+  signature: CWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 15
+  Methods  + / − / ~ / ? / =: 0 / 0 / 17 / 0 / 15962
+  Strings  + / −        : 266 / 0
+  Tag content changes   : 121
+  Risk findings         : 3
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : changes_detected  (CHANGES DETECTED — REVIEW REQUIRED)
+  summary  : Differences from baseline detected (419 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (121 tag(s))
+  [changed ] DefineSound              (# 14) b#15 → a#15  size 2018 → 2505
+             sha bea4a5690ad687ff… → 19d846f1e9ab12fb…
+  [changed ] DefineSound              (# 14) b#16 → a#16  size 2801 → 3467
+             sha 2f68e58995c2edbf… → 942dbcba56fefb6d…
+  [changed ] DefineSound              (# 14) b#31 → a#31  size 2609 → 109531
+             sha 826fcf132480801a… → 9de9aa9fbaf51b56…
+  [changed ] DefineSound              (# 14) b#32 → a#32  size 2401 → 377707
+             sha 168c5ad00c41ca7d… → b429ca7ffbf75585…
+  [changed ] DefineSound              (# 14) b#33 → a#33  size 2921 → 121519
+             sha 656e96a5bc9c1070… → d9c60f99680a4317…
+  [changed ] DefineSound              (# 14) b#34 → a#34  size 737 → 22577
+             sha 4610a6af149e0323… → 7b671b7b89a28984…
+  [changed ] DefineSound              (# 14) b#37 → a#37  size 7809 → 99207
+             sha dc3a3bb89e8a9e21… → 8f2765d1cd3df336…
+  [changed ] DefineSound              (# 14) b#40 → a#40  size 4682 → 82055
+             sha e7ae3d1979ede306… → 7e45c806873e327e…
+  [changed ] DefineSound              (# 14) b#48 → a#48  size 5466 → 52551
+             sha bd09ac9aef0e5754… → 069b5743bb4424d1…
+  [changed ] DefineSound              (# 14) b#49 → a#49  size 5779 → 21276
+             sha d71af15f9e093302… → 9d7a2737b1478888…
+  [changed ] DefineSound              (# 14) b#50 → a#50  size 6877 → 102408
+             sha b61bb61dee11d69a… → ee1145d9621753b7…
+  [changed ] DefineSound              (# 14) b#53 → a#53  size 7190 → 294919
+             sha b95b5b45387fe8c3… → c8bb0b0abf3bef01…
+  [changed ] DefineSound              (# 14) b#57 → a#57  size 2018 → 280939
+             sha ccfe9dec79d59853… → c8a3b044eed8e1e8…
+  [changed ] DefineSound              (# 14) b#61 → a#61  size 3115 → 516103
+             sha 0c70f4ed61f556ad… → ba84fafe69448a13…
+  [changed ] DefineSound              (# 14) b#68 → a#68  size 3428 → 379647
+             sha b6c048803895d481… → f04db4a4c6b36010…
+  [changed ] DefineSound              (# 14) b#70 → a#70  size 3742 → 25029
+             sha ca07aa86f22d54f9… → 7d50c449c46909c4…
+  [changed ] DefineSound              (# 14) b#75 → a#75  size 2999 → 364551
+             sha 25bf541778ae5194… → 78208085211c8cd6…
+  [changed ] DefineSound              (# 14) b#88 → a#88  size 12619 → 108215
+             sha 1994603ffc436470… → a62042da003dd576…
+  [changed ] DefineSound              (# 14) b#93 → a#93  size 4819 → 77763
+             sha e4c76876cd388e7c… → 33d290be11268215…
+  [changed ] DefineSound              (# 14) b#94 → a#94  size 7029 → 9525
+             sha bd26dc19e20bc1fb… → ad05696a747f4bed…
+  [changed ] DefineSound              (# 14) b#97 → a#97  size 9499 → 300313
+             sha 60443f35c2efd31c… → 39b5cc17f7fbe9b6…
+  [changed ] DefineSound              (# 14) b#123 → a#123  size 301609 → 4563495
+             sha d6f077d4956cdd3f… → 014730d5325b1fca…
+  [changed ] DefineSound              (# 14) b#124 → a#124  size 314921 → 1897752
+             sha 619e3ffe573f2f75… → 95b8d73d853d7d75…
+  [changed ] DefineSound              (# 14) b#125 → a#125  size 354649 → 2747253
+             sha ff3fc6c881475e72… → b52a3402e92eb155…
+  [changed ] DefineSound              (# 14) b#126 → a#126  size 278729 → 630769
+             sha b7dc6825cae9cca9… → 0482e19115f85821…
+  [changed ] DefineSound              (# 14) b#127 → a#127  size 297241 → 2805559
+             sha a26766d0c170d6fa… → 25ee9e2c66df289f…
+  [changed ] DefineSound              (# 14) b#128 → a#128  size 307641 → 1845403
+             sha 9907b8a80529ef93… → 465363cc1d91e7dd…
+  [changed ] DefineSound              (# 14) b#130 → a#130  size 317001 → 4714587
+             sha c31ed42fc2c67feb… → 5fbdd2c37ac5a07c…
+  [changed ] DefineSound              (# 14) b#131 → a#131  size 299529 → 5922489
+             sha 4a53bf2ee582b467… → 55fece1779b0f222…
+  [changed ] DefineSound              (# 14) b#132 → a#132  size 161209 → 1811235
+             sha 43689ea634b96c2f… → d9fcc3e518c10e0d…
+  [changed ] DefineSound              (# 14) b#134 → a#134  size 294953 → 3519906
+             sha 431e15c73befe33c… → 394cec2cdcc0e2dd…
+  [changed ] DefineSound              (# 14) b#135 → a#135  size 367753 → 1819698
+             sha 4a8f62e0fd100ded… → bd345f0878d45925…
+  [changed ] DefineBitsLossless2      (# 36) b#157 → a#157  size 128698 → 133050
+             sha 87815ba2afa428cd… → e751cf491c19c48b…
+  [changed ] DefineBitsLossless2      (# 36) b#160 → a#160  size 112415 → 104409
+             sha a7848aeb1b1c1447… → 004978a7f6278d46…
+  [changed ] DefineBitsLossless2      (# 36) b#167 → a#167  size 37287 → 75119
+             sha 39c1f97cc4a8c4b0… → 96c19028e017e8be…
+  [changed ] DefineBinaryData         (# 87) b#184 → a#184  size 181312 → 54258
+             sha fe51627ba8062567… → a87320d9f7d04d18…
+  [changed ] DefineBitsLossless2      (# 36) b#204 → a#204  size 1514 → 5431
+             sha 145cfee32526e8d7… → 0fb313cd81afc15a…
+  [changed ] DefineBitsLossless2      (# 36) b#207 → a#207  size 1446 → 5420
+             sha 13dd1bc48bacfca1… → d0742d3b6814e6f3…
+  [changed ] DefineBitsLossless2      (# 36) b#208 → a#208  size 1320 → 5386
+             sha dd17e1695a233223… → 01872127fd21bbe7…
+  [changed ] DefineBitsLossless2      (# 36) b#224 → a#224  size 111192 → 99659
+             sha 74dc65ca83452879… → 992894ad85f03cca…
+  [changed ] DefineBinaryData         (# 87) b#233 → a#233  size 23186 → 18856
+             sha b277bffcd5e2aa7d… → 4200c5abfa66a488…
+  [changed ] DefineBitsLossless2      (# 36) b#236 → a#236  size 11270 → 44114
+             sha d8c598852d29e11a… → 821eb1c7de7718fa…
+  [changed ] DefineBinaryData         (# 87) b#240 → a#240  size 65015 → 36537
+             sha 217dd264ddf197ec… → 2ed8aeb9ba30196e…
+  [changed ] DefineBitsLossless2      (# 36) b#246 → a#246  size 25937 → 58132
+             sha f6cbb198ab038ba5… → 29ba593398441527…
+  [changed ] DefineBinaryData         (# 87) b#248 → a#248  size 1355 → 1526
+             sha b4b9293e9c6e756a… → 0a0f1a90588bbf38…
+  [changed ] DefineBitsLossless2      (# 36) b#253 → a#253  size 23505 → 27693
+             sha 1d09d634a7dba798… → 50580984ff01e4d0…
+  [changed ] DefineBitsLossless2      (# 36) b#255 → a#255  size 16566 → 34339
+             sha 4124bdfa244b8483… → 06d64674a3c120ed…
+  [changed ] DefineBitsLossless2      (# 36) b#256 → a#256  size 12902 → 27221
+             sha d360ec68517996ff… → bffb19474253acdc…
+  [changed ] DefineBitsLossless2      (# 36) b#257 → a#257  size 85549 → 122448
+             sha d7ba1d3906a67e5b… → 53134432649e300e…
+  [changed ] DefineBitsLossless2      (# 36) b#260 → a#260  size 30178 → 34023
+             sha 7b3b568a416eb1de… → e3d01cee9cc1414d…
+  [changed ] DefineBitsLossless2      (# 36) b#262 → a#262  size 15272 → 30348
+             sha 73ec15906a2c655c… → 11a6b9b7cfcf9d44…
+  [changed ] DefineBitsLossless2      (# 36) b#263 → a#263  size 18236 → 28240
+             sha 74422904c33a584d… → ef973af28da9e110…
+  [changed ] DefineBitsLossless2      (# 36) b#265 → a#265  size 19588 → 28061
+             sha f0a51867411c3e58… → dbdebf6cdf71bbed…
+  [changed ] DefineBitsLossless2      (# 36) b#266 → a#266  size 17162 → 29246
+             sha 527aa482946538e3… → 54e9a0345dbf51fe…
+  [changed ] DefineBitsLossless2      (# 36) b#267 → a#267  size 49175 → 34181
+             sha ac33aaf3c693d5c0… → 2cbf7729e9dcf9fe…
+  [changed ] DefineBitsLossless2      (# 36) b#268 → a#268  size 15777 → 50512
+             sha 621a3535cd5da055… → 4ebf6b03c8369ce1…
+  [changed ] DefineBitsLossless2      (# 36) b#274 → a#274  size 37231 → 34476
+             sha 658076e5273e6d8a… → bd335033074cf07a…
+  [changed ] DefineBitsLossless2      (# 36) b#277 → a#277  size 26479 → 30232
+             sha a19c7862ea701e65… → ba6bc309799505dc…
+  [changed ] DefineBitsLossless2      (# 36) b#278 → a#278  size 25828 → 32115
+             sha 7d982c1bc43e6d60… → c307664c98558875…
+  [changed ] DefineBitsLossless2      (# 36) b#279 → a#279  size 21254 → 27557
+             sha 467d8d35d34e6dc6… → 94b8906715846c15…
+  … 61 more tag changes (see JSON)
+
+RISK FINDINGS (heuristic — manual review required)
+  [MEDIUM]         modified_logic     4 method(s) with substantial bytecode changes: Data::Global.<cinit>/0 (+284/-284); Game::ObjH.GenNameBitmap/0 (+121/-9); Page::KeySetting.Run/6 (+8/-8); Web_misc::SelectCharPanel.<cinit>/0 (+75/-19)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::Global.<cinit>/0 (+284/-284); Game::ObjH.GenNameBitmap/0 (+121/-9); Page::KeySetting.Run/6 (+8/-8); Web_misc::SelectCharPanel.<cinit>/0 (+75/-19)
+  [MEDIUM]         string_flood       266 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [LOW]            tag_change         120 non-ABC tag payload(s) changed (codes: [14, 36, 87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'
+    abc sha before: c00f0b448ee0fd097bc115528e99d54ed2d902b9fdf4482eae9b2d3a7a8051a7
+    abc sha after : 29507d1653630f5980234b66924e08645935cbe8d9400c74d730cc23feef23d8
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+284/-284 lines)
+    [CHANGED ] Game::ObjH
+      [changed  ] Game::ObjH.<cinit>/0  (+2/-2 lines)
+      [changed  ] Game::ObjH.GenNameBitmap/0  (+121/-9 lines)
+    [CHANGED ] Page::CharMenu
+      [changed  ] Page::CharMenu.<init>::<nested fn 50>/0  (+3/-3 lines)
+    [CHANGED ] Page::GamePlay
+      [changed  ] Page::GamePlay.Init_StoryMode/0  (+1/-1 lines)
+    [CHANGED ] Page::GameSettingMenu
+      [changed  ] Page::GameSettingMenu.<init>::<nested fn 89>/0  (+3/-3 lines)
+      [changed  ] Page::GameSettingMenu.<init>::<nested fn 98>/0  (+3/-3 lines)
+    [CHANGED ] Page::KeySetting
+      [changed  ] Page::KeySetting.Run/6  (+8/-8 lines)
+    [CHANGED ] Page::MainMenu
+      [changed  ] Page::MainMenu.<init>::<nested fn 3>/0  (+1/-1 lines)
+    [CHANGED ] Page::MemberLogin
+      [changed  ] Page::MemberLogin.<init>::<nested fn 3>/0  (+1/-1 lines)
+    [CHANGED ] Page::StoryMenu
+      [changed  ] Page::StoryMenu.RefreshButtons/0  (+2/-2 lines)
+    [CHANGED ] Page::TitleScreen
+      [changed  ] Page::TitleScreen.<init>::<nested fn 114>/0  (+1/-1 lines)
+    [CHANGED ] Web_misc::SelectCharPanel
+      [changed  ] Web_misc::SelectCharPanel.<cinit>/0  (+75/-19 lines)
+    [CHANGED ] Web_misc::TeamGadget
+      [changed  ] Web_misc::TeamGadget.<init>::<nested fn 1>/0  (+1/-1 lines)
+    [CHANGED ] Web_misc::TroopGadget
+      [changed  ] Web_misc::TroopGadget.Draw/0  (+2/-2 lines)
+
+UNIFIED BYTECODE DIFFS (17 changed method(s); showing up to 80 methods)
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_6934() -> *
+  after  sig: anonymous_6934() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -3555,7 +3555,7 @@
+   lessequals
+   pushshort 500
+   pushstring 'mp0'
+  -pushshort 400
+  +pushshort 600
+   jump label_
+   increment_i
+   subtract_i
+  @@ -3636,9 +3636,9 @@
+   pushstring 'i'
+   pushbyte 2
+   pushstring 'hp0'
+  -pushshort 550
+  +pushshort 750
+   pushstring 'mp0'
+  -pushshort 370
+  +pushshort 600
+   pushstring 'str0'
+   jump label_
+   swap
+  @@ -3770,9 +3770,9 @@
+   pushstring 'i'
+   pushbyte 4
+   pushstring 'hp0'
+  -pushshort 420
+  +pushshort 700
+   pushstring 'mp0'
+  -pushshort 450
+  +pushshort 750
+   pushstring 'str0'
+   pushshort 470
+   pushstring 'lv'
+  @@ -3939,7 +3939,7 @@
+   pushstring 'hp0'
+   pushshort 580
+   pushstring 'mp0'
+  -pushshort 500
+  +pushshort 575
+   jump label_
+   bitand
+   hasnext
+  @@ -4093,7 +4093,7 @@
+   pushstring 'hp0'
+   pushshort 580
+   pushstring 'mp0'
+  -pushshort 500
+  +pushshort 400
+   pushstring 'str0'
+   pushshort 580
+   pushstring 'lv'
+  @@ -4404,9 +4404,9 @@
+   pushstring 'i'
+   pushbyte 12
+   pushstring 'hp0'
+  -pushshort 420
+  +pushshort 800
+   pushstring 'mp0'
+  -pushshort 370
+  +pushshort 800
+   pushstring 'str0'
+   pushshort 460
+   jump label_
+  @@ -4496,9 +4496,9 @@
+   convert_u
+   add
+   pushnull
+  -pushshort 580
+  +pushshort 600
+   pushstring 'mp0'
+  -pushshort 380
+  +pushshort 600
+   pushstring 'str0'
+   jump label_
+   lessequals
+  @@ -4710,7 +4710,7 @@
+   pushstring 'hp0'
+   pushshort 560
+   pushstring 'mp0'
+  -pushshort 480
+  +pushshort 600
+   pushstring 'str0'
+   pushshort 550
+   pushstring 'lv'
+  @@ -4828,9 +4828,9 @@
+   pushstring 'i'
+   pushbyte 18
+   pushstring 'hp0'
+  -pushshort 420
+  +pushshort 600
+   pushstring 'mp0'
+  -pushshort 450
+  +pushshort 500
+   pushstring 'str0'
+   jump label_
+   pushwith
+  @@ -4929,9 +4929,9 @@
+   getglobalscope
+   nextvalue
+   pushstring 'mp0'
+  +pushshort 400
+  +pushstring 'str0'
+   pushshort 450
+  -pushstring 'str0'
+  -pushshort 600
+   pushstring 'lv'
+   pushbyte 0
+   pushstring 'hp'
+  @@ -4983,7 +4983,7 @@
+   pushstring 'hp0'
+   pushshort 500
+   pushstring 'mp0'
+  -pushshort 400
+  +pushshort 550
+   pushstring 'str0'
+   pushshort 500
+   pushstring 'lv'
+  @@ -5068,7 +5068,7 @@
+   pushstring 'en'
+   pushstring 'Premium Account '
+   pushstring 'b5'
+  -pushstring '特級帳戶 '
+  +pushstring '领主'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5087,9 +5087,9 @@
+   nextname
+   multiply_i
+   pushstring 'en'
+  -pushstring 'Cavalries Coming!!!'
+  -pushstring 'b5'
+  -pushstring '敵方騎兵靠近中!!!'
+  +pushstring 'Congratulations!!!'
+  +pushstring 'b5'
+  +pushstring 'Congratulations!!!'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5115,7 +5115,7 @@
+   setlocal_2
+   increment
+   strictequals
+  -pushstring '這角色將於未來版本中開放.'
+  +pushstring '這角色因太過強大被封印.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5157,7 +5157,7 @@
+   convert_d
+   dup
+   pushstring 'b5'
+  -pushstring '這角色是「特級角色」, 如要解封'
+  +pushstring '這角色是「至高領主」之一, 如要解封'
+   jump label_
+   lshift
+   increment_i
+  @@ -5190,7 +5190,7 @@
+   convert_i
+   multiply_i
+   bitxor
+  -pushstring ', 必須完成「第二話」故事 或 升級為「特級帳戶」.'
+  +pushstring ', 必須完成「第二話」故事 或 「完成加冕」.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5218,7 +5218,7 @@
+   strictequals
+   newactivation
+   pushstring 'b5'
+  -pushstring ', 必須完成「第三話」故事 或 升級為「特級帳戶」.'
+  +pushstring ', 必須完成「第三話」故事 或 「完成加冕」.'
+   newobject 2
+   jump label_
+   instanceof
+  @@ -5246,7 +5246,7 @@
+   dup
+   popscope
+   pushstring 'b5'
+  -pushstring ', 必須完成「第四話」故事 或 升級為「特級帳戶」.'
+  +pushstring ', 必須完成「第四話」故事 或 「完成加冕」.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5262,7 +5262,7 @@
+   pushstring 'en'
+   pushstring ", you have to finish stage 5 or upgrade to 'Premium Account'."
+   pushstring 'b5'
+  -pushstring ', 必須完成「第五話」故事 或 升級為「特級帳戶」.'
+  +pushstring ', 必須完成「第五話」故事 或 「完成加冕」.'
+   newobject 2
+   jump label_
+   bitxor
+  @@ -5284,7 +5284,7 @@
+   pushstring 'en'
+   pushstring " (together with Titto & Sinan), you have to finish stage 6 or upgrade to 'Premium Account'."
+   pushstring 'b5'
+  -pushstring ' (連同 Titto, Sinan), 必須成「第六話」故事 或 升級為「特級帳戶」.'
+  ... [diff truncated: 1871 lines omitted] ...
+   jump label_
+   subtract
+  @@ -14271,7 +14271,7 @@
+   subtract
+   lessthan
+   negate_i
+  -pushstring ' 還未進入本頁.'
+  +pushstring ' 拒絕加冕.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14299,7 +14299,7 @@
+   divide
+   pushstring ' is taken over by computer AI.'
+   pushstring 'b5'
+  -pushstring ' 由電腦接管控制.'
+  +pushstring ' 將接受SL的調教.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14315,7 +14315,7 @@
+   pushstring 'en'
+   pushstring ' is defeated.'
+   pushstring 'b5'
+  -pushstring ' 被擊倒.'
+  +pushstring ' 再起不能.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14353,7 +14353,7 @@
+   pushstring 'en'
+   pushstring 'New stage coming soon...'
+   pushstring 'b5'
+  -pushstring '新故事快將推出...'
+  +pushstring '尋找未知戰爭中的謎題...'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14710,7 +14710,7 @@
+   pushstring 'en'
+   pushstring 'Chief'
+   pushstring 'b5'
+  -pushstring '主帥'
+  +pushstring '領主'
+   jump label_
+   astypelate
+   multiply
+  @@ -14844,7 +14844,7 @@
+   pushstring 'en'
+   pushstring 'Team 1'
+   pushstring 'b5'
+  -pushstring '第 1 組'
+  +pushstring '聖殿武士'
+   jump label_
+   popscope
+   lessequals
+  @@ -14876,7 +14876,7 @@
+   newactivation
+   pushstring 'Team 2'
+   pushstring 'b5'
+  -pushstring '第 2 組'
+  +pushstring '鳳凰代行者'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14892,7 +14892,7 @@
+   pushstring 'en'
+   pushstring 'Team 3'
+   pushstring 'b5'
+  -pushstring '第 3 組'
+  +pushstring '暗蛛禁隊'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14916,7 +14916,7 @@
+   bitand
+   greaterequals
+   pushstring 'b5'
+  -pushstring '第 4 組'
+  +pushstring '影子'
+   newobject 2
+   jump label_
+   bitand
+  @@ -15191,7 +15191,7 @@
+   pushstring 'en'
+   pushstring ''
+   pushstring 'b5'
+  -pushstring " 的<font color='#FF99FF'>城堡</font>"
+  +pushstring " 的<font color='#FF99FF'>聖殿</font>"
+   newobject 2
+   jump label_
+   convert_o
+  @@ -15219,7 +15219,7 @@
+   popscope
+   negate_i
+   pushstring 'b5'
+  -pushstring ', 奪取 '
+  +pushstring ', 收穫 '
+   jump label_
+   setlocal_0
+   urshift
+  @@ -15263,7 +15263,7 @@
+   pushstring 'en'
+   pushstring "Owned facilities' <font color='#FF99FF'>durability +100%</font>."
+   pushstring 'b5'
+  -pushstring "其下所有設施 <font color='#FF99FF'>耐久度 +100%</font>."
+  +pushstring "其下所有設施 <font color='#FF99FF'>堅挺 +100%</font>."
+   jump label_
+   lessthan
+   popscope
+  @@ -15342,7 +15342,7 @@
+   pushstring 'en'
+   pushstring " men!</font>  <font color='#FFFF00'>Bonus: Life +1, HP/MP 100% recovered!</font>"
+   pushstring 'b5'
+  -pushstring " 人!</font>  <font color='#FFFF00'>獎賞: 復活次數  +1, HP/MP 100% 回復!</font>"
+  +pushstring " 人!</font>  <font color='#00FFFF'>獎賞: 復活次數  +1, HP/MP 100% 回復!</font>"
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15374,7 +15374,7 @@
+   pushstring 'en'
+   pushstring " men!  <font color='#FFFF00'>Team Attack/Defense +10%! (now "
+   pushstring 'b5'
+  -pushstring " 人!  <font color='#FFFF00'>全隊成員的攻/防 +10%! (現在是 "
+  +pushstring " 人!  <font color='#00FFFF'>全隊成員的攻/防 +10%! (現在是 "
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15420,7 +15420,7 @@
+   pushstring 'en'
+   pushstring ' is beaten. revives in 5s.'
+   pushstring 'b5'
+  -pushstring '被擊倒. 5 秒後將復活.'
+  +pushstring '被擊倒. 5 秒後將再次閃亮登場.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15443,7 +15443,7 @@
+   pushstring 'en'
+   pushstring ' is beaten. takes $'
+   pushstring 'b5'
+  -pushstring '被擊倒. 需 $'
+  +pushstring '一蹶不振. 需 $'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15466,7 +15466,7 @@
+   pushstring 'en'
+   pushstring ' or 25s to revive.'
+   pushstring 'b5'
+  -pushstring ' 或 25秒復活.'
+  +pushstring ' 或 自閉25秒.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15489,7 +15489,7 @@
+   greaterequals
+   strictequals
+   pushstring 'b5'
+  -pushstring '復活!'
+  +pushstring '閃亮登場!'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15512,7 +15512,7 @@
+   pushnull
+   pushstring ' is revived without fully healed (not enough $$).'
+   pushstring 'b5'
+  -pushstring '復活! 由於支金不足, HP 未能完全復原.'
+  +pushstring '病愈! 由於您太過貧困, HP 未能完全復原.'
+   newobject 2
+   jump label_
+   dxnslate
+  @@ -15535,7 +15535,7 @@
+   pushstring 'en'
+   pushstring ' hired '
+   pushstring 'b5'
+  -pushstring ' 徵召 '
+  +pushstring ' 邀請 '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15631,7 +15631,7 @@
+   pushstring 'en'
+   pushstring "Soldier's Lv is "
+   pushstring 'b5'
+  -pushstring '士兵等級為 '
+  +pushstring '士兵無冕加成為 '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15655,7 +15655,7 @@
+   pushstring 'en'
+   pushstring " (Average of Heroes')"
+   pushstring 'b5'
+  -pushstring ' (英雄等級的平均值)'
+  +pushstring ' (英雄無冕加成的平均值)'
+   newobject 2
+   pushfalse
+   iffalse label_
+
+  --- Game::ObjH.GenNameBitmap/0 ---
+  before sig: anonymous_10989() -> void
+  after  sig: anonymous_10989() -> void
+  --- before:Game::ObjH.GenNameBitmap/0
+  +++ after:Game::ObjH.GenNameBitmap/0
+  @@ -462,7 +462,7 @@
+   getproperty toHire
+   convert_b
+   iffalse label_
+  -pushint 16777215
+  +pushint 5177211
+   jump label_
+   dxnslate
+   lshift
+  @@ -474,14 +474,14 @@
+   pushbyte 0
+   equals
+   iffalse label_
+  -pushint 5217279
+  +pushint 62205
+   convert_u
+   jump label_
+   getlex team
+   pushbyte 1
+   equals
+   iffalse label_
+  -pushint 16731983
+  +pushint 16731793
+   convert_u
+   jump label_
+   instanceof
+  @@ -501,6 +501,62 @@
+   equals
+   iffalse label_
+   pushint 16765772
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 4
+  +equals
+  +iffalse label_
+  +pushint 16777215
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 5
+  +equals
+  +iffalse label_
+  +pushint 11791157
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 6
+  +equals
+  +iffalse label_
+  +pushint 16742263
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 7
+  +equals
+  +iffalse label_
+  +pushint 5177211
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 8
+  +equals
+  +iffalse label_
+  +pushint 12013311
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 9
+  +equals
+  +iffalse label_
+  +pushint 5217279
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 10
+  +equals
+  +iffalse label_
+  +pushint 16739328
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 11
+  +equals
+  +iffalse label_
+  +pushint 0
+   convert_u
+   jump label_
+   pushint 16777215
+  @@ -572,14 +628,70 @@
+   pushbyte 1
+   equals
+   iffalse label_
+  +pushint 7864350
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 2
+  +equals
+  +iffalse label_
+  +pushint -704253
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 3
+  +equals
+  +iffalse label_
+  +pushint 10114816
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 4
+  +equals
+  +iffalse label_
+  +pushint 9868950
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 5
+  +equals
+  +iffalse label_
+  +pushint 7700736
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 6
+  +equals
+  +iffalse label_
+   pushint 4587520
+   convert_u
+   jump label_
+   getlex team
+  -pushbyte 2
+  -equals
+  -iffalse label_
+  -pushint -704253
+  +pushbyte 7
+  +equals
+  +iffalse label_
+  +pushint 34859
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 8
+  +equals
+  +iffalse label_
+  +pushint 4128903
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 9
+  +equals
+  +iffalse label_
+  +pushint 341365
+  +convert_u
+  +jump label_
+  +getlex team
+  +pushbyte 10
+  +equals
+  +iffalse label_
+  +pushint 9321472
+   convert_u
+   jump label_
+   getglobalscope
+  @@ -589,7 +701,7 @@
+   coerce_s
+   jump label_
+   getlex team
+  -pushbyte 3
+  +pushbyte 11
+   equals
+   jump label_
+   nextname
+  @@ -598,7 +710,7 @@
+   bitxor
+   convert_s
+   iffalse label_
+  -pushint 10114816
+  +pushint 7758740
+   convert_u
+   jump label_
+   pushint 3355443
+
+  --- Web_misc::SelectCharPanel.<cinit>/0 ---
+  before sig: anonymous_10466() -> *
+  after  sig: anonymous_10466() -> *
+  --- before:Web_misc::SelectCharPanel.<cinit>/0
+  +++ after:Web_misc::SelectCharPanel.<cinit>/0
+  @@ -425,26 +425,82 @@
+   pushstring 'name'
+   pushstring 'Team 1'
+   pushstring 'color'
+  +pushint 62205
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 1
+  +pushstring 'name'
+  +pushstring 'Team 2'
+  +pushstring 'color'
+  +pushint 16731793
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 2
+  +pushstring 'name'
+  +pushstring 'Team 3'
+  +pushstring 'color'
+  +pushint 3976463
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 3
+  +pushstring 'name'
+  +pushstring 'Team 4'
+  +pushstring 'color'
+  +pushint 16765772
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 4
+  +pushstring 'name'
+  +pushstring 'test_text'
+  +pushstring 'color'
+  +pushint 16777215
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 5
+  +pushstring 'name'
+  +pushstring 'prison_guard'
+  +pushstring 'color'
+  +pushint 11791157
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 6
+  +pushstring 'name'
+  +pushstring 'lucas2'
+  +pushstring 'color'
+  +pushint 16742263
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 7
+  +pushstring 'name'
+  +pushstring 'kids'
+  +pushstring 'color'
+  +pushint 5177211
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 8
+  +pushstring 'name'
+  +pushstring 'horse_monster'
+  +pushstring 'color'
+  +pushint 12013311
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 9
+  +pushstring 'name'
+  +pushstring 'z_skull'
+  +pushstring 'color'
+   pushint 5217279
+   newobject 3
+   pushstring 'value'
+  -pushbyte 1
+  -pushstring 'name'
+  -pushstring 'Team 2'
+  -pushstring 'color'
+  -pushint 16742263
+  -newobject 3
+  -pushstring 'value'
+  -pushbyte 2
+  -pushstring 'name'
+  -pushstring 'Team 3'
+  -pushstring 'color'
+  -pushint 3976463
+  -newobject 3
+  -pushstring 'value'
+  -pushbyte 3
+  -pushstring 'name'
+  -pushstring 'Team 4'
+  +pushbyte 10
+  +pushstring 'name'
+  +pushstring 'computer'
+  +pushstring 'color'
+  +pushint 16739328
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 11
+  +pushstring 'name'
+  +pushstring 'yaga'
+   pushstring 'color'
+   jump label_
+   negate
+  @@ -453,7 +509,7 @@
+   coerce_a
+   instanceof
+   convert_s
+  -pushint 16765772
+  +pushint 0
+   newobject 3
+   jump label_
+   bitor
+  @@ -462,7 +518,7 @@
+   increment
+   bitxor
+   multiply
+  -newarray 4
+  +newarray 12
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Page::KeySetting.Run/6 ---
+  before sig: anonymous_2639(String, flash.display::BitmapData, int, int, int, int) -> int
+  after  sig: anonymous_2639(String, flash.display::BitmapData, int, int, int, int) -> int
+  --- before:Page::KeySetting.Run/6
+  +++ after:Page::KeySetting.Run/6
+  @@ -943,7 +943,7 @@
+   pushbyte 0
+   equals
+   iffalse label_
+  -pushint 10997247
+  +pushint 16756224
+   convert_u
+   jump label_
+   getscopeobject 1
+  @@ -958,10 +958,10 @@
+   getglobalscope
+   equals
+   iffalse label_
+  -pushint 16751001
+  -convert_u
+  -jump label_
+  -pushint 10344071
+  +pushint 12013311
+  +convert_u
+  +jump label_
+  +pushint 16731793
+   convert_u
+   convert_u
+   setslot 31
+  @@ -992,7 +992,7 @@
+   pushbyte 0
+   equals
+   iffalse label_
+  -pushint 10066431
+  +pushint 62205
+   convert_u
+   jump label_
+   getscopeobject 1
+  @@ -1000,7 +1000,7 @@
+   pushbyte 1
+   equals
+   iffalse label_
+  -pushint 16733525
+  +pushint 16731793
+   jump label_
+   greaterequals
+   getlocal_1
+  @@ -1010,7 +1010,7 @@
+   decrement_i
+   convert_u
+   jump label_
+  -pushint 5618517
+  +pushint 5177211
+   convert_u
+   convert_u
+   setslot 33
+
+  --- Page::CharMenu.<init>::<nested fn 50>/0 ---
+  before sig: anonymous_2739() -> Object
+  after  sig: anonymous_2739() -> Object
+  --- before:Page::CharMenu.<init>::<nested fn 50>/0
+  +++ after:Page::CharMenu.<init>::<nested fn 50>/0
+  @@ -15,7 +15,7 @@
+   pushstring 'minimum'
+   pushbyte 1
+   pushstring 'maximum'
+  -pushbyte 3
+  +pushbyte 25
+   pushstring 'liveDragging'
+   pushfalse
+   pushstring 'value'
+  @@ -30,8 +30,8 @@
+   pushfalse
+   pushstring 'labels'
+   pushbyte 1
+  -pushbyte 2
+  -pushbyte 3
+  +pushbyte 13
+  +pushbyte 25
+   newarray 3
+   pushstring 'tickInterval'
+   jump label_
+
+  --- Page::GameSettingMenu.<init>::<nested fn 89>/0 ---
+  before sig: anonymous_5882() -> Object
+  after  sig: anonymous_5882() -> Object
+  --- before:Page::GameSettingMenu.<init>::<nested fn 89>/0
+  +++ after:Page::GameSettingMenu.<init>::<nested fn 89>/0
+  @@ -8,7 +8,7 @@
+   pushstring 'minimum'
+   pushbyte 0
+   pushstring 'maximum'
+  -pushbyte 30
+  +pushbyte 60
+   pushstring 'liveDragging'
+   pushfalse
+   pushstring 'value'
+  @@ -29,9 +29,9 @@
+   pushfalse
+   pushstring 'labels'
+   pushbyte 0
+  -pushbyte 10
+   pushbyte 20
+  -pushbyte 30
+  +pushbyte 40
+  +pushbyte 60
+   newarray 4
+   jump label_
+   convert_b
+
+  --- Page::GameSettingMenu.<init>::<nested fn 98>/0 ---
+  before sig: anonymous_5891() -> Object
+  after  sig: anonymous_5891() -> Object
+  --- before:Page::GameSettingMenu.<init>::<nested fn 98>/0
+  +++ after:Page::GameSettingMenu.<init>::<nested fn 98>/0
+  @@ -16,7 +16,7 @@
+   setlocal_2
+   pushbyte 0
+   pushstring 'maximum'
+  -pushbyte 10
+  +pushbyte 50
+   pushstring 'liveDragging'
+   pushfalse
+   pushstring 'value'
+  @@ -39,8 +39,8 @@
+   hasnext
+   subtract_i
+   pushwith
+  -pushbyte 5
+  -pushbyte 10
+  +pushbyte 25
+  +pushbyte 50
+   newarray 3
+   pushstring 'tickInterval'
+   pushbyte 1
+
+  --- Game::ObjH.<cinit>/0 ---
+  before sig: anonymous_10979() -> *
+  after  sig: anonymous_10979() -> *
+  --- before:Game::ObjH.<cinit>/0
+  +++ after:Game::ObjH.<cinit>/0
+  @@ -123,10 +123,10 @@
+   jump label_
+   setproperty barsH
+   findproperty stDashDeducted
+  -pushshort 150
+  +pushshort 120
+   initproperty stDashDeducted
+   findproperty stJumpDeducted
+  -pushbyte 100
+  +pushbyte 90
+   jump label_
+   multiply
+   lessequals
+
+  --- Page::StoryMenu.RefreshButtons/0 ---
+  before sig: anonymous_6717() -> void
+  after  sig: anonymous_6717() -> void
+  --- before:Page::StoryMenu.RefreshButtons/0
+  +++ after:Page::StoryMenu.RefreshButtons/0
+  @@ -621,7 +621,7 @@
+   getlocal_0
+   getlex Data::Global
+   getproperty ac_maxLevel
+  -pushbyte 1
+  +pushbyte 2
+   add
+   getlex Data::Global
+   jump label_
+  @@ -638,7 +638,7 @@
+   pushfalse
+   not
+   getlex Data::Global
+  -getproperty storyChosen_i
+  +getproperty storyChosen_max
+   subtract
+   subtract
+   initproperty storylevel
+
+  --- Web_misc::TroopGadget.Draw/0 ---
+  before sig: anonymous_3499() -> void
+  after  sig: anonymous_3499() -> void
+  --- before:Web_misc::TroopGadget.Draw/0
+  +++ after:Web_misc::TroopGadget.Draw/0
+  @@ -1616,7 +1616,7 @@
+   pushbyte 0
+   equals
+   iffalse label_
+  -pushint 5217279
+  +pushint 62205
+   convert_u
+   jump label_
+   getlocal_0
+  @@ -1631,7 +1631,7 @@
+   pushbyte 1
+   equals
+   iffalse label_
+  -pushint 16731983
+  +pushint 16731793
+   convert_u
+   jump label_
+   getlocal_0
+
+  --- Page::GamePlay.Init_StoryMode/0 ---
+  before sig: anonymous_2950() -> void
+  after  sig: anonymous_2950() -> void
+  --- before:Page::GamePlay.Init_StoryMode/0
+  +++ after:Page::GamePlay.Init_StoryMode/0
+  @@ -125,7 +125,7 @@
+   bitand
+   bitnot
+   coerce_a
+  -getproperty storyChosen_i
+  +getproperty storyChosen_max
+   subtract
+   subtract
+   pushfalse
+
+  --- Page::MainMenu.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_3176() -> Object
+  after  sig: anonymous_3176() -> Object
+  --- before:Page::MainMenu.<init>::<nested fn 3>/0
+  +++ after:Page::MainMenu.<init>::<nested fn 3>/0
+  @@ -11,7 +11,7 @@
+   lessthan
+   not
+   add_i
+  -pushstring 'ver 0.7'
+  +pushstring '  '
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::MemberLogin.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_5377() -> Object
+  after  sig: anonymous_5377() -> Object
+  --- before:Page::MemberLogin.<init>::<nested fn 3>/0
+  +++ after:Page::MemberLogin.<init>::<nested fn 3>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring ' '
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::TitleScreen.<init>::<nested fn 114>/0 ---
+  before sig: anonymous_7304() -> Object
+  after  sig: anonymous_7304() -> Object
+  --- before:Page::TitleScreen.<init>::<nested fn 114>/0
+  +++ after:Page::TitleScreen.<init>::<nested fn 114>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring ' '
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Web_misc::TeamGadget.<init>::<nested fn 1>/0 ---
+  before sig: anonymous_2594() -> void
+  after  sig: anonymous_2594() -> void
+  --- before:Web_misc::TeamGadget.<init>::<nested fn 1>/0
+  +++ after:Web_misc::TeamGadget.<init>::<nested fn 1>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushint 5217279
+  +pushint 62205
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- <orphan>.#573/0 ---
+  before sig: anonymous_573() -> *
+  after  sig: anonymous_573() -> *
+
+  --- <orphan>.#15404/0 ---
+  before sig: anonymous_15404() -> *
+  after  sig: anonymous_15404() -> *
+
+ADDED CONSTANT STRINGS (showing 40 of 266)
+  + '  '
+  + ' ! '
+  + ' (英雄無冕加成的平均值)'
+  + ' (解謎中)'
+  + ' (連同 Giggs, Sinan), 必須完成「第六話」故事 或 「完成加冕」.'
+  + ' (連同 Giggs, Titto), 必須完成「第六話」故事 或 「完成加冕」.'
+  + ' (連同 Legge), 必須於「困難」完成「第七話」故事 或 「完成加冕」.'
+  + ' (連同 Titto, Sinan), 必須成「第六話」故事 或 「完成加冕」.'
+  + ' (連同 Vivian), 必須於「困難」完成「第七話」故事 或 「完成加冕」.'
+  + ' (連同其他「至高領主」), 必須「完成加冕」.'
+  + " 人!  <font color='#00FFFF'>全隊成員的攻/防 +10%! (現在是 "
+  + " 人!</font>  <font color='#00FFFF'>獎賞: 復活次數  +1, HP/MP 100% 回復!</font>"
+  + ' 停止了時間.'
+  + ' 再起不能.'
+  + ' 加冕!'
+  + ' 將接受SL的調教.'
+  + ' 恭喜您! 新的戰士已步入加冕之戰!'
+  + ' 或 自閉25秒.'
+  + ' 打斷了加冕儀式.'
+  + ' 拒絕加冕.'
+  + ' 獲得成長性 '
+  + " 的<font color='#FF99FF'>聖殿</font>"
+  + ' 的「征服指數」是 '
+  + ' 的「征服指數」被提升到 '
+  + ' 邀請 '
+  + '(。•ω<。)/♡: '
+  + '(。•ω<。)/♥: '
+  + '(一人加冕)'
+  + '(只可與同版本CW聯機)'
+  + '(成長性被扣除... 因為未注冊玩家的角色不被容許到無冕加成 3)'
+  + '(無冕加成 '
+  + '+ Puppet'
+  + ', 必須完成「第三話」故事 或 「完成加冕」.'
+  + ', 必須完成「第二話」故事 或 「完成加冕」.'
+  + ', 必須完成「第五話」故事 或 「完成加冕」.'
+  + ', 必須完成「第四話」故事 或 「完成加冕」.'
+  + ', 收穫 '
+  + '1. 你想跟別人對戰, 但他的「征服指數」比你長很多. 為了公平, 你可把你的「征服指數」提高到跟對方一樣.\n'
+  + '12點方向'
+  + '2. 如果你發覺連線遊戲很遲緩(可能是因為你的電腦不夠快, 或者你展開了超大型混戰, 又或者你的電腦在一個非常不穩定的網絡中), 提高「征服指數」或能令遊戲較暢順.'
+  ... 226 more
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

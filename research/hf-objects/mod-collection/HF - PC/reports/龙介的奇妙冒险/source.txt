@@ -1,0 +1,3 @@
+file: 龙介的奇妙冒险.exe
+bytes: 57149130
+sha256: d672b2e1ad0e180ee9c05b8eeb4641307d8d17a6eff2e68ef27c70853ce73db0

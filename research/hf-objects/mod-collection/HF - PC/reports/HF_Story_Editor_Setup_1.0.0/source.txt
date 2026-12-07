@@ -1,0 +1,3 @@
+file: HF Story Editor Setup 1.0.0.exe
+bytes: 70634045
+sha256: 625bec6d270ff1ae209f7f0bdb02f46edc30d16b1c1ae4468b41110d38006bdc

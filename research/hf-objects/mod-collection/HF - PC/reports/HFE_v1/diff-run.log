@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v1.exe/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v1.exe/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v1.exe/diff.json
+verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 11 high/critical heuristic finding(s) requiring manual review: 1 DoABC tag(s) added/removed at container level; 2 class(es) added: <orphan>, Data::Global_drew2Spt;

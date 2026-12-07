@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWF DoABC Diff Report</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 2rem; line-height: 1.5;
+  background: #0f1419; color: #e7ecf1;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #2a3440; padding-bottom: .35rem; }
+.meta { color: #9aa7b5; font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+  background: #171e26; border: 1px solid #2a3440; border-radius: 10px; padding: 1rem;
+}
+.card h3 { margin: 0 0 .5rem; font-size: .95rem; color: #9aa7b5; text-transform: uppercase; letter-spacing: .04em; }
+.card .value { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; word-break: break-all; color: #8b9bb0; }
+.badge {
+  display: inline-block; padding: .1rem .45rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.sev-critical { background: #7f1d1d; color: #fecaca; }
+.sev-high { background: #9a3412; color: #ffedd5; }
+.sev-medium { background: #854d0e; color: #fef9c3; }
+.sev-low { background: #1e3a5f; color: #bfdbfe; }
+.sev-info { background: #1f2937; color: #d1d5db; }
+.st-added { color: #4ade80; }
+.st-removed { color: #f87171; }
+.st-changed { color: #fbbf24; }
+.st-ambiguous { color: #c084fc; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid #2a3440; vertical-align: top; }
+th { color: #9aa7b5; font-weight: 600; }
+pre {
+  background: #0b0f14; border: 1px solid #2a3440; border-radius: 8px;
+  padding: .75rem; overflow-x: auto; font-size: .8rem; line-height: 1.45;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.diff-add { color: #4ade80; }
+.diff-del { color: #f87171; }
+.diff-hunk { color: #60a5fa; }
+details { margin: .75rem 0; }
+details summary { cursor: pointer; font-weight: 600; }
+footer { margin-top: 3rem; color: #6b7785; font-size: .85rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 640px) { body { padding: 1rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SWF / ActionScript Bytecode Diff</h1>
+  <p class="meta">Generated 2026-12-07 21:31:25 UTC ·
+  heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
+</header>
+
+<section class="card" style="margin-top:1rem;border-left:4px solid #fbbf24">
+  <h3>Analysis verdict — CHANGES DETECTED — REVIEW REQUIRED</h3>
+  <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>changes_detected</code></p>
+  <p>Differences from baseline detected (224 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a &#x27;verified safe&#x27; result.</p>
+  <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Baseline (before)</h3>
+    <div class="value">v10 FWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf</div>
+    <div class="hash">25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Candidate (after)</h3>
+    <div class="value">v10 CWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/恶搞56魔改23.exe</div>
+    <div class="hash">a882c3085c5dd3e855b167ba0fbdd8da8018d41e68371aa09c47656c3e52570d</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Change summary</h3>
+    <div class="value">5</div>
+    <div class="meta">
+      methods +0 / −0 / ~5<br>
+      methods ambiguous (unresolved): 0<br>
+      methods unchanged: 15974<br>
+      classes +0 / −0 / ~5<br>
+      strings +53 / −0<br>
+      tag content changes: 161
+    </div>
+  </div>
+</section>
+
+<h2>Risk findings</h2>
+<table>
+<thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
+<tbody><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>1 method(s) with substantial bytecode changes: Data::Global.&lt;cinit&gt;/0 (+66/-66)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Data::Global.&lt;cinit&gt;/0 (+66/-66)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>53 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>160 non-ABC tag payload(s) changed (codes: [14, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+</table>
+
+<h2>SWF tag census delta</h2>
+<table>
+<thead><tr><th>Tag</th><th>Code</th><th>Before</th><th>After</th><th>Δ</th></tr></thead>
+<tbody><tr><td colspan='5' class='meta'>No tag count changes.</td></tr></tbody>
+</table>
+
+<h2>SWF tag content changes</h2>
+<table>
+<thead><tr><th>Kind</th><th>Tag</th><th>Code</th><th>Idx before</th><th>Idx after</th><th>Size before</th><th>Size after</th></tr></thead>
+<tbody><tr><td>changed</td><td>DefineSound</td><td>14</td><td>11</td><td>11</td><td>3272</td><td>18887</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>12</td><td>12</td><td>3742</td><td>23209</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>13</td><td>13</td><td>2645</td><td>12102</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>14</td><td>14</td><td>2645</td><td>132329</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>15</td><td>15</td><td>2018</td><td>33771</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>16</td><td>16</td><td>2801</td><td>10458</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>17</td><td>17</td><td>1234</td><td>6295</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>18</td><td>18</td><td>1234</td><td>47111</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>19</td><td>19</td><td>2645</td><td>4205</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>20</td><td>20</td><td>6093</td><td>20841</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>22</td><td>22</td><td>4160</td><td>114655</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>23</td><td>23</td><td>5623</td><td>63231</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>24</td><td>24</td><td>2488</td><td>31193</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>25</td><td>25</td><td>2018</td><td>39985</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>26</td><td>26</td><td>2018</td><td>40455</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>27</td><td>27</td><td>4526</td><td>12547</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>28</td><td>28</td><td>3428</td><td>30101</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>29</td><td>29</td><td>11449</td><td>45313</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>30</td><td>30</td><td>9369</td><td>167303</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>31</td><td>31</td><td>2609</td><td>33026</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>32</td><td>32</td><td>2401</td><td>28365</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>33</td><td>33</td><td>2921</td><td>23413</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>34</td><td>34</td><td>737</td><td>22577</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>35</td><td>35</td><td>6249</td><td>82163</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>36</td><td>36</td><td>2089</td><td>33799</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>37</td><td>37</td><td>7809</td><td>99207</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>39</td><td>39</td><td>4369</td><td>99403</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>40</td><td>40</td><td>4682</td><td>28429</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>41</td><td>41</td><td>4996</td><td>126283</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>42</td><td>42</td><td>20356</td><td>1580159</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>43</td><td>43</td><td>2958</td><td>32011</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>44</td><td>44</td><td>9332</td><td>39551</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>45</td><td>45</td><td>8496</td><td>26449</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>46</td><td>46</td><td>6563</td><td>125655</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>47</td><td>47</td><td>2958</td><td>38109</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>48</td><td>48</td><td>5466</td><td>285613</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>49</td><td>49</td><td>5779</td><td>66609</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>50</td><td>50</td><td>6877</td><td>102408</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>51</td><td>51</td><td>2958</td><td>12547</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>53</td><td>53</td><td>7190</td><td>219861</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>54</td><td>54</td><td>2018</td><td>13839</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>55</td><td>55</td><td>1704</td><td>14581</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>56</td><td>56</td><td>4996</td><td>23519</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>58</td><td>58</td><td>1704</td><td>132103</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>59</td><td>59</td><td>5936</td><td>60423</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>60</td><td>60</td><td>2047</td><td>137267</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>66</td><td>66</td><td>2018</td><td>22474</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>67</td><td>67</td><td>5779</td><td>38667</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>69</td><td>69</td><td>5988</td><td>123487</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>71</td><td>71</td><td>2479</td><td>18294</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>72</td><td>72</td><td>3779</td><td>6068</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>74</td><td>74</td><td>3129</td><td>502563</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>75</td><td>75</td><td>2999</td><td>9935</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>76</td><td>76</td><td>12359</td><td>20025</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>77</td><td>77</td><td>3857</td><td>323591</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>78</td><td>78</td><td>4949</td><td>37102</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>79</td><td>79</td><td>3259</td><td>6486</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>80</td><td>80</td><td>6457</td><td>120575</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>81</td><td>81</td><td>3259</td><td>25029</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>82</td><td>82</td><td>11657</td><td>21779</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>83</td><td>83</td><td>9889</td><td>134127</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>84</td><td>84</td><td>2479</td><td>27441</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>85</td><td>85</td><td>3779</td><td>12161</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>86</td><td>86</td><td>5079</td><td>28365</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>87</td><td>87</td><td>2999</td><td>163947</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>89</td><td>89</td><td>8199</td><td>68841</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>90</td><td>90</td><td>2479</td><td>206631</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>91</td><td>91</td><td>4819</td><td>63955</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>92</td><td>92</td><td>5729</td><td>74607</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>93</td><td>93</td><td>4819</td><td>12102</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>94</td><td>94</td><td>7029</td><td>28429</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>95</td><td>95</td><td>6379</td><td>133255</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>96</td><td>96</td><td>8459</td><td>56850</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>97</td><td>97</td><td>9499</td><td>534023</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>123</td><td>123</td><td>301609</td><td>8376955</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>124</td><td>124</td><td>314921</td><td>5219064</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>125</td><td>125</td><td>354649</td><td>5141323</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>126</td><td>126</td><td>278729</td><td>4511877</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>127</td><td>127</td><td>297241</td><td>2409542</td></tr><tr><td>changed</td><td>DefineSound</td><td>14</td><td>128</td><td>128</td><td>307641</td><td>3863622</td></tr><tr><td colspan='7' class='meta'>… 81 more (see JSON)</td></tr></tbody>
+</table>
+
+<h2>Class / method changes</h2>
+<table>
+<thead><tr><th>Status</th><th>Class</th><th>Methods</th></tr></thead>
+<tbody><tr><td><span class='st-changed'>changed</span></td><td><code>&lt;orphan&gt;</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>&lt;orphan&gt;.#573/0</code> <span class='meta'>(+0/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>&lt;orphan&gt;</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>&lt;orphan&gt;.#15404/0</code> <span class='meta'>(+0/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Data::Global</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+66/-66)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::GamePlay</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::GamePlay.Init_StoryMode/0</code> <span class='meta'>(+2/-2)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::StoryMenu</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::StoryMenu.RefreshButtons/0</code> <span class='meta'>(+2/-2)</span></li></ul></td></tr></tbody>
+</table>
+
+<h2>Unified bytecode diffs</h2>
+<p class="meta">Showing up to 60 changed methods, largest first. Operands are resolved against each side's constant pool.</p>
+<details><summary><code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+66/-66)</span></summary><p class='meta'>before: anonymous_6934() -&gt; *<br>after: anonymous_6934() -&gt; *</p><pre><span class="diff-hunk">--- before:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">+++ after:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">@@ -17,7 +17,7 @@</span>
+ pushstring &#x27;drew&#x27;
+ pushstring &#x27;shawn&#x27;
+ pushstring &#x27;jenny&#x27;
+<span class="diff-del">-pushstring &#x27;jason&#x27;</span>
+<span class="diff-add">+pushstring &#x27;iczzy&#x27;</span>
+ pushstring &#x27;gordon&#x27;
+ jump label_
+ pushnull
+<span class="diff-hunk">@@ -26,19 +26,19 @@</span>
+ lshift
+ pop
+ add
+<span class="diff-del">-pushstring &#x27;taylor&#x27;</span>
+<span class="diff-add">+pushstring &#x27;heater&#x27;</span>
+ pushstring &#x27;legge&#x27;
+<span class="diff-del">-pushstring &#x27;eason&#x27;</span>
+<span class="diff-add">+pushstring &#x27;eason0&#x27;</span>
+ pushstring &#x27;vivian&#x27;
+ pushstring &#x27;yaga&#x27;
+ pushstring &#x27;leo&#x27;
+<span class="diff-add">+pushstring &#x27;sinan&#x27;</span>
+<span class="diff-add">+pushstring &#x27;titto&#x27;</span>
+ pushstring &#x27;giggs&#x27;
+<span class="diff-del">-pushstring &#x27;titto&#x27;</span>
+<span class="diff-del">-pushstring &#x27;sinan&#x27;</span>
+<span class="diff-del">-pushstring &#x27;iczzy&#x27;</span>
+<span class="diff-del">-pushstring &#x27;heater&#x27;</span>
+<span class="diff-add">+pushstring &#x27;jason&#x27;</span>
+<span class="diff-add">+pushstring &#x27;taylor&#x27;</span>
+ pushstring &#x27;raye&#x27;
+<span class="diff-del">-pushstring &#x27;eason0&#x27;</span>
+<span class="diff-add">+pushstring &#x27;eason&#x27;</span>
+ pushstring &#x27;livermore&#x27;
+ jump label_
+ decrement_i
+<span class="diff-hunk">@@ -5529,7 +5529,7 @@</span>
+ negate
+ negate_i
+ divide
+<span class="diff-del">-pushstring &#x27;萬能型劍士. 是人類與魔族大戰中幸存下來的孤兒, 亦是八神最年輕的徒弟. 其絕招昇龙斬乃他的哥哥龙奧所傳授.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;生長於魔族境內的龍介騎兵,在善男的培育下亦可在鳳族生長.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5545,7 +5545,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;An orphan from the great battle, Drew was taken under Yaga’s wing and has been trained to become the powerful melee type warrior he is today.  Similar to Lucas and Shawn, Drew’s straightforwardness and loyalty binds their friendship together.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;近攻力量型戰士. 戰後孤兒, 八神的徒弟. 爽直重義, 與龙介、承影年紀相若, 感情甚篤. &#x27;</span>
+<span class="diff-add">+pushstring &#x27;近攻力量型戰士. 戰後孤兒, 戈登的徒弟. 爽直重義,喜愛抖音.是個直爽老鐵, 參與了承影之劍奪回活動。 &#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5568,7 +5568,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Shawn is yet another orphan from the great battle and also a pupil of Yaga along with his friends Lucas and Drew.  His boldness and decisive nature compliments him as a long-ranged archer. &#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;遠攻型射箭手. 戰後孤兒, 八神的徒弟. 勇敢果斷, 與龙介、禇英年紀相若, 感情甚篤.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;遠攻型射箭手. 戰後孤兒, 八神的師父. 勇敢果斷, 與龙軒、追風年紀相若, 感情甚篤.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5584,7 +5584,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Under the tutorship of Yaga, Jenny is a defence minded lancer with a strong will hidden underneath her deceptively mild appearance.  Also an orphan from the great battle, she sees fellow apprentice Leo as her idol.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;防守型鋼槍手. 戰後孤兒, 八神的徒弟. 外柔內剛, 視師兄龙奧為偶像.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鳳族巫師、似乎在做什麼研究.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5600,7 +5600,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;A knife thrower of the tribe of the Dragons, Jason specialises in shooting daggers and boomerangs.  With the death of his family by the clan of the Phoenix to avenge, he hides within the Phoenix realms to seek the perfect opportunity.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;龙族飛刀手. 擅長飛刀及回力鏢攻擊. 因其家人死於鳳族軍隊之手, 故匿藏鳳族境內, 等待報復機會.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鳳族三頭獸之一. 擅長飛刀及回力鏢攻擊. 后因為肌肉僵硬而改用冰系攻擊,相貌也產生大變.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5632,7 +5632,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Taylor is more of a complimentary type magician and is Yaga’s third apprentice.  His calm demeanour and meticulous attention to detail earns him the title of Master Intellect among the Temple of Hero.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;輔助型魔法師. 八神的第三名徒弟. 冷靜沉著, 心思細密, 為聖殿的第一智囊.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鳳族三頭獸之一.擅長騎術，是一名冷靜沉著, 心思細密的女性.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5648,7 +5648,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;As Yaga’s second apprentice, Legge is a master with the whip.  Though he sees Eason as his blood brother, he’s always a man of few words.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;使鞭好手. 八神的第二名徒弟. 沉默寡言, 視師兄刃遜為他的親哥哥一般.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;使鞭好手.其能力的完全體在結成一戰中得到體現&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5664,7 +5664,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;Known as the most powerful fighter in the Temple of Hero, he&#x27;s Yaga&#x27;s oldest apprentice.  His bloodline consists of nobles and lords, his dream is to become the worlds most powerful Hero Fighter.  Noticing Leo&#x27;s potential, Eason sees him as a threat when it comes to accomplishing his dream.  To master the Swordsless state of mind and body, he gave up his blade in order to become more powerful, and he now uses his fists.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;聖殿第一高手, 八神的大弟子, 是貴族的後裔. 夢想成為史上最強的聖殿武士. 意識到師弟龙奧的潛能, 視其為假想敵. 為了領略「無劍勝有劍」的奧義, 放棄用劍.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;夢想成為史上最強的聖殿武士, 放棄&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5696,7 +5696,7 @@</span>
+ instanceof
+ bitand
+ pop
+<span class="diff-del">-pushstring &#x27;聖殿的領袖(大長老), 眾聖殿武士的師傳. 經歷過兩次人類與魔族大戰... 保護著英雄之劍的秘密.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;聖殿的領袖(大長老), 眾聖殿武士的師傳. 經歷過兩次人類與龍介的大戰...&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5712,7 +5712,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;A talented swordsman.  Has a strong sense of leadership, and is Yaga&#x27;s most valued pupil.  Yaga sees him as his heir as the leader of the Temple of Hero.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;天才型劍士, 領悟力極強, 八神最心愛的弟子, 八神視他為大長老(聖殿領袖)的繼任人.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;惡搞版故事的主角,雖然這麼說,但他對主線的推動一點作用都沒有.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5736,7 +5736,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;The Phoenix Tribe&#x27;s cudgel wielder and the underling of Titto.  He is conceited, and is constantly fleeing when fighting the Dragon Tribe.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族使棍好手, 滔滔的手下, 自視甚高, 與龙族戰鬥時卻往往經常逃命.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鳳族使棍巫師.&#x27;</span>
+ newobject 2
+ jump label_
+ subtract_i
+<span class="diff-hunk">@@ -5776,7 +5776,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Commander of the Phoenix Tribe.  Has an obese body, and uses it as the main means of attack.  He is arrogant as well, and is secretly in love with his superior Sinan.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族將領, 體型肥胖, 擅長體術攻擊. 囂張傲慢, 一直暗戀他的上司善男.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鳳族將領, 體型肥胖, 擅長體術攻擊. 囂張傲慢,.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5792,7 +5792,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;A witch of the Phoenix Tribe.  Specialises in dark magic.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族巫師, 擅長黑魔法...&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鳳族巫師, 擅長黑魔法...一直暗戀他的上司傑斯&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5816,7 +5816,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;One of the Phoenix Tribe&#x27;s Big Three warriors.  Specialises in ice attacks.  He is arrogant and only listens to those more powerful than him.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族三巨頭之一, 擅長冰系攻擊. 心高氣傲, 只聽令比他強勁的人.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;一種稀有資源.龍鳳之間的戰爭有一大原因正是因為對冰森的搶奪引起的&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5840,7 +5840,7 @@</span>
+ hasnext
+ setlocal_0
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族三巨頭之一, 擅長火系攻擊. 性格火爆衝動, 卻很重情義. &#x27;</span>
+<span class="diff-add">+pushstring &#x27;沒什麼，就是個火系小兵而已. &#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5856,7 +5856,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;One of the Phoenix Tribe&#x27;s Big Three warriors.  Specialises in electric attacks.  The most muscular and most quick-witted of the three.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;鳳族三巨頭之一, 擅長雷系攻擊. 三巨頭中最為健碩, 不過亦是最機智的一個.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鳳族三頭獸之首, 擅長不分敵我的狂暴雷系攻擊. 三頭獸中最為牛逼, 不過亦是最喜愛摔角的一個.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5872,7 +5872,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &quot;Eason and Legge&#x27;s childhood friend.  Since she failed her entry test to become a Hero Fighter, she never became one of Yaga&#x27;s apprentices.  She served as a private soldier for the Temple.&quot;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;刃遜、萊格自童年至今的好友, 同為戰爭孤兒, 由於未能通過聖殿的測試, 沒有成為聖殿武士. 曾經是聖殿的二等士兵.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;半路加入潛伏小隊的神秘女子,并成功幫助眾人完成任務.對刃遜一見鐘情.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -5898,7 +5898,7 @@</span>
+ setlocal_1
+ bitxor
+ nextvalue
+<span class="diff-del">-pushstring &#x27;摩爾族人的首領, 為了迎接大魔王的來臨, 率軍攻打龍族, 與刃遜決一死戰.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;摩爾族人的首領, 不知為了什麼總之是幫助了龍族.是潛伏小隊的首腦人物.&#x27;</span>
+ newobject 2
+ jump label_
+ add_i
+... [diff truncated: 160 lines omitted] ...
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -9851,7 +9851,7 @@</span>
+ multiply
+ convert_u
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;連線同步發生故障! 中斷連線.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;你太卡啦! 中斷連線.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -10574,7 +10574,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Chat Area:&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;聊天區:&#x27;</span>
+<span class="diff-add">+pushstring &#x27;談天吹逼區:&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -10640,7 +10640,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Join the room!&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;加入房間!&#x27;</span>
+<span class="diff-add">+pushstring &#x27;進來了!&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -10656,7 +10656,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Leave the room.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;離開了房間.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;出去了.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -11625,7 +11625,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Yaga&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;Yaga 八神&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Yaga Shawn 承影&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -11710,7 +11710,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Swordsman Eason&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;Eason 劍客刃遜&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Eason0 劍客刃遜&#x27;</span>
+ jump label_
+ pushnull
+ astypelate
+<span class="diff-hunk">@@ -12390,7 +12390,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Attack&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;攻擊&#x27;</span>
+<span class="diff-add">+pushstring &#x27;絲瓜傲&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12406,7 +12406,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Hero Kill&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;擊敗英雄&#x27;</span>
+<span class="diff-add">+pushstring &#x27;戰耀&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12422,7 +12422,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Soldier Kill&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;擊敗士兵&#x27;</span>
+<span class="diff-add">+pushstring &#x27;無雙&#x27;</span>
+ newobject 2
+ jump label_
+ getlocal_3
+<span class="diff-hunk">@@ -12450,7 +12450,7 @@</span>
+ greaterequals
+ decrement
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;死亡&#x27;</span>
+<span class="diff-add">+pushstring &#x27;一蹶不振&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12466,7 +12466,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Die&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;死亡&#x27;</span>
+<span class="diff-add">+pushstring &#x27;一蹶不振&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12739,7 +12739,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Easy&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;容易&#x27;</span>
+<span class="diff-add">+pushstring &#x27;結成外傳&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12755,7 +12755,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Normal&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;普通&#x27;</span>
+<span class="diff-add">+pushstring &#x27;部落戰爭&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12778,7 +12778,7 @@</span>
+ divide
+ getlocal_3
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;困難&#x27;</span>
+<span class="diff-add">+pushstring &#x27;惡搞56&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12794,7 +12794,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Crazy&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;究極&#x27;</span>
+<span class="diff-add">+pushstring &#x27;七日夜&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12810,7 +12810,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Enemies average Lv: &#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;敵人平均等級: &#x27;</span>
+<span class="diff-add">+pushstring &#x27;敵人喜歡的數字: &#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -13332,7 +13332,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Game Over&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;Game Over&#x27;</span>
+<span class="diff-add">+pushstring &#x27;YOU DIE &#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -13402,7 +13402,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27; win!&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27; 勝出!&#x27;</span>
+<span class="diff-add">+pushstring &#x27; 今晚吃雞!&#x27;</span>
+ jump label_
+ coerce_a
+ convert_u
+<span class="diff-hunk">@@ -13916,7 +13916,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27;Are you sure to disconnect and leave the room?&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27;你確定要中斷連線並且離開房間嗎?&#x27;</span>
+<span class="diff-add">+pushstring &#x27;你真的要離開了嗎QAQ?&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -14075,7 +14075,7 @@</span>
+ pushstring &#x27;en&#x27;
+ pushstring &#x27; pauses the game.&#x27;
+ pushstring &#x27;b5&#x27;
+<span class="diff-del">-pushstring &#x27; 暫停了遊戲.&#x27;</span>
+<span class="diff-add">+pushstring &#x27; 停止了時間.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -14238,7 +14238,7 @@</span>
+ getlocal_2
+ subtract_i
+ strictequals
+<span class="diff-del">-pushstring &#x27; (戰鬥中)&#x27;</span>
+<span class="diff-add">+pushstring &#x27; (危機中)&#x27;</span>
+ newobject 2
+ jump label_
+ subtract
+<span class="diff-hunk">@@ -14271,7 +14271,7 @@</span>
+ subtract
+ lessthan
+ negate_i
+<span class="diff-del">-pushstring &#x27; 還未進入本頁.&#x27;</span>
+<span class="diff-add">+pushstring &#x27; 卡了.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_</pre></details><details><summary><code>Page::GamePlay.Init_StoryMode/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_2950() -&gt; void<br>after: anonymous_2950() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::GamePlay.Init_StoryMode/0</span>
+<span class="diff-hunk">+++ after:Page::GamePlay.Init_StoryMode/0</span>
+<span class="diff-hunk">@@ -108,7 +108,7 @@</span>
+ getlex Data::Global
+ getlex Data::Global
+ getproperty ac_maxLevel
+<span class="diff-del">-pushbyte 2</span>
+<span class="diff-add">+pushbyte 0</span>
+ jump label_
+ bitand
+ subtract_i
+<span class="diff-hunk">@@ -125,7 +125,7 @@</span>
+ bitand
+ bitnot
+ coerce_a
+<span class="diff-del">-getproperty storyChosen_i</span>
+<span class="diff-add">+getproperty storyChosen_max</span>
+ subtract
+ subtract
+ pushfalse</pre></details><details><summary><code>Page::StoryMenu.RefreshButtons/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_6717() -&gt; void<br>after: anonymous_6717() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::StoryMenu.RefreshButtons/0</span>
+<span class="diff-hunk">+++ after:Page::StoryMenu.RefreshButtons/0</span>
+<span class="diff-hunk">@@ -621,7 +621,7 @@</span>
+ getlocal_0
+ getlex Data::Global
+ getproperty ac_maxLevel
+<span class="diff-del">-pushbyte 1</span>
+<span class="diff-add">+pushbyte 0</span>
+ add
+ getlex Data::Global
+ jump label_
+<span class="diff-hunk">@@ -638,7 +638,7 @@</span>
+ pushfalse
+ not
+ getlex Data::Global
+<span class="diff-del">-getproperty storyChosen_i</span>
+<span class="diff-add">+getproperty storyChosen_max</span>
+ subtract
+ subtract
+ initproperty storylevel</pre></details><details><summary><code>&lt;orphan&gt;.#573/0</code> <span class='meta'>(+0/-0)</span></summary><p class='meta'>before: anonymous_573() -&gt; *<br>after: anonymous_573() -&gt; *</p><pre></pre></details><details><summary><code>&lt;orphan&gt;.#15404/0</code> <span class='meta'>(+0/-0)</span></summary><p class='meta'>before: anonymous_15404() -&gt; *<br>after: anonymous_15404() -&gt; *</p><pre></pre></details>
+
+<h2>Added constant strings</h2>
+<ul><li><code> (危機中)</code></li><li><code> 今晚吃雞!</code></li><li><code> 停止了時間.</code></li><li><code> 卡了.</code></li><li><code>(終身免費哦!)</code></li><li><code>(請立即登入)</code></li><li><code>Eason0 劍客刃遜</code></li><li><code>YOU DIE </code></li><li><code>Yaga Shawn 承影</code></li><li><code>一種稀有資源.龍鳳之間的戰爭有一大原因正是因為對冰森的搶奪引起的</code></li><li><code>一蹶不振</code></li><li><code>七日夜</code></li><li><code>不聽指令鍵</code></li><li><code>你太卡啦! 中斷連線.</code></li><li><code>你真的要離開了嗎QAQ?</code></li><li><code>使鞭好手.其能力的完全體在結成一戰中得到體現</code></li><li><code>出去了.</code></li><li><code>割據蛋糕</code></li><li><code>升天鍵</code></li><li><code>半路加入潛伏小隊的神秘女子,并成功幫助眾人完成任務.對刃遜一見鐘情.</code></li><li><code>夢想成為史上最強的聖殿武士, 放棄</code></li><li><code>孤傲小明戰耀</code></li><li><code>惡搞56</code></li><li><code>惡搞版故事的主角,雖然這麼說,但他對主線的推動一點作用都沒有.</code></li><li><code>戰耀</code></li><li><code>抱歉, 房炸啦!</code></li><li><code>摩爾族人的首領, 不知為了什麼總之是幫助了龍族.是潛伏小隊的首腦人物.</code></li><li><code>敵人喜歡的數字: </code></li><li><code>母神x戰耀</code></li><li><code>沒什麼，就是個火系小兵而已. </code></li><li><code>無敵鍵</code></li><li><code>無雙</code></li><li><code>無須試玩</code></li><li><code>生長於魔族境內的龍介騎兵,在善男的培育下亦可在鳳族生長.</code></li><li><code>登入、登入、登入！</code></li><li><code>登入失敗QAQ.</code></li><li><code>結成外傳</code></li><li><code>絲瓜傲</code></li><li><code>聖殿的領袖(大長老), 眾聖殿武士的師傳. 經歷過兩次人類與龍介的大戰...</code></li><li><code>被破防鍵</code></li><li><code>談天吹逼區:</code></li><li><code>近攻力量型戰士. 戰後孤兒, 戈登的徒弟. 爽直重義,喜愛抖音.是個直爽老鐵, 參與了承影之劍奪回活動。 </code></li><li><code>進來了</code></li><li><code>進來了!</code></li><li><code>遠攻型射箭手. 戰後孤兒, 八神的師父. 勇敢果斷, 與龙軒、追風年紀相若, 感情甚篤.</code></li><li><code>部落戰爭</code></li><li><code>鳳族三頭獸之一. 擅長飛刀及回力鏢攻擊. 后因為肌肉僵硬而改用冰系攻擊,相貌也產生大變.</code></li><li><code>鳳族三頭獸之一.擅長騎術，是一名冷靜沉著, 心思細密的女性.</code></li><li><code>鳳族三頭獸之首, 擅長不分敵我的狂暴雷系攻擊. 三頭獸中最為牛逼, 不過亦是最喜愛摔角的一個.</code></li><li><code>鳳族使棍巫師.</code></li><li class='meta'>… 3 more</li></ul>
+
+<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+
+
+<footer>
+  Tool: <code>swf-abc-diff</code> · DoABC tag 82 / legacy 72 · AVM2 disassembly with resolved multinames.
+  Review critical/high findings manually before trusting a modded binary.
+  <br>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.
+</footer>
+</body>
+</html>

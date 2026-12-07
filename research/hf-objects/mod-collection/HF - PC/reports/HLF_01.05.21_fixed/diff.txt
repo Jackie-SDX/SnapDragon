@@ -1,0 +1,5147 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:37:56
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HLF_01.05.21 fixed.zip
+  sha256   : 18e6b1f2cbf8947adceb4bcc8eefed52f3390fede5988ef551280653f24bd858
+  signature: CWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 34
+  Methods  + / − / ~ / ? / =: 4 / 1 / 233 / 0 / 15745
+  Strings  + / −        : 250 / 0
+  Tag content changes   : 131
+  Risk findings         : 5
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 26 method(s) with substantial bytecode changes: Console.PagePop/0 (+11/-0); Console.PagePush/1 (+10/; Added URL string: 'http://hf-empire.top/forum/'; Added URL string: 'http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter)'. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  DefineBitsLossless2      (# 36)     181 →    186   Δ +5
+
+SWF TAG CONTENT CHANGES (131 tag(s))
+  [changed ] DefineSound              (# 14) b#13 → a#13  size 2645 → 2517
+             sha 13bf499fc6bd69f6… → fe0d5bf289f67c49…
+  [changed ] DefineSound              (# 14) b#15 → a#15  size 2018 → 11543
+             sha bea4a5690ad687ff… → 6e29db9637f05880…
+  [changed ] DefineSound              (# 14) b#16 → a#16  size 2801 → 21511
+             sha 2f68e58995c2edbf… → b9921b299ea5297a…
+  [changed ] DefineSound              (# 14) b#17 → a#17  size 1234 → 1106
+             sha e7dd498a1bf13bba… → 9af24bf9b940da1b…
+  [changed ] DefineSound              (# 14) b#18 → a#18  size 1234 → 1106
+             sha b9b96a2c541558b1… → 13deb37fb89bab0c…
+  [changed ] DefineSound              (# 14) b#24 → a#24  size 2488 → 2360
+             sha 9a3ac9ec32ecdf68… → 4d1763a59f342512…
+  [changed ] DefineSound              (# 14) b#25 → a#25  size 2018 → 1890
+             sha 32761d0460de16af… → ede055ff5bb283b3…
+  [changed ] DefineSound              (# 14) b#26 → a#26  size 2018 → 1890
+             sha 98a81464605c7dfa… → 197eb53ad30f5c41…
+  [changed ] DefineSound              (# 14) b#34 → a#34  size 737 → 33236
+             sha 4610a6af149e0323… → 159b75b5a2e14b15…
+  [changed ] DefineSound              (# 14) b#35 → a#35  size 6249 → 32745
+             sha b6db7a80bc3ba97b… → 6ec0ef1123b6da3c…
+  [changed ] DefineSound              (# 14) b#37 → a#37  size 7809 → 20469
+             sha dc3a3bb89e8a9e21… → 79ac6cdfd16180da…
+  [changed ] DefineSound              (# 14) b#40 → a#40  size 4682 → 4554
+             sha e7ae3d1979ede306… → d3899ca6c0bdfdba…
+  [changed ] DefineSound              (# 14) b#41 → a#41  size 4996 → 45985
+             sha 7dd6f9294e584b11… → e511f09d81b35125…
+  [changed ] DefineSound              (# 14) b#42 → a#42  size 20356 → 142951
+             sha 1534048bebccc38c… → 8943187fb987a521…
+  [changed ] DefineSound              (# 14) b#46 → a#46  size 6563 → 6435
+             sha c0b4636ac15b4244… → 8a6c452f36dc8ca8…
+  [changed ] DefineSound              (# 14) b#49 → a#49  size 5779 → 5651
+             sha d71af15f9e093302… → 9ee2754670546b4b…
+  [changed ] DefineSound              (# 14) b#61 → a#61  size 3115 → 112503
+             sha 0c70f4ed61f556ad… → bb3fe2b8a71e0c84…
+  [changed ] DefineSound              (# 14) b#68 → a#68  size 3428 → 7013
+             sha b6c048803895d481… → 8720e1a6d5216c27…
+  [changed ] DefineSound              (# 14) b#70 → a#70  size 3742 → 41103
+             sha ca07aa86f22d54f9… → d32af018518d31b2…
+  [changed ] DefineSound              (# 14) b#72 → a#72  size 3779 → 48671
+             sha d23c3a1c51491ecb… → 3f70d2709e0196fc…
+  [changed ] DefineSound              (# 14) b#75 → a#75  size 2999 → 42711
+             sha 25bf541778ae5194… → 6d711676fd0e19ee…
+  [changed ] DefineSound              (# 14) b#76 → a#76  size 12359 → 70087
+             sha 848c4237c3d82593… → ce35d8ead2426279…
+  [changed ] DefineSound              (# 14) b#93 → a#93  size 4819 → 34163
+             sha e4c76876cd388e7c… → 5038492b0a2a3081…
+  [changed ] DefineSound              (# 14) b#95 → a#95  size 6379 → 6379
+             sha a8aadd020a8656dc… → 3c45699b3ad9cabe…
+  [changed ] DefineSound              (# 14) b#123 → a#123  size 301609 → 15298569
+             sha d6f077d4956cdd3f… → b32c86d3b9294d26…
+  [changed ] DefineSound              (# 14) b#124 → a#124  size 314921 → 2988921
+             sha 619e3ffe573f2f75… → 8cd7119be5bd0123…
+  [changed ] DefineSound              (# 14) b#125 → a#125  size 354649 → 2717160
+             sha ff3fc6c881475e72… → 0353b9327d7f98aa…
+  [changed ] DefineSound              (# 14) b#126 → a#126  size 278729 → 3724794
+             sha b7dc6825cae9cca9… → 5aed7c6371249b63…
+  [changed ] DefineSound              (# 14) b#128 → a#128  size 307641 → 2592895
+             sha 9907b8a80529ef93… → fb6a3e707d9a9c43…
+  [changed ] DefineSound              (# 14) b#129 → a#129  size 315649 → 284241
+             sha 55a1e03bc9c05daa… → aee0c1d20211ac07…
+  [changed ] DefineSound              (# 14) b#130 → a#130  size 317001 → 2594907
+             sha c31ed42fc2c67feb… → ee61caf4d2e0a217…
+  [changed ] DefineSound              (# 14) b#132 → a#132  size 161209 → 2990573
+             sha 43689ea634b96c2f… → 0e9b880da0b94728…
+  [changed ] DefineSound              (# 14) b#133 → a#133  size 280393 → 14399871
+             sha 32108ef4e37e39c8… → aeefa5af325bdb36…
+  [changed ] DefineSound              (# 14) b#134 → a#134  size 294953 → 10099574
+             sha 431e15c73befe33c… → 757f956cf472099d…
+  [changed ] DefineSound              (# 14) b#135 → a#135  size 367753 → 4566300
+             sha 4a8f62e0fd100ded… → 7f096d3fff3a75cc…
+  [added   ] DefineBitsLossless2      (# 36) b#— → a#145  size 0 → 10625
+  [added   ] DefineBitsLossless2      (# 36) b#— → a#146  size 0 → 10780
+  [added   ] DefineBitsLossless2      (# 36) b#— → a#147  size 0 → 10490
+  [added   ] DefineBitsLossless2      (# 36) b#— → a#148  size 0 → 10780
+  [added   ] DefineBitsLossless2      (# 36) b#— → a#149  size 0 → 10490
+  [changed ] DefineShape4             (# 32) b#145 → a#150  size 771 → 42
+             sha 665f2991e92d03e3… → 2a353196c10b35a0…
+  [changed ] DefineBinaryData         (# 87) b#150 → a#155  size 302487 → 320667
+             sha 93ba20942d45df7c… → 1d1bec7b3fa6a488…
+  [changed ] DefineBitsLossless2      (# 36) b#153 → a#158  size 726 → 1188
+             sha e048646493cef394… → fe24de0279f9488b…
+  [changed ] DefineBinaryData         (# 87) b#154 → a#159  size 337256 → 303989
+             sha c80324f649cf54aa… → 3213d5ec1b105356…
+  [changed ] DefineBinaryData         (# 87) b#155 → a#160  size 90873 → 89453
+             sha 5b1011010a6c0a39… → ea55f9b4b1c1aeb8…
+  [changed ] DefineBinaryData         (# 87) b#156 → a#161  size 6506 → 10453
+             sha c55d55bd95ded5c8… → 205458e50c270141…
+  [changed ] DefineBinaryData         (# 87) b#158 → a#163  size 99644 → 101651
+             sha 77ac6411edeed9f9… → fe6f36c33648591d…
+  [changed ] DefineBitsLossless2      (# 36) b#167 → a#172  size 37287 → 6330
+             sha 39c1f97cc4a8c4b0… → c739a486d1a7e04e…
+  [changed ] DefineBinaryData         (# 87) b#170 → a#175  size 231315 → 336033
+             sha 695d80790ce97755… → 9e1703839d95e039…
+  [changed ] DefineBinaryData         (# 87) b#177 → a#182  size 210180 → 223870
+             sha e236b42b8daac744… → 7d8dfb080f57d31c…
+  [changed ] DefineBinaryData         (# 87) b#181 → a#186  size 212205 → 250137
+             sha 46742816b4d5bd29… → a33d426aeab8f3ab…
+  [changed ] DefineBinaryData         (# 87) b#184 → a#189  size 181312 → 27277
+             sha fe51627ba8062567… → 1dd428b5c0dd38aa…
+  [changed ] DefineBitsLossless2      (# 36) b#187 → a#192  size 27760 → 25382
+             sha e2f8ea172afe7f86… → aa26082e2bcc947b…
+  [changed ] DefineBinaryData         (# 87) b#193 → a#198  size 88986 → 88981
+             sha 776f3ef9b4de11d8… → 65dc9f3fd4c39c5b…
+  [changed ] DefineBinaryData         (# 87) b#194 → a#199  size 113362 → 148397
+             sha 8b6cf1074551d41d… → c4d1576568c83da2…
+  [changed ] DefineBinaryData         (# 87) b#195 → a#200  size 862112 → 1049622
+             sha 39128c6aedcef01b… → f77f2660ca17309a…
+  [changed ] DefineBinaryData         (# 87) b#196 → a#201  size 160430 → 160429
+             sha 7372b6270c932efa… → 5f84f0de8dd10496…
+  [changed ] DefineBinaryData         (# 87) b#199 → a#204  size 61338 → 134148
+             sha 2375fde9f3a4e6a9… → c6334f7c4d7a3447…
+  [changed ] DefineBitsLossless2      (# 36) b#200 → a#205  size 750 → 417
+             sha 40a696a29c2017bb… → e27a1520aa165773…
+  [changed ] DefineBinaryData         (# 87) b#211 → a#216  size 212661 → 261463
+             sha 47090ddecb856373… → 009f039c4b720aab…
+  … 71 more tag changes (see JSON)
+
+RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           modified_logic     26 method(s) with substantial bytecode changes: Console.PagePop/0 (+11/-0); Console.PagePush/1 (+10/-0); Data::Global.<cinit>/0 (+560/-191); Data::Global.LoginStatusMessage/1 (+42/-18); Game::ObjH.FindTg/0 (+14/-63); Game::ObjH.Run/0 (+245/-0); Game::ObjH.SetSpt/1 (+21/-0); Game::ObjH.Draw/1#1 (+359/-7); Game::World.<cinit>/0 (+11/-1); Game::World.AttackItemVictim/0 (+48/-48); Game::World.CheckRepel/2 (+10/-0); Game::World.GenLevelUpMsg/0 (+29/-13); Game::World.ImplementAttack/1 (+1969/-9); Game::World.Run/2 (+15/-7); Game::World.SetVictimCounters/0 (+100/-0)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Console.PagePop/0 (+11/-0); Console.PagePush/1 (+10/-0); Data::Global.<cinit>/0 (+560/-191); Data::Global.LoginStatusMessage/1 (+42/-18); Game::ObjH.FindTg/0 (+14/-63); Game::ObjH.Run/0 (+245/-0); Game::ObjH.SetSpt/1 (+21/-0); Game::ObjH.Draw/1#1 (+359/-7); Game::World.<cinit>/0 (+11/-1); Game::World.AttackItemVictim/0 (+48/-48); Game::World.CheckRepel/2 (+10/-0); Game::World.GenLevelUpMsg/0 (+29/-13); Game::World.ImplementAttack/1 (+1969/-9); Game::World.Run/2 (+15/-7); Game::World.SetVictimCounters/0 (+100/-0)
+  [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum/'
+      detail: added constant pool string
+      evidence: 'http://hf-empire.top/forum/'
+  [HIGH]           suspicious_string  Added URL string: 'http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter)'
+      detail: added constant pool string
+      evidence: 'http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter)'
+  [MEDIUM]         string_flood       250 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [LOW]            tag_change         125 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'
+    abc sha before: c00f0b448ee0fd097bc115528e99d54ed2d902b9fdf4482eae9b2d3a7a8051a7
+    abc sha after : a259b874abbce7c292a42de2380ca0b16c3365d440d93b534d086910bc6c38d7
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+    [CHANGED ] Console
+      [changed  ] Console.PagePop/0  (+11/-0 lines)
+      [changed  ] Console.PagePush/1  (+10/-0 lines)
+      [changed  ] Console.readComputerListMsg/1  (+6/-0 lines)
+      [added    ] Console.ClickBackSound/0
+                 sig: ClickBackSound() -> void
+      [added    ] Console.ClickButtonSound/0
+                 sig: ClickButtonSound() -> void
+      [added    ] Console.ClickStartSound/0
+                 sig: ClickStartSound() -> void
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+560/-191 lines)
+      [changed  ] Data::Global.LoginStatusMessage/1  (+42/-18 lines)
+      [changed  ] Data::Global.PlayMusic/1  (+3/-0 lines)
+      [changed  ] Data::Global.SetManlistNameAccordingToClient/0  (+1/-1 lines)
+      [changed  ] Data::Global.StopMusic/0  (+3/-0 lines)
+    [CHANGED ] Game::Obj
+      [changed  ] Game::Obj.SetSpt/1  (+3/-1 lines)
+    [CHANGED ] Game::ObjH
+      [changed  ] Game::ObjH.FindTg/0  (+14/-63 lines)
+      [changed  ] Game::ObjH.Reset/0  (+1/-1 lines)
+      [changed  ] Game::ObjH.Run/0  (+245/-0 lines)
+      [changed  ] Game::ObjH.SetSpt/1  (+21/-0 lines)
+      [changed  ] Game::ObjH.Draw/1#1  (+359/-7 lines)
+      [added    ] Game::ObjH.Draw/1#0
+                 sig: anonymous_10987(flash.display::BitmapData) -> void
+      [removed  ] Game::ObjH.DrawH/1
+                 sig: anonymous_10987(flash.display::BitmapData) -> void
+    [CHANGED ] Game::World
+      [changed  ] Game::World.<cinit>/0  (+11/-1 lines)
+      [changed  ] Game::World.AttackHumanVictim/0  (+6/-0 lines)
+      [changed  ] Game::World.AttackItemVictim/0  (+48/-48 lines)
+      [changed  ] Game::World.CheckRepel/2  (+10/-0 lines)
+      [changed  ] Game::World.GenLevelUpMsg/0  (+29/-13 lines)
+      [changed  ] Game::World.ImplementAttack/1  (+1969/-9 lines)
+      [changed  ] Game::World.Killed/2  (+2/-2 lines)
+      [changed  ] Game::World.Run/2  (+15/-7 lines)
+      [changed  ] Game::World.SetVictimCounters/0  (+100/-0 lines)
+    [CHANGED ] Page::AlertBox
+      [changed  ] Page::AlertBox.OnClickOk/0  (+2/-0 lines)
+    [CHANGED ] Page::AlertBox2
+      [changed  ] Page::AlertBox2.OnClickOk/0  (+2/-0 lines)
+    [CHANGED ] Page::AlertNews
+      [changed  ] Page::AlertNews.OnClickOk/0  (+2/-0 lines)
+    [CHANGED ] Page::BattleSettingMenu
+      [changed  ] Page::BattleSettingMenu.<init>/0  (+15/-1 lines)
+      [changed  ] Page::BattleSettingMenu.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.OnClickCancel/0  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.OnClickNext/0  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.OnClickRedoRandom/0  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.OnMusicChange/0  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_CustomText1_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_CustomText2_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton10_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton11_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton12_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton13_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton14_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton15_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton16_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton17_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton3_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton4_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton5_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton6_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton7_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton8_click/1  (+2/-0 lines)
+      [changed  ] Page::BattleSettingMenu.___BattleSettingMenu_GlassButton9_click/1  (+2/-0 lines)
+    [CHANGED ] Page::CharList
+      [changed  ] Page::CharList.NextPage/0  (+2/-0 lines)
+      [changed  ] Page::CharList.PrevPage/0  (+2/-0 lines)
+      [changed  ] Page::CharList.__back_text_click/1  (+2/-0 lines)
+    [CHANGED ] Page::CharMenu
+      [changed  ] Page::CharMenu.OnChangeSoldierNumber/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnChangeSoldierReserved/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickAddCom/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickAddP1/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickAddP2/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickAddP3/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickAddSoldier/2  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickCancel/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickNext/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickRedoRandom/0  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnClickRemoveChar/1  (+2/-0 lines)
+      [changed  ] Page::CharMenu.OnEnter/0  (+6/-0 lines)
+    [CHANGED ] Page::ConfirmBox
+      [changed  ] Page::ConfirmBox.OnClickNo/0  (+2/-0 lines)
+      [changed  ] Page::ConfirmBox.OnClickYes/0  (+2/-0 lines)
+    [CHANGED ] Page::ConfirmBoxWithSummary
+      [changed  ] Page::ConfirmBoxWithSummary.CountDown/0  (+27/-0 lines)
+      [changed  ] Page::ConfirmBoxWithSummary.OnClickCon/0  (+2/-0 lines)
+      [changed  ] Page::ConfirmBoxWithSummary.OnClickNo/0  (+5/-0 lines)
+      [changed  ] Page::ConfirmBoxWithSummary.OnClickReg/0  (+2/-0 lines)
+      [changed  ] Page::ConfirmBoxWithSummary.OnClickYes/0  (+2/-0 lines)
+    [CHANGED ] Page::GamePlay
+      [changed  ] Page::GamePlay.Init/0  (+3/-0 lines)
+      [changed  ] Page::GamePlay.OnEnter/0  (+4/-0 lines)
+      [changed  ] Page::GamePlay.OnLeave/0  (+3/-0 lines)
+      [changed  ] Page::GamePlay.PlayMusic/0  (+5/-0 lines)
+    [CHANGED ] Page::GameSettingMenu
+      [changed  ] Page::GameSettingMenu.<init>/0  (+233/-2 lines)
+      [changed  ] Page::GameSettingMenu.<init>::<nested fn 89>/0  (+7/-6 lines)
+      [changed  ] Page::GameSettingMenu.<init>::<nested fn 98>/0  (+7/-5 lines)
+      [changed  ] Page::GameSettingMenu.OnChangeGO/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnChangeHorse/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickAPSF/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickApsfHelp/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickCancel/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickDino/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickNextBg/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickNextMusic/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickNorlev/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickNorlevHelp/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickPos/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickPreviousBg/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickPreviousMusic/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickRedoRandom/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickResHelp/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickSmoothHelp/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickSmoothing/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickStartFight/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickZoom/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnClickZoomHelp/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.OnMusicChange/0  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.___GameSettingMenu_CustomText1_click/1  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.___GameSettingMenu_CustomText2_click/1  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.___GameSettingMenu_GlassButton3_click/1  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.___GameSettingMenu_GlassButton4_click/1  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.___GameSettingMenu_GlassButton5_click/1  (+2/-0 lines)
+      [changed  ] Page::GameSettingMenu.___GameSettingMenu_GlassButton6_click/1  (+2/-0 lines)
+    [CHANGED ] Page::InputBox
+      [changed  ] Page::InputBox.OnClickOk/0  (+2/-0 lines)
+    [CHANGED ] Page::KeySetting
+      [changed  ] Page::KeySetting.OnClickCancel/0  (+2/-0 lines)
+    [CHANGED ] Page::MainMenu
+      [changed  ] Page::MainMenu.<init>::<nested fn 1>/0  (+2/-2 lines)
+      [changed  ] Page::MainMenu.<init>::<nested fn 3>/0  (+1/-1 lines)
+      [changed  ] Page::MainMenu.OnClickBattleMode/0  (+2/-0 lines)
+      [changed  ] Page::MainMenu.OnClickStoryMode/0  (+2/-0 lines)
+      [changed  ] Page::MainMenu.OnClickVSMode/0  (+2/-0 lines)
+      [changed  ] Page::MainMenu.__back_text_click/1  (+2/-0 lines)
+    [CHANGED ] Page::MemberChangeName
+      [changed  ] Page::MemberChangeName.<init>::<nested fn 0>/0  (+1/-1 lines)
+      [changed  ] Page::MemberChangeName.<init>::<nested fn 62>/0  (+2/-2 lines)
+      [changed  ] Page::MemberChangeName.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::MemberChangeName.OnClickOk/0  (+2/-0 lines)
+      [changed  ] Page::MemberChangeName.OnClickOk2/0  (+2/-0 lines)
+    [CHANGED ] Page::MemberChangePassword
+      [changed  ] Page::MemberChangePassword.<init>::<nested fn 0>/0  (+1/-1 lines)
+      [changed  ] Page::MemberChangePassword.<init>::<nested fn 66>/0  (+2/-2 lines)
+      [changed  ] Page::MemberChangePassword.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::MemberChangePassword.OnClickOk/0  (+2/-0 lines)
+      [changed  ] Page::MemberChangePassword.OnClickOk2/0  (+2/-0 lines)
+    [CHANGED ] Page::MemberForgetPassword
+      [changed  ] Page::MemberForgetPassword.<init>::<nested fn 0>/0  (+1/-1 lines)
+      [changed  ] Page::MemberForgetPassword.<init>::<nested fn 50>/0  (+2/-2 lines)
+      [changed  ] Page::MemberForgetPassword.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::MemberForgetPassword.OnClickOk/0  (+2/-0 lines)
+      [changed  ] Page::MemberForgetPassword.OnClickOk2/0  (+2/-0 lines)
+    [CHANGED ] Page::MemberLogin
+      [changed  ] Page::MemberLogin.<init>::<nested fn 1>/0  (+2/-2 lines)
+      [changed  ] Page::MemberLogin.<init>::<nested fn 3>/0  (+1/-1 lines)
+      [changed  ] Page::MemberLogin.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::MemberLogin.OnClickOk/0  (+2/-0 lines)
+      [changed  ] Page::MemberLogin.___MemberLogin_CustomText10_click/1  (+2/-0 lines)
+      [changed  ] Page::MemberLogin.___MemberLogin_CustomText9_click/1  (+2/-0 lines)
+      [changed  ] Page::MemberLogin.__forgetpasswrd_text_click/1  (+2/-0 lines)
+      [changed  ] Page::MemberLogin.__reg_text_click/1  (+2/-0 lines)
+    [CHANGED ] Page::MemberRegister
+      [changed  ] Page::MemberRegister.<init>::<nested fn 0>/0  (+1/-1 lines)
+      [changed  ] Page::MemberRegister.<init>::<nested fn 97>/0  (+2/-2 lines)
+      [changed  ] Page::MemberRegister.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::MemberRegister.OnClickOk/0  (+2/-0 lines)
+      [changed  ] Page::MemberRegister.OnClickOk2/0  (+2/-0 lines)
+    [CHANGED ] Page::NetworkGame1
+      [changed  ] Page::NetworkGame1.OnClickNext/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame1.__back_text_click/1  (+2/-0 lines)
+    [CHANGED ] Page::NetworkGame2
+      [changed  ] Page::NetworkGame2.OnClickJoin/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame2.OnClickRefresh/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame2.__back_text_click/1  (+2/-0 lines)
+    [CHANGED ] Page::NetworkGame3
+      [changed  ] Page::NetworkGame3.OnClickAllow/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickAllowJoinHelp/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickCancel/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickDisconnect/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickDisconnectYes/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickIncreaseLatency/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickKeyLatencyHelp/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickKeyLatencyHelp2/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickKeyLatencyHelp3/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickRemeasure/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickStartBattleGame/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickStartStoryGame/0  (+2/-0 lines)
+      [changed  ] Page::NetworkGame3.OnClickStartVSGame/0  (+2/-0 lines)
+    [CHANGED ] Page::StoryMenu
+      [changed  ] Page::StoryMenu.OnClickAPSF/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickApsfHelp/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickBack/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickBut/1  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickCancel/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickNext/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickPos/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickResHelp/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickSmoothHelp/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickSmoothing/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickZoom/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.OnClickZoomHelp/0  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.RefreshButtons/0  (+1/-22 lines)
+      [changed  ] Page::StoryMenu.___StoryMenu_GlassButton13_click/1  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.___StoryMenu_GlassButton14_click/1  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.___StoryMenu_GlassButton15_click/1  (+2/-0 lines)
+      [changed  ] Page::StoryMenu.___StoryMenu_GlassButton16_click/1  (+2/-0 lines)
+    [CHANGED ] Page::Testing
+      [changed  ] Page::Testing.PlayMusic/0  (+3/-0 lines)
+    [CHANGED ] Page::TitleScreen
+      [changed  ] Page::TitleScreen.<init>::<nested fn 114>/0  (+1/-1 lines)
+      [changed  ] Page::TitleScreen.<init>::<nested fn 1>/0  (+2/-2 lines)
+      [changed  ] Page::TitleScreen.OnClickLogin/0  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.OnClickNetworkGame/0  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.OnClickReg/0  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.OnClickStartGame/0  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.OnClickTrialGame/0  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.___TitleScreen_CustomText21_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.___TitleScreen_CustomText22_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.___TitleScreen_CustomText23_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.___TitleScreen_GlassButton3_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.___TitleScreen_GlassButton4_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.___TitleScreen_GlassButton5_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__changename_text_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__changepwd_text_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__fewWords_text_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__forgetpasswrd_text_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__login_text2_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__moreGames_text_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__nextNews_text_click/1  (+3/-94 lines)
+      [changed  ] Page::TitleScreen.__reg_text2_click/1  (+2/-0 lines)
+      [changed  ] Page::TitleScreen.__update_text_click/1  (+2/-0 lines)
+    [CHANGED ] Web_misc::BannerGadget
+      [changed  ] Web_misc::BannerGadget.<init>::<nested fn 10>/0  (+1/-1 lines)
+      [changed  ] Web_misc::BannerGadget.<init>::<nested fn 12>/0  (+1/-1 lines)
+      [changed  ] Web_misc::BannerGadget.<init>::<nested fn 14>/0  (+1/-1 lines)
+      [changed  ] Web_misc::BannerGadget.<init>::<nested fn 2>/0  (+1/-1 lines)
+      [changed  ] Web_misc::BannerGadget.<init>::<nested fn 5>/0  (+1/-1 lines)
+      [changed  ] Web_misc::BannerGadget.<init>::<nested fn 8>/0  (+1/-1 lines)
+      [changed  ] Web_misc::BannerGadget.Animate/0  (+26/-78 lines)
+      [changed  ] Web_misc::BannerGadget.MouseOverBanner/2  (+2/-3 lines)
+      [changed  ] Web_misc::BannerGadget.PageChanged/0  (+37/-7 lines)
+      [changed  ] Web_misc::BannerGadget.__banner_ffwc_click/1  (+2/-2 lines)
+      [changed  ] Web_misc::BannerGadget.__banner_gametug_click/1  (+2/-2 lines)
+      [changed  ] Web_misc::BannerGadget.__banner_hf_click/1  (+2/-2 lines)
+      [changed  ] Web_misc::BannerGadget.__banner_lf2_click/1  (+2/-2 lines)
+      [changed  ] Web_misc::BannerGadget.__banner_phygame_click/1  (+2/-2 lines)
+      [changed  ] Web_misc::BannerGadget.__banner_ztage_click/1  (+2/-2 lines)
+    [CHANGED ] Web_misc::Gadget
+      [changed  ] Web_misc::Gadget.<init>::<nested fn 31>/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.<init>::<nested fn 32>/0  (+1/-1 lines)
+      [changed  ] Web_misc::Gadget.OnClickForum/0  (+3/-1 lines)
+      [changed  ] Web_misc::Gadget.OnClickHelp/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickKb/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickMusic/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickQuit/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickResHigh/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickResLow/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickSound/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickStarGold/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.OnClickZoom/0  (+2/-0 lines)
+      [changed  ] Web_misc::Gadget.RefreshRoommateList/0  (+1/-1 lines)
+    [CHANGED ] Web_misc::SelectCharPanel
+      [changed  ] Web_misc::SelectCharPanel.<cinit>/0  (+82/-54 lines)
+      [changed  ] Web_misc::SelectCharPanel.UpdateFrame/0  (+629/-35 lines)
+
+UNIFIED BYTECODE DIFFS (233 changed method(s); showing up to 80 methods)
+
+  --- Game::World.ImplementAttack/1 ---
+  before sig: anonymous_7527(Game::Obj) -> void
+  after  sig: anonymous_7527(Game::Obj) -> void
+  --- before:Game::World.ImplementAttack/1
+  +++ after:Game::World.ImplementAttack/1
+  @@ -187,6 +187,12 @@
+   getproperty ainfo
+   getproperty o
+   initproperty victim
+  +getlocal_0
+  +getproperty victim
+  +getproperty invTime
+  +pushbyte 0
+  +ifngt label_
+  +returnvoid
+   getlocal_0
+   getlocal_0
+   getproperty victim
+  @@ -4155,10 +4161,10 @@
+   setlocal_3
+   bitnot
+   getlocal_0
+  +getproperty a1
+  +getproperty brk
+  +getlocal_0
+   getproperty tempi
+  -getlocal_0
+  -getproperty a1
+  -getproperty hp
+   subtract
+   jump label_
+   convert_o
+  @@ -4170,10 +4176,10 @@
+   ifnge label_
+   getlocal_0
+   getlocal_0
+  +getproperty victim
+  +getproperty hp
+  +getlocal_0
+   getproperty tempi
+  -getlocal_0
+  -getproperty victim
+  -getproperty hp
+   subtract
+   initproperty tempj
+   getlocal_0
+  @@ -4205,7 +4211,7 @@
+   getlocal_0
+   getlocal_0
+   getproperty a1
+  -getproperty hp
+  +getproperty brk
+   initproperty tempj
+   getlocal_0
+   getproperty tempj
+  @@ -4218,7 +4224,7 @@
+   divide
+   greaterequals
+   convert_d
+  -getproperty hp_add
+  +getproperty mp_add
+   jump label_
+   lessthan
+   pushnull
+  @@ -4238,13 +4244,207 @@
+   pop
+   pop
+   jump label_
+  +setproperty mp_add
+  +getlocal_0
+  +getproperty victim
+  +getproperty team
+  +jump label_
+  +convert_s
+  +negate_i
+  +pushnan
+  +setlocal_3
+  +setlocal_2
+  +getlocal_0
+  +getproperty attacker
+  +getproperty team
+  +equals
+  +not
+  +dup
+  +jump label_
+  +negate_i
+  +pushwith
+  +nextvalue
+  +typeof
+  +convert_i
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +jump label_
+  +multiply_i
+  +bitand
+  +getlocal_1
+  +newactivation
+  +nextname
+  +getproperty victim
+  +getproperty type
+  +getlex Data::Spt
+  +getproperty HUMAN
+  +equals
+  +not
+  +iffalse label_
+  +jump label_
+  +getlocal_0
+  +getlocal_0
+  +getlex magicF
+  +getlocal_0
+  +jump label_
+  +add_i
+  +multiply
+  +checkfilter
+  +divide
+  +subtract_i
+  +getproperty victim
+  +getproperty ix
+  +getlocal_0
+  +getproperty victim
+  +getproperty iz
+  +getlocal_0
+  +getproperty victim
+  +getproperty f
+  +getproperty onGround
+  +iffalse label_
+  +pushshort 4294967146
+  +jump label_
+  +getlocal_0
+  +getproperty victim
+  +getproperty iy
+  +convert_i
+  +pushbyte 0
+  +pushbyte 1
+  +getlex magicBlend
+  +getlex magicZ
+  +callproperty AddObjT 8
+  +initproperty tobje
+  +getlocal_0
+  +jump label_
+  +typeof
+  +modulo
+  +increment_i
+  +not
+  +urshift
+  +getlocal_0
+  +getproperty victim
+  +getproperty mHp
+  +getlocal_0
+  +getproperty a1
+  +getproperty fall
+  +multiply
+  +pushbyte 100
+  +divide
+  +initproperty tempi
+  +getlocal_0
+  +getproperty victim
+  +jump label_
+  +pushnan
+  +pop
+  +bitand
+  +setlocal_3
+  +bitnot
+  +getproperty hp
+  +getlocal_0
+  +getproperty tempi
+  +ifnge label_
+  +jump label_
+  +getlocal_0
+  +getproperty victim
+  +getproperty hp
+  +jump label_
+  +pushnan
+  +pop
+  +bitand
+  +setlocal_3
+  +bitnot
+  +getlocal_0
+  +getproperty tempi
+  +getlocal_0
+  +getproperty a1
+  +getproperty hp
+  +subtract
+  +jump label_
+  +convert_o
+  +pushscope
+  +dxnslate
+  +typeof
+  +istypelate
+  +swap
+  +ifnge label_
+  +getlocal_0
+  +getlocal_0
+  +getproperty tempi
+  +getlocal_0
+  +getproperty victim
+  +getproperty hp
+  +subtract
+  +initproperty tempj
+  +getlocal_0
+  +getproperty tempj
+  +getlocal_0
+  ... [diff truncated: 1644 lines omitted] ...
+  +convert_d
+  +dup
+  +setlocal_3
+  +nextvalue
+  +greaterequals
+  +getproperty spt
+  +getproperty id
+  +pushstring 'giggs'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +jump label_
+  +getlocal_1
+  +convert_d
+  +dup
+  +setlocal_3
+  +nextvalue
+  +greaterequals
+  +getproperty spt
+  +getproperty id
+  +pushstring 'shawn'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'leo'
+  +equals
+  +iffalse label_
+  +getlocal_0
+  +getproperty victim
+  +pushbyte 50
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty hp_add
+  +getlocal_0
+  +getproperty attacker
+  +getproperty brkOwn
+  +getproperty spt
+  +getproperty id
+  +pushstring 'eason0'
+  +ifne label_
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +jump label_
+  +getlocal_1
+  +convert_d
+  +dup
+  +setlocal_3
+  +nextvalue
+  +greaterequals
+  +pushstring 'gordon'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +jump label_
+  +getlocal_1
+  +convert_d
+  +dup
+  +setlocal_3
+  +nextvalue
+  +greaterequals
+  +getproperty spt
+  +getproperty id
+  +pushstring 'giggs'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +jump label_
+  +getlocal_1
+  +convert_d
+  +dup
+  +setlocal_3
+  +nextvalue
+  +greaterequals
+  +getproperty spt
+  +getproperty id
+  +pushstring 'shawn'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'leo'
+  +equals
+  +iffalse label_
+  +getlocal_0
+  +getproperty victim
+  +pushbyte 50
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty mp_add
+  +getlocal_0
+  +getproperty attacker
+  +getproperty brkOwn
+  +getproperty spt
+  +getproperty id
+  +pushstring 'lucas'
+  +ifne label_
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +jump label_
+  +getlocal_1
+  +convert_d
+  +dup
+  +setlocal_3
+  +nextvalue
+  +greaterequals
+  +pushstring 'lucas'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +jump label_
+  +getlocal_1
+  +convert_d
+  +dup
+  +setlocal_3
+  +nextvalue
+  +greaterequals
+  +getproperty spt
+  +getproperty id
+  +pushstring 'lucas'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'lucas'
+  +equals
+  +iffalse label_
+  +getlocal_0
+  +getproperty victim
+  +pushbyte 100
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty st_add
+   jump label_
+   getlocal_0
+   getproperty a1
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_6934() -> *
+  after  sig: anonymous_6934() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -6,7 +6,7 @@
+   newobject 536870911
+   pushscope
+   findproperty charListOrder
+  -pushstring 'lucas'
+  +pushstring 'eason'
+   jump label_
+   bitxor
+   typeof
+  @@ -14,11 +14,11 @@
+   subtract_i
+   lessequals
+   greaterequals
+  -pushstring 'drew'
+  -pushstring 'shawn'
+  +pushstring 'jason'
+  +pushstring 'vivian'
+  +pushstring 'model0'
+  +pushstring 'taylor'
+   pushstring 'jenny'
+  -pushstring 'jason'
+  -pushstring 'gordon'
+   jump label_
+   pushnull
+   multiply_i
+  @@ -26,20 +26,24 @@
+   lshift
+   pop
+   add
+  -pushstring 'taylor'
+  +pushstring 'iczzy'
+  +pushstring 'raye'
+  +pushstring 'heater'
+  +pushstring 'yaga'
+  +pushstring 'gordon'
+  +pushstring 'giggs'
+  +pushstring 'shawn'
+  +pushstring 'leo'
+  +pushstring 'eason0'
+  +pushstring 'drew'
+  +pushstring 'sinan'
+  +pushstring 'titto'
+   pushstring 'legge'
+  -pushstring 'eason'
+  -pushstring 'vivian'
+  -pushstring 'yaga'
+  -pushstring 'leo'
+  -pushstring 'giggs'
+  -pushstring 'titto'
+  -pushstring 'sinan'
+  -pushstring 'iczzy'
+  -pushstring 'heater'
+  -pushstring 'raye'
+  -pushstring 'eason0'
+  +pushstring 'saws'
+  +pushstring 'lucas'
+  +pushstring 'kids'
+   pushstring 'livermore'
+  +pushstring 'lucas2'
+   jump label_
+   decrement_i
+   convert_s
+  @@ -48,7 +52,7 @@
+   pushfalse
+   istypelate
+   greaterthan
+  -newarray 20
+  +newarray 24
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -93,7 +97,16 @@
+   pushstring 'heater'
+   pushstring 'raye'
+   pushstring 'vivian'
+  -newarray 19
+  +pushstring 'livermore'
+  +pushstring 'eason0'
+  +pushstring 'lucas2'
+  +pushstring 'saws'
+  +pushstring 'kids'
+  +pushstring 'model0'
+  +pushstring 'horse'
+  +pushstring 'horse_monster'
+  +pushstring 'horse_triceratops'
+  +newarray 28
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -319,7 +332,7 @@
+   jump label_
+   setproperty storyLevel
+   findproperty ac_maxLevel
+  -pushbyte 16
+  +pushbyte 19
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -3545,7 +3558,7 @@
+   pushfalse
+   convert_d
+   pushstring 'i'
+  -pushbyte 1
+  +pushbyte 8
+   pushstring 'hp0'
+   jump label_
+   equals
+  @@ -3553,9 +3566,9 @@
+   multiply
+   dxnslate
+   lessequals
+  +pushshort 580
+  +pushstring 'mp0'
+   pushshort 500
+  -pushstring 'mp0'
+  -pushshort 400
+   jump label_
+   increment_i
+   subtract_i
+  @@ -3563,9 +3576,9 @@
+   bitnot
+   pop
+   pushstring 'str0'
+  -pushshort 500
+  +pushshort 600
+   pushstring 'lv'
+  -pushbyte 1
+  +pushbyte 0
+   pushstring 'hp'
+   pushbyte 0
+   pushstring 'mp'
+  @@ -3587,7 +3600,7 @@
+   convert_s
+   checkfilter
+   pushfalse
+  -pushstring 'a'
+  +pushstring 'p'
+   jump label_
+   lshift
+   getlocal_2
+  @@ -3611,7 +3624,7 @@
+   greaterthan
+   pushwith
+   convert_u
+  -pushshort 1000
+  +pushbyte 0
+   pushstring 'fake_hp'
+   pushbyte 0
+   newobject 17
+  @@ -3634,7 +3647,7 @@
+   greaterthan
+   getlocal_3
+   pushstring 'i'
+  -pushbyte 2
+  +pushbyte 1
+   pushstring 'hp0'
+   pushshort 550
+   pushstring 'mp0'
+  @@ -3687,7 +3700,7 @@
+   getlex pow
+   pushstring 'shawn'
+   pushstring 'i'
+  -pushbyte 3
+  +pushbyte 1
+   pushstring 'hp0'
+   pushshort 450
+   pushstring 'mp0'
+  @@ -3768,7 +3781,7 @@
+   getlex pow
+   pushstring 'jenny'
+   pushstring 'i'
+  -pushbyte 4
+  +pushbyte 8
+   pushstring 'hp0'
+   pushshort 420
+   pushstring 'mp0'
+  @@ -3801,7 +3814,7 @@
+   urshift
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'p'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -3837,7 +3850,7 @@
+   getlex pow
+   pushstring 'taylor'
+   pushstring 'i'
+  -pushbyte 5
+  +pushbyte 8
+   pushstring 'hp0'
+   pushshort 450
+   pushstring 'mp0'
+  @@ -3871,7 +3884,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  ... [diff truncated: 1207 lines omitted] ...
+   pushstring 'b5'
+  -pushstring 'Vivian 小櫻'
+  +pushstring '忍者．鲁道夫'
+  +newobject 2
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'model0'
+  +pushstring 'en'
+  +pushstring 'Sabrina'
+  +jump label_
+  +pop
+  +subtract
+  +instanceof
+  +pushnan
+  +decrement
+  +nextname
+  +increment
+  +pushstring 'b5'
+  +pushstring '預言審判．薩布麗娜'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12372,9 +12741,9 @@
+   getlex langWords
+   pushstring 'lucas2'
+   pushstring 'en'
+  -pushstring 'Super Lucas'
+  -pushstring 'b5'
+  -pushstring '超級龙介'
+  +pushstring 'Protagonist'
+  +pushstring 'b5'
+  +pushstring '主角'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -13818,9 +14187,9 @@
+   getlex langWords
+   pushstring 'update_text'
+   pushstring 'en'
+  -pushstring 'Last Update 2012.11.17'
+  -pushstring 'b5'
+  -pushstring '最後更新 2012.11.17'
+  +pushstring 'Last Update 2021.05.01'
+  +pushstring 'b5'
+  +pushstring '最後更新 2021.05.01'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -13834,9 +14203,9 @@
+   getlex langWords
+   pushstring 'nextNews_text'
+   pushstring 'en'
+  -pushstring 'More stages are coming!'
+  -pushstring 'b5'
+  -pushstring '故事模式將不斷更新!'
+  +pushstring 'Check out the latest version!'
+  +pushstring 'b5'
+  +pushstring '查看最新版本!'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14842,9 +15211,9 @@
+   negate_i
+   bitand
+   pushstring 'en'
+  -pushstring 'Team 1'
+  -pushstring 'b5'
+  -pushstring '第 1 組'
+  +pushstring 'United States'
+  +pushstring 'b5'
+  +pushstring '美國'
+   jump label_
+   popscope
+   lessequals
+  @@ -14874,9 +15243,9 @@
+   strictequals
+   multiply_i
+   newactivation
+  -pushstring 'Team 2'
+  -pushstring 'b5'
+  -pushstring '第 2 組'
+  +pushstring 'China'
+  +pushstring 'b5'
+  +pushstring '中國'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14890,9 +15259,9 @@
+   getlex langWords
+   pushstring 'Team 3'
+   pushstring 'en'
+  -pushstring 'Team 3'
+  -pushstring 'b5'
+  -pushstring '第 3 組'
+  +pushstring 'Brazil'
+  +pushstring 'b5'
+  +pushstring '巴西'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14906,7 +15275,7 @@
+   getlex langWords
+   pushstring 'Team 4'
+   pushstring 'en'
+  -pushstring 'Team 4'
+  +pushstring 'Brunei'
+   jump label_
+   getlocal_0
+   dxnslate
+  @@ -14916,7 +15285,7 @@
+   bitand
+   greaterequals
+   pushstring 'b5'
+  -pushstring '第 4 組'
+  +pushstring '汶萊'
+   newobject 2
+   jump label_
+   bitand
+  @@ -14988,9 +15357,9 @@
+   getlex langWords
+   pushstring '_captured_'
+   pushstring 'en'
+  -pushstring ' captured '
+  -pushstring 'b5'
+  -pushstring ' 佔領了 '
+  +pushstring ' purchased '
+  +pushstring 'b5'
+  +pushstring ' 收購了 '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15140,14 +15509,14 @@
+   getlex langWords
+   pushstring '_destroyed_'
+   pushstring 'en'
+  -pushstring ' destroyed '
+  +pushstring ' took over '
+   pushstring 'b5'
+   jump label_
+   setlocal_1
+   setlocal_1
+   greaterequals
+   getlocal_3
+  -pushstring ' 攻陷 '
+  +pushstring ' 接管 '
+   newobject 2
+   jump label_
+   greaterthan
+  @@ -15211,7 +15580,7 @@
+   getlex langWords
+   pushstring '_stole_'
+   pushstring 'en'
+  -pushstring ', took '
+  +pushstring ', dealed '
+   jump label_
+   setlocal_0
+   urshift
+  @@ -15219,7 +15588,7 @@
+   popscope
+   negate_i
+   pushstring 'b5'
+  -pushstring ', 奪取 '
+  +pushstring ', 已成交 '
+   jump label_
+   setlocal_0
+   urshift
+  @@ -15245,9 +15614,9 @@
+   convert_u
+   pushstring '_earn_'
+   pushstring 'en'
+  -pushstring ', earned '
+  -pushstring 'b5'
+  -pushstring ', 獲得 '
+  +pushstring ', paid '
+  +pushstring 'b5'
+  +pushstring ', 價值 '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -15372,9 +15741,9 @@
+   getlex langWords
+   pushstring 'teamkillbonus2'
+   pushstring 'en'
+  -pushstring " men!  <font color='#FFFF00'>Team Attack/Defense +10%! (now "
+  -pushstring 'b5'
+  -pushstring " 人!  <font color='#FFFF00'>全隊成員的攻/防 +10%! (現在是 "
+  +pushstring " men!  <font color='#FFFF00'>Team Attack/Defense +25%! (now "
+  +pushstring 'b5'
+  +pushstring " 人!  <font color='#FFFF00'>全隊成員的攻/防 +25%! (現在是 "
+   newobject 2
+   pushfalse
+   iffalse label_
+
+  --- Web_misc::SelectCharPanel.UpdateFrame/0 ---
+  before sig: anonymous_10521() -> void
+  after  sig: anonymous_10521() -> void
+  --- before:Web_misc::SelectCharPanel.UpdateFrame/0
+  +++ after:Web_misc::SelectCharPanel.UpdateFrame/0
+  @@ -2778,7 +2778,7 @@
+   bitor
+   multiply
+   strictequals
+  -pushstring 'leo'
+  +pushstring 'lucas'
+   jump label_
+   instanceof
+   convert_u
+  @@ -2810,39 +2810,143 @@
+   getlocal_0
+   getproperty m
+   getproperty charid
+  +pushstring 'drew'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'shawn'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'jenny'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'jason'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'gordon'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'taylor'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'legge'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'eason'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'vivian'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'yaga'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'leo'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'giggs'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'titto'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'sinan'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'iczzy'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'heater'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'raye'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+   pushstring 'eason0'
+  -equals
+  -dup
+  -iftrue label_
+  -pop
+  -getlocal_0
+  -getproperty m
+  -getproperty charid
+  -pushstring 'eason'
+  -equals
+  -dup
+  -iftrue label_
+  -pop
+  -getlocal_0
+  -getproperty m
+  -getproperty charid
+  -pushstring 'livermore'
+  -equals
+  -dup
+  -iftrue label_
+  -pop
+  -getlocal_0
+  -getproperty m
+  -getproperty charid
+  -pushstring 'heater'
+  -equals
+  -dup
+  -iftrue label_
+  -pop
+  -getlocal_0
+  -getproperty m
+  -getproperty charid
+  -pushstring 'iczzy'
+   equals
+   dup
+   iftrue label_
+  @@ -2858,7 +2962,47 @@
+   pushscope
+   getglobalscope
+   pushnull
+  -pushstring 'raye'
+  +pushstring 'livermore'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  ... [diff truncated: 300 lines omitted] ...
+  +jump label_
+  +callpropvoid draw 2
+  +getlocal_0
+  +jump label_
+  +setlocal_2
+  +add
+  +getlocal_2
+  +astypelate
+  +istypelate
+  +convert_s
+  +getproperty m
+  +getproperty charid
+  +jump label_
+  +dxnslate
+  +divide
+  +negate
+  +increment_i
+  +bitor
+  +multiply
+  +strictequals
+  +pushstring 'heater'
+  +jump label_
+  +instanceof
+  +convert_u
+  +not
+  +negate_i
+  +setlocal_3
+  +getlocal_0
+  +convert_b
+  +equals
+  +jump label_
+  +instanceof
+  +convert_u
+  +not
+  +negate_i
+  +setlocal_3
+  +getlocal_0
+  +convert_b
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'jenny'
+  +equals
+  +dup
+  +jump label_
+  +convert_d
+  +getlocal_3
+  +dxnslate
+  +nextvalue
+  +swap
+  +not
+  +convert_u
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'taylor'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'lucas'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'yaga'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'eason0'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'livermore'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +pushstring 'saws'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty m
+  +getproperty charid
+  +jump label_
+  +pushnull
+  +add_i
+  +decrement_i
+  +astypelate
+  +pushscope
+  +getglobalscope
+  +pushnull
+  +pushstring 'kids'
+  +equals
+  +iffalse label_
+  +getlocal_0
+  +findpropstrict flash.geom::Matrix
+  +constructprop flash.geom::Matrix 0
+  +initproperty matrix
+  +getlocal_0
+  +jump label_
+  +decrement_i
+  +negate_i
+  +setlocal_0
+  +increment_i
+  +not
+  +strictequals
+  +increment
+  +getproperty matrix
+  +getlocal_0
+  +getproperty avatar
+  +getproperty width
+  +getlex Page::CharList
+  +getproperty starBm
+  +getproperty width
+  +subtract
+  +jump label_
+  +decrement_i
+  +negate_i
+  +setlocal_0
+  +increment_i
+  +not
+  +strictequals
+  +increment
+  +pushbyte 92
+  +subtract
+  +getlocal_0
+  +getproperty avatar
+  +getproperty height
+  +getlex Page::CharList
+  +getproperty starBm
+  +getproperty height
+  +jump label_
+  +swap
+  +pushfalse
+  +pushscope
+  +negate_i
+  +pushwith
+  +lessequals
+  +typeof
+  +subtract
+  +pushbyte 56
+  +jump label_
+  +convert_i
+  +not
+  +greaterequals
+  +getglobalscope
+  +getlocal_3
+  +decrement_i
+  +pop
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid translate 2
+  +getlocal_0
+  +getproperty bmd
+  +getlex Page::CharList
+  +getproperty starBm
+  +getlocal_0
+  +getproperty matrix
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid draw 2
+   returnvoid
+
+  --- Game::ObjH.Draw/1#1 ---
+  before sig: anonymous_10986(flash.display::BitmapData) -> void
+  after  sig: anonymous_10986(flash.display::BitmapData) -> void
+  --- before:Game::ObjH.Draw/1
+  +++ after:Game::ObjH.Draw/1#1
+  @@ -58,14 +58,11 @@
+   setproperty drawZ
+   findproperty skipDrawF
+   pushfalse
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -jump label_
+   setproperty skipDrawF
+  +getlex invTime
+  +pushbyte 0
+  +ifngt label_
+  +returnvoid
+   getlex dieCounter
+   pushshort 150
+   ifngt label_
+  @@ -4440,6 +4437,361 @@
+   pop
+   jump label_
+   callpropvoid fillRect 2
+  +getlex hp
+  +getlex mHp
+  +ifle label_
+  +findproperty tempW
+  +pushbyte 68
+  +getlex hp
+  +multiply
+  +jump label_
+  +urshift
+  +bitnot
+  +getlocal_3
+  +setlocal_1
+  +getlex mHp
+  +divide
+  +pushbyte 68
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty tempW
+  +getlex tempW
+  +pushbyte 68
+  +ifle label_
+  +findproperty tempW
+  +pushbyte 68
+  +setproperty tempW
+  +getlex tempRect
+  +getlex bmX
+  +pushbyte 34
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty x
+  +getlex tempRect
+  +getlex bmY
+  +pushbyte 1
+  +add
+  +jump label_
+  +pushwith
+  +urshift
+  +pushscope
+  +coerce_a
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty y
+  +getlex tempRect
+  +getlex tempW
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty width
+  +getlex tempRect
+  +pushbyte 4
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty height
+  +getlocal_1
+  +getlex tempRect
+  +pushint 4446711
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid fillRect 2
+  +findproperty tempW
+  +pushbyte 68
+  +getlex hp
+  +multiply
+  +jump label_
+  +urshift
+  +bitnot
+  +getlocal_3
+  +setlocal_1
+  +getlex mHp
+  +divide
+  +pushshort 136
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty tempW
+  +getlex tempW
+  +pushbyte 68
+  +ifle label_
+  +findproperty tempW
+  +pushbyte 68
+  +setproperty tempW
+  +getlex tempRect
+  +getlex bmX
+  +pushbyte 34
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty x
+  +getlex tempRect
+  +getlex bmY
+  +pushbyte 1
+  +add
+  +jump label_
+  +pushwith
+  +urshift
+  +pushscope
+  +coerce_a
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty y
+  +getlex tempRect
+  +getlex tempW
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty width
+  +getlex tempRect
+  +pushbyte 4
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty height
+  +getlocal_1
+  +getlex tempRect
+  +pushint 65334
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid fillRect 2
+  +findproperty tempW
+  +pushbyte 68
+  +getlex hp
+  +multiply
+  +jump label_
+  +urshift
+  +bitnot
+  +getlocal_3
+  +setlocal_1
+  +getlex mHp
+  +divide
+  +pushshort 204
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty tempW
+  +getlex tempW
+  +pushbyte 68
+  +ifle label_
+  +findproperty tempW
+  +pushbyte 68
+  +setproperty tempW
+  +getlex tempRect
+  +getlex bmX
+  +pushbyte 34
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty x
+  +getlex tempRect
+  +getlex bmY
+  +pushbyte 1
+  +add
+  +jump label_
+  +pushwith
+  +urshift
+  +pushscope
+  +coerce_a
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty y
+  +getlex tempRect
+  +getlex tempW
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty width
+  +getlex tempRect
+  +pushbyte 4
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty height
+  +getlocal_1
+  +getlex tempRect
+  +pushint 16711932
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid fillRect 2
+  +findproperty tempW
+  +pushbyte 68
+  +getlex hp
+  +multiply
+  +jump label_
+  +urshift
+  +bitnot
+  +getlocal_3
+  +setlocal_1
+  +getlex mHp
+  +divide
+  +pushshort 272
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty tempW
+  +getlex tempW
+  +pushbyte 68
+  +ifle label_
+  +findproperty tempW
+  +pushbyte 68
+  +setproperty tempW
+  +getlex tempRect
+  +getlex bmX
+  +pushbyte 34
+  +subtract
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty x
+  +getlex tempRect
+  +getlex bmY
+  +pushbyte 1
+  +add
+  +jump label_
+  +pushwith
+  +urshift
+  +pushscope
+  +coerce_a
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty y
+  +getlex tempRect
+  +getlex tempW
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty width
+  +getlex tempRect
+  +pushbyte 4
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty height
+  +getlocal_1
+  +getlex tempRect
+  +pushint 16776960
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid fillRect 2
+   getlex st
+   getlex mSt
+   ifnlt label_
+
+  --- Game::ObjH.Run/0 ---
+  before sig: anonymous_11117() -> void
+  after  sig: anonymous_11117() -> void
+  --- before:Game::ObjH.Run/0
+  +++ after:Game::ObjH.Run/0
+  @@ -4756,6 +4756,14 @@
+   getlocal_0
+   getlex bt_region
+   initproperty gor
+  +getlex f
+  +getproperty fSpec
+  +pushbyte 100
+  +iflt label_
+  +getlocal_0
+  +getlex f
+  +getproperty fSpec
+  +initproperty invTime
+   getlex hp
+   pushbyte 0
+   ifngt label_
+  @@ -4866,6 +4874,125 @@
+   strictequals
+   add
+   initproperty hp
+  +getlex mHp
+  +getlex hp
+  +getlex hp
+  +pushshort 4
+  +divide
+  +add
+  +jump label_
+  +convert_s
+  +not
+  +setlocal_0
+  +convert_s
+  +negate_i
+  +strictequals
+  +jump label_
+  +convert_s
+  +not
+  +setlocal_0
+  +convert_s
+  +negate_i
+  +strictequals
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+  +getlex spt
+  +getproperty id
+  +pushstring 'titto'
+  +equals
+  +jump label_
+  +pushwith
+  +pushwith
+  +decrement_i
+  +equals
+  +pushfalse
+  +getglobalscope
+  +iffalse label_
+  +findproperty mHp
+  +getlex mHp
+  +initproperty mHp
+  +jump label_
+  +pushbyte 0
+  +pushbyte 1
+  +equals
+  +jump label_
+  +bitand
+  +add_i
+  +equals
+  +setlocal_0
+  +pushscope
+  +not
+  +dup
+  +jump label_
+  +urshift
+  +negate_i
+  +multiply_i
+  +modulo
+  +not
+  +checkfilter
+  +iffalse label_
+  +pop
+  +getlex mHp
+  +getlex mMp
+  +getlex hp
+  +pushshort 2
+  +divide
+  +add
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+  +getlex spt
+  +getproperty id
+  +pushstring 'titto'
+  +equals
+  +jump label_
+  +pushwith
+  +pushwith
+  +decrement_i
+  +equals
+  +pushfalse
+  +getglobalscope
+  +iffalse label_
+  +findproperty mHp
+  +getlex mHp
+  +jump label_
+  +convert_s
+  +not
+  +setlocal_0
+  +convert_s
+  +negate_i
+  +strictequals
+  +jump label_
+  +convert_s
+  +not
+  +setlocal_0
+  +convert_s
+  +negate_i
+  +strictequals
+  +initproperty mHp
+  +jump label_
+  +getlex hp
+  +getlex mHp
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+  +getlex spt
+  +getproperty id
+  +pushstring 'titto'
+  +equals
+  +jump label_
+  +iffalse label_
+  +findproperty mHp
+  +getlex hp
+  +getlex hp
+  +pushshort 4
+  +divide
+  +add
+  +initproperty mHp
+   getlex mp_add
+   jump label_
+   negate_i
+  @@ -4952,6 +5079,41 @@
+   divide
+   pushnan
+   ifne label_
+  +getlex a
+  +getproperty mpBurn
+  +jump label_
+  +getlocal_3
+  +pushnull
+  +getlocal_1
+  +add
+  +coerce_s
+  +pushundefined
+  +coerce_s
+  +pushbyte 0
+  +ifnlt label_
+  +findproperty mp
+  +getlex mp
+  +pushbyte 1
+  +getlex a
+  +getproperty mpBurn
+  +jump label_
+  +decrement
+  +convert_d
+  +checkfilter
+  +pushfalse
+  +convert_s
+  +setlocal_0
+  +swap
+  +subtract
+  +add
+  +initproperty mp
+  +getlex mp
+  +getlex mMp
+  +ifngt label_
+  +findproperty mp
+  +getlex mMp
+  +initproperty mp
+  +jump label_
+   getlex a
+   getproperty mpBurn
+   jump label_
+  @@ -5067,6 +5229,81 @@
+   divide
+   add
+   initproperty mp
+  +getlex st_add
+  +jump label_
+  +negate_i
+  +dup
+  +pushscope
+  +convert_i
+  +convert_u
+  +pushnull
+  +pushbyte 0
+  +ifngt label_
+  +getlex st
+  +jump label_
+  +multiply_i
+  +modulo
+  +pushundefined
+  +setlocal_0
+  +divide
+  +decrement_i
+  +getlex mSt
+  +jump label_
+  +add_i
+  +pop
+  +popscope
+  +modulo
+  +subtract
+  +dxnslate
+  +ifnlt label_
+  +findproperty st
+  +getlex st
+  +getlocal_0
+  +jump label_
+  +typeof
+  +pushscope
+  +lshift
+  +equals
+  +instanceof
+  +increment_i
+  +getproperty mSt
+  +pushbyte 100
+  +divide
+  +add
+  +jump label_
+  +typeof
+  +pushscope
+  +lshift
+  +equals
+  +instanceof
+  +increment_i
+  +initproperty st
+  +findpropstrict st_add
+  +dup
+  +setlocal_1
+  +getproperty st_add
+  +jump label_
+  +pushnan
+  +nextvalue
+  +pushnan
+  +bitnot
+  +strictequals
+  +bitor
+  +greaterequals
+  +decrement_i
+  +setlocal_2
+  +getlocal_1
+  +getlocal_2
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty st_add
+  +kill l2
+  +kill l1
+   getlex mpu
+   pushbyte 0
+   ifngt label_
+  @@ -12228,6 +12465,14 @@
+   setproperty invC
+   kill l2
+   kill l1
+  +getlex invTime
+  +pushbyte 0
+  +ifngt label_
+  +findproperty invTime
+  +getlex invTime
+  +pushbyte 1
+  +subtract
+  +initproperty invTime
+   getlex ice
+   pushbyte 0
+   ifngt label_
+
+  --- Page::GameSettingMenu.<init>/0 ---
+  before sig: anonymous_5948() -> *
+  after  sig: anonymous_5948() -> *
+  --- before:Page::GameSettingMenu.<init>/0
+  +++ after:Page::GameSettingMenu.<init>/0
+  @@ -137,7 +137,224 @@
+   pushstring 'id'
+   pushstring 'village2'
+   newobject 3
+  -newarray 9
+  +pushstring 'value'
+  +pushbyte 8
+  +pushstring 'name'
+  +pushstring 'Hero Base'
+  +pushstring 'id'
+  +pushstring 'story01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 9
+  +pushstring 'name'
+  +pushstring "Giggs' Camp"
+  +pushstring 'id'
+  +pushstring 'story02a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 10
+  +pushstring 'name'
+  +pushstring 'Hero Base at Night'
+  +pushstring 'id'
+  +pushstring 'story02c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 11
+  +pushstring 'name'
+  +pushstring 'Forest at Night'
+  +pushstring 'id'
+  +pushstring 'story02b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 12
+  +pushstring 'name'
+  +pushstring 'Outside Temple'
+  +pushstring 'id'
+  +pushstring 'story03a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 13
+  +pushstring 'name'
+  +pushstring 'Outside Temple Sunset'
+  +pushstring 'id'
+  +pushstring 'story04b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 14
+  +pushstring 'name'
+  +pushstring "Temple's Gate"
+  +pushstring 'id'
+  +pushstring 'story03b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 15
+  +pushstring 'name'
+  +pushstring 'Temple at Night'
+  +pushstring 'id'
+  +pushstring 'story04a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 16
+  +pushstring 'name'
+  +pushstring "Temple's Wall"
+  +pushstring 'id'
+  +pushstring 'story03c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 17
+  +pushstring 'name'
+  +pushstring 'Phoenix Grounds'
+  +pushstring 'id'
+  +pushstring 'story05a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 18
+  +pushstring 'name'
+  +pushstring 'Phoenix Grounds (trees)'
+  +pushstring 'id'
+  +pushstring 'story05a_drama'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 19
+  +pushstring 'name'
+  +pushstring 'Trees'
+  +pushstring 'id'
+  +pushstring 'story05b_drama'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 20
+  +pushstring 'name'
+  +pushstring "Taylor's Illusion"
+  +pushstring 'id'
+  +pushstring 'story06b2'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 21
+  +pushstring 'name'
+  +pushstring 'Prison 1'
+  +pushstring 'id'
+  +pushstring 'prison_drama'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 22
+  +pushstring 'name'
+  +pushstring 'Prison 2'
+  +pushstring 'id'
+  +pushstring 'prison2'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 23
+  +pushstring 'name'
+  +pushstring 'Phoenix Temple'
+  +pushstring 'id'
+  +pushstring 'story06a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 24
+  +pushstring 'name'
+  +pushstring 'Hell'
+  +pushstring 'id'
+  +pushstring 'story06c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 25
+  +pushstring 'name'
+  +pushstring 'Dry Trees'
+  +pushstring 'id'
+  +pushstring 'story06d'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 26
+  +pushstring 'name'
+  +pushstring 'Dry Trees at Night'
+  +pushstring 'id'
+  +pushstring 'story06d2'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 27
+  +pushstring 'name'
+  +pushstring 'Northern Gate'
+  +pushstring 'id'
+  +pushstring 'story07a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 28
+  +pushstring 'name'
+  +pushstring 'Northern Gate at Night'
+  +pushstring 'id'
+  +pushstring 'story07c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 29
+  +pushstring 'name'
+  +pushstring 'Desert'
+  +pushstring 'id'
+  +pushstring 'desert'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 30
+  +pushstring 'name'
+  +pushstring 'Desert at Sunset'
+  +pushstring 'id'
+  +pushstring 'story07b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 31
+  +pushstring 'name'
+  +pushstring 'Mountains'
+  +pushstring 'id'
+  +pushstring 'story07d'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 32
+  +pushstring 'name'
+  +pushstring 'Mud Hill'
+  +pushstring 'id'
+  +pushstring 'hill_mud'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 33
+  +pushstring 'name'
+  +pushstring 'Mud Trees'
+  +pushstring 'id'
+  +pushstring 'trees_mud'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 34
+  +pushstring 'name'
+  +pushstring 'Grass Hill'
+  +pushstring 'id'
+  +pushstring 'hill_grass'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 35
+  +pushstring 'name'
+  +pushstring 'Grass Forest'
+  +pushstring 'id'
+  +pushstring 'forest_grass'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 36
+  +pushstring 'name'
+  +pushstring 'Battle 2'
+  +pushstring 'id'
+  +pushstring 'battle2'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 37
+  +pushstring 'name'
+  +pushstring 'Battle 3'
+  +pushstring 'id'
+  +pushstring 'battle3'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 38
+  +pushstring 'name'
+  +pushstring 'Battle 4'
+  +pushstring 'id'
+  +pushstring 'battle4'
+  +newobject 3
+  +newarray 40
+   jump label_
+   strictequals
+   nextvalue
+  @@ -298,7 +515,21 @@
+   getglobalscope
+   pushstring '12.mp3'
+   newobject 3
+  -newarray 12
+  +pushstring 'value'
+  +pushbyte 11
+  +pushstring 'name'
+  +pushstring 'The Big 3 Theme'
+  +pushstring 'id'
+  +pushstring '11.mp3'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 12
+  +pushstring 'name'
+  +pushstring 'Romance'
+  +pushstring 'id'
+  +pushstring '13.mp3'
+  +newobject 3
+  +newarray 14
+   initproperty musicOption
+   getlocal_0
+   getlex Page::GameSettingMenu__embed_mxml_______assets_icon_music_png_2113015077
+
+  --- Web_misc::SelectCharPanel.<cinit>/0 ---
+  before sig: anonymous_10466() -> *
+  after  sig: anonymous_10466() -> *
+  --- before:Web_misc::SelectCharPanel.<cinit>/0
+  +++ after:Web_misc::SelectCharPanel.<cinit>/0
+  @@ -62,16 +62,16 @@
+   pushstring 'value'
+   pushbyte 0
+   pushstring 'name'
+  -pushstring 'Lucas'
+  -pushstring 'id'
+  -pushstring 'lucas'
+  +pushstring 'Eason'
+  +pushstring 'id'
+  +pushstring 'eason'
+   newobject 3
+   pushstring 'value'
+   pushbyte 1
+   pushstring 'name'
+  -pushstring 'Drew'
+  -pushstring 'id'
+  -pushstring 'drew'
+  +pushstring 'Jason'
+  +pushstring 'id'
+  +pushstring 'jason'
+   newobject 3
+   pushstring 'value'
+   jump label_
+  @@ -100,9 +100,9 @@
+   increment_i
+   getlocal_0
+   getlocal_1
+  -pushstring 'Shawn'
+  -pushstring 'id'
+  -pushstring 'shawn'
+  +pushstring 'Vivian'
+  +pushstring 'id'
+  +pushstring 'vivian'
+   newobject 3
+   pushstring 'value'
+   pushbyte 3
+  @@ -115,9 +115,9 @@
+   increment_i
+   getlocal_0
+   getlocal_1
+  -pushstring 'Jenny'
+  -pushstring 'id'
+  -pushstring 'jenny'
+  +pushstring 'Model'
+  +pushstring 'id'
+  +pushstring 'model0'
+   newobject 3
+   pushstring 'value'
+   pushbyte 4
+  @@ -134,16 +134,16 @@
+   pushstring 'value'
+   pushbyte 5
+   pushstring 'name'
+  -pushstring 'Leo'
+  -pushstring 'id'
+  -pushstring 'leo'
+  +pushstring 'Jenny'
+  +pushstring 'id'
+  +pushstring 'jenny'
+   newobject 3
+   pushstring 'value'
+   pushbyte 6
+   pushstring 'name'
+  -pushstring 'Legge'
+  -pushstring 'id'
+  -pushstring 'legge'
+  +pushstring 'Gordon'
+  +pushstring 'id'
+  +pushstring 'gordon'
+   jump label_
+   convert_s
+   convert_i
+  @@ -153,16 +153,16 @@
+   pushstring 'value'
+   pushbyte 7
+   pushstring 'name'
+  -pushstring 'Eason'
+  -pushstring 'id'
+  -pushstring 'eason'
+  +pushstring 'Giggs'
+  +pushstring 'id'
+  +pushstring 'giggs'
+   newobject 3
+   pushstring 'value'
+   pushbyte 8
+   pushstring 'name'
+  -pushstring 'Eason'
+  -pushstring 'id'
+  -pushstring 'eason0'
+  +pushstring 'Shawn'
+  +pushstring 'id'
+  +pushstring 'shawn'
+   jump label_
+   negate_i
+   setlocal_2
+  @@ -172,9 +172,9 @@
+   pushstring 'value'
+   pushbyte 9
+   pushstring 'name'
+  -pushstring 'Vivian'
+  -pushstring 'id'
+  -pushstring 'vivian'
+  +pushstring 'Leo'
+  +pushstring 'id'
+  +pushstring 'leo'
+   jump label_
+   negate_i
+   setlocal_2
+  @@ -184,9 +184,9 @@
+   pushstring 'value'
+   pushbyte 10
+   pushstring 'name'
+  -pushstring 'Yaga'
+  -pushstring 'id'
+  -pushstring 'yaga'
+  +pushstring 'Eason'
+  +pushstring 'id'
+  +pushstring 'eason0'
+   jump label_
+   multiply_i
+   lshift
+  @@ -196,9 +196,9 @@
+   pushstring 'value'
+   pushbyte 11
+   pushstring 'name'
+  -pushstring 'Jason'
+  -pushstring 'id'
+  -pushstring 'jason'
+  +pushstring 'Yaga'
+  +pushstring 'id'
+  +pushstring 'yaga'
+   newobject 3
+   jump label_
+   add_i
+  @@ -213,9 +213,9 @@
+   increment_i
+   lessthan
+   setlocal_3
+  -pushstring 'Gordon'
+  -pushstring 'id'
+  -pushstring 'gordon'
+  +pushstring 'Drew'
+  +pushstring 'id'
+  +pushstring 'drew'
+   jump label_
+   typeof
+   subtract
+  @@ -230,9 +230,9 @@
+   pushstring 'value'
+   pushbyte 13
+   pushstring 'name'
+  -pushstring 'Giggs'
+  -pushstring 'id'
+  -pushstring 'giggs'
+  +pushstring 'Sinan'
+  +pushstring 'id'
+  +pushstring 'sinan'
+   newobject 3
+   pushstring 'value'
+   pushbyte 14
+  @@ -244,21 +244,21 @@
+   pushstring 'value'
+   pushbyte 15
+   pushstring 'name'
+  -pushstring 'Sinan'
+  -pushstring 'id'
+  -pushstring 'sinan'
+  +pushstring 'Legge'
+  +pushstring 'id'
+  +pushstring 'legge'
+   newobject 3
+   pushstring 'value'
+   pushbyte 16
+   pushstring 'name'
+  -pushstring 'Iczzy'
+  +pushstring 'Saws'
+   pushstring 'id'
+   jump label_
+   bitnot
+   lessthan
+   getlocal_0
+   divide
+  -pushstring 'iczzy'
+  +pushstring 'saws'
+   newobject 3
+   pushstring 'value'
+   pushbyte 17
+  @@ -268,9 +268,9 @@
+   lessthan
+   getlocal_0
+   divide
+  -pushstring 'Heater'
+  -pushstring 'id'
+  -pushstring 'heater'
+  +pushstring 'Lucas'
+  +pushstring 'id'
+  +pushstring 'lucas'
+   newobject 3
+   pushstring 'value'
+   jump label_
+  @@ -293,18 +293,46 @@
+   getlocal_3
+   pushnull
+   lessequals
+  +pushstring 'Kid'
+  +pushstring 'id'
+  +pushstring 'kids'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 19
+  +pushstring 'name'
+  +pushstring 'Livermore'
+  +pushstring 'id'
+  +pushstring 'livermore'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 20
+  +pushstring 'name'
+  +pushstring 'Iczzy'
+  +pushstring 'id'
+  +pushstring 'iczzy'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 21
+  +pushstring 'name'
+   pushstring 'Raye'
+   pushstring 'id'
+   pushstring 'raye'
+   newobject 3
+   pushstring 'value'
+  -pushbyte 19
+  -pushstring 'name'
+  -pushstring 'Livermore'
+  -pushstring 'id'
+  -pushstring 'livermore'
+  -newobject 3
+  -newarray 21
+  +pushbyte 22
+  +pushstring 'name'
+  +pushstring 'Heater'
+  +pushstring 'id'
+  +pushstring 'heater'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 23
+  +pushstring 'name'
+  +pushstring 'Super Lucas'
+  +pushstring 'id'
+  +pushstring 'lucas2'
+  +newobject 3
+  +newarray 25
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Web_misc::BannerGadget.Animate/0 ---
+  before sig: anonymous_3717() -> void
+  after  sig: anonymous_3717() -> void
+  --- before:Web_misc::BannerGadget.Animate/0
+  +++ after:Web_misc::BannerGadget.Animate/0
+  @@ -51,7 +51,7 @@
+   iftrue label_
+   pop
+   getlex Data::Global
+  -getproperty battleMode
+  +getproperty storyMode
+   jump label_
+   bitxor
+   pop
+  @@ -125,100 +125,48 @@
+   kill l1
+   getlocal_0
+   getproperty timerCount
+  -pushbyte 100
+  -ifngt label_
+  -getlocal_0
+  -jump label_
+  -swap
+  -hasnext
+  -lshift
+  -subtract
+  -subtract_i
+  -urshift
+  -subtract
+  -getproperty mouseOn
+  -iftrue label_
+  -findproperty y
+  -getlex y
+  -pushbyte 5
+  -jump label_
+  -getlocal_2
+  -pushnull
+  -pushnan
+  -pushwith
+  -urshift
+  -pushwith
+  -bitnot
+  +pushshort 130
+  +ifnge label_
+  +findproperty x
+  +getlex x
+  +pushbyte 20
+   add
+  -initproperty y
+  -getlex y
+  -pushshort 540
+  +initproperty x
+  +getlex x
+  +getlex Console
+  +getproperty width
+   ifngt label_
+   getlocal_0
+   pushfalse
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -jump label_
+   setproperty visible
+   findpropstrict flash.utils::clearInterval
+   getlocal_0
+   getproperty animateTimer
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -jump label_
+   callpropvoid flash.utils::clearInterval 1
+   getlocal_0
+   pushbyte 0
+   initproperty animateTimer
+   getlocal_0
+  -jump label_
+  -getglobalscope
+  -convert_d
+  -nextvalue
+  -swap
+  -bitnot
+  -popscope
+  -pushfalse
+   pushfalse
+   initproperty mouseOn
+   jump label_
+   getlocal_0
+  -getlocal_0
+  -getproperty ty
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -jump label_
+  -setproperty y
+  +getproperty timerCount
+  +pushshort 40
+  +ifnge label_
+  +findproperty x
+  +getlex x
+  +pushbyte 2
+  +add
+  +initproperty x
+   jump label_
+   getlocal_0
+  -getproperty y
+  -getlocal_0
+  -getproperty ty
+  -ifngt label_
+  -findproperty y
+  -getlex y
+  -pushbyte 10
+  -subtract
+  -initproperty y
+  -getlocal_0
+  -getproperty y
+  -getlocal_0
+  -getproperty ty
+  -ifnlt label_
+  -findproperty y
+  -getlocal_0
+  -getproperty ty
+  -initproperty y
+  +getproperty timerCount
+  +pushshort 10
+  +ifnge label_
+  +findproperty x
+  +getlex x
+  +pushbyte 20
+  +add
+  +initproperty x
+   returnvoid
+
+  --- Game::World.SetVictimCounters/0 ---
+  before sig: anonymous_7532() -> void
+  after  sig: anonymous_7532() -> void
+  --- before:Game::World.SetVictimCounters/0
+  +++ after:Game::World.SetVictimCounters/0
+  @@ -1538,6 +1538,80 @@
+   jump label_
+   setproperty hp
+   getlocal_0
+  +getproperty victim
+  +getproperty mp
+  +getlocal_0
+  +getproperty a1
+  +getproperty j
+  +iflt label_
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty mp
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty mMp
+  +pushshort 500
+  +divide
+  +getlocal_0
+  +getproperty a1
+  +getproperty j
+  +multiply
+  +pushbyte 2
+  +divide
+  +add
+  +setproperty mp
+  +jump label_
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty mp
+  +getlocal_0
+  +getproperty victim
+  +getproperty mp
+  +add
+  +setproperty mp
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty victim
+  +getproperty mp
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty mMp
+  +pushshort 500
+  +divide
+  +getlocal_0
+  +getproperty a1
+  +getproperty j
+  +multiply
+  +subtract
+  +setproperty mp
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty victim
+  +getproperty st
+  +getlocal_0
+  +getproperty victim
+  +getproperty st
+  +pushshort 500
+  +divide
+  +getlocal_0
+  +getproperty a1
+  +getproperty l
+  +multiply
+  +subtract
+  +setproperty st
+  +getlocal_0
+   getproperty attacker
+   jump label_
+   pushundefined
+  @@ -1583,6 +1657,32 @@
+   pop
+   jump label_
+   setproperty hp
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty mp
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty mMp
+  +ifngt label_
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty mMp
+  +setproperty mp
+  +getlocal_0
+  +getproperty victim
+  +getproperty mp
+  +pushbyte 0
+  +ifnlt label_
+  +getlocal_0
+  +getproperty victim
+  +pushbyte 0
+  +setproperty mp
+   getlocal_0
+   getproperty attacker
+   jump label_
+
+  --- Page::TitleScreen.__nextNews_text_click/1 ---
+  before sig: anonymous_7351(flash.events::MouseEvent) -> void
+  after  sig: anonymous_7351(flash.events::MouseEvent) -> void
+  --- before:Page::TitleScreen.__nextNews_text_click/1
+  +++ after:Page::TitleScreen.__nextNews_text_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickStartSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+  @@ -6,100 +8,7 @@
+   newobject 536870911
+   pushscope
+   getlex Data::Global
+  -getproperty lang
+  -pushstring 'b5'
+  -ifne label_
+  -getlex Console
+  -getproperty inHF
+  -iffalse label_
+  -getlex Data::Global
+  -pushstring '../support_b5.html'
+  -jump label_
+  -convert_i
+  -add
+  -pushnan
+  -typeof
+  -negate_i
+  -swap
+  -pop
+  -pushstring '_blank'
+  -pushshort 965
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -pop
+  -pop
+  -jump label_
+  -callpropvoid goURL 3
+  -jump label_
+  -getlex Data::Global
+  -getlex Data::Global
+  -jump label_
+  -nextvalue
+  -divide
+  -nextvalue
+  -newactivation
+  -convert_u
+  -instanceof
+  -decrement_i
+  -getproperty officialWebsiteURL
+  -pushstring 'support_b5.html'
+  -add
+  -pushstring '_blank'
+  -pushshort 965
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -pop
+  -pop
+  -jump label_
+  -callpropvoid goURL 3
+  -jump label_
+  -getlex Console
+  -jump label_
+  -strictequals
+  -lessthan
+  -getlocal_1
+  -divide
+  -divide
+  -convert_b
+  -pushundefined
+  -getproperty inHF
+  -iffalse label_
+  -getlex Data::Global
+  -jump label_
+  -lessequals
+  -setlocal_0
+  -checkfilter
+  -not
+  -subtract
+  -lshift
+  -pushwith
+  -pushstring '../support.html'
+  -pushstring '_blank'
+  -pushshort 965
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -pop
+  -pop
+  -jump label_
+  -callpropvoid goURL 3
+  -jump label_
+  -getlex Data::Global
+  -getlex Data::Global
+  -getproperty officialWebsiteURL
+  -pushstring 'support.html'
+  -add
+  +pushstring 'http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter)'
+   pushstring '_blank'
+   pushshort 965
+   pushfalse
+
+  --- Game::World.AttackItemVictim/0 ---
+  before sig: anonymous_7533() -> void
+  after  sig: anonymous_7533() -> void
+  --- before:Game::World.AttackItemVictim/0
+  +++ after:Game::World.AttackItemVictim/0
+  @@ -488,7 +488,7 @@
+   ifnge label_
+   getlocal_0
+   getproperty victim
+  -pushbyte 10
+  +pushshort 3000
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -927,9 +927,9 @@
+   pushstring '_stole_'
+   callproperty GetWord 1
+   add
+  -pushstring "<font color='#FFFF00'>$"
+  -add
+  -pushshort 200
+  +pushstring "<font color='#FF0000'>$"
+  +add
+  +pushshort 400
+   add
+   pushstring '</font>.  '
+   add
+  @@ -1561,8 +1561,8 @@
+   astypelate
+   getproperty bt_team
+   getproperty ||Game::[]
+  -pushshort 200
+  -subtract
+  +pushshort 400
+  +add
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -1599,8 +1599,8 @@
+   convert_i
+   getproperty bt_team
+   getproperty ||Game::[]
+  -pushshort 200
+  -add
+  +pushshort 400
+  +subtract
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -2209,7 +2209,7 @@
+   callproperty GetWord 1
+   coerce_a
+   add
+  -pushstring "<font color='#FFFF00'>$"
+  +pushstring "<font color='#FF0000'>$"
+   add
+   getlocal_0
+   getproperty victim
+  @@ -2221,7 +2221,7 @@
+   pushbyte 100
+   coerce_a
+   jump label_
+  -pushbyte 50
+  +pushshort 200
+   coerce_a
+   add
+   pushstring '</font>.'
+  @@ -2289,7 +2289,7 @@
+   getproperty bt_team
+   getproperty ||Game::[]
+   pushbyte 100
+  -subtract
+  +add
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -2351,7 +2351,7 @@
+   pushfalse
+   convert_i
+   convert_i
+  -add
+  +subtract
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -2413,43 +2413,43 @@
+   astypelate
+   getproperty bt_team
+   getproperty ||Game::[]
+  -pushbyte 50
+  +pushshort 200
+  +add
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty ||Game::[]
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +jump label_
+  +getlocal_0
+  +getlocal_2
+  +add
+  +nextvalue
+  +getproperty bt_team
+  +pushbyte 0
+  +ifnge label_
+  +getlex Game::World
+  +getproperty bt_money
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty bt_team
+  +getlex Game::World
+  +getproperty bt_money
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getproperty bt_team
+  +getproperty ||Game::[]
+  +pushshort 200
+   subtract
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -pop
+  -jump label_
+  -setproperty ||Game::[]
+  -getlocal_0
+  -getproperty attacker
+  -getproperty aOwner
+  -jump label_
+  -getlocal_0
+  -getlocal_2
+  -add
+  -nextvalue
+  -getproperty bt_team
+  -pushbyte 0
+  -ifnge label_
+  -getlex Game::World
+  -getproperty bt_money
+  -getlocal_0
+  -getproperty attacker
+  -getproperty aOwner
+  -getproperty bt_team
+  -getlex Game::World
+  -getproperty bt_money
+  -getlocal_0
+  -getproperty attacker
+  -getproperty aOwner
+  -getproperty bt_team
+  -getproperty ||Game::[]
+  -pushbyte 50
+  -add
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Game::ObjH.FindTg/0 ---
+  before sig: anonymous_11115() -> void
+  after  sig: anonymous_11115() -> void
+  --- before:Game::ObjH.FindTg/0
+  +++ after:Game::ObjH.FindTg/0
+  @@ -97,73 +97,24 @@
+   getproperty type
+   getlex Data::Spt
+   getproperty HUMAN
+  -jump label_
+  -dup
+  -multiply_i
+  -modulo
+  -convert_u
+  -dup
+  -getlocal_3
+  -divide
+  -equals
+  -dup
+  -jump label_
+  -subtract_i
+  -convert_s
+  -convert_b
+  -pushscope
+  -bitand
+  -multiply_i
+  -urshift
+  -iffalse label_
+  -pop
+  -getlex oo
+  -jump label_
+  -subtract_i
+  -convert_s
+  -convert_b
+  -pushscope
+  -bitand
+  -multiply_i
+  -urshift
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+  +getlex oo
+  +getproperty invTime
+  +pushbyte 0
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+  +getlex oo
+   getproperty ai
+  -jump label_
+  -not
+  -urshift
+  -urshift
+  -convert_b
+  -pushnan
+  -add_i
+  -hasnext
+   getlex Game::C
+  -jump label_
+  -coerce_s
+  -getlocal_0
+  -convert_i
+  -multiply_i
+  -setlocal_0
+  -urshift
+  -setlocal_2
+   getproperty _kneel
+   equals
+  -jump label_
+  -coerce_s
+  -getlocal_0
+  -convert_i
+  -multiply_i
+  -setlocal_0
+  -urshift
+  -setlocal_2
+  -not
+  -dup
+  -jump label_
+  -pushfalse
+  -popscope
+  -convert_u
+  -strictequals
+  -negate
+  -pushfalse
+  -convert_o
+  +not
+  +dup
+   iftrue label_
+   pop
+   getlex oo
+
+  --- Data::Global.LoginStatusMessage/1 ---
+  before sig: anonymous_6935(XML) -> void
+  after  sig: anonymous_6935(XML) -> void
+  --- before:Data::Global.LoginStatusMessage/1
+  +++ after:Data::Global.LoginStatusMessage/1
+  @@ -804,43 +804,43 @@
+   pushstring 'lucas'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 2
+  +getslot 9
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'drew'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 3
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'shawn'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 4
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'jenny'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 5
+  +getslot 9
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'taylor'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 6
+  +getslot 9
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'leo'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 7
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'legge'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 8
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'eason'
+  @@ -852,70 +852,94 @@
+   pushstring 'yaga'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 10
+  +getslot 9
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'jason'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 11
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'gordon'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 12
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'giggs'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 13
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'titto'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 14
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'sinan'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 15
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'iczzy'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 16
+  +getslot 9
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'heater'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 17
+  +getslot 9
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'raye'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 18
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'vivian'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 19
+  +getslot 2
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'livermore'
+   getproperty ||Data::[]
+   getscopeobject 1
+  -getslot 20
+  +getslot 9
+   setproperty ||Data|flash.events::c
+   getlex pow
+   pushstring 'eason0'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'lucas2'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'saws'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'kids'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'model0'
+   getproperty ||Data::[]
+   getscopeobject 1
+   getslot 9
+
+  --- Web_misc::BannerGadget.PageChanged/0 ---
+  before sig: anonymous_3716() -> void
+  after  sig: anonymous_3716() -> void
+  --- before:Web_misc::BannerGadget.PageChanged/0
+  +++ after:Web_misc::BannerGadget.PageChanged/0
+  @@ -276,6 +276,10 @@
+   getproperty banner_gametug
+   coerce mx.containers::Canvas
+   setlocal_1
+  +getlocal_0
+  +getproperty banner_phygame
+  +coerce mx.containers::Canvas
+  +setlocal_1
+   getlocal_1
+   pushtrue
+   jump label_
+  @@ -334,7 +338,7 @@
+   kill l3
+   kill l2
+   getlocal_0
+  -pushtrue
+  +pushfalse
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -417,6 +421,12 @@
+   getlex Page::TitleScreen
+   istypelate
+   iffalse label_
+  +getlex Console
+  +getproperty playingMusic
+  +iftrue label_
+  +getlex Data::Global
+  +pushstring '05.mp3'
+  +callpropvoid PlayMusic 1
+   getlex Console
+   getproperty curPageWeb
+   getlex Page::TitleScreen
+  @@ -517,7 +527,7 @@
+   greaterthan
+   istypelate
+   greaterequals
+  -pushtrue
+  +pushfalse
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -644,13 +654,26 @@
+   not
+   pushstring 'GamePlay'
+   ifne label_
+  +getlex Data::Global
+  +getproperty storyMode
+  +iftrue label_
+  +findpropstrict flash.utils::clearInterval
+  +getlocal_0
+  +getproperty animateTimer
+  +callpropvoid flash.utils::clearInterval 1
+  +getlocal_0
+  +pushbyte 0
+  +setproperty animateTimer
+   getlocal_0
+   getproperty animateTimer
+   pushbyte 0
+   ifeq label_
+   returnvoid
+   getlocal_0
+  -pushbyte 0
+  +pushshort 0
+  +getlocal_1
+  +getproperty width
+  +subtract
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -660,7 +683,12 @@
+   jump label_
+   setproperty x
+   getlocal_0
+  -pushshort 550
+  +pushshort 275
+  +getlocal_1
+  +getproperty height
+  +pushshort 2
+  +divide
+  +subtract
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -670,16 +698,18 @@
+   jump label_
+   setproperty y
+   getlocal_0
+  -pushshort 540
+  +pushshort 275
+   getlocal_1
+   getproperty height
+  +pushshort 2
+  +divide
+  +subtract
+   jump label_
+   swap
+   convert_d
+   convert_u
+   istypelate
+   pushwith
+  -subtract
+   initproperty ty
+   getlocal_0
+   getlocal_1
+  @@ -767,7 +797,7 @@
+   convert_o
+   getlocal_0
+   getproperty Animate
+  -pushbyte 32
+  +pushbyte 20
+   callproperty flash.utils::setInterval 2
+   jump label_
+   pushscope
+
+  --- Game::World.GenLevelUpMsg/0 ---
+  before sig: anonymous_7517() -> void
+  after  sig: anonymous_7517() -> void
+  --- before:Game::World.GenLevelUpMsg/0
+  +++ after:Game::World.GenLevelUpMsg/0
+  @@ -326,6 +326,13 @@
+   setlocal_0
+   lessthan
+   initproperty tempcharid
+  +getlex Data::Global
+  +getproperty ac_sum
+  +pushbyte 0
+  +ifne label_
+  +getlocal_0
+  +pushstring 'lucas'
+  +initproperty tempcharid
+   getlocal_1
+   getlocal l16
+   getlex Data::Global
+  @@ -1262,7 +1269,7 @@
+   pop
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'jenny'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::state
+   pushstring 'a'
+  @@ -1277,7 +1284,7 @@
+   iffalse label_
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'jenny'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::i
+   convert_i
+  @@ -1360,7 +1367,7 @@
+   decrement_i
+   equals
+   bitnot
+  -pushstring 'gordon'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::state
+   pushstring 'a'
+  @@ -1391,7 +1398,7 @@
+   iffalse label_
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'gordon'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::i
+   convert_i
+  @@ -1475,7 +1482,7 @@
+   pop
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'jason'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   jump label_
+   pushundefined
+  @@ -1505,7 +1512,7 @@
+   multiply_i
+   not
+   getproperty pow
+  -pushstring 'jason'
+  +pushstring 'lucas'
+   jump label_
+   pushtrue
+   subtract
+  @@ -1594,7 +1601,7 @@
+   pop
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'taylor'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::state
+   pushstring 'a'
+  @@ -1621,7 +1628,7 @@
+   pushnull
+   convert_u
+   getproperty pow
+  -pushstring 'taylor'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   jump label_
+   increment_i
+  @@ -1716,7 +1723,7 @@
+   pushnull
+   newactivation
+   getproperty pow
+  -pushstring 'giggs'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::state
+   jump label_
+  @@ -1738,7 +1745,7 @@
+   iffalse label_
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'giggs'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::i
+   convert_i
+  @@ -1833,7 +1840,7 @@
+   pop
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'vivian'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::state
+   pushstring 'a'
+  @@ -1848,7 +1855,7 @@
+   iffalse label_
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'vivian'
+  +pushstring 'lucas'
+   getproperty ||Game::[]
+   getproperty ||Game|::i
+   convert_i
+  @@ -3060,7 +3067,16 @@
+   returnvoid
+   getlex Data::Global
+   getproperty trial
+  -iftrue label_
+  +not
+  +dup
+  +iffalse label_
+  +pop
+  +getlex Data::Global
+  +getproperty ac_sum
+  +pushbyte 0
+  +equals
+  +not
+  +iffalse label_
+   getlex Data::Global
+   pushtrue
+   pushfalse
+
+  --- Page::ConfirmBoxWithSummary.CountDown/0 ---
+  before sig: anonymous_3806() -> void
+  after  sig: anonymous_3806() -> void
+  --- before:Page::ConfirmBoxWithSummary.CountDown/0
+  +++ after:Page::ConfirmBoxWithSummary.CountDown/0
+  @@ -158,4 +158,31 @@
+   pop
+   jump label_
+   callpropvoid OnClickNo 0
+  +getlocal_0
+  +getproperty count
+  +pushint 61
+  +ifne label_
+  +getlex Data::Global
+  +getproperty connecting
+  +iffalse label_
+  +getlex Console
+  +pushstring '<chat2><c>'
+  +pushstring '4'
+  +add
+  +pushstring '</c><m><![CDATA[<winteam'
+  +add
+  +getlex Console
+  +getproperty pages
+  +jump label_
+  +pushstring 'GamePlay'
+  +getproperty ||::[]
+  +getlex Page::GamePlay
+  +jump label_
+  +astypelate
+  +getproperty world
+  +getproperty winTeam
+  +add
+  +pushstring '>]]></m></chat2>'
+  +add
+  +callpropvoid sendMessage 1
+   returnvoid
+
+  --- Page::StoryMenu.RefreshButtons/0 ---
+  before sig: anonymous_6717() -> void
+  after  sig: anonymous_6717() -> void
+  --- before:Page::StoryMenu.RefreshButtons/0
+  +++ after:Page::StoryMenu.RefreshButtons/0
+  @@ -619,28 +619,7 @@
+   callpropvoid setStyle 2
+   jump label_
+   getlocal_0
+  -getlex Data::Global
+  -getproperty ac_maxLevel
+  -pushbyte 1
+  -add
+  -getlex Data::Global
+  -jump label_
+  -typeof
+  -coerce_a
+  -greaterequals
+  -add
+  -pushscope
+  -getproperty storyChosen_max
+  -jump label_
+  -pushnan
+  -nextname
+  -popscope
+  -pushfalse
+  -not
+  -getlex Data::Global
+  -getproperty storyChosen_i
+  -subtract
+  -subtract
+  +pushbyte 19
+   initproperty storylevel
+   getlocal_0
+   getproperty avg_level_text
+
+  --- Game::World.Run/2 ---
+  before sig: anonymous_7515(int, int) -> void
+  after  sig: anonymous_7515(int, int) -> void
+  --- before:Game::World.Run/2
+  +++ after:Game::World.Run/2
+  @@ -5309,13 +5309,6 @@
+   getlocal_0
+   getlocal_0
+   getproperty ro
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -pop
+  -jump label_
+   callpropvoid ImplementAttack 1
+   getlocal_0
+   getproperty ro
+  @@ -21365,6 +21358,21 @@
+   setproperty noFunc
+   getlocal_3
+   getlex Data::Global
+  +getproperty connecting
+  +iffalse label_
+  +getlex Console
+  +pushstring '<chat2><c>'
+  +pushstring '4'
+  +add
+  +pushstring '</c><m><![CDATA[<winstory'
+  +add
+  +getlex Data::Global
+  +getproperty storyChosen_i
+  +add
+  +pushstring '>]]></m></chat2>'
+  +add
+  +callpropvoid sendMessage 1
+  +getlex Data::Global
+   pushstring 'StageClear'
+   callproperty GetWord 1
+   getlex Data::Global
+
+  --- Game::ObjH.SetSpt/1 ---
+  before sig: anonymous_10981(Data::Spt) -> void
+  after  sig: anonymous_10981(Data::Spt) -> void
+  --- before:Game::ObjH.SetSpt/1
+  +++ after:Game::ObjH.SetSpt/1
+  @@ -262,6 +262,27 @@
+   getlex spt
+   getproperty id
+   pushstring 'shawn'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlex spt
+  +getproperty id
+  +pushstring 'jenny'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlex spt
+  +getproperty id
+  +pushstring 'vivian'
+  +equals
+  +dup
+  +iftrue label_
+  +pop
+  +getlex spt
+  +getproperty id
+  +pushstring 'sinan'
+   equals
+   dup
+   iftrue label_
+
+  --- Page::BattleSettingMenu.<init>/0 ---
+  before sig: anonymous_4063() -> *
+  after  sig: anonymous_4063() -> *
+  --- before:Page::BattleSettingMenu.<init>/0
+  +++ after:Page::BattleSettingMenu.<init>/0
+  @@ -276,7 +276,21 @@
+   swap
+   multiply
+   newobject 3
+  -newarray 12
+  +pushstring 'value'
+  +pushbyte 11
+  +pushstring 'name'
+  +pushstring 'The Big 3 Theme'
+  +pushstring 'id'
+  +pushstring '11.mp3'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 12
+  +pushstring 'name'
+  +pushstring 'Romance'
+  +pushstring 'id'
+  +pushstring '13.mp3'
+  +newobject 3
+  +newarray 14
+   initproperty musicOption
+   getlocal_0
+   getlex Page::BattleSettingMenu__embed_mxml_______assets_icon_music_png_2113015077
+
+  --- Page::GameSettingMenu.<init>::<nested fn 89>/0 ---
+  before sig: anonymous_5882() -> Object
+  after  sig: anonymous_5882() -> Object
+  --- before:Page::GameSettingMenu.<init>::<nested fn 89>/0
+  +++ after:Page::GameSettingMenu.<init>::<nested fn 89>/0
+  @@ -8,11 +8,11 @@
+   pushstring 'minimum'
+   pushbyte 0
+   pushstring 'maximum'
+  -pushbyte 30
+  +pushbyte 100
+   pushstring 'liveDragging'
+   pushfalse
+   pushstring 'value'
+  -pushbyte 3
+  +pushbyte 0
+   pushstring 'snapInterval'
+   pushbyte 1
+   pushstring 'showDataTip'
+  @@ -29,10 +29,11 @@
+   pushfalse
+   pushstring 'labels'
+   pushbyte 0
+  -pushbyte 10
+  -pushbyte 20
+  -pushbyte 30
+  -newarray 4
+  +pushbyte 25
+  +pushbyte 50
+  +pushbyte 75
+  +pushbyte 100
+  +newarray 5
+   jump label_
+   convert_b
+   divide
+
+  --- Game::World.<cinit>/0 ---
+  before sig: anonymous_7492() -> *
+  after  sig: anonymous_7492() -> *
+  --- before:Game::World.<cinit>/0
+  +++ after:Game::World.<cinit>/0
+  @@ -2111,8 +2111,18 @@
+   pop
+   jump label_
+   setproperty bt_team
+  +findproperty bt_campe_earn
+  +pushbyte 236
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty bt_camp_earn
+   findproperty bt_mine_earn
+  -pushbyte 5
+  +pushbyte 10
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Page::GameSettingMenu.<init>::<nested fn 98>/0 ---
+  before sig: anonymous_5891() -> Object
+  after  sig: anonymous_5891() -> Object
+  --- before:Page::GameSettingMenu.<init>::<nested fn 98>/0
+  +++ after:Page::GameSettingMenu.<init>::<nested fn 98>/0
+  @@ -16,11 +16,11 @@
+   setlocal_2
+   pushbyte 0
+   pushstring 'maximum'
+  -pushbyte 10
+  +pushbyte 100
+   pushstring 'liveDragging'
+   pushfalse
+   pushstring 'value'
+  -pushbyte 3
+  +pushbyte 0
+   pushstring 'snapInterval'
+   pushbyte 1
+   pushstring 'showDataTip'
+  @@ -39,9 +39,11 @@
+   hasnext
+   subtract_i
+   pushwith
+  -pushbyte 5
+  -pushbyte 10
+  -newarray 3
+  +pushbyte 25
+  +pushbyte 50
+  +pushbyte 75
+  +pushbyte 100
+  +newarray 5
+   pushstring 'tickInterval'
+   pushbyte 1
+   newobject 11
+
+  --- Console.PagePop/0 ---
+  before sig: anonymous_939() -> void
+  after  sig: anonymous_939() -> void
+  --- before:Console.PagePop/0
+  +++ after:Console.PagePop/0
+  @@ -86,6 +86,17 @@
+   decrement
+   getproperty ||flash.geom::[]
+   setproperty pageID
+  +getlex pageID
+  +pushstring 'TitleScreen'
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+  +pushstring 'TitleScreen'
+  +pushstring 'TitleScreen'
+  +equals
+  +jump label_
+  +iffalse label_
+   getlex pageID
+   pushstring 'Testing'
+   equals
+
+  --- Console.PagePush/1 ---
+  before sig: anonymous_940(String) -> void
+  after  sig: anonymous_940(String) -> void
+  --- before:Console.PagePush/1
+  +++ after:Console.PagePush/1
+  @@ -252,6 +252,16 @@
+   findproperty pageID
+   getlocal_1
+   setproperty pageID
+  +getlex pageID
+  +pushstring 'MainMenu'
+  +ifne label_
+  +getlex Data::Global
+  +getproperty music
+  +pushstring 'off'
+  +ifne label_
+  +getlex Data::Global
+  +pushstring '05.mp3'
+  +callpropvoid PlayMusic 1
+   getlex pageID
+   pushstring 'Testing'
+   equals
+
+  --- Game::World.CheckRepel/2 ---
+  before sig: anonymous_7542(Game::Obj, Game::Obj) -> void
+  after  sig: anonymous_7542(Game::Obj, Game::Obj) -> void
+  --- before:Game::World.CheckRepel/2
+  +++ after:Game::World.CheckRepel/2
+  @@ -5,6 +5,16 @@
+   returnvoid
+   newobject 536870911
+   pushscope
+  +getlocal_1
+  +getproperty invTime
+  +pushbyte 0
+  +ifngt label_
+  +returnvoid
+  +getlocal_2
+  +getproperty invTime
+  +pushbyte 0
+  +ifngt label_
+  +returnvoid
+   getlocal_1
+   getproperty repelable
+   not
+
+  --- Console.readComputerListMsg/1 ---
+  before sig: anonymous_962(XML) -> void
+  after  sig: anonymous_962(XML) -> void
+  --- before:Console.readComputerListMsg/1
+  +++ after:Console.readComputerListMsg/1
+  @@ -274,6 +274,9 @@
+   getproperty cid
+   ifne label_
+   getlex Console
+  +pushstring '/me [ver.HLF 01]<hlf><ver.HLF_01></hlf>'
+  +callpropvoid sendChat 1
+  +getlex Console
+   getproperty main
+   getproperty chatGadget
+   getlex Data::Global
+  @@ -285,6 +288,9 @@
+   pushstring 'CCCCFF'
+   callpropvoid Write 3
+   jump label_
+  +getlex Console
+  +pushstring '/me [ver.HLF 01]<hlf><ver.HLF_01></hlf>'
+  +callpropvoid sendChat 1
+   getlex Console
+   getproperty main
+   getproperty chatGadget
+
+  --- Game::World.AttackHumanVictim/0 ---
+  before sig: anonymous_7534() -> void
+  after  sig: anonymous_7534() -> void
+  --- before:Game::World.AttackHumanVictim/0
+  +++ after:Game::World.AttackHumanVictim/0
+  @@ -12,6 +12,12 @@
+   add_i
+   pushscope
+   pushscope
+  +getlocal_0
+  +getproperty a1
+  +getproperty dx
+  +pushstring '-2'
+  +ifne label_
+  +returnvoid
+   getlocal_0
+   getproperty a1
+   getproperty effect
+
+  --- Page::CharMenu.OnEnter/0 ---
+  before sig: anonymous_2796() -> void
+  after  sig: anonymous_2796() -> void
+  --- before:Page::CharMenu.OnEnter/0
+  +++ after:Page::CharMenu.OnEnter/0
+  @@ -22,6 +22,12 @@
+   pop
+   jump label_
+   setproperty serverClientPage
+  +getlex Console
+  +getproperty playingMusic
+  +iftrue label_
+  +getlex Data::Global
+  +pushstring '05.mp3'
+  +callpropvoid PlayMusic 1
+   getlex Data::Global
+   getproperty connecting
+   iffalse label_
+
+  --- Page::ConfirmBoxWithSummary.OnClickNo/0 ---
+  before sig: anonymous_3808() -> void
+  after  sig: anonymous_3808() -> void
+  --- before:Page::ConfirmBoxWithSummary.OnClickNo/0
+  +++ after:Page::ConfirmBoxWithSummary.OnClickNo/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickBackSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+  @@ -5,6 +7,9 @@
+   returnvoid
+   newobject 536870911
+   pushscope
+  +getlex Console
+  +pushfalse
+  +setproperty playingMusic
+   getlex Console
+   pushfalse
+   iffalse label_
+
+  --- Page::GamePlay.PlayMusic/0 ---
+  before sig: anonymous_2957() -> void
+  after  sig: anonymous_2957() -> void
+  --- before:Page::GamePlay.PlayMusic/0
+  +++ after:Page::GamePlay.PlayMusic/0
+  @@ -1,3 +1,8 @@
+  +getlex Data::Global
+  +callpropvoid StopMusic 0
+  +getlex Console
+  +pushtrue
+  +setproperty playingMusic
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Web_misc::BannerGadget.MouseOverBanner/2 ---
+  before sig: anonymous_3712(Web_misc::ImageSmoothed, Web_misc::ImageSmoothed) -> void
+  after  sig: anonymous_3712(Web_misc::ImageSmoothed, Web_misc::ImageSmoothed) -> void
+  --- before:Web_misc::BannerGadget.MouseOverBanner/2
+  +++ after:Web_misc::BannerGadget.MouseOverBanner/2
+  @@ -19,7 +19,6 @@
+   lshift
+   bitxor
+   setlocal l4
+  -getlocal_0
+   jump label_
+   subtract_i
+   checkfilter
+  @@ -28,7 +27,7 @@
+   convert_d
+   greaterequals
+   bitor
+  -getproperty mouseOn
+  +pushtrue
+   jump label_
+   not
+   coerce_a
+  @@ -125,6 +124,6 @@
+   bitxor
+   convert_i
+   decrement_i
+  -pushtrue
+  +pushfalse
+   initproperty mouseOn
+   returnvoid
+
+  --- Game::Obj.SetSpt/1 ---
+  before sig: anonymous_10926(Data::Spt) -> void
+  after  sig: anonymous_10926(Data::Spt) -> void
+  --- before:Game::Obj.SetSpt/1
+  +++ after:Game::Obj.SetSpt/1
+  @@ -65,13 +65,15 @@
+   dup
+   setlocal_2
+   initproperty mHp
+  -getlocal_2
+   kill l2
+   jump label_
+   strictequals
+   pushnan
+   convert_b
+   urshift
+  +getlocal_0
+  +getproperty spt
+  +getproperty mHp
+   initproperty hp
+   getlocal_0
+   getlocal_0
+
+  --- Game::World.Killed/2 ---
+  before sig: anonymous_7528(Game::Obj, Game::Obj) -> void
+  after  sig: anonymous_7528(Game::Obj, Game::Obj) -> void
+  --- before:Game::World.Killed/2
+  +++ after:Game::World.Killed/2
+  @@ -217,7 +217,7 @@
+   getlocal_1
+   getproperty bt_team
+   getproperty ||Game::[]
+  -pushshort 250
+  +pushint 1410065407
+   lessequals
+   iffalse label_
+   getlex Game::World
+  @@ -239,7 +239,7 @@
+   getproperty ||Game::[]
+   getlex Number
+   astypelate
+  -pushdouble 0.1
+  +pushdouble 0.25
+   add
+   pushfalse
+   iffalse label_
+
+  --- Page::GamePlay.OnEnter/0 ---
+  before sig: anonymous_2948() -> void
+  after  sig: anonymous_2948() -> void
+  --- before:Page::GamePlay.OnEnter/0
+  +++ after:Page::GamePlay.OnEnter/0
+  @@ -47,4 +47,8 @@
+   getlocal_0
+   pushfalse
+   initproperty startedgame_sent
+  +getlex Console
+  +getproperty main
+  +getproperty bannerGadget
+  +callpropvoid PageChanged 0
+   returnvoid
+
+  --- Page::MainMenu.<init>::<nested fn 1>/0 ---
+  before sig: anonymous_3174() -> Object
+  after  sig: anonymous_3174() -> Object
+  --- before:Page::MainMenu.<init>::<nested fn 1>/0
+  +++ after:Page::MainMenu.<init>::<nested fn 1>/0
+  @@ -12,8 +12,8 @@
+   checkfilter
+   newactivation
+   divide
+  -pushbyte 252
+  +pushbyte 0
+   pushstring 'verticalCenter'
+  -pushbyte 164
+  +pushbyte 0
+   newobject 3
+   returnvalue
+
+  --- Page::MemberChangeName.<init>::<nested fn 62>/0 ---
+  before sig: anonymous_5124() -> Object
+  after  sig: anonymous_5124() -> Object
+  --- before:Page::MemberChangeName.<init>::<nested fn 62>/0
+  +++ after:Page::MemberChangeName.<init>::<nested fn 62>/0
+  @@ -6,8 +6,8 @@
+   newobject 536870911
+   getlex _embed_mxml_______assets_title_small_png_778843483
+   pushstring 'horizontalCenter'
+  -pushbyte 0
+  +pushshort 300
+   pushstring 'top'
+  -pushbyte 10
+  +pushshort 320
+   newobject 3
+   returnvalue
+
+  --- Page::MemberChangePassword.<init>::<nested fn 66>/0 ---
+  before sig: anonymous_5285() -> Object
+  after  sig: anonymous_5285() -> Object
+  --- before:Page::MemberChangePassword.<init>::<nested fn 66>/0
+  +++ after:Page::MemberChangePassword.<init>::<nested fn 66>/0
+  @@ -6,8 +6,8 @@
+   newobject 536870911
+   getlex _embed_mxml_______assets_title_small_png_778843483
+   pushstring 'horizontalCenter'
+  -pushbyte 0
+  +pushshort 300
+   pushstring 'top'
+  -pushbyte 10
+  +pushshort 320
+   newobject 3
+   returnvalue
+
+  --- Page::MemberForgetPassword.<init>::<nested fn 50>/0 ---
+  before sig: anonymous_3301() -> Object
+  after  sig: anonymous_3301() -> Object
+  --- before:Page::MemberForgetPassword.<init>::<nested fn 50>/0
+  +++ after:Page::MemberForgetPassword.<init>::<nested fn 50>/0
+  @@ -6,9 +6,9 @@
+   newobject 536870911
+   getlex _embed_mxml_______assets_title_small_png_778843483
+   pushstring 'horizontalCenter'
+  -pushbyte 0
+  +pushshort 300
+   pushstring 'top'
+  -pushbyte 10
+  +pushshort 320
+   jump label_
+   not
+   pushwith
+
+  --- Page::MemberLogin.<init>::<nested fn 1>/0 ---
+  before sig: anonymous_5375() -> Object
+  after  sig: anonymous_5375() -> Object
+  --- before:Page::MemberLogin.<init>::<nested fn 1>/0
+  +++ after:Page::MemberLogin.<init>::<nested fn 1>/0
+  @@ -6,8 +6,8 @@
+   newobject 536870911
+   getlex _embed_mxml_______assets_title_screen_gif_840300709
+   pushstring 'horizontalCenter'
+  -pushbyte 252
+  +pushbyte 0
+   pushstring 'verticalCenter'
+  -pushbyte 134
+  +pushbyte 0
+   newobject 3
+   returnvalue
+
+  --- Page::MemberRegister.<init>::<nested fn 97>/0 ---
+  before sig: anonymous_6421() -> Object
+  after  sig: anonymous_6421() -> Object
+  --- before:Page::MemberRegister.<init>::<nested fn 97>/0
+  +++ after:Page::MemberRegister.<init>::<nested fn 97>/0
+  @@ -6,8 +6,8 @@
+   newobject 536870911
+   getlex _embed_mxml_______assets_title_small_png_778843483
+   pushstring 'horizontalCenter'
+  -pushbyte 0
+  +pushshort 300
+   pushstring 'top'
+  -pushbyte 10
+  +pushshort 320
+   newobject 3
+   returnvalue
+
+  --- Page::TitleScreen.<init>::<nested fn 1>/0 ---
+  before sig: anonymous_7191() -> Object
+  after  sig: anonymous_7191() -> Object
+  --- before:Page::TitleScreen.<init>::<nested fn 1>/0
+  +++ after:Page::TitleScreen.<init>::<nested fn 1>/0
+  @@ -6,8 +6,8 @@
+   newobject 536870911
+   getlex _embed_mxml_______assets_title_screen_gif_840300709
+   pushstring 'horizontalCenter'
+  -pushbyte 252
+  +pushbyte 0
+   pushstring 'verticalCenter'
+  -pushbyte 164
+  +pushbyte 0
+   newobject 3
+   returnvalue
+
+  --- Web_misc::BannerGadget.__banner_ffwc_click/1 ---
+  before sig: anonymous_3730(flash.events::MouseEvent) -> void
+  after  sig: anonymous_3730(flash.events::MouseEvent) -> void
+  --- before:Web_misc::BannerGadget.__banner_ffwc_click/1
+  +++ after:Web_misc::BannerGadget.__banner_ffwc_click/1
+  @@ -1,6 +1,6 @@
+   getlocal_0
+  -pushbyte 37
+  -pushbyte 34
+  +pushbyte 0
+  +pushbyte 0
+   ifne label_
+   returnvoid
+   newobject 536870911
+
+  --- Web_misc::BannerGadget.__banner_gametug_click/1 ---
+  before sig: anonymous_3733(flash.events::MouseEvent) -> void
+  after  sig: anonymous_3733(flash.events::MouseEvent) -> void
+  --- before:Web_misc::BannerGadget.__banner_gametug_click/1
+  +++ after:Web_misc::BannerGadget.__banner_gametug_click/1
+  @@ -1,6 +1,6 @@
+   getlocal_0
+  -pushbyte 37
+  -pushbyte 34
+  +pushbyte 0
+  +pushbyte 0
+   ifne label_
+   returnvoid
+   newobject 536870911
+
+  --- Web_misc::BannerGadget.__banner_hf_click/1 ---
+  before sig: anonymous_3721(flash.events::MouseEvent) -> void
+  after  sig: anonymous_3721(flash.events::MouseEvent) -> void
+  --- before:Web_misc::BannerGadget.__banner_hf_click/1
+  +++ after:Web_misc::BannerGadget.__banner_hf_click/1
+  @@ -1,6 +1,6 @@
+   getlocal_0
+  -pushbyte 37
+  -pushbyte 34
+  +pushbyte 0
+  +pushbyte 0
+   ifne label_
+   returnvoid
+   newobject 536870911
+
+  --- Web_misc::BannerGadget.__banner_lf2_click/1 ---
+  before sig: anonymous_3724(flash.events::MouseEvent) -> void
+  after  sig: anonymous_3724(flash.events::MouseEvent) -> void
+  --- before:Web_misc::BannerGadget.__banner_lf2_click/1
+  +++ after:Web_misc::BannerGadget.__banner_lf2_click/1
+  @@ -1,6 +1,6 @@
+   getlocal_0
+  -pushbyte 37
+  -pushbyte 34
+  +pushbyte 0
+  +pushbyte 0
+   ifne label_
+   returnvoid
+   newobject 536870911
+
+  --- Web_misc::BannerGadget.__banner_phygame_click/1 ---
+  before sig: anonymous_3736(flash.events::MouseEvent) -> void
+  after  sig: anonymous_3736(flash.events::MouseEvent) -> void
+  --- before:Web_misc::BannerGadget.__banner_phygame_click/1
+  +++ after:Web_misc::BannerGadget.__banner_phygame_click/1
+  @@ -1,6 +1,6 @@
+   getlocal_0
+  -pushbyte 37
+  -pushbyte 34
+  +pushbyte 0
+  +pushbyte 0
+   ifne label_
+   returnvoid
+   newobject 536870911
+
+  --- Web_misc::BannerGadget.__banner_ztage_click/1 ---
+  before sig: anonymous_3727(flash.events::MouseEvent) -> void
+  after  sig: anonymous_3727(flash.events::MouseEvent) -> void
+  --- before:Web_misc::BannerGadget.__banner_ztage_click/1
+  +++ after:Web_misc::BannerGadget.__banner_ztage_click/1
+  @@ -1,6 +1,6 @@
+   getlocal_0
+  -pushbyte 37
+  -pushbyte 34
+  +pushbyte 0
+  +pushbyte 0
+   ifne label_
+   returnvoid
+   newobject 536870911
+
+  --- Web_misc::Gadget.OnClickForum/0 ---
+  before sig: anonymous_3039() -> void
+  after  sig: anonymous_3039() -> void
+  --- before:Web_misc::Gadget.OnClickForum/0
+  +++ after:Web_misc::Gadget.OnClickForum/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickStartSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+  @@ -6,7 +8,7 @@
+   newobject 536870911
+   pushscope
+   getlex Data::Global
+  -pushstring 'http://ztage.com/forum'
+  +pushstring 'http://hf-empire.top/forum/'
+   pushstring '_blank'
+   pushshort 965
+   pushfalse
+
+  --- Data::Global.PlayMusic/1 ---
+  before sig: anonymous_6996(String) -> void
+  after  sig: anonymous_6996(String) -> void
+  --- before:Data::Global.PlayMusic/1
+  +++ after:Data::Global.PlayMusic/1
+  @@ -6,6 +6,9 @@
+   pushstring 'off'
+   ifne label_
+   returnvoid
+  +getlex Console
+  +pushtrue
+  +setproperty playingMusic
+   getlex Data::Global
+   getlocal_1
+   setproperty music
+
+  --- Data::Global.StopMusic/0 ---
+  before sig: anonymous_6995() -> void
+  after  sig: anonymous_6995() -> void
+  --- before:Data::Global.StopMusic/0
+  +++ after:Data::Global.StopMusic/0
+  @@ -8,4 +8,7 @@
+   findproperty musicC
+   pushnull
+   setproperty musicC
+  +getlex Console
+  +pushfalse
+  +setproperty playingMusic
+   returnvoid
+
+  --- Page::GamePlay.Init/0 ---
+  before sig: anonymous_2949() -> void
+  after  sig: anonymous_2949() -> void
+  --- before:Page::GamePlay.Init/0
+  +++ after:Page::GamePlay.Init/0
+  @@ -84,6 +84,9 @@
+   pop
+   jump label_
+   callpropvoid sendMessage 1
+  +getlocal_0
+  +pushtrue
+  +setproperty startedgame_sent
+   getlex Data::Global
+   pushstring 'FIGHTING'
+   pushfalse
+
+  --- Page::GamePlay.OnLeave/0 ---
+  before sig: anonymous_2958() -> void
+  after  sig: anonymous_2958() -> void
+  --- before:Page::GamePlay.OnLeave/0
+  +++ after:Page::GamePlay.OnLeave/0
+  @@ -148,6 +148,9 @@
+   multiply
+   getproperty noNeedTurnOffMusic
+   iftrue label_
+  +getlex Console
+  +pushfalse
+  +setproperty playingMusic
+   getlex Data::Global
+   getproperty musicC
+   pushnull
+
+  --- Page::Testing.PlayMusic/0 ---
+  before sig: anonymous_3380() -> void
+  after  sig: anonymous_3380() -> void
+  --- before:Page::Testing.PlayMusic/0
+  +++ after:Page::Testing.PlayMusic/0
+  @@ -14,6 +14,9 @@
+   getlex flash.media::Sound
+   astypelate
+   initproperty bgm
+  +getlex Console
+  +pushtrue
+  +setproperty playingMusic
+   getlex Data::Global
+   jump label_
+   getlocal_3
+
+  --- Data::Global.SetManlistNameAccordingToClient/0 ---
+  before sig: anonymous_6982() -> void
+  after  sig: anonymous_6982() -> void
+  --- before:Data::Global.SetManlistNameAccordingToClient/0
+  +++ after:Data::Global.SetManlistNameAccordingToClient/0
+  @@ -38,6 +38,6 @@
+   iflt label_
+   inclocal_i l2
+   getlocal_2
+  -pushbyte 4
+  +pushbyte 8
+   iflt label_
+   returnvoid
+
+  --- Game::ObjH.Reset/0 ---
+  before sig: anonymous_11142() -> void
+  after  sig: anonymous_11142() -> void
+  --- before:Game::ObjH.Reset/0
+  +++ after:Game::ObjH.Reset/0
+  @@ -139,7 +139,7 @@
+   convert_i
+   initproperty obsx
+   getlocal_0
+  -pushbyte 3
+  +pushbyte 1
+   initproperty horseLife
+   findproperty classlevel
+   pushbyte 0
+
+  --- Page::AlertBox.OnClickOk/0 ---
+  before sig: anonymous_2932() -> void
+  after  sig: anonymous_2932() -> void
+  --- before:Page::AlertBox.OnClickOk/0
+  +++ after:Page::AlertBox.OnClickOk/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickBackSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::AlertBox2.OnClickOk/0 ---
+  before sig: anonymous_5586() -> void
+  after  sig: anonymous_5586() -> void
+  --- before:Page::AlertBox2.OnClickOk/0
+  +++ after:Page::AlertBox2.OnClickOk/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickBackSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::AlertNews.OnClickOk/0 ---
+  before sig: anonymous_6264() -> void
+  after  sig: anonymous_6264() -> void
+  --- before:Page::AlertNews.OnClickOk/0
+  +++ after:Page::AlertNews.OnClickOk/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickBackSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.OnClickBack/0 ---
+  before sig: anonymous_4077() -> void
+  after  sig: anonymous_4077() -> void
+  --- before:Page::BattleSettingMenu.OnClickBack/0
+  +++ after:Page::BattleSettingMenu.OnClickBack/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickBackSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.OnClickCancel/0 ---
+  before sig: anonymous_4078() -> void
+  after  sig: anonymous_4078() -> void
+  --- before:Page::BattleSettingMenu.OnClickCancel/0
+  +++ after:Page::BattleSettingMenu.OnClickCancel/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickBackSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.OnClickNext/0 ---
+  before sig: anonymous_4072() -> void
+  after  sig: anonymous_4072() -> void
+  --- before:Page::BattleSettingMenu.OnClickNext/0
+  +++ after:Page::BattleSettingMenu.OnClickNext/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickStartSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.OnClickRedoRandom/0 ---
+  before sig: anonymous_4079() -> void
+  after  sig: anonymous_4079() -> void
+  --- before:Page::BattleSettingMenu.OnClickRedoRandom/0
+  +++ after:Page::BattleSettingMenu.OnClickRedoRandom/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickStartSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.OnMusicChange/0 ---
+  before sig: anonymous_4082() -> void
+  after  sig: anonymous_4082() -> void
+  --- before:Page::BattleSettingMenu.OnMusicChange/0
+  +++ after:Page::BattleSettingMenu.OnMusicChange/0
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_CustomText1_click/1 ---
+  before sig: anonymous_4113(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4113(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_CustomText1_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_CustomText1_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickStartSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_CustomText2_click/1 ---
+  before sig: anonymous_4114(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4114(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_CustomText2_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_CustomText2_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickStartSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton10_click/1 ---
+  before sig: anonymous_4128(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4128(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton10_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton10_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton11_click/1 ---
+  before sig: anonymous_4129(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4129(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton11_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton11_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton12_click/1 ---
+  before sig: anonymous_4130(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4130(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton12_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton12_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton13_click/1 ---
+  before sig: anonymous_4131(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4131(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton13_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton13_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton14_click/1 ---
+  before sig: anonymous_4132(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4132(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton14_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton14_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton15_click/1 ---
+  before sig: anonymous_4133(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4133(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton15_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton15_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton16_click/1 ---
+  before sig: anonymous_4134(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4134(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton16_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton16_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton17_click/1 ---
+  before sig: anonymous_4135(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4135(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton17_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton17_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton3_click/1 ---
+  before sig: anonymous_4121(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4121(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton3_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton3_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton4_click/1 ---
+  before sig: anonymous_4122(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4122(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton4_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton4_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton5_click/1 ---
+  before sig: anonymous_4123(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4123(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton5_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton5_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton6_click/1 ---
+  before sig: anonymous_4124(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4124(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton6_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton6_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton7_click/1 ---
+  before sig: anonymous_4125(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4125(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton7_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton7_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  --- Page::BattleSettingMenu.___BattleSettingMenu_GlassButton8_click/1 ---
+  before sig: anonymous_4126(flash.events::MouseEvent) -> void
+  after  sig: anonymous_4126(flash.events::MouseEvent) -> void
+  --- before:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton8_click/1
+  +++ after:Page::BattleSettingMenu.___BattleSettingMenu_GlassButton8_click/1
+  @@ -1,3 +1,5 @@
+  +getlex Console
+  +callpropvoid ClickButtonSound 0
+   getlocal_0
+   pushbyte 37
+   pushbyte 34
+
+  ... 153 additional changed method(s) omitted (use --max-unified N or JSON/HTML output)
+
+ADDED CONSTANT STRINGS (showing 40 of 250)
+  + ' Took over '
+  + " men!  <font color='#FFFF00'>Team Attack/Defense +25%! (now "
+  + ' purchased '
+  + ' took over '
+  + " 人!  <font color='#FFFF00'>全隊成員的攻/防 +25%! (現在是 "
+  + ' 接管 '
+  + ' 收購了 '
+  + ', Dealed '
+  + ', dealed '
+  + ', paid '
+  + ', 價值 '
+  + ', 已成交 '
+  + '----'
+  + '-2'
+  + '/me [ver.HLF 01]<hlf><ver.HLF_01></hlf>'
+  + '/me [ver.HLF 03]<hlf><ver.HLF_03></hlf>'
+  + '/me [ver.HLF 04]<hlf><ver.HLF_04></hlf>'
+  + '/me [ver.HLF 14]<hlf><ver.HLF_14></hlf>'
+  + '/me [ver.HLF 15]'
+  + '/me [ver.HLF 17]<hlf><ver.HLF_14></hlf>'
+  + '/me [ver.HLF 18]'
+  + '/me [ver.HLF 20]<hlf><ver.HLF_14></hlf>'
+  + '/me [ver.HLF 22]'
+  + '/me [ver.HLF 22]<hlf><ver.HLF_22></hlf>'
+  + '/me [ver.HLF 28]<hlf><ver.HLF_28></hlf>'
+  + '/me [ver.HLF 29]<hlf><ver.HLF_14></hlf>'
+  + '/me [ver.HLF 29]<hlf><ver.HLF_29></hlf>'
+  + '/me [ver.HLF 7]'
+  + '/me is using HLF v'
+  + '/me | [ver.HLF 7]'
+  + '05.bgm'
+  + '14.mp3'
+  + '25515'
+  + '</c><m><![CDATA[<winstory'
+  + '</c><m><![CDATA[<winteam'
+  + '</cid>'
+  + '</cid></winteam>'
+  + '</team><cid>'
+  + '</winteam><cid>'
+  + '<chat2><c>'
+  ... 210 more
+
+NOTES / INCOMPLETE ANALYSIS
+  * candidate: info: no raw *.swf member; using nested projector member 'HLF_01.05.21 ╨▐╕┤░µ.exe'
+  * candidate: info: container=zip entry='HLF_01.05.21 ╨▐╕┤░µ.exe' entry_bytes=108746925 entry_sha256=bf47d9d78a5c50f1b4934f6069616dc50cd83a44a194fbcd4ac62a6818ee1ccc
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

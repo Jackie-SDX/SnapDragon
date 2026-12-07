@@ -1,0 +1,786 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:23:55
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/Amalgam Advantrue in SSS.exe
+  sha256   : 126fb7d45c6f3be0a86a774e8a06cd1bb786bb0ac867132e7546b9b9119f0ee2
+  signature: CWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 7
+  Methods  + / − / ~ / ? / =: 0 / 0 / 7 / 0 / 15972
+  Strings  + / −        : 16 / 0
+  Tag content changes   : 60
+  Risk findings         : 2
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : changes_detected  (CHANGES DETECTED — REVIEW REQUIRED)
+  summary  : Differences from baseline detected (90 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (60 tag(s))
+  [changed ] DefineSound              (# 14) b#34 → a#34  size 737 → 33236
+             sha 4610a6af149e0323… → 159b75b5a2e14b15…
+  [changed ] DefineSound              (# 14) b#42 → a#42  size 20356 → 142951
+             sha 1534048bebccc38c… → 8943187fb987a521…
+  [changed ] DefineSound              (# 14) b#61 → a#61  size 3115 → 112503
+             sha 0c70f4ed61f556ad… → bb3fe2b8a71e0c84…
+  [changed ] DefineSound              (# 14) b#75 → a#75  size 2999 → 42711
+             sha 25bf541778ae5194… → 6d711676fd0e19ee…
+  [changed ] DefineSound              (# 14) b#123 → a#123  size 301609 → 5241217
+             sha d6f077d4956cdd3f… → c3e2dfa4564c3803…
+  [changed ] DefineSound              (# 14) b#124 → a#124  size 314921 → 5965331
+             sha 619e3ffe573f2f75… → d625ae91674086ad…
+  [changed ] DefineSound              (# 14) b#125 → a#125  size 354649 → 5180613
+             sha ff3fc6c881475e72… → efce5d88631e0302…
+  [changed ] DefineSound              (# 14) b#126 → a#126  size 278729 → 6311192
+             sha b7dc6825cae9cca9… → 90800bdfcd7be35d…
+  [changed ] DefineSound              (# 14) b#127 → a#127  size 297241 → 5402131
+             sha a26766d0c170d6fa… → 9c132bf7f70b0374…
+  [changed ] DefineSound              (# 14) b#128 → a#128  size 307641 → 6082360
+             sha 9907b8a80529ef93… → 8ccaa934c3bec847…
+  [changed ] DefineSound              (# 14) b#129 → a#129  size 315649 → 3868221
+             sha 55a1e03bc9c05daa… → bcb625114647f2eb…
+  [changed ] DefineSound              (# 14) b#130 → a#130  size 317001 → 4916253
+             sha c31ed42fc2c67feb… → 9b48132a1a458398…
+  [changed ] DefineSound              (# 14) b#131 → a#131  size 299529 → 4052123
+             sha 4a53bf2ee582b467… → fb4263417856e8f4…
+  [changed ] DefineSound              (# 14) b#132 → a#132  size 161209 → 3690588
+             sha 43689ea634b96c2f… → 459d63926b5e56f6…
+  [changed ] DefineSound              (# 14) b#133 → a#133  size 280393 → 7569249
+             sha 32108ef4e37e39c8… → 5e20a9e93b812042…
+  [changed ] DefineSound              (# 14) b#134 → a#134  size 294953 → 7664335
+             sha 431e15c73befe33c… → 7533fdd88bb2820e…
+  [changed ] DefineSound              (# 14) b#135 → a#135  size 367753 → 6569282
+             sha 4a8f62e0fd100ded… → ff9eea1b3666c473…
+  [changed ] DefineBinaryData         (# 87) b#150 → a#150  size 302487 → 315151
+             sha 93ba20942d45df7c… → 0e59dda62d38ea90…
+  [changed ] DefineBinaryData         (# 87) b#155 → a#155  size 90873 → 202134
+             sha 5b1011010a6c0a39… → d9e7c8900a7eb087…
+  [changed ] DefineBinaryData         (# 87) b#156 → a#156  size 6506 → 8005
+             sha c55d55bd95ded5c8… → 5455b8ccb0addbe6…
+  [changed ] DefineBinaryData         (# 87) b#158 → a#158  size 99644 → 119762
+             sha 77ac6411edeed9f9… → a32fceb1749ede22…
+  [changed ] DefineBinaryData         (# 87) b#181 → a#181  size 212205 → 244455
+             sha 46742816b4d5bd29… → cf8a36df23fc442c…
+  [changed ] DefineBinaryData         (# 87) b#184 → a#184  size 181312 → 187186
+             sha fe51627ba8062567… → 0e26b043b686fe98…
+  [changed ] DefineBinaryData         (# 87) b#194 → a#194  size 113362 → 90862
+             sha 8b6cf1074551d41d… → 91818a51d27cdbe0…
+  [changed ] DefineBinaryData         (# 87) b#195 → a#195  size 862112 → 968764
+             sha 39128c6aedcef01b… → 376ac07a884fefcc…
+  [changed ] DefineBinaryData         (# 87) b#199 → a#199  size 61338 → 70773
+             sha 2375fde9f3a4e6a9… → 1cb5aab795357460…
+  [changed ] DefineBinaryData         (# 87) b#211 → a#211  size 212661 → 215447
+             sha 47090ddecb856373… → b11dd1089a8b1b5a…
+  [changed ] DefineBinaryData         (# 87) b#212 → a#212  size 226816 → 227077
+             sha ee35b01af1eff4f3… → cb6808a7b992ec8b…
+  [changed ] DefineBinaryData         (# 87) b#233 → a#233  size 23186 → 27139
+             sha b277bffcd5e2aa7d… → 7887b44cc8881d32…
+  [changed ] DefineBinaryData         (# 87) b#234 → a#234  size 111818 → 122994
+             sha b2e3c0804a2c7c73… → 73353e9c06a6c9db…
+  [changed ] DefineBinaryData         (# 87) b#239 → a#239  size 239300 → 239315
+             sha dbe320a6dfb46219… → 01fbd771902ffcd7…
+  [changed ] DefineBinaryData         (# 87) b#240 → a#240  size 65015 → 30367
+             sha 217dd264ddf197ec… → d817cdf65539355f…
+  [changed ] DefineBinaryData         (# 87) b#248 → a#248  size 1355 → 1769
+             sha b4b9293e9c6e756a… → a9c0bc850b149103…
+  [changed ] DefineBinaryData         (# 87) b#251 → a#251  size 82607 → 104820
+             sha d262802a23e97dd6… → caa5bba0e6f43f7b…
+  [changed ] DefineBinaryData         (# 87) b#304 → a#304  size 101771 → 106242
+             sha 188e83f6cf0c1dc9… → 1fd9aec5e54f1672…
+  [changed ] DefineBinaryData         (# 87) b#308 → a#308  size 116254 → 85678
+             sha 25f5106975df71b7… → 04ea634e1fe04ae1…
+  [changed ] DefineBinaryData         (# 87) b#310 → a#310  size 330048 → 370582
+             sha aa8816121b842cff… → e0e19830baf24d9a…
+  [changed ] DefineBinaryData         (# 87) b#313 → a#313  size 58080 → 240769
+             sha ca6f065f36575b94… → 102c3320210c871d…
+  [changed ] DefineBinaryData         (# 87) b#319 → a#319  size 118455 → 34719
+             sha a475d20e5421d8da… → e390554ddd7f93ac…
+  [changed ] DefineBinaryData         (# 87) b#329 → a#329  size 268421 → 268418
+             sha 73db27cc90ce29f2… → 0f56532aae941f78…
+  [changed ] DefineBinaryData         (# 87) b#330 → a#330  size 227561 → 234391
+             sha 1b6fb3cab4184139… → 45a9be8ea63eb008…
+  [changed ] DefineBinaryData         (# 87) b#332 → a#332  size 293042 → 317837
+             sha dc50d5b5157ad3f4… → 91199559baccb3fb…
+  [changed ] DefineBinaryData         (# 87) b#344 → a#344  size 264875 → 312793
+             sha 187837dfaf2e397d… → 51abda5669ac434d…
+  [changed ] DefineBinaryData         (# 87) b#349 → a#349  size 198643 → 181603
+             sha e52ce5e665b4fc92… → 2ab097d28f644169…
+  [changed ] DefineBinaryData         (# 87) b#350 → a#350  size 237199 → 265398
+             sha 35f9db143aa1dced… → 29295e01beff3507…
+  [changed ] DefineBinaryData         (# 87) b#383 → a#383  size 254661 → 255088
+             sha 3dad84bd16b8c206… → 562f36a00c417599…
+  [changed ] DefineBinaryData         (# 87) b#385 → a#385  size 126163 → 131141
+             sha fa67d135dff07fe9… → 6d0981ec99647c81…
+  [changed ] DefineBinaryData         (# 87) b#404 → a#404  size 980054 → 922503
+             sha 957a128c1f00a78c… → 26f1c6461e07818e…
+  [changed ] DefineBinaryData         (# 87) b#410 → a#410  size 99250 → 1034805
+             sha 3a8e7dbe226bd013… → 0233adb25fff825d…
+  [changed ] DefineBinaryData         (# 87) b#411 → a#411  size 4021553 → 4732548
+             sha bc8755048b64cf96… → 2219d57039b87099…
+  [changed ] DefineBinaryData         (# 87) b#412 → a#412  size 46165 → 29689
+             sha 7d18cff15c81ed53… → 8f8c391b418cb9d8…
+  [changed ] DefineBinaryData         (# 87) b#429 → a#429  size 199153 → 770119
+             sha 637bcdc71db14fd4… → 7b651c80a50e06d6…
+  [changed ] DefineBinaryData         (# 87) b#435 → a#435  size 152566 → 138437
+             sha 532834dc4d67498c… → e9d274b80b7ba222…
+  [changed ] DefineBinaryData         (# 87) b#439 → a#439  size 130185 → 130982
+             sha 9046b124cae1120f… → 1eb0aa24d584f364…
+  [changed ] DefineBinaryData         (# 87) b#455 → a#455  size 209980 → 221432
+             sha 70195c997cf02f7d… → 1b172534b7e514df…
+  [changed ] DefineBinaryData         (# 87) b#456 → a#456  size 303988 → 412346
+             sha 6d27a579e44787cc… → 2bbeb536b7d67c2d…
+  [changed ] DefineBinaryData         (# 87) b#458 → a#458  size 64773 → 59231
+             sha 2510db50cdb92455… → c3f08cb76cf15053…
+  [changed ] DefineBinaryData         (# 87) b#468 → a#468  size 121461 → 113181
+             sha c36a8d2274d26410… → bcd9de7ae4d75333…
+  [changed ] DefineBinaryData         (# 87) b#479 → a#479  size 103911 → 108242
+             sha a66fb4c0572b6468… → 4eec6f7aee5a14c8…
+  [changed ] DoABC                    (# 82) b#485 → a#485  size 2617885 → 2619481
+             sha 87305cd1b0c4f7a6… → f42923c652ecb5de…
+
+RISK FINDINGS (heuristic — manual review required)
+  [MEDIUM]         modified_logic     2 method(s) with substantial bytecode changes: Data::Global.<cinit>/0 (+26/-17); Game::World.ImplementAttack/1 (+641/-1)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::Global.<cinit>/0 (+26/-17); Game::World.ImplementAttack/1 (+641/-1)
+  [LOW]            tag_change         59 non-ABC tag payload(s) changed (codes: [14, 87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'
+    abc sha before: c00f0b448ee0fd097bc115528e99d54ed2d902b9fdf4482eae9b2d3a7a8051a7
+    abc sha after : 198089f6d92379bbd1030d38de9e8a3be0857cc55c05d5bf7b989846e6939e31
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+26/-17 lines)
+    [CHANGED ] Game::World
+      [changed  ] Game::World.ImplementAttack/1  (+641/-1 lines)
+    [CHANGED ] Page::MainMenu
+      [changed  ] Page::MainMenu.<init>::<nested fn 3>/0  (+1/-1 lines)
+    [CHANGED ] Page::MemberLogin
+      [changed  ] Page::MemberLogin.<init>::<nested fn 3>/0  (+1/-1 lines)
+    [CHANGED ] Page::TitleScreen
+      [changed  ] Page::TitleScreen.<init>::<nested fn 114>/0  (+1/-1 lines)
+
+UNIFIED BYTECODE DIFFS (7 changed method(s); showing up to 80 methods)
+
+  --- Game::World.ImplementAttack/1 ---
+  before sig: anonymous_7527(Game::Obj) -> void
+  after  sig: anonymous_7527(Game::Obj) -> void
+  --- before:Game::World.ImplementAttack/1
+  +++ after:Game::World.ImplementAttack/1
+  @@ -4244,7 +4244,7 @@
+   getproperty brkOwn
+   getproperty spt
+   getproperty id
+  -pushstring 'vivian'
+  +pushstring 'sinan'
+   ifne label_
+   getlocal_0
+   getproperty victim
+  @@ -4290,6 +4290,646 @@
+   getproperty spt
+   getproperty id
+   pushstring 'eason2'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'lucas'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'drew'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'shawn'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'jenny'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'taylor'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'leo'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'legge'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'yaga'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'jason'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'gordon'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'giggs'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  ... [diff truncated: 258 lines omitted] ...
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_cavalry01'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_villager01'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_bandit01'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_dagger01'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_dagger01'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_sickle01'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_woman01'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_iceman'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'z_skull'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'item'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'horse'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'horse_monster'
+  +equals
+  +dup
+  +jump label_
+  +divide
+  +dxnslate
+  +setlocal_3
+  +setlocal_1
+  +pushscope
+  +add
+  +iftrue label_
+  +pop
+  +getlocal_0
+  +getproperty victim
+  +getproperty spt
+  +getproperty id
+  +pushstring 'horse_triceratops'
+   equals
+   iffalse label_
+   getlocal_0
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_6934() -> *
+  after  sig: anonymous_6934() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -93,7 +93,16 @@
+   pushstring 'heater'
+   pushstring 'raye'
+   pushstring 'vivian'
+  -newarray 19
+  +pushstring 'livermore'
+  +pushstring 'eason0'
+  +pushstring 'lucas2'
+  +pushstring 'saws'
+  +pushstring 'kids'
+  +pushstring 'model0'
+  +pushstring 'horse'
+  +pushstring 'horse_monster'
+  +pushstring 'horse_triceratops'
+  +newarray 28
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -11405,7 +11414,7 @@
+   getlex langWords
+   pushstring 'lucas'
+   pushstring 'en'
+  -pushstring 'Lucas'
+  +pushstring 'Almighly Swordsman'
+   pushstring 'b5'
+   jump label_
+   subtract
+  @@ -11413,7 +11422,7 @@
+   bitxor
+   dxnslate
+   coerce_s
+  -pushstring 'Lucas 龙介'
+  +pushstring 'Almight Swordsman 全能劍士'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -11489,7 +11498,7 @@
+   getlex langWords
+   pushstring 'jenny'
+   pushstring 'en'
+  -pushstring 'Jenny'
+  +pushstring 'Time Goddess. Jenny'
+   jump label_
+   lshift
+   decrement
+  @@ -11497,7 +11506,7 @@
+   pushwith
+   pushundefined
+   pushstring 'b5'
+  -pushstring 'Jenny 解玲'
+  +pushstring '錶針女神．解玲'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -11646,9 +11655,9 @@
+   pushfalse
+   pushtrue
+   pushstring 'en'
+  -pushstring 'Taylor'
+  -pushstring 'b5'
+  -pushstring 'Taylor 泰來'
+  +pushstring 'Protection magician. Taylor'
+  +pushstring 'b5'
+  +pushstring '掩護魔法．泰來'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -11669,9 +11678,9 @@
+   negate_i
+   lessthan
+   pushstring 'en'
+  -pushstring 'Legge'
+  -pushstring 'b5'
+  -pushstring 'Legge 萊格'
+  +pushstring 'Flogging dance. Legge'
+  +pushstring 'b5'
+  +pushstring '鞭撻之舞．萊格'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -11685,9 +11694,9 @@
+   getlex langWords
+   pushstring 'eason'
+   pushstring 'en'
+  -pushstring 'Eason'
+  -pushstring 'b5'
+  -pushstring 'Eason 刃遜'
+  +pushstring "LF' Three Sages Power. Eason"
+  +pushstring 'b5'
+  +pushstring 'LF三賢者之力．刃遜'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -11738,9 +11747,9 @@
+   checkfilter
+   divide
+   greaterthan
+  -pushstring 'Sinan'
+  -pushstring 'b5'
+  -pushstring 'Sinan 善男'
+  +pushstring 'Prophecy trial. Sabrina'
+  +pushstring 'b5'
+  +pushstring '預言審判．薩布麗娜'
+   newobject 2
+   pushfalse
+   iffalse label_
+
+  --- Page::MainMenu.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_3176() -> Object
+  after  sig: anonymous_3176() -> Object
+  --- before:Page::MainMenu.<init>::<nested fn 3>/0
+  +++ after:Page::MainMenu.<init>::<nested fn 3>/0
+  @@ -11,7 +11,7 @@
+   lessthan
+   not
+   add_i
+  -pushstring 'ver 0.7'
+  +pushstring 'ver HLF'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::MemberLogin.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_5377() -> Object
+  after  sig: anonymous_5377() -> Object
+  --- before:Page::MemberLogin.<init>::<nested fn 3>/0
+  +++ after:Page::MemberLogin.<init>::<nested fn 3>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring 'ver HLF'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::TitleScreen.<init>::<nested fn 114>/0 ---
+  before sig: anonymous_7304() -> Object
+  after  sig: anonymous_7304() -> Object
+  --- before:Page::TitleScreen.<init>::<nested fn 114>/0
+  +++ after:Page::TitleScreen.<init>::<nested fn 114>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring 'ver HLF'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- <orphan>.#573/0 ---
+  before sig: anonymous_573() -> *
+  after  sig: anonymous_573() -> *
+
+  --- <orphan>.#15404/0 ---
+  before sig: anonymous_15404() -> *
+  after  sig: anonymous_15404() -> *
+
+ADDED CONSTANT STRINGS (showing 16 of 16)
+  + 'Almighly Swordsman'
+  + 'Almight Swordsman 全能劍士'
+  + 'Flogging dance. Legge'
+  + "LF' Three Sages Power. Eason"
+  + 'LF三賢者之力． 刃遜'
+  + 'LF三賢者之力．刃遜'
+  + 'Prophecy trial. Sabrina'
+  + 'Protection magician. Taylor'
+  + 'Time Goddess. Jenny'
+  + 'swordsman'
+  + 'ver HLF'
+  + 'z_swordsman'
+  + '掩護魔法．泰來'
+  + '錶針女神．解玲'
+  + '鞭撻之舞．萊格'
+  + '預言審判．薩布麗娜'
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

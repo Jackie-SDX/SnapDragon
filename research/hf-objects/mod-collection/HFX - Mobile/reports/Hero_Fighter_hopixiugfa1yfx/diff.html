@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWF DoABC Diff Report</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 2rem; line-height: 1.5;
+  background: #0f1419; color: #e7ecf1;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #2a3440; padding-bottom: .35rem; }
+.meta { color: #9aa7b5; font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+  background: #171e26; border: 1px solid #2a3440; border-radius: 10px; padding: 1rem;
+}
+.card h3 { margin: 0 0 .5rem; font-size: .95rem; color: #9aa7b5; text-transform: uppercase; letter-spacing: .04em; }
+.card .value { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; word-break: break-all; color: #8b9bb0; }
+.badge {
+  display: inline-block; padding: .1rem .45rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.sev-critical { background: #7f1d1d; color: #fecaca; }
+.sev-high { background: #9a3412; color: #ffedd5; }
+.sev-medium { background: #854d0e; color: #fef9c3; }
+.sev-low { background: #1e3a5f; color: #bfdbfe; }
+.sev-info { background: #1f2937; color: #d1d5db; }
+.st-added { color: #4ade80; }
+.st-removed { color: #f87171; }
+.st-changed { color: #fbbf24; }
+.st-ambiguous { color: #c084fc; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid #2a3440; vertical-align: top; }
+th { color: #9aa7b5; font-weight: 600; }
+pre {
+  background: #0b0f14; border: 1px solid #2a3440; border-radius: 8px;
+  padding: .75rem; overflow-x: auto; font-size: .8rem; line-height: 1.45;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.diff-add { color: #4ade80; }
+.diff-del { color: #f87171; }
+.diff-hunk { color: #60a5fa; }
+details { margin: .75rem 0; }
+details summary { cursor: pointer; font-weight: 600; }
+footer { margin-top: 3rem; color: #6b7785; font-size: .85rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 640px) { body { padding: 1rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SWF / ActionScript Bytecode Diff</h1>
+  <p class="meta">Generated 2026-12-07 21:02:52 UTC ·
+  heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
+</header>
+
+<section class="card" style="margin-top:1rem;border-left:4px solid #fbbf24">
+  <h3>Analysis verdict — CHANGES DETECTED — REVIEW REQUIRED</h3>
+  <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>changes_detected</code></p>
+  <p>Differences from baseline detected (239 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a &#x27;verified safe&#x27; result.</p>
+  <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Baseline (before)</h3>
+    <div class="value">v28 FWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HeroFighterX_FullVer-armv8.apk</div>
+    <div class="hash">2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a</div>
+    <div class="meta">DoABC tags: 1</div>
+  </div>
+  <div class="card">
+    <h3>Candidate (after)</h3>
+    <div class="value">v28 FWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero_Fighter_hopixiugfa1yfx.apk</div>
+    <div class="hash">a4743d8c30093775447f1568c613b2234525d32b8f121379cf4ef61cdb6e26ce</div>
+    <div class="meta">DoABC tags: 1</div>
+  </div>
+  <div class="card">
+    <h3>Change summary</h3>
+    <div class="value">18</div>
+    <div class="meta">
+      methods +2 / −0 / ~16<br>
+      methods ambiguous (unresolved): 0<br>
+      methods unchanged: 5554<br>
+      classes +0 / −0 / ~7<br>
+      strings +157 / −2<br>
+      tag content changes: 55
+    </div>
+  </div>
+</section>
+
+<h2>Risk findings</h2>
+<table>
+<thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
+<tbody><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>3 method(s) with substantial bytecode changes: Data::Global.&lt;cinit&gt;/0 (+399/-399); Game::World.DrawOnStage/0 (+18/-0); HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0 (+36/-12)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Data::Global.&lt;cinit&gt;/0 (+399/-399); Game::World.DrawOnStage/0 (+18/-0); HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0 (+36/-12)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>157 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>53 non-ABC tag payload(s) changed (codes: [11, 75, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+</table>
+
+<h2>SWF tag census delta</h2>
+<table>
+<thead><tr><th>Tag</th><th>Code</th><th>Before</th><th>After</th><th>Δ</th></tr></thead>
+<tbody><tr><td>DefineFontAlignZones</td><td>73</td><td>11</td><td>10</td><td>-1</td></tr></tbody>
+</table>
+
+<h2>SWF tag content changes</h2>
+<table>
+<thead><tr><th>Kind</th><th>Tag</th><th>Code</th><th>Idx before</th><th>Idx after</th><th>Size before</th><th>Size after</th></tr></thead>
+<tbody><tr><td>changed</td><td>DefineFont3</td><td>75</td><td>58</td><td>58</td><td>11050</td><td>7037867</td></tr><tr><td>removed</td><td>DefineFontAlignZones</td><td>73</td><td>59</td><td>—</td><td>493</td><td>0</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>61</td><td>60</td><td>95</td><td>104</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>62</td><td>61</td><td>38</td><td>39</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>63</td><td>62</td><td>38</td><td>39</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>64</td><td>63</td><td>38</td><td>39</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>65</td><td>64</td><td>56</td><td>59</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>66</td><td>65</td><td>53</td><td>55</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>67</td><td>66</td><td>53</td><td>55</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>68</td><td>67</td><td>53</td><td>55</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>69</td><td>68</td><td>29</td><td>29</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>70</td><td>69</td><td>166</td><td>175</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>77</td><td>76</td><td>68</td><td>65</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>78</td><td>77</td><td>46</td><td>44</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>81</td><td>80</td><td>49</td><td>47</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>82</td><td>81</td><td>48</td><td>46</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>83</td><td>82</td><td>48</td><td>46</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>84</td><td>83</td><td>48</td><td>46</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>132</td><td>131</td><td>33</td><td>33</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>148</td><td>147</td><td>35</td><td>35</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>154</td><td>153</td><td>38</td><td>39</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>173</td><td>172</td><td>35</td><td>35</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>177</td><td>176</td><td>35</td><td>35</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>191</td><td>190</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>193</td><td>192</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>195</td><td>194</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>197</td><td>196</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>199</td><td>198</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>201</td><td>200</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>203</td><td>202</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>205</td><td>204</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>207</td><td>206</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>209</td><td>208</td><td>30</td><td>30</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>251</td><td>250</td><td>43</td><td>45</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>253</td><td>252</td><td>35</td><td>35</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>255</td><td>254</td><td>38</td><td>39</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>257</td><td>256</td><td>38</td><td>39</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>259</td><td>258</td><td>38</td><td>39</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>295</td><td>294</td><td>52</td><td>54</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>299</td><td>298</td><td>37</td><td>37</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>303</td><td>302</td><td>37</td><td>37</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>393</td><td>392</td><td>67</td><td>67</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>396</td><td>395</td><td>65</td><td>67</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>400</td><td>399</td><td>62</td><td>62</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>403</td><td>402</td><td>76</td><td>78</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>406</td><td>405</td><td>42</td><td>42</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>408</td><td>407</td><td>43</td><td>44</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>411</td><td>410</td><td>72</td><td>73</td></tr><tr><td>changed</td><td>DefineText</td><td>11</td><td>414</td><td>413</td><td>70</td><td>70</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>900</td><td>899</td><td>45756</td><td>48049</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>915</td><td>914</td><td>21088</td><td>22252</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>922</td><td>921</td><td>65602</td><td>68148</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>981</td><td>980</td><td>59996</td><td>59994</td></tr><tr><td>changed</td><td>DefineBinaryData</td><td>87</td><td>988</td><td>987</td><td>160908</td><td>197481</td></tr><tr><td>changed</td><td>DoABC</td><td>82</td><td>1258</td><td>1257</td><td>1363510</td><td>1370342</td></tr></tbody>
+</table>
+
+<h2>Class / method changes</h2>
+<table>
+<thead><tr><th>Status</th><th>Class</th><th>Methods</th></tr></thead>
+<tbody><tr><td><span class='st-changed'>changed</span></td><td><code>Data::G</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Data::G.GenTextA/8</code> <span class='meta'>(+0/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Data::G_Assets__ava_jason</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-added'>[added]</span> <code>Data::G_Assets__ava_jason.G_Assets__ava_livermore__3/0</code></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Data::G_Assets__ava_jason__3</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-added'>[added]</span> <code>Data::G_Assets__ava_jason__3.G_Assets__ava_saws/0</code></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Data::G_Assets__ava_jenny__3</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Data::G_Assets__ava_jenny__3.&lt;init&gt;/0</code> <span class='meta'>(+0/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Data::Global</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+399/-399)</span></li><li><span class='st-changed'>[changed]</span> <code>Data::Global.SetRuleParameters/3</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Data::Global.SetStrDef/1</code> <span class='meta'>(+3/-3)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Game::World</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Game::World.DrawOnStage/0</code> <span class='meta'>(+18/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>HeroFighterX_fla::MainTimeline</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.CardListRun/0</code> <span class='meta'>(+4/-0)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.CoverRun/0</code> <span class='meta'>(+3/-0)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.GamePlayRun/0</code> <span class='meta'>(+2/-2)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.GameSetupRun/0</code> <span class='meta'>(+4/-0)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.GenTextA/7</code> <span class='meta'>(+1/-5)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.GenTextByTF/1</code> <span class='meta'>(+1/-5)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0</code> <span class='meta'>(+36/-12)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.HeroListRun/0</code> <span class='meta'>(+4/-0)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.SetLang_b5/0</code> <span class='meta'>(+2/-2)</span></li><li><span class='st-changed'>[changed]</span> <code>HeroFighterX_fla::MainTimeline.SetLang_en/0</code> <span class='meta'>(+2/-2)</span></li></ul></td></tr></tbody>
+</table>
+
+<h2>Unified bytecode diffs</h2>
+<p class="meta">Showing up to 60 changed methods, largest first. Operands are resolved against each side's constant pool.</p>
+<details><summary><code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+399/-399)</span></summary><p class='meta'>before: anonymous_178() -&gt; *<br>after: anonymous_178() -&gt; *</p><pre><span class="diff-hunk">--- before:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">+++ after:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">@@ -391,173 +391,173 @@</span>
+ pushtrue
+ pushtrue
+ newarray 8
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-newarray 8</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushtrue</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+newarray 8</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+newarray 8</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+newarray 8</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+newarray 8</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+newarray 8</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+pushtrue</span>
+... [diff truncated: 1336 lines omitted] ...
+<span class="diff-add">+pushstring &#x27;$$$bdkMkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iaHc&#x27;</span>
+ newarray 3
+ pushstring &#x27;battle3m2g6&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6422,10 +6424,10 @@</span>
+ pushstring &#x27;drew&#x27;
+ pushstring &#x27;z_axeman&#x27;
+ newarray 9
+<span class="diff-del">-pushstring &#x27;iiaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iiaHc:185iiaaHc:195iiaaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;bkHb&#x27;</span>
+<span class="diff-del">-pushstring &#x27;bdHb:290b@dHb:295b@dHb&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bdMkTkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iiaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;iaHc&#x27;</span>
+ newarray 4
+ pushstring &#x27;battle4g6&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6454,8 +6456,8 @@</span>
+ pushstring &#x27;yaga&#x27;
+ pushstring &#x27;z_sorcerer01&#x27;
+ newarray 6
+<span class="diff-del">-pushstring &#x27;$$$$$$$$$$$$$$$$$$$iiaHcHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*$$$iiaHc:60iaHc:90iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$$$$$$$$$$$$$$$$$bdMkMkTkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*$$$iiaHc&#x27;</span>
+ newarray 2
+ pushstring &#x27;battle2m4&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6477,9 +6479,9 @@</span>
+ pushstring &#x27;giggs&#x27;
+ pushstring &#x27;z_wrestler&#x27;
+ newarray 8
+<span class="diff-del">-pushstring &#x27;iiaHcHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;bdHb:70ibdHb:90ibdHb&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iiaHc:230iiaHc:210iiaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bbdMkTkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iiaHc&#x27;</span>
+ newarray 3
+ pushstring &#x27;battle3m2g2&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6512,10 +6514,10 @@</span>
+ pushstring &#x27;legge&#x27;
+ pushstring &#x27;z_sorcerer01&#x27;
+ newarray 9
+<span class="diff-del">-pushstring &#x27;iiaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iiaHc:180iaHcHc:195iiaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bdkMkMkTkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iiaHc&#x27;</span>
+ pushstring &#x27;iaHc&#x27;
+<span class="diff-del">-pushstring &#x27;*iaHc:295iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iaHc&#x27;</span>
+ newarray 4
+ pushstring &#x27;battle4g5&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6543,8 +6545,8 @@</span>
+ pushstring &#x27;shawn&#x27;
+ pushstring &#x27;z_swordsman01&#x27;
+ newarray 5
+<span class="diff-del">-pushstring &#x27;iiaaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iiaHc:95iaHc:95iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bbdMkTkMkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iiaHc&#x27;</span>
+ newarray 2
+ pushstring &#x27;battle2m3f&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6563,9 +6565,9 @@</span>
+ pushstring &#x27;eason&#x27;
+ pushstring &#x27;vivian&#x27;
+ newarray 6
+<span class="diff-del">-pushstring &#x27;iiaaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;iaHc:110iaHc:110iaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iaHc:215iiaHc:215iiaaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bbdMkMkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iaHc&#x27;</span>
+ newarray 3
+ pushstring &#x27;battle3sw2&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6593,8 +6595,8 @@</span>
+ pushstring &#x27;jenny&#x27;
+ pushstring &#x27;z_axeman&#x27;
+ newarray 6
+<span class="diff-del">-pushstring &#x27;$$$iiaHcHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;$$$iiaHc:86iHc:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bdkMkTkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$iiaHc&#x27;</span>
+ newarray 2
+ pushstring &#x27;battle2s2f&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6616,10 +6618,10 @@</span>
+ pushstring &#x27;vivian&#x27;
+ pushstring &#x27;livermore&#x27;
+ newarray 8
+<span class="diff-del">-pushstring &#x27;iiaHcHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*bdHb:170bHb:190bHb&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*bkHb&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iiaHc:270iiaHc:290iiaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bdkMkTkMkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iiaHc&#x27;</span>
+ newarray 4
+ pushstring &#x27;battle4f&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6647,8 +6649,8 @@</span>
+ pushstring &#x27;legge&#x27;
+ pushstring &#x27;z_wrestler&#x27;
+ newarray 6
+<span class="diff-del">-pushstring &#x27;$iiaaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;$*iiaHc:80iaHc:90iiaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bdMkMkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$*iiaHc&#x27;</span>
+ newarray 2
+ pushstring &#x27;battle2m5f&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6670,9 +6672,9 @@</span>
+ pushstring &#x27;shawn&#x27;
+ pushstring &#x27;drew&#x27;
+ newarray 7
+<span class="diff-del">-pushstring &#x27;iiaaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iiaHc:115iiaHc:115iiaaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iaaHc:215iaHc:215iiaaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bbdMkTkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iiaHc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iaaHc&#x27;</span>
+ newarray 3
+ pushstring &#x27;battle3sw3&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6702,10 +6704,10 @@</span>
+ pushstring &#x27;iczzy&#x27;
+ pushstring &#x27;raye&#x27;
+ newarray 6
+<span class="diff-del">-pushstring &#x27;iiaHcHcHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*ia:170iaHc:190iaHc&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*i:205ia@:205ia!:205ia@:205i@!&#x27;</span>
+<span class="diff-del">-pushstring &#x27;*iaHc:130iiaHc:270iia!:290iia@:295i!:295a@:295i!:295a@&#x27;</span>
+<span class="diff-add">+pushstring &#x27;$$$bdkMkMkTkTk&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*ia&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*i&#x27;</span>
+<span class="diff-add">+pushstring &#x27;*iaHc&#x27;</span>
+ newarray 4
+ pushstring &#x27;battle4f2&#x27;
+ newarray 1
+<span class="diff-hunk">@@ -6723,8 +6725,6 @@</span>
+ getlex s_battle
+ pushbyte 8
+ getlex r_get_potion_every_3_defeat_and_you_lose_mp_when_no_hit_7s
+<span class="diff-del">-getlex r_add_5star_hero_when_clear</span>
+<span class="diff-del">-add</span>
+ pushstring &#x27;lucas&#x27;
+ pushstring &#x27;jenny&#x27;
+ pushstring &#x27;leo&#x27;
+<span class="diff-hunk">@@ -7223,8 +7223,8 @@</span>
+ newarray 8
+ setproperty act_soldier_option
+ findproperty my_soldier_option
+<span class="diff-del">-pushstring &#x27;z_infantry01&#x27;</span>
+<span class="diff-del">-pushstring &#x27;z_archer01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_bandit01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_dagger01&#x27;</span>
+ newarray 2
+ newarray 0
+ pushstring &#x27;z_cavalry01&#x27;
+<span class="diff-hunk">@@ -10665,11 +10665,11 @@</span>
+ pushstring &#x27;i&#x27;
+ pushbyte 10
+ pushstring &#x27;hp0&#x27;
+<span class="diff-del">-pushshort 500</span>
+<span class="diff-add">+pushshort 700</span>
+ pushstring &#x27;mp0&#x27;
+ pushshort 500
+ pushstring &#x27;str0&#x27;
+<span class="diff-del">-pushshort 500</span>
+<span class="diff-add">+pushshort 560</span>
+ pushstring &#x27;lv&#x27;
+ pushbyte 1
+ pushstring &#x27;hp&#x27;
+<span class="diff-hunk">@@ -10681,7 +10681,7 @@</span>
+ pushstring &#x27;exp&#x27;
+ pushbyte 0
+ pushstring &#x27;state&#x27;
+<span class="diff-del">-pushstring &#x27;l&#x27;</span>
+<span class="diff-add">+pushstring &#x27;a&#x27;</span>
+ pushstring &#x27;hp_&#x27;
+ pushbyte 0
+ pushstring &#x27;mp_&#x27;
+<span class="diff-hunk">@@ -10697,7 +10697,7 @@</span>
+ pushstring &#x27;fake_hp&#x27;
+ pushbyte 0
+ pushstring &#x27;stars&#x27;
+<span class="diff-del">-pushbyte 3</span>
+<span class="diff-add">+pushbyte 5</span>
+ pushstring &#x27;lc&#x27;
+ pushbyte 1
+ newobject 19</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0</code> <span class='meta'>(+36/-12)</span></summary><p class='meta'>before: anonymous_4824() -&gt; *<br>after: anonymous_4815() -&gt; *</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0</span>
+<span class="diff-hunk">@@ -2615,7 +2615,9 @@</span>
+ pushstring &#x27;jason&#x27;
+ pushstring &#x27;Daggers Throwing&#x27;
+ pushstring &#x27;Boomerang Throwing&#x27;
+<span class="diff-del">-newarray 2</span>
+<span class="diff-add">+pushstring &#x27;Daggers attack&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Daggers four&#x27;</span>
+<span class="diff-add">+newarray 4</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty mo_name
+<span class="diff-hunk">@@ -2834,7 +2836,9 @@</span>
+ pushstring &#x27;jason&#x27;
+ pushstring &#x27;飛刀&#x27;
+ pushstring &#x27;回力鏢&#x27;
+<span class="diff-del">-newarray 2</span>
+<span class="diff-add">+pushstring &#x27;刀鎖&#x27;</span>
+<span class="diff-add">+pushstring &#x27;四連鏢&#x27;</span>
+<span class="diff-add">+newarray 4</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty mo_name
+<span class="diff-hunk">@@ -3250,16 +3254,20 @@</span>
+ getlocal_0
+ getproperty moMP
+ pushstring &#x27;jason&#x27;
+<span class="diff-del">-pushbyte 60</span>
+<span class="diff-del">-pushshort 275</span>
+<span class="diff-del">-newarray 2</span>
+<span class="diff-add">+pushbyte 10</span>
+<span class="diff-add">+pushshort 15</span>
+<span class="diff-add">+pushshort 20</span>
+<span class="diff-add">+pushshort 15</span>
+<span class="diff-add">+newarray 4</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty moHP
+ pushstring &#x27;jason&#x27;
+ pushbyte 0
+ dup
+<span class="diff-del">-newarray 2</span>
+<span class="diff-add">+dup</span>
+<span class="diff-add">+dup</span>
+<span class="diff-add">+newarray 4</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty moMP
+<span class="diff-hunk">@@ -3441,7 +3449,9 @@</span>
+ pushstring &#x27;jason&#x27;
+ pushstring &#x27;3knife&#x27;
+ pushstring &#x27;boom&#x27;
+<span class="diff-del">-newarray 2</span>
+<span class="diff-add">+pushstring &#x27;gua&#x27;</span>
+<span class="diff-add">+pushstring &#x27;gda&#x27;</span>
+<span class="diff-add">+newarray 4</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty mosb
+<span class="diff-hunk">@@ -3931,7 +3941,19 @@</span>
+ dup
+ pushbyte 1
+ newarray 5
+<span class="diff-del">-newarray 2</span>
+<span class="diff-add">+pushbyte 1</span>
+<span class="diff-add">+dup</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+dup</span>
+<span class="diff-add">+pushbyte 1</span>
+<span class="diff-add">+newarray 5</span>
+<span class="diff-add">+pushbyte 1</span>
+<span class="diff-add">+dup</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+dup</span>
+<span class="diff-add">+pushbyte 1</span>
+<span class="diff-add">+newarray 5</span>
+<span class="diff-add">+newarray 4</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty mosa
+<span class="diff-hunk">@@ -4114,9 +4136,11 @@</span>
+ getlocal_0
+ getproperty mosi
+ pushstring &#x27;jason&#x27;
+<span class="diff-del">-pushbyte 26</span>
+<span class="diff-del">-pushbyte 27</span>
+<span class="diff-del">-newarray 2</span>
+<span class="diff-add">+pushbyte 30</span>
+<span class="diff-add">+pushbyte 11</span>
+<span class="diff-add">+pushbyte 5</span>
+<span class="diff-add">+pushbyte 3</span>
+<span class="diff-add">+newarray 4</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty mosi
+<span class="diff-hunk">@@ -4126,7 +4150,7 @@</span>
+ newarray 2
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+<span class="diff-del">-pushbyte 2</span>
+<span class="diff-add">+pushbyte 5</span>
+ pushbyte 3
+ pushbyte 2
+ pushbyte 3</pre></details><details><summary><code>Game::World.DrawOnStage/0</code> <span class='meta'>(+18/-0)</span></summary><p class='meta'>before: anonymous_439() -&gt; void<br>after: anonymous_439() -&gt; void</p><pre><span class="diff-hunk">--- before:Game::World.DrawOnStage/0</span>
+<span class="diff-hunk">+++ after:Game::World.DrawOnStage/0</span>
+<span class="diff-hunk">@@ -932,6 +932,9 @@</span>
+ pushtrue
+ callproperty GenTextA 7
+ setproperty temptext
+<span class="diff-add">+getlex temptext</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+setproperty embedFonts</span>
+ findproperty talktextsize
+ getlex temptext
+ callproperty getTextFormat 0
+<span class="diff-hunk">@@ -993,6 +996,9 @@</span>
+ constructprop flash.text::TextFormat 3
+ setproperty temptf
+ getlex temptext
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+setproperty embedFonts</span>
+<span class="diff-add">+getlex temptext</span>
+ getlex temptf
+ setproperty defaultTextFormat
+ getlex temptext
+<span class="diff-hunk">@@ -1170,6 +1176,9 @@</span>
+ pushint 16777215
+ constructprop flash.text::TextFormat 3
+ setproperty temptf
+<span class="diff-add">+getlex temptext</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+setproperty embedFonts</span>
+ getlex temptext
+ getlex temptf
+ setproperty defaultTextFormat
+<span class="diff-hunk">@@ -2447,6 +2456,9 @@</span>
+ pushtrue
+ callproperty GenTextA 7
+ setproperty temptext
+<span class="diff-add">+getlex temptext</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+setproperty embedFonts</span>
+ getlex bmp
+ pushbyte 4
+ findpropstrict flash.display::BitmapData
+<span class="diff-hunk">@@ -3070,6 +3082,9 @@</span>
+ pushtrue
+ callproperty GenTextA 8
+ setproperty temptext
+<span class="diff-add">+getlex temptext</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+setproperty embedFonts</span>
+ jump label_
+ findproperty temptext
+ getlex Data::G
+<span class="diff-hunk">@@ -3097,6 +3112,9 @@</span>
+ pushtrue
+ callproperty GenTextA 7
+ setproperty temptext
+<span class="diff-add">+getlex temptext</span>
+<span class="diff-add">+pushtrue</span>
+<span class="diff-add">+setproperty embedFonts</span>
+ getlex bmp
+ pushbyte 7
+ findpropstrict flash.display::BitmapData</pre></details><details><summary><code>Data::Global.SetStrDef/1</code> <span class='meta'>(+3/-3)</span></summary><p class='meta'>before: anonymous_216(Game::Obj) -&gt; void<br>after: anonymous_216(Game::Obj) -&gt; void</p><pre><span class="diff-hunk">--- before:Data::Global.SetStrDef/1</span>
+<span class="diff-hunk">+++ after:Data::Global.SetStrDef/1</span>
+<span class="diff-hunk">@@ -40,7 +40,7 @@</span>
+ greaterequals
+ iffalse label_
+ getlocal_1
+<span class="diff-del">-pushdouble 1.2</span>
+<span class="diff-add">+pushdouble 12.0</span>
+ setproperty x_str
+ getlex Data::G
+ getlex Data::Global
+<span class="diff-hunk">@@ -448,10 +448,10 @@</span>
+ getproperty card_5
+ ifne label_
+ getlocal_1
+<span class="diff-del">-pushdouble 1.25</span>
+<span class="diff-add">+pushdouble 13.0</span>
+ setproperty x_def
+ getlocal_1
+<span class="diff-del">-pushdouble 1.25</span>
+<span class="diff-add">+pushdouble 13.0</span>
+ setproperty x_str
+ getlex Data::Global
+ getproperty enemy_unlimited_mp</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.GenTextA/7</code> <span class='meta'>(+1/-5)</span></summary><p class='meta'>before: anonymous_4712(int, int, String, String, uint, String, Boolean) -&gt; flash.text::TextField<br>after: anonymous_4703(int, int, String, String, uint, String, Boolean) -&gt; flash.text::TextField</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.GenTextA/7</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.GenTextA/7</span>
+<span class="diff-hunk">@@ -23,11 +23,7 @@</span>
+ coerce flash.text::TextField
+ dup
+ setlocal l10
+<span class="diff-del">-getlocal l8</span>
+<span class="diff-del">-getproperty font</span>
+<span class="diff-del">-pushstring &#x27;Arial&#x27;</span>
+<span class="diff-del">-equals</span>
+<span class="diff-del">-not</span>
+<span class="diff-add">+pushtrue</span>
+ setproperty embedFonts
+ getlocal l10
+ getlex flash.text::TextFieldAutoSize</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.GenTextByTF/1</code> <span class='meta'>(+1/-5)</span></summary><p class='meta'>before: anonymous_4709(flash.text::TextFormat) -&gt; flash.text::TextField<br>after: anonymous_4700(flash.text::TextFormat) -&gt; flash.text::TextField</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.GenTextByTF/1</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.GenTextByTF/1</span>
+<span class="diff-hunk">@@ -14,11 +14,7 @@</span>
+ callpropvoid setTextFormat 1
+ getlocal_0
+ getproperty temptext
+<span class="diff-del">-getlocal_1</span>
+<span class="diff-del">-getproperty font</span>
+<span class="diff-del">-pushstring &#x27;Arial&#x27;</span>
+<span class="diff-del">-equals</span>
+<span class="diff-del">-not</span>
+<span class="diff-add">+pushtrue</span>
+ setproperty embedFonts
+ getlocal_0
+ getproperty temptext</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.CardListRun/0</code> <span class='meta'>(+4/-0)</span></summary><p class='meta'>before: anonymous_4700() -&gt; void<br>after: anonymous_4691() -&gt; void</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.CardListRun/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.CardListRun/0</span>
+<span class="diff-hunk">@@ -3137,6 +3137,10 @@</span>
+ getlocal_0
+ getproperty temptext
+ pushtrue
+<span class="diff-add">+setproperty embedFonts</span>
+<span class="diff-add">+getlocal_0</span>
+<span class="diff-add">+getproperty temptext</span>
+<span class="diff-add">+pushtrue</span>
+ setproperty multiline
+ getlocal_0
+ getproperty temptext</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.GamePlayRun/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_4681() -&gt; void<br>after: anonymous_4672() -&gt; void</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.GamePlayRun/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.GamePlayRun/0</span>
+<span class="diff-hunk">@@ -7016,9 +7016,9 @@</span>
+ iffalse label_
+ getlex com.milkmangames.nativeextensions::CoreMobile
+ getproperty mobile
+<span class="diff-del">-pushshort 4096</span>
+<span class="diff-add">+pushshort 10</span>
+ getlex com.milkmangames.nativeextensions::CoreMobile
+<span class="diff-del">-pushshort 14400</span>
+<span class="diff-add">+pushshort 10</span>
+ callproperty futureTimeSeconds 1
+ getlocal_0
+ getproperty langtext</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.GameSetupRun/0</code> <span class='meta'>(+4/-0)</span></summary><p class='meta'>before: anonymous_4701() -&gt; void<br>after: anonymous_4692() -&gt; void</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.GameSetupRun/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.GameSetupRun/0</span>
+<span class="diff-hunk">@@ -5951,6 +5951,10 @@</span>
+ getlocal_0
+ getproperty temptext
+ pushtrue
+<span class="diff-add">+setproperty embedFonts</span>
+<span class="diff-add">+getlocal_0</span>
+<span class="diff-add">+getproperty temptext</span>
+<span class="diff-add">+pushtrue</span>
+ setproperty multiline
+ getlocal_0
+ getproperty temptext</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.HeroListRun/0</code> <span class='meta'>(+4/-0)</span></summary><p class='meta'>before: anonymous_4699() -&gt; void<br>after: anonymous_4690() -&gt; void</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.HeroListRun/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.HeroListRun/0</span>
+<span class="diff-hunk">@@ -4149,6 +4149,10 @@</span>
+ getlocal_0
+ getproperty temptext
+ pushtrue
+<span class="diff-add">+setproperty embedFonts</span>
+<span class="diff-add">+getlocal_0</span>
+<span class="diff-add">+getproperty temptext</span>
+<span class="diff-add">+pushtrue</span>
+ setproperty multiline
+ getlocal_0
+ getproperty temptext</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.SetLang_b5/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_4657() -&gt; void<br>after: anonymous_4648() -&gt; void</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.SetLang_b5/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.SetLang_b5/0</span>
+<span class="diff-hunk">@@ -1829,12 +1829,12 @@</span>
+ getlocal_0
+ getproperty langtext
+ pushstring &#x27;full_version_energy&#x27;
+<span class="diff-del">-pushstring &#x27;此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong&#x27;</span>
+<span class="diff-add">+pushstring &#x27;此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com&#x27;</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty langtext
+ pushstring &#x27;full_version_gems&#x27;
+<span class="diff-del">-pushstring &#x27;此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong&#x27;</span>
+<span class="diff-add">+pushstring &#x27;此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com&#x27;</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty langtext</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.SetLang_en/0</code> <span class='meta'>(+2/-2)</span></summary><p class='meta'>before: anonymous_4656() -&gt; void<br>after: anonymous_4647() -&gt; void</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.SetLang_en/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.SetLang_en/0</span>
+<span class="diff-hunk">@@ -1839,12 +1839,12 @@</span>
+ getlocal_0
+ getproperty langtext
+ pushstring &#x27;full_version_energy&#x27;
+<span class="diff-del">-pushstring &quot;This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you&#x27;d like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong&quot;</span>
+<span class="diff-add">+pushstring &quot;This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you&#x27;d like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com&quot;</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty langtext
+ pushstring &#x27;full_version_gems&#x27;
+<span class="diff-del">-pushstring &quot;This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you&#x27;d like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong&quot;</span>
+<span class="diff-add">+pushstring &quot;This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you&#x27;d like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com&quot;</span>
+ setproperty ||http://adobe.com/AS3/2006/builtin::[]
+ getlocal_0
+ getproperty langtext</pre></details><details><summary><code>HeroFighterX_fla::MainTimeline.CoverRun/0</code> <span class='meta'>(+3/-0)</span></summary><p class='meta'>before: anonymous_4705() -&gt; void<br>after: anonymous_4696() -&gt; void</p><pre><span class="diff-hunk">--- before:HeroFighterX_fla::MainTimeline.CoverRun/0</span>
+<span class="diff-hunk">+++ after:HeroFighterX_fla::MainTimeline.CoverRun/0</span>
+<span class="diff-hunk">@@ -2141,6 +2141,9 @@</span>
+ getlex Data::Global
+ pushstring &#x27;shawn&#x27;
+ callpropvoid GetHeroWithId 1
+<span class="diff-add">+getlex Data::Global</span>
+<span class="diff-add">+pushstring &#x27;jason&#x27;</span>
+<span class="diff-add">+callpropvoid GetHeroWithId 1</span>
+ getlocal_0
+ getlocal_0
+ getproperty music_on</pre></details><details><summary><code>Data::Global.SetRuleParameters/3</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_180(int, int, int) -&gt; void<br>after: anonymous_180(int, int, int) -&gt; void</p><pre><span class="diff-hunk">--- before:Data::Global.SetRuleParameters/3</span>
+<span class="diff-hunk">+++ after:Data::Global.SetRuleParameters/3</span>
+<span class="diff-hunk">@@ -523,7 +523,7 @@</span>
+ getlex r_hire_bandit_only
+ ifne label_
+ findproperty hire_only
+<span class="diff-del">-pushbyte 3</span>
+<span class="diff-add">+pushbyte 5</span>
+ setproperty hire_only
+ getlocal l7
+ getlex r_hire_archer_only</pre></details><details><summary><code>Data::G.GenTextA/8</code> <span class='meta'>(+0/-1)</span></summary><p class='meta'>before: anonymous_137(int, int, String, String, uint, String, Boolean, Boolean) -&gt; flash.text::TextField<br>after: anonymous_137(int, int, String, String, uint, String, Boolean, Boolean) -&gt; flash.text::TextField</p><pre><span class="diff-hunk">--- before:Data::G.GenTextA/8</span>
+<span class="diff-hunk">+++ after:Data::G.GenTextA/8</span>
+<span class="diff-hunk">@@ -36,7 +36,6 @@</span>
+ getproperty font
+ pushstring &#x27;Arial&#x27;
+ equals
+<span class="diff-del">-not</span>
+ setproperty embedFonts
+ getlocal l11
+ getlex flash.text::TextFieldAutoSize</pre></details><details><summary><code>Data::G_Assets__ava_jenny__3.&lt;init&gt;/0</code> <span class='meta'>(+0/-0)</span></summary><p class='meta'>before: anonymous_4280() -&gt; *<br>after: Data:G_Assets__ava_jenny__3/G_Assets__ava_jenny__3() -&gt; *</p><pre></pre></details>
+
+<h2>Added constant strings</h2>
+<ul><li><code>$$$$$$$$$$$$$$$$$$$bbdMkMbTkTb</code></li><li><code>$$$$$$$$$$$$$$$$$$$bdMkMkTkTk</code></li><li><code>$$$$$$$$$$$$$$$$$$$bdkMkMkTkTk</code></li><li><code>$$$$$$$$$$$$$$$$$$$bdkMkTkMbTb</code></li><li><code>$$$$$$$$$bdMkMbTkTbTk</code></li><li><code>$$$$$$$$$bdkHkMkTkTk</code></li><li><code>$$$$$$$$$bdkMkTkTk</code></li><li><code>$$$$$$$$TkTkTkTk</code></li><li><code>$$$$$$bbdMkMk</code></li><li><code>$$$$$bbdMkMkTk</code></li><li><code>$$$$*bdkTkTkTk:250bbk:70kkHk</code></li><li><code>$$$$bdMdTb</code></li><li><code>$$$$bdMkMkTkTk</code></li><li><code>$$$$bdkMbMkTkTb</code></li><li><code>$$$$bdkMkMkTkTk</code></li><li><code>$$$$bdkMkTbTk</code></li><li><code>$$$$bdkMkTkTk</code></li><li><code>$$$$bdkkTbTk</code></li><li><code>$$$*bdMkMkTbTb$b$b$k</code></li><li><code>$$$*bkMkMkTbTb:$bbk</code></li><li><code>$$$*iaHc</code></li><li><code>$$$bbdMkMkTk</code></li><li><code>$$$bbdMkMkTkTk</code></li><li><code>$$$bbdMkTk</code></li><li><code>$$$bbdMkTkMkTk</code></li><li><code>$$$bbdMkTkTk</code></li><li><code>$$$bbddMkTk</code></li><li><code>$$$bbddTkTk</code></li><li><code>$$$bdMkMkTk</code></li><li><code>$$$bdMkTkTk</code></li><li><code>$$$bddMkTk</code></li><li><code>$$$bdkMkMkTk</code></li><li><code>$$$bdkMkMkTkTk</code></li><li><code>$$$bdkMkTk</code></li><li><code>$$$bdkMkTkMbTb</code></li><li><code>$$$bdkMkTkMkTk</code></li><li><code>$$$bdkMkTkTb</code></li><li><code>$$$bdkMkTkTk</code></li><li><code>$$$bdkTkTkMk</code></li><li><code>$$$bdkkTk</code></li><li><code>$$$bkTbTkMbMk:90kk:90kk</code></li><li><code>$$$bkdMkMkTk</code></li><li><code>$$$iaHc</code></li><li><code>$$$iiaHc</code></li><li><code>$$*bbHkHkHk</code></li><li><code>$$*bbHkHkHk:250bbk:70kkHk</code></li><li><code>$$*bbHkHkkHk</code></li><li><code>$$*iiaHc</code></li><li><code>$$*iiaHc:$295iaHc</code></li><li><code>$$bbkkHkHk:220bb:220kk</code></li><li class='meta'>… 107 more</li></ul>
+
+<h2>Notes</h2><ul><li>baseline: info: container=zip entry=&#x27;assets/HeroFighterX_FullVer.swf&#x27; entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97</li><li>baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf</li><li>candidate: info: container=zip entry=&#x27;assets/1.swf&#x27; entry_bytes=42077013 entry_sha256=e1d8b017691a622943dc01824c669c50d32b83bf18b841e001ad97c93b9e4394</li><li>candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf</li></ul>
+
+
+<footer>
+  Tool: <code>swf-abc-diff</code> · DoABC tag 82 / legacy 72 · AVM2 disassembly with resolved multinames.
+  Review critical/high findings manually before trusting a modded binary.
+  <br>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.
+</footer>
+</body>
+</html>

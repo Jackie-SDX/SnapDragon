@@ -1,6 +1,6 @@
 [
  {
-  "dir": "7dnV0.007b.apk",
+  "dir": "7dnV0.007b",
   "sha256": "202a8a4cf9104a5bbce3b012569d09c505aefa9f5f720d0381bcfca0aab40a92",
   "file": "7dnV0.007b.apk",
   "package": "",
@@ -29,13 +29,13 @@
   "m_un": 1348
  },
  {
-  "dir": "Endless-Battle.apk",
+  "dir": "Endless-Battle",
   "sha256": "c75f3192295091cbac90c235e7283b624dfd2046bd4233f5ee2c364718e3016e",
   "file": "Endless-Battle.apk",
   "package": "air.com.martialstudio.laowaijiulian",
-  "version": "\u56fd\u9645\u7248\u4e45\u70bc",
+  "version": "国际版久炼",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
-  "game_swf": "assets/\u4e45\u70bc.swf",
+  "game_swf": "assets/久炼.swf",
   "swf_entries": "1",
   "status": "partial",
   "category": "suspicious_changes_detected",
@@ -45,7 +45,7 @@
   "risks": "78",
   "top_risks": "[CRITICAL] api_reference: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051232064123423632234/0; [CRITICAL] api_reference: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492231505123423632234/0; [CRITICAL] api_reference: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187233200123423632234/0; [CRITICAL] api_reference: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142371923732123423632234/0; [CRITICAL] api_reference: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231083231096123423632234/1; [CRITICAL] api_reference: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231150231163123423632234/1",
   "added_urls": " http://adobe.com/AS3/2006/builtin  | http://www.adobe.com/2006/flex/mx/internal",
-  "swf_entry": "assets/\u4e45\u70bc.swf",
+  "swf_entry": "assets/久炼.swf",
   "swf_bytes": "141432021",
   "swf_sha256": "f4a190d4ccd1e15acadc941ca8978b3fa75a98f455229476726f26f909451097",
   "swf_group": "",
@@ -58,11 +58,11 @@
   "m_un": 1996
  },
  {
-  "dir": "GOLDEN_EVIL_GAMERZ_HFT1.3.apk",
+  "dir": "GOLDEN_EVIL_GAMERZ_HFT1.3",
   "sha256": "3aba983d2959d154cb3fb6d53a35cc52848ef2601e8860efe161381d2b2ae4f7",
   "file": "GOLDEN EVIL GAMERZ HFT1.3.apk",
   "package": "air.com.martialstudio.herofighterxhope",
-  "version": "HFT1.3\u589e\u5f3a\u7248",
+  "version": "HFT1.3增强版",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/HeroFighterX_FullVer.swf",
   "swf_entries": "13",
@@ -87,7 +87,7 @@
   "m_un": 5351
  },
  {
-  "dir": "HFX-ChaoticWorld_V1.2.7.apk",
+  "dir": "HFX-ChaoticWorld_V1.2.7",
   "sha256": "f8fc1a86d71ab238a81ca39ed3afb594bf7aabc1f61ae5df4c70029e39b0e76e",
   "file": "HFX-ChaoticWorld_V1.2.7.apk",
   "package": "air.com.martialstudio.herofighterxhope",
@@ -116,9 +116,9 @@
   "m_un": 1766
  },
  {
-  "dir": "HFX-_V1.3.1.APK",
+  "dir": "HFX-亂世之光_V1.3.1",
   "sha256": "39cd6dc68f6b2c57e827f432531e8810e24efb630e6119d5b3354c63d9d51648",
-  "file": "HFX-\u4e82\u4e16\u4e4b\u5149 V1.3.1.APK",
+  "file": "HFX-亂世之光 V1.3.1.APK",
   "package": "air.com.martialstudio.herofighterxhope",
   "version": "1.3.1",
   "signer": "C = 86, ST = GuangDong, L = GuangZhou, O = HFX, OU = HFX, CN = sign.keystore (issuer C = 86, ST = GuangDong, L = GuangZh",
@@ -136,7 +136,7 @@
   "swf_bytes": "69657812",
   "swf_sha256": "ef4a56353d323458369bc94df48574e76c0e0ba2785d92a5a88c22f33dd8ab63",
   "swf_group": "g1",
-  "swf_group_members": "HFX-\u4e82\u4e16\u4e4b\u5149 V1.3.1.APK; HeroFighterX_ChaoticWorld-armv7.apk; HeroFighterX_ChaoticWorld-armv8.apk",
+  "swf_group_members": "HFX-亂世之光 V1.3.1.APK; HeroFighterX_ChaoticWorld-armv7.apk; HeroFighterX_ChaoticWorld-armv8.apk",
   "swf_version": "CWSv28",
   "m_add": 2660,
   "m_rem": 1260,
@@ -145,7 +145,7 @@
   "m_un": 1852
  },
  {
-  "dir": "HFX_Boss_Challenge_Edition_v1.1.apk",
+  "dir": "HFX_Boss_Challenge_Edition_v1.1",
   "sha256": "a54b329173411b2b655da7767f958d044bbd488b0089e0fe6e174dc5daaa69c6",
   "file": "HFX_Boss_Challenge_Edition_v1.1.apk",
   "package": "air.com.martialstudio.herofighterxBR",
@@ -159,7 +159,7 @@
   "methods": "166 / 63 / 153 / 0 / 5354",
   "strings": "716 / 2",
   "risks": "11",
-  "top_risks": "[CRITICAL] api_increase: API reference count increased for FileStream: 12 \u2192 14; [HIGH] tag_change: 23 DoABC tag(s) added/removed at container level; [HIGH] new_class: 46 class(es) added: <orphan>, Data::Global_hellSpt, <orphan>, Data::Global_hellLmi, <orphan>, Data::Global_newHandLmi, <orphan>, Data::Globa; [HIGH] modified_logic: 104 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+32/-0); Data::GamePlay.Init/3 (+20/-1); Data::GamePlay.Init_BattleMode/",
+  "top_risks": "[CRITICAL] api_increase: API reference count increased for FileStream: 12 → 14; [HIGH] tag_change: 23 DoABC tag(s) added/removed at container level; [HIGH] new_class: 46 class(es) added: <orphan>, Data::Global_hellSpt, <orphan>, Data::Global_hellLmi, <orphan>, Data::Global_newHandLmi, <orphan>, Data::Globa; [HIGH] modified_logic: 104 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+32/-0); Data::GamePlay.Init/3 (+20/-1); Data::GamePlay.Init_BattleMode/",
   "added_urls": "http://adobe.com/AS3/2006/builtin",
   "swf_entry": "assets/HeroFighterX_FullVer.swf",
   "swf_bytes": "61933605",
@@ -174,11 +174,11 @@
   "m_un": 5354
  },
  {
-  "dir": "HFX_P_air_com_martialstudio_herofighterxai12_V_v_1_.apk",
+  "dir": "HFX_P_air_com_martialstudio_herofighterxai12_V_v作者_終極目標_(1)",
   "sha256": "51d6748d76d1263a6065b384b99e32fbe44c9797fbac494b833afeb9a7ffde7b",
-  "file": "_HFX_P_air_com_martialstudio_herofighterxai12_V_v\u4f5c\u8005\uff1a\u7d42\u6975\u76ee\u6a19 (1).apk",
+  "file": "_HFX_P_air_com_martialstudio_herofighterxai12_V_v作者：終極目標 (1).apk",
   "package": "air.com.martialstudio.herofighterxai12",
-  "version": "\u4f5c\u8005\uff1a\u7d42\u6975\u76ee\u6a19",
+  "version": "作者：終極目標",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/HeroFighterX_FullVer.swf",
   "swf_entries": "13",
@@ -203,11 +203,11 @@
   "m_un": 4965
  },
  {
-  "dir": "HFX_P_air_com_martialstudio_hrtkD20180803_V_v_.apk",
+  "dir": "HFX_P_air_com_martialstudio_hrtkD20180803_V_v我想对月光许愿憶懜分享",
   "sha256": "0a49f3b824c189822a9e8889052859d723f65c128dfa6761ab0a7bcd06e47f7a",
-  "file": "HFX_P_air_com_martialstudio_hrtkD20180803_V_v\u6211\u60f3\u5bf9\u6708\u5149\u8bb8\u613f\u61b6\u61dc\u5206\u4eab.apk",
+  "file": "HFX_P_air_com_martialstudio_hrtkD20180803_V_v我想对月光许愿憶懜分享.apk",
   "package": "air.com.martialstudio.hrtkD20180803",
-  "version": "\u6211\u60f3\u5bf9\u6708\u5149\u8bb8\u613f[\u61b6\u61dc\u5206\u4eab]",
+  "version": "我想对月光许愿[憶懜分享]",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/HeroFighterX_FullVer.swf",
   "swf_entries": "13",
@@ -232,11 +232,11 @@
   "m_un": 1986
  },
  {
-  "dir": "HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v_q3951496729.apk",
+  "dir": "HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v作者朽歌q3951496729",
   "sha256": "50a176a07311a591bac24f61d0fdd78c0576913791cdb009abef8707c5924938",
-  "file": "HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v\u4f5c\u8005\u673d\u6b4cq3951496729.apk",
+  "file": "HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v作者朽歌q3951496729.apk",
   "package": "air.com.martialstudio.herofighjhuterxhopixiugecaaaa",
-  "version": "\u4f5c\u8005\u673d\u6b4cq3951496729",
+  "version": "作者朽歌q3951496729",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -261,11 +261,11 @@
   "m_un": 5098
  },
  {
-  "dir": "HFx_3_0_P_air_com_martialstudio_herofighjhuterxhopixiugecaaabic0xab.apk",
+  "dir": "HFx_3_0_P_air_com_martialstudio_herofighjhuterxhopixiugecaaabic0xab",
   "sha256": "06fc230a1897334e6918605695e3e70da826e4576705088348ec1e0bc7b6995a",
   "file": "HFx_3_0_P_air_com_martialstudio_herofighjhuterxhopixiugecaaabic0xab.apk",
   "package": "air.com.martialstudio.herofighjhuterxhopixiugecaaabic0xab",
-  "version": "\u4f5c\u8005\u673d\u6b4cq3951496729",
+  "version": "作者朽歌q3951496729",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -290,7 +290,7 @@
   "m_un": 2000
  },
  {
-  "dir": "HeroFighterX_ChaoticWorld-armv7.apk",
+  "dir": "HeroFighterX_ChaoticWorld-armv7",
   "sha256": "1709def15c5632a925f27d52c6d4dec334a93e7b7070e85e3b1d1cba900e9788",
   "file": "HeroFighterX_ChaoticWorld-armv7.apk",
   "package": "air.com.martialstudio.herofighterx1chaoticworld",
@@ -310,7 +310,7 @@
   "swf_bytes": "69657812",
   "swf_sha256": "ef4a56353d323458369bc94df48574e76c0e0ba2785d92a5a88c22f33dd8ab63",
   "swf_group": "g1",
-  "swf_group_members": "HFX-\u4e82\u4e16\u4e4b\u5149 V1.3.1.APK; HeroFighterX_ChaoticWorld-armv7.apk; HeroFighterX_ChaoticWorld-armv8.apk",
+  "swf_group_members": "HFX-亂世之光 V1.3.1.APK; HeroFighterX_ChaoticWorld-armv7.apk; HeroFighterX_ChaoticWorld-armv8.apk",
   "swf_version": "CWSv28",
   "m_add": 2660,
   "m_rem": 1260,
@@ -319,7 +319,7 @@
   "m_un": 1852
  },
  {
-  "dir": "HeroFighterX_ChaoticWorld-armv8.apk",
+  "dir": "HeroFighterX_ChaoticWorld-armv8",
   "sha256": "a4fa6bd92ae3fad841bc361ef03f50cf0b490aba49a27c2958b43565e7f4d69d",
   "file": "HeroFighterX_ChaoticWorld-armv8.apk",
   "package": "air.com.martialstudio.herofighterx1chaoticworld",
@@ -339,7 +339,7 @@
   "swf_bytes": "69657812",
   "swf_sha256": "ef4a56353d323458369bc94df48574e76c0e0ba2785d92a5a88c22f33dd8ab63",
   "swf_group": "g1",
-  "swf_group_members": "HFX-\u4e82\u4e16\u4e4b\u5149 V1.3.1.APK; HeroFighterX_ChaoticWorld-armv7.apk; HeroFighterX_ChaoticWorld-armv8.apk",
+  "swf_group_members": "HFX-亂世之光 V1.3.1.APK; HeroFighterX_ChaoticWorld-armv7.apk; HeroFighterX_ChaoticWorld-armv8.apk",
   "swf_version": "CWSv28",
   "m_add": 2660,
   "m_rem": 1260,
@@ -348,7 +348,7 @@
   "m_un": 1852
  },
  {
-  "dir": "HeroFighterX_CrazyAI-armv7.apk",
+  "dir": "HeroFighterX_CrazyAI-armv7",
   "sha256": "98235981ad4c3b9343dc22a14630ea91f27b02e19a8d6f2b03c85d51821673f2",
   "file": "HeroFighterX_CrazyAI-armv7.apk",
   "package": "air.com.martialstudio.herofighterx1crazyai",
@@ -377,7 +377,7 @@
   "m_un": 5497
  },
  {
-  "dir": "HeroFighterX_CrazyAI-armv8.apk",
+  "dir": "HeroFighterX_CrazyAI-armv8",
   "sha256": "f3e2f5df517dd38b33c046bf6a7cea5732a18ab6eb0cb8f116af4867703d09ca",
   "file": "HeroFighterX_CrazyAI-armv8.apk",
   "package": "air.com.martialstudio.herofighterx1crazyai",
@@ -406,7 +406,7 @@
   "m_un": 5497
  },
  {
-  "dir": "HeroFighterX_Epic_Mode-armv8_build15.apk",
+  "dir": "HeroFighterX_Epic_Mode-armv8_build15",
   "sha256": "690cd2a6b5f9f11514f8698935421a01c2c87d7d4bd2fd7b37e8c612ef6872d5",
   "file": "HeroFighterX_Epic_Mode-armv8_build15.apk",
   "package": "air.com.martialstudio.herofighterx1",
@@ -435,11 +435,11 @@
   "m_un": 5564
  },
  {
-  "dir": "Hero_Fighter_Death_Eason_1.1.apk",
+  "dir": "Hero_Fighter_Death_Eason_1.1",
   "sha256": "fd8d7e22bd364e2687294f0663f2cfcb2cff9b93e2d8a396ff1a68dd61b88fbe",
   "file": "Hero Fighter Death Eason 1.1.apk",
   "package": "air.com.martialstudio.herofighterxhopixiuge",
-  "version": "\u4f5c\u8005\uff1a\u673d\u6b4c\uff0cQq:3951496729",
+  "version": "作者：朽歌，Qq:3951496729",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -464,7 +464,7 @@
   "m_un": 5350
  },
  {
-  "dir": "Hero_Fighter_X_Crazy_AI.apk",
+  "dir": "Hero_Fighter_X_Crazy_AI",
   "sha256": "da582706d4124ebaed2c27be9d69ca116c8657c3ee4b607b992fad5c3f7264e2",
   "file": "Hero_Fighter_X_Crazy_AI.apk",
   "package": "air.com.martialstudio.herofighterx1crazyai",
@@ -493,11 +493,11 @@
   "m_un": 5497
  },
  {
-  "dir": "Hero_Fighter_X_P_air.com.martialstudio.hfx_V_v_.apk",
+  "dir": "Hero_Fighter_X_P_air.com.martialstudio.hfx_V_v官方版",
   "sha256": "723b5f8e4dc5c6a08ef30e84c75dc43510637a3a371dda7db7cbdac902273c20",
-  "file": "Hero_Fighter_X_P_air.com.martialstudio.hfx_V_v\u5b98\u65b9\u7248.apk",
+  "file": "Hero_Fighter_X_P_air.com.martialstudio.hfx_V_v官方版.apk",
   "package": "air.com.martialstudio.hfx",
-  "version": "\u5b98\u65b9\u7248",
+  "version": "官方版",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/HeroFighterX_FullVer.swf",
   "swf_entries": "13",
@@ -522,7 +522,7 @@
   "m_un": 5565
  },
  {
-  "dir": "Hero_Fighter_X_P_air_com_martialstudio_herofighterxbdskin2x_V_v1.apk",
+  "dir": "Hero_Fighter_X_P_air_com_martialstudio_herofighterxbdskin2x_V_v1",
   "sha256": "207dc8fd67e8820c0e2b7daccedbc955a5b6df5d034e84aa4c38bae88c493b82",
   "file": "Hero_Fighter_X_P_air_com_martialstudio_herofighterxbdskin2x_V_v1.apk",
   "package": "air.com.martialstudio.herofighterxbdskin2x",
@@ -551,7 +551,7 @@
   "m_un": 5556
  },
  {
-  "dir": "Hero_Fighter_X_P_air_com_martialstudio_herofighterxhopg_V_v1_2_7.apk",
+  "dir": "Hero_Fighter_X_P_air_com_martialstudio_herofighterxhopg_V_v1_2_7",
   "sha256": "29d15f42115c33eadb07a7c0a951c42903d6a2284e112cfdde246e437e877661",
   "file": "Hero_Fighter_X_P_air_com_martialstudio_herofighterxhopg_V_v1_2_7.apk",
   "package": "air.com.martialstudio.herofighterxhopg",
@@ -580,11 +580,11 @@
   "m_un": 5497
  },
  {
-  "dir": "Hero_Fighter_hopixiugfa1yfx.apk",
+  "dir": "Hero_Fighter_hopixiugfa1yfx",
   "sha256": "a4743d8c30093775447f1568c613b2234525d32b8f121379cf4ef61cdb6e26ce",
   "file": "Hero_Fighter_hopixiugfa1yfx.apk",
   "package": "air.com.martialstudio.herofighterxhopixiugfa1yfx",
-  "version": "HFX\u7ed3\u6210\u4e3b\u573a\u7248 V1.0",
+  "version": "HFX结成主场版 V1.0",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -609,11 +609,11 @@
   "m_un": 5554
  },
  {
-  "dir": "Hfx-Dead-Eason-Super-power.apk",
+  "dir": "Hfx-Dead-Eason-Super-power",
   "sha256": "87ef7f97a138e4e4592014db83522a6e37801ed980de83982466c9933fa1c465",
   "file": "Hfx-Dead-Eason-Super-power.apk",
   "package": "air.com.martialstudio.herofighterxhopixiugfaa",
-  "version": "\u4f5c\u8005\uff1a\u673d\u6b4c\uff0cQq:3951496729",
+  "version": "作者：朽歌，Qq:3951496729",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -638,11 +638,11 @@
   "m_un": 5033
  },
  {
-  "dir": "Hfx-boss-balrog.apk",
+  "dir": "Hfx-boss-balrog",
   "sha256": "6212f0ea75e9cba21dcb8ad135bb9ed8134e8ad4bdf5e415f4b26bc4dd00b320",
   "file": "Hfx-boss-balrog.apk",
   "package": "air.com.martialstudio.herofighjhuterxhopixiug",
-  "version": "\u4f5c\u8005\u673d\u6b4cq3951496729",
+  "version": "作者朽歌q3951496729",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -667,7 +667,7 @@
   "m_un": 2003
  },
  {
-  "dir": "P_air.com.martialstudio.herofighterxYB_V_vV11.0.apk",
+  "dir": "P_air.com.martialstudio.herofighterxYB_V_vV11.0",
   "sha256": "664a9879ab10a2e8648dbb217025d01ce6565d3dc9c46419d74699d1fecce02a",
   "file": "__P_air.com.martialstudio.herofighterxYB_V_vV11.0.apk",
   "package": "air.com.martialstudio.herofighterxYB",
@@ -696,11 +696,11 @@
   "m_un": 5084
  },
  {
-  "dir": "P_air.com.martialstudio.herofighterxam_V_v_.apk",
+  "dir": "P_air.com.martialstudio.herofighterxam_V_v秋刀鱼定制",
   "sha256": "d7b9b473de7f58be13fa65238e63c0f0e7c9f9bbe97af0600d5a9d922bde0cea",
-  "file": "__P_air.com.martialstudio.herofighterxam_V_v\u79cb\u5200\u9c7c\u5b9a\u5236.apk",
+  "file": "__P_air.com.martialstudio.herofighterxam_V_v秋刀鱼定制.apk",
   "package": "air.com.martialstudio.herofighterxam",
-  "version": "\u79cb\u5200\u9c7c\u5b9a\u5236",
+  "version": "秋刀鱼定制",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/HeroFighterX_FullVer.swf",
   "swf_entries": "13",
@@ -725,7 +725,7 @@
   "m_un": 4965
  },
  {
-  "dir": "base_10_.apk",
+  "dir": "base_(10)",
   "sha256": "6621cf2eae9396696d9aa4a9c2151f970efcedb3b908fca95e48b5e2e6d53b3f",
   "file": "base (10).apk",
   "package": "air.com.martialstudio.hfxebpro",
@@ -754,7 +754,7 @@
   "m_un": 1748
  },
  {
-  "dir": "base_1_1_.apk",
+  "dir": "base_(1)_(1)",
   "sha256": "bb68b5698172b35e24176bde228eb9a58fd804826e6ec51b5b88f3b7247803a3",
   "file": "base (1) (1).apk",
   "package": "air.com.martialstudio.xiandi",
@@ -783,11 +783,11 @@
   "m_un": 1852
  },
  {
-  "dir": "base_2_.apk",
+  "dir": "base_(2)",
   "sha256": "206a6343f2bfb9801aabffe788e6dbb3bb1130b94c93c6974a4ab77a42b6afa1",
   "file": "base (2).apk",
   "package": "air.com.martialstudio.herofighterxhopixiugfabpympyl5544aaa",
-  "version": "\u4f5c\u8005\uff1a\u673d\u6b4c\uff0cQq:3951496729",
+  "version": "作者：朽歌，Qq:3951496729",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -812,11 +812,11 @@
   "m_un": 1931
  },
  {
-  "dir": "base_4_.apk",
+  "dir": "base_(4)",
   "sha256": "768b7312c81219b2137bf67836d1593eda140facc16920efcb7bf502477569fb",
   "file": "base (4).apk",
   "package": "air.com.martialstudio.herofighterxhopixiugfa1x",
-  "version": "\u4f5c\u8005\uff1a\u673d\u6b4c\uff0cQq:3951496729",
+  "version": "作者：朽歌，Qq:3951496729",
   "signer": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com ",
   "game_swf": "assets/1.swf",
   "swf_entries": "13",
@@ -841,7 +841,7 @@
   "m_un": 5097
  },
  {
-  "dir": "base_6_.apk",
+  "dir": "base_(6)",
   "sha256": "f7a3b2edd13fe3c1db3415e435d550718c64f6ada5c05a3ab1fc01d4892d1006",
   "file": "base (6).apk",
   "package": "air.com.martialstudio.luanshiboos",
@@ -870,7 +870,7 @@
   "m_un": 1852
  },
  {
-  "dir": "base_8_.apk",
+  "dir": "base_(8)",
   "sha256": "da594f1710487a34a2371a04efc33d17c2352a6df42ae659db5d8455bff5d833",
   "file": "base (8).apk",
   "package": "air.com.martialstudio.xinyuanbanben",
@@ -887,7 +887,7 @@
   "swf_version": ""
  },
  {
-  "dir": "base_9_.apk",
+  "dir": "base_(9)",
   "sha256": "afeb3e515173b7f773284c592d19baae260cfab82479505b19e21f70b48bf693",
   "file": "base (9).apk",
   "package": "com.upgadata.up7723",
@@ -904,7 +904,7 @@
   "swf_version": ""
  },
  {
-  "dir": "hfx-Gokuicon.apk",
+  "dir": "hfx-Gokuicon",
   "sha256": "45d21a78a458079153527ab9b09c577cf428fe5270a5259402f7bc9e8e2f008a",
   "file": "hfx-Gokuicon.apk",
   "package": "air.com.martialstudio.herofighterx1",
@@ -933,7 +933,7 @@
   "m_un": 1847
  },
  {
-  "dir": "hfxmod64.apk",
+  "dir": "hfxmod64",
   "sha256": "6d319b570ec79a8fb829b0c9a5d6981f8136bc128e053c0b6e282b0717407fdb",
   "file": "hfxmod64.apk",
   "package": "air.com.martialstudio.herofighterxbdskin.rebuild64",

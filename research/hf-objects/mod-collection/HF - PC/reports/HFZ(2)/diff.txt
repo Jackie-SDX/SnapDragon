@@ -1,0 +1,815 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:29:30
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HFZ(2).exe
+  sha256   : 77f3c818afcad8454bed29b6968040a541a9396c20f923405dfe3695e3136aec
+  signature: ZWS  SWF version 13
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 12
+  Methods  + / − / ~ / ? / =: 0 / 0 / 19 / 0 / 15960
+  Strings  + / −        : 64 / 0
+  Tag content changes   : 13
+  Risk findings         : 6
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 8 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (13 tag(s))
+  [changed ] DefineBinaryData         (# 87) b#150 → a#150  size 302487 → 302328
+             sha 93ba20942d45df7c… → 114b820288ce2209…
+  [changed ] DefineBinaryData         (# 87) b#156 → a#156  size 6506 → 6547
+             sha c55d55bd95ded5c8… → 1e5261948041d8d4…
+  [changed ] DefineBinaryData         (# 87) b#164 → a#164  size 113810 → 113836
+             sha d7b40d4a152dbd63… → 4b1d545d6ad1f33c…
+  [changed ] DefineBinaryData         (# 87) b#211 → a#211  size 212661 → 212723
+             sha 47090ddecb856373… → d9d57c3756f76564…
+  [changed ] DefineBinaryData         (# 87) b#243 → a#243  size 260047 → 260040
+             sha df6e0854b530188d… → c3e2cdb48cc8c2a0…
+  [changed ] DefineBinaryData         (# 87) b#247 → a#247  size 259330 → 259330
+             sha 53b50503285f6ba1… → 987557ca0dfac316…
+  [changed ] DefineBinaryData         (# 87) b#309 → a#309  size 218721 → 218737
+             sha eba1f5f9dbd77d6e… → a3117f1e8416c292…
+  [changed ] DefineBinaryData         (# 87) b#310 → a#310  size 330048 → 330169
+             sha aa8816121b842cff… → f58aa0f3748b94bc…
+  [changed ] DefineBinaryData         (# 87) b#325 → a#325  size 368674 → 373636
+             sha c5ac37d6b06f29df… → 250b1672f8bed359…
+  [changed ] DefineBinaryData         (# 87) b#330 → a#330  size 227561 → 228457
+             sha 1b6fb3cab4184139… → a6096b63211d737e…
+  [changed ] DefineBinaryData         (# 87) b#332 → a#332  size 293042 → 293053
+             sha dc50d5b5157ad3f4… → 1902274a9a028a7b…
+  [changed ] DefineBinaryData         (# 87) b#352 → a#352  size 347815 → 347770
+             sha 576eaea908081764… → aaa557642ca91ca2…
+  [changed ] DoABC                    (# 82) b#485 → a#485  size 2617885 → 2619525
+             sha 87305cd1b0c4f7a6… → 71b3a8b831767beb…
+
+RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           modified_logic     8 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/0 (+23/-0); Game::ObjH.Run/0 (+0/-14); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.<init>/0 (+212/-2); Page::MainMenu.___MainMenu_CustomText1_click/1 (+2/-8); Page::MemberLogin.___MemberLogin_CustomText1_click/1 (+2/-8); Page::TitleScreen.___TitleScreen_CustomText23_click/1 (+2/-8)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/0 (+23/-0); Game::ObjH.Run/0 (+0/-14); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.<init>/0 (+212/-2); Page::MainMenu.___MainMenu_CustomText1_click/1 (+2/-8); Page::MemberLogin.___MemberLogin_CustomText1_click/1 (+2/-8); Page::TitleScreen.___TitleScreen_CustomText23_click/1 (+2/-8)
+  [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      evidence: 'https://hf-empire.com/forum'
+  [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum/showthread.php?tid=315'
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      evidence: 'https://hf-empire.com/forum/showthread.php?tid=315'
+  [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum/showthread.php?tid=316'
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      evidence: 'https://hf-empire.com/forum/showthread.php?tid=316'
+  [MEDIUM]         string_flood       64 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [LOW]            tag_change         12 non-ABC tag payload(s) changed (codes: [87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'
+    abc sha before: c00f0b448ee0fd097bc115528e99d54ed2d902b9fdf4482eae9b2d3a7a8051a7
+    abc sha after : a52e3dd796760a9b11bee9fb755404d7c840044c4a70ac41aef9c8ad55225699
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+    [CHANGED ] Console
+      [changed  ] Console.receiveData/1  (+11/-0 lines)
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+23/-0 lines)
+    [CHANGED ] Game::ObjH
+      [changed  ] Game::ObjH.Run/0  (+0/-14 lines)
+    [CHANGED ] Page::ConfirmBoxWithSummary
+      [changed  ] Page::ConfirmBoxWithSummary.RenewSummaryGadget/0  (+42/-0 lines)
+    [CHANGED ] Page::GameSettingMenu
+      [changed  ] Page::GameSettingMenu.<init>/0  (+212/-2 lines)
+    [CHANGED ] Page::MainMenu
+      [changed  ] Page::MainMenu.<init>::<nested fn 2>/0  (+1/-1 lines)
+      [changed  ] Page::MainMenu.<init>::<nested fn 3>/0  (+1/-1 lines)
+      [changed  ] Page::MainMenu.___MainMenu_CustomText1_click/1  (+2/-8 lines)
+    [CHANGED ] Page::MemberLogin
+      [changed  ] Page::MemberLogin.<init>::<nested fn 2>/0  (+1/-1 lines)
+      [changed  ] Page::MemberLogin.<init>::<nested fn 3>/0  (+1/-1 lines)
+      [changed  ] Page::MemberLogin.___MemberLogin_CustomText1_click/1  (+2/-8 lines)
+    [CHANGED ] Page::TitleScreen
+      [changed  ] Page::TitleScreen.<init>::<nested fn 113>/0  (+1/-1 lines)
+      [changed  ] Page::TitleScreen.<init>::<nested fn 114>/0  (+1/-1 lines)
+      [changed  ] Page::TitleScreen.___TitleScreen_CustomText23_click/1  (+2/-8 lines)
+    [CHANGED ] Web_misc::ChatGadget
+      [changed  ] Web_misc::ChatGadget.<init>::<nested fn 3>/0  (+1/-1 lines)
+      [changed  ] Web_misc::ChatGadget.<init>::<nested fn 5>/0  (+3/-3 lines)
+    [CHANGED ] Web_misc::Gadget
+      [changed  ] Web_misc::Gadget.OnClickForum/0  (+1/-1 lines)
+
+UNIFIED BYTECODE DIFFS (19 changed method(s); showing up to 80 methods)
+
+  --- Page::GameSettingMenu.<init>/0 ---
+  before sig: anonymous_5948() -> *
+  after  sig: anonymous_5948() -> *
+  --- before:Page::GameSettingMenu.<init>/0
+  +++ after:Page::GameSettingMenu.<init>/0
+  @@ -137,7 +137,203 @@
+   pushstring 'id'
+   pushstring 'village2'
+   newobject 3
+  -newarray 9
+  +pushstring 'value'
+  +pushbyte 8
+  +pushstring 'name'
+  +pushstring 'Hero Base'
+  +pushstring 'id'
+  +pushstring 'story01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 9
+  +pushstring 'name'
+  +pushstring "Giggs' Camp"
+  +pushstring 'id'
+  +pushstring 'story02a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 10
+  +pushstring 'name'
+  +pushstring 'Hero Base at Night'
+  +pushstring 'id'
+  +pushstring 'story02c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 11
+  +pushstring 'name'
+  +pushstring 'Forest at Night'
+  +pushstring 'id'
+  +pushstring 'story02b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 12
+  +pushstring 'name'
+  +pushstring 'Outside Temple'
+  +pushstring 'id'
+  +pushstring 'story03a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 13
+  +pushstring 'name'
+  +pushstring 'Outside Temple Sunset'
+  +pushstring 'id'
+  +pushstring 'story04b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 14
+  +pushstring 'name'
+  +pushstring "Temple's Gate"
+  +pushstring 'id'
+  +pushstring 'story03b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 15
+  +pushstring 'name'
+  +pushstring 'Temple at Night'
+  +pushstring 'id'
+  +pushstring 'story04a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 16
+  +pushstring 'name'
+  +pushstring "Temple's Wall"
+  +pushstring 'id'
+  +pushstring 'story03c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 17
+  +pushstring 'name'
+  +pushstring 'Phoenix Grounds'
+  +pushstring 'id'
+  +pushstring 'story05a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 18
+  +pushstring 'name'
+  +pushstring 'Phoenix Grounds (trees)'
+  +pushstring 'id'
+  +pushstring 'story05a_drama'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 19
+  +pushstring 'name'
+  +pushstring 'Trees'
+  +pushstring 'id'
+  +pushstring 'story05b_drama'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 20
+  +pushstring 'name'
+  +pushstring "Taylor's Illusion"
+  +pushstring 'id'
+  +pushstring 'story06b2'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 21
+  +pushstring 'name'
+  +pushstring 'Prison 1'
+  +pushstring 'id'
+  +pushstring 'prison_drama'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 22
+  +pushstring 'name'
+  +pushstring 'Prison 2'
+  +pushstring 'id'
+  +pushstring 'prison2'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 23
+  +pushstring 'name'
+  +pushstring 'Phoenix Temple'
+  +pushstring 'id'
+  +pushstring 'story06a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 24
+  +pushstring 'name'
+  +pushstring 'Hell'
+  +pushstring 'id'
+  +pushstring 'story06c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 25
+  +pushstring 'name'
+  +pushstring 'Dry Trees'
+  +pushstring 'id'
+  +pushstring 'story06d'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 26
+  +pushstring 'name'
+  +pushstring 'Dry Trees at Night'
+  +pushstring 'id'
+  +pushstring 'story06d2'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 27
+  +pushstring 'name'
+  +pushstring 'Northern Gate'
+  +pushstring 'id'
+  +pushstring 'story07a'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 28
+  +pushstring 'name'
+  +pushstring 'Northern Gate at Night'
+  +pushstring 'id'
+  +pushstring 'story07c'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 29
+  +pushstring 'name'
+  +pushstring 'Desert'
+  +pushstring 'id'
+  +pushstring 'desert'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 30
+  +pushstring 'name'
+  +pushstring 'Desert at Sunset'
+  +pushstring 'id'
+  +pushstring 'story07b'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 31
+  +pushstring 'name'
+  +pushstring 'Mountains'
+  +pushstring 'id'
+  +pushstring 'story07d'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 32
+  +pushstring 'name'
+  +pushstring 'Mud Hill'
+  +pushstring 'id'
+  +pushstring 'hill_mud'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 33
+  +pushstring 'name'
+  +pushstring 'Mud Trees'
+  +pushstring 'id'
+  +pushstring 'trees_mud'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 34
+  +pushstring 'name'
+  +pushstring 'Grass Hill'
+  +pushstring 'id'
+  +pushstring 'hill_grass'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 35
+  +pushstring 'name'
+  +pushstring 'Grass Forest'
+  +pushstring 'id'
+  +pushstring 'forest_grass'
+  +newobject 3
+  +newarray 37
+   jump label_
+   strictequals
+   nextvalue
+  @@ -298,7 +494,21 @@
+   getglobalscope
+   pushstring '12.mp3'
+   newobject 3
+  -newarray 12
+  +pushstring 'value'
+  +pushbyte 11
+  +pushstring 'name'
+  +pushstring 'The Big 3 Theme'
+  +pushstring 'id'
+  +pushstring '11.mp3'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 12
+  +pushstring 'name'
+  +pushstring 'Romance'
+  +pushstring 'id'
+  +pushstring '13.mp3'
+  +newobject 3
+  +newarray 14
+   initproperty musicOption
+   getlocal_0
+   getlex Page::GameSettingMenu__embed_mxml_______assets_icon_music_png_2113015077
+
+  --- Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 ---
+  before sig: anonymous_3815() -> void
+  after  sig: anonymous_3815() -> void
+  --- before:Page::ConfirmBoxWithSummary.RenewSummaryGadget/0
+  +++ after:Page::ConfirmBoxWithSummary.RenewSummaryGadget/0
+  @@ -322,6 +322,48 @@
+   getlocal_0
+   getlocal_2
+   pushstring 'z_sorcerer01'
+  +getlocal_1
+  +jump label_
+  +instanceof
+  +subtract
+  +decrement
+  +getlocal_0
+  +strictequals
+  +setlocal_2
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid RenewSummaryGadgetAddSoldier 3
+  +getlocal_0
+  +getlocal_2
+  +pushstring 'z_iceman'
+  +getlocal_1
+  +jump label_
+  +instanceof
+  +subtract
+  +decrement
+  +getlocal_0
+  +strictequals
+  +setlocal_2
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +callpropvoid RenewSummaryGadgetAddSoldier 3
+  +getlocal_0
+  +getlocal_2
+  +pushstring 'z_skull'
+   getlocal_1
+   jump label_
+   instanceof
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_6934() -> *
+  after  sig: anonymous_6934() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -9946,6 +9946,29 @@
+   jump label_
+   setproperty ||Data::[]
+   getlex langWords
+  +pushstring 'error_roomBanned_text'
+  +jump label_
+  +setlocal_0
+  +pushfalse
+  +coerce_s
+  +negate
+  +strictequals
+  +urshift
+  +pushstring 'en'
+  +pushstring 'You are banned on this room.'
+  +pushstring 'b5'
+  +pushstring '你已被管理員禁止進入此房間'
+  +newobject 2
+  +pushfalse
+  +iffalse label_
+  +pushbyte 5
+  +pop
+  +pop
+  +pop
+  +pop
+  +jump label_
+  +setproperty ||Data::[]
+  +getlex langWords
+   pushstring 'error_latTooHigh_text'
+   pushstring 'en'
+   pushstring "Sorry. Your latency exceeds this room's latency limit.  You may join other room which is closer to your location (so to get less latency) or join the room without latency limit."
+
+  --- Game::ObjH.Run/0 ---
+  before sig: anonymous_11117() -> void
+  after  sig: anonymous_11117() -> void
+  --- before:Game::ObjH.Run/0
+  +++ after:Game::ObjH.Run/0
+  @@ -4904,8 +4904,6 @@
+   instanceof
+   increment_i
+   getproperty mMp
+  -pushbyte 100
+  -divide
+   add
+   jump label_
+   typeof
+  @@ -5011,10 +5009,6 @@
+   findproperty mp
+   getlex mp
+   pushdouble 3.5
+  -getlex mMp
+  -multiply
+  -pushshort 500
+  -divide
+   add
+   initproperty mp
+   jump label_
+  @@ -5029,10 +5023,6 @@
+   getlex mHp
+   divide
+   add
+  -getlex mMp
+  -multiply
+  -pushshort 500
+  -divide
+   add
+   initproperty mp
+   getlex diff
+  @@ -5061,10 +5051,6 @@
+   findproperty mp
+   getlex mp
+   pushbyte 3
+  -getlex mMp
+  -multiply
+  -pushshort 500
+  -divide
+   add
+   initproperty mp
+   getlex mpu
+
+  --- Console.receiveData/1 ---
+  before sig: anonymous_966(String) -> void
+  after  sig: anonymous_966(String) -> void
+  --- before:Console.receiveData/1
+  +++ after:Console.receiveData/1
+  @@ -865,6 +865,17 @@
+   callproperty GetWord 1
+   callpropvoid ShowAlert 1
+   jump label_
+  +getlex xml
+  +getproperty ||flash.geom|::reason
+  +pushstring 'b'
+  +ifne label_
+  +getlex Console
+  +getproperty main
+  +getlex Data::Global
+  +pushstring 'error_roomBanned_text'
+  +callproperty GetWord 1
+  +callpropvoid ShowAlert 1
+  +jump label_
+   findpropstrict SocketErrorAlert
+   callpropvoid SocketErrorAlert 0
+   getlex Data::Global
+
+  --- Page::MainMenu.___MainMenu_CustomText1_click/1 ---
+  before sig: anonymous_3222(flash.events::MouseEvent) -> void
+  after  sig: anonymous_3222(flash.events::MouseEvent) -> void
+  --- before:Page::MainMenu.___MainMenu_CustomText1_click/1
+  +++ after:Page::MainMenu.___MainMenu_CustomText1_click/1
+  @@ -17,10 +17,7 @@
+   convert_d
+   instanceof
+   bitnot
+  -getlex Data::Global
+  -getproperty officialWebsiteURL
+  -pushstring 'log_b5.html'
+  -add
+  +pushstring 'https://hf-empire.com/forum/showthread.php?tid=316'
+   pushstring '_blank'
+   pushshort 965
+   pushfalse
+  @@ -35,10 +32,7 @@
+   callpropvoid goURL 3
+   jump label_
+   getlex Data::Global
+  -getlex Data::Global
+  -getproperty officialWebsiteURL
+  -pushstring 'log.html'
+  -add
+  +pushstring 'https://hf-empire.com/forum/showthread.php?tid=316'
+   pushstring '_blank'
+   jump label_
+   getlocal_2
+
+  --- Page::MemberLogin.___MemberLogin_CustomText1_click/1 ---
+  before sig: anonymous_5453(flash.events::MouseEvent) -> void
+  after  sig: anonymous_5453(flash.events::MouseEvent) -> void
+  --- before:Page::MemberLogin.___MemberLogin_CustomText1_click/1
+  +++ after:Page::MemberLogin.___MemberLogin_CustomText1_click/1
+  @@ -10,10 +10,7 @@
+   pushstring 'b5'
+   ifne label_
+   getlex Data::Global
+  -getlex Data::Global
+  -getproperty officialWebsiteURL
+  -pushstring 'log_b5.html'
+  -add
+  +pushstring 'https://hf-empire.com/forum/showthread.php?tid=316'
+   pushstring '_blank'
+   pushshort 965
+   pushfalse
+  @@ -28,10 +25,7 @@
+   callpropvoid goURL 3
+   jump label_
+   getlex Data::Global
+  -getlex Data::Global
+  -getproperty officialWebsiteURL
+  -pushstring 'log.html'
+  -add
+  +pushstring 'https://hf-empire.com/forum/showthread.php?tid=316'
+   pushstring '_blank'
+   pushshort 965
+   pushfalse
+
+  --- Page::TitleScreen.___TitleScreen_CustomText23_click/1 ---
+  before sig: anonymous_7354(flash.events::MouseEvent) -> void
+  after  sig: anonymous_7354(flash.events::MouseEvent) -> void
+  --- before:Page::TitleScreen.___TitleScreen_CustomText23_click/1
+  +++ after:Page::TitleScreen.___TitleScreen_CustomText23_click/1
+  @@ -10,10 +10,7 @@
+   pushstring 'b5'
+   ifne label_
+   getlex Data::Global
+  -getlex Data::Global
+  -getproperty officialWebsiteURL
+  -pushstring 'log_b5.html'
+  -add
+  +pushstring 'https://hf-empire.com/forum/showthread.php?tid=316'
+   pushstring '_blank'
+   jump label_
+   pushundefined
+  @@ -35,10 +32,7 @@
+   callpropvoid goURL 3
+   jump label_
+   getlex Data::Global
+  -getlex Data::Global
+  -getproperty officialWebsiteURL
+  -pushstring 'log.html'
+  -add
+  +pushstring 'https://hf-empire.com/forum/showthread.php?tid=316'
+   pushstring '_blank'
+   pushshort 965
+   pushfalse
+
+  --- Web_misc::ChatGadget.<init>::<nested fn 5>/0 ---
+  before sig: anonymous_3523() -> Object
+  after  sig: anonymous_3523() -> Object
+  --- before:Web_misc::ChatGadget.<init>::<nested fn 5>/0
+  +++ after:Web_misc::ChatGadget.<init>::<nested fn 5>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushfalse
+  +pushtrue
+   pushstring 'left'
+   pushbyte 1
+   pushstring 'right'
+  @@ -20,8 +20,8 @@
+   pushstring 'outerStrokeAlpha'
+   pushdouble 0.6
+   pushstring 'mouseChildren'
+  -pushfalse
+  +pushtrue
+   pushstring 'mouseEnabled'
+  -pushfalse
+  +pushtrue
+   newobject 10
+   returnvalue
+
+  --- Page::MainMenu.<init>::<nested fn 2>/0 ---
+  before sig: anonymous_3175() -> void
+  after  sig: anonymous_3175() -> void
+  --- before:Page::MainMenu.<init>::<nested fn 2>/0
+  +++ after:Page::MainMenu.<init>::<nested fn 2>/0
+  @@ -14,7 +14,7 @@
+   jump label_
+   setproperty |||Page::color
+   getlocal_0
+  -pushbyte 12
+  +pushbyte 16
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Page::MainMenu.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_3176() -> Object
+  after  sig: anonymous_3176() -> Object
+  --- before:Page::MainMenu.<init>::<nested fn 3>/0
+  +++ after:Page::MainMenu.<init>::<nested fn 3>/0
+  @@ -11,7 +11,7 @@
+   lessthan
+   not
+   add_i
+  -pushstring 'ver 0.7'
+  +pushstring 'ver 0.7+'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::MemberLogin.<init>::<nested fn 2>/0 ---
+  before sig: anonymous_5376() -> void
+  after  sig: anonymous_5376() -> void
+  --- before:Page::MemberLogin.<init>::<nested fn 2>/0
+  +++ after:Page::MemberLogin.<init>::<nested fn 2>/0
+  @@ -14,7 +14,7 @@
+   jump label_
+   setproperty |||Page::color
+   getlocal_0
+  -pushbyte 12
+  +pushbyte 16
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Page::MemberLogin.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_5377() -> Object
+  after  sig: anonymous_5377() -> Object
+  --- before:Page::MemberLogin.<init>::<nested fn 3>/0
+  +++ after:Page::MemberLogin.<init>::<nested fn 3>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring 'ver 0.7+'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::TitleScreen.<init>::<nested fn 113>/0 ---
+  before sig: anonymous_7303() -> void
+  after  sig: anonymous_7303() -> void
+  --- before:Page::TitleScreen.<init>::<nested fn 113>/0
+  +++ after:Page::TitleScreen.<init>::<nested fn 113>/0
+  @@ -14,7 +14,7 @@
+   jump label_
+   setproperty |||Page::color
+   getlocal_0
+  -pushbyte 12
+  +pushbyte 16
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Page::TitleScreen.<init>::<nested fn 114>/0 ---
+  before sig: anonymous_7304() -> Object
+  after  sig: anonymous_7304() -> Object
+  --- before:Page::TitleScreen.<init>::<nested fn 114>/0
+  +++ after:Page::TitleScreen.<init>::<nested fn 114>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring 'ver 0.7+'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Web_misc::ChatGadget.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_3521() -> Object
+  after  sig: anonymous_3521() -> Object
+  --- before:Web_misc::ChatGadget.<init>::<nested fn 3>/0
+  +++ after:Web_misc::ChatGadget.<init>::<nested fn 3>/0
+  @@ -20,6 +20,6 @@
+   add_i
+   setlocal_3
+   multiply_i
+  -pushbyte 80
+  +pushint 300
+   newobject 6
+   returnvalue
+
+  --- Web_misc::Gadget.OnClickForum/0 ---
+  before sig: anonymous_3039() -> void
+  after  sig: anonymous_3039() -> void
+  --- before:Web_misc::Gadget.OnClickForum/0
+  +++ after:Web_misc::Gadget.OnClickForum/0
+  @@ -6,7 +6,7 @@
+   newobject 536870911
+   pushscope
+   getlex Data::Global
+  -pushstring 'http://ztage.com/forum'
+  +pushstring 'https://hf-empire.com/forum'
+   pushstring '_blank'
+   pushshort 965
+   pushfalse
+
+  --- <orphan>.#573/0 ---
+  before sig: anonymous_573() -> *
+  after  sig: anonymous_573() -> *
+
+  --- <orphan>.#15404/0 ---
+  before sig: anonymous_15404() -> *
+  after  sig: anonymous_15404() -> *
+
+ADDED CONSTANT STRINGS (showing 40 of 64)
+  + 'Desert'
+  + 'Desert at Sunset'
+  + 'Dry Trees'
+  + 'Dry Trees at Night'
+  + 'Forest at Night'
+  + "Giggs' Camp"
+  + 'Grass Forest'
+  + 'Grass Hill'
+  + 'Hell'
+  + 'Hero Base'
+  + 'Hero Base at Night'
+  + 'Mountains'
+  + 'Mud Hill'
+  + 'Mud Trees'
+  + 'Northern Gate'
+  + 'Northern Gate at Night'
+  + 'Outside Temple'
+  + 'Outside Temple Sunset'
+  + 'Phoenix Grounds'
+  + 'Phoenix Grounds (trees)'
+  + 'Phoenix Temple'
+  + 'Prison 1'
+  + 'Prison 2'
+  + 'Romance'
+  + "Taylor's Illusion"
+  + 'Temple at Night'
+  + "Temple's Gate"
+  + "Temple's Wall"
+  + 'The Big 3 Theme'
+  + 'Trees'
+  + 'You are banned on this room.'
+  + 'desert'
+  + 'error_roomBanned_text'
+  + 'forest_grass'
+  + 'hill_grass'
+  + 'hill_mud'
+  + 'https://hf-empire.com/forum'
+  + 'https://hf-empire.com/forum/showthread.php?tid=315'
+  + 'https://hf-empire.com/forum/showthread.php?tid=316'
+  + 'prison2'
+  ... 24 more
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

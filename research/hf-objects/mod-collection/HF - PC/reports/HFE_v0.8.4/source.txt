@@ -1,0 +1,3 @@
+file: HFE v0.8.4.exe
+bytes: 50760283
+sha256: ca39d4366d3458ed5cdbe479ae9a41275ca0df5b48021b7c4d93a78b53a2a73e

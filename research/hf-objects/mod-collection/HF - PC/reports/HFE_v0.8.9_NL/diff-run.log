@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v0.8.9_NL.exe/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v0.8.9_NL.exe/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v0.8.9_NL.exe/diff.json
+verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 8 high/critical heuristic finding(s) requiring manual review: 13 method(s) with substantial bytecode changes: Console.receiveData/1 (+37/-0); Data::Global.<cinit>;

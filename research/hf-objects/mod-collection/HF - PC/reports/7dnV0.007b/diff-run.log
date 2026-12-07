@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/7dnV0.007b.exe/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/7dnV0.007b.exe/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/7dnV0.007b.exe/diff.json
+verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 9 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/.

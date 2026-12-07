@@ -1,0 +1,33 @@
+path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HeroFighterX_CrazyAI-armv7.apk
+size          : 74424362
+sha256        : 98235981ad4c3b9343dc22a14630ea91f27b02e19a8d6f2b03c85d51821673f2
+package       : air.com.martialstudio.herofighterx1crazyai
+versionName   : 1.091
+versionCode   : 1091000
+sdk           : min=21 target=36
+abis          : armeabi-v7a
+native libs   : 2
+permissions   : 7
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.INTERNET
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign (issuer C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign)
+signer sha256 : 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777
+sig files     : META-INF/CERT.RSA
+swf entries   : 27
+    55956747  assets/HeroFighterX_CrazyAI.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf
+  … 17 more
+game swf      : assets/HeroFighterX_CrazyAI.swf

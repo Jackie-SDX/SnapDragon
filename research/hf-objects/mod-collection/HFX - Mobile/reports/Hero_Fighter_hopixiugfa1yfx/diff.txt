@@ -1,0 +1,1056 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:02:52
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HeroFighterX_FullVer-armv8.apk
+  sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
+  signature: FWS  SWF version 28
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero_Fighter_hopixiugfa1yfx.apk
+  sha256   : a4743d8c30093775447f1568c613b2234525d32b8f121379cf4ef61cdb6e26ce
+  signature: FWS  SWF version 28
+
+SUMMARY
+  DoABC blocks          : 1 → 1
+  Classes  + / − / ~    : 0 / 0 / 7
+  Methods  + / − / ~ / ? / =: 2 / 0 / 16 / 0 / 5554
+  Strings  + / −        : 157 / 2
+  Tag content changes   : 55
+  Risk findings         : 3
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : changes_detected  (CHANGES DETECTED — REVIEW REQUIRED)
+  summary  : Differences from baseline detected (239 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  DefineFontAlignZones     (# 73)      11 →     10   Δ -1
+
+SWF TAG CONTENT CHANGES (55 tag(s))
+  [changed ] DefineFont3              (# 75) b#58 → a#58  size 11050 → 7037867
+             sha dc00b00b31df4128… → 301ce1f316b817d5…
+  [removed ] DefineFontAlignZones     (# 73) b#59 → a#—  size 493 → 0
+  [changed ] DefineText               (# 11) b#61 → a#60  size 95 → 104
+             sha 8277e43356da0594… → 134793e7240da95c…
+  [changed ] DefineText               (# 11) b#62 → a#61  size 38 → 39
+             sha 3848e18b26ce3e66… → a32470de6fbe658b…
+  [changed ] DefineText               (# 11) b#63 → a#62  size 38 → 39
+             sha ee681e77e9363d35… → e5a2828cf3235935…
+  [changed ] DefineText               (# 11) b#64 → a#63  size 38 → 39
+             sha 0bc2dc95f7af764f… → 49117a57c0ccbc62…
+  [changed ] DefineText               (# 11) b#65 → a#64  size 56 → 59
+             sha 19106cd7bce6999e… → 1b493bad51a69632…
+  [changed ] DefineText               (# 11) b#66 → a#65  size 53 → 55
+             sha 5695ba61c47064ec… → 438d3c9f9cf4ec33…
+  [changed ] DefineText               (# 11) b#67 → a#66  size 53 → 55
+             sha 53ee4ba4896ecd0f… → 7512b427ee9357c2…
+  [changed ] DefineText               (# 11) b#68 → a#67  size 53 → 55
+             sha c05b6f55b5b64503… → 56378b25b4363920…
+  [changed ] DefineText               (# 11) b#69 → a#68  size 29 → 29
+             sha ecaec65d3020e7ee… → fc5968764af2bb0d…
+  [changed ] DefineText               (# 11) b#70 → a#69  size 166 → 175
+             sha bb5cb27fc6293633… → eec3e60c3c9eb784…
+  [changed ] DefineText               (# 11) b#77 → a#76  size 68 → 65
+             sha 3bb01f316fbad6f4… → da91f0a6b25a9883…
+  [changed ] DefineText               (# 11) b#78 → a#77  size 46 → 44
+             sha 46fe85f127b6c7f4… → 9c200fc565996b37…
+  [changed ] DefineText               (# 11) b#81 → a#80  size 49 → 47
+             sha b694b7b3345859a3… → f348424e3af5bb1e…
+  [changed ] DefineText               (# 11) b#82 → a#81  size 48 → 46
+             sha 2a5f690857b60a75… → 93d5eaf53872d489…
+  [changed ] DefineText               (# 11) b#83 → a#82  size 48 → 46
+             sha 167c8ba323dcd75c… → 795a82c88f37831b…
+  [changed ] DefineText               (# 11) b#84 → a#83  size 48 → 46
+             sha 7f2b50c8febed534… → 31b9c3aab72e267a…
+  [changed ] DefineText               (# 11) b#132 → a#131  size 33 → 33
+             sha bdb09129d5d3c9d6… → db6e313e27502c18…
+  [changed ] DefineText               (# 11) b#148 → a#147  size 35 → 35
+             sha 3bb78717b81f49ed… → 1d01ccd9d1e83254…
+  [changed ] DefineText               (# 11) b#154 → a#153  size 38 → 39
+             sha eb18fad708b6766e… → 2e87dc31791c4160…
+  [changed ] DefineText               (# 11) b#173 → a#172  size 35 → 35
+             sha 866c85eecf123f28… → 66c3321e812c018e…
+  [changed ] DefineText               (# 11) b#177 → a#176  size 35 → 35
+             sha 3663219194561237… → f20846ed7f9c2102…
+  [changed ] DefineText               (# 11) b#191 → a#190  size 30 → 30
+             sha 1785d651ce719a12… → 2008d41f4c03754b…
+  [changed ] DefineText               (# 11) b#193 → a#192  size 30 → 30
+             sha e826a9d238219a23… → 6ec4ccc42cd7c74d…
+  [changed ] DefineText               (# 11) b#195 → a#194  size 30 → 30
+             sha 174238ef67eb01f6… → 81b45215a4c865fa…
+  [changed ] DefineText               (# 11) b#197 → a#196  size 30 → 30
+             sha 96cdc5c693365009… → e02bac9dfa5001a6…
+  [changed ] DefineText               (# 11) b#199 → a#198  size 30 → 30
+             sha 7b12fae156061d76… → 6ccd3b024f4f40e2…
+  [changed ] DefineText               (# 11) b#201 → a#200  size 30 → 30
+             sha 13f4ad1be0470d59… → 2798bf1a3af7f355…
+  [changed ] DefineText               (# 11) b#203 → a#202  size 30 → 30
+             sha 222bcbc6361eb1cb… → 8f2478dbe884f97a…
+  [changed ] DefineText               (# 11) b#205 → a#204  size 30 → 30
+             sha 2cc7a0c45115cf8f… → 197f6877a5808383…
+  [changed ] DefineText               (# 11) b#207 → a#206  size 30 → 30
+             sha e9039220f2cac472… → 79eb9397a1605dce…
+  [changed ] DefineText               (# 11) b#209 → a#208  size 30 → 30
+             sha abca6711c4328ded… → b8529eef03cb019e…
+  [changed ] DefineText               (# 11) b#251 → a#250  size 43 → 45
+             sha 46e68e75c4e87a3e… → 4d9f20986ac2bcd8…
+  [changed ] DefineText               (# 11) b#253 → a#252  size 35 → 35
+             sha 34d6d27d1392be50… → bc46f57e9f5caad9…
+  [changed ] DefineText               (# 11) b#255 → a#254  size 38 → 39
+             sha 4a0881a6c8a66c07… → 385a4b7ba20a96f1…
+  [changed ] DefineText               (# 11) b#257 → a#256  size 38 → 39
+             sha 940a74cd73d1b7bd… → 0d55ce23ea4278b7…
+  [changed ] DefineText               (# 11) b#259 → a#258  size 38 → 39
+             sha 64bd78f057c03d46… → 329c68a7f7460d4b…
+  [changed ] DefineText               (# 11) b#295 → a#294  size 52 → 54
+             sha d66085e9ba2a92e7… → 1f3ff05353c99b18…
+  [changed ] DefineText               (# 11) b#299 → a#298  size 37 → 37
+             sha c73088e7e84817cf… → 045c9c5b218381b4…
+  [changed ] DefineText               (# 11) b#303 → a#302  size 37 → 37
+             sha 108a2851e66c3bef… → 429e237adec03c04…
+  [changed ] DefineText               (# 11) b#393 → a#392  size 67 → 67
+             sha 9d50e5933327dfdb… → ebef725c3b28169c…
+  [changed ] DefineText               (# 11) b#396 → a#395  size 65 → 67
+             sha a23fb898d9e6a8b1… → 3c59694c7a4e6fad…
+  [changed ] DefineText               (# 11) b#400 → a#399  size 62 → 62
+             sha 5f3fd07535caa6db… → b13519d102788a40…
+  [changed ] DefineText               (# 11) b#403 → a#402  size 76 → 78
+             sha afe8052d7002f196… → 02cbdc3540024de7…
+  [changed ] DefineText               (# 11) b#406 → a#405  size 42 → 42
+             sha 8ba5da1669baaa4e… → 9bcaaf9617a64ee4…
+  [changed ] DefineText               (# 11) b#408 → a#407  size 43 → 44
+             sha 79b5b323f50c6948… → 3bf5879805f05d45…
+  [changed ] DefineText               (# 11) b#411 → a#410  size 72 → 73
+             sha 03fedb56ed8500bf… → a15199f77a8cc5e1…
+  [changed ] DefineText               (# 11) b#414 → a#413  size 70 → 70
+             sha c8f2247684d37a9b… → 8ea2cd1c819371fd…
+  [changed ] DefineBinaryData         (# 87) b#900 → a#899  size 45756 → 48049
+             sha 0aa10642e30f14e0… → 55e4e8762c71bbe3…
+  [changed ] DefineBinaryData         (# 87) b#915 → a#914  size 21088 → 22252
+             sha 2ad6e1f7f0d99fbd… → a584e4384f9569b7…
+  [changed ] DefineBinaryData         (# 87) b#922 → a#921  size 65602 → 68148
+             sha 8c7ed3f7b1fe6cc3… → 5524c496e52f8460…
+  [changed ] DefineBinaryData         (# 87) b#981 → a#980  size 59996 → 59994
+             sha 5f07145950d5b7a2… → d762ae779c9c4f5a…
+  [changed ] DefineBinaryData         (# 87) b#988 → a#987  size 160908 → 197481
+             sha 6e00c7d36e0ccad2… → 3cd3227a1f621c51…
+  [changed ] DoABC                    (# 82) b#1258 → a#1257  size 1363510 → 1370342
+             sha d005cbee1f14f8f6… → fca18d3f426e6520…
+
+RISK FINDINGS (heuristic — manual review required)
+  [MEDIUM]         modified_logic     3 method(s) with substantial bytecode changes: Data::Global.<cinit>/0 (+399/-399); Game::World.DrawOnStage/0 (+18/-0); HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0 (+36/-12)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::Global.<cinit>/0 (+399/-399); Game::World.DrawOnStage/0 (+18/-0); HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0 (+36/-12)
+  [MEDIUM]         string_flood       157 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [LOW]            tag_change         53 non-ABC tag payload(s) changed (codes: [11, 75, 87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0
+    abc sha before: 5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b
+    abc sha after : 44611a3150f5f02179ad6b5ac289daa2bef72e13c89a4bec57932b4da8376ddb
+    [CHANGED ] Data::G
+      [changed  ] Data::G.GenTextA/8  (+0/-1 lines)
+    [CHANGED ] Data::G_Assets__ava_jason
+      [added    ] Data::G_Assets__ava_jason.G_Assets__ava_livermore__3/0
+                 sig: Data:G_Assets__ava_jason/G_Assets__ava_livermore__3() -> *
+    [CHANGED ] Data::G_Assets__ava_jason__3
+      [added    ] Data::G_Assets__ava_jason__3.G_Assets__ava_saws/0
+                 sig: Data:G_Assets__ava_jason__3/G_Assets__ava_saws() -> *
+    [CHANGED ] Data::G_Assets__ava_jenny__3
+      [changed  ] Data::G_Assets__ava_jenny__3.<init>/0  (+0/-0 lines)
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+399/-399 lines)
+      [changed  ] Data::Global.SetRuleParameters/3  (+1/-1 lines)
+      [changed  ] Data::Global.SetStrDef/1  (+3/-3 lines)
+    [CHANGED ] Game::World
+      [changed  ] Game::World.DrawOnStage/0  (+18/-0 lines)
+    [CHANGED ] HeroFighterX_fla::MainTimeline
+      [changed  ] HeroFighterX_fla::MainTimeline.CardListRun/0  (+4/-0 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.CoverRun/0  (+3/-0 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.GamePlayRun/0  (+2/-2 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.GameSetupRun/0  (+4/-0 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.GenTextA/7  (+1/-5 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.GenTextByTF/1  (+1/-5 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0  (+36/-12 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.HeroListRun/0  (+4/-0 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_b5/0  (+2/-2 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_en/0  (+2/-2 lines)
+
+UNIFIED BYTECODE DIFFS (16 changed method(s); showing up to 80 methods)
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_178() -> *
+  after  sig: anonymous_178() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -391,173 +391,173 @@
+   pushtrue
+   pushtrue
+   newarray 8
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushtrue
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushtrue
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushtrue
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushtrue
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushtrue
+  -pushfalse
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -newarray 8
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -newarray 8
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -newarray 8
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -pushtrue
+  -newarray 8
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -newarray 8
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -newarray 8
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  -pushtrue
+  -pushfalse
+  -pushfalse
+  -pushfalse
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +newarray 8
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +newarray 8
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +newarray 8
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +newarray 8
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +newarray 8
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  +pushtrue
+  ... [diff truncated: 1336 lines omitted] ...
+  +pushstring '$$$bdkMkTk'
+  +pushstring 'iaHc'
+  +pushstring '*iaHc'
+   newarray 3
+   pushstring 'battle3m2g6'
+   newarray 1
+  @@ -6422,10 +6424,10 @@
+   pushstring 'drew'
+   pushstring 'z_axeman'
+   newarray 9
+  -pushstring 'iiaHc'
+  -pushstring '*iiaHc:185iiaaHc:195iiaaHc'
+  -pushstring 'bkHb'
+  -pushstring 'bdHb:290b@dHb:295b@dHb'
+  +pushstring '$$$bdMkTkTk'
+  +pushstring '*iiaHc'
+  +pushstring 'iaHc'
+  +pushstring 'iaHc'
+   newarray 4
+   pushstring 'battle4g6'
+   newarray 1
+  @@ -6454,8 +6456,8 @@
+   pushstring 'yaga'
+   pushstring 'z_sorcerer01'
+   newarray 6
+  -pushstring '$$$$$$$$$$$$$$$$$$$iiaHcHc'
+  -pushstring '*$$$iiaHc:60iaHc:90iaHc'
+  +pushstring '$$$$$$$$$$$$$$$$$$$bdMkMkTkTk'
+  +pushstring '*$$$iiaHc'
+   newarray 2
+   pushstring 'battle2m4'
+   newarray 1
+  @@ -6477,9 +6479,9 @@
+   pushstring 'giggs'
+   pushstring 'z_wrestler'
+   newarray 8
+  -pushstring 'iiaHcHc'
+  -pushstring 'bdHb:70ibdHb:90ibdHb'
+  -pushstring '*iiaHc:230iiaHc:210iiaHc'
+  +pushstring '$$$bbdMkTkTk'
+  +pushstring 'iaHc'
+  +pushstring '*iiaHc'
+   newarray 3
+   pushstring 'battle3m2g2'
+   newarray 1
+  @@ -6512,10 +6514,10 @@
+   pushstring 'legge'
+   pushstring 'z_sorcerer01'
+   newarray 9
+  -pushstring 'iiaHc'
+  -pushstring '*iiaHc:180iaHcHc:195iiaHc'
+  +pushstring '$$$bdkMkMkTkTk'
+  +pushstring '*iiaHc'
+   pushstring 'iaHc'
+  -pushstring '*iaHc:295iaHc'
+  +pushstring '*iaHc'
+   newarray 4
+   pushstring 'battle4g5'
+   newarray 1
+  @@ -6543,8 +6545,8 @@
+   pushstring 'shawn'
+   pushstring 'z_swordsman01'
+   newarray 5
+  -pushstring 'iiaaHc'
+  -pushstring '*iiaHc:95iaHc:95iaHc'
+  +pushstring '$$$bbdMkTkMkTk'
+  +pushstring '*iiaHc'
+   newarray 2
+   pushstring 'battle2m3f'
+   newarray 1
+  @@ -6563,9 +6565,9 @@
+   pushstring 'eason'
+   pushstring 'vivian'
+   newarray 6
+  -pushstring 'iiaaHc'
+  -pushstring 'iaHc:110iaHc:110iaHc'
+  -pushstring '*iaHc:215iiaHc:215iiaaHc'
+  +pushstring '$$$bbdMkMkTk'
+  +pushstring 'iaHc'
+  +pushstring '*iaHc'
+   newarray 3
+   pushstring 'battle3sw2'
+   newarray 1
+  @@ -6593,8 +6595,8 @@
+   pushstring 'jenny'
+   pushstring 'z_axeman'
+   newarray 6
+  -pushstring '$$$iiaHcHc'
+  -pushstring '$$$iiaHc:86iHc:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc:86iHc:86ia:86aHc'
+  +pushstring '$$$bdkMkTkTk'
+  +pushstring '$$$iiaHc'
+   newarray 2
+   pushstring 'battle2s2f'
+   newarray 1
+  @@ -6616,10 +6618,10 @@
+   pushstring 'vivian'
+   pushstring 'livermore'
+   newarray 8
+  -pushstring 'iiaHcHc'
+  -pushstring '*bdHb:170bHb:190bHb'
+  -pushstring '*bkHb'
+  -pushstring '*iiaHc:270iiaHc:290iiaHc'
+  +pushstring '$$$bdkMkTkMkTk'
+  +pushstring '*iaHc'
+  +pushstring '*iaHc'
+  +pushstring '*iiaHc'
+   newarray 4
+   pushstring 'battle4f'
+   newarray 1
+  @@ -6647,8 +6649,8 @@
+   pushstring 'legge'
+   pushstring 'z_wrestler'
+   newarray 6
+  -pushstring '$iiaaHc'
+  -pushstring '$*iiaHc:80iaHc:90iiaHc'
+  +pushstring '$$$bdMkMkTk'
+  +pushstring '$*iiaHc'
+   newarray 2
+   pushstring 'battle2m5f'
+   newarray 1
+  @@ -6670,9 +6672,9 @@
+   pushstring 'shawn'
+   pushstring 'drew'
+   newarray 7
+  -pushstring 'iiaaHc'
+  -pushstring '*iiaHc:115iiaHc:115iiaaHc'
+  -pushstring '*iaaHc:215iaHc:215iiaaHc'
+  +pushstring '$$$bbdMkTkTk'
+  +pushstring '*iiaHc'
+  +pushstring '*iaaHc'
+   newarray 3
+   pushstring 'battle3sw3'
+   newarray 1
+  @@ -6702,10 +6704,10 @@
+   pushstring 'iczzy'
+   pushstring 'raye'
+   newarray 6
+  -pushstring 'iiaHcHcHc'
+  -pushstring '*ia:170iaHc:190iaHc'
+  -pushstring '*i:205ia@:205ia!:205ia@:205i@!'
+  -pushstring '*iaHc:130iiaHc:270iia!:290iia@:295i!:295a@:295i!:295a@'
+  +pushstring '$$$bdkMkMkTkTk'
+  +pushstring '*ia'
+  +pushstring '*i'
+  +pushstring '*iaHc'
+   newarray 4
+   pushstring 'battle4f2'
+   newarray 1
+  @@ -6723,8 +6725,6 @@
+   getlex s_battle
+   pushbyte 8
+   getlex r_get_potion_every_3_defeat_and_you_lose_mp_when_no_hit_7s
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   pushstring 'jenny'
+   pushstring 'leo'
+  @@ -7223,8 +7223,8 @@
+   newarray 8
+   setproperty act_soldier_option
+   findproperty my_soldier_option
+  -pushstring 'z_infantry01'
+  -pushstring 'z_archer01'
+  +pushstring 'z_bandit01'
+  +pushstring 'z_dagger01'
+   newarray 2
+   newarray 0
+   pushstring 'z_cavalry01'
+  @@ -10665,11 +10665,11 @@
+   pushstring 'i'
+   pushbyte 10
+   pushstring 'hp0'
+  -pushshort 500
+  +pushshort 700
+   pushstring 'mp0'
+   pushshort 500
+   pushstring 'str0'
+  -pushshort 500
+  +pushshort 560
+   pushstring 'lv'
+   pushbyte 1
+   pushstring 'hp'
+  @@ -10681,7 +10681,7 @@
+   pushstring 'exp'
+   pushbyte 0
+   pushstring 'state'
+  -pushstring 'l'
+  +pushstring 'a'
+   pushstring 'hp_'
+   pushbyte 0
+   pushstring 'mp_'
+  @@ -10697,7 +10697,7 @@
+   pushstring 'fake_hp'
+   pushbyte 0
+   pushstring 'stars'
+  -pushbyte 3
+  +pushbyte 5
+   pushstring 'lc'
+   pushbyte 1
+   newobject 19
+
+  --- HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0 ---
+  before sig: anonymous_4824() -> *
+  after  sig: anonymous_4815() -> *
+  --- before:HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0
+  +++ after:HeroFighterX_fla::MainTimeline.HeroFighterX_fla::frame1/0
+  @@ -2615,7 +2615,9 @@
+   pushstring 'jason'
+   pushstring 'Daggers Throwing'
+   pushstring 'Boomerang Throwing'
+  -newarray 2
+  +pushstring 'Daggers attack'
+  +pushstring 'Daggers four'
+  +newarray 4
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty mo_name
+  @@ -2834,7 +2836,9 @@
+   pushstring 'jason'
+   pushstring '飛刀'
+   pushstring '回力鏢'
+  -newarray 2
+  +pushstring '刀鎖'
+  +pushstring '四連鏢'
+  +newarray 4
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty mo_name
+  @@ -3250,16 +3254,20 @@
+   getlocal_0
+   getproperty moMP
+   pushstring 'jason'
+  -pushbyte 60
+  -pushshort 275
+  -newarray 2
+  +pushbyte 10
+  +pushshort 15
+  +pushshort 20
+  +pushshort 15
+  +newarray 4
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty moHP
+   pushstring 'jason'
+   pushbyte 0
+   dup
+  -newarray 2
+  +dup
+  +dup
+  +newarray 4
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty moMP
+  @@ -3441,7 +3449,9 @@
+   pushstring 'jason'
+   pushstring '3knife'
+   pushstring 'boom'
+  -newarray 2
+  +pushstring 'gua'
+  +pushstring 'gda'
+  +newarray 4
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty mosb
+  @@ -3931,7 +3941,19 @@
+   dup
+   pushbyte 1
+   newarray 5
+  -newarray 2
+  +pushbyte 1
+  +dup
+  +pushbyte 0
+  +dup
+  +pushbyte 1
+  +newarray 5
+  +pushbyte 1
+  +dup
+  +pushbyte 0
+  +dup
+  +pushbyte 1
+  +newarray 5
+  +newarray 4
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty mosa
+  @@ -4114,9 +4136,11 @@
+   getlocal_0
+   getproperty mosi
+   pushstring 'jason'
+  -pushbyte 26
+  -pushbyte 27
+  -newarray 2
+  +pushbyte 30
+  +pushbyte 11
+  +pushbyte 5
+  +pushbyte 3
+  +newarray 4
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty mosi
+  @@ -4126,7 +4150,7 @@
+   newarray 2
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+  -pushbyte 2
+  +pushbyte 5
+   pushbyte 3
+   pushbyte 2
+   pushbyte 3
+
+  --- Game::World.DrawOnStage/0 ---
+  before sig: anonymous_439() -> void
+  after  sig: anonymous_439() -> void
+  --- before:Game::World.DrawOnStage/0
+  +++ after:Game::World.DrawOnStage/0
+  @@ -932,6 +932,9 @@
+   pushtrue
+   callproperty GenTextA 7
+   setproperty temptext
+  +getlex temptext
+  +pushtrue
+  +setproperty embedFonts
+   findproperty talktextsize
+   getlex temptext
+   callproperty getTextFormat 0
+  @@ -993,6 +996,9 @@
+   constructprop flash.text::TextFormat 3
+   setproperty temptf
+   getlex temptext
+  +pushtrue
+  +setproperty embedFonts
+  +getlex temptext
+   getlex temptf
+   setproperty defaultTextFormat
+   getlex temptext
+  @@ -1170,6 +1176,9 @@
+   pushint 16777215
+   constructprop flash.text::TextFormat 3
+   setproperty temptf
+  +getlex temptext
+  +pushtrue
+  +setproperty embedFonts
+   getlex temptext
+   getlex temptf
+   setproperty defaultTextFormat
+  @@ -2447,6 +2456,9 @@
+   pushtrue
+   callproperty GenTextA 7
+   setproperty temptext
+  +getlex temptext
+  +pushtrue
+  +setproperty embedFonts
+   getlex bmp
+   pushbyte 4
+   findpropstrict flash.display::BitmapData
+  @@ -3070,6 +3082,9 @@
+   pushtrue
+   callproperty GenTextA 8
+   setproperty temptext
+  +getlex temptext
+  +pushtrue
+  +setproperty embedFonts
+   jump label_
+   findproperty temptext
+   getlex Data::G
+  @@ -3097,6 +3112,9 @@
+   pushtrue
+   callproperty GenTextA 7
+   setproperty temptext
+  +getlex temptext
+  +pushtrue
+  +setproperty embedFonts
+   getlex bmp
+   pushbyte 7
+   findpropstrict flash.display::BitmapData
+
+  --- Data::Global.SetStrDef/1 ---
+  before sig: anonymous_216(Game::Obj) -> void
+  after  sig: anonymous_216(Game::Obj) -> void
+  --- before:Data::Global.SetStrDef/1
+  +++ after:Data::Global.SetStrDef/1
+  @@ -40,7 +40,7 @@
+   greaterequals
+   iffalse label_
+   getlocal_1
+  -pushdouble 1.2
+  +pushdouble 12.0
+   setproperty x_str
+   getlex Data::G
+   getlex Data::Global
+  @@ -448,10 +448,10 @@
+   getproperty card_5
+   ifne label_
+   getlocal_1
+  -pushdouble 1.25
+  +pushdouble 13.0
+   setproperty x_def
+   getlocal_1
+  -pushdouble 1.25
+  +pushdouble 13.0
+   setproperty x_str
+   getlex Data::Global
+   getproperty enemy_unlimited_mp
+
+  --- HeroFighterX_fla::MainTimeline.GenTextA/7 ---
+  before sig: anonymous_4712(int, int, String, String, uint, String, Boolean) -> flash.text::TextField
+  after  sig: anonymous_4703(int, int, String, String, uint, String, Boolean) -> flash.text::TextField
+  --- before:HeroFighterX_fla::MainTimeline.GenTextA/7
+  +++ after:HeroFighterX_fla::MainTimeline.GenTextA/7
+  @@ -23,11 +23,7 @@
+   coerce flash.text::TextField
+   dup
+   setlocal l10
+  -getlocal l8
+  -getproperty font
+  -pushstring 'Arial'
+  -equals
+  -not
+  +pushtrue
+   setproperty embedFonts
+   getlocal l10
+   getlex flash.text::TextFieldAutoSize
+
+  --- HeroFighterX_fla::MainTimeline.GenTextByTF/1 ---
+  before sig: anonymous_4709(flash.text::TextFormat) -> flash.text::TextField
+  after  sig: anonymous_4700(flash.text::TextFormat) -> flash.text::TextField
+  --- before:HeroFighterX_fla::MainTimeline.GenTextByTF/1
+  +++ after:HeroFighterX_fla::MainTimeline.GenTextByTF/1
+  @@ -14,11 +14,7 @@
+   callpropvoid setTextFormat 1
+   getlocal_0
+   getproperty temptext
+  -getlocal_1
+  -getproperty font
+  -pushstring 'Arial'
+  -equals
+  -not
+  +pushtrue
+   setproperty embedFonts
+   getlocal_0
+   getproperty temptext
+
+  --- HeroFighterX_fla::MainTimeline.CardListRun/0 ---
+  before sig: anonymous_4700() -> void
+  after  sig: anonymous_4691() -> void
+  --- before:HeroFighterX_fla::MainTimeline.CardListRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.CardListRun/0
+  @@ -3137,6 +3137,10 @@
+   getlocal_0
+   getproperty temptext
+   pushtrue
+  +setproperty embedFonts
+  +getlocal_0
+  +getproperty temptext
+  +pushtrue
+   setproperty multiline
+   getlocal_0
+   getproperty temptext
+
+  --- HeroFighterX_fla::MainTimeline.GamePlayRun/0 ---
+  before sig: anonymous_4681() -> void
+  after  sig: anonymous_4672() -> void
+  --- before:HeroFighterX_fla::MainTimeline.GamePlayRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.GamePlayRun/0
+  @@ -7016,9 +7016,9 @@
+   iffalse label_
+   getlex com.milkmangames.nativeextensions::CoreMobile
+   getproperty mobile
+  -pushshort 4096
+  +pushshort 10
+   getlex com.milkmangames.nativeextensions::CoreMobile
+  -pushshort 14400
+  +pushshort 10
+   callproperty futureTimeSeconds 1
+   getlocal_0
+   getproperty langtext
+
+  --- HeroFighterX_fla::MainTimeline.GameSetupRun/0 ---
+  before sig: anonymous_4701() -> void
+  after  sig: anonymous_4692() -> void
+  --- before:HeroFighterX_fla::MainTimeline.GameSetupRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.GameSetupRun/0
+  @@ -5951,6 +5951,10 @@
+   getlocal_0
+   getproperty temptext
+   pushtrue
+  +setproperty embedFonts
+  +getlocal_0
+  +getproperty temptext
+  +pushtrue
+   setproperty multiline
+   getlocal_0
+   getproperty temptext
+
+  --- HeroFighterX_fla::MainTimeline.HeroListRun/0 ---
+  before sig: anonymous_4699() -> void
+  after  sig: anonymous_4690() -> void
+  --- before:HeroFighterX_fla::MainTimeline.HeroListRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.HeroListRun/0
+  @@ -4149,6 +4149,10 @@
+   getlocal_0
+   getproperty temptext
+   pushtrue
+  +setproperty embedFonts
+  +getlocal_0
+  +getproperty temptext
+  +pushtrue
+   setproperty multiline
+   getlocal_0
+   getproperty temptext
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_b5/0 ---
+  before sig: anonymous_4657() -> void
+  after  sig: anonymous_4648() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  @@ -1829,12 +1829,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_en/0 ---
+  before sig: anonymous_4656() -> void
+  after  sig: anonymous_4647() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  @@ -1839,12 +1839,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com"
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com"
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+  --- HeroFighterX_fla::MainTimeline.CoverRun/0 ---
+  before sig: anonymous_4705() -> void
+  after  sig: anonymous_4696() -> void
+  --- before:HeroFighterX_fla::MainTimeline.CoverRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.CoverRun/0
+  @@ -2141,6 +2141,9 @@
+   getlex Data::Global
+   pushstring 'shawn'
+   callpropvoid GetHeroWithId 1
+  +getlex Data::Global
+  +pushstring 'jason'
+  +callpropvoid GetHeroWithId 1
+   getlocal_0
+   getlocal_0
+   getproperty music_on
+
+  --- Data::Global.SetRuleParameters/3 ---
+  before sig: anonymous_180(int, int, int) -> void
+  after  sig: anonymous_180(int, int, int) -> void
+  --- before:Data::Global.SetRuleParameters/3
+  +++ after:Data::Global.SetRuleParameters/3
+  @@ -523,7 +523,7 @@
+   getlex r_hire_bandit_only
+   ifne label_
+   findproperty hire_only
+  -pushbyte 3
+  +pushbyte 5
+   setproperty hire_only
+   getlocal l7
+   getlex r_hire_archer_only
+
+  --- Data::G.GenTextA/8 ---
+  before sig: anonymous_137(int, int, String, String, uint, String, Boolean, Boolean) -> flash.text::TextField
+  after  sig: anonymous_137(int, int, String, String, uint, String, Boolean, Boolean) -> flash.text::TextField
+  --- before:Data::G.GenTextA/8
+  +++ after:Data::G.GenTextA/8
+  @@ -36,7 +36,6 @@
+   getproperty font
+   pushstring 'Arial'
+   equals
+  -not
+   setproperty embedFonts
+   getlocal l11
+   getlex flash.text::TextFieldAutoSize
+
+  --- Data::G_Assets__ava_jenny__3.<init>/0 ---
+  before sig: anonymous_4280() -> *
+  after  sig: Data:G_Assets__ava_jenny__3/G_Assets__ava_jenny__3() -> *
+
+ADDED CONSTANT STRINGS (showing 40 of 157)
+  + '$$$$$$$$$$$$$$$$$$$bbdMkMbTkTb'
+  + '$$$$$$$$$$$$$$$$$$$bdMkMkTkTk'
+  + '$$$$$$$$$$$$$$$$$$$bdkMkMkTkTk'
+  + '$$$$$$$$$$$$$$$$$$$bdkMkTkMbTb'
+  + '$$$$$$$$$bdMkMbTkTbTk'
+  + '$$$$$$$$$bdkHkMkTkTk'
+  + '$$$$$$$$$bdkMkTkTk'
+  + '$$$$$$$$TkTkTkTk'
+  + '$$$$$$bbdMkMk'
+  + '$$$$$bbdMkMkTk'
+  + '$$$$*bdkTkTkTk:250bbk:70kkHk'
+  + '$$$$bdMdTb'
+  + '$$$$bdMkMkTkTk'
+  + '$$$$bdkMbMkTkTb'
+  + '$$$$bdkMkMkTkTk'
+  + '$$$$bdkMkTbTk'
+  + '$$$$bdkMkTkTk'
+  + '$$$$bdkkTbTk'
+  + '$$$*bdMkMkTbTb$b$b$k'
+  + '$$$*bkMkMkTbTb:$bbk'
+  + '$$$*iaHc'
+  + '$$$bbdMkMkTk'
+  + '$$$bbdMkMkTkTk'
+  + '$$$bbdMkTk'
+  + '$$$bbdMkTkMkTk'
+  + '$$$bbdMkTkTk'
+  + '$$$bbddMkTk'
+  + '$$$bbddTkTk'
+  + '$$$bdMkMkTk'
+  + '$$$bdMkTkTk'
+  + '$$$bddMkTk'
+  + '$$$bdkMkMkTk'
+  + '$$$bdkMkMkTkTk'
+  + '$$$bdkMkTk'
+  + '$$$bdkMkTkMbTb'
+  + '$$$bdkMkTkMkTk'
+  + '$$$bdkMkTkTb'
+  + '$$$bdkMkTkTk'
+  + '$$$bdkTkTkMk'
+  + '$$$bdkkTk'
+  ... 117 more
+
+REMOVED CONSTANT STRINGS (showing 2 of 2)
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+
+NOTES / INCOMPLETE ANALYSIS
+  * baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97
+  * baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+  * candidate: info: container=zip entry='assets/1.swf' entry_bytes=42077013 entry_sha256=e1d8b017691a622943dc01824c669c50d32b83bf18b841e001ad97c93b9e4394
+  * candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

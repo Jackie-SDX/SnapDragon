@@ -1,0 +1,960 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:02:43
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HeroFighterX_FullVer-armv8.apk
+  sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
+  signature: FWS  SWF version 28
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero_Fighter_X_P_air_com_martialstudio_herofighterxbdskin2x_V_v1.apk
+  sha256   : 207dc8fd67e8820c0e2b7daccedbc955a5b6df5d034e84aa4c38bae88c493b82
+  signature: FWS  SWF version 28
+
+SUMMARY
+  DoABC blocks          : 1 → 1
+  Classes  + / − / ~    : 0 / 0 / 6
+  Methods  + / − / ~ / ? / =: 0 / 0 / 14 / 0 / 5556
+  Strings  + / −        : 11 / 2
+  Tag content changes   : 1
+  Risk findings         : 2
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 9 method(s) with substantial bytecode changes: Data::GamePlay.Init/3 (+8/-0); Data::GamePlay.Init_Ba. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (1 tag(s))
+  [changed ] DoABC                    (# 82) b#1258 → a#1258  size 1363510 → 1364209
+             sha d005cbee1f14f8f6… → 10069100bd64f718…
+
+RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           modified_logic     9 method(s) with substantial bytecode changes: Data::GamePlay.Init/3 (+8/-0); Data::GamePlay.Init_BattleMode/0 (+106/-1); Data::Global.<cinit>/0 (+28/-4); Game::ObjH.Run/0 (+175/-4); Game::ObjI.Run/0 (+17/-0); Game::World.AmbushOut/4 (+42/-0); Game::World.Run/0 (+7/-9); Game::World.StrikeBack/1 (+34/-0); HeroFighterX_fla::MainTimeline.CoverRun/0 (+9/-3)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::GamePlay.Init/3 (+8/-0); Data::GamePlay.Init_BattleMode/0 (+106/-1); Data::Global.<cinit>/0 (+28/-4); Game::ObjH.Run/0 (+175/-4); Game::ObjI.Run/0 (+17/-0); Game::World.AmbushOut/4 (+42/-0); Game::World.Run/0 (+7/-9); Game::World.StrikeBack/1 (+34/-0); HeroFighterX_fla::MainTimeline.CoverRun/0 (+9/-3)
+  [INFO]           tag_change         1 tag-level content change(s) detected
+
+CLASS / METHOD CHANGES
+  DoABC block #0
+    abc sha before: 5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b
+    abc sha after : 0405d394891e74f96e0baf8d94f53f55c8d736e0534e3180938cd18a1f04bb6e
+    [CHANGED ] Data::GamePlay
+      [changed  ] Data::GamePlay.Init/3  (+8/-0 lines)
+      [changed  ] Data::GamePlay.Init_BattleMode/0  (+106/-1 lines)
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+28/-4 lines)
+    [CHANGED ] Game::ObjH
+      [changed  ] Game::ObjH.<cinit>/0  (+2/-2 lines)
+      [changed  ] Game::ObjH.Run/0  (+175/-4 lines)
+      [changed  ] Game::ObjH.SetSpt/1  (+7/-0 lines)
+    [CHANGED ] Game::ObjI
+      [changed  ] Game::ObjI.Run/0  (+17/-0 lines)
+    [CHANGED ] Game::World
+      [changed  ] Game::World.AmbushOut/4  (+42/-0 lines)
+      [changed  ] Game::World.AttackItemVictim/0  (+1/-1 lines)
+      [changed  ] Game::World.Run/0  (+7/-9 lines)
+      [changed  ] Game::World.StrikeBack/1  (+34/-0 lines)
+    [CHANGED ] HeroFighterX_fla::MainTimeline
+      [changed  ] HeroFighterX_fla::MainTimeline.CoverRun/0  (+9/-3 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_b5/0  (+2/-2 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_en/0  (+2/-2 lines)
+
+UNIFIED BYTECODE DIFFS (14 changed method(s); showing up to 80 methods)
+
+  --- Game::ObjH.Run/0 ---
+  before sig: anonymous_1913() -> void
+  after  sig: anonymous_1913() -> void
+  --- before:Game::ObjH.Run/0
+  +++ after:Game::ObjH.Run/0
+  @@ -21,6 +21,12 @@
+   pushnull
+   equals
+   iffalse label_
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex team
+   pushbyte 0
+   ifngt label_
+  @@ -87,7 +93,7 @@
+   astypelate
+   getproperty mlo
+   getproperty mHp
+  -pushdouble 0.5
+  +pushdouble 0.8
+   multiply
+   greaterthan
+   iffalse label_
+  @@ -172,7 +178,7 @@
+   astypelate
+   getproperty mlo
+   getproperty mHp
+  -pushdouble 0.5
+  +pushdouble 0.8
+   multiply
+   greaterthan
+   iffalse label_
+  @@ -596,6 +602,24 @@
+   findproperty hp
+   getlocal_0
+   getproperty mHp
+  +initproperty hp
+  +getlex team
+  +pushbyte 0
+  +ifne label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 4
+  +multiply
+  +initproperty hp
+  +getlex con
+  +pushbyte 0
+  +iflt label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 5
+  +multiply
+   initproperty hp
+   findproperty mp
+   getlocal_0
+  @@ -1155,6 +1179,12 @@
+   getlex tempO
+   pushbyte 156
+   setproperty invC
+  +getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex tempO
+   getlex tempi2
+   setproperty con
+  @@ -1519,6 +1549,12 @@
+   pushbyte 156
+   setproperty invC
+   getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+  +getlex tempO
+   pushbyte 0
+   setproperty con
+   getlex tempO
+  @@ -2556,6 +2592,12 @@
+   findproperty invC
+   pushbyte 251
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex spt
+   getproperty isSoldier
+   iftrue label_
+  @@ -3465,6 +3507,12 @@
+   getlex tempO
+   pushbyte 156
+   setproperty invC
+  +getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex tempO
+   getlex tempi2
+   setproperty con
+  @@ -3853,6 +3901,12 @@
+   getlex tempO
+   pushbyte 156
+   setproperty invC
+  +getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex tempO
+   pushbyte 0
+   setproperty con
+  @@ -5917,6 +5971,12 @@
+   findproperty invC
+   pushbyte 226
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   jump label_
+   getlocal_0
+   getproperty rebornCastle
+  @@ -6112,6 +6172,24 @@
+   findproperty hp
+   getlex mHp
+   initproperty hp
+  +getlex team
+  +pushbyte 0
+  +ifne label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 4
+  +multiply
+  +initproperty hp
+  +getlex con
+  +pushbyte 0
+  +iflt label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 5
+  +multiply
+  +initproperty hp
+   getlocal_0
+   getlex world
+   getproperty clock
+  @@ -6144,10 +6222,22 @@
+   findproperty invC
+   pushbyte 136
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   jump label_
+   findproperty invC
+   pushbyte 251
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   findproperty dieCounter
+   pushbyte 0
+   initproperty dieCounter
+  @@ -9362,7 +9452,7 @@
+   callpropvoid SetLevel 1
+   getlex ooh
+   getlex ooh
+  -pushbyte 100
+  +pushshort 150
+   dup
+   setlocal_1
+   setproperty mMp
+  @@ -9373,7 +9463,7 @@
+   getlex ooh
+   getlex ooh
+   getproperty mHpRed
+  -pushdouble 0.05
+  +pushdouble 0.6
+   multiply
+   dup
+   setlocal_1
+  @@ -11292,6 +11382,87 @@
+   setproperty stun
+   kill l2
+   kill l1
+  +getlex aiClock
+  +getlex world
+  +getproperty clock
+  +iflt label_
+  +getlex cloneParent
+  +pushnull
+  +ifne label_
+  +getlex isSoldier
+  +not
+  +iffalse label_
+  +getlex team
+  +pushbyte 0
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushbyte 2
+  +multiply
+  +setproperty mHp
+  +getlocal_0
+  +pushbyte 1
+  +setproperty diff
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +pushnull
+  +ifeq label_
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +getproperty ||Data|::stars
+  +pushbyte 4
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushdouble 3.5
+  +multiply
+  +setproperty mHp
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +getproperty ||Data|::stars
+  +pushbyte 5
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushdouble 5.0
+  +multiply
+  +setproperty mHp
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +getproperty ||Data|::stars
+  +pushbyte 6
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushbyte 5
+  +multiply
+  +setproperty mHp
+  +getlocal_0
+  +getlex mHp
+  +setproperty hp
+  +getlocal_0
+  +pushshort 20000
+  +setproperty mMp
+  +getlocal_0
+  +pushint 20000000
+  +setproperty mp_add
+  +nop
+   getlex selfStun
+   pushbyte 0
+   ifngt label_
+
+  --- Data::GamePlay.Init_BattleMode/0 ---
+  before sig: anonymous_414() -> void
+  after  sig: anonymous_414() -> void
+  --- before:Data::GamePlay.Init_BattleMode/0
+  +++ after:Data::GamePlay.Init_BattleMode/0
+  @@ -1356,6 +1356,9 @@
+   setlocal l26
+   pushstring '$'
+   ifne label_
+  +getlocal_1
+  +pushbyte 0
+  +ifne label_
+   getlex Game::World
+   getproperty bt_money
+   getlocal_1
+  @@ -1363,7 +1366,18 @@
+   getproperty bt_money
+   getlocal_1
+   getproperty |Data|Game::[]
+  -pushbyte 50
+  +pushshort 1000
+  +add
+  +setproperty |Data|Game::[]
+  +jump label_
+  +getlex Game::World
+  +getproperty bt_money
+  +getlocal_1
+  +getlex Game::World
+  +getproperty bt_money
+  +getlocal_1
+  +getproperty |Data|Game::[]
+  +pushshort 40
+   add
+   setproperty |Data|Game::[]
+   jump label_
+  @@ -1560,6 +1574,97 @@
+   pushstring '!'
+   equals
+   iffalse label_
+  +getlocal_1
+  +pushbyte 0
+  +ifne label_
+  +getlocal l26
+  +pushstring 'v'
+  +equals
+  +iffalse label_
+  +pushstring 'drew'
+  +jump label_
+  +getlocal l26
+  +pushstring 'd'
+  +equals
+  +iffalse label_
+  +pushstring 'z_archer01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'b'
+  +equals
+  +iffalse label_
+  +pushstring 'z_swordsman01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'c'
+  +equals
+  +iffalse label_
+  +pushstring 'z_axeman'
+  +jump label_
+  +getlocal l26
+  +pushstring 'i'
+  +equals
+  +iffalse label_
+  +pushstring 'z_iceman'
+  +jump label_
+  +getlocal l26
+  +pushstring 'a'
+  +equals
+  +iffalse label_
+  +pushstring 'z_skull'
+  +jump label_
+  +getlocal l26
+  +pushstring 'w'
+  +equals
+  +iffalse label_
+  +pushstring 'z_wrestler'
+  +jump label_
+  +getlocal l26
+  +pushstring 's'
+  +equals
+  +iffalse label_
+  +pushstring 'z_sorcerer01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'k'
+  +equals
+  +iffalse label_
+  +pushstring 'z_sickle01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'z'
+  +equals
+  +iffalse label_
+  +pushstring 'z_swordsman01'
+  +jump label_
+  +getlocal l26
+  +pushstring '!'
+  +equals
+  +iffalse label_
+  +pushstring 'z_iceman'
+  +jump label_
+  +getlocal l26
+  +pushstring '@'
+  +equals
+  +iffalse label_
+  +pushstring 'z_skull'
+  +jump label_
+  +getlocal l26
+  +pushstring 'x'
+  +equals
+  +iffalse label_
+  +pushstring 'z_axeman'
+  +jump label_
+  +getlocal l26
+  +pushstring '^'
+  +equals
+  +iffalse label_
+  +pushstring 'vivian'
+  +jump label_
+  +pushstring 'z_villager01'
+  +coerce_s
+  +setlocal l27
+  +jump label_
+   getlocal l26
+   pushstring 'v'
+   equals
+
+  --- Game::World.AmbushOut/4 ---
+  before sig: anonymous_481(int, Boolean, int, int) -> void
+  after  sig: anonymous_481(int, Boolean, int, int) -> void
+  --- before:Game::World.AmbushOut/4
+  +++ after:Game::World.AmbushOut/4
+  @@ -4,6 +4,9 @@
+   getlocal_0
+   getproperty clock
+   initproperty last_ambush
+  +getlocal_1
+  +pushbyte 0
+  +ifle label_
+   getlocal_0
+   pushshort 7159
+   getlocal_2
+  @@ -15,6 +18,45 @@
+   jump label_
+   getlex Data::Global
+   pushstring 'enemy_ambush'
+  +callproperty GetWord 1
+  +coerce_s
+  +getlocal_1
+  +pushbyte 0
+  +equals
+  +iffalse label_
+  +pushint 5217279
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 1
+  +equals
+  +iffalse label_
+  +pushint 16742263
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 2
+  +equals
+  +iffalse label_
+  +pushint 10092441
+  +convert_u
+  +jump label_
+  +pushint 16768409
+  +convert_u
+  +pushfalse
+  +callpropvoid AlertPush 4
+  +jump label_
+  +getlocal_0
+  +pushshort 7159
+  +getlocal_2
+  +iffalse label_
+  +getlex Data::Global
+  +pushstring 'me_reinforcement'
+  +callproperty GetWord 1
+  +coerce_s
+  +jump label_
+  +getlex Data::Global
+  +pushstring 'me_ambush'
+   callproperty GetWord 1
+   coerce_s
+   getlocal_1
+
+  --- Game::World.StrikeBack/1 ---
+  before sig: anonymous_480(int) -> void
+  after  sig: anonymous_480(int) -> void
+  --- before:Game::World.StrikeBack/1
+  +++ after:Game::World.StrikeBack/1
+  @@ -1,9 +1,43 @@
+   getlocal_0
+   pushscope
+  +getlocal_1
+  +pushbyte 0
+  +ifle label_
+   getlocal_0
+   pushshort 7159
+   getlex Data::Global
+   pushstring 'enemy_strikesback'
+  +callproperty GetWord 1
+  +getlocal_1
+  +pushbyte 0
+  +equals
+  +iffalse label_
+  +pushint 5217279
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 1
+  +equals
+  +iffalse label_
+  +pushint 16742263
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 2
+  +equals
+  +iffalse label_
+  +pushint 10092441
+  +convert_u
+  +jump label_
+  +pushint 16768409
+  +convert_u
+  +pushfalse
+  +callpropvoid AlertPush 4
+  +jump label_
+  +getlocal_0
+  +pushshort 7159
+  +getlex Data::Global
+  +pushstring 'me_strikesback'
+   callproperty GetWord 1
+   getlocal_1
+   pushbyte 0
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_178() -> *
+  after  sig: anonymous_178() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -5772,8 +5772,6 @@
+   getlex r_enemy_2x_hp
+   getlex r_no_jump_attack_to_get_mp
+   add
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   newarray 1
+   newarray 0
+  @@ -5968,6 +5966,8 @@
+   pushbyte 15
+   getlex r_enemy_4x_hp
+   getlex r_enemy_15x_attack_and_unlimited_mp_and_drain_blood
+  +add
+  +getlex r_add_5star_hero_when_clear
+   add
+   pushstring 'azrael'
+   newarray 1
+  @@ -6248,6 +6248,8 @@
+   getlex s_duel
+   pushbyte 16
+   getlex r_player_4_backup
+  +getlex r_add_5star_hero_when_clear
+  +add
+   pushstring 'raye'
+   pushstring 'yaga'
+   pushstring 'iczzy'
+  @@ -6723,8 +6725,6 @@
+   getlex s_battle
+   pushbyte 8
+   getlex r_get_potion_every_3_defeat_and_you_lose_mp_when_no_hit_7s
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   pushstring 'jenny'
+   pushstring 'leo'
+  @@ -11631,6 +11631,14 @@
+   newobject 2
+   setproperty ||Data::[]
+   getlex langWords
+  +pushstring 'me_ambush'
+  +pushstring 'en'
+  +pushstring 'Ambush!!!'
+  +pushstring 'b5'
+  +pushstring '我方伏兵出現!!!'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+   pushstring 'enemy_reinforcement'
+   pushstring 'en'
+   pushstring 'Enemy Reinforcements!!!'
+  @@ -11639,11 +11647,27 @@
+   newobject 2
+   setproperty ||Data::[]
+   getlex langWords
+  +pushstring 'me_reinforcement'
+  +pushstring 'en'
+  +pushstring 'Reinforcements!!!'
+  +pushstring 'b5'
+  +pushstring '我方增援部隊出現!!!'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+   pushstring 'enemy_strikesback'
+   pushstring 'en'
+   pushstring 'Enemy strikes back!!!'
+   pushstring 'b5'
+   pushstring '敵方發動絕地反撀!!!'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'me_strikesback'
+  +pushstring 'en'
+  +pushstring 'Strikes back!!!'
+  +pushstring 'b5'
+  +pushstring '我方發動絕地反撀!!!'
+   newobject 2
+   setproperty ||Data::[]
+   getlex langWords
+
+  --- Game::ObjI.Run/0 ---
+  before sig: anonymous_1956() -> void
+  after  sig: anonymous_1956() -> void
+  --- before:Game::ObjI.Run/0
+  +++ after:Game::ObjI.Run/0
+  @@ -822,6 +822,23 @@
+   initproperty standedBy
+   getlocal_0
+   callpropvoid ResetRepelW 0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +ifge label_
+  +getlex ite_type
+  +getlex Game::C
+  +getproperty _itemType_castle
+  +ifne label_
+  +getlocal_0
+  +pushshort 20000
+  +setproperty dura
+  +getlocal_0
+  +pushshort 20000
+  +setproperty dura0
+  +getlocal_0
+  +pushshort 20000
+  +setproperty duraFull
+   getlex stun
+   pushbyte 0
+   ifngt label_
+
+  --- Game::World.Run/0 ---
+  before sig: anonymous_441() -> void
+  after  sig: anonymous_441() -> void
+  --- before:Game::World.Run/0
+  +++ after:Game::World.Run/0
+  @@ -6047,14 +6047,6 @@
+   getproperty r0
+   getproperty ||Game::[]
+   not
+  -dup
+  -iftrue label_
+  -pop
+  -getlex bt_with_human
+  -getlocal_0
+  -getproperty r0
+  -getproperty ||Game::[]
+  -convert_b
+   iffalse label_
+   jump label_
+   getlex bt_lose
+  @@ -6069,7 +6061,7 @@
+   getlocal_0
+   getproperty r0
+   getproperty ||Game::[]
+  -pushbyte 0
+  +pushbyte 255
+   equals
+   not
+   iffalse label_
+  @@ -6288,6 +6280,12 @@
+   getlocal_0
+   getproperty r0
+   callpropvoid StrikeBack 1
+  +getlex bt_with_human
+  +getlocal_0
+  +getproperty r0
+  +getproperty ||Game::[]
+  +iffalse label_
+  +jump label_
+   getlocal_0
+   pushshort 9999
+   initproperty mR
+
+  --- HeroFighterX_fla::MainTimeline.CoverRun/0 ---
+  before sig: anonymous_4705() -> void
+  after  sig: anonymous_4705() -> void
+  --- before:HeroFighterX_fla::MainTimeline.CoverRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.CoverRun/0
+  @@ -2081,7 +2081,7 @@
+   jump label_
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'shawn'
+  +pushstring 'taylor'
+   getproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getproperty ||http://adobe.com/AS3/2006/builtin|::state
+   pushstring 'a'
+  @@ -2106,8 +2106,8 @@
+   pushbyte 0
+   dup
+   pushbyte 4
+  -pushbyte 3
+  -pushbyte 0
+  +pushbyte 4
+  +pushbyte 4
+   dup
+   dup
+   pushbyte 0
+  @@ -2141,6 +2141,12 @@
+   getlex Data::Global
+   pushstring 'shawn'
+   callpropvoid GetHeroWithId 1
+  +getlex Data::Global
+  +pushstring 'jenny'
+  +callpropvoid GetHeroWithId 1
+  +getlex Data::Global
+  +pushstring 'taylor'
+  +callpropvoid GetHeroWithId 1
+   getlocal_0
+   getlocal_0
+   getproperty music_on
+
+  --- Data::GamePlay.Init/3 ---
+  before sig: anonymous_410(int, int, flash.display::Stage) -> void
+  after  sig: anonymous_410(int, int, flash.display::Stage) -> void
+  --- before:Data::GamePlay.Init/3
+  +++ after:Data::GamePlay.Init/3
+  @@ -839,6 +839,14 @@
+   dup
+   iffalse label_
+   pop
+  +getlex Data::Global
+  +getproperty playing_mode
+  +getlex Game::C
+  +getproperty mode_tournament
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+   getlocal l8
+   getlex Data::Global
+   getproperty gamesetup_hero
+
+  --- Game::ObjH.SetSpt/1 ---
+  before sig: anonymous_1774(Data::Spt) -> void
+  after  sig: anonymous_1774(Data::Spt) -> void
+  --- before:Game::ObjH.SetSpt/1
+  +++ after:Game::ObjH.SetSpt/1
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +findproperty aiClock
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   findproperty spt
+   getlocal_1
+   initproperty spt
+  @@ -242,4 +248,5 @@
+   getlocal_0
+   getlocal_1
+   callsupervoid SetSpt 1
+  +nop
+   returnvoid
+
+  --- Game::ObjH.<cinit>/0 ---
+  before sig: anonymous_1772() -> *
+  after  sig: anonymous_1772() -> *
+  --- before:Game::ObjH.<cinit>/0
+  +++ after:Game::ObjH.<cinit>/0
+  @@ -3,9 +3,9 @@
+   findproperty tempA
+   pushnull
+   setproperty tempA
+  -findproperty diff
+  +findproperty diff00
+   pushbyte 0
+  -setproperty diff
+  +setproperty diff00
+   findproperty diff02
+   pushbyte 0
+   setproperty diff02
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_b5/0 ---
+  before sig: anonymous_4657() -> void
+  after  sig: anonymous_4657() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  @@ -1829,12 +1829,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_en/0 ---
+  before sig: anonymous_4656() -> void
+  after  sig: anonymous_4656() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  @@ -1839,12 +1839,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com"
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com"
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+  --- Game::World.AttackItemVictim/0 ---
+  before sig: anonymous_452() -> void
+  after  sig: anonymous_452() -> void
+  --- before:Game::World.AttackItemVictim/0
+  +++ after:Game::World.AttackItemVictim/0
+  @@ -382,7 +382,7 @@
+   getlocal_0
+   getproperty tempk
+   getproperty ||Game::[]
+  -pushbyte 0
+  +pushbyte 255
+   equals
+   not
+   iffalse label_
+
+ADDED CONSTANT STRINGS (showing 11 of 11)
+  + 'Ambush!!!'
+  + 'Reinforcements!!!'
+  + 'Strikes back!!!'
+  + 'aiClock'
+  + 'diff00'
+  + 'me_ambush'
+  + 'me_reinforcement'
+  + 'me_strikesback'
+  + '我方伏兵出現!!!'
+  + '我方增援部隊出現!!!'
+  + '我方發動絕地反撀!!!'
+
+REMOVED CONSTANT STRINGS (showing 2 of 2)
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+
+NOTES / INCOMPLETE ANALYSIS
+  * baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97
+  * baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+  * candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001957 entry_sha256=074c768cf72e5051c8c9d20bde93d657fc62f4b233a359dafe1bb9967638a0b7
+  * candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

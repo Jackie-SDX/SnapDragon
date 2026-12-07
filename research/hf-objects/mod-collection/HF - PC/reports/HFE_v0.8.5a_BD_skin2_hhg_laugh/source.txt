@@ -1,0 +1,3 @@
+file: HFE v0.8.5a BD_skin2_hhg_laugh.exe
+bytes: 48209811
+sha256: c79e3bf13e1a44547ac68ae0a6b9433b5e7a22371d8d94e41ee3711eae79647f

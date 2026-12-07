@@ -1,0 +1,701 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:31:25
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/恶搞56魔改23.exe
+  sha256   : a882c3085c5dd3e855b167ba0fbdd8da8018d41e68371aa09c47656c3e52570d
+  signature: CWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 5
+  Methods  + / − / ~ / ? / =: 0 / 0 / 5 / 0 / 15974
+  Strings  + / −        : 53 / 0
+  Tag content changes   : 161
+  Risk findings         : 3
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : changes_detected  (CHANGES DETECTED — REVIEW REQUIRED)
+  summary  : Differences from baseline detected (224 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (161 tag(s))
+  [changed ] DefineSound              (# 14) b#11 → a#11  size 3272 → 18887
+             sha ac31f4dc821dcbd5… → aa1cf03a5cfe3597…
+  [changed ] DefineSound              (# 14) b#12 → a#12  size 3742 → 23209
+             sha f7eaff9e981a9935… → da46fa60b6d5f450…
+  [changed ] DefineSound              (# 14) b#13 → a#13  size 2645 → 12102
+             sha 13bf499fc6bd69f6… → f36e97bcfe70b077…
+  [changed ] DefineSound              (# 14) b#14 → a#14  size 2645 → 132329
+             sha 8f44c65f119aae0a… → 783a20d16af925aa…
+  [changed ] DefineSound              (# 14) b#15 → a#15  size 2018 → 33771
+             sha bea4a5690ad687ff… → 3a9de624b2818a53…
+  [changed ] DefineSound              (# 14) b#16 → a#16  size 2801 → 10458
+             sha 2f68e58995c2edbf… → 038d98cd25ce3e60…
+  [changed ] DefineSound              (# 14) b#17 → a#17  size 1234 → 6295
+             sha e7dd498a1bf13bba… → de5841329b382e38…
+  [changed ] DefineSound              (# 14) b#18 → a#18  size 1234 → 47111
+             sha b9b96a2c541558b1… → f27920a0e325383f…
+  [changed ] DefineSound              (# 14) b#19 → a#19  size 2645 → 4205
+             sha bebc618c7869a855… → b4278736b5e83566…
+  [changed ] DefineSound              (# 14) b#20 → a#20  size 6093 → 20841
+             sha 9ee039792b32abbc… → 5bbee815e1b4cc06…
+  [changed ] DefineSound              (# 14) b#22 → a#22  size 4160 → 114655
+             sha 2ee7df6c0bfdafd9… → 0076376aa5a833d8…
+  [changed ] DefineSound              (# 14) b#23 → a#23  size 5623 → 63231
+             sha 587198c69611eb39… → 581b436538e903e9…
+  [changed ] DefineSound              (# 14) b#24 → a#24  size 2488 → 31193
+             sha 9a3ac9ec32ecdf68… → 40c6e902511ba677…
+  [changed ] DefineSound              (# 14) b#25 → a#25  size 2018 → 39985
+             sha 32761d0460de16af… → cf9d8f47045cc3f1…
+  [changed ] DefineSound              (# 14) b#26 → a#26  size 2018 → 40455
+             sha 98a81464605c7dfa… → 698a5f6695eca65e…
+  [changed ] DefineSound              (# 14) b#27 → a#27  size 4526 → 12547
+             sha 48c1dc85eb0b0192… → 2e20ceb2a3e5bf8e…
+  [changed ] DefineSound              (# 14) b#28 → a#28  size 3428 → 30101
+             sha 84a94bcb4a22e0cd… → 09f9cd9367367a22…
+  [changed ] DefineSound              (# 14) b#29 → a#29  size 11449 → 45313
+             sha 65e8d7e46d287aad… → fe98056534c565ad…
+  [changed ] DefineSound              (# 14) b#30 → a#30  size 9369 → 167303
+             sha 265af6f35f3871f9… → d4d058eb17ad5af0…
+  [changed ] DefineSound              (# 14) b#31 → a#31  size 2609 → 33026
+             sha 826fcf132480801a… → d433442fa7e3b575…
+  [changed ] DefineSound              (# 14) b#32 → a#32  size 2401 → 28365
+             sha 168c5ad00c41ca7d… → 79b1e6cdc2b301e0…
+  [changed ] DefineSound              (# 14) b#33 → a#33  size 2921 → 23413
+             sha 656e96a5bc9c1070… → 91766ef76b5305b4…
+  [changed ] DefineSound              (# 14) b#34 → a#34  size 737 → 22577
+             sha 4610a6af149e0323… → 7b671b7b89a28984…
+  [changed ] DefineSound              (# 14) b#35 → a#35  size 6249 → 82163
+             sha b6db7a80bc3ba97b… → 0c4a95353dbc7529…
+  [changed ] DefineSound              (# 14) b#36 → a#36  size 2089 → 33799
+             sha 7033cf1ad0dbb041… → 2cc3e1ce863cbd99…
+  [changed ] DefineSound              (# 14) b#37 → a#37  size 7809 → 99207
+             sha dc3a3bb89e8a9e21… → 8f2765d1cd3df336…
+  [changed ] DefineSound              (# 14) b#39 → a#39  size 4369 → 99403
+             sha e1e11e4e95ab3dcf… → 7d1e85ac6d1f60b0…
+  [changed ] DefineSound              (# 14) b#40 → a#40  size 4682 → 28429
+             sha e7ae3d1979ede306… → af1b0d3b2e103902…
+  [changed ] DefineSound              (# 14) b#41 → a#41  size 4996 → 126283
+             sha 7dd6f9294e584b11… → 3b8ea2c90a4fc384…
+  [changed ] DefineSound              (# 14) b#42 → a#42  size 20356 → 1580159
+             sha 1534048bebccc38c… → 63320eeb35bde1c0…
+  [changed ] DefineSound              (# 14) b#43 → a#43  size 2958 → 32011
+             sha bc498d21fcd9d2d7… → 29a3e1fe4171abe3…
+  [changed ] DefineSound              (# 14) b#44 → a#44  size 9332 → 39551
+             sha 124f33fe5b0920f5… → 60688d2bce6aa643…
+  [changed ] DefineSound              (# 14) b#45 → a#45  size 8496 → 26449
+             sha c11783a1eb1c447c… → 945c558e8fffde81…
+  [changed ] DefineSound              (# 14) b#46 → a#46  size 6563 → 125655
+             sha c0b4636ac15b4244… → 6c1573a026da963b…
+  [changed ] DefineSound              (# 14) b#47 → a#47  size 2958 → 38109
+             sha 13ab732cb312d59c… → f512f13d9177cf74…
+  [changed ] DefineSound              (# 14) b#48 → a#48  size 5466 → 285613
+             sha bd09ac9aef0e5754… → 28aad3224bc011af…
+  [changed ] DefineSound              (# 14) b#49 → a#49  size 5779 → 66609
+             sha d71af15f9e093302… → bba0fc14a68263a1…
+  [changed ] DefineSound              (# 14) b#50 → a#50  size 6877 → 102408
+             sha b61bb61dee11d69a… → ee1145d9621753b7…
+  [changed ] DefineSound              (# 14) b#51 → a#51  size 2958 → 12547
+             sha aa330246c474d691… → 77c01bac16bff79c…
+  [changed ] DefineSound              (# 14) b#53 → a#53  size 7190 → 219861
+             sha b95b5b45387fe8c3… → db56cae27f0be0b5…
+  [changed ] DefineSound              (# 14) b#54 → a#54  size 2018 → 13839
+             sha b259b5788afccc64… → d9920a9b7201211b…
+  [changed ] DefineSound              (# 14) b#55 → a#55  size 1704 → 14581
+             sha d1a2da44763ba0bc… → c73ea54fcfbb60ee…
+  [changed ] DefineSound              (# 14) b#56 → a#56  size 4996 → 23519
+             sha 9bb2eebe3e5a748e… → 4ebbd5a41bf481fe…
+  [changed ] DefineSound              (# 14) b#58 → a#58  size 1704 → 132103
+             sha 715fd3978e81ae22… → f3386bafdce6fd83…
+  [changed ] DefineSound              (# 14) b#59 → a#59  size 5936 → 60423
+             sha e7b19f21237ac252… → a286868e2348992c…
+  [changed ] DefineSound              (# 14) b#60 → a#60  size 2047 → 137267
+             sha b6f73eec786edf7c… → 90a5f368260a5fd0…
+  [changed ] DefineSound              (# 14) b#66 → a#66  size 2018 → 22474
+             sha 93255121d9831662… → 3e9b0d11ce1bacc2…
+  [changed ] DefineSound              (# 14) b#67 → a#67  size 5779 → 38667
+             sha 642c0bdc8d643f11… → c71c6e4b3b26ef38…
+  [changed ] DefineSound              (# 14) b#69 → a#69  size 5988 → 123487
+             sha 32ac71176a631d0a… → 50b642ab51962345…
+  [changed ] DefineSound              (# 14) b#71 → a#71  size 2479 → 18294
+             sha 6249baa92bda9460… → 5a58caffd31d9fdb…
+  [changed ] DefineSound              (# 14) b#72 → a#72  size 3779 → 6068
+             sha d23c3a1c51491ecb… → ce19a870fbe9f5ee…
+  [changed ] DefineSound              (# 14) b#74 → a#74  size 3129 → 502563
+             sha a98335fa7b3b4c42… → ea874744fac4e272…
+  [changed ] DefineSound              (# 14) b#75 → a#75  size 2999 → 9935
+             sha 25bf541778ae5194… → 315237174e328a0e…
+  [changed ] DefineSound              (# 14) b#76 → a#76  size 12359 → 20025
+             sha 848c4237c3d82593… → 0ebcc95bb2818c9d…
+  [changed ] DefineSound              (# 14) b#77 → a#77  size 3857 → 323591
+             sha 653aded480a709dd… → 26e2165ec3223b87…
+  [changed ] DefineSound              (# 14) b#78 → a#78  size 4949 → 37102
+             sha 77625465e28fe69e… → 3d8d7eb82d5bf6fa…
+  [changed ] DefineSound              (# 14) b#79 → a#79  size 3259 → 6486
+             sha 835f9e820de1f03f… → 481cdf16322f770e…
+  [changed ] DefineSound              (# 14) b#80 → a#80  size 6457 → 120575
+             sha 8065b6e133fa26bf… → 85e0f00963e8fe6d…
+  [changed ] DefineSound              (# 14) b#81 → a#81  size 3259 → 25029
+             sha c863ad21de011b56… → 6ddcf29efad252b2…
+  [changed ] DefineSound              (# 14) b#82 → a#82  size 11657 → 21779
+             sha 876483d38609ff7a… → 0c87104e3e3ce8d2…
+  … 101 more tag changes (see JSON)
+
+RISK FINDINGS (heuristic — manual review required)
+  [MEDIUM]         modified_logic     1 method(s) with substantial bytecode changes: Data::Global.<cinit>/0 (+66/-66)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::Global.<cinit>/0 (+66/-66)
+  [MEDIUM]         string_flood       53 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [LOW]            tag_change         160 non-ABC tag payload(s) changed (codes: [14, 36, 87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'
+    abc sha before: c00f0b448ee0fd097bc115528e99d54ed2d902b9fdf4482eae9b2d3a7a8051a7
+    abc sha after : b8936ae61ce4e1c64dc59cb572410aaa61cc26164985c362338c99ad45caca1c
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+66/-66 lines)
+    [CHANGED ] Page::GamePlay
+      [changed  ] Page::GamePlay.Init_StoryMode/0  (+2/-2 lines)
+    [CHANGED ] Page::StoryMenu
+      [changed  ] Page::StoryMenu.RefreshButtons/0  (+2/-2 lines)
+
+UNIFIED BYTECODE DIFFS (5 changed method(s); showing up to 80 methods)
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_6934() -> *
+  after  sig: anonymous_6934() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -17,7 +17,7 @@
+   pushstring 'drew'
+   pushstring 'shawn'
+   pushstring 'jenny'
+  -pushstring 'jason'
+  +pushstring 'iczzy'
+   pushstring 'gordon'
+   jump label_
+   pushnull
+  @@ -26,19 +26,19 @@
+   lshift
+   pop
+   add
+  -pushstring 'taylor'
+  +pushstring 'heater'
+   pushstring 'legge'
+  -pushstring 'eason'
+  +pushstring 'eason0'
+   pushstring 'vivian'
+   pushstring 'yaga'
+   pushstring 'leo'
+  +pushstring 'sinan'
+  +pushstring 'titto'
+   pushstring 'giggs'
+  -pushstring 'titto'
+  -pushstring 'sinan'
+  -pushstring 'iczzy'
+  -pushstring 'heater'
+  +pushstring 'jason'
+  +pushstring 'taylor'
+   pushstring 'raye'
+  -pushstring 'eason0'
+  +pushstring 'eason'
+   pushstring 'livermore'
+   jump label_
+   decrement_i
+  @@ -5529,7 +5529,7 @@
+   negate
+   negate_i
+   divide
+  -pushstring '萬能型劍士. 是人類與魔族大戰中幸存下來的孤兒, 亦是八神最年輕的徒弟. 其絕招昇龙斬乃他的哥哥龙奧所傳授.'
+  +pushstring '生長於魔族境內的龍介騎兵,在善男的培育下亦可在鳳族生長.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5545,7 +5545,7 @@
+   pushstring 'en'
+   pushstring 'An orphan from the great battle, Drew was taken under Yaga’s wing and has been trained to become the powerful melee type warrior he is today.  Similar to Lucas and Shawn, Drew’s straightforwardness and loyalty binds their friendship together.'
+   pushstring 'b5'
+  -pushstring '近攻力量型戰士. 戰後孤兒, 八神的徒弟. 爽直重義, 與龙介、承影年紀相若, 感情甚篤. '
+  +pushstring '近攻力量型戰士. 戰後孤兒, 戈登的徒弟. 爽直重義,喜愛抖音.是個直爽老鐵, 參與了承影之劍奪回活動。 '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5568,7 +5568,7 @@
+   pushstring 'en'
+   pushstring 'Shawn is yet another orphan from the great battle and also a pupil of Yaga along with his friends Lucas and Drew.  His boldness and decisive nature compliments him as a long-ranged archer. '
+   pushstring 'b5'
+  -pushstring '遠攻型射箭手. 戰後孤兒, 八神的徒弟. 勇敢果斷, 與龙介、禇英年紀相若, 感情甚篤.'
+  +pushstring '遠攻型射箭手. 戰後孤兒, 八神的師父. 勇敢果斷, 與龙軒、追風年紀相若, 感情甚篤.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5584,7 +5584,7 @@
+   pushstring 'en'
+   pushstring 'Under the tutorship of Yaga, Jenny is a defence minded lancer with a strong will hidden underneath her deceptively mild appearance.  Also an orphan from the great battle, she sees fellow apprentice Leo as her idol.'
+   pushstring 'b5'
+  -pushstring '防守型鋼槍手. 戰後孤兒, 八神的徒弟. 外柔內剛, 視師兄龙奧為偶像.'
+  +pushstring '鳳族巫師、似乎在做什麼研究.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5600,7 +5600,7 @@
+   pushstring 'en'
+   pushstring 'A knife thrower of the tribe of the Dragons, Jason specialises in shooting daggers and boomerangs.  With the death of his family by the clan of the Phoenix to avenge, he hides within the Phoenix realms to seek the perfect opportunity.'
+   pushstring 'b5'
+  -pushstring '龙族飛刀手. 擅長飛刀及回力鏢攻擊. 因其家人死於鳳族軍隊之手, 故匿藏鳳族境內, 等待報復機會.'
+  +pushstring '鳳族三頭獸之一. 擅長飛刀及回力鏢攻擊. 后因為肌肉僵硬而改用冰系攻擊,相貌也產生大變.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5632,7 +5632,7 @@
+   pushstring 'en'
+   pushstring 'Taylor is more of a complimentary type magician and is Yaga’s third apprentice.  His calm demeanour and meticulous attention to detail earns him the title of Master Intellect among the Temple of Hero.'
+   pushstring 'b5'
+  -pushstring '輔助型魔法師. 八神的第三名徒弟. 冷靜沉著, 心思細密, 為聖殿的第一智囊.'
+  +pushstring '鳳族三頭獸之一.擅長騎術，是一名冷靜沉著, 心思細密的女性.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5648,7 +5648,7 @@
+   pushstring 'en'
+   pushstring 'As Yaga’s second apprentice, Legge is a master with the whip.  Though he sees Eason as his blood brother, he’s always a man of few words.'
+   pushstring 'b5'
+  -pushstring '使鞭好手. 八神的第二名徒弟. 沉默寡言, 視師兄刃遜為他的親哥哥一般.'
+  +pushstring '使鞭好手.其能力的完全體在結成一戰中得到體現'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5664,7 +5664,7 @@
+   pushstring 'en'
+   pushstring "Known as the most powerful fighter in the Temple of Hero, he's Yaga's oldest apprentice.  His bloodline consists of nobles and lords, his dream is to become the worlds most powerful Hero Fighter.  Noticing Leo's potential, Eason sees him as a threat when it comes to accomplishing his dream.  To master the Swordsless state of mind and body, he gave up his blade in order to become more powerful, and he now uses his fists."
+   pushstring 'b5'
+  -pushstring '聖殿第一高手, 八神的大弟子, 是貴族的後裔. 夢想成為史上最強的聖殿武士. 意識到師弟龙奧的潛能, 視其為假想敵. 為了領略「無劍勝有劍」的奧義, 放棄用劍.'
+  +pushstring '夢想成為史上最強的聖殿武士, 放棄'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5696,7 +5696,7 @@
+   instanceof
+   bitand
+   pop
+  -pushstring '聖殿的領袖(大長老), 眾聖殿武士的師傳. 經歷過兩次人類與魔族大戰... 保護著英雄之劍的秘密.'
+  +pushstring '聖殿的領袖(大長老), 眾聖殿武士的師傳. 經歷過兩次人類與龍介的大戰...'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5712,7 +5712,7 @@
+   pushstring 'en'
+   pushstring "A talented swordsman.  Has a strong sense of leadership, and is Yaga's most valued pupil.  Yaga sees him as his heir as the leader of the Temple of Hero."
+   pushstring 'b5'
+  -pushstring '天才型劍士, 領悟力極強, 八神最心愛的弟子, 八神視他為大長老(聖殿領袖)的繼任人.'
+  +pushstring '惡搞版故事的主角,雖然這麼說,但他對主線的推動一點作用都沒有.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5736,7 +5736,7 @@
+   pushstring 'en'
+   pushstring "The Phoenix Tribe's cudgel wielder and the underling of Titto.  He is conceited, and is constantly fleeing when fighting the Dragon Tribe."
+   pushstring 'b5'
+  -pushstring '鳳族使棍好手, 滔滔的手下, 自視甚高, 與龙族戰鬥時卻往往經常逃命.'
+  +pushstring '鳳族使棍巫師.'
+   newobject 2
+   jump label_
+   subtract_i
+  @@ -5776,7 +5776,7 @@
+   pushstring 'en'
+   pushstring 'Commander of the Phoenix Tribe.  Has an obese body, and uses it as the main means of attack.  He is arrogant as well, and is secretly in love with his superior Sinan.'
+   pushstring 'b5'
+  -pushstring '鳳族將領, 體型肥胖, 擅長體術攻擊. 囂張傲慢, 一直暗戀他的上司善男.'
+  +pushstring '鳳族將領, 體型肥胖, 擅長體術攻擊. 囂張傲慢,.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5792,7 +5792,7 @@
+   pushstring 'en'
+   pushstring 'A witch of the Phoenix Tribe.  Specialises in dark magic.'
+   pushstring 'b5'
+  -pushstring '鳳族巫師, 擅長黑魔法...'
+  +pushstring '鳳族巫師, 擅長黑魔法...一直暗戀他的上司傑斯'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5816,7 +5816,7 @@
+   pushstring 'en'
+   pushstring "One of the Phoenix Tribe's Big Three warriors.  Specialises in ice attacks.  He is arrogant and only listens to those more powerful than him."
+   pushstring 'b5'
+  -pushstring '鳳族三巨頭之一, 擅長冰系攻擊. 心高氣傲, 只聽令比他強勁的人.'
+  +pushstring '一種稀有資源.龍鳳之間的戰爭有一大原因正是因為對冰森的搶奪引起的'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5840,7 +5840,7 @@
+   hasnext
+   setlocal_0
+   pushstring 'b5'
+  -pushstring '鳳族三巨頭之一, 擅長火系攻擊. 性格火爆衝動, 卻很重情義. '
+  +pushstring '沒什麼，就是個火系小兵而已. '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5856,7 +5856,7 @@
+   pushstring 'en'
+   pushstring "One of the Phoenix Tribe's Big Three warriors.  Specialises in electric attacks.  The most muscular and most quick-witted of the three."
+   pushstring 'b5'
+  -pushstring '鳳族三巨頭之一, 擅長雷系攻擊. 三巨頭中最為健碩, 不過亦是最機智的一個.'
+  +pushstring '鳳族三頭獸之首, 擅長不分敵我的狂暴雷系攻擊. 三頭獸中最為牛逼, 不過亦是最喜愛摔角的一個.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5872,7 +5872,7 @@
+   pushstring 'en'
+   pushstring "Eason and Legge's childhood friend.  Since she failed her entry test to become a Hero Fighter, she never became one of Yaga's apprentices.  She served as a private soldier for the Temple."
+   pushstring 'b5'
+  -pushstring '刃遜、萊格自童年至今的好友, 同為戰爭孤兒, 由於未能通過聖殿的測試, 沒有成為聖殿武士. 曾經是聖殿的二等士兵.'
+  +pushstring '半路加入潛伏小隊的神秘女子,并成功幫助眾人完成任務.對刃遜一見鐘情.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -5898,7 +5898,7 @@
+   setlocal_1
+   bitxor
+   nextvalue
+  -pushstring '摩爾族人的首領, 為了迎接大魔王的來臨, 率軍攻打龍族, 與刃遜決一死戰.'
+  +pushstring '摩爾族人的首領, 不知為了什麼總之是幫助了龍族.是潛伏小隊的首腦人物.'
+   newobject 2
+   jump label_
+   add_i
+  ... [diff truncated: 160 lines omitted] ...
+   pushfalse
+   iffalse label_
+  @@ -9851,7 +9851,7 @@
+   multiply
+   convert_u
+   pushstring 'b5'
+  -pushstring '連線同步發生故障! 中斷連線.'
+  +pushstring '你太卡啦! 中斷連線.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -10574,7 +10574,7 @@
+   pushstring 'en'
+   pushstring 'Chat Area:'
+   pushstring 'b5'
+  -pushstring '聊天區:'
+  +pushstring '談天吹逼區:'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -10640,7 +10640,7 @@
+   pushstring 'en'
+   pushstring 'Join the room!'
+   pushstring 'b5'
+  -pushstring '加入房間!'
+  +pushstring '進來了!'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -10656,7 +10656,7 @@
+   pushstring 'en'
+   pushstring 'Leave the room.'
+   pushstring 'b5'
+  -pushstring '離開了房間.'
+  +pushstring '出去了.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -11625,7 +11625,7 @@
+   pushstring 'en'
+   pushstring 'Yaga'
+   pushstring 'b5'
+  -pushstring 'Yaga 八神'
+  +pushstring 'Yaga Shawn 承影'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -11710,7 +11710,7 @@
+   pushstring 'en'
+   pushstring 'Swordsman Eason'
+   pushstring 'b5'
+  -pushstring 'Eason 劍客刃遜'
+  +pushstring 'Eason0 劍客刃遜'
+   jump label_
+   pushnull
+   astypelate
+  @@ -12390,7 +12390,7 @@
+   pushstring 'en'
+   pushstring 'Attack'
+   pushstring 'b5'
+  -pushstring '攻擊'
+  +pushstring '絲瓜傲'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12406,7 +12406,7 @@
+   pushstring 'en'
+   pushstring 'Hero Kill'
+   pushstring 'b5'
+  -pushstring '擊敗英雄'
+  +pushstring '戰耀'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12422,7 +12422,7 @@
+   pushstring 'en'
+   pushstring 'Soldier Kill'
+   pushstring 'b5'
+  -pushstring '擊敗士兵'
+  +pushstring '無雙'
+   newobject 2
+   jump label_
+   getlocal_3
+  @@ -12450,7 +12450,7 @@
+   greaterequals
+   decrement
+   pushstring 'b5'
+  -pushstring '死亡'
+  +pushstring '一蹶不振'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12466,7 +12466,7 @@
+   pushstring 'en'
+   pushstring 'Die'
+   pushstring 'b5'
+  -pushstring '死亡'
+  +pushstring '一蹶不振'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12739,7 +12739,7 @@
+   pushstring 'en'
+   pushstring 'Easy'
+   pushstring 'b5'
+  -pushstring '容易'
+  +pushstring '結成外傳'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12755,7 +12755,7 @@
+   pushstring 'en'
+   pushstring 'Normal'
+   pushstring 'b5'
+  -pushstring '普通'
+  +pushstring '部落戰爭'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12778,7 +12778,7 @@
+   divide
+   getlocal_3
+   pushstring 'b5'
+  -pushstring '困難'
+  +pushstring '惡搞56'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12794,7 +12794,7 @@
+   pushstring 'en'
+   pushstring 'Crazy'
+   pushstring 'b5'
+  -pushstring '究極'
+  +pushstring '七日夜'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12810,7 +12810,7 @@
+   pushstring 'en'
+   pushstring 'Enemies average Lv: '
+   pushstring 'b5'
+  -pushstring '敵人平均等級: '
+  +pushstring '敵人喜歡的數字: '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -13332,7 +13332,7 @@
+   pushstring 'en'
+   pushstring 'Game Over'
+   pushstring 'b5'
+  -pushstring 'Game Over'
+  +pushstring 'YOU DIE '
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -13402,7 +13402,7 @@
+   pushstring 'en'
+   pushstring ' win!'
+   pushstring 'b5'
+  -pushstring ' 勝出!'
+  +pushstring ' 今晚吃雞!'
+   jump label_
+   coerce_a
+   convert_u
+  @@ -13916,7 +13916,7 @@
+   pushstring 'en'
+   pushstring 'Are you sure to disconnect and leave the room?'
+   pushstring 'b5'
+  -pushstring '你確定要中斷連線並且離開房間嗎?'
+  +pushstring '你真的要離開了嗎QAQ?'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14075,7 +14075,7 @@
+   pushstring 'en'
+   pushstring ' pauses the game.'
+   pushstring 'b5'
+  -pushstring ' 暫停了遊戲.'
+  +pushstring ' 停止了時間.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -14238,7 +14238,7 @@
+   getlocal_2
+   subtract_i
+   strictequals
+  -pushstring ' (戰鬥中)'
+  +pushstring ' (危機中)'
+   newobject 2
+   jump label_
+   subtract
+  @@ -14271,7 +14271,7 @@
+   subtract
+   lessthan
+   negate_i
+  -pushstring ' 還未進入本頁.'
+  +pushstring ' 卡了.'
+   newobject 2
+   pushfalse
+   iffalse label_
+
+  --- Page::GamePlay.Init_StoryMode/0 ---
+  before sig: anonymous_2950() -> void
+  after  sig: anonymous_2950() -> void
+  --- before:Page::GamePlay.Init_StoryMode/0
+  +++ after:Page::GamePlay.Init_StoryMode/0
+  @@ -108,7 +108,7 @@
+   getlex Data::Global
+   getlex Data::Global
+   getproperty ac_maxLevel
+  -pushbyte 2
+  +pushbyte 0
+   jump label_
+   bitand
+   subtract_i
+  @@ -125,7 +125,7 @@
+   bitand
+   bitnot
+   coerce_a
+  -getproperty storyChosen_i
+  +getproperty storyChosen_max
+   subtract
+   subtract
+   pushfalse
+
+  --- Page::StoryMenu.RefreshButtons/0 ---
+  before sig: anonymous_6717() -> void
+  after  sig: anonymous_6717() -> void
+  --- before:Page::StoryMenu.RefreshButtons/0
+  +++ after:Page::StoryMenu.RefreshButtons/0
+  @@ -621,7 +621,7 @@
+   getlocal_0
+   getlex Data::Global
+   getproperty ac_maxLevel
+  -pushbyte 1
+  +pushbyte 0
+   add
+   getlex Data::Global
+   jump label_
+  @@ -638,7 +638,7 @@
+   pushfalse
+   not
+   getlex Data::Global
+  -getproperty storyChosen_i
+  +getproperty storyChosen_max
+   subtract
+   subtract
+   initproperty storylevel
+
+  --- <orphan>.#573/0 ---
+  before sig: anonymous_573() -> *
+  after  sig: anonymous_573() -> *
+
+  --- <orphan>.#15404/0 ---
+  before sig: anonymous_15404() -> *
+  after  sig: anonymous_15404() -> *
+
+ADDED CONSTANT STRINGS (showing 40 of 53)
+  + ' (危機中)'
+  + ' 今晚吃雞!'
+  + ' 停止了時間.'
+  + ' 卡了.'
+  + '(終身免費哦!)'
+  + '(請立即登入)'
+  + 'Eason0 劍客刃遜'
+  + 'YOU DIE '
+  + 'Yaga Shawn 承影'
+  + '一種稀有資源.龍鳳之間的戰爭有一大原因正是因為對冰森的搶奪引起的'
+  + '一蹶不振'
+  + '七日夜'
+  + '不聽指令鍵'
+  + '你太卡啦! 中斷連線.'
+  + '你真的要離開了嗎QAQ?'
+  + '使鞭好手.其能力的完全體在結成一戰中得到體現'
+  + '出去了.'
+  + '割據蛋糕'
+  + '升天鍵'
+  + '半路加入潛伏小隊的神秘女子,并成功幫助眾人完成任務.對刃遜一見鐘情.'
+  + '夢想成為史上最強的聖殿武士, 放棄'
+  + '孤傲小明戰耀'
+  + '惡搞56'
+  + '惡搞版故事的主角,雖然這麼說,但他對主線的推動一點作用都沒有.'
+  + '戰耀'
+  + '抱歉, 房炸啦!'
+  + '摩爾族人的首領, 不知為了什麼總之是幫助了龍族.是潛伏小隊的首腦人物.'
+  + '敵人喜歡的數字: '
+  + '母神x戰耀'
+  + '沒什麼，就是個火系小兵而已. '
+  + '無敵鍵'
+  + '無雙'
+  + '無須試玩'
+  + '生長於魔族境內的龍介騎兵,在善男的培育下亦可在鳳族生長.'
+  + '登入、登入、登入！'
+  + '登入失敗QAQ.'
+  + '結成外傳'
+  + '絲瓜傲'
+  + '聖殿的領袖(大長老), 眾聖殿武士的師傳. 經歷過兩次人類與龍介的大戰...'
+  + '被破防鍵'
+  ... 13 more
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================
