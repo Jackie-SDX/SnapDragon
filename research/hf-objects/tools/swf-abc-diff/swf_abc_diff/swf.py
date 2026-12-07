@@ -649,6 +649,22 @@ def _find_swf_in_bytes(data: bytes) -> Tuple[int, str]:
             f"{MAX_CANDIDATE_POSITIONS} signature positions without finding a "
             "valid SWF"
         )
+    if data[:2] == b"MZ":
+        # PE container with no recoverable SWF payload.  Known real case:
+        # the original Hero Fighter v0.7 HF.exe (MediaFire HF_Archive) is a
+        # protected build whose game SWF is encrypted inside the image —
+        # hf-workshop's METHODOLOGY.md documents that a memory dump (or an
+        # unencrypted build) is required; static scanning cannot recover it.
+        raise SwfError(
+            "no plausible SWF signature found (FWS/CWS/ZWS) inside a PE "
+            "executable — the payload is not stored in any recoverable "
+            "FWS/CWS/ZWS form, which means the SWF is protected/encrypted "
+            "(known example: original Hero Fighter v0.7 HF.exe; its SWF is "
+            "encrypted and only recoverable via a memory dump). "
+            "Use an unencrypted build instead (e.g. HFv0.7_unencrypted.swf, "
+            "HF_v0.7.swf or the HF Portable projector), or the browser build "
+            "which this tool can decrypt automatically (MochiCrypt)."
+        )
     raise SwfError("no plausible SWF signature found (FWS/CWS/ZWS)")
 
 
@@ -705,15 +721,75 @@ def validate_swf_payload(payload: bytes) -> Tuple[str, int, bool]:
     return sig.decode("ascii"), flen, end
 
 
-def load_swf(path: str | Path) -> SwfFile:
+def load_swf(path: str | Path, entry: Optional[str] = None) -> SwfFile:
+    """Load a SWF from a raw file, a projector, a ZIP/APK or a MochiCrypt build.
+
+    ``entry`` selects a specific member when ``path`` is a ZIP/APK container
+    (e.g. an Android APK); by default the largest non-stub ``*.swf`` member
+    is chosen (see :mod:`swf_abc_diff.container`).
+    """
     path = Path(path)
     raw = path.read_bytes()
-    sha = hashlib.sha256(raw).hexdigest()
-    if len(raw) < 12:
+    file_sha = hashlib.sha256(raw).hexdigest()
+    if len(raw) < 4:
         raise SwfError(f"file too small: {path}")
 
     notes: List[str] = []
-    source_kind = "swf"
+    container_prefix = ""
+    if raw[:4] == b"PK\x03\x04":
+        from .container import (
+            list_zip_swfs,
+            read_zip_entry,
+            select_game_swf,
+            zip_container_note,
+        )
+
+        entries = list_zip_swfs(path)
+        chosen = entry or select_game_swf(entries)
+        payload = read_zip_entry(path, chosen)
+        notes.append(zip_container_note(path, chosen, payload))
+        if entry is None and len(entries) > 1:
+            others = ", ".join(e.name for e in entries if e.name != chosen)
+            notes.append(
+                f"zip also contains other SWF entries (not analyzed): {others}"
+            )
+        container_prefix = "apk+"
+        raw = payload
+
+    if len(raw) < 12:
+        raise SwfError(f"file too small: {path}")
+
+    swf = _parse_swf_bytes(raw, path, file_sha, notes, container_prefix)
+
+    from .container import mochicrypt_payload_swf
+
+    status, inner = mochicrypt_payload_swf(swf)
+    if status == "decrypted" and inner is not None:
+        inner_sha = hashlib.sha256(inner).hexdigest()
+        inner_notes = list(swf.notes)
+        inner_notes.append(
+            f"mochicrypt: decrypted payload -> swf_sha256={inner_sha} "
+            f"bytes={len(inner)}"
+        )
+        return _parse_swf_bytes(
+            inner, path, file_sha, inner_notes, swf.source_kind + "+mochicrypt"
+        )
+    if status == "failed":
+        swf.notes.append(
+            "mochicrypt: payload symbol present but decryption FAILED — "
+            "analysis is incomplete"
+        )
+    return swf
+
+
+def _parse_swf_bytes(
+    raw: bytes,
+    path: Path,
+    file_sha: str,
+    notes: List[str],
+    container_prefix: str = "",
+) -> SwfFile:
+    """Parse an SWF payload (FWS/CWS/ZWS, projector or container slice)."""
     sig = raw[:3]
     if sig not in (b"FWS", b"CWS", b"ZWS"):
         offset, sig_str = _find_swf_in_bytes(raw)
@@ -727,6 +803,8 @@ def load_swf(path: str | Path) -> SwfFile:
         body_start = 8
         offset = 0
         source_kind = "swf"
+    if container_prefix:
+        source_kind = f"{container_prefix}{source_kind}"
 
     version = header[3]
     (file_length,) = struct.unpack_from("<I", header, 4)
@@ -837,7 +915,7 @@ def load_swf(path: str | Path) -> SwfFile:
         source_kind=source_kind,
         compressed_size=len(raw),
         uncompressed_size=8 + uncompressed_size,
-        sha256=sha,
+        sha256=file_sha,
         swf_offset=offset,
         truncated_tags=truncated_tags,
         declared_length_mismatch=declared_length_mismatch,

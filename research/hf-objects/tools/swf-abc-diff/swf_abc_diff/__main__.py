@@ -14,6 +14,30 @@ from .swf import SwfError, load_swf
 
 
 def _cmd_info(path: str) -> int:
+    # Container view first: for APK/ZIP inputs show every embedded SWF and
+    # which one the analyzer selected (and why).
+    from .container import list_zip_swfs, select_game_swf
+
+    head = Path(path).read_bytes()[:4]
+    if head == b"PK\x03\x04":
+        entries = list_zip_swfs(path)
+        try:
+            chosen = select_game_swf(entries)
+        except SwfError:
+            chosen = None
+        print(f"container    : zip/apk ({path})")
+        print(f"swf entries  : {len(entries)}")
+        for e in entries[:20]:
+            mark = " <-- game SWF (selected)" if e.name == chosen else ""
+            kind = "candidate" if e.is_game_candidate else "stub/filtered"
+            print(
+                f"  {e.size:>10} bytes  [{kind}] {e.name}{mark}"
+            )
+        if len(entries) > 20:
+            print(f"  … {len(entries) - 20} more")
+        if chosen is None:
+            print("error: no plausible game SWF inside container", file=sys.stderr)
+            return 2
     swf = load_swf(path)
     print(f"path         : {swf.path}")
     print(f"sha256       : {swf.sha256}")
@@ -22,6 +46,8 @@ def _cmd_info(path: str) -> int:
     print(f"file_length  : {swf.file_length}")
     print(f"frames       : count={swf.frame_count} rate={swf.frame_rate}")
     print(f"tags         : {len(swf.tags)}")
+    for note in swf.notes:
+        print(f"note         : {note}")
     blocks = swf.doabc_blocks()
     print(f"DoABC blocks : {len(blocks)}")
     for b in blocks:
