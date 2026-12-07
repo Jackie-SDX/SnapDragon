@@ -218,13 +218,15 @@ def _cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
-    """Extract the embedded SWF from a projector/raw container to a .swf file.
+def _cmd_extract_swf(path: str, out: Optional[str], entry: Optional[str] = None) -> int:
+    """Extract the embedded SWF from a projector/APK/MochiCrypt container.
 
     Output is normalised to canonical **FWS** (uncompressed) form:
       * FWS input is sliced byte-for-byte by its declared length;
       * CWS/ZWS input is decompressed under the declared length + safety cap
-        and re-wrapped as FWS.
+        and re-wrapped as FWS;
+      * ZIP/APK input extracts the selected (or auto-selected) game SWF;
+      * MochiCrypt-protected input is decrypted first, then normalised.
 
     This keeps extraction byte-reproducible (independent of zlib version) and
     matches the reference extraction hashes recorded in validation/manifest.json.
@@ -237,88 +239,135 @@ def _cmd_extract_swf(path: str, out: Optional[str]) -> int:
         LENGTH_SLACK,
         MAX_UNCOMPRESSED,
         _find_swf_in_bytes,
+        _parse_swf_bytes,
         _safe_zws_decompress,
         _zlib_stream,
         validate_swf_payload,
     )
 
     raw = Path(path).read_bytes()
+    if raw[:4] == b"PK\x03\x04":
+        from .container import list_zip_swfs, read_zip_entry, select_game_swf
+
+        entries = list_zip_swfs(path)
+        chosen = entry or select_game_swf(entries)
+        print(
+            f"extract-swf: zip/apk container ({len(entries)} SWF entries) "
+            f"-> entry {chosen!r}",
+            file=sys.stderr,
+            flush=True,
+        )
+        raw = read_zip_entry(path, chosen)
+
+    def normalize(data: bytes, tag: str):
+        """Return ``(payload, sig, off, version, flen)`` or ``None`` on error."""
+        try:
+            off, sig = _find_swf_in_bytes(data)
+        except SwfError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return None
+        if off + 8 > len(data):
+            print("error: truncated SWF header at candidate offset", file=sys.stderr)
+            return None
+        version = data[off + 3]
+        (flen,) = _struct.unpack_from("<I", data, off + 4)
+        print(
+            f"extract-swf: {tag} ({len(data)} bytes) -> {sig} v{version} "
+            f"at offset {off}, declared {flen} bytes",
+            file=sys.stderr,
+            flush=True,
+        )
+        if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
+            print(f"error: implausible declared SWF length {flen}", file=sys.stderr)
+            return None
+        if not (1 <= version <= 50):
+            print(f"error: implausible SWF version {version}", file=sys.stderr)
+            return None
+        if sig == "FWS":
+            if off + flen > len(data):
+                print(
+                    f"error: truncated FWS payload (declared {flen}, available "
+                    f"{len(data) - off})",
+                    file=sys.stderr,
+                )
+                return None
+            payload = data[off : off + flen]
+        elif sig == "CWS":
+            limit = min(MAX_UNCOMPRESSED, flen - 8 + LENGTH_SLACK)
+            print(
+                f"extract-swf: decompressing CWS body ({flen - 8} declared bytes, "
+                f"cap {limit}) ...",
+                file=sys.stderr,
+                flush=True,
+            )
+            try:
+                body, _consumed, _eof = _zlib_stream(data[off + 8 :], max_output=limit)
+            except SwfError as e:
+                print(f"error: cannot decompress embedded CWS: {e}", file=sys.stderr)
+                return None
+            if len(body) < flen - 8:
+                print(
+                    f"error: truncated CWS body (declared {flen - 8}, "
+                    f"decompressed {len(body)})",
+                    file=sys.stderr,
+                )
+                return None
+            payload = b"FWS" + bytes([version]) + _struct.pack("<I", flen) + body[: flen - 8]
+        elif sig == "ZWS":
+            print(
+                f"extract-swf: decompressing ZWS/LZMA body ({flen - 8} declared bytes) ...",
+                file=sys.stderr,
+                flush=True,
+            )
+            try:
+                body = _safe_zws_decompress(data, off, flen)
+            except SwfError as e:
+                print(f"error: cannot decompress ZWS: {e}", file=sys.stderr)
+                return None
+            if len(body) < flen - 8:
+                print(
+                    f"error: truncated ZWS body (declared {flen - 8}, "
+                    f"decompressed {len(body)})",
+                    file=sys.stderr,
+                )
+                return None
+            payload = b"FWS" + bytes([version]) + _struct.pack("<I", flen) + body[: flen - 8]
+        else:
+            print(f"error: unsupported signature {sig!r}", file=sys.stderr)
+            return None
+        return payload, sig, off, version, flen
+
+    result = normalize(raw, path)
+    if result is None:
+        return 2
+    payload, sig, off, version, flen = result
+
+    # MochiCrypt: the outer SWF is only a loader; decrypt the real game SWF.
+    from .container import mochicrypt_payload_swf
+
     try:
-        off, sig = _find_swf_in_bytes(raw)
+        probe = _parse_swf_bytes(payload, Path(path), "", [])
+        status, inner = mochicrypt_payload_swf(probe)
     except SwfError as e:
-        print(f"error: {e}", file=sys.stderr)
-        return 2
-
-    if off + 8 > len(raw):
-        print("error: truncated SWF header at candidate offset", file=sys.stderr)
-        return 2
-    version = raw[off + 3]
-    (flen,) = _struct.unpack_from("<I", raw, off + 4)
-    print(
-        f"extract-swf: {path} ({len(raw)} bytes) -> {sig} v{version} "
-        f"at offset {off}, declared {flen} bytes",
-        file=sys.stderr,
-        flush=True,
-    )
-    if flen < 8 or flen > MAX_UNCOMPRESSED + 8:
-        print(f"error: implausible declared SWF length {flen}", file=sys.stderr)
-        return 2
-    if not (1 <= version <= 50):
-        print(f"error: implausible SWF version {version}", file=sys.stderr)
-        return 2
-
-    if sig == "FWS":
-        if off + flen > len(raw):
-            print(
-                f"error: truncated FWS payload (declared {flen}, available "
-                f"{len(raw) - off})",
-                file=sys.stderr,
-            )
-            return 2
-        payload = raw[off : off + flen]
-    elif sig == "CWS":
-        limit = min(MAX_UNCOMPRESSED, flen - 8 + LENGTH_SLACK)
+        print(f"warning: MochiCrypt probe failed: {e}", file=sys.stderr)
+        status, inner = "absent", None
+    if status == "decrypted" and inner is not None:
         print(
-            f"extract-swf: decompressing CWS body ({flen - 8} declared bytes, "
-            f"cap {limit}) ...",
+            f"extract-swf: MochiCrypt payload decrypted ({len(inner)} bytes), "
+            "extracting inner SWF ...",
             file=sys.stderr,
             flush=True,
         )
-        try:
-            body, _consumed, _eof = _zlib_stream(raw[off + 8 :], max_output=limit)
-        except SwfError as e:
-            print(f"error: cannot decompress embedded CWS: {e}", file=sys.stderr)
+        inner_result = normalize(inner, "mochicrypt payload")
+        if inner_result is None:
             return 2
-        if len(body) < flen - 8:
-            print(
-                f"error: truncated CWS body (declared {flen - 8}, "
-                f"decompressed {len(body)})",
-                file=sys.stderr,
-            )
-            return 2
-        payload = b"FWS" + bytes([version]) + _struct.pack("<I", flen) + body[: flen - 8]
-    elif sig == "ZWS":
+        payload, sig, off, version, flen = inner_result
+    elif status == "failed":
         print(
-            f"extract-swf: decompressing ZWS/LZMA body ({flen - 8} declared bytes) ...",
+            "warning: MochiCrypt payload present but decryption FAILED — "
+            "writing the outer (loader) SWF only",
             file=sys.stderr,
-            flush=True,
         )
-        try:
-            body = _safe_zws_decompress(raw, off, flen)
-        except SwfError as e:
-            print(f"error: cannot decompress embedded ZWS: {e}", file=sys.stderr)
-            return 2
-        if len(body) < flen - 8:
-            print(
-                f"error: truncated ZWS body (declared {flen - 8}, "
-                f"decompressed {len(body)})",
-                file=sys.stderr,
-            )
-            return 2
-        payload = b"FWS" + bytes([version]) + _struct.pack("<I", flen) + body[: flen - 8]
-    else:
-        print(f"error: unsupported signature {sig!r}", file=sys.stderr)
-        return 2
 
     try:
         v_sig, v_flen, v_end = validate_swf_payload(payload)
@@ -360,7 +409,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     pi = sub.add_parser("info", help="Show SWF / DoABC inventory for one file")
-    pi.add_argument("swf", help="Path to .swf or Flash projector .exe")
+    pi.add_argument("swf", help="Path to .swf, Flash projector .exe or .apk")
     pi.set_defaults(func=lambda a: _cmd_info(a.swf))
 
     pd = sub.add_parser("dump-abc", help="Extract one DoABC payload as a raw .abc file")
@@ -380,13 +429,17 @@ def build_parser() -> argparse.ArgumentParser:
         "extract-swf",
         help="Extract the embedded SWF from a Flash projector .exe (or raw container)",
     )
-    pe.add_argument("swf", help="Path to .exe projector or container")
+    pe.add_argument("swf", help="Path to .exe projector, .apk or container")
     pe.add_argument("-o", "--out", help="Output .swf path (default: <stem>.extracted.swf)")
-    pe.set_defaults(func=lambda a: _cmd_extract_swf(a.swf, a.out))
+    pe.add_argument(
+        "--entry",
+        help="ZIP/APK member to extract (default: auto-select the game SWF)",
+    )
+    pe.set_defaults(func=lambda a: _cmd_extract_swf(a.swf, a.out, a.entry))
 
     pf = sub.add_parser("diff", help="Diff DoABC/ActionScript bytecode between two SWFs")
-    pf.add_argument("before", help="Baseline SWF (e.g. official HF v0.7+)")
-    pf.add_argument("after", help="Candidate SWF (e.g. a mod)")
+    pf.add_argument("before", help="Baseline SWF / projector / APK (e.g. official HFX APK)")
+    pf.add_argument("after", help="Candidate SWF / projector / APK (e.g. a mod)")
     pf.add_argument(
         "-o",
         "--out-dir",
