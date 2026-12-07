@@ -186,7 +186,7 @@ def mochicrypt_payload_swf(swf: SwfFile) -> Tuple[str, Optional[bytes]]:
     target_ids = [
         cid
         for cid, name in mapping.items()
-        if name.replace("\\", "/").lower() == MOCHICRYPT_CLASS
+        if name.replace("\\", "/").lower() == MOCHICRYPT_CLASS.lower()
     ]
     if not target_ids:
         # Fall back to a looser match (some builds prefix the package).
