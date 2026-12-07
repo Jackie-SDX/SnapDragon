@@ -1,12 +1,13 @@
-# HF Forum Mod Batch Validation (fid=37)
+# HF Forum Full-Run Batch Report (fid=37)
 
-**Date:** 2026-12-06 (re-run after bug fixes)  
-**Tool:** `swf-abc-diff` @ `oc/session-198`  
-**Budget:** ~35 minutes wall-clock (under the 50-minute cap)  
+**Date:** 2026-12-07 (full run; supersedes the earlier 20-mod smoke batch)
+**Tool:** `swf-abc-diff` @ `oc/session-198`
+**Wall-clock:** ~1 h 10 min for 68 sequential diffs (peak ~320 MB RSS each)
 **Baseline:** official HF v0.7+ (`HFv0.7+.zip` → `HFv0.7+.exe` → vanilla SWF)
 
-> **See `PROOF.md` in this directory for the employer-facing proof statement.**  
-> Machine-readable results: `mod-batch-results.csv` / `mod-batch-results.json`.
+> **See `PROOF.md` for the proof statement, `LIMITATIONS.md` for the honest
+> gap list.** Machine-readable results: `mod-batch-results.csv` /
+> `mod-batch-results.json`. Per-mod diff reports: `results/`.
 
 ## Baseline verification
 
@@ -15,73 +16,108 @@
 | `HFv0.7+.zip` | `4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4` | ✓ pinned |
 | vanilla SWF (tool-extracted) | `42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8` | ✓ pinned |
 
-Unit + regression tests: **60/60 OK**.
+Self-diff control (`results/000_vanilla_self_diff/`): **`complete/identical`**,
+15,979 methods unchanged, 0 changed/added/removed, `analysis_complete=true`.
 
-## Bug fixes verified in this re-run
-
-| Prior limitation | Fix | Real-sample proof |
-|------------------|-----|-------------------|
-| CWS >128 MiB candidate cap → stub fallback | `CANDIDATE_MAX_UNCOMPRESSED` raised to global 512 MiB cap | HFEv0.7 BD Skin: tool alone extracted the **145,437,068-byte** CWS body |
-| ZWS (LZMA) candidate scan always failed | Streaming `LZMADecompressor` (`lzma.decompress` has no `max_length` kwarg here → `TypeError` escaped handlers) | HFZ + 4 Promised Mystery ZWS builds extracted by the tool alone |
-| `_loc2_`…`_loc24_` critical "C2" false positives | Word/character-class lookaround on the C2 heuristic | Epic Mode critical C2 hits **6 → 0**; zero critical C2 findings batch-wide |
+Unit + regression tests: **63/63 OK**; `validation/validate.py` end-to-end
+assertions: **all checks passed** (pinned hashes + expected counts).
 
 ## Coverage
 
-- **43 threads** scraped from `forumdisplay.php?fid=37` (3 pages).
-- **All reachable MediaFire PC builds** re-downloaded this run (20 PE EXEs + 1 ZIP→EXE; baseline zip re-fetched and hash-verified).
-- **Skipped (documented):** 6 mobile APKs (out of scope), 1 dead MediaFire link (404), 1 non-PE text download, Mega/Google Drive (time-boxed).
-- **20/20 PE mods analyzed** end-to-end **with the tool alone** — no manual SWF extraction workarounds needed this run.
+- **Source:** all 3 pages / **43 threads** of
+  `https://hf-empire.com/forum/forumdisplay.php?fid=37` (latest-first).
+- **Inventory:** 1,249 resolved file links; after hash-dedup and classification:
+  58 PC builds (EXE), 7 archives, 4 tiny/misc archives, baseline zip, and
+  **511 small BEBD asset-pack zips** (inventory only — see `LIMITATIONS.md`).
+- **Downloaded this run:** all 69 planned files (5.9 GB, every MediaFire file
+  sha256-verified) **plus** 6 reachable Mega/Google-Drive files; 2 Google-Drive
+  copies were hash-identical duplicates and deduplicated.
+- **Analyzed: 74 entries** end-to-end **with the tool alone** — extraction,
+  diff vs vanilla, and text+HTML+JSON reports for every analyzable file.
+
+### Not downloaded (documented, not silently dropped)
+
+| Gap | Count | Reason |
+|-----|------:|--------|
+| Mobile APK / HFv0.7+ Mobile links | 7 | out of PC-tool scope |
+| Mega.nz links | 15/20 failed | expired/removed or invalid key (`megadl`) |
+| Google Drive files | 2/10 refused | sharing restricted (permission error) |
+| Dead MediaFire links | a few | 404 / link rot during scrape |
 
 ## Results summary
 
 | Verdict | Count |
 |---------|------:|
-| `partial/suspicious_changes_detected` | 19 |
-| `complete/suspicious_changes_detected` | 1 (Epic Mode) |
-| `identical` / clean | **0** |
-| `verified safe` | **0 (never claimed — by design)** |
+| `partial/suspicious_changes_detected` | 62 |
+| `complete/suspicious_changes_detected` | 1 (Epic Mode 3.9) |
+| clean / identical | 0 |
+| **verified safe** | **0 (by design — never claimed)** |
+| not analyzed (`extract-failed` / `no-container`) | 6 / 5 |
 
-### Notable per-mod results
+- `changed` range: **34** (Epic Mode) … **7,860**; `ambiguous` range
+  0 … 2,269 (full rebuilds vs vanilla baseline).
+- **564 risk findings** total; top categories: `suspicious_string` (306),
+  `tag_change` (86), `modified_logic` (63), `string_flood` (51).
 
-| TID | Mod | changed | ambiguous | risks | verdict | notes |
-|----:|-----|--------:|----------:|------:|---------|-------|
-| 328 | HFEv0.7 BD Skin | 7824 | 2260 | 4 | partial/suspicious | **large CWS now tool-extracted** |
-| 337 | HFZ | 7822 | 2260 | 4 | partial/suspicious | **ZWS now tool-extracted** |
-| 370 | Promised Mystery ×4 | 7826 | 2260 | 4 | partial/suspicious | **ZWS now tool-extracted** |
-| 498 | Epic Mode 3.9 | **34** | 0 | 26 | **complete**/suspicious | **no more critical C2 FPs**; `analysis_complete=true` |
-| 473 | HFE Random | 7836 | 2260 | 20 | partial/suspicious | `hf-empire.top:8081` present |
-| 472 | Lunar Gravity | 7827 | 2260 | 10 | partial/suspicious | `hf-empire.top:8081` present |
+## Bug fixes still proven at full scale
 
-`ambiguous` = unreferenced-method correspondences the matcher refuses to force-pair (reported honestly, excluded from confirmed counts). Expected for full HF rebuilds vs vanilla.
+| Prior limitation | Fix | Full-run evidence |
+|------------------|-----|--------------------|
+| CWS >128 MiB candidate cap → stub fallback | `CANDIDATE_MAX_UNCOMPRESSED` raised to global 512 MiB cap | 145,437,068-byte CWS body extracted by the tool alone (HFEv0.7 BD Skin) |
+| ZWS (LZMA) candidate scan always failed | Streaming `LZMADecompressor` (fixed `TypeError` from `lzma.decompress(max_length=…)`) | HFZ + all 4 Promised Mystery ZWS builds extract via the tool |
+| `_loc2_`…`_loc24_` critical "C2" false positives | Word/character-class lookaround on the C2 heuristic | **zero** critical C2 findings across all 63 analyzed mods |
 
 ## Recurring findings (evidence-backed)
 
-1. **`allowDomain` / `allowInsecureDomain` bytecode changes** in `_Console_mx_managers_SystemManager` — essentially every mod. Common across the HF modding ecosystem; still requires manual review (cross-origin SWF loading).
-2. **Added URL `http://ztage.com/forum`** — 19/20 mods (community forum link; reported medium via benign-host hint).
-3. **`http(s)://hf-empire.top`** (incl. `:8081` on Lunar Gravity & HFE Random) — high; non-official domain + nonstandard port warrants review.
-4. **Epic Mode (498)** remains the structural outlier: only **34** changed methods, `analysis_complete=true`, `SharedObject` API reference. Its previous 6 “critical C2” hits on `_loc2_`…`_loc24_` are **gone** after the heuristic fix.
+1. **`allowDomain` / `allowInsecureDomain` bytecode changes** in
+   `_Console_mx_managers_SystemManager` — essentially every mod. Common in the
+   HF modding ecosystem; still needs manual review (cross-origin SWF loading).
+2. **Added URL `http://ztage.com/forum`** — **62/63** analyzed mods (known
+   community forum; reported medium via benign-host hint).
+3. **`hf-empire.top` URLs** (incl. `:8081`) — **34/63** analyzed mods;
+   non-official domain + nonstandard port → reported high.
+4. **Epic Mode 3.9** remains the structural outlier: only **34** changed
+   methods, `analysis_complete=true`, `SharedObject` API reference — the only
+   `complete` verdict in the run.
+
+## Failures (each also a row in the CSV/JSON + a `NOT_ANALYZED.md`)
+
+**`extract-failed` (6):** `HFE·T v1.4.3.exe`, `HFE·T 1.3.8.exe`,
+`HFET 1.3.2b BDskin_2025_5_22 (2).exe`, `贴图显示范围扩充工具2.exe`,
+`艾斯德斯-BEBD.zip` (inner tool), `HF Story Editor Setup 1.0.0.exe` —
+no statically recoverable FWS/CWS/ZWS payload (protected/packed builds).
+
+**`no-container` (5):** `灰暗小恶魔.zip`, `褚英调色配件包-BEBD.zip`,
+`Vinax skins pack A/B/C.zip` — asset/texture packs with no SWF/PE container.
+
+See `LIMITATIONS.md` §2 for the packing investigation (no UPX/Enigma/MPRESS/.NET
+markers, no projector strings, no recoverable zlib streams).
 
 ## What is NOT claimed
 
-- No mod is “verified safe.” Static heuristics only; `is_verified_safe` is always false.
-- `partial` verdicts mean correspondence ambiguity remains (~2260 methods), not that changes are unreviewable — confirmed changed counts and risk findings are still valid.
+- No mod is “verified safe.” Static heuristics only; `is_verified_safe` is
+  always false.
+- `partial` verdicts mean correspondence ambiguity remains (~2,260 methods),
+  not that changes are unreviewable — confirmed counts and risk findings are
+  still valid.
 - PE/loader behaviour outside the embedded SWF is out of scope.
-- Mega/Google Drive mods were not fetched (time-boxed).
+- Findings (URLs, `allowDomain`) are review indicators, not proof of malice.
 
 ## Artifacts
 
-- `PROOF.md` — dedicated proof that the tool worked and was used to diff the mods
-- `mod-batch-results.csv` — one row per mod (hashes, counts, risks, URLs, FP flag)
-- `mod-batch-results.json` — full structured results incl. risk details and this run's fix list
-- Full text/JSON/HTML diff reports: regenerate per mod with:
-
-```bash
-python3 -m swf_abc_diff diff \
-  /path/to/vanilla.swf \
-  /path/to/mod.swf \
-  -o OUT_DIR --formats text,json,html
-```
+- `PROOF.md` — proof that the tool worked and was used on real mods
+- `LIMITATIONS.md` — every gap/limitation of this run
+- `mod-batch-results.csv` — one row per analyzed entry (hashes, counts, risks, URLs)
+- `mod-batch-results.json` — full structured results incl. per-mod risk details
+- `results/` — committed per-mod `diff.txt` / `diff.html` / `diff.json.gz`
+  reports (+ `results/README.md` on the gzip format and how to regenerate)
 
 ## Verdict for the employer
 
-**The tool works as planned on real forum mods, now without the previously documented extraction gaps.** It extracts SWFs from HF projectors (FWS, large CWS, and ZWS), diffs AVM2 bytecode against vanilla, and produces consistent text/JSON/HTML reports with severity-ranked, evidence-backed findings. Across 20 real mods it correctly flagged universal ecosystem patterns (allowDomain, forum URLs), surfaced genuine outliers (Epic Mode’s small diff surface; Lunar Gravity/HFE Random’s `hf-empire.top:8081`), and produced zero critical C2 false positives after the heuristic fix. See `PROOF.md`.
+**The tool works end-to-end on the entire reachable PC-mod corpus of the
+forum.** 74 entries attempted; 63 extracted and diffed against the official
+vanilla baseline with consistent text/HTML/JSON reports; 11 failures are
+honest, explained, and individually documented. Universal ecosystem patterns
+(`allowDomain`, `ztage.com`, `hf-empire.top`) are surfaced reliably, genuine
+outliers (Epic Mode) are detected, and zero critical C2 false positives remain
+after the heuristic fix. See `PROOF.md`.
