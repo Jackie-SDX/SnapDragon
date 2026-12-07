@@ -216,6 +216,6 @@ def mochicrypt_payload_swf(swf: SwfFile) -> Tuple[str, Optional[bytes]]:
 def zip_container_note(path: Path, entry: str, payload: bytes) -> str:
     """Human-readable provenance note for a ZIP/APK-sourced SWF."""
     return (
-        f"container=zip entry={entry!r} entry_bytes={len(payload)} "
+        f"info: container=zip entry={entry!r} entry_bytes={len(payload)} "
         f"entry_sha256={hashlib.sha256(payload).hexdigest()}"
     )

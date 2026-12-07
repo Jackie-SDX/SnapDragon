@@ -751,7 +751,7 @@ def load_swf(path: str | Path, entry: Optional[str] = None) -> SwfFile:
         if entry is None and len(entries) > 1:
             others = ", ".join(e.name for e in entries if e.name != chosen)
             notes.append(
-                f"zip also contains other SWF entries (not analyzed): {others}"
+                f"info: zip also contains other SWF entries (not analyzed): {others}"
             )
         container_prefix = "apk+"
         raw = payload
@@ -768,7 +768,7 @@ def load_swf(path: str | Path, entry: Optional[str] = None) -> SwfFile:
         inner_sha = hashlib.sha256(inner).hexdigest()
         inner_notes = list(swf.notes)
         inner_notes.append(
-            f"mochicrypt: decrypted payload -> swf_sha256={inner_sha} "
+            f"info: mochicrypt decrypted payload -> swf_sha256={inner_sha} "
             f"bytes={len(inner)}"
         )
         return _parse_swf_bytes(

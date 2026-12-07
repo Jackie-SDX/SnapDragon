@@ -996,9 +996,20 @@ def diff_swfs(
         incomplete.append(f"baseline tag stream truncated: {before.path}")
     if after.truncated_tags:
         incomplete.append(f"candidate tag stream truncated: {after.path}")
+    # Informational notes (container provenance, MochiCrypt decryption, …)
+    # describe *where* the payload came from, not a parse defect: they are
+    # surfaced in the report's Notes section but never make the analysis
+    # incomplete.
+    info_notes: List[str] = []
     for n in before.notes:
+        if n.startswith("info:"):
+            info_notes.append(f"baseline: {n}")
+            continue
         incomplete.append(f"baseline: {n}")
     for n in after.notes:
+        if n.startswith("info:"):
+            info_notes.append(f"candidate: {n}")
+            continue
         incomplete.append(f"candidate: {n}")
 
     result = DiffResult(
@@ -1015,6 +1026,8 @@ def diff_swfs(
         doabc_before=len(before.doabc_blocks()),
         doabc_after=len(after.doabc_blocks()),
     )
+
+    result.notes.extend(info_notes)
 
     # Tag content-level diff
     _p("aligning tag streams ...")
@@ -1049,23 +1062,72 @@ def diff_swfs(
         ]
     ] = []
 
+    # Pairing strategy (three passes):
+    #   1. identical non-empty DoABC names (HF PC: "frame1"/"frame2");
+    #   2. largest class-name overlap — HFX APKs split the game across DoABC
+    #      blocks with unrelated/auto-generated names, so names are useless
+    #      there while the shared class set identifies the real code block;
+    #   3. positional (index) fallback — preserves legacy behaviour when
+    #      neither names nor classes can identify a counterpart.
+    def _class_set(abc: Optional[AbcFile]) -> set:
+        if abc is None:
+            return set()
+        try:
+            return set(abc.class_names())
+        except Exception:  # noqa: BLE001 — a broken class table must not abort
+            return set()
+
+    sets_b = [_class_set(ab) for _bb, ab, _e in abc_pairs_b]
+    sets_a = [_class_set(aa) for _ba, aa, _e in abc_pairs_a]
+
+    paired_b: Set[int] = set()
     used_a: Set[int] = set()
+
+    # Pass 1: exact name match (both sides must carry a non-empty name).
     for i, (bb, ab, _e) in enumerate(abc_pairs_b):
-        match_j = None
+        if not bb.name:
+            continue
+        for j, (ba, aa, _ea) in enumerate(abc_pairs_a):
+            if j in used_a or not ba.name:
+                continue
+            if ba.name == bb.name:
+                used_a.add(j)
+                paired_b.add(i)
+                pairs.append((i, (bb, ab), (ba, aa)))
+                break
+
+    # Pass 2: class-set overlap for everything still unpaired.
+    for i, (bb, ab, _e) in enumerate(abc_pairs_b):
+        if i in paired_b:
+            continue
+        best_j: Optional[int] = None
+        best_ov = 0
         for j, (ba, aa, _ea) in enumerate(abc_pairs_a):
             if j in used_a:
                 continue
-            if ba.name and ba.name == bb.name:
-                match_j = j
-                break
-        if match_j is None and i < len(abc_pairs_a) and i not in used_a:
-            match_j = i
-        if match_j is not None:
-            used_a.add(match_j)
-            ba, aa, _ = abc_pairs_a[match_j]
+            ov = len(sets_b[i] & sets_a[j])
+            if ov > best_ov:
+                best_ov = ov
+                best_j = j
+        if best_j is not None:
+            used_a.add(best_j)
+            paired_b.add(i)
+            ba, aa, _ = abc_pairs_a[best_j]
             pairs.append((i, (bb, ab), (ba, aa)))
-        else:
-            pairs.append((i, (bb, ab), None))
+
+    # Pass 3: positional fallback (legacy behaviour) for leftover baseline
+    # blocks that still have a same-index candidate available.
+    for i, (bb, ab, _e) in enumerate(abc_pairs_b):
+        if i in paired_b:
+            continue
+        if i < len(abc_pairs_a) and i not in used_a:
+            used_a.add(i)
+            paired_b.add(i)
+            ba, aa, _ = abc_pairs_a[i]
+            pairs.append((i, (bb, ab), (ba, aa)))
+
+    # Keep baseline order stable, then append unmatched candidate blocks.
+    pairs.sort(key=lambda t: t[0])
     for j, (ba, aa, _e) in enumerate(abc_pairs_a):
         if j not in used_a:
             pairs.append((len(pairs), None, (ba, aa)))
