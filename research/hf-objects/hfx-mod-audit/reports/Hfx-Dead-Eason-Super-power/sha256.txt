@@ -1,0 +1,2 @@
+87ef7f97a138e4e4592014db83522a6e37801ed980de83982466c9933fa1c465  /tmp/opencode/hfx/apks/Hfx-Dead-Eason-Super-power.apk
+0baef6ccd6821f23c314fc0aa9ba2eca4562013a4171b2a7c4276fd002aa742d  /tmp/opencode/hfx/extracted/Hfx-Dead-Eason-Super-power.swf

@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v_q3951496729.apk/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v_q3951496729.apk/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v_q3951496729.apk/diff.json
+verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 6 DoABC tag(s) added/removed at container level; 40 class(es) added: Data::G_Assets__ava_jeatles, Dat

@@ -1,0 +1,33 @@
+path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HFX_Boss_Challenge_Edition_v1.1.apk
+size          : 73338477
+sha256        : a54b329173411b2b655da7767f958d044bbd488b0089e0fe6e174dc5daaa69c6
+package       : air.com.martialstudio.herofighterxBR
+versionName   : 1.091
+versionCode   : 1091000
+sdk           : min=14 target=30
+abis          : armeabi-v7a
+native libs   : 3
+permissions   : 7
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.INTERNET
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : C = 86, ST = shichuan, L = deyang, O = google, OU = microsoft, CN = zhaohai (issuer C = 86, ST = shichuan, L = deyang, O = google, OU = microsoft, CN = zhaohai)
+signer sha256 : 03421c068c524331a5b353b7f161a4ca6c62b49db775642b52e40e8ec5c8787c
+sig files     : META-INF/CERT.RSA
+swf entries   : 13
+    61933605  assets/HeroFighterX_FullVer.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf
+        3638  assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf
+  … 3 more
+game swf      : assets/HeroFighterX_FullVer.swf

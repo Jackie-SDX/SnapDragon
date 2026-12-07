@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/Hfx-boss-balrog.apk/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/Hfx-boss-balrog.apk/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/Hfx-boss-balrog.apk/diff.json
+verdict: [partial/suspicious_changes_detected] Matching incomplete: 150 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 12 high

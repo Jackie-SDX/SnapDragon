@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HLF_01.05.21_fixed.zip/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HLF_01.05.21_fixed.zip/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HLF_01.05.21_fixed.zip/diff.json
+verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 26 method(s) with substantial bytecode changes: Console.PagePop/0 (+11/-0); Console.PagePush/1 (+10/;

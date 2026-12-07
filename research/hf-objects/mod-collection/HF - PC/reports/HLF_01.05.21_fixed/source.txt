@@ -1,0 +1,3 @@
+file: HLF_01.05.21 fixed.zip
+bytes: 103835837
+sha256: 18e6b1f2cbf8947adceb4bcc8eefed52f3390fede5988ef551280653f24bd858

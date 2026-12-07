@@ -1,0 +1,3 @@
+file: HFT V0.3.0.zip
+bytes: 239406314
+sha256: 887392f7e147a28a9a2bab1bb9b03cee60ee13395b989dcd66b40e3194c8b9b5

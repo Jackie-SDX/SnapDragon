@@ -1,0 +1,33 @@
+path          : /tmp/opencode/hfx/apks/hfxmod64.apk
+size          : 80343320
+sha256        : 6d319b570ec79a8fb829b0c9a5d6981f8136bc128e053c0b6e282b0717407fdb
+package       : air.com.martialstudio.herofighterxbdskin.rebuild64
+versionName   : 1.093.2
+versionCode   : 1091022
+sdk           : min=21 target=30
+abis          : arm64-v8a
+native libs   : 2
+permissions   : 7
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.INTERNET
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : CN = Hero Fighter X Compatibility Test (issuer CN = Hero Fighter X Compatibility Test)
+signer sha256 : 4b946eafd42d466435bbcfa8266d0dc8be8fed20ae8282eccebc39cbd3fc57a3
+sig files     : META-INF/COMPATIB.RSA
+swf entries   : 13
+    69769363  assets/HeroFighterX_FullVer.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf
+        3638  assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf
+  … 3 more
+game swf      : assets/HeroFighterX_FullVer.swf

@@ -1,0 +1,3 @@
+file: HFE v0.8.9 NL.exe
+bytes: 57523973
+sha256: 77458b30018b6cbfdb1aedfdf34708a7bf370247c23a7f31d569bb04bf78cb1a

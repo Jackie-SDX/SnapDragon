@@ -1,0 +1,3 @@
+file: 7DN v0.007b.exe
+bytes: 262026817
+sha256: af72adfe2f91c1234c3b9a27128a1e1b1aaf65296d9f0085a043c9b6f08ee11b

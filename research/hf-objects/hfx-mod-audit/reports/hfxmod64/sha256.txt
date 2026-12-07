@@ -1,0 +1,2 @@
+6d319b570ec79a8fb829b0c9a5d6981f8136bc128e053c0b6e282b0717407fdb  /tmp/opencode/hfx/apks/hfxmod64.apk
+8b5067918ff429744c20b55dfd51cb0667b0025eee4af65fc4786a3337fb5346  /tmp/opencode/hfx/extracted/hfxmod64.swf

@@ -1,0 +1,4 @@
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/000_baseline_self_diff/diff.txt
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/000_baseline_self_diff/diff.html
+wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/000_baseline_self_diff/diff.json
+verdict: [complete/identical] Inputs are byte-identical. There are no differences to analyze. This does NOT mean either file is safe — only that they are the same bytes.

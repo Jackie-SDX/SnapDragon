@@ -1,0 +1,35 @@
+path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero_Fighter_X_P_air_com_martialstudio_herofighterxhopg_V_v1_2_7.apk
+size          : 392746518
+sha256        : 29d15f42115c33eadb07a7c0a951c42903d6a2284e112cfdde246e437e877661
+package       : air.com.martialstudio.herofighterxhopg
+versionName   : 1.2.7
+versionCode   : 1270000
+sdk           : min=14 target=30
+abis          : armeabi-v7a
+native libs   : 3
+permissions   : 9
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.INTERNET
+  - android.permission.QUERY_ALL_PACKAGES
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.REQUEST_INSTALL_PACKAGES
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
+sig files     : META-INF/ANDROID.RSA
+swf entries   : 13
+   379936178  assets/HeroFighterX_FullVer.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf
+        3638  assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf
+  … 3 more
+game swf      : assets/HeroFighterX_FullVer.swf

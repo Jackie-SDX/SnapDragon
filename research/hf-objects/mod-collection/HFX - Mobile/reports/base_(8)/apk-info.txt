@@ -1,0 +1,38 @@
+path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/base (8).apk
+size          : 100079551
+sha256        : da594f1710487a34a2371a04efc33d17c2352a6df42ae659db5d8455bff5d833
+package       : air.com.martialstudio.xinyuanbanben
+versionName   : V1.0
+versionCode   : 5201314
+sdk           : min=14 target=30
+abis          : armeabi-v7a
+native libs   : 3
+permissions   : 12
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.ACCESS_WIFI_STATE
+  - android.permission.INTERNET
+  - android.permission.QUERY_ALL_PACKAGES
+  - android.permission.READ_EXTERNAL_STORAGE
+  - android.permission.READ_LOGS
+  - android.permission.READ_PHONE_STATE
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : C = CN, CN = muhuaya (issuer C = CN, CN = muhuaya)
+signer sha256 : b41ed7c2dbfcb6830548ac0147544cb64715262aa6cfa4750ae24e6612fd8f72
+sig files     : META-INF/MUHUAYA.RSA
+swf entries   : 12
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf
+        3638  assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf
+        3638  assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf
+  … 2 more
+game swf      : none (ZIP/APK contains no plausible game SWF (entries seen: assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf))

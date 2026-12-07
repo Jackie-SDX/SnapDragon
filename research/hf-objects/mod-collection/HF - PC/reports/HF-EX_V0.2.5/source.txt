@@ -1,0 +1,3 @@
+file: HF-EX V0.2.5.zip
+bytes: 31956120
+sha256: 2a45a29bd1e1a7282453daea39428dbe29ab709ae0d348c07baab2ed9dae493d

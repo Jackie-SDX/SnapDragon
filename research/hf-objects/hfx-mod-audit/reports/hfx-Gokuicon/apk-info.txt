@@ -1,0 +1,33 @@
+path          : /tmp/opencode/hfx/apks/hfx-Gokuicon.apk
+size          : 121408903
+sha256        : 45d21a78a458079153527ab9b09c577cf428fe5270a5259402f7bc9e8e2f008a
+package       : air.com.martialstudio.herofighterx1
+versionName   : 3.2
+versionCode   : 3002000
+sdk           : min=21 target=30
+abis          : arm64-v8a
+native libs   : 4
+permissions   : 7
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.INTERNET
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
+sig files     : META-INF/ANDROID.RSA
+swf entries   : 13
+   109805997  assets/secure_HF.swf
+       27566  assets/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf
+       27566  assets/extensions/com.milkmangames.extensions.GoViral/library.swf
+       20574  assets/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf
+       20574  assets/extensions/com.chartboost.plugin.air/library.swf
+       12192  assets/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf
+       12192  assets/extensions/com.milkmangames.extensions.CoreMobile/library.swf
+       11539  assets/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf
+       11539  assets/extensions/com.milkmangames.extensions.AndroidIAB/library.swf
+        3638  assets/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf
+  … 3 more
+game swf      : assets/secure_HF.swf

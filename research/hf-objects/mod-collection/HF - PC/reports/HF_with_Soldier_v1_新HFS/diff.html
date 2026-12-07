@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWF DoABC Diff Report</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 2rem; line-height: 1.5;
+  background: #0f1419; color: #e7ecf1;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #2a3440; padding-bottom: .35rem; }
+.meta { color: #9aa7b5; font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+  background: #171e26; border: 1px solid #2a3440; border-radius: 10px; padding: 1rem;
+}
+.card h3 { margin: 0 0 .5rem; font-size: .95rem; color: #9aa7b5; text-transform: uppercase; letter-spacing: .04em; }
+.card .value { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; word-break: break-all; color: #8b9bb0; }
+.badge {
+  display: inline-block; padding: .1rem .45rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.sev-critical { background: #7f1d1d; color: #fecaca; }
+.sev-high { background: #9a3412; color: #ffedd5; }
+.sev-medium { background: #854d0e; color: #fef9c3; }
+.sev-low { background: #1e3a5f; color: #bfdbfe; }
+.sev-info { background: #1f2937; color: #d1d5db; }
+.st-added { color: #4ade80; }
+.st-removed { color: #f87171; }
+.st-changed { color: #fbbf24; }
+.st-ambiguous { color: #c084fc; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid #2a3440; vertical-align: top; }
+th { color: #9aa7b5; font-weight: 600; }
+pre {
+  background: #0b0f14; border: 1px solid #2a3440; border-radius: 8px;
+  padding: .75rem; overflow-x: auto; font-size: .8rem; line-height: 1.45;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.diff-add { color: #4ade80; }
+.diff-del { color: #f87171; }
+.diff-hunk { color: #60a5fa; }
+details { margin: .75rem 0; }
+details summary { cursor: pointer; font-weight: 600; }
+footer { margin-top: 3rem; color: #6b7785; font-size: .85rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 640px) { body { padding: 1rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SWF / ActionScript Bytecode Diff</h1>
+  <p class="meta">Generated 2026-12-07 21:24:38 UTC ·
+  heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
+</header>
+
+<section class="card" style="margin-top:1rem;border-left:4px solid #f87171">
+  <h3>Analysis verdict — SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED</h3>
+  <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>suspicious_changes_detected</code></p>
+  <p>Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: 1 class(es) added: Data::Global_z_horsearcherSpt; 8 method(s) with substantial bytecode changes: Console.readComputerListMsg/1 (+30/-0); Console.readM. This is NOT a malware verdict — inspect the evidence before trusting the mod.</p>
+  <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Baseline (before)</h3>
+    <div class="value">v10 FWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf</div>
+    <div class="hash">25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Candidate (after)</h3>
+    <div class="value">v10 CWS</div>
+    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HF with Soldier v1（新HFS）.exe</div>
+    <div class="hash">e75c1b464316461c149a33afcd8585c446a6239f5873af3d412d4c53989c82b9</div>
+    <div class="meta">DoABC tags: 2</div>
+  </div>
+  <div class="card">
+    <h3>Change summary</h3>
+    <div class="value">20</div>
+    <div class="meta">
+      methods +3 / −0 / ~17<br>
+      methods ambiguous (unresolved): 0<br>
+      methods unchanged: 15962<br>
+      classes +1 / −0 / ~11<br>
+      strings +108 / −0<br>
+      tag content changes: 3
+    </div>
+  </div>
+</section>
+
+<h2>Risk findings</h2>
+<table>
+<thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
+<tbody><tr><td><span class='badge sev-high'>high</span></td><td>new_class</td><td>1 class(es) added: Data::Global_z_horsearcherSpt<div class="meta">New classes are the primary vehicle for injected logic in mods.</div><pre class="evidence">Data::Global_z_horsearcherSpt</pre></td></tr><tr><td><span class='badge sev-high'>high</span></td><td>modified_logic</td><td>8 method(s) with substantial bytecode changes: Console.readComputerListMsg/1 (+30/-0); Console.readManListMsg/1 (+119/-0); Data::Global.&lt;cinit&gt;/0 (+953/-7); Data::Global.LoadAllData/1 (+13/-1); Data::Global.LoginStatusMessage/1 (+102/-0); Game::ObjH.GenNameBitmap/0 (+0/-11); Game::ObjI.A_bla_sky/0 (+12/-7); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+120/-1)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Console.readComputerListMsg/1 (+30/-0); Console.readManListMsg/1 (+119/-0); Data::Global.&lt;cinit&gt;/0 (+953/-7); Data::Global.LoadAllData/1 (+13/-1); Data::Global.LoginStatusMessage/1 (+102/-0); Game::ObjH.GenNameBitmap/0 (+0/-11); Game::ObjI.A_bla_sky/0 (+12/-7); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+120/-1)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>tag_change</td><td>1 DefineBinaryData tag(s) added<div class="meta">Embedded binary blobs can carry payloads; inspect extracted data.</div><pre class="evidence">#484 size=116346</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>108 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>1 non-ABC tag payload(s) changed (codes: [76])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+</table>
+
+<h2>SWF tag census delta</h2>
+<table>
+<thead><tr><th>Tag</th><th>Code</th><th>Before</th><th>After</th><th>Δ</th></tr></thead>
+<tbody><tr><td>DefineBinaryData</td><td>87</td><td>164</td><td>165</td><td>+1</td></tr></tbody>
+</table>
+
+<h2>SWF tag content changes</h2>
+<table>
+<thead><tr><th>Kind</th><th>Tag</th><th>Code</th><th>Idx before</th><th>Idx after</th><th>Size before</th><th>Size after</th></tr></thead>
+<tbody><tr><td>added</td><td>DefineBinaryData</td><td>87</td><td>—</td><td>484</td><td>0</td><td>116346</td></tr><tr><td>changed</td><td>DoABC</td><td>82</td><td>485</td><td>486</td><td>2617885</td><td>2624830</td></tr><tr><td>changed</td><td>SymbolClass</td><td>76</td><td>486</td><td>487</td><td>15953</td><td>15984</td></tr></tbody>
+</table>
+
+<h2>Class / method changes</h2>
+<table>
+<thead><tr><th>Status</th><th>Class</th><th>Methods</th></tr></thead>
+<tbody><tr><td><span class='st-changed'>changed</span></td><td><code>&lt;orphan&gt;</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>&lt;orphan&gt;.#573/0</code> <span class='meta'>(+0/-0)</span></li></ul></td></tr><tr><td><span class='st-added'>added</span></td><td><code>Data::Global_z_horsearcherSpt</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-added'>[added]</span> <code>Data::Global_z_horsearcherSpt.&lt;init&gt;/0</code></li><li><span class='st-added'>[added]</span> <code>Data::Global_z_horsearcherSpt.&lt;cinit&gt;/0</code></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>&lt;orphan&gt;</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>&lt;orphan&gt;.#15404/0</code> <span class='meta'>(+0/-0)</span></li><li><span class='st-added'>[added]</span> <code>&lt;orphan&gt;.#15405/0</code></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Console</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Console.readComputerListMsg/1</code> <span class='meta'>(+30/-0)</span></li><li><span class='st-changed'>[changed]</span> <code>Console.readManListMsg/1</code> <span class='meta'>(+119/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Data::Global</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+953/-7)</span></li><li><span class='st-changed'>[changed]</span> <code>Data::Global.CreateClientList/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Data::Global.LoadAllData/1</code> <span class='meta'>(+13/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Data::Global.LoginStatusMessage/1</code> <span class='meta'>(+102/-0)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Game::ObjH</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Game::ObjH.GenNameBitmap/0</code> <span class='meta'>(+0/-11)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Game::ObjI</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Game::ObjI.A_bla_sky/0</code> <span class='meta'>(+12/-7)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::CharList</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::CharList.&lt;init&gt;::&lt;nested fn 21&gt;/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.NextPage/0</code> <span class='meta'>(+1/-1)</span></li><li><span class='st-changed'>[changed]</span> <code>Page::CharList.OnEnterFrame/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MainMenu</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::MemberLogin</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Page::TitleScreen</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 114&gt;/0</code> <span class='meta'>(+1/-1)</span></li></ul></td></tr><tr><td><span class='st-changed'>changed</span></td><td><code>Web_misc::SelectCharPanel</code></td><td><ul style='margin:.2rem 0 .2rem 1.1rem;padding:0'><li><span class='st-changed'>[changed]</span> <code>Web_misc::SelectCharPanel.&lt;cinit&gt;/0</code> <span class='meta'>(+120/-1)</span></li></ul></td></tr></tbody>
+</table>
+
+<h2>Unified bytecode diffs</h2>
+<p class="meta">Showing up to 60 changed methods, largest first. Operands are resolved against each side's constant pool.</p>
+<details><summary><code>Data::Global.&lt;cinit&gt;/0</code> <span class='meta'>(+953/-7)</span></summary><p class='meta'>before: anonymous_6934() -&gt; *<br>after: anonymous_6934() -&gt; *</p><pre><span class="diff-hunk">--- before:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">+++ after:Data::Global.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">@@ -40,6 +40,23 @@</span>
+ pushstring &#x27;raye&#x27;
+ pushstring &#x27;eason0&#x27;
+ pushstring &#x27;livermore&#x27;
+<span class="diff-add">+pushstring &#x27;z_villager01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_woman01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_bandit01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_dagger01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_sickle01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_infantry01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_archer01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_cavalry01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_horsearcher&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_iceman&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_skull&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_axeman&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_swordsman01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_sorcerer01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_wrestler&#x27;</span>
+<span class="diff-add">+pushstring &#x27;horse_monster&#x27;</span>
+<span class="diff-add">+pushstring &#x27;horse_triceratops&#x27;</span>
+ jump label_
+ decrement_i
+ convert_s
+<span class="diff-hunk">@@ -48,7 +65,7 @@</span>
+ pushfalse
+ istypelate
+ greaterthan
+<span class="diff-del">-newarray 20</span>
+<span class="diff-add">+newarray 37</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5
+<span class="diff-hunk">@@ -3108,6 +3125,9 @@</span>
+ findproperty kidsSpt
+ getlex Data::Global_kidsSpt
+ initproperty kidsSpt
+<span class="diff-add">+findproperty z_horsearcherSpt</span>
+<span class="diff-add">+getlex Data::Global_z_horsearcherSpt</span>
+<span class="diff-add">+initproperty z_horsearcherSpt</span>
+ findproperty bgiFiles
+ newarray 0
+ pushfalse
+<span class="diff-hunk">@@ -5054,6 +5074,652 @@</span>
+ pushstring &#x27;fake_hp&#x27;
+ pushbyte 0
+ newobject 17
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_villager01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;i&#x27;</span>
+<span class="diff-add">+pushbyte 8</span>
+<span class="diff-add">+pushstring &#x27;hp0&#x27;</span>
+<span class="diff-add">+pushshort 80</span>
+<span class="diff-add">+pushstring &#x27;mp0&#x27;</span>
+<span class="diff-add">+pushshort 500</span>
+<span class="diff-add">+pushstring &#x27;str0&#x27;</span>
+<span class="diff-add">+pushshort 300</span>
+<span class="diff-add">+pushstring &#x27;lv&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;state&#x27;</span>
+<span class="diff-add">+pushstring &#x27;p&#x27;</span>
+<span class="diff-add">+pushstring &#x27;hp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;lv_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;c&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;fake_hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+newobject 17</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_woman01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;i&#x27;</span>
+<span class="diff-add">+pushbyte 8</span>
+<span class="diff-add">+pushstring &#x27;hp0&#x27;</span>
+<span class="diff-add">+pushshort 60</span>
+<span class="diff-add">+pushstring &#x27;mp0&#x27;</span>
+<span class="diff-add">+pushshort 500</span>
+<span class="diff-add">+pushstring &#x27;str0&#x27;</span>
+<span class="diff-add">+pushshort 280</span>
+<span class="diff-add">+pushstring &#x27;lv&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;state&#x27;</span>
+<span class="diff-add">+pushstring &#x27;p&#x27;</span>
+<span class="diff-add">+pushstring &#x27;hp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;lv_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;c&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;fake_hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+newobject 17</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_bandit01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;i&#x27;</span>
+<span class="diff-add">+pushbyte 8</span>
+<span class="diff-add">+pushstring &#x27;hp0&#x27;</span>
+<span class="diff-add">+pushshort 120</span>
+<span class="diff-add">+pushstring &#x27;mp0&#x27;</span>
+<span class="diff-add">+pushshort 500</span>
+<span class="diff-add">+pushstring &#x27;str0&#x27;</span>
+<span class="diff-add">+pushshort 330</span>
+<span class="diff-add">+pushstring &#x27;lv&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;state&#x27;</span>
+<span class="diff-add">+pushstring &#x27;p&#x27;</span>
+<span class="diff-add">+pushstring &#x27;hp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;lv_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;c&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;fake_hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+newobject 17</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_dagger01&#x27;</span>
+<span class="diff-add">+pushstring &#x27;i&#x27;</span>
+<span class="diff-add">+pushbyte 8</span>
+<span class="diff-add">+pushstring &#x27;hp0&#x27;</span>
+<span class="diff-add">+pushshort 90</span>
+<span class="diff-add">+pushstring &#x27;mp0&#x27;</span>
+<span class="diff-add">+pushshort 500</span>
+<span class="diff-add">+pushstring &#x27;str0&#x27;</span>
+<span class="diff-add">+pushshort 330</span>
+<span class="diff-add">+pushstring &#x27;lv&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;state&#x27;</span>
+<span class="diff-add">+pushstring &#x27;p&#x27;</span>
+<span class="diff-add">+pushstring &#x27;hp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;mp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;str_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;lv_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;exp_&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;c&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+pushstring &#x27;fake_hp&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+... [diff truncated: 625 lines omitted] ...
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;horse_monster_unlock&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &quot; (together with all other premium characters), you have to upgrade to &#x27;Premium Account&#x27;.&quot;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27; (連同其他「特級角色」), 必須升級為「特級帳戶」.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;horse_triceratops_unlock&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+ pushstring &quot; (together with all other premium characters), you have to upgrade to &#x27;Premium Account&#x27;.&quot;
+ pushstring &#x27;b5&#x27;
+ pushstring &#x27; (連同其他「特級角色」), 必須升級為「特級帳戶」.&#x27;
+<span class="diff-hunk">@@ -5925,6 +6727,142 @@</span>
+ pushstring &#x27;Eason\&#x27;s younger self, He\&#x27;s yet to master the &quot;Swordless State&quot;. (Shares Experience with &quot;Swordless Eason&quot;)&#x27;
+ pushstring &#x27;b5&#x27;
+ pushstring &#x27;年輕時代的刃遜, 未曾領略「無劍勝有劍」的奧義. (與角色「無劍刃遜」共用經驗).&#x27;
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_villager01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A normal villager. Know how to fight.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;普通的村民, 會一點拳腳工夫.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_woman01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A normal villager. Can use powers to heal.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;普通的村婦, 懂得回復魔法.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_bandit01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A classics villain. Very atrocious.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;惡人的經典形象, 好吃懶做, 十惡不赦.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_dagger01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &quot;A bandit with throwing knife. They didn&#x27;t have any skills because them lack of practice.&quot;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;盜賊中投擲飛刀作戰的傢伙, 因為缺乏練習所以沒有任何技巧.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_sickle01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A bandit with using a sickle. Will use chains to assist in combat.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;盜賊中使用鐮刀作戰的傢伙, 會使用鎖鏈協助作戰.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_infantry01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Infantry.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;軍隊里常見的士兵, 戰時會勇敢衝上前線, 戰後負責大大小小的治安.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_archer01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Archer.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;軍隊里常見的士兵, 擅長遠程射擊, 會通過箭術壓制敵人.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_cavalry01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Cavalry.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鍛煉了騎術的士兵, 負責沖鋒, 下馬後也有基礎作戰能力.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_horsearcher_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Horse Archer.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;鍛煉了騎術的弓兵, 騎術有效彌補了弓兵本身的部分缺點.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_iceman_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;IceMan.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;由冰森製作出來的冰人, 結實的冰塊形成了一層保護, 會聽從主人的話來做任何事情.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_skull_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Any creature that dies from Heater. Will fight for Heater when he awaken them.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;在「人間煉獄」中顯形的骷髏, 其一切都只是赤木的力量, 而非真實存在.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_axeman_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A warrior of the Moore clan.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;摩爾族的戰士, 懂得騎術, 手上的斧頭會無情的摧毀敵人.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_swordsman01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A Swordsman.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;稍有實力的戰士, 綜合實力不錯, 最精通的武器是劍.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_sorcerer01_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A Sorcerer.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;稍有實力的戰士, 對法術有一定了解.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_wrestler_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;A Wrestler.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;稍有實力的戰士, 他強壯的肌肉是他自信的來源.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;horse_monster_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Monster.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;生於魔族境內的生物, 在善男的培育下被鳳族使用.&#x27;</span>
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;horse_triceratops_desc&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Triceratops.&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;被摩爾族培育的魔獸.&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -12060,6 +12998,14 @@</span>
+ pushstring &#x27;Cavalry&#x27;
+ pushstring &#x27;b5&#x27;
+ pushstring &#x27;騎兵&#x27;
+<span class="diff-add">+newobject 2</span>
+<span class="diff-add">+setproperty ||Data::[]</span>
+<span class="diff-add">+getlex langWords</span>
+<span class="diff-add">+pushstring &#x27;z_horsearcher&#x27;</span>
+<span class="diff-add">+pushstring &#x27;en&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Horse Archer&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;弓騎兵&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -13818,9 +14764,9 @@</span>
+ getlex langWords
+ pushstring &#x27;update_text&#x27;
+ pushstring &#x27;en&#x27;
+<span class="diff-del">-pushstring &#x27;Last Update 2012.11.17&#x27;</span>
+<span class="diff-del">-pushstring &#x27;b5&#x27;</span>
+<span class="diff-del">-pushstring &#x27;最後更新 2012.11.17&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Last Update 2024.4.2&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;最後更新 2024.4.2&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_
+<span class="diff-hunk">@@ -13834,9 +14780,9 @@</span>
+ getlex langWords
+ pushstring &#x27;nextNews_text&#x27;
+ pushstring &#x27;en&#x27;
+<span class="diff-del">-pushstring &#x27;More stages are coming!&#x27;</span>
+<span class="diff-del">-pushstring &#x27;b5&#x27;</span>
+<span class="diff-del">-pushstring &#x27;故事模式將不斷更新!&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Can use soldier(need Premium Account)&#x27;</span>
+<span class="diff-add">+pushstring &#x27;b5&#x27;</span>
+<span class="diff-add">+pushstring &#x27;可以使用小兵（需特級）&#x27;</span>
+ newobject 2
+ pushfalse
+ iffalse label_</pre></details><details><summary><code>Web_misc::SelectCharPanel.&lt;cinit&gt;/0</code> <span class='meta'>(+120/-1)</span></summary><p class='meta'>before: anonymous_10466() -&gt; *<br>after: anonymous_10466() -&gt; *</p><pre><span class="diff-hunk">--- before:Web_misc::SelectCharPanel.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">+++ after:Web_misc::SelectCharPanel.&lt;cinit&gt;/0</span>
+<span class="diff-hunk">@@ -304,7 +304,126 @@</span>
+ pushstring &#x27;id&#x27;
+ pushstring &#x27;livermore&#x27;
+ newobject 3
+<span class="diff-del">-newarray 21</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 20</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Villager&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_villager01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 21</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Woman&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_woman01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 22</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Bandit&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_bandit01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 23</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Dagger&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_dagger01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 24</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Sickle&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_sickle01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 25</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Infantry&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_infantry01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 26</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Archer&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_archer01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 27</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Cavalry&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_cavalry01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 28</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;HorseArcher&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_horsearcher&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 29</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;IceMan&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_iceman&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 30</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Skull&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_skull&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 31</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;AxeMan&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_axeman&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 32</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;SwordsMan&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_swordsman01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 33</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Sorcerer&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_sorcerer01&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 34</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Wrestler&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;z_wrestler&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 35</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Monster&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;horse_monster&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+pushstring &#x27;value&#x27;</span>
+<span class="diff-add">+pushbyte 36</span>
+<span class="diff-add">+pushstring &#x27;name&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Triceratops&#x27;</span>
+<span class="diff-add">+pushstring &#x27;id&#x27;</span>
+<span class="diff-add">+pushstring &#x27;horse_triceratops&#x27;</span>
+<span class="diff-add">+newobject 3</span>
+<span class="diff-add">+newarray 38</span>
+ pushfalse
+ iffalse label_
+ pushbyte 5</pre></details><details><summary><code>Console.readManListMsg/1</code> <span class='meta'>(+119/-0)</span></summary><p class='meta'>before: anonymous_964(XML) -&gt; void<br>after: anonymous_964(XML) -&gt; void</p><pre><span class="diff-hunk">--- before:Console.readManListMsg/1</span>
+<span class="diff-hunk">+++ after:Console.readManListMsg/1</span>
+<span class="diff-hunk">@@ -28,6 +28,125 @@</span>
+ getproperty ||flash.geom::[]
+ pushnull
+ ifeq label_
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_villager01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_woman01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_bandit01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_dagger01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_sickle01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_infantry01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_archer01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_cavalry01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_horsearcher&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_iceman&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_skull&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_axeman&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_swordsman01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_sorcerer01&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;z_wrestler&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;horse_monster&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+getproperty ||flash.geom|::char</span>
+<span class="diff-add">+pushstring &#x27;horse_triceratops&#x27;</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal l5</span>
+<span class="diff-add">+pushbyte 16</span>
+<span class="diff-add">+initproperty ||flash.geom|::lv</span>
+ getlex Data::Global
+ getproperty manlist
+ getlocal_2</pre></details><details><summary><code>Data::Global.LoginStatusMessage/1</code> <span class='meta'>(+102/-0)</span></summary><p class='meta'>before: anonymous_6935(XML) -&gt; void<br>after: anonymous_6935(XML) -&gt; void</p><pre><span class="diff-hunk">--- before:Data::Global.LoginStatusMessage/1</span>
+<span class="diff-hunk">+++ after:Data::Global.LoginStatusMessage/1</span>
+<span class="diff-hunk">@@ -920,6 +920,108 @@</span>
+ getscopeobject 1
+ getslot 9
+ setproperty ||Data|flash.events::c
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_villager01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_woman01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_bandit01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_dagger01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_sickle01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_infantry01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_archer01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_cavalry01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_horsearcher&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_iceman&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_skull&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_axeman&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_swordsman01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_sorcerer01&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;z_wrestler&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;horse_monster&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+<span class="diff-add">+getlex pow</span>
+<span class="diff-add">+pushstring &#x27;horse_triceratops&#x27;</span>
+<span class="diff-add">+getproperty ||Data::[]</span>
+<span class="diff-add">+getscopeobject 1</span>
+<span class="diff-add">+getslot 9</span>
+<span class="diff-add">+setproperty ||Data|flash.events::c</span>
+ findpropstrict InitPow
+ callpropvoid InitPow 0
+ jump label_</pre></details><details><summary><code>Console.readComputerListMsg/1</code> <span class='meta'>(+30/-0)</span></summary><p class='meta'>before: anonymous_962(XML) -&gt; void<br>after: anonymous_962(XML) -&gt; void</p><pre><span class="diff-hunk">--- before:Console.readComputerListMsg/1</span>
+<span class="diff-hunk">+++ after:Console.readComputerListMsg/1</span>
+<span class="diff-hunk">@@ -249,6 +249,30 @@</span>
+ iftrue label_
+ kill l5
+ kill l4
+<span class="diff-add">+label</span>
+<span class="diff-add">+getlex Data::Global</span>
+<span class="diff-add">+getproperty client</span>
+<span class="diff-add">+getproperty length</span>
+<span class="diff-add">+pushbyte 12</span>
+<span class="diff-add">+iflt label_</span>
+<span class="diff-add">+jump label_</span>
+<span class="diff-add">+getlex Data::Global</span>
+<span class="diff-add">+getproperty client</span>
+<span class="diff-add">+findpropstrict NetworkData::Client</span>
+<span class="diff-add">+pushstring &#x27;&#x27;</span>
+<span class="diff-add">+pushfalse</span>
+<span class="diff-add">+pushstring &#x27;&#x27;</span>
+<span class="diff-add">+pushstring &#x27;&#x27;</span>
+<span class="diff-add">+pushstring &#x27;&#x27;</span>
+<span class="diff-add">+pushstring &#x27;0&#x27;</span>
+<span class="diff-add">+pushstring &#x27;0&#x27;</span>
+<span class="diff-add">+pushstring &#x27;GamePlay&#x27;</span>
+<span class="diff-add">+pushbyte 99</span>
+<span class="diff-add">+pushstring &#x27;China&#x27;</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+constructprop NetworkData::Client 11</span>
+<span class="diff-add">+callpropvoid http://adobe.com/AS3/2006/builtin::push 1</span>
+<span class="diff-add">+jump label_</span>
+ getlex Data::Global
+ callpropvoid SetManlistNameAccordingToClient 0
+ getlex Data::Global
+<span class="diff-hunk">@@ -274,6 +298,9 @@</span>
+ getproperty cid
+ ifne label_
+ getlex Console
+<span class="diff-add">+pushstring &#x27;/me with Soldier Ver1&#x27;</span>
+<span class="diff-add">+callpropvoid sendChat 1</span>
+<span class="diff-add">+getlex Console</span>
+ getproperty main
+ getproperty chatGadget
+ getlex Data::Global
+<span class="diff-hunk">@@ -285,6 +312,9 @@</span>
+ pushstring &#x27;CCCCFF&#x27;
+ callpropvoid Write 3
+ jump label_
+<span class="diff-add">+getlex Console</span>
+<span class="diff-add">+pushstring &#x27;/me with Soldier Ver1&#x27;</span>
+<span class="diff-add">+callpropvoid sendChat 1</span>
+ getlex Console
+ getproperty main
+ getproperty chatGadget</pre></details><details><summary><code>Game::ObjI.A_bla_sky/0</code> <span class='meta'>(+12/-7)</span></summary><p class='meta'>before: anonymous_10971() -&gt; void<br>after: anonymous_10971() -&gt; void</p><pre><span class="diff-hunk">--- before:Game::ObjI.A_bla_sky/0</span>
+<span class="diff-hunk">+++ after:Game::ObjI.A_bla_sky/0</span>
+<span class="diff-hunk">@@ -29,13 +29,18 @@</span>
+ pop
+ jump label_
+ callpropvoid CreatePieces 0
+<span class="diff-del">-getlocal_0</span>
+<span class="diff-del">-pushfalse</span>
+<span class="diff-del">-iffalse label_</span>
+<span class="diff-del">-pushbyte 5</span>
+<span class="diff-del">-pop</span>
+<span class="diff-del">-pop</span>
+<span class="diff-del">-jump label_</span>
+<span class="diff-add">+getlex ag</span>
+<span class="diff-add">+getproperty action</span>
+<span class="diff-add">+pushbyte 0</span>
+<span class="diff-add">+getproperty ||::[]</span>
+<span class="diff-add">+getlex Array</span>
+<span class="diff-add">+astypelate</span>
+<span class="diff-add">+getlex Game::C</span>
+<span class="diff-add">+getproperty _bla_breakHit</span>
+<span class="diff-add">+getproperty ||::[]</span>
+<span class="diff-add">+pushnull</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlocal_0</span>
+ callpropvoid Delete 0
+ returnvoid
+ getlex dur</pre></details><details><summary><code>Data::Global.LoadAllData/1</code> <span class='meta'>(+13/-1)</span></summary><p class='meta'>before: anonymous_6964(flash.display::BitmapData) -&gt; void<br>after: anonymous_6964(flash.display::BitmapData) -&gt; void</p><pre><span class="diff-hunk">--- before:Data::Global.LoadAllData/1</span>
+<span class="diff-hunk">+++ after:Data::Global.LoadAllData/1</span>
+<span class="diff-hunk">@@ -1713,7 +1713,19 @@</span>
+ callpropvoid LoadFromCompressedBytes 2
+ getlex loadBinaryFileCount
+ getlex loadtimeOffSet
+<span class="diff-del">-pushshort 425</span>
+<span class="diff-add">+pushshort 427</span>
+<span class="diff-add">+add</span>
+<span class="diff-add">+ifne label_</span>
+<span class="diff-add">+getlex Data::Spt</span>
+<span class="diff-add">+findpropstrict z_horsearcherSpt</span>
+<span class="diff-add">+constructprop z_horsearcherSpt 0</span>
+<span class="diff-add">+getlex flash.utils::ByteArray</span>
+<span class="diff-add">+astypelate</span>
+<span class="diff-add">+pushstring &#x27;spt_data/z_horsearcher.spt&#x27;</span>
+<span class="diff-add">+callpropvoid LoadFromCompressedBytes 2</span>
+<span class="diff-add">+getlex loadBinaryFileCount</span>
+<span class="diff-add">+getlex loadtimeOffSet</span>
+<span class="diff-add">+pushshort 427</span>
+ add
+ ifne label_
+ findproperty loadBinaryFileCount</pre></details><details><summary><code>Game::ObjH.GenNameBitmap/0</code> <span class='meta'>(+0/-11)</span></summary><p class='meta'>before: anonymous_10989() -&gt; void<br>after: anonymous_10989() -&gt; void</p><pre><span class="diff-hunk">--- before:Game::ObjH.GenNameBitmap/0</span>
+<span class="diff-hunk">+++ after:Game::ObjH.GenNameBitmap/0</span>
+<span class="diff-hunk">@@ -53,17 +53,6 @@</span>
+ getlex displayName
+ pushstring &#x27;&#x27;
+ equals
+<span class="diff-del">-dup</span>
+<span class="diff-del">-iftrue label_</span>
+<span class="diff-del">-pop</span>
+<span class="diff-del">-getlex isSoldier</span>
+<span class="diff-del">-convert_b</span>
+<span class="diff-del">-dup</span>
+<span class="diff-del">-iffalse label_</span>
+<span class="diff-del">-pop</span>
+<span class="diff-del">-getlex Data::Global</span>
+<span class="diff-del">-getproperty vsMode</span>
+<span class="diff-del">-convert_b</span>
+ iffalse label_
+ getlocal_0
+ pushnull</pre></details><details><summary><code>Data::Global.CreateClientList/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_6979() -&gt; void<br>after: anonymous_6979() -&gt; void</p><pre><span class="diff-hunk">--- before:Data::Global.CreateClientList/0</span>
+<span class="diff-hunk">+++ after:Data::Global.CreateClientList/0</span>
+<span class="diff-hunk">@@ -29,6 +29,6 @@</span>
+ callpropvoid http://adobe.com/AS3/2006/builtin::push 1
+ inclocal_i l1
+ getlocal_1
+<span class="diff-del">-pushbyte 4</span>
+<span class="diff-add">+pushbyte 8</span>
+ iflt label_
+ returnvoid</pre></details><details><summary><code>Page::CharList.&lt;init&gt;::&lt;nested fn 21&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3584() -&gt; Object<br>after: anonymous_3584() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::CharList.&lt;init&gt;::&lt;nested fn 21&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.&lt;init&gt;::&lt;nested fn 21&gt;/0</span>
+<span class="diff-hunk">@@ -26,6 +26,6 @@</span>
+ not
+ checkfilter
+ pushstring &#x27;text&#x27;
+<span class="diff-del">-pushstring &#x27;Page 1/2&#x27;</span>
+<span class="diff-add">+pushstring &#x27;Page 1/3&#x27;</span>
+ newobject 6
+ returnvalue</pre></details><details><summary><code>Page::CharList.NextPage/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3635() -&gt; void<br>after: anonymous_3635() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharList.NextPage/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.NextPage/0</span>
+<span class="diff-hunk">@@ -7,7 +7,7 @@</span>
+ pushscope
+ getlocal_0
+ getproperty pageNum
+<span class="diff-del">-pushbyte 2</span>
+<span class="diff-add">+pushbyte 3</span>
+ ifnlt label_
+ getlocal_0
+ dup</pre></details><details><summary><code>Page::CharList.OnEnterFrame/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3638() -&gt; void<br>after: anonymous_3638() -&gt; void</p><pre><span class="diff-hunk">--- before:Page::CharList.OnEnterFrame/0</span>
+<span class="diff-hunk">+++ after:Page::CharList.OnEnterFrame/0</span>
+<span class="diff-hunk">@@ -31,7 +31,7 @@</span>
+ getlocal_0
+ getproperty pageNum
+ add
+<span class="diff-del">-pushstring &#x27;/2&#x27;</span>
+<span class="diff-add">+pushstring &#x27;/3&#x27;</span>
+ add
+ pushfalse
+ iffalse label_</pre></details><details><summary><code>Page::MainMenu.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_3176() -&gt; Object<br>after: anonymous_3176() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::MainMenu.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::MainMenu.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">@@ -11,7 +11,7 @@</span>
+ lessthan
+ not
+ add_i
+<span class="diff-del">-pushstring &#x27;ver 0.7&#x27;</span>
+<span class="diff-add">+pushstring &#x27;with Soldier ver 1&#x27;</span>
+ pushstring &#x27;changeColorWhenMouseOver&#x27;
+ pushtrue
+ pushstring &#x27;hoverColor&#x27;</pre></details><details><summary><code>Page::MemberLogin.&lt;init&gt;::&lt;nested fn 3&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_5377() -&gt; Object<br>after: anonymous_5377() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::MemberLogin.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::MemberLogin.&lt;init&gt;::&lt;nested fn 3&gt;/0</span>
+<span class="diff-hunk">@@ -4,7 +4,7 @@</span>
+ ifne label_
+ returnvoid
+ newobject 536870911
+<span class="diff-del">-pushstring &#x27;ver 0.7&#x27;</span>
+<span class="diff-add">+pushstring &#x27;with Soldier ver 1&#x27;</span>
+ pushstring &#x27;changeColorWhenMouseOver&#x27;
+ pushtrue
+ pushstring &#x27;hoverColor&#x27;</pre></details><details><summary><code>Page::TitleScreen.&lt;init&gt;::&lt;nested fn 114&gt;/0</code> <span class='meta'>(+1/-1)</span></summary><p class='meta'>before: anonymous_7304() -&gt; Object<br>after: anonymous_7304() -&gt; Object</p><pre><span class="diff-hunk">--- before:Page::TitleScreen.&lt;init&gt;::&lt;nested fn 114&gt;/0</span>
+<span class="diff-hunk">+++ after:Page::TitleScreen.&lt;init&gt;::&lt;nested fn 114&gt;/0</span>
+<span class="diff-hunk">@@ -4,7 +4,7 @@</span>
+ ifne label_
+ returnvoid
+ newobject 536870911
+<span class="diff-del">-pushstring &#x27;ver 0.7&#x27;</span>
+<span class="diff-add">+pushstring &#x27;with Soldier ver 1&#x27;</span>
+ pushstring &#x27;changeColorWhenMouseOver&#x27;
+ pushtrue
+ pushstring &#x27;hoverColor&#x27;</pre></details><details><summary><code>&lt;orphan&gt;.#573/0</code> <span class='meta'>(+0/-0)</span></summary><p class='meta'>before: anonymous_573() -&gt; *<br>after: anonymous_573() -&gt; *</p><pre></pre></details><details><summary><code>&lt;orphan&gt;.#15404/0</code> <span class='meta'>(+0/-0)</span></summary><p class='meta'>before: anonymous_15404() -&gt; *<br>after: anonymous_15404() -&gt; *</p><pre></pre></details>
+
+<h2>Added constant strings</h2>
+<ul><li><code>/3</code></li><li><code>/me with Soldier Ver1</code></li><li><code>A Sorcerer.</code></li><li><code>A Swordsman.</code></li><li><code>A Wrestler.</code></li><li><code>A bandit with throwing knife. They didn&#x27;t have any skills because them lack of practice.</code></li><li><code>A bandit with using a sickle. Will use chains to assist in combat.</code></li><li><code>A classics villain. Very atrocious.</code></li><li><code>A normal villager.</code></li><li><code>A normal villager. Can use powers to heal.</code></li><li><code>A normal villager. Know how to fight.</code></li><li><code>A warrior of the Moore clan.</code></li><li><code>Any creature that dies from Heater. Will fight for Heater when he awaken them.</code></li><li><code>Archer.</code></li><li><code>AxeMan</code></li><li><code>Can use soldier(need Premium Account)</code></li><li><code>Cavalry.</code></li><li><code>Dagger</code></li><li><code>Data:Global_z_HorseArcherSpt</code></li><li><code>Data:Global_z_HorseArcherSpt/Global_z_HorseArcherSpt</code></li><li><code>Data:Global_z_horseArcherSpt</code></li><li><code>Data:Global_z_horseArcherSpt/Global_z_horseArcherSpt</code></li><li><code>Data:Global_z_horsearcherSpt</code></li><li><code>Data:Global_z_horsearcherSpt/Global_z_horsearcherSpt</code></li><li><code>Global_horseArcherSpt</code></li><li><code>Global_z_HorseArcherSpt</code></li><li><code>Global_z_horseArcherSpt</code></li><li><code>Global_z_horsearcherSpt</code></li><li><code>Horse</code></li><li><code>Horse Archer</code></li><li><code>Horse Archer.</code></li><li><code>HorseArcher</code></li><li><code>IceMan</code></li><li><code>IceMan.</code></li><li><code>Infantry.</code></li><li><code>Last Update 2024.4.2</code></li><li><code>Monster.</code></li><li><code>Page 1/3</code></li><li><code>Sickle</code></li><li><code>Skull</code></li><li><code>SwordsMan</code></li><li><code>Triceratops.</code></li><li><code>horseArcherSpt</code></li><li><code>horseMonster</code></li><li><code>horseTriceratops</code></li><li><code>horse_Monster</code></li><li><code>horse_Triceratops</code></li><li><code>horse_monster_desc</code></li><li><code>horse_monster_unlock</code></li><li><code>horse_triceratops_desc</code></li><li class='meta'>… 58 more</li></ul>
+
+<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+
+
+<footer>
+  Tool: <code>swf-abc-diff</code> · DoABC tag 82 / legacy 72 · AVM2 disassembly with resolved multinames.
+  Review critical/high findings manually before trusting a modded binary.
+  <br>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.
+</footer>
+</body>
+</html>

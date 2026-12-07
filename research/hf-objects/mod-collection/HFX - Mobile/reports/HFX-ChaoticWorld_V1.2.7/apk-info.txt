@@ -1,0 +1,33 @@
+path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HFX-ChaoticWorld_V1.2.7.apk
+size          : 85508408
+sha256        : f8fc1a86d71ab238a81ca39ed3afb594bf7aabc1f61ae5df4c70029e39b0e76e
+package       : air.com.martialstudio.herofighterxhope
+versionName   : 1.2.7
+versionCode   : 1270000
+sdk           : min=14 target=30
+abis          : armeabi-v7a
+native libs   : 3
+permissions   : 7
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.INTERNET
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : C = 86, ST = GuangDong, L = GuangZhou, O = HFX, OU = HFX, CN = sign.keystore (issuer C = 86, ST = GuangDong, L = GuangZhou, O = HFX, OU = HFX, CN = sign.keystore)
+signer sha256 : 01e745a487615c03cbed96d26518ae3e7aa08fc72d4020d0639aab154e8a990e
+sig files     : META-INF/JEATLES.RSA
+swf entries   : 13
+    73913740  assets/HeroFighterX_FullVer.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf
+        3638  assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf
+  … 3 more
+game swf      : assets/HeroFighterX_FullVer.swf

@@ -1,0 +1,3 @@
+file: Vinax skins pack C.zip
+bytes: 5284286
+sha256: a3e060aa74da912d5c6926cf1c820d7d4fb6ba839ee9487cab72e46d19e5f847

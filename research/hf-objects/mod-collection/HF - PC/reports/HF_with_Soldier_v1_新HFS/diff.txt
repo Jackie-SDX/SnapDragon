@@ -1,0 +1,1192 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 21:24:38
+
+BASELINE (before)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HF with Soldier v1（新HFS）.exe
+  sha256   : e75c1b464316461c149a33afcd8585c446a6239f5873af3d412d4c53989c82b9
+  signature: CWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 1 / 0 / 11
+  Methods  + / − / ~ / ? / =: 3 / 0 / 17 / 0 / 15962
+  Strings  + / −        : 108 / 0
+  Tag content changes   : 3
+  Risk findings         : 5
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: 1 class(es) added: Data::Global_z_horsearcherSpt; 8 method(s) with substantial bytecode changes: Console.readComputerListMsg/1 (+30/-0); Console.readM. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  DefineBinaryData         (# 87)     164 →    165   Δ +1
+
+SWF TAG CONTENT CHANGES (3 tag(s))
+  [added   ] DefineBinaryData         (# 87) b#— → a#484  size 0 → 116346
+  [changed ] DoABC                    (# 82) b#485 → a#486  size 2617885 → 2624830
+             sha 87305cd1b0c4f7a6… → c05c475e3ca1e9b3…
+  [changed ] SymbolClass              (# 76) b#486 → a#487  size 15953 → 15984
+             sha 69e0d7ba0b5f3bcf… → 7cf470045f84e2bc…
+
+RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           new_class          1 class(es) added: Data::Global_z_horsearcherSpt
+      detail: New classes are the primary vehicle for injected logic in mods.
+      evidence: Data::Global_z_horsearcherSpt
+  [HIGH]           modified_logic     8 method(s) with substantial bytecode changes: Console.readComputerListMsg/1 (+30/-0); Console.readManListMsg/1 (+119/-0); Data::Global.<cinit>/0 (+953/-7); Data::Global.LoadAllData/1 (+13/-1); Data::Global.LoginStatusMessage/1 (+102/-0); Game::ObjH.GenNameBitmap/0 (+0/-11); Game::ObjI.A_bla_sky/0 (+12/-7); Web_misc::SelectCharPanel.<cinit>/0 (+120/-1)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Console.readComputerListMsg/1 (+30/-0); Console.readManListMsg/1 (+119/-0); Data::Global.<cinit>/0 (+953/-7); Data::Global.LoadAllData/1 (+13/-1); Data::Global.LoginStatusMessage/1 (+102/-0); Game::ObjH.GenNameBitmap/0 (+0/-11); Game::ObjI.A_bla_sky/0 (+12/-7); Web_misc::SelectCharPanel.<cinit>/0 (+120/-1)
+  [MEDIUM]         tag_change         1 DefineBinaryData tag(s) added
+      detail: Embedded binary blobs can carry payloads; inspect extracted data.
+      evidence: #484 size=116346
+  [MEDIUM]         string_flood       108 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [LOW]            tag_change         1 non-ABC tag payload(s) changed (codes: [76])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'
+    abc sha before: c00f0b448ee0fd097bc115528e99d54ed2d902b9fdf4482eae9b2d3a7a8051a7
+    abc sha after : a2a608e2a7bb368fc06333c350849a68e5f44c761c2e9459d1636a5d4e5f416c
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [ADDED   ] Data::Global_z_horsearcherSpt
+      [added    ] Data::Global_z_horsearcherSpt.<init>/0
+                 sig: Data:Global_z_horsearcherSpt/Global_z_horsearcherSpt() -> *
+      [added    ] Data::Global_z_horsearcherSpt.<cinit>/0
+                 sig: anonymous_15407() -> *
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+      [added    ] <orphan>.#15405/0
+                 sig: anonymous_15405() -> *
+    [CHANGED ] Console
+      [changed  ] Console.readComputerListMsg/1  (+30/-0 lines)
+      [changed  ] Console.readManListMsg/1  (+119/-0 lines)
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+953/-7 lines)
+      [changed  ] Data::Global.CreateClientList/0  (+1/-1 lines)
+      [changed  ] Data::Global.LoadAllData/1  (+13/-1 lines)
+      [changed  ] Data::Global.LoginStatusMessage/1  (+102/-0 lines)
+    [CHANGED ] Game::ObjH
+      [changed  ] Game::ObjH.GenNameBitmap/0  (+0/-11 lines)
+    [CHANGED ] Game::ObjI
+      [changed  ] Game::ObjI.A_bla_sky/0  (+12/-7 lines)
+    [CHANGED ] Page::CharList
+      [changed  ] Page::CharList.<init>::<nested fn 21>/0  (+1/-1 lines)
+      [changed  ] Page::CharList.NextPage/0  (+1/-1 lines)
+      [changed  ] Page::CharList.OnEnterFrame/0  (+1/-1 lines)
+    [CHANGED ] Page::MainMenu
+      [changed  ] Page::MainMenu.<init>::<nested fn 3>/0  (+1/-1 lines)
+    [CHANGED ] Page::MemberLogin
+      [changed  ] Page::MemberLogin.<init>::<nested fn 3>/0  (+1/-1 lines)
+    [CHANGED ] Page::TitleScreen
+      [changed  ] Page::TitleScreen.<init>::<nested fn 114>/0  (+1/-1 lines)
+    [CHANGED ] Web_misc::SelectCharPanel
+      [changed  ] Web_misc::SelectCharPanel.<cinit>/0  (+120/-1 lines)
+
+UNIFIED BYTECODE DIFFS (17 changed method(s); showing up to 80 methods)
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_6934() -> *
+  after  sig: anonymous_6934() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -40,6 +40,23 @@
+   pushstring 'raye'
+   pushstring 'eason0'
+   pushstring 'livermore'
+  +pushstring 'z_villager01'
+  +pushstring 'z_woman01'
+  +pushstring 'z_bandit01'
+  +pushstring 'z_dagger01'
+  +pushstring 'z_sickle01'
+  +pushstring 'z_infantry01'
+  +pushstring 'z_archer01'
+  +pushstring 'z_cavalry01'
+  +pushstring 'z_horsearcher'
+  +pushstring 'z_iceman'
+  +pushstring 'z_skull'
+  +pushstring 'z_axeman'
+  +pushstring 'z_swordsman01'
+  +pushstring 'z_sorcerer01'
+  +pushstring 'z_wrestler'
+  +pushstring 'horse_monster'
+  +pushstring 'horse_triceratops'
+   jump label_
+   decrement_i
+   convert_s
+  @@ -48,7 +65,7 @@
+   pushfalse
+   istypelate
+   greaterthan
+  -newarray 20
+  +newarray 37
+   pushfalse
+   iffalse label_
+   pushbyte 5
+  @@ -3108,6 +3125,9 @@
+   findproperty kidsSpt
+   getlex Data::Global_kidsSpt
+   initproperty kidsSpt
+  +findproperty z_horsearcherSpt
+  +getlex Data::Global_z_horsearcherSpt
+  +initproperty z_horsearcherSpt
+   findproperty bgiFiles
+   newarray 0
+   pushfalse
+  @@ -5054,6 +5074,652 @@
+   pushstring 'fake_hp'
+   pushbyte 0
+   newobject 17
+  +setproperty ||Data::[]
+  +getlex pow
+  +pushstring 'z_villager01'
+  +pushstring 'i'
+  +pushbyte 8
+  +pushstring 'hp0'
+  +pushshort 80
+  +pushstring 'mp0'
+  +pushshort 500
+  +pushstring 'str0'
+  +pushshort 300
+  +pushstring 'lv'
+  +pushbyte 0
+  +pushstring 'hp'
+  +pushbyte 0
+  +pushstring 'mp'
+  +pushbyte 0
+  +pushstring 'str'
+  +pushbyte 0
+  +pushstring 'exp'
+  +pushbyte 0
+  +pushstring 'state'
+  +pushstring 'p'
+  +pushstring 'hp_'
+  +pushbyte 0
+  +pushstring 'mp_'
+  +pushbyte 0
+  +pushstring 'str_'
+  +pushbyte 0
+  +pushstring 'lv_'
+  +pushbyte 0
+  +pushstring 'exp_'
+  +pushbyte 0
+  +pushstring 'c'
+  +pushbyte 0
+  +pushstring 'fake_hp'
+  +pushbyte 0
+  +newobject 17
+  +setproperty ||Data::[]
+  +getlex pow
+  +pushstring 'z_woman01'
+  +pushstring 'i'
+  +pushbyte 8
+  +pushstring 'hp0'
+  +pushshort 60
+  +pushstring 'mp0'
+  +pushshort 500
+  +pushstring 'str0'
+  +pushshort 280
+  +pushstring 'lv'
+  +pushbyte 0
+  +pushstring 'hp'
+  +pushbyte 0
+  +pushstring 'mp'
+  +pushbyte 0
+  +pushstring 'str'
+  +pushbyte 0
+  +pushstring 'exp'
+  +pushbyte 0
+  +pushstring 'state'
+  +pushstring 'p'
+  +pushstring 'hp_'
+  +pushbyte 0
+  +pushstring 'mp_'
+  +pushbyte 0
+  +pushstring 'str_'
+  +pushbyte 0
+  +pushstring 'lv_'
+  +pushbyte 0
+  +pushstring 'exp_'
+  +pushbyte 0
+  +pushstring 'c'
+  +pushbyte 0
+  +pushstring 'fake_hp'
+  +pushbyte 0
+  +newobject 17
+  +setproperty ||Data::[]
+  +getlex pow
+  +pushstring 'z_bandit01'
+  +pushstring 'i'
+  +pushbyte 8
+  +pushstring 'hp0'
+  +pushshort 120
+  +pushstring 'mp0'
+  +pushshort 500
+  +pushstring 'str0'
+  +pushshort 330
+  +pushstring 'lv'
+  +pushbyte 0
+  +pushstring 'hp'
+  +pushbyte 0
+  +pushstring 'mp'
+  +pushbyte 0
+  +pushstring 'str'
+  +pushbyte 0
+  +pushstring 'exp'
+  +pushbyte 0
+  +pushstring 'state'
+  +pushstring 'p'
+  +pushstring 'hp_'
+  +pushbyte 0
+  +pushstring 'mp_'
+  +pushbyte 0
+  +pushstring 'str_'
+  +pushbyte 0
+  +pushstring 'lv_'
+  +pushbyte 0
+  +pushstring 'exp_'
+  +pushbyte 0
+  +pushstring 'c'
+  +pushbyte 0
+  +pushstring 'fake_hp'
+  +pushbyte 0
+  +newobject 17
+  +setproperty ||Data::[]
+  +getlex pow
+  +pushstring 'z_dagger01'
+  +pushstring 'i'
+  +pushbyte 8
+  +pushstring 'hp0'
+  +pushshort 90
+  +pushstring 'mp0'
+  +pushshort 500
+  +pushstring 'str0'
+  +pushshort 330
+  +pushstring 'lv'
+  +pushbyte 0
+  +pushstring 'hp'
+  +pushbyte 0
+  +pushstring 'mp'
+  +pushbyte 0
+  +pushstring 'str'
+  +pushbyte 0
+  +pushstring 'exp'
+  +pushbyte 0
+  +pushstring 'state'
+  +pushstring 'p'
+  +pushstring 'hp_'
+  +pushbyte 0
+  +pushstring 'mp_'
+  +pushbyte 0
+  +pushstring 'str_'
+  +pushbyte 0
+  +pushstring 'lv_'
+  +pushbyte 0
+  +pushstring 'exp_'
+  +pushbyte 0
+  +pushstring 'c'
+  +pushbyte 0
+  +pushstring 'fake_hp'
+  +pushbyte 0
+  ... [diff truncated: 625 lines omitted] ...
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'horse_monster_unlock'
+  +pushstring 'en'
+  +pushstring " (together with all other premium characters), you have to upgrade to 'Premium Account'."
+  +pushstring 'b5'
+  +pushstring ' (連同其他「特級角色」), 必須升級為「特級帳戶」.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'horse_triceratops_unlock'
+  +pushstring 'en'
+   pushstring " (together with all other premium characters), you have to upgrade to 'Premium Account'."
+   pushstring 'b5'
+   pushstring ' (連同其他「特級角色」), 必須升級為「特級帳戶」.'
+  @@ -5925,6 +6727,142 @@
+   pushstring 'Eason\'s younger self, He\'s yet to master the "Swordless State". (Shares Experience with "Swordless Eason")'
+   pushstring 'b5'
+   pushstring '年輕時代的刃遜, 未曾領略「無劍勝有劍」的奧義. (與角色「無劍刃遜」共用經驗).'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_villager01_desc'
+  +pushstring 'en'
+  +pushstring 'A normal villager. Know how to fight.'
+  +pushstring 'b5'
+  +pushstring '普通的村民, 會一點拳腳工夫.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_woman01_desc'
+  +pushstring 'en'
+  +pushstring 'A normal villager. Can use powers to heal.'
+  +pushstring 'b5'
+  +pushstring '普通的村婦, 懂得回復魔法.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_bandit01_desc'
+  +pushstring 'en'
+  +pushstring 'A classics villain. Very atrocious.'
+  +pushstring 'b5'
+  +pushstring '惡人的經典形象, 好吃懶做, 十惡不赦.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_dagger01_desc'
+  +pushstring 'en'
+  +pushstring "A bandit with throwing knife. They didn't have any skills because them lack of practice."
+  +pushstring 'b5'
+  +pushstring '盜賊中投擲飛刀作戰的傢伙, 因為缺乏練習所以沒有任何技巧.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_sickle01_desc'
+  +pushstring 'en'
+  +pushstring 'A bandit with using a sickle. Will use chains to assist in combat.'
+  +pushstring 'b5'
+  +pushstring '盜賊中使用鐮刀作戰的傢伙, 會使用鎖鏈協助作戰.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_infantry01_desc'
+  +pushstring 'en'
+  +pushstring 'Infantry.'
+  +pushstring 'b5'
+  +pushstring '軍隊里常見的士兵, 戰時會勇敢衝上前線, 戰後負責大大小小的治安.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_archer01_desc'
+  +pushstring 'en'
+  +pushstring 'Archer.'
+  +pushstring 'b5'
+  +pushstring '軍隊里常見的士兵, 擅長遠程射擊, 會通過箭術壓制敵人.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_cavalry01_desc'
+  +pushstring 'en'
+  +pushstring 'Cavalry.'
+  +pushstring 'b5'
+  +pushstring '鍛煉了騎術的士兵, 負責沖鋒, 下馬後也有基礎作戰能力.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_horsearcher_desc'
+  +pushstring 'en'
+  +pushstring 'Horse Archer.'
+  +pushstring 'b5'
+  +pushstring '鍛煉了騎術的弓兵, 騎術有效彌補了弓兵本身的部分缺點.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_iceman_desc'
+  +pushstring 'en'
+  +pushstring 'IceMan.'
+  +pushstring 'b5'
+  +pushstring '由冰森製作出來的冰人, 結實的冰塊形成了一層保護, 會聽從主人的話來做任何事情.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_skull_desc'
+  +pushstring 'en'
+  +pushstring 'Any creature that dies from Heater. Will fight for Heater when he awaken them.'
+  +pushstring 'b5'
+  +pushstring '在「人間煉獄」中顯形的骷髏, 其一切都只是赤木的力量, 而非真實存在.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_axeman_desc'
+  +pushstring 'en'
+  +pushstring 'A warrior of the Moore clan.'
+  +pushstring 'b5'
+  +pushstring '摩爾族的戰士, 懂得騎術, 手上的斧頭會無情的摧毀敵人.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_swordsman01_desc'
+  +pushstring 'en'
+  +pushstring 'A Swordsman.'
+  +pushstring 'b5'
+  +pushstring '稍有實力的戰士, 綜合實力不錯, 最精通的武器是劍.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_sorcerer01_desc'
+  +pushstring 'en'
+  +pushstring 'A Sorcerer.'
+  +pushstring 'b5'
+  +pushstring '稍有實力的戰士, 對法術有一定了解.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_wrestler_desc'
+  +pushstring 'en'
+  +pushstring 'A Wrestler.'
+  +pushstring 'b5'
+  +pushstring '稍有實力的戰士, 他強壯的肌肉是他自信的來源.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'horse_monster_desc'
+  +pushstring 'en'
+  +pushstring 'Monster.'
+  +pushstring 'b5'
+  +pushstring '生於魔族境內的生物, 在善男的培育下被鳳族使用.'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'horse_triceratops_desc'
+  +pushstring 'en'
+  +pushstring 'Triceratops.'
+  +pushstring 'b5'
+  +pushstring '被摩爾族培育的魔獸.'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -12060,6 +12998,14 @@
+   pushstring 'Cavalry'
+   pushstring 'b5'
+   pushstring '騎兵'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'z_horsearcher'
+  +pushstring 'en'
+  +pushstring 'Horse Archer'
+  +pushstring 'b5'
+  +pushstring '弓騎兵'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -13818,9 +14764,9 @@
+   getlex langWords
+   pushstring 'update_text'
+   pushstring 'en'
+  -pushstring 'Last Update 2012.11.17'
+  -pushstring 'b5'
+  -pushstring '最後更新 2012.11.17'
+  +pushstring 'Last Update 2024.4.2'
+  +pushstring 'b5'
+  +pushstring '最後更新 2024.4.2'
+   newobject 2
+   pushfalse
+   iffalse label_
+  @@ -13834,9 +14780,9 @@
+   getlex langWords
+   pushstring 'nextNews_text'
+   pushstring 'en'
+  -pushstring 'More stages are coming!'
+  -pushstring 'b5'
+  -pushstring '故事模式將不斷更新!'
+  +pushstring 'Can use soldier(need Premium Account)'
+  +pushstring 'b5'
+  +pushstring '可以使用小兵（需特級）'
+   newobject 2
+   pushfalse
+   iffalse label_
+
+  --- Web_misc::SelectCharPanel.<cinit>/0 ---
+  before sig: anonymous_10466() -> *
+  after  sig: anonymous_10466() -> *
+  --- before:Web_misc::SelectCharPanel.<cinit>/0
+  +++ after:Web_misc::SelectCharPanel.<cinit>/0
+  @@ -304,7 +304,126 @@
+   pushstring 'id'
+   pushstring 'livermore'
+   newobject 3
+  -newarray 21
+  +pushstring 'value'
+  +pushbyte 20
+  +pushstring 'name'
+  +pushstring 'Villager'
+  +pushstring 'id'
+  +pushstring 'z_villager01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 21
+  +pushstring 'name'
+  +pushstring 'Woman'
+  +pushstring 'id'
+  +pushstring 'z_woman01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 22
+  +pushstring 'name'
+  +pushstring 'Bandit'
+  +pushstring 'id'
+  +pushstring 'z_bandit01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 23
+  +pushstring 'name'
+  +pushstring 'Dagger'
+  +pushstring 'id'
+  +pushstring 'z_dagger01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 24
+  +pushstring 'name'
+  +pushstring 'Sickle'
+  +pushstring 'id'
+  +pushstring 'z_sickle01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 25
+  +pushstring 'name'
+  +pushstring 'Infantry'
+  +pushstring 'id'
+  +pushstring 'z_infantry01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 26
+  +pushstring 'name'
+  +pushstring 'Archer'
+  +pushstring 'id'
+  +pushstring 'z_archer01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 27
+  +pushstring 'name'
+  +pushstring 'Cavalry'
+  +pushstring 'id'
+  +pushstring 'z_cavalry01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 28
+  +pushstring 'name'
+  +pushstring 'HorseArcher'
+  +pushstring 'id'
+  +pushstring 'z_horsearcher'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 29
+  +pushstring 'name'
+  +pushstring 'IceMan'
+  +pushstring 'id'
+  +pushstring 'z_iceman'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 30
+  +pushstring 'name'
+  +pushstring 'Skull'
+  +pushstring 'id'
+  +pushstring 'z_skull'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 31
+  +pushstring 'name'
+  +pushstring 'AxeMan'
+  +pushstring 'id'
+  +pushstring 'z_axeman'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 32
+  +pushstring 'name'
+  +pushstring 'SwordsMan'
+  +pushstring 'id'
+  +pushstring 'z_swordsman01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 33
+  +pushstring 'name'
+  +pushstring 'Sorcerer'
+  +pushstring 'id'
+  +pushstring 'z_sorcerer01'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 34
+  +pushstring 'name'
+  +pushstring 'Wrestler'
+  +pushstring 'id'
+  +pushstring 'z_wrestler'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 35
+  +pushstring 'name'
+  +pushstring 'Monster'
+  +pushstring 'id'
+  +pushstring 'horse_monster'
+  +newobject 3
+  +pushstring 'value'
+  +pushbyte 36
+  +pushstring 'name'
+  +pushstring 'Triceratops'
+  +pushstring 'id'
+  +pushstring 'horse_triceratops'
+  +newobject 3
+  +newarray 38
+   pushfalse
+   iffalse label_
+   pushbyte 5
+
+  --- Console.readManListMsg/1 ---
+  before sig: anonymous_964(XML) -> void
+  after  sig: anonymous_964(XML) -> void
+  --- before:Console.readManListMsg/1
+  +++ after:Console.readManListMsg/1
+  @@ -28,6 +28,125 @@
+   getproperty ||flash.geom::[]
+   pushnull
+   ifeq label_
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_villager01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_woman01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_bandit01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_dagger01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_sickle01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_infantry01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_archer01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_cavalry01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_horsearcher'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_iceman'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_skull'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_axeman'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_swordsman01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_sorcerer01'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'z_wrestler'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'horse_monster'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+  +getlocal l5
+  +getproperty ||flash.geom|::char
+  +pushstring 'horse_triceratops'
+  +ifne label_
+  +getlocal l5
+  +pushbyte 16
+  +initproperty ||flash.geom|::lv
+   getlex Data::Global
+   getproperty manlist
+   getlocal_2
+
+  --- Data::Global.LoginStatusMessage/1 ---
+  before sig: anonymous_6935(XML) -> void
+  after  sig: anonymous_6935(XML) -> void
+  --- before:Data::Global.LoginStatusMessage/1
+  +++ after:Data::Global.LoginStatusMessage/1
+  @@ -920,6 +920,108 @@
+   getscopeobject 1
+   getslot 9
+   setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_villager01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_woman01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_bandit01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_dagger01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_sickle01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_infantry01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_archer01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_cavalry01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_horsearcher'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_iceman'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_skull'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_axeman'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_swordsman01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_sorcerer01'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'z_wrestler'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'horse_monster'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+  +getlex pow
+  +pushstring 'horse_triceratops'
+  +getproperty ||Data::[]
+  +getscopeobject 1
+  +getslot 9
+  +setproperty ||Data|flash.events::c
+   findpropstrict InitPow
+   callpropvoid InitPow 0
+   jump label_
+
+  --- Console.readComputerListMsg/1 ---
+  before sig: anonymous_962(XML) -> void
+  after  sig: anonymous_962(XML) -> void
+  --- before:Console.readComputerListMsg/1
+  +++ after:Console.readComputerListMsg/1
+  @@ -249,6 +249,30 @@
+   iftrue label_
+   kill l5
+   kill l4
+  +label
+  +getlex Data::Global
+  +getproperty client
+  +getproperty length
+  +pushbyte 12
+  +iflt label_
+  +jump label_
+  +getlex Data::Global
+  +getproperty client
+  +findpropstrict NetworkData::Client
+  +pushstring ''
+  +pushfalse
+  +pushstring ''
+  +pushstring ''
+  +pushstring ''
+  +pushstring '0'
+  +pushstring '0'
+  +pushstring 'GamePlay'
+  +pushbyte 99
+  +pushstring 'China'
+  +pushbyte 0
+  +constructprop NetworkData::Client 11
+  +callpropvoid http://adobe.com/AS3/2006/builtin::push 1
+  +jump label_
+   getlex Data::Global
+   callpropvoid SetManlistNameAccordingToClient 0
+   getlex Data::Global
+  @@ -274,6 +298,9 @@
+   getproperty cid
+   ifne label_
+   getlex Console
+  +pushstring '/me with Soldier Ver1'
+  +callpropvoid sendChat 1
+  +getlex Console
+   getproperty main
+   getproperty chatGadget
+   getlex Data::Global
+  @@ -285,6 +312,9 @@
+   pushstring 'CCCCFF'
+   callpropvoid Write 3
+   jump label_
+  +getlex Console
+  +pushstring '/me with Soldier Ver1'
+  +callpropvoid sendChat 1
+   getlex Console
+   getproperty main
+   getproperty chatGadget
+
+  --- Game::ObjI.A_bla_sky/0 ---
+  before sig: anonymous_10971() -> void
+  after  sig: anonymous_10971() -> void
+  --- before:Game::ObjI.A_bla_sky/0
+  +++ after:Game::ObjI.A_bla_sky/0
+  @@ -29,13 +29,18 @@
+   pop
+   jump label_
+   callpropvoid CreatePieces 0
+  -getlocal_0
+  -pushfalse
+  -iffalse label_
+  -pushbyte 5
+  -pop
+  -pop
+  -jump label_
+  +getlex ag
+  +getproperty action
+  +pushbyte 0
+  +getproperty ||::[]
+  +getlex Array
+  +astypelate
+  +getlex Game::C
+  +getproperty _bla_breakHit
+  +getproperty ||::[]
+  +pushnull
+  +ifne label_
+  +getlocal_0
+   callpropvoid Delete 0
+   returnvoid
+   getlex dur
+
+  --- Data::Global.LoadAllData/1 ---
+  before sig: anonymous_6964(flash.display::BitmapData) -> void
+  after  sig: anonymous_6964(flash.display::BitmapData) -> void
+  --- before:Data::Global.LoadAllData/1
+  +++ after:Data::Global.LoadAllData/1
+  @@ -1713,7 +1713,19 @@
+   callpropvoid LoadFromCompressedBytes 2
+   getlex loadBinaryFileCount
+   getlex loadtimeOffSet
+  -pushshort 425
+  +pushshort 427
+  +add
+  +ifne label_
+  +getlex Data::Spt
+  +findpropstrict z_horsearcherSpt
+  +constructprop z_horsearcherSpt 0
+  +getlex flash.utils::ByteArray
+  +astypelate
+  +pushstring 'spt_data/z_horsearcher.spt'
+  +callpropvoid LoadFromCompressedBytes 2
+  +getlex loadBinaryFileCount
+  +getlex loadtimeOffSet
+  +pushshort 427
+   add
+   ifne label_
+   findproperty loadBinaryFileCount
+
+  --- Game::ObjH.GenNameBitmap/0 ---
+  before sig: anonymous_10989() -> void
+  after  sig: anonymous_10989() -> void
+  --- before:Game::ObjH.GenNameBitmap/0
+  +++ after:Game::ObjH.GenNameBitmap/0
+  @@ -53,17 +53,6 @@
+   getlex displayName
+   pushstring ''
+   equals
+  -dup
+  -iftrue label_
+  -pop
+  -getlex isSoldier
+  -convert_b
+  -dup
+  -iffalse label_
+  -pop
+  -getlex Data::Global
+  -getproperty vsMode
+  -convert_b
+   iffalse label_
+   getlocal_0
+   pushnull
+
+  --- Data::Global.CreateClientList/0 ---
+  before sig: anonymous_6979() -> void
+  after  sig: anonymous_6979() -> void
+  --- before:Data::Global.CreateClientList/0
+  +++ after:Data::Global.CreateClientList/0
+  @@ -29,6 +29,6 @@
+   callpropvoid http://adobe.com/AS3/2006/builtin::push 1
+   inclocal_i l1
+   getlocal_1
+  -pushbyte 4
+  +pushbyte 8
+   iflt label_
+   returnvoid
+
+  --- Page::CharList.<init>::<nested fn 21>/0 ---
+  before sig: anonymous_3584() -> Object
+  after  sig: anonymous_3584() -> Object
+  --- before:Page::CharList.<init>::<nested fn 21>/0
+  +++ after:Page::CharList.<init>::<nested fn 21>/0
+  @@ -26,6 +26,6 @@
+   not
+   checkfilter
+   pushstring 'text'
+  -pushstring 'Page 1/2'
+  +pushstring 'Page 1/3'
+   newobject 6
+   returnvalue
+
+  --- Page::CharList.NextPage/0 ---
+  before sig: anonymous_3635() -> void
+  after  sig: anonymous_3635() -> void
+  --- before:Page::CharList.NextPage/0
+  +++ after:Page::CharList.NextPage/0
+  @@ -7,7 +7,7 @@
+   pushscope
+   getlocal_0
+   getproperty pageNum
+  -pushbyte 2
+  +pushbyte 3
+   ifnlt label_
+   getlocal_0
+   dup
+
+  --- Page::CharList.OnEnterFrame/0 ---
+  before sig: anonymous_3638() -> void
+  after  sig: anonymous_3638() -> void
+  --- before:Page::CharList.OnEnterFrame/0
+  +++ after:Page::CharList.OnEnterFrame/0
+  @@ -31,7 +31,7 @@
+   getlocal_0
+   getproperty pageNum
+   add
+  -pushstring '/2'
+  +pushstring '/3'
+   add
+   pushfalse
+   iffalse label_
+
+  --- Page::MainMenu.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_3176() -> Object
+  after  sig: anonymous_3176() -> Object
+  --- before:Page::MainMenu.<init>::<nested fn 3>/0
+  +++ after:Page::MainMenu.<init>::<nested fn 3>/0
+  @@ -11,7 +11,7 @@
+   lessthan
+   not
+   add_i
+  -pushstring 'ver 0.7'
+  +pushstring 'with Soldier ver 1'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::MemberLogin.<init>::<nested fn 3>/0 ---
+  before sig: anonymous_5377() -> Object
+  after  sig: anonymous_5377() -> Object
+  --- before:Page::MemberLogin.<init>::<nested fn 3>/0
+  +++ after:Page::MemberLogin.<init>::<nested fn 3>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring 'with Soldier ver 1'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- Page::TitleScreen.<init>::<nested fn 114>/0 ---
+  before sig: anonymous_7304() -> Object
+  after  sig: anonymous_7304() -> Object
+  --- before:Page::TitleScreen.<init>::<nested fn 114>/0
+  +++ after:Page::TitleScreen.<init>::<nested fn 114>/0
+  @@ -4,7 +4,7 @@
+   ifne label_
+   returnvoid
+   newobject 536870911
+  -pushstring 'ver 0.7'
+  +pushstring 'with Soldier ver 1'
+   pushstring 'changeColorWhenMouseOver'
+   pushtrue
+   pushstring 'hoverColor'
+
+  --- <orphan>.#573/0 ---
+  before sig: anonymous_573() -> *
+  after  sig: anonymous_573() -> *
+
+  --- <orphan>.#15404/0 ---
+  before sig: anonymous_15404() -> *
+  after  sig: anonymous_15404() -> *
+
+ADDED CONSTANT STRINGS (showing 40 of 108)
+  + '/3'
+  + '/me with Soldier Ver1'
+  + 'A Sorcerer.'
+  + 'A Swordsman.'
+  + 'A Wrestler.'
+  + "A bandit with throwing knife. They didn't have any skills because them lack of practice."
+  + 'A bandit with using a sickle. Will use chains to assist in combat.'
+  + 'A classics villain. Very atrocious.'
+  + 'A normal villager.'
+  + 'A normal villager. Can use powers to heal.'
+  + 'A normal villager. Know how to fight.'
+  + 'A warrior of the Moore clan.'
+  + 'Any creature that dies from Heater. Will fight for Heater when he awaken them.'
+  + 'Archer.'
+  + 'AxeMan'
+  + 'Can use soldier(need Premium Account)'
+  + 'Cavalry.'
+  + 'Dagger'
+  + 'Data:Global_z_HorseArcherSpt'
+  + 'Data:Global_z_HorseArcherSpt/Global_z_HorseArcherSpt'
+  + 'Data:Global_z_horseArcherSpt'
+  + 'Data:Global_z_horseArcherSpt/Global_z_horseArcherSpt'
+  + 'Data:Global_z_horsearcherSpt'
+  + 'Data:Global_z_horsearcherSpt/Global_z_horsearcherSpt'
+  + 'Global_horseArcherSpt'
+  + 'Global_z_HorseArcherSpt'
+  + 'Global_z_horseArcherSpt'
+  + 'Global_z_horsearcherSpt'
+  + 'Horse'
+  + 'Horse Archer'
+  + 'Horse Archer.'
+  + 'HorseArcher'
+  + 'IceMan'
+  + 'IceMan.'
+  + 'Infantry.'
+  + 'Last Update 2024.4.2'
+  + 'Monster.'
+  + 'Page 1/3'
+  + 'Sickle'
+  + 'Skull'
+  ... 68 more
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

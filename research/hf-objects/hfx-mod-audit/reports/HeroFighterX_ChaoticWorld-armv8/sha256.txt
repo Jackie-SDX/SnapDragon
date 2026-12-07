@@ -1,0 +1,2 @@
+a4fa6bd92ae3fad841bc361ef03f50cf0b490aba49a27c2958b43565e7f4d69d  /tmp/opencode/hfx/apks/HeroFighterX_ChaoticWorld-armv8.apk
+c512e5195e6c964e8bdd47a8d1fa065cb25a28938934dd6720da531738d092d8  /tmp/opencode/hfx/extracted/HeroFighterX_ChaoticWorld-armv8.swf
