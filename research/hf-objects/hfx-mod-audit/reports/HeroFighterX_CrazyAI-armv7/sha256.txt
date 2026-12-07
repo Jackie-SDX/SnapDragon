@@ -1,0 +1,2 @@
+98235981ad4c3b9343dc22a14630ea91f27b02e19a8d6f2b03c85d51821673f2  /tmp/opencode/hfx/apks/HeroFighterX_CrazyAI-armv7.apk
+ddd6d9e35fc2dd81ac0b3cd75f7e8d750a380f3a3523b53784bde7f2ed047d41  /tmp/opencode/hfx/extracted/HeroFighterX_CrazyAI-armv7.swf

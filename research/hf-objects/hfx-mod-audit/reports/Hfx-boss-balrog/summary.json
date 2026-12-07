@@ -1,0 +1,4691 @@
+{
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-07T15:37:58.727071+00:00",
+  "baseline": {
+    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "/tmp/opencode/hfx/apks/Hfx-boss-balrog.apk",
+    "sha256": "6212f0ea75e9cba21dcb8ad135bb9ed8134e8ad4bdf5e415f4b26bc4dd00b320",
+    "signature": "CWS",
+    "swf_version": 28,
+    "doabc_count": 8,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 222,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 133,
+      "21": 89,
+      "22": 43,
+      "26": 2,
+      "32": 68,
+      "33": 2,
+      "35": 145,
+      "36": 110,
+      "37": 7,
+      "39": 281,
+      "45": 1,
+      "69": 1,
+      "73": 10,
+      "74": 87,
+      "75": 12,
+      "76": 1,
+      "78": 3,
+      "82": 8,
+      "83": 28,
+      "86": 1,
+      "87": 119,
+      "88": 11,
+      "255": 1
+    }
+  },
+  "verdict": {
+    "status": "partial",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
+    "summary": "Matching incomplete: 150 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 12 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: _-Hx::MainTimeline._-9/0; added code references navigateToURL: _-Hx::MainTimeline._-Jw/0; added code references navigateToURL: _-Hx::MainTimeline.OptionsRun/0. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.",
+      "150 unreferenced method correspondence(s) unresolved (ambiguous) \u2014 reported separately and excluded from confirmed change counts."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "summary": {
+    "blocks": 8,
+    "classes_added": 156,
+    "classes_removed": 33,
+    "classes_changed": 772,
+    "methods_added": 1211,
+    "methods_removed": 948,
+    "methods_changed": 2595,
+    "methods_ambiguous": 150,
+    "methods_unchanged": 2003,
+    "strings_added": 2301,
+    "strings_removed": 6374,
+    "risks": 75,
+    "tag_changes": 908
+  },
+  "analysis_complete": false,
+  "incomplete_reasons": [],
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/1.swf' entry_bytes=69182395 entry_sha256=93acfd10797433f9de2c4a922c89f44f803033376f78da3d377141575112fec3",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf"
+  ],
+  "risks": [
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: _-Hx::MainTimeline._-9/0",
+      "detail": "0ac1: findpropstrict flash.net::navigateToURL",
+      "evidence": "_-Hx::MainTimeline._-9/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: _-Hx::MainTimeline._-Jw/0",
+      "detail": "007b: findpropstrict flash.net::navigateToURL",
+      "evidence": "_-Hx::MainTimeline._-Jw/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: _-Hx::MainTimeline.OptionsRun/0",
+      "detail": "15ac: findpropstrict flash.net::navigateToURL",
+      "evidence": "_-Hx::MainTimeline.OptionsRun/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: _-Hx::MainTimeline._-9x/1",
+      "detail": "0794: findpropstrict flash.net::navigateToURL",
+      "evidence": "_-Hx::MainTimeline._-9x/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: _-Hx::MainTimeline._-5F/1",
+      "detail": "0ba1: findpropstrict flash.net::navigateToURL",
+      "evidence": "_-Hx::MainTimeline._-5F/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "suspicious_string",
+      "message": "Added C2/exfiltration keyword: '_-C2'",
+      "detail": "added constant pool string",
+      "evidence": "'_-C2'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "tag_change",
+      "message": "7 DoABC tag(s) added/removed at container level",
+      "detail": "",
+      "evidence": "added DoABC idx_b=None idx_a=6; added DoABC idx_b=None idx_a=1124; added DoABC idx_b=None idx_a=1436; added DoABC idx_b=None idx_a=1455; added DoABC idx_b=None idx_a=1456; added DoABC idx_b=None idx_a=1457",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "156 class(es) added: *::AuthenticationAgent, *::AuthenticationMessageResponder, *::ClusterMessageResponder, *::CursorQueueItem, *::DirectHTTPMessageResponder, *::FactoryInfo, *::HTTPOperation, *::ListCollectionViewBookmark, *::ListCollectionViewCursor, *::LocaleID, *::LocaleRegistry, *::ModuleInfo, *::ModuleInfoProxy, *::ModuleManagerImpl, *::NetConnectionMessageResponder, *::PendingSend, *::PollCommandMessageResponder, *::ResourceEventDispatcher, *::ResourceModuleInfo, *::StyleEventDispatcher (+136 more)",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "*::AuthenticationAgent, *::AuthenticationMessageResponder, *::ClusterMessageResponder, *::CursorQueueItem, *::DirectHTTPMessageResponder, *::FactoryInfo, *::HTTPOperation, *::ListCollectionViewBookmark, *::ListCollectionViewCursor, *::LocaleID, *::LocaleRegistry, *::ModuleInfo, *::ModuleInfoProxy, *::ModuleManagerImpl, *::NetConnectionMessageResponder, *::PendingSend, *::PollCommandMessageResponder, *::ResourceEventDispatcher, *::ResourceModuleInfo, *::StyleEventDispatcher",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references URLLoader: *::DirectHTTPMessageResponder.errorHandler/1",
+      "detail": "00bf: findpropstrict flash.net::URLLoader",
+      "evidence": "*::DirectHTTPMessageResponder.errorHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references URLLoader: *::DirectHTTPMessageResponder.securityErrorHandler/1",
+      "detail": "0096: findpropstrict flash.net::URLLoader",
+      "evidence": "*::DirectHTTPMessageResponder.securityErrorHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references URLLoader: *::DirectHTTPMessageResponder.completeHandler/1",
+      "detail": "0028: findpropstrict flash.net::URLLoader",
+      "evidence": "*::DirectHTTPMessageResponder.completeHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "modified_logic",
+      "message": "601 method(s) with substantial bytecode changes: Data::AMF_util.RegisterClassAlias/1 (+59/-8); Data::A_KeyTgr.SetAttributes/10 (+183/-18); Data::Action.<cinit>/0 (+1952/-481); Data::Action.<init>/3 (+53/-5); Data::ActionGroup.<init>/0 (+60/-1); Data::Attack.<cinit>/0 (+186/-24); Data::Attack.AttackWN/1 (+370/-80); Data::Attack.CopyRefAttributes/2 (+180/-39); Data::AttackingInfo.<init>/8 (+121/-16); Data::Bg.<init>/0 (+177/-37); Data::Bg.AllLayersReady/0 (+85/-6); Data::Bg.CleanCache/0 (+76/-27); Data::Bg.CreateUnfinishedLayerFromCap/0 (+257/-35); Data::Bg.DrawOnStage/7 (+1922/-807); Data::Bg.GenLayers/0 (+61/-13)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "Data::AMF_util.RegisterClassAlias/1 (+59/-8); Data::A_KeyTgr.SetAttributes/10 (+183/-18); Data::Action.<cinit>/0 (+1952/-481); Data::Action.<init>/3 (+53/-5); Data::ActionGroup.<init>/0 (+60/-1); Data::Attack.<cinit>/0 (+186/-24); Data::Attack.AttackWN/1 (+370/-80); Data::Attack.CopyRefAttributes/2 (+180/-39); Data::AttackingInfo.<init>/8 (+121/-16); Data::Bg.<init>/0 (+177/-37); Data::Bg.AllLayersReady/0 (+85/-6); Data::Bg.CleanCache/0 (+76/-27); Data::Bg.CreateUnfinishedLayerFromCap/0 (+257/-35); Data::Bg.DrawOnStage/7 (+1922/-807); Data::Bg.GenLayers/0 (+61/-13)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "structure",
+      "message": "DoABC tag count changed: 1 \u2192 8",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "tag_change",
+      "message": "31 DefineBinaryData tag(s) added",
+      "detail": "Embedded binary blobs can carry payloads; inspect extracted data.",
+      "evidence": "#3 size=10; #4 size=23; #5 size=142202; #1125 size=93827; #1458 size=698435",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleInfo.applicationDomain/0",
+      "detail": "0011: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleInfo.applicationDomain/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: *::ModuleInfo.load/4",
+      "detail": "0035: findpropstrict flash.net::URLRequest",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleInfo.load/4",
+      "detail": "0058: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references Loader: *::ModuleInfo.load/4",
+      "detail": "0094: findpropstrict flash.display::Loader",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleInfo.*::loadBytes/2",
+      "detail": "0014: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleInfo.*::loadBytes/2\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references Loader: *::ModuleInfo.*::loadBytes/2",
+      "detail": "0040: findpropstrict flash.display::Loader",
+      "evidence": "*::ModuleInfo.*::loadBytes/2\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleManagerImpl.getAssociatedFactory/1",
+      "detail": "000d: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleManagerImpl.getAssociatedFactory/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: _-Hx::MainTimeline.DrawGamePad/0",
+      "detail": "17b4: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "_-Hx::MainTimeline.DrawGamePad/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: _-Hx::MainTimeline._-5r/0",
+      "detail": "37ae: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "_-Hx::MainTimeline._-5r/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: _-Hx::MainTimeline.CardListRun/0",
+      "detail": "0c97: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "_-Hx::MainTimeline.CardListRun/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: _-Hx::MainTimeline._-4q/0",
+      "detail": "38e0: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "_-Hx::MainTimeline._-4q/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: _-Hx::MainTimeline._-9/0",
+      "detail": "0a0c: findpropstrict flash.net::URLRequest",
+      "evidence": "_-Hx::MainTimeline._-9/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: _-Hx::MainTimeline._-Ai/0",
+      "detail": "05cc: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "_-Hx::MainTimeline._-Ai/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: _-Hx::MainTimeline._-Jw/0",
+      "detail": "0054: findpropstrict flash.net::URLRequest",
+      "evidence": "_-Hx::MainTimeline._-Jw/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: _-Hx::MainTimeline.OptionsRun/0",
+      "detail": "154d: findpropstrict flash.net::URLRequest",
+      "evidence": "_-Hx::MainTimeline.OptionsRun/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: _-Hx::MainTimeline._-9x/1",
+      "detail": "0745: findpropstrict flash.net::URLRequest",
+      "evidence": "_-Hx::MainTimeline._-9x/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: _-Hx::MainTimeline._-5F/1",
+      "detail": "0b65: findpropstrict flash.net::URLRequest",
+      "evidence": "_-Hx::MainTimeline._-5F/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: _-Hx::MainTimeline._-Hx::frame1/0",
+      "detail": "0730: getlex flash.net::SharedObject",
+      "evidence": "_-Hx::MainTimeline._-Hx::frame1/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "removed_class",
+      "message": "33 class(es) removed: AuthenticationAgent, AuthenticationMessageResponder, ClusterMessageResponder, CursorQueueItem, DirectHTTPMessageResponder, FactoryInfo, Game::C, Game::Obj, Game::ObjBg, Game::ObjE, Game::ObjH, Game::ObjH_bars, Game::ObjH_barsH, Game::ObjI, Game::Sfx, Game::World, HTTPOperation, HeroFighterX_fla::MainTimeline, ListCollectionViewBookmark, ListCollectionViewCursor",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'EventDispatcher'",
+      "detail": "added constant pool string",
+      "evidence": "'EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'flash.events:EventDispatcher'",
+      "detail": "added constant pool string",
+      "evidence": "'flash.events:EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: 'http://adobe.com/AS3/2006/builtin'",
+      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
+      "evidence": "'http://adobe.com/AS3/2006/builtin'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: 'http://www.adobe.com/2006/flex/mx/internal'",
+      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
+      "evidence": "'http://www.adobe.com/2006/flex/mx/internal'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "2301 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "tag_change",
+      "message": "340 non-ABC tag payload(s) changed (codes: [2, 11, 14, 21, 22, 32, 35, 36, 39, 75, 76, 83, 87])",
+      "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references Security: *::DirectHTTPMessageResponder.securityErrorHandler/1",
+      "detail": "005e: pushstring 'Channel.Security.Error'",
+      "evidence": "*::DirectHTTPMessageResponder.securityErrorHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references Security: *::ModuleInfo.load/4",
+      "detail": "007c: getlex flash.system::Security",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getQualifiedClassName: *::ModuleManagerImpl.getAssociatedFactory/1",
+      "detail": "0017: findpropstrict flash.utils::getQualifiedClassName",
+      "evidence": "*::ModuleManagerImpl.getAssociatedFactory/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline.SetPage/1",
+      "detail": "01e5: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline.SetPage/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline._-A9/0",
+      "detail": "006a: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline._-A9/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-G9/1",
+      "detail": "0d50: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-G9/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline._-G9/1",
+      "detail": "1692: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline._-G9/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline.RemoveGamePlayGamePad_bmps/1",
+      "detail": "00a4: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline.RemoveGamePlayGamePad_bmps/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-ES/0",
+      "detail": "1076: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-ES/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline.BlinkButton/5",
+      "detail": "0003: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline.BlinkButton/5\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-BQ/0",
+      "detail": "2b72: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-BQ/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline.DrawTopBar/0",
+      "detail": "04a9: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline.DrawTopBar/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-FV/0",
+      "detail": "1c51: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-FV/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline._-FV/0",
+      "detail": "2721: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline._-FV/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-9d/0",
+      "detail": "0066: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-9d/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline._-9d/0",
+      "detail": "33e8: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline._-9d/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getQualifiedClassName: _-Hx::MainTimeline.GetMCbmps/6",
+      "detail": "0152: findpropstrict flash.utils::getQualifiedClassName",
+      "evidence": "_-Hx::MainTimeline.GetMCbmps/6\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-Cv/1",
+      "detail": "0038: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-Cv/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline.onDown/1",
+      "detail": "00a0: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline.onDown/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-8i/1",
+      "detail": "002e: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-8i/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-3w/1",
+      "detail": "00a4: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-3w/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline._-1a/1",
+      "detail": "0097: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline._-1a/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-1a/1",
+      "detail": "03dc: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-1a/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-6N/0",
+      "detail": "0003: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-6N/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline._-6N/0",
+      "detail": "000b: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline._-6N/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: _-Hx::MainTimeline._-8b/0",
+      "detail": "2ae6: getlex flash.system::System",
+      "evidence": "_-Hx::MainTimeline._-8b/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-Fa/0",
+      "detail": "1269: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-Fa/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-Hu/0",
+      "detail": "0b85: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-Hu/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-2y/0",
+      "detail": "0321: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-2y/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline.AskPlayInterstitial/1",
+      "detail": "0ad2: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline.AskPlayInterstitial/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline.AddNextAskAdTime30/0",
+      "detail": "0003: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline.AddNextAskAdTime30/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-7t/0",
+      "detail": "0027: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-7t/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: _-Hx::MainTimeline._-L2/0",
+      "detail": "0027: findpropstrict flash.utils::getTimer",
+      "evidence": "_-Hx::MainTimeline._-L2/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references Capabilities: _-Hx::MainTimeline._-Hx::frame1/0",
+      "detail": "1dfa: getlex flash.system::Capabilities",
+      "evidence": "_-Hx::MainTimeline._-Hx::frame1/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: _-Hx::MainTimeline._-Hx::frame1/0",
+      "detail": "3f3a: getlex flash.events::MouseEvent",
+      "evidence": "_-Hx::MainTimeline._-Hx::frame1/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "debug_opcodes",
+      "message": "Debug opcode mentions rose 0 \u2192 890 in changed methods",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "identical": false,
+      "methods_added": 1157,
+      "methods_removed": 948,
+      "methods_changed": 2595,
+      "methods_unchanged": 2003,
+      "methods_ambiguous": 150,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "*::AuthenticationAgent",
+          "status": "added"
+        },
+        {
+          "name": "*::AuthenticationMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::ClusterMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::CursorQueueItem",
+          "status": "added"
+        },
+        {
+          "name": "*::DirectHTTPMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::FactoryInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::HTTPOperation",
+          "status": "added"
+        },
+        {
+          "name": "*::ListCollectionViewBookmark",
+          "status": "added"
+        },
+        {
+          "name": "*::ListCollectionViewCursor",
+          "status": "added"
+        },
+        {
+          "name": "*::LocaleID",
+          "status": "added"
+        },
+        {
+          "name": "*::LocaleRegistry",
+          "status": "added"
+        },
+        {
+          "name": "*::ModuleInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::ModuleInfoProxy",
+          "status": "added"
+        },
+        {
+          "name": "*::ModuleManagerImpl",
+          "status": "added"
+        },
+        {
+          "name": "*::NetConnectionMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::PendingSend",
+          "status": "added"
+        },
+        {
+          "name": "*::PollCommandMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::ResourceEventDispatcher",
+          "status": "added"
+        },
+        {
+          "name": "*::ResourceModuleInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::StyleEventDispatcher",
+          "status": "added"
+        },
+        {
+          "name": "*::StyleModuleInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::XMLNotifierSingleton",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_heaters",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_icblood",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_jeatles",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_just",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_king",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_licman",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lincoln",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_orga",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_qilu",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_siczzy",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_sku2",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_thunders",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tienp",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tiger",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tlucas",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_trevor",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_trevor__3",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_zous",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_bgm_18",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_heatersSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_icbigSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_icbloodSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_icdraSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_icexSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_icmanSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_icsmallSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jeatlesSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_julianSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_justSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_kingSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_licman0Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_licmanSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lincolnSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lskullSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_qiluSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_siczzySpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_sku2Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_thundersSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tienpSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tigerSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tlucasSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_trevor0Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_trevorSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_zousSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_zskullSpt",
+          "status": "added"
+        },
+        {
+          "name": "_-Hx::MainTimeline",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::C",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::Obj",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::ObjBg",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::ObjE",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::ObjH",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::ObjH_bars",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::ObjH_barsH",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::ObjI",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::Sfx",
+          "status": "added"
+        },
+        {
+          "name": "_-Lk::World",
+          "status": "added"
+        },
+        {
+          "name": "button_move_39",
+          "status": "added"
+        },
+        {
+          "name": "button_move_40",
+          "status": "added"
+        },
+        {
+          "name": "button_move_41",
+          "status": "added"
+        },
+        {
+          "name": "button_move_42",
+          "status": "added"
+        },
+        {
+          "name": "button_move_43",
+          "status": "added"
+        },
+        {
+          "name": "button_move_44",
+          "status": "added"
+        },
+        {
+          "name": "button_move_45",
+          "status": "added"
+        },
+        {
+          "name": "button_move_46",
+          "status": "added"
+        },
+        {
+          "name": "button_move_47",
+          "status": "added"
+        },
+        {
+          "name": "button_move_48",
+          "status": "added"
+        },
+        {
+          "name": "button_move_49",
+          "status": "added"
+        },
+        {
+          "name": "button_move_50",
+          "status": "added"
+        },
+        {
+          "name": "button_move_51",
+          "status": "added"
+        },
+        {
+          "name": "button_move_52",
+          "status": "added"
+        },
+        {
+          "name": "button_move_53",
+          "status": "added"
+        },
+        {
+          "name": "button_move_54",
+          "status": "added"
+        },
+        {
+          "name": "button_move_55",
+          "status": "added"
+        },
+        {
+          "name": "button_move_56",
+          "status": "added"
+        },
+        {
+          "name": "button_move_57",
+          "status": "added"
+        },
+        {
+          "name": "button_move_58",
+          "status": "added"
+        },
+        {
+          "name": "button_move_59",
+          "status": "added"
+        },
+        {
+          "name": "button_move_60",
+          "status": "added"
+        },
+        {
+          "name": "button_move_61",
+          "status": "added"
+        },
+        {
+          "name": "button_move_62",
+          "status": "added"
+        },
+        {
+          "name": "button_move_63",
+          "status": "added"
+        },
+        {
+          "name": "button_move_64",
+          "status": "added"
+        },
+        {
+          "name": "button_move_65",
+          "status": "added"
+        },
+        {
+          "name": "button_move_66",
+          "status": "added"
+        },
+        {
+          "name": "button_move_67",
+          "status": "added"
+        },
+        {
+          "name": "button_move_68",
+          "status": "added"
+        },
+        {
+          "name": "button_move_69",
+          "status": "added"
+        },
+        {
+          "name": "button_move_70",
+          "status": "added"
+        },
+        {
+          "name": "button_move_71",
+          "status": "added"
+        },
+        {
+          "name": "button_move_72",
+          "status": "added"
+        },
+        {
+          "name": "button_move_73",
+          "status": "added"
+        },
+        {
+          "name": "button_move_74",
+          "status": "added"
+        },
+        {
+          "name": "button_move_75",
+          "status": "added"
+        },
+        {
+          "name": "button_move_76",
+          "status": "added"
+        },
+        {
+          "name": "button_move_77",
+          "status": "added"
+        },
+        {
+          "name": "button_move_78",
+          "status": "added"
+        },
+        {
+          "name": "button_move_79",
+          "status": "added"
+        },
+        {
+          "name": "button_move_80",
+          "status": "added"
+        },
+        {
+          "name": "button_move_81",
+          "status": "added"
+        },
+        {
+          "name": "button_move_82",
+          "status": "added"
+        },
+        {
+          "name": "button_move_83",
+          "status": "added"
+        },
+        {
+          "name": "button_move_84",
+          "status": "added"
+        },
+        {
+          "name": "button_move_85",
+          "status": "added"
+        },
+        {
+          "name": "button_move_86",
+          "status": "added"
+        },
+        {
+          "name": "button_move_87",
+          "status": "added"
+        },
+        {
+          "name": "button_move_88",
+          "status": "added"
+        },
+        {
+          "name": "button_move_89",
+          "status": "added"
+        },
+        {
+          "name": "button_move_90",
+          "status": "added"
+        },
+        {
+          "name": "button_move_91",
+          "status": "added"
+        },
+        {
+          "name": "button_move_92",
+          "status": "added"
+        },
+        {
+          "name": "button_move_93",
+          "status": "added"
+        },
+        {
+          "name": "button_move_94",
+          "status": "added"
+        },
+        {
+          "name": "button_move_95",
+          "status": "added"
+        },
+        {
+          "name": "AuthenticationAgent",
+          "status": "removed"
+        },
+        {
+          "name": "AuthenticationMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "ClusterMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "CursorQueueItem",
+          "status": "removed"
+        },
+        {
+          "name": "DirectHTTPMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "FactoryInfo",
+          "status": "removed"
+        },
+        {
+          "name": "Game::C",
+          "status": "removed"
+        },
+        {
+          "name": "Game::Obj",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjBg",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjE",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjH",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjH_bars",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjH_barsH",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjI",
+          "status": "removed"
+        },
+        {
+          "name": "Game::Sfx",
+          "status": "removed"
+        },
+        {
+          "name": "Game::World",
+          "status": "removed"
+        },
+        {
+          "name": "HTTPOperation",
+          "status": "removed"
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "removed"
+        },
+        {
+          "name": "ListCollectionViewBookmark",
+          "status": "removed"
+        },
+        {
+          "name": "ListCollectionViewCursor",
+          "status": "removed"
+        },
+        {
+          "name": "LocaleID",
+          "status": "removed"
+        },
+        {
+          "name": "LocaleRegistry",
+          "status": "removed"
+        },
+        {
+          "name": "ModuleInfo",
+          "status": "removed"
+        },
+        {
+          "name": "ModuleInfoProxy",
+          "status": "removed"
+        },
+        {
+          "name": "ModuleManagerImpl",
+          "status": "removed"
+        },
+        {
+          "name": "NetConnectionMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "PendingSend",
+          "status": "removed"
+        },
+        {
+          "name": "PollCommandMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "ResourceEventDispatcher",
+          "status": "removed"
+        },
+        {
+          "name": "ResourceModuleInfo",
+          "status": "removed"
+        },
+        {
+          "name": "StyleEventDispatcher",
+          "status": "removed"
+        },
+        {
+          "name": "StyleModuleInfo",
+          "status": "removed"
+        },
+        {
+          "name": "XMLNotifierSingleton",
+          "status": "removed"
+        },
+        {
+          "name": "<orphan>",
+          "status": "ambiguous"
+        },
+        {
+          "name": "Data::AMF_util",
+          "status": "changed"
+        },
+        {
+          "name": "Data::A_KeyTgr",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Action",
+          "status": "changed"
+        },
+        {
+          "name": "Data::ActionGroup",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Attack",
+          "status": "changed"
+        },
+        {
+          "name": "Data::AttackWithName",
+          "status": "changed"
+        },
+        {
+          "name": "Data::AttackingInfo",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg",
+          "status": "changed"
+        },
+        {
+          "name": "Data::BgInfoFile",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_keypoint",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_layer",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_layerGroup",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_obs",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_obsEdit",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_obsPt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_region",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_team_ai",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_workspace",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_workspaceCap",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_workspacePic",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Body",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Box",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bt_troop",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Cad",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Frame",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_azrael",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_azrael__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_drew",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_drew__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason0__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_giggs",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_giggs__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_gordon",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_gordon__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_heater",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_heater__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_horse__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_horse_monster__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_horse_triceratops__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_iczzy",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_iczzy__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jason",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jason__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jenny",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jenny__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_legge",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_legge__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_leo",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_leo__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore__4",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_lucas",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_lucas__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_raye",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_raye__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_saws",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_saws__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_shawn",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_shawn__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_sinan",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_sinan__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_taylor",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_taylor__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_titto",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_titto__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_vivian",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_vivian__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_yaga",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_yaga__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_archer01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_archer01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_axeman__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_axeman__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_bandit01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_bandit01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_cavalry01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_cavalry01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_dagger01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_dagger01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_iceman__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_iceman__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_infantry01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_infantry01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sickle01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sickle01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_skull__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_skull__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sorcerer01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sorcerer01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_swordsman01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_swordsman01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_villager01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_villager01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_woman01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_woman01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_wrestler__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_wrestler__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_battle2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_battle3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_battle4",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desert",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desert_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desertnight",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desertnight_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_forest_mud",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_forest_night_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_hill_dry",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison2_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison_drama",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_rock_dry",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_room1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story01",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story02a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story02b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story02c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03a_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03b2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03d",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04a_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04b_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05a_drama",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05b_drama",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06a_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06b2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06c_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d2_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07b2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07b_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07d",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07d_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_temple",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_trees_grass",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_trees_grass_night_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_village",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_village2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map4",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map5",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map6",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map7",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear1Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear2Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear3Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear4Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear5Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_goGoGo_LeftCls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_goGoGo_RightCls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_000",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_001",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_002",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_003",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_004",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_005",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_006",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_007",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_008",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_009",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_010",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_011",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_012",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_013",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_014",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_015",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_016",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_017",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_018",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_019",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_020",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_021",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_022",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_023",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_024",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_025",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_026",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_027",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_028",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_029",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_030",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_031",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_032",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_033",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_034",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_035",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_036",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_037",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_038",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_039",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_040",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_041",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_042",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_043",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_044",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_045",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_046",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_047",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_048",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_049",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_050",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_051",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_052",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_053",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_054",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_055",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_056",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_057",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_058",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_059",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_060",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_061",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_062",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_063",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_064",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_065",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_066",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_067",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_068",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_069",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_070",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_071",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_072",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_073",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_074",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_075",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_076",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_077",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_078",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_079",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_080",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_081",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_082",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_083",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_084",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_085",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_086",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_087",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_088",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_089",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_090",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_091",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_092",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_093",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_094",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_095",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_096",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_097",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_098",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_099",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_100",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_101",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_102",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_103",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_104",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_105",
+          "status": "changed"
+        },
+        {
+          "name": "Data::GamePlay",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_animalLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_azraelLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_azraelSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bg0Bgi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_01",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_02",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_03",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_04",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_05",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_06",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_07",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_08",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_09",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_10",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_11",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_12",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_13",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_14",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_15",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_16",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_17",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_drewLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_drewSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_eason0Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_easonLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_easonSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_giggsLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_giggsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_globalDat",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_globalLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_globalSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_gordonLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_gordonSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_heaterLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_heaterSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_horseMonsterSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_horseSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_horseTriceratopsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_iczzyLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_iczzySpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_itemLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_itemSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jasonLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jasonSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jennyLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jennySpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_kidsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leggeLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leggeSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leoLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leoSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_livermoreLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_livermoreSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucas2Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucas2Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucasLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucasSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_model0Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_model0Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_rayeLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_rayeSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sawsLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sawsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_shawnLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_shawnSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sinanLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sinanSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story01_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story02_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story03_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story04_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story05_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story06_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story07_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_storylist_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_taylorLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_taylorSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_tittoLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_tittoSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_vivianLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_vivianSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_yagaLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_yagaSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_archer01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_axemanSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_bandit01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_bandit01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_cavalry01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_dagger01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_icemanLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_icemanSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_infantry01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_infantry01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_sickle01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_skullLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_skullSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_sorcerer01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_swordsman01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_villager01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_villager01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_woman01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_woman01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_wrestlerLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_wrestlerSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::KeyTgr",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LP",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LZ",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Limb",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LimbInfoFile",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LimbPic",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LimbPose",
+          "status": "changed"
+        },
+        {
+          "name": "Data::MapGadget",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Piece",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Pt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::PtWithName",
+          "status": "changed"
+        },
+        {
+          "name": "Data::RenderedPic",
+          "status": "changed"
+        },
+        {
+          "name": "Data::SpriteLimb",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Main",
+          "status": "changed"
+        },
+        {
+          "name": "NetworkData::Client",
+          "status": "changed"
+        },
+        {
+          "name": "NetworkData::ManList",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaA",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaAction",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaObj",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaTalk",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::Story",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryBar",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryBg",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryDrama",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryObj",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryScript",
+          "status": "changed"
+        },
+        {
+          "name": "_Android::IAP",
+          "status": "changed"
+        },
+        {
+          "name": "_common::Announcement",
+          "status": "changed"
+        },
+        {
+          "name": "_common::HTTP",
+          "status": "changed"
+        },
+        {
+          "name": "_common::InHouseAd",
+          "status": "changed"
+        },
+        {
+          "name": "_common::PicLoad",
+          "status": "changed"
+        },
+        {
+          "name": "act_arrow",
+          "status": "changed"
+        },
+        {
+          "name": "act_arrow2",
+          "status": "changed"
+        },
+        {
+          "name": "black",
+          "status": "changed"
+        },
+        {
+          "name": "box_announcement_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_announcement_button2",
+          "status": "changed"
+        },
+        {
+          "name": "box_author_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_cancel_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_cancelquit_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_cards_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_choose_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_control_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_diamond_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_energy_button_gems_b5",
+          "status": "changed"
+        },
+        {
+          "name": "box_energy_button_gems_en",
+          "status": "changed"
+        },
+        {
+          "name": "box_fight_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_fight_button_gem",
+          "status": "changed"
+        },
+        {
+          "name": "box_friends_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button100",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button120",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button240",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button400",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button800",
+          "status": "changed"
+        },
+        {
+          "name": "box_next_stage_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_ok_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_ok_button2",
+          "status": "changed"
+        },
+        {
+          "name": "box_ok_button_disabled",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_long_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_restart_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_short_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_quit_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_random_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_red_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_restart_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_resume_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_stage_icons",
+          "status": "changed"
+        },
+        {
+          "name": "box_surrender_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_unchoose_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_unchoose_button2",
+          "status": "changed"
+        },
+        {
+          "name": "button_a",
+          "status": "changed"
+        },
+        {
+          "name": "button_a_outline",
+          "status": "changed"
+        },
+        {
+          "name": "button_bgm",
+          "status": "changed"
+        },
+        {
+          "name": "button_cards",
+          "status": "changed"
+        },
+        {
+          "name": "button_command_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_command_en",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross2",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross3",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross4",
+          "status": "changed"
+        },
+        {
+          "name": "button_diamond",
+          "status": "changed"
+        },
+        {
+          "name": "button_dot",
+          "status": "changed"
+        },
+        {
+          "name": "button_drama_play",
+          "status": "changed"
+        },
+        {
+          "name": "button_drama_skip",
+          "status": "changed"
+        },
+        {
+          "name": "button_friends",
+          "status": "changed"
+        },
+        {
+          "name": "button_g",
+          "status": "changed"
+        },
+        {
+          "name": "button_game_center",
+          "status": "changed"
+        },
+        {
+          "name": "button_game_center_older",
+          "status": "changed"
+        },
+        {
+          "name": "button_heroes",
+          "status": "changed"
+        },
+        {
+          "name": "button_hire_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_hire_en",
+          "status": "changed"
+        },
+        {
+          "name": "button_j",
+          "status": "changed"
+        },
+        {
+          "name": "button_j_outline",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_1",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_10",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_11",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_12",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_13",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_14",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_15",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_16",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_17",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_18",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_19",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_2",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_20",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_21",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_22",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_23",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_24",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_25",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_26",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_27",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_28",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_29",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_3",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_30",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_31",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_32",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_33",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_34",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_35",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_36",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_37",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_38",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_4",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_5",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_6",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_7",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_8",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_9",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_back_percent",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4_gb",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4_jp",
+          "status": "changed"
+        },
+        {
+          "name": "button_option",
+          "status": "changed"
+        },
+        {
+          "name": "button_pause",
+          "status": "changed"
+        },
+        {
+          "name": "button_play",
+          "status": "changed"
+        },
+        {
+          "name": "button_play2",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_fb",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_fb_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_other",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_other_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_sina",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_sina_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_twitter",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_twitter_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_sfx",
+          "status": "changed"
+        },
+        {
+          "name": "button_star",
+          "status": "changed"
+        },
+        {
+          "name": "buy_buttons",
+          "status": "changed"
+        },
+        {
+          "name": "buy_buttons_white",
+          "status": "changed"
+        },
+        {
+          "name": "card00",
+          "status": "changed"
+        },
+        {
+          "name": "card01",
+          "status": "changed"
+        },
+        {
+          "name": "card02",
+          "status": "changed"
+        },
+        {
+          "name": "card03",
+          "status": "changed"
+        },
+        {
+          "name": "card04",
+          "status": "changed"
+        },
+        {
+          "name": "card05",
+          "status": "changed"
+        },
+        {
+          "name": "card06",
+          "status": "changed"
+        },
+        {
+          "name": "card07",
+          "status": "changed"
+        },
+        {
+          "name": "card08",
+          "status": "changed"
+        },
+        {
+          "name": "card09",
+          "status": "changed"
+        },
+        {
+          "name": "card10",
+          "status": "changed"
+        },
+        {
+          "name": "card11",
+          "status": "changed"
+        },
+        {
+          "name": "card12",
+          "status": "changed"
+        },
+        {
+          "name": "card13",
+          "status": "changed"
+        },
+        {
+          "name": "card14",
+          "status": "changed"
+        },
+        {
+          "name": "card15",
+          "status": "changed"
+        },
+        {
+          "name": "card16",
+          "status": "changed"
+        },
+        {
+          "name": "card17",
+          "status": "changed"
+        },
+        {
+          "name": "card18",
+          "status": "changed"
+        },
+        {
+          "name": "card19",
+          "status": "changed"
+        },
+        {
+          "name": "card20",
+          "status": "changed"
+        },
+        {
+          "name": "card2_back",
+          "status": "changed"
+        },
+        {
+          "name": "card_chosen_border",
+          "status": "changed"
+        },
+        {
+          "name": "card_num",
+          "status": "changed"
+        },
+        {
+          "name": "card_star",
+          "status": "changed"
+        },
+        {
+          "name": "char_lock",
+          "status": "changed"
+        },
+        {
+          "name": "circle_in_black",
+          "status": "changed"
+        },
+        {
+          "name": "code_back",
+          "status": "changed"
+        },
+        {
+          "name": "code_backs",
+          "status": "changed"
+        },
+        {
+          "name": "command_label",
+          "status": "changed"
+        },
+        {
+          "name": "control_drag",
+          "status": "changed"
+        },
+        {
+          "name": "control_enlarge",
+          "status": "changed"
+        },
+        {
+          "name": "control_reduce",
+          "status": "changed"
+        },
+        {
+          "name": "cover_back",
+          "status": "changed"
+        },
+        {
+          "name": "cover_back2",
+          "status": "changed"
+        },
+        {
+          "name": "cover_back3",
+          "status": "changed"
+        },
+        {
+          "name": "cover_bg",
+          "status": "changed"
+        },
+        {
+          "name": "cover_copy",
+          "status": "changed"
+        },
+        {
+          "name": "cover_logo",
+          "status": "changed"
+        },
+        {
+          "name": "cover_tap",
+          "status": "changed"
+        },
+        {
+          "name": "energy_0",
+          "status": "changed"
+        },
+        {
+          "name": "energy_1",
+          "status": "changed"
+        },
+        {
+          "name": "energy_2",
+          "status": "changed"
+        },
+        {
+          "name": "energy_3",
+          "status": "changed"
+        },
+        {
+          "name": "energy_4",
+          "status": "changed"
+        },
+        {
+          "name": "energy_5",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page2_b5",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page2_en",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page_b5",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page_en",
+          "status": "changed"
+        },
+        {
+          "name": "energy_vector",
+          "status": "changed"
+        },
+        {
+          "name": "finger",
+          "status": "changed"
+        },
+        {
+          "name": "gem",
+          "status": "changed"
+        },
+        {
+          "name": "gem_vector",
+          "status": "changed"
+        },
+        {
+          "name": "hero_star",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bar1",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bar2",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bars",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bars_back",
+          "status": "changed"
+        },
+        {
+          "name": "icon_battle",
+          "status": "changed"
+        },
+        {
+          "name": "icon_bgm",
+          "status": "changed"
+        },
+        {
+          "name": "icon_duel",
+          "status": "changed"
+        },
+        {
+          "name": "icon_language",
+          "status": "changed"
+        },
+        {
+          "name": "icon_lock",
+          "status": "changed"
+        },
+        {
+          "name": "icon_mission",
+          "status": "changed"
+        },
+        {
+          "name": "icon_new_b5",
+          "status": "changed"
+        },
+        {
+          "name": "icon_new_en",
+          "status": "changed"
+        },
+        {
+          "name": "icon_sfx",
+          "status": "changed"
+        },
+        {
+          "name": "icon_story",
+          "status": "changed"
+        },
+        {
+          "name": "icon_tick",
+          "status": "changed"
+        },
+        {
+          "name": "icon_tournament",
+          "status": "changed"
+        },
+        {
+          "name": "icon_training",
+          "status": "changed"
+        },
+        {
+          "name": "icon_tutorial",
+          "status": "changed"
+        },
+        {
+          "name": "icon_vs",
+          "status": "changed"
+        },
+        {
+          "name": "icon_wait",
+          "status": "changed"
+        },
+        {
+          "name": "infinity_sign",
+          "status": "changed"
+        },
+        {
+          "name": "language_list",
+          "status": "changed"
+        },
+        {
+          "name": "language_list2",
+          "status": "changed"
+        },
+        {
+          "name": "language_list3",
+          "status": "changed"
+        },
+        {
+          "name": "loading_circle",
+          "status": "changed"
+        },
+        {
+          "name": "loading_circlew",
+          "status": "changed"
+        },
+        {
+          "name": "milk",
+          "status": "changed"
+        },
+        {
+          "name": "mx.binding::BindabilityInfo",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections.errors::ItemPendingError",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::ArrayList",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::CursorBookmark",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::ItemResponder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::ListCollectionView",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::Sort",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::SortField",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::BitmapAsset",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::FlexVersion",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::RSLData",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::RSLItem",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::RSLListLoader",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::ResourceModuleRSLItem",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::Singleton",
+          "status": "changed"
+        },
+        {
+          "name": "mx.events::DynamicEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.events::ModuleEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.events::SandboxMouseEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.logging::Log",
+          "status": "changed"
+        },
+        {
+          "name": "mx.logging::LogLogger",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::CursorManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::CursorManagerImpl",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::SystemChildrenList",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::SystemManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::SystemRawChildrenList",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.channels::DirectHTTPChannel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.channels::NetConnectionChannel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.channels::PollingChannel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.config::ConfigMap",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.config::ServerConfig",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AbstractMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AcknowledgeMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AcknowledgeMessageExt",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AsyncMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AsyncMessageExt",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::CommandMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::CommandMessageExt",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::HTTPRequestMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::MessagePerformanceInfo",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::MessagePerformanceUtils",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::AbstractConsumer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::AbstractProducer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::Channel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::ChannelSet",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::Consumer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::ConsumerMessageDispatcher",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::FlexClient",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::MessageAgent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::MessageResponder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::Producer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.modules::ModuleManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.preloaders::Preloader",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::LocaleSorter",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::ResourceBundle",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::ResourceManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::ResourceManagerImpl",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.events::AbstractEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.events::FaultEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.events::ResultEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.http::AbstractOperation",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.http::HTTPService",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.http::SerializationFilter",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.xml::SimpleXMLDecoder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.xml::SimpleXMLEncoder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AbstractInvoker",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AbstractOperation",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AbstractService",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::ActiveCalls",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AsyncDispatcher",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AsyncRequest",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AsyncToken",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::Responder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSCondition",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSMergedStyleDeclaration",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSSelector",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSStyleDeclaration",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::StyleManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::StyleManagerImpl",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::ArrayUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::Base64Encoder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::DensityUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::DescribeTypeCache",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::DescribeTypeCacheRecord",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::LoaderUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::MediaQueryParser",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::NameUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::ObjectProxy",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::ObjectUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::RPCObjectUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::RPCStringUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::RPCUIDUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::StringUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::UIDUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::URLUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::XMLNotifier",
+          "status": "changed"
+        },
+        {
+          "name": "numpad",
+          "status": "changed"
+        },
+        {
+          "name": "page_dots",
+          "status": "changed"
+        },
+        {
+          "name": "player_label",
+          "status": "changed"
+        },
+        {
+          "name": "player_label_en",
+          "status": "changed"
+        },
+        {
+          "name": "plus_button",
+          "status": "changed"
+        },
+        {
+          "name": "referral_table_b5",
+          "status": "changed"
+        },
+        {
+          "name": "referral_table_en",
+          "status": "changed"
+        },
+        {
+          "name": "sandglass",
+          "status": "changed"
+        },
+        {
+          "name": "select_char_box",
+          "status": "changed"
+        },
+        {
+          "name": "select_char_box_b",
+          "status": "changed"
+        },
+        {
+          "name": "selected_hero_light",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_brick_burst",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_bubble",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_chicken_head",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_click",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_click2",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_hire",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_levelup",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_loadgame",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_resume",
+          "status": "changed"
+        },
+        {
+          "name": "share_code_back",
+          "status": "changed"
+        },
+        {
+          "name": "stage_arrow",
+          "status": "changed"
+        },
+        {
+          "name": "stage_arrow2",
+          "status": "changed"
+        },
+        {
+          "name": "stick",
+          "status": "changed"
+        },
+        {
+          "name": "stick_outline",
+          "status": "changed"
+        },
+        {
+          "name": "summary_cover",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_10_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_10_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_1_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_1_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_2_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_2_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_3_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_3_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_4_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_4_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_5_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_5_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_6_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_6_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_7_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_7_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_8_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_8_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_9_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_9_en",
+          "status": "changed"
+        },
+        {
+          "name": "ui_box",
+          "status": "changed"
+        },
+        {
+          "name": "ui_box_hero_cover",
+          "status": "changed"
+        },
+        {
+          "name": "ui_box_video",
+          "status": "changed"
+        },
+        {
+          "name": "ui_cover_back",
+          "status": "changed"
+        },
+        {
+          "name": "upgrade_button",
+          "status": "changed"
+        },
+        {
+          "name": "video_button",
+          "status": "changed"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name_before": "",
+      "name_after": "-811161891",
+      "identical": false,
+      "methods_added": 36,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "_a_---",
+          "status": "added"
+        },
+        {
+          "name": "_a_--__-",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_---",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_-_",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_-__",
+          "status": "added"
+        },
+        {
+          "name": "mx.core::ByteArrayAsset",
+          "status": "added"
+        },
+        {
+          "name": "mx.core::IFlexAsset",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name_before": "",
+      "name_after": "Data.Global_leo0Spt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_leo0Spt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_eason00__3",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason00__3",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_leo0",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_leo0",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_eason00",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason00",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_lucas2",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lucas2",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name_before": "",
+      "name_after": "Data.Global_eason00Spt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_eason00Spt",
+          "status": "added"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5555 @@
+{
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-07T15:36:07.936602+00:00",
+  "baseline": {
+    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "/tmp/opencode/hfx/apks/Endless-Battle.apk",
+    "sha256": "c75f3192295091cbac90c235e7283b624dfd2046bd4233f5ee2c364718e3016e",
+    "signature": "CWS",
+    "swf_version": 28,
+    "doabc_count": 15,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 282,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 139,
+      "20": 1,
+      "21": 97,
+      "22": 51,
+      "32": 68,
+      "33": 2,
+      "35": 16,
+      "36": 342,
+      "37": 6,
+      "39": 350,
+      "45": 1,
+      "69": 1,
+      "73": 10,
+      "74": 87,
+      "75": 12,
+      "76": 1,
+      "78": 3,
+      "82": 15,
+      "83": 27,
+      "86": 1,
+      "87": 176,
+      "88": 11,
+      "255": 1
+    }
+  },
+  "verdict": {
+    "status": "partial",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
+    "summary": "Matching incomplete: 323 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 13 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051; added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492; added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.",
+      "323 unreferenced method correspondence(s) unresolved (ambiguous) \u2014 reported separately and excluded from confirmed change counts."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "summary": {
+    "blocks": 15,
+    "classes_added": 340,
+    "classes_removed": 35,
+    "classes_changed": 771,
+    "methods_added": 2222,
+    "methods_removed": 1130,
+    "methods_changed": 2418,
+    "methods_ambiguous": 323,
+    "methods_unchanged": 1996,
+    "strings_added": 4553,
+    "strings_removed": 7915,
+    "risks": 78,
+    "tag_changes": 722
+  },
+  "analysis_complete": false,
+  "incomplete_reasons": [],
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/\u4e45\u70bc.swf' entry_bytes=141432021 entry_sha256=f4a190d4ccd1e15acadc941ca8978b3fa75a98f455229476726f26f909451097"
+  ],
+  "risks": [
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051232064123423632234/0",
+      "detail": "1338: findpropstrict flash.net::navigateToURL",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051232064123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492231505123423632234/0",
+      "detail": "0167: findpropstrict flash.net::navigateToURL",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492231505123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187233200123423632234/0",
+      "detail": "2f16: findpropstrict flash.net::navigateToURL",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187233200123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142371923732123423632234/0",
+      "detail": "2bde: findpropstrict flash.net::navigateToURL",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142371923732123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231083231096123423632234/1",
+      "detail": "0d6d: findpropstrict flash.net::navigateToURL",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231083231096123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231150231163123423632234/1",
+      "detail": "15fc: findpropstrict flash.net::navigateToURL",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231150231163123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_increase",
+      "message": "API reference count increased for navigateToURL: 18 \u2192 28",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051232064123423632234/0: 1338: findpropstrict flash.net::navigateToURL",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "tag_change",
+      "message": "14 DoABC tag(s) added/removed at container level",
+      "detail": "",
+      "evidence": "added DoABC idx_b=None idx_a=6; added DoABC idx_b=None idx_a=1795; added DoABC idx_b=None idx_a=1796; added DoABC idx_b=None idx_a=1797; added DoABC idx_b=None idx_a=1798; added DoABC idx_b=None idx_a=1799",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "340 class(es) added: *::AuthenticationAgent, *::AuthenticationMessageResponder, *::ClusterMessageResponder, *::CursorQueueItem, *::DirectHTTPMessageResponder, *::FactoryInfo, *::HTTPOperation, *::ListCollectionViewBookmark, *::ListCollectionViewCursor, *::LocaleID, *::LocaleRegistry, *::ModuleInfo, *::ModuleInfoProxy, *::ModuleManagerImpl, *::NetConnectionMessageResponder, *::PendingSend, *::PollCommandMessageResponder, *::ResourceEventDispatcher, *::ResourceModuleInfo, *::StyleEventDispatcher (+320 more)",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "*::AuthenticationAgent, *::AuthenticationMessageResponder, *::ClusterMessageResponder, *::CursorQueueItem, *::DirectHTTPMessageResponder, *::FactoryInfo, *::HTTPOperation, *::ListCollectionViewBookmark, *::ListCollectionViewCursor, *::LocaleID, *::LocaleRegistry, *::ModuleInfo, *::ModuleInfoProxy, *::ModuleManagerImpl, *::NetConnectionMessageResponder, *::PendingSend, *::PollCommandMessageResponder, *::ResourceEventDispatcher, *::ResourceModuleInfo, *::StyleEventDispatcher",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references URLLoader: *::DirectHTTPMessageResponder.errorHandler/1",
+      "detail": "00be: findpropstrict flash.net::URLLoader",
+      "evidence": "*::DirectHTTPMessageResponder.errorHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references URLLoader: *::DirectHTTPMessageResponder.securityErrorHandler/1",
+      "detail": "0095: findpropstrict flash.net::URLLoader",
+      "evidence": "*::DirectHTTPMessageResponder.securityErrorHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references URLLoader: *::DirectHTTPMessageResponder.completeHandler/1",
+      "detail": "0028: findpropstrict flash.net::URLLoader",
+      "evidence": "*::DirectHTTPMessageResponder.completeHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "modified_logic",
+      "message": "457 method(s) with substantial bytecode changes: Data::AMF_util.AMFbytesToObject/2 (+9/-0); Data::AMF_util.RegisterClassAlias/1 (+70/-12); Data::A_KeyTgr.SetAttributes/10 (+225/-17); Data::Action.<cinit>/0 (+6486/-481); Data::Action.<init>/3 (+50/-2); Data::ActionGroup.<init>/0 (+60/-1); Data::Attack.<cinit>/0 (+319/-27); Data::Attack.AttackWN/1 (+380/-92); Data::Attack.CopyRefAttributes/2 (+160/-20); Data::AttackingInfo.<init>/8 (+121/-16); Data::Bg.<init>/0 (+162/-23); Data::Bg.AllLayersReady/0 (+149/-8); Data::Bg.CleanCache/0 (+104/-28); Data::Bg.CreateUnfinishedLayerFromCap/0 (+346/-41); Data::Bg.DrawOnStage/7 (+2859/-900)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "Data::AMF_util.AMFbytesToObject/2 (+9/-0); Data::AMF_util.RegisterClassAlias/1 (+70/-12); Data::A_KeyTgr.SetAttributes/10 (+225/-17); Data::Action.<cinit>/0 (+6486/-481); Data::Action.<init>/3 (+50/-2); Data::ActionGroup.<init>/0 (+60/-1); Data::Attack.<cinit>/0 (+319/-27); Data::Attack.AttackWN/1 (+380/-92); Data::Attack.CopyRefAttributes/2 (+160/-20); Data::AttackingInfo.<init>/8 (+121/-16); Data::Bg.<init>/0 (+162/-23); Data::Bg.AllLayersReady/0 (+149/-8); Data::Bg.CleanCache/0 (+104/-28); Data::Bg.CreateUnfinishedLayerFromCap/0 (+346/-41); Data::Bg.DrawOnStage/7 (+2859/-900)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "structure",
+      "message": "DoABC tag count changed: 1 \u2192 15",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "tag_change",
+      "message": "88 DefineBinaryData tag(s) added",
+      "detail": "Embedded binary blobs can carry payloads; inspect extracted data.",
+      "evidence": "#3 size=10; #4 size=23; #5 size=182164; #1378 size=119138; #1379 size=158881",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleInfo.applicationDomain/0",
+      "detail": "0011: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleInfo.applicationDomain/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: *::ModuleInfo.load/4",
+      "detail": "0035: findpropstrict flash.net::URLRequest",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleInfo.load/4",
+      "detail": "0058: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references Loader: *::ModuleInfo.load/4",
+      "detail": "0094: findpropstrict flash.display::Loader",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleInfo.*::loadBytes/2",
+      "detail": "0014: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleInfo.*::loadBytes/2\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references Loader: *::ModuleInfo.*::loadBytes/2",
+      "detail": "0040: findpropstrict flash.display::Loader",
+      "evidence": "*::ModuleInfo.*::loadBytes/2\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references ApplicationDomain: *::ModuleManagerImpl.getAssociatedFactory/1",
+      "detail": "000e: coerce flash.system::ApplicationDomain",
+      "evidence": "*::ModuleManagerImpl.getAssociatedFactory/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231306231319123423632234/0",
+      "detail": "2cf5: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231306231319123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142384923862123423632234/0",
+      "detail": "7077: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142384923862123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232739232752123423632234/0",
+      "detail": "1b1f: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232739232752123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142391723930123423632234/0",
+      "detail": "7276: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142391723930123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051232064123423632234/0",
+      "detail": "123c: findpropstrict flash.net::URLRequest",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051232064123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142398323996123423632234/0",
+      "detail": "0a30: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142398323996123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492231505123423632234/0",
+      "detail": "010e: findpropstrict flash.net::URLRequest",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492231505123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187233200123423632234/0",
+      "detail": "2e1d: findpropstrict flash.net::URLRequest",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187233200123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142371923732123423632234/0",
+      "detail": "2b9c: findpropstrict flash.net::URLRequest",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142371923732123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233087233100123423632234/1",
+      "detail": "24db: coerce flash.net::SharedObject",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233087233100123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231083231096123423632234/1",
+      "detail": "0d02: findpropstrict flash.net::URLRequest",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231083231096123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references URLRequest: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231150231163123423632234/1",
+      "detail": "15a5: findpropstrict flash.net::URLRequest",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231150231163123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232862232875123423632234::frame1/0",
+      "detail": "074d: getlex flash.net::SharedObject",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232862232875123423632234::frame1/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "removed_class",
+      "message": "35 class(es) removed: AuthenticationAgent, AuthenticationMessageResponder, ClusterMessageResponder, CursorQueueItem, Data::G, Data::G_Assets, DirectHTTPMessageResponder, FactoryInfo, Game::C, Game::Obj, Game::ObjBg, Game::ObjE, Game::ObjH, Game::ObjH_bars, Game::ObjH_barsH, Game::ObjI, Game::Sfx, Game::World, HTTPOperation, HeroFighterX_fla::MainTimeline",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: ' http://adobe.com/AS3/2006/builtin '",
+      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
+      "evidence": "' http://adobe.com/AS3/2006/builtin '",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'EventDispatcher'",
+      "detail": "added constant pool string",
+      "evidence": "'EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'flash.events:EventDispatcher'",
+      "detail": "added constant pool string",
+      "evidence": "'flash.events:EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: 'http://www.adobe.com/2006/flex/mx/internal'",
+      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
+      "evidence": "'http://www.adobe.com/2006/flex/mx/internal'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "4553 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_increase",
+      "message": "API reference count increased for SharedObject: 33 \u2192 35",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233087233100123423632234/1: 24db: coerce flash.net::SharedObject",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_increase",
+      "message": "API reference count increased for URLRequest: 55 \u2192 65",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "*::ModuleInfo.load/4: 0035: findpropstrict flash.net::URLRequest",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "tag_change",
+      "message": "167 non-ABC tag payload(s) changed (codes: [2, 11, 14, 21, 22, 32, 35, 36, 39, 75, 76, 87])",
+      "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references Security: *::DirectHTTPMessageResponder.securityErrorHandler/1",
+      "detail": "005d: pushstring 'Channel.Security.Error'",
+      "evidence": "*::DirectHTTPMessageResponder.securityErrorHandler/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references Security: *::ModuleInfo.load/4",
+      "detail": "007c: getlex flash.system::Security",
+      "evidence": "*::ModuleInfo.load/4\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getQualifiedClassName: *::ModuleManagerImpl.getAssociatedFactory/1",
+      "detail": "0019: findpropstrict flash.utils::getQualifiedClassName",
+      "evidence": "*::ModuleManagerImpl.getAssociatedFactory/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142358323596123423632234/0",
+      "detail": "0036: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142358323596123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232761232774123423632234/1",
+      "detail": "1ad2: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232761232774123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232761232774123423632234/1",
+      "detail": "2ed9: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232761232774123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231999232012123423632234/1",
+      "detail": "0136: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231999232012123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231081231094123423632234/0",
+      "detail": "2dde: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231081231094123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142361823631123423632234/5",
+      "detail": "001d: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142361823631123423632234/5\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232080232093123423632234/0",
+      "detail": "613c: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232080232093123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233133233146123423632234/0",
+      "detail": "13f2: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233133233146123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142336523378123423632234/0",
+      "detail": "303c: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142336523378123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142336523378123423632234/0",
+      "detail": "5053: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142336523378123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231531231544123423632234/0",
+      "detail": "01b4: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231531231544123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231531231544123423632234/0",
+      "detail": "7176: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231531231544123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getQualifiedClassName: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142339823411123423632234/6",
+      "detail": "02e9: findpropstrict flash.utils::getQualifiedClassName",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142339823411123423632234/6\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231783231796123423632234/1",
+      "detail": "01d5: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231783231796123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142384323856123423632234/1",
+      "detail": "003d: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142384323856123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142322423237123423632234/1",
+      "detail": "0111: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB52142322423237123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231955231968123423632234/1",
+      "detail": "01c8: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231955231968123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233125233138123423632234/1",
+      "detail": "00d5: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233125233138123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233125233138123423632234/1",
+      "detail": "07ba: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233125233138123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232243232256123423632234/0",
+      "detail": "001a: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232243232256123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232243232256123423632234/0",
+      "detail": "002a: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232243232256123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references System: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231540231553123423632234/0",
+      "detail": "61e0: getlex flash.system::System",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231540231553123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233011233024123423632234/0",
+      "detail": "14f6: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233011233024123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231973231986123423632234/0",
+      "detail": "057b: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231973231986123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232058232071123423632234/1",
+      "detail": "13bc: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232058232071123423632234/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233022233035123423632234/0",
+      "detail": "0027: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233022233035123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232684232697123423632234/0",
+      "detail": "0097: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232684232697123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231668231681123423632234/0",
+      "detail": "008e: findpropstrict flash.utils::getTimer",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231668231681123423632234/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references Capabilities: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232862232875123423632234::frame1/0",
+      "detail": "2c7f: getlex flash.system::Capabilities",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232862232875123423632234::frame1/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232862232875123423632234::frame1/0",
+      "detail": "edcd: getlex flash.events::MouseEvent",
+      "evidence": "tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232862232875123423632234::frame1/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "debug_opcodes",
+      "message": "Debug opcode mentions rose 0 \u2192 895 in changed methods",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "identical": false,
+      "methods_added": 2147,
+      "methods_removed": 1130,
+      "methods_changed": 2418,
+      "methods_unchanged": 1996,
+      "methods_ambiguous": 323,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "*::AuthenticationAgent",
+          "status": "added"
+        },
+        {
+          "name": "*::AuthenticationMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::ClusterMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::CursorQueueItem",
+          "status": "added"
+        },
+        {
+          "name": "*::DirectHTTPMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::FactoryInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::HTTPOperation",
+          "status": "added"
+        },
+        {
+          "name": "*::ListCollectionViewBookmark",
+          "status": "added"
+        },
+        {
+          "name": "*::ListCollectionViewCursor",
+          "status": "added"
+        },
+        {
+          "name": "*::LocaleID",
+          "status": "added"
+        },
+        {
+          "name": "*::LocaleRegistry",
+          "status": "added"
+        },
+        {
+          "name": "*::ModuleInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::ModuleInfoProxy",
+          "status": "added"
+        },
+        {
+          "name": "*::ModuleManagerImpl",
+          "status": "added"
+        },
+        {
+          "name": "*::NetConnectionMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::PendingSend",
+          "status": "added"
+        },
+        {
+          "name": "*::PollCommandMessageResponder",
+          "status": "added"
+        },
+        {
+          "name": "*::ResourceEventDispatcher",
+          "status": "added"
+        },
+        {
+          "name": "*::ResourceModuleInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::StyleEventDispatcher",
+          "status": "added"
+        },
+        {
+          "name": "*::StyleModuleInfo",
+          "status": "added"
+        },
+        {
+          "name": "*::XMLNotifierSingleton",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_alexander",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_aojia",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_bingsen",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_bjt",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_bren",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_chimu",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_dark0",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_dark1",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_frow",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_heater0",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_hell",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_hren",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_iczzy0",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_jeatles",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_jenny0",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_jinyu",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_jiqianglishi",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_king",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_king_lucas",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_kuanglei",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_langwang",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lanren",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lincoln",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lucas2",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_mac_lucas",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_occam",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_phb",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_qing",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_qjs",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_ray",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_raye4",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_saitama",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_sishen",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_sishen_leo",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_steel",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_superleo",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_swdyzjds",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tiamat",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tien",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tiger",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_titan",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_x_azrael",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_x_clark",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_x_jeatles",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_x_titto",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_xemy",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_xiw",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_heianbub",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_heiangjs",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_zous",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__bg_big_castle",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__bg_gym_ex",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__bg_heaven",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__bg_moon",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__bg_snow",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__map10",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__map11",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__map8",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__map9",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_HftxbLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_PCeasonLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_PClucasLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_XiaobLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_alexanderLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_alexanderSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_aojiaSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_askullLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_askullSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_bgm_18",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_bgm_19",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_bgm_20",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_bgm_21",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_bingsenSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_bjtSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_brenSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_chimuSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_dark0Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_dark1Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_fheaterLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_frowLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_frowSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_heater0Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_hellSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_hrenSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_iczzy0Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_item2Lmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_item3Lmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jeatlesSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jenny0Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jinyuLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jinyuSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jiqianglishiLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jiqianglishiSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_kingSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_king_lucasLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_king_lucasSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_kuangleiLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_kuangleiSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_langwangLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_langwangSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lanrenSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lfmSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lincolnLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lincolnSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_mac_lucasSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_mowangLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_occamLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_occamSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_phbSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_qingSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_qjsSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_raySpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_raye4Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_saitamaLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_saitamaSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_sishenSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_sishen_leoLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_sishen_leoSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_steelSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_story08_xml",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_story09_xml",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_story10_xml",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_story11_xml",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_super_iczzyLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_superleoLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_superleoSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_swdyzjdsSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tiamatLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tiamatSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tienSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tigerSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_titanLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_titanSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_x_azraelSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_x_clarkSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_x_jeatlesSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_x_tittoSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_xemy1Spt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_xemyLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_xemySpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_xiwLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_xiwSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_youwuLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_z_heianbubSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_z_heiangjsSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_z_heianxiaobLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_zousLmi",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_zousSpt",
+          "status": "added"
+        },
+        {
+          "name": "Data::tmrNB521423452358123423632234",
+          "status": "added"
+        },
+        {
+          "name": "Data::tmrNB52142357123584123423632234",
+          "status": "added"
+        },
+        {
+          "name": "box_levelcap_button1200",
+          "status": "added"
+        },
+        {
+          "name": "box_levelcap_button1800",
+          "status": "added"
+        },
+        {
+          "name": "box_levelcap_button2600",
+          "status": "added"
+        },
+        {
+          "name": "box_levelcap_button3800",
+          "status": "added"
+        },
+        {
+          "name": "box_tmr_button",
+          "status": "added"
+        },
+        {
+          "name": "button_jeatles",
+          "status": "added"
+        },
+        {
+          "name": "button_move_100",
+          "status": "added"
+        },
+        {
+          "name": "button_move_39",
+          "status": "added"
+        },
+        {
+          "name": "button_move_40",
+          "status": "added"
+        },
+        {
+          "name": "button_move_41",
+          "status": "added"
+        },
+        {
+          "name": "button_move_42",
+          "status": "added"
+        },
+        {
+          "name": "button_move_43",
+          "status": "added"
+        },
+        {
+          "name": "button_move_44",
+          "status": "added"
+        },
+        {
+          "name": "button_move_45",
+          "status": "added"
+        },
+        {
+          "name": "button_move_46",
+          "status": "added"
+        },
+        {
+          "name": "button_move_47",
+          "status": "added"
+        },
+        {
+          "name": "button_move_48",
+          "status": "added"
+        },
+        {
+          "name": "button_move_49",
+          "status": "added"
+        },
+        {
+          "name": "button_move_50",
+          "status": "added"
+        },
+        {
+          "name": "button_move_51",
+          "status": "added"
+        },
+        {
+          "name": "button_move_52",
+          "status": "added"
+        },
+        {
+          "name": "button_move_53",
+          "status": "added"
+        },
+        {
+          "name": "button_move_54",
+          "status": "added"
+        },
+        {
+          "name": "button_move_55",
+          "status": "added"
+        },
+        {
+          "name": "button_move_56",
+          "status": "added"
+        },
+        {
+          "name": "button_move_57",
+          "status": "added"
+        },
+        {
+          "name": "button_move_58",
+          "status": "added"
+        },
+        {
+          "name": "button_move_59",
+          "status": "added"
+        },
+        {
+          "name": "button_move_60",
+          "status": "added"
+        },
+        {
+          "name": "button_move_61",
+          "status": "added"
+        },
+        {
+          "name": "button_move_62",
+          "status": "added"
+        },
+        {
+          "name": "button_move_63",
+          "status": "added"
+        },
+        {
+          "name": "button_move_64",
+          "status": "added"
+        },
+        {
+          "name": "button_move_65",
+          "status": "added"
+        },
+        {
+          "name": "button_move_66",
+          "status": "added"
+        },
+        {
+          "name": "button_move_67",
+          "status": "added"
+        },
+        {
+          "name": "button_move_68",
+          "status": "added"
+        },
+        {
+          "name": "button_move_69",
+          "status": "added"
+        },
+        {
+          "name": "button_move_70",
+          "status": "added"
+        },
+        {
+          "name": "button_move_71",
+          "status": "added"
+        },
+        {
+          "name": "button_move_72",
+          "status": "added"
+        },
+        {
+          "name": "button_move_73",
+          "status": "added"
+        },
+        {
+          "name": "button_move_74",
+          "status": "added"
+        },
+        {
+          "name": "button_move_75",
+          "status": "added"
+        },
+        {
+          "name": "button_move_76",
+          "status": "added"
+        },
+        {
+          "name": "button_move_77",
+          "status": "added"
+        },
+        {
+          "name": "button_move_78",
+          "status": "added"
+        },
+        {
+          "name": "button_move_79",
+          "status": "added"
+        },
+        {
+          "name": "button_move_80",
+          "status": "added"
+        },
+        {
+          "name": "button_move_81",
+          "status": "added"
+        },
+        {
+          "name": "button_move_82",
+          "status": "added"
+        },
+        {
+          "name": "button_move_83",
+          "status": "added"
+        },
+        {
+          "name": "button_move_84",
+          "status": "added"
+        },
+        {
+          "name": "button_move_85",
+          "status": "added"
+        },
+        {
+          "name": "button_move_86",
+          "status": "added"
+        },
+        {
+          "name": "button_move_87",
+          "status": "added"
+        },
+        {
+          "name": "button_move_88",
+          "status": "added"
+        },
+        {
+          "name": "button_move_89",
+          "status": "added"
+        },
+        {
+          "name": "button_move_90",
+          "status": "added"
+        },
+        {
+          "name": "button_move_91",
+          "status": "added"
+        },
+        {
+          "name": "button_move_92",
+          "status": "added"
+        },
+        {
+          "name": "button_move_93",
+          "status": "added"
+        },
+        {
+          "name": "button_move_94",
+          "status": "added"
+        },
+        {
+          "name": "button_move_95",
+          "status": "added"
+        },
+        {
+          "name": "button_move_96",
+          "status": "added"
+        },
+        {
+          "name": "button_move_97",
+          "status": "added"
+        },
+        {
+          "name": "button_move_98",
+          "status": "added"
+        },
+        {
+          "name": "button_move_99",
+          "status": "added"
+        },
+        {
+          "name": "button_sishen",
+          "status": "added"
+        },
+        {
+          "name": "button_superleo",
+          "status": "added"
+        },
+        {
+          "name": "button_x_clark",
+          "status": "added"
+        },
+        {
+          "name": "button_xiaobing",
+          "status": "added"
+        },
+        {
+          "name": "button_youxi",
+          "status": "added"
+        },
+        {
+          "name": "card21",
+          "status": "added"
+        },
+        {
+          "name": "card22",
+          "status": "added"
+        },
+        {
+          "name": "card23",
+          "status": "added"
+        },
+        {
+          "name": "card24",
+          "status": "added"
+        },
+        {
+          "name": "card25",
+          "status": "added"
+        },
+        {
+          "name": "card26",
+          "status": "added"
+        },
+        {
+          "name": "card27",
+          "status": "added"
+        },
+        {
+          "name": "card28",
+          "status": "added"
+        },
+        {
+          "name": "card29",
+          "status": "added"
+        },
+        {
+          "name": "card30",
+          "status": "added"
+        },
+        {
+          "name": "card31",
+          "status": "added"
+        },
+        {
+          "name": "card32",
+          "status": "added"
+        },
+        {
+          "name": "card33",
+          "status": "added"
+        },
+        {
+          "name": "card34",
+          "status": "added"
+        },
+        {
+          "name": "card35",
+          "status": "added"
+        },
+        {
+          "name": "card36",
+          "status": "added"
+        },
+        {
+          "name": "card37",
+          "status": "added"
+        },
+        {
+          "name": "card38",
+          "status": "added"
+        },
+        {
+          "name": "card39",
+          "status": "added"
+        },
+        {
+          "name": "card40",
+          "status": "added"
+        },
+        {
+          "name": "card41",
+          "status": "added"
+        },
+        {
+          "name": "card42",
+          "status": "added"
+        },
+        {
+          "name": "card43",
+          "status": "added"
+        },
+        {
+          "name": "card44",
+          "status": "added"
+        },
+        {
+          "name": "card45",
+          "status": "added"
+        },
+        {
+          "name": "card46",
+          "status": "added"
+        },
+        {
+          "name": "card47",
+          "status": "added"
+        },
+        {
+          "name": "card48",
+          "status": "added"
+        },
+        {
+          "name": "card49",
+          "status": "added"
+        },
+        {
+          "name": "card50",
+          "status": "added"
+        },
+        {
+          "name": "card51",
+          "status": "added"
+        },
+        {
+          "name": "card52",
+          "status": "added"
+        },
+        {
+          "name": "card53",
+          "status": "added"
+        },
+        {
+          "name": "card54",
+          "status": "added"
+        },
+        {
+          "name": "card55",
+          "status": "added"
+        },
+        {
+          "name": "card56",
+          "status": "added"
+        },
+        {
+          "name": "card57",
+          "status": "added"
+        },
+        {
+          "name": "card58",
+          "status": "added"
+        },
+        {
+          "name": "card59",
+          "status": "added"
+        },
+        {
+          "name": "card60",
+          "status": "added"
+        },
+        {
+          "name": "card61",
+          "status": "added"
+        },
+        {
+          "name": "card62",
+          "status": "added"
+        },
+        {
+          "name": "card63",
+          "status": "added"
+        },
+        {
+          "name": "card64",
+          "status": "added"
+        },
+        {
+          "name": "card65",
+          "status": "added"
+        },
+        {
+          "name": "card66",
+          "status": "added"
+        },
+        {
+          "name": "sfx_dian",
+          "status": "added"
+        },
+        {
+          "name": "sfx_jian",
+          "status": "added"
+        },
+        {
+          "name": "sfx_shao",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232862232875123423632234::MainTimeline",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::C",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::Obj",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::ObjBg",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::ObjE",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::ObjH",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::ObjH_bars",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::ObjH_barsH",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::ObjI",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::Sfx",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232918232931123423632234::World",
+          "status": "added"
+        },
+        {
+          "name": "AuthenticationAgent",
+          "status": "removed"
+        },
+        {
+          "name": "AuthenticationMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "ClusterMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "CursorQueueItem",
+          "status": "removed"
+        },
+        {
+          "name": "Data::G",
+          "status": "removed"
+        },
+        {
+          "name": "Data::G_Assets",
+          "status": "removed"
+        },
+        {
+          "name": "DirectHTTPMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "FactoryInfo",
+          "status": "removed"
+        },
+        {
+          "name": "Game::C",
+          "status": "removed"
+        },
+        {
+          "name": "Game::Obj",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjBg",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjE",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjH",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjH_bars",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjH_barsH",
+          "status": "removed"
+        },
+        {
+          "name": "Game::ObjI",
+          "status": "removed"
+        },
+        {
+          "name": "Game::Sfx",
+          "status": "removed"
+        },
+        {
+          "name": "Game::World",
+          "status": "removed"
+        },
+        {
+          "name": "HTTPOperation",
+          "status": "removed"
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "removed"
+        },
+        {
+          "name": "ListCollectionViewBookmark",
+          "status": "removed"
+        },
+        {
+          "name": "ListCollectionViewCursor",
+          "status": "removed"
+        },
+        {
+          "name": "LocaleID",
+          "status": "removed"
+        },
+        {
+          "name": "LocaleRegistry",
+          "status": "removed"
+        },
+        {
+          "name": "ModuleInfo",
+          "status": "removed"
+        },
+        {
+          "name": "ModuleInfoProxy",
+          "status": "removed"
+        },
+        {
+          "name": "ModuleManagerImpl",
+          "status": "removed"
+        },
+        {
+          "name": "NetConnectionMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "PendingSend",
+          "status": "removed"
+        },
+        {
+          "name": "PollCommandMessageResponder",
+          "status": "removed"
+        },
+        {
+          "name": "ResourceEventDispatcher",
+          "status": "removed"
+        },
+        {
+          "name": "ResourceModuleInfo",
+          "status": "removed"
+        },
+        {
+          "name": "StyleEventDispatcher",
+          "status": "removed"
+        },
+        {
+          "name": "StyleModuleInfo",
+          "status": "removed"
+        },
+        {
+          "name": "XMLNotifierSingleton",
+          "status": "removed"
+        },
+        {
+          "name": "<orphan>",
+          "status": "changed"
+        },
+        {
+          "name": "Data::AMF_util",
+          "status": "changed"
+        },
+        {
+          "name": "Data::A_KeyTgr",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Action",
+          "status": "changed"
+        },
+        {
+          "name": "Data::ActionGroup",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Attack",
+          "status": "changed"
+        },
+        {
+          "name": "Data::AttackWithName",
+          "status": "changed"
+        },
+        {
+          "name": "Data::AttackingInfo",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg",
+          "status": "changed"
+        },
+        {
+          "name": "Data::BgInfoFile",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_keypoint",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_layer",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_layerGroup",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_obs",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_obsEdit",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_obsPt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_region",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_team_ai",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_workspace",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_workspaceCap",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bg_workspacePic",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Body",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Box",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Bt_troop",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Cad",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Frame",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_azrael",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_azrael__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_drew",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_drew__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason0__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_giggs",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_giggs__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_gordon",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_gordon__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_heater",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_heater__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_horse__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_horse_monster__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_horse_triceratops__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_iczzy",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_iczzy__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jason",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jason__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jenny",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_jenny__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_legge",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_legge__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_leo",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_leo__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_livermore__4",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_lucas",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_lucas__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_raye",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_raye__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_saws",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_saws__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_shawn",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_shawn__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_sinan",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_sinan__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_taylor",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_taylor__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_titto",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_titto__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_vivian",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_vivian__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_yaga",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_yaga__3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_archer01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_archer01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_axeman__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_axeman__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_bandit01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_bandit01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_cavalry01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_cavalry01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_dagger01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_dagger01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_iceman__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_iceman__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_infantry01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_infantry01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sickle01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sickle01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_skull__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_skull__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sorcerer01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_sorcerer01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_swordsman01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_swordsman01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_villager01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_villager01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_woman01__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_woman01__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_wrestler__0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__ava_z_wrestler__1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_battle2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_battle3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_battle4",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desert",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desert_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desertnight",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_desertnight_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_forest_mud",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_forest_night_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_hill_dry",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison2_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison_drama",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_prison_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_rock_dry",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_room1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story01",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story02a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story02b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story02c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03a_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03b2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story03d",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04a_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04b_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story04c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05a_drama",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story05b_drama",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06a_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06b2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06c_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d2_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story06d_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07a",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07b",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07b2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07b_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07c",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07d",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_story07d_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_temple",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_trees_grass",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_trees_grass_night_ex",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_village",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__bg_village2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map0",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map1",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map2",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map3",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map4",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map5",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map6",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets__map7",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear1Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear2Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear3Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear4Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_clear5Cls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_goGoGo_LeftCls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_goGoGo_RightCls",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_000",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_001",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_002",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_003",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_004",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_005",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_006",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_007",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_008",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_009",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_010",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_011",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_012",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_013",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_014",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_015",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_016",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_017",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_018",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_019",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_020",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_021",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_022",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_023",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_024",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_025",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_026",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_027",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_028",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_029",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_030",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_031",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_032",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_033",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_034",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_035",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_036",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_037",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_038",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_039",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_040",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_041",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_042",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_043",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_044",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_045",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_046",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_047",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_048",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_049",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_050",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_051",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_052",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_053",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_054",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_055",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_056",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_057",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_058",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_059",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_060",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_061",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_062",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_063",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_064",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_065",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_066",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_067",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_068",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_069",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_070",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_071",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_072",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_073",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_074",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_075",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_076",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_077",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_078",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_079",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_080",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_081",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_082",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_083",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_084",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_085",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_086",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_087",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_088",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_089",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_090",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_091",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_092",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_093",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_094",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_095",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_096",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_097",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_098",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_099",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_100",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_101",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_102",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_103",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_104",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets_mp3_105",
+          "status": "changed"
+        },
+        {
+          "name": "Data::GamePlay",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_animalLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_azraelLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_azraelSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bg0Bgi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_01",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_02",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_03",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_04",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_05",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_06",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_07",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_08",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_09",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_10",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_11",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_12",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_13",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_14",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_15",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_16",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_bgm_17",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_drewLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_drewSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_eason0Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_easonLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_easonSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_giggsLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_giggsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_globalDat",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_globalLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_globalSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_gordonLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_gordonSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_heaterLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_heaterSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_horseMonsterSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_horseSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_horseTriceratopsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_iczzyLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_iczzySpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_itemLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_itemSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jasonLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jasonSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jennyLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_jennySpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_kidsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leggeLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leggeSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leoLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_leoSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_livermoreLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_livermoreSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucas2Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucas2Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucasLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_lucasSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_model0Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_model0Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_rayeLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_rayeSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sawsLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sawsSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_shawnLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_shawnSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sinanLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_sinanSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story01_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story02_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story03_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story04_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story05_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story06_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_story07_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_storylist_xml",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_taylorLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_taylorSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_tittoLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_tittoSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_vivianLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_vivianSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_yagaLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_yagaSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_archer01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_axemanSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_bandit01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_bandit01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_cavalry01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_dagger01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_icemanLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_icemanSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_infantry01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_infantry01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_sickle01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_skullLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_skullSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_sorcerer01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_swordsman01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_villager01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_villager01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_woman01Lmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_woman01Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_wrestlerLmi",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global_z_wrestlerSpt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::KeyTgr",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LP",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LZ",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Limb",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LimbInfoFile",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LimbPic",
+          "status": "changed"
+        },
+        {
+          "name": "Data::LimbPose",
+          "status": "changed"
+        },
+        {
+          "name": "Data::MapGadget",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Piece",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Pt",
+          "status": "changed"
+        },
+        {
+          "name": "Data::PtWithName",
+          "status": "changed"
+        },
+        {
+          "name": "Data::RenderedPic",
+          "status": "changed"
+        },
+        {
+          "name": "Data::SpriteLimb",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Spt",
+          "status": "changed"
+        },
+        {
+          "name": "Main",
+          "status": "changed"
+        },
+        {
+          "name": "NetworkData::Client",
+          "status": "changed"
+        },
+        {
+          "name": "NetworkData::ManList",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaA",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaAction",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaObj",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::DramaTalk",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::Story",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryBar",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryBg",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryDrama",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryObj",
+          "status": "changed"
+        },
+        {
+          "name": "Storys::StoryScript",
+          "status": "changed"
+        },
+        {
+          "name": "_Android::IAP",
+          "status": "changed"
+        },
+        {
+          "name": "_common::Announcement",
+          "status": "changed"
+        },
+        {
+          "name": "_common::HTTP",
+          "status": "changed"
+        },
+        {
+          "name": "_common::InHouseAd",
+          "status": "changed"
+        },
+        {
+          "name": "_common::PicLoad",
+          "status": "changed"
+        },
+        {
+          "name": "act_arrow",
+          "status": "changed"
+        },
+        {
+          "name": "act_arrow2",
+          "status": "changed"
+        },
+        {
+          "name": "black",
+          "status": "changed"
+        },
+        {
+          "name": "box_announcement_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_announcement_button2",
+          "status": "changed"
+        },
+        {
+          "name": "box_author_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_cancel_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_cancelquit_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_cards_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_choose_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_control_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_diamond_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_energy_button_gems_b5",
+          "status": "changed"
+        },
+        {
+          "name": "box_energy_button_gems_en",
+          "status": "changed"
+        },
+        {
+          "name": "box_fight_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_fight_button_gem",
+          "status": "changed"
+        },
+        {
+          "name": "box_friends_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button100",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button120",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button240",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button400",
+          "status": "changed"
+        },
+        {
+          "name": "box_levelcap_button800",
+          "status": "changed"
+        },
+        {
+          "name": "box_next_stage_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_ok_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_ok_button2",
+          "status": "changed"
+        },
+        {
+          "name": "box_ok_button_disabled",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_long_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_restart_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_orange_short_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_quit_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_random_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_red_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_restart_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_resume_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_stage_icons",
+          "status": "changed"
+        },
+        {
+          "name": "box_surrender_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_unchoose_button",
+          "status": "changed"
+        },
+        {
+          "name": "box_unchoose_button2",
+          "status": "changed"
+        },
+        {
+          "name": "button_a",
+          "status": "changed"
+        },
+        {
+          "name": "button_a_outline",
+          "status": "changed"
+        },
+        {
+          "name": "button_bgm",
+          "status": "changed"
+        },
+        {
+          "name": "button_cards",
+          "status": "changed"
+        },
+        {
+          "name": "button_command_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_command_en",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross2",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross3",
+          "status": "changed"
+        },
+        {
+          "name": "button_cross4",
+          "status": "changed"
+        },
+        {
+          "name": "button_diamond",
+          "status": "changed"
+        },
+        {
+          "name": "button_dot",
+          "status": "changed"
+        },
+        {
+          "name": "button_drama_play",
+          "status": "changed"
+        },
+        {
+          "name": "button_drama_skip",
+          "status": "changed"
+        },
+        {
+          "name": "button_friends",
+          "status": "changed"
+        },
+        {
+          "name": "button_g",
+          "status": "changed"
+        },
+        {
+          "name": "button_game_center",
+          "status": "changed"
+        },
+        {
+          "name": "button_game_center_older",
+          "status": "changed"
+        },
+        {
+          "name": "button_heroes",
+          "status": "changed"
+        },
+        {
+          "name": "button_hire_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_hire_en",
+          "status": "changed"
+        },
+        {
+          "name": "button_j",
+          "status": "changed"
+        },
+        {
+          "name": "button_j_outline",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_1",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_10",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_11",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_12",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_13",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_14",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_15",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_16",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_17",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_18",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_19",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_2",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_20",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_21",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_22",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_23",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_24",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_25",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_26",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_27",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_28",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_29",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_3",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_30",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_31",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_32",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_33",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_34",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_35",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_36",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_37",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_38",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_4",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_5",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_6",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_7",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_8",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_9",
+          "status": "changed"
+        },
+        {
+          "name": "button_move_back_percent",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4_gb",
+          "status": "changed"
+        },
+        {
+          "name": "button_n4_jp",
+          "status": "changed"
+        },
+        {
+          "name": "button_option",
+          "status": "changed"
+        },
+        {
+          "name": "button_pause",
+          "status": "changed"
+        },
+        {
+          "name": "button_play",
+          "status": "changed"
+        },
+        {
+          "name": "button_play2",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_fb",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_fb_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_other",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_other_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_sina",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_sina_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_twitter",
+          "status": "changed"
+        },
+        {
+          "name": "button_post_twitter_b5",
+          "status": "changed"
+        },
+        {
+          "name": "button_sfx",
+          "status": "changed"
+        },
+        {
+          "name": "button_star",
+          "status": "changed"
+        },
+        {
+          "name": "buy_buttons",
+          "status": "changed"
+        },
+        {
+          "name": "buy_buttons_white",
+          "status": "changed"
+        },
+        {
+          "name": "card00",
+          "status": "changed"
+        },
+        {
+          "name": "card01",
+          "status": "changed"
+        },
+        {
+          "name": "card02",
+          "status": "changed"
+        },
+        {
+          "name": "card03",
+          "status": "changed"
+        },
+        {
+          "name": "card04",
+          "status": "changed"
+        },
+        {
+          "name": "card05",
+          "status": "changed"
+        },
+        {
+          "name": "card06",
+          "status": "changed"
+        },
+        {
+          "name": "card07",
+          "status": "changed"
+        },
+        {
+          "name": "card08",
+          "status": "changed"
+        },
+        {
+          "name": "card09",
+          "status": "changed"
+        },
+        {
+          "name": "card10",
+          "status": "changed"
+        },
+        {
+          "name": "card11",
+          "status": "changed"
+        },
+        {
+          "name": "card12",
+          "status": "changed"
+        },
+        {
+          "name": "card13",
+          "status": "changed"
+        },
+        {
+          "name": "card14",
+          "status": "changed"
+        },
+        {
+          "name": "card15",
+          "status": "changed"
+        },
+        {
+          "name": "card16",
+          "status": "changed"
+        },
+        {
+          "name": "card17",
+          "status": "changed"
+        },
+        {
+          "name": "card18",
+          "status": "changed"
+        },
+        {
+          "name": "card19",
+          "status": "changed"
+        },
+        {
+          "name": "card20",
+          "status": "changed"
+        },
+        {
+          "name": "card2_back",
+          "status": "changed"
+        },
+        {
+          "name": "card_chosen_border",
+          "status": "changed"
+        },
+        {
+          "name": "card_num",
+          "status": "changed"
+        },
+        {
+          "name": "card_star",
+          "status": "changed"
+        },
+        {
+          "name": "char_lock",
+          "status": "changed"
+        },
+        {
+          "name": "circle_in_black",
+          "status": "changed"
+        },
+        {
+          "name": "code_back",
+          "status": "changed"
+        },
+        {
+          "name": "code_backs",
+          "status": "changed"
+        },
+        {
+          "name": "command_label",
+          "status": "changed"
+        },
+        {
+          "name": "control_drag",
+          "status": "changed"
+        },
+        {
+          "name": "control_enlarge",
+          "status": "changed"
+        },
+        {
+          "name": "control_reduce",
+          "status": "changed"
+        },
+        {
+          "name": "cover_back",
+          "status": "changed"
+        },
+        {
+          "name": "cover_back2",
+          "status": "changed"
+        },
+        {
+          "name": "cover_back3",
+          "status": "changed"
+        },
+        {
+          "name": "cover_bg",
+          "status": "changed"
+        },
+        {
+          "name": "cover_copy",
+          "status": "changed"
+        },
+        {
+          "name": "cover_logo",
+          "status": "changed"
+        },
+        {
+          "name": "cover_tap",
+          "status": "changed"
+        },
+        {
+          "name": "energy_0",
+          "status": "changed"
+        },
+        {
+          "name": "energy_1",
+          "status": "changed"
+        },
+        {
+          "name": "energy_2",
+          "status": "changed"
+        },
+        {
+          "name": "energy_3",
+          "status": "changed"
+        },
+        {
+          "name": "energy_4",
+          "status": "changed"
+        },
+        {
+          "name": "energy_5",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page2_b5",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page2_en",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page_b5",
+          "status": "changed"
+        },
+        {
+          "name": "energy_page_en",
+          "status": "changed"
+        },
+        {
+          "name": "energy_vector",
+          "status": "changed"
+        },
+        {
+          "name": "finger",
+          "status": "changed"
+        },
+        {
+          "name": "gem",
+          "status": "changed"
+        },
+        {
+          "name": "gem_vector",
+          "status": "changed"
+        },
+        {
+          "name": "hero_star",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bar1",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bar2",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bars",
+          "status": "changed"
+        },
+        {
+          "name": "hp_bars_back",
+          "status": "changed"
+        },
+        {
+          "name": "icon_battle",
+          "status": "changed"
+        },
+        {
+          "name": "icon_bgm",
+          "status": "changed"
+        },
+        {
+          "name": "icon_duel",
+          "status": "changed"
+        },
+        {
+          "name": "icon_language",
+          "status": "changed"
+        },
+        {
+          "name": "icon_lock",
+          "status": "changed"
+        },
+        {
+          "name": "icon_mission",
+          "status": "changed"
+        },
+        {
+          "name": "icon_new_b5",
+          "status": "changed"
+        },
+        {
+          "name": "icon_new_en",
+          "status": "changed"
+        },
+        {
+          "name": "icon_sfx",
+          "status": "changed"
+        },
+        {
+          "name": "icon_story",
+          "status": "changed"
+        },
+        {
+          "name": "icon_tick",
+          "status": "changed"
+        },
+        {
+          "name": "icon_tournament",
+          "status": "changed"
+        },
+        {
+          "name": "icon_training",
+          "status": "changed"
+        },
+        {
+          "name": "icon_tutorial",
+          "status": "changed"
+        },
+        {
+          "name": "icon_vs",
+          "status": "changed"
+        },
+        {
+          "name": "icon_wait",
+          "status": "changed"
+        },
+        {
+          "name": "infinity_sign",
+          "status": "changed"
+        },
+        {
+          "name": "language_list",
+          "status": "changed"
+        },
+        {
+          "name": "language_list2",
+          "status": "changed"
+        },
+        {
+          "name": "language_list3",
+          "status": "changed"
+        },
+        {
+          "name": "loading_circle",
+          "status": "changed"
+        },
+        {
+          "name": "loading_circlew",
+          "status": "changed"
+        },
+        {
+          "name": "milk",
+          "status": "changed"
+        },
+        {
+          "name": "mx.binding::BindabilityInfo",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections.errors::ItemPendingError",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::ArrayList",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::CursorBookmark",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::ItemResponder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::ListCollectionView",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::Sort",
+          "status": "changed"
+        },
+        {
+          "name": "mx.collections::SortField",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::BitmapAsset",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::FlexVersion",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::RSLData",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::RSLItem",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::RSLListLoader",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::ResourceModuleRSLItem",
+          "status": "changed"
+        },
+        {
+          "name": "mx.core::Singleton",
+          "status": "changed"
+        },
+        {
+          "name": "mx.events::DynamicEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.events::ModuleEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.events::SandboxMouseEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.logging::Log",
+          "status": "changed"
+        },
+        {
+          "name": "mx.logging::LogLogger",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::CursorManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::CursorManagerImpl",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::SystemChildrenList",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::SystemManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.managers::SystemRawChildrenList",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.channels::DirectHTTPChannel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.channels::NetConnectionChannel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.channels::PollingChannel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.config::ConfigMap",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.config::ServerConfig",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AbstractMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AcknowledgeMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AcknowledgeMessageExt",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AsyncMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::AsyncMessageExt",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::CommandMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::CommandMessageExt",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::HTTPRequestMessage",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::MessagePerformanceInfo",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging.messages::MessagePerformanceUtils",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::AbstractConsumer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::AbstractProducer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::Channel",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::ChannelSet",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::Consumer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::ConsumerMessageDispatcher",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::FlexClient",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::MessageAgent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::MessageResponder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.messaging::Producer",
+          "status": "changed"
+        },
+        {
+          "name": "mx.modules::ModuleManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.preloaders::Preloader",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::LocaleSorter",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::ResourceBundle",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::ResourceManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.resources::ResourceManagerImpl",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.events::AbstractEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.events::FaultEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.events::ResultEvent",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.http::AbstractOperation",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.http::HTTPService",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.http::SerializationFilter",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.xml::SimpleXMLDecoder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc.xml::SimpleXMLEncoder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AbstractInvoker",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AbstractOperation",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AbstractService",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::ActiveCalls",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AsyncDispatcher",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AsyncRequest",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::AsyncToken",
+          "status": "changed"
+        },
+        {
+          "name": "mx.rpc::Responder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSCondition",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSMergedStyleDeclaration",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSSelector",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::CSSStyleDeclaration",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::StyleManager",
+          "status": "changed"
+        },
+        {
+          "name": "mx.styles::StyleManagerImpl",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::ArrayUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::Base64Encoder",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::DensityUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::DescribeTypeCache",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::DescribeTypeCacheRecord",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::LoaderUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::MediaQueryParser",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::NameUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::ObjectProxy",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::ObjectUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::RPCObjectUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::RPCStringUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::RPCUIDUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::StringUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::UIDUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::URLUtil",
+          "status": "changed"
+        },
+        {
+          "name": "mx.utils::XMLNotifier",
+          "status": "changed"
+        },
+        {
+          "name": "numpad",
+          "status": "changed"
+        },
+        {
+          "name": "page_dots",
+          "status": "changed"
+        },
+        {
+          "name": "player_label",
+          "status": "changed"
+        },
+        {
+          "name": "player_label_en",
+          "status": "changed"
+        },
+        {
+          "name": "plus_button",
+          "status": "changed"
+        },
+        {
+          "name": "referral_table_b5",
+          "status": "changed"
+        },
+        {
+          "name": "referral_table_en",
+          "status": "changed"
+        },
+        {
+          "name": "sandglass",
+          "status": "changed"
+        },
+        {
+          "name": "select_char_box",
+          "status": "changed"
+        },
+        {
+          "name": "select_char_box_b",
+          "status": "changed"
+        },
+        {
+          "name": "selected_hero_light",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_brick_burst",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_bubble",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_chicken_head",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_click",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_click2",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_hire",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_levelup",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_loadgame",
+          "status": "changed"
+        },
+        {
+          "name": "sfx_resume",
+          "status": "changed"
+        },
+        {
+          "name": "share_code_back",
+          "status": "changed"
+        },
+        {
+          "name": "stage_arrow",
+          "status": "changed"
+        },
+        {
+          "name": "stage_arrow2",
+          "status": "changed"
+        },
+        {
+          "name": "stick",
+          "status": "changed"
+        },
+        {
+          "name": "stick_outline",
+          "status": "changed"
+        },
+        {
+          "name": "summary_cover",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_10_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_10_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_1_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_1_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_2_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_2_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_3_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_3_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_4_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_4_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_5_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_5_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_6_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_6_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_7_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_7_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_8_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_8_en",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_9_b5",
+          "status": "changed"
+        },
+        {
+          "name": "tutorial_9_en",
+          "status": "changed"
+        },
+        {
+          "name": "ui_box",
+          "status": "changed"
+        },
+        {
+          "name": "ui_box_hero_cover",
+          "status": "changed"
+        },
+        {
+          "name": "ui_box_video",
+          "status": "changed"
+        },
+        {
+          "name": "ui_cover_back",
+          "status": "changed"
+        },
+        {
+          "name": "upgrade_button",
+          "status": "changed"
+        },
+        {
+          "name": "video_button",
+          "status": "changed"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name_before": "",
+      "name_after": "587946119",
+      "identical": false,
+      "methods_added": 36,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "_a_---",
+          "status": "added"
+        },
+        {
+          "name": "_a_--__-",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_---",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_-_",
+          "status": "added"
+        },
+        {
+          "name": "_a_-_-__",
+          "status": "added"
+        },
+        {
+          "name": "mx.core::ByteArrayAsset",
+          "status": "added"
+        },
+        {
+          "name": "mx.core::IFlexAsset",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name_before": "",
+      "name_after": "com.adobe.ane.social.SocialServiceType",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232532232545123423632234::tmrNB52142316823181123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name_before": "",
+      "name_after": "com.chartboost.plugin.air.CBClickError",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214231285231298123423632234::tmrNB5214232779232792123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name_before": "",
+      "name_after": "com.adobe.ane.social.SocialUI",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232532232545123423632234::tmrNB5214232595232608123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name_before": "",
+      "name_after": "com.chartboost.plugin.air.CBLoadError",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214231285231298123423632234::tmrNB52142349423507123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name_before": "",
+      "name_after": "com.chartboost.plugin.air.CBLocation",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214231285231298123423632234::tmrNB5214233122233135123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name_before": "",
+      "name_after": "com.chartboost.plugin.air.Chartboost",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214231285231298123423632234::tmrNB5214232289232302123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name_before": "",
+      "name_after": "com.chartboost.plugin.air.ChartboostEvent",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214231285231298123423632234::tmrNB5214232889232902123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name_before": "",
+      "name_after": "com.milkmangames.nativeextensions.android.events.AndroidBillingErrorEvent",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232340232353123423632234::tmrNB5214232006232019123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name_before": "",
+      "name_after": "com.milkmangames.nativeextensions.android.events.AndroidBillingEvent",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214232340232353123423632234::tmrNB5214233110233123123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "name_before": "",
+      "name_after": "com.milkmangames.nativeextensions.CoreMobile",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "com.milkmangames.nativeextensions::tmrNB52142328623299123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "name_before": "",
+      "name_after": "com.milkmangames.nativeextensions.GVSocialServiceType",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "com.milkmangames.nativeextensions::tmrNB5214231169231182123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "name_before": "",
+      "name_after": "com.milkmangames.nativeextensions.GoViral",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "com.milkmangames.nativeextensions::tmrNB5214232703232716123423632234",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "name_before": "",
+      "name_after": "com.jirbo.airadc.AirAdColony",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "tmrNB5214231814231827123423632234::tmrNB5214232824232837123423632234",
+          "status": "added"
+        }
+      ]
+    }
+  ]
+}

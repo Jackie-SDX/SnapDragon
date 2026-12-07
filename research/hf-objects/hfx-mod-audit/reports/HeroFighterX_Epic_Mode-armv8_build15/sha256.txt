@@ -1,0 +1,2 @@
+690cd2a6b5f9f11514f8698935421a01c2c87d7d4bd2fd7b37e8c612ef6872d5  /tmp/opencode/hfx/apks/HeroFighterX_Epic_Mode-armv8_build15.apk
+111e0e421c66fd444c0180691d786c4ab71dce5362ec5fab6d36cea355423678  /tmp/opencode/hfx/extracted/HeroFighterX_Epic_Mode-armv8_build15.swf

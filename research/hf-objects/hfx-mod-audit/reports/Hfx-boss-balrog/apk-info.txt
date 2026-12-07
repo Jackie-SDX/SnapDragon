@@ -1,0 +1,33 @@
+path          : /tmp/opencode/hfx/apks/Hfx-boss-balrog.apk
+size          : 81515418
+sha256        : 6212f0ea75e9cba21dcb8ad135bb9ed8134e8ad4bdf5e415f4b26bc4dd00b320
+package       : air.com.martialstudio.herofighjhuterxhopixiug
+versionName   : 作者朽歌q3951496729
+versionCode   : 1091000
+sdk           : min=14 target=30
+abis          : armeabi-v7a
+native libs   : 3
+permissions   : 7
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.INTERNET
+  - android.permission.RECEIVE_BOOT_COMPLETED
+  - android.permission.VIBRATE
+  - android.permission.WAKE_LOCK
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - com.android.vending.BILLING
+signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
+sig files     : META-INF/ANDROID.RSA
+swf entries   : 13
+    69182395  assets/1.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf
+       27566  assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf
+       20574  assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf
+       12192  assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf
+       11539  assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf
+        3638  assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf
+  … 3 more
+game swf      : assets/1.swf

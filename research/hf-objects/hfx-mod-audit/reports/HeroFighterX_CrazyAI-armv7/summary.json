@@ -1,0 +1,1379 @@
+{
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-07T15:36:27.488099+00:00",
+  "baseline": {
+    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "/tmp/opencode/hfx/apks/HeroFighterX_CrazyAI-armv7.apk",
+    "sha256": "98235981ad4c3b9343dc22a14630ea91f27b02e19a8d6f2b03c85d51821673f2",
+    "signature": "CWS",
+    "swf_version": 28,
+    "doabc_count": 50,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 209,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 193,
+      "37": 6,
+      "39": 258,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 50,
+      "83": 27,
+      "86": 1,
+      "87": 100,
+      "88": 11
+    }
+  },
+  "verdict": {
+    "status": "complete",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
+    "summary": "Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 49 DoABC tag(s) added/removed at container level; 98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, ; 61 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "summary": {
+    "blocks": 50,
+    "classes_added": 98,
+    "classes_removed": 0,
+    "classes_changed": 11,
+    "methods_added": 154,
+    "methods_removed": 0,
+    "methods_changed": 73,
+    "methods_ambiguous": 0,
+    "methods_unchanged": 5497,
+    "strings_added": 593,
+    "strings_removed": 2,
+    "risks": 9,
+    "tag_changes": 185
+  },
+  "analysis_complete": true,
+  "incomplete_reasons": [],
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/HeroFighterX_CrazyAI.swf' entry_bytes=55956747 entry_sha256=d95110671fba3d2351db123db2b777593926d4640f280a1b4cc26d2d6c26c777",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
+  ],
+  "risks": [
+    {
+      "severity": "high",
+      "category": "tag_change",
+      "message": "49 DoABC tag(s) added/removed at container level",
+      "detail": "",
+      "evidence": "added DoABC idx_b=None idx_a=1261; added DoABC idx_b=None idx_a=1262; added DoABC idx_b=None idx_a=1263; added DoABC idx_b=None idx_a=1264; added DoABC idx_b=None idx_a=1265; added DoABC idx_b=None idx_a=1271",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, Data::Global_tigerSpt, <orphan>, Data::Global_tienSpt, <orphan>, Data::Global_tankSpt, <orphan>, Data::Global_tank2Spt, <orphan>, Data::G_Assets__ava_tien, <orphan>, Data::G_Assets__ava_tiger, <orphan>, Data::G_Assets__ava_tank, <orphan>, Data::Global_titanSpt (+78 more)",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "<orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, Data::Global_tigerSpt, <orphan>, Data::Global_tienSpt, <orphan>, Data::Global_tankSpt, <orphan>, Data::Global_tank2Spt, <orphan>, Data::G_Assets__ava_tien, <orphan>, Data::G_Assets__ava_tiger, <orphan>, Data::G_Assets__ava_tank, <orphan>, Data::Global_titanSpt",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "modified_logic",
+      "message": "61 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "structure",
+      "message": "DoABC tag count changed: 1 \u2192 50",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "tag_change",
+      "message": "12 DefineBinaryData tag(s) added",
+      "detail": "Embedded binary blobs can carry payloads; inspect extracted data.",
+      "evidence": "#1260 size=145900; #1266 size=812272; #1267 size=542273; #1268 size=346978; #1269 size=7005",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'EventDispatcher'",
+      "detail": "added constant pool string",
+      "evidence": "'EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: 'http://adobe.com/AS3/2006/builtin'",
+      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
+      "evidence": "'http://adobe.com/AS3/2006/builtin'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "593 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "tag_change",
+      "message": "14 non-ABC tag payload(s) changed (codes: [14, 36, 76, 87])",
+      "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
+      "evidence": "",
+      "confirmed_fact": true
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "identical": false,
+      "methods_added": 7,
+      "methods_removed": 0,
+      "methods_changed": 73,
+      "methods_unchanged": 5497,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "Data::G",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets",
+          "status": "changed"
+        },
+        {
+          "name": "Data::GamePlay",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global",
+          "status": "changed"
+        },
+        {
+          "name": "Game::C",
+          "status": "changed"
+        },
+        {
+          "name": "Game::Obj",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjH",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjI",
+          "status": "changed"
+        },
+        {
+          "name": "Game::World",
+          "status": "changed"
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "changed"
+        },
+        {
+          "name": "mx.binding::BindabilityInfo",
+          "status": "changed"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name_before": "",
+      "name_after": "Data.Global_PClucasLmi",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_PClucasLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name_before": "",
+      "name_after": "Data.PCeasonLmi",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_PCeasonLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name_before": "",
+      "name_after": "Data.Global_tigerSpt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tigerSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name_before": "",
+      "name_after": "Data.Global_tienSpt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tienSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name_before": "",
+      "name_after": "Data.Global_tankSpt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tankSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name_before": "",
+      "name_after": "Data.Global_tank2Spt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tank2Spt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_tien",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tien",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name_before": "",
+      "name_after": "G_Assets__ava_tiger",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tiger",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_tank",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tank",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name_before": "",
+      "name_after": "Data.Global_titanSpt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_titanSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "name_before": "",
+      "name_after": "Data.Global_titanLmi",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_titanLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_titan",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_titan",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "name_before": "",
+      "name_after": "Data.Global_lincolnLmi",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lincolnLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "name_before": "",
+      "name_after": "Data.Global_lincolnSpt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lincolnSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "name_before": "",
+      "name_after": "card21",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card21",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "name_before": "",
+      "name_after": "card22",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card22",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "name_before": "",
+      "name_after": "card23",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card23",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "name_before": "",
+      "name_after": "card24",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card24",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "name_before": "",
+      "name_after": "card25",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card25",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "name_before": "",
+      "name_after": "card26",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card26",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "name_before": "",
+      "name_after": "Data.Global_jeatlesSpt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jeatlesSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_jeatles",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_jeatles",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_lincoln",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lincoln",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "name_before": "",
+      "name_after": "card27",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card27",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "name_before": "",
+      "name_after": "card28",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card28",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "name_before": "",
+      "name_after": "card29",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card29",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "name_before": "",
+      "name_after": "card30",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card30",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "name_before": "",
+      "name_after": "card31",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card31",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "name_before": "",
+      "name_after": "card32",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card32",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "name_before": "",
+      "name_after": "card33",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card33",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "name_before": "",
+      "name_after": "card34",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card34",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "name_before": "",
+      "name_after": "card35",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card35",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "name_before": "",
+      "name_after": "card36",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card36",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "name_before": "",
+      "name_after": "card37",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card37",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "name_before": "",
+      "name_after": "card38",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card38",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "name_before": "",
+      "name_after": "card39",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card39",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "name_before": "",
+      "name_after": "card40",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card40",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "name_before": "",
+      "name_after": "card41",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card41",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "name_before": "",
+      "name_after": "card42",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card42",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "name_before": "",
+      "name_after": "card43",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card43",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "name_before": "",
+      "name_after": "card44",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card44",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "name_before": "",
+      "name_after": "card45",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card45",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "name_before": "",
+      "name_after": "card46",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card46",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "name_before": "",
+      "name_after": "card47",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card47",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "name_before": "",
+      "name_after": "card48",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card48",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "name_before": "",
+      "name_after": "card49",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card49",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "name_before": "",
+      "name_after": "card50",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card50",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "name_before": "",
+      "name_after": "button_move_39",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "button_move_39",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "name_before": "",
+      "name_after": "button_move_40",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "button_move_40",
+          "status": "added"
+        }
+      ]
+    }
+  ]
+}

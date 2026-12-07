@@ -1,0 +1,520 @@
+{
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-07T15:36:56.270035+00:00",
+  "baseline": {
+    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "/tmp/opencode/hfx/apks/HeroFighterX_Epic_Mode-armv8_build15.apk",
+    "sha256": "690cd2a6b5f9f11514f8698935421a01c2c87d7d4bd2fd7b37e8c612ef6872d5",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "verdict": {
+    "status": "complete",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
+    "summary": "Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Ga. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "summary": {
+    "blocks": 1,
+    "classes_added": 37,
+    "classes_removed": 0,
+    "classes_changed": 5,
+    "methods_added": 220,
+    "methods_removed": 0,
+    "methods_changed": 6,
+    "methods_ambiguous": 0,
+    "methods_unchanged": 5564,
+    "strings_added": 728,
+    "strings_removed": 0,
+    "risks": 27,
+    "tag_changes": 3
+  },
+  "analysis_complete": true,
+  "incomplete_reasons": [],
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=49867055 entry_sha256=111e0e421c66fd444c0180691d786c4ab71dce5362ec5fab6d36cea355423678",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
+  ],
+  "risks": [
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Game::HFA29, Game::HFA30, Game::HFA31, Game::HFA32, Game::HFA33, Game::HFA34, Game::HFA35, Game::HFMod, Game::HFS0, Game::HFS1, Game::HFS10, Game::HFS11, Game::HFS12, Game::HFS13 (+17 more)",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Game::HFA29, Game::HFA30, Game::HFA31, Game::HFA32, Game::HFA33, Game::HFA34, Game::HFA35, Game::HFMod, Game::HFS0, Game::HFS1, Game::HFS10, Game::HFS11, Game::HFS12, Game::HFS13",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: Game::HFMod.Game:HFMod::fanGet/1",
+      "detail": "00a6: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "Game::HFMod.Game:HFMod::fanGet/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: Game::HFMod.Game:HFMod::soGet/0",
+      "detail": "000d: getlex flash.net::SharedObject",
+      "evidence": "Game::HFMod.Game:HFMod::soGet/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references getDefinitionByName: Game::HFMod.Game:HFMod::heroSetup/1",
+      "detail": "00f1: findpropstrict flash.utils::getDefinitionByName",
+      "evidence": "Game::HFMod.Game:HFMod::heroSetup/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "modified_logic",
+      "message": "2 method(s) with substantial bytecode changes: Game::ObjH.Run/0 (+17/-0); Game::World.KeySynched/0 (+9/-0)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "Game::ObjH.Run/0 (+17/-0); Game::World.KeySynched/0 (+9/-0)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: '<story>\\n\\t<storyid>epic10</storyid>\\n\\t<storylevel>16</storylevel>\\n\\t<bar>\\n\\t\\t<bgm>09.mp3</bgm>\\n\\t\\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\\n\\t\\t<left>0</left>\\n\\t\\t<right>40000<'",
+      "detail": "added constant pool string",
+      "evidence": "'<story>\\n\\t<storyid>epic10</storyid>\\n\\t<storylevel>16</storylevel>\\n\\t<bar>\\n\\t\\t<bgm>09.mp3</bgm>\\n\\t\\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\\n\\t\\t<left>0</left>\\n\\t\\t<right>40000</right>\\n\\t\\t<effect>showTitle</effect>\\n\\t\\t<drama><state>start</state><o><s>lucas</s><id>lucas</id><f>0<'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "728 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_increase",
+      "message": "API reference count increased for SharedObject: 0 \u2192 1",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "Game::HFMod.Game:HFMod::soGet/0: 000d: getlex flash.net::SharedObject",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_increase",
+      "message": "API reference count increased for getDefinitionByName: 0 \u2192 10",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "Game::HFMod.Game:HFMod::fanGet/1: 00a6: findpropstrict flash.utils::getDefinitionByName",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "tag_change",
+      "message": "2 non-ABC tag payload(s) changed (codes: [87])",
+      "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.toggle/0",
+      "detail": "0024: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.toggle/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.Game:HFMod::onKeyDown/1",
+      "detail": "0015: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.Game:HFMod::onKeyDown/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.tick/1",
+      "detail": "000b: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.tick/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.Game:HFMod::onFrame/1",
+      "detail": "0014: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.Game:HFMod::onFrame/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Game::HFMod.Game:HFMod::ui/0",
+      "detail": "0100: getlex flash.events::MouseEvent",
+      "evidence": "Game::HFMod.Game:HFMod::ui/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references XML: Game::HFMod.Game:HFMod::fanGet/1",
+      "detail": "00bd: findpropstrict XML",
+      "evidence": "Game::HFMod.Game:HFMod::fanGet/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.Game:HFMod::onMbDown/1",
+      "detail": "001d: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.Game:HFMod::onMbDown/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Game::HFMod.Game:HFMod::onMbDown/1",
+      "detail": "00c3: getlex flash.events::MouseEvent",
+      "evidence": "Game::HFMod.Game:HFMod::onMbDown/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.Game:HFMod::onMbMove/1",
+      "detail": "00cd: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.Game:HFMod::onMbMove/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.Game:HFMod::onMn/1",
+      "detail": "0027: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.Game:HFMod::onMn/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Game::HFMod.Game:HFMod::mnRow/7",
+      "detail": "00f7: getlex flash.events::MouseEvent",
+      "evidence": "Game::HFMod.Game:HFMod::mnRow/7\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Game::HFMod.Game:HFMod::mui/0",
+      "detail": "0097: findpropstrict flash.utils::getTimer",
+      "evidence": "Game::HFMod.Game:HFMod::mui/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Game::HFMod.Game:HFMod::mui/0",
+      "detail": "013f: getlex flash.events::MouseEvent",
+      "evidence": "Game::HFMod.Game:HFMod::mui/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_increase",
+      "message": "API reference count increased for MouseEvent: 0 \u2192 6",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "Game::HFMod.Game:HFMod::ui/0: 0100: getlex flash.events::MouseEvent",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_increase",
+      "message": "API reference count increased for XML: 0 \u2192 2",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "Game::HFMod.Game:HFMod::fanGet/1: 00bd: findpropstrict XML",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "debug_opcodes",
+      "message": "Debug opcode mentions rose 0 \u2192 561 in changed methods",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "api_increase",
+      "message": "API reference count increased for getTimer: 6 \u2192 32",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "Game::HFMod.toggle/0: 0024: findpropstrict flash.utils::getTimer",
+      "confirmed_fact": true
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "identical": false,
+      "methods_added": 220,
+      "methods_removed": 0,
+      "methods_changed": 6,
+      "methods_unchanged": 5564,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "Game::HFA19",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA21",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA23",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA25",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA27",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA28",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA29",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA30",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA31",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA32",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA33",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA34",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFA35",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFMod",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS0",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS1",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS10",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS11",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS12",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS13",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS14",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS15",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS16",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS17",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS18",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS2",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS20",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS22",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS24",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS26",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS3",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS4",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS5",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS6",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS7",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS8",
+          "status": "added"
+        },
+        {
+          "name": "Game::HFS9",
+          "status": "added"
+        },
+        {
+          "name": "<orphan>",
+          "status": "changed"
+        },
+        {
+          "name": "Data::GamePlay",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjH",
+          "status": "changed"
+        },
+        {
+          "name": "Game::World",
+          "status": "changed"
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "changed"
+        }
+      ]
+    }
+  ]
+}

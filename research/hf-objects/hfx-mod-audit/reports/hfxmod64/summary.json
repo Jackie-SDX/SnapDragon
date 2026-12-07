@@ -1,0 +1,1019 @@
+{
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-07T15:38:29.815911+00:00",
+  "baseline": {
+    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "/tmp/opencode/hfx/apks/hfxmod64.apk",
+    "sha256": "6d319b570ec79a8fb829b0c9a5d6981f8136bc128e053c0b6e282b0717407fdb",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 2,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 223,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 222,
+      "37": 6,
+      "39": 281,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 2,
+      "83": 27,
+      "86": 1,
+      "87": 119,
+      "88": 11
+    }
+  },
+  "verdict": {
+    "status": "complete",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
+    "summary": "Changes relative to baseline include 8 high/critical heuristic finding(s) requiring manual review: 1 DoABC tag(s) added/removed at container level; 112 class(es) added: <orphan>, Mods::BattleRules, Mods::CustomAva_eason00, Mods::CustomAva_heaters, ; 23 method(s) with substantial bytecode changes: Data::GamePlay.Init/3 (+14/-0); Data::GamePlay.Init_. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "summary": {
+    "blocks": 2,
+    "classes_added": 112,
+    "classes_removed": 0,
+    "classes_changed": 7,
+    "methods_added": 452,
+    "methods_removed": 0,
+    "methods_changed": 43,
+    "methods_ambiguous": 0,
+    "methods_unchanged": 5527,
+    "strings_added": 2115,
+    "strings_removed": 2,
+    "risks": 49,
+    "tag_changes": 236
+  },
+  "analysis_complete": true,
+  "incomplete_reasons": [],
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=69769363 entry_sha256=8b5067918ff429744c20b55dfd51cb0667b0025eee4af65fc4786a3337fb5346",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf"
+  ],
+  "risks": [
+    {
+      "severity": "high",
+      "category": "tag_change",
+      "message": "1 DoABC tag(s) added/removed at container level",
+      "detail": "",
+      "evidence": "added DoABC idx_b=None idx_a=1259",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "112 class(es) added: <orphan>, Mods::BattleRules, Mods::CustomAva_eason00, Mods::CustomAva_heaters, Mods::CustomAva_icblood, Mods::CustomAva_jeatles, Mods::CustomAva_just, Mods::CustomAva_king, Mods::CustomAva_leo0, Mods::CustomAva_lincoln, Mods::CustomAva_lincoln1, Mods::CustomAva_lincoln2, Mods::CustomAva_lucas2, Mods::CustomAva_qilu, Mods::CustomAva_siczzy, Mods::CustomAva_sku2, Mods::CustomAva_thunders, Mods::CustomAva_tienp, Mods::CustomAva_tiger, Mods::CustomAva_tlucas (+92 more)",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "<orphan>, Mods::BattleRules, Mods::CustomAva_eason00, Mods::CustomAva_heaters, Mods::CustomAva_icblood, Mods::CustomAva_jeatles, Mods::CustomAva_just, Mods::CustomAva_king, Mods::CustomAva_leo0, Mods::CustomAva_lincoln, Mods::CustomAva_lincoln1, Mods::CustomAva_lincoln2, Mods::CustomAva_lucas2, Mods::CustomAva_qilu, Mods::CustomAva_siczzy, Mods::CustomAva_sku2, Mods::CustomAva_thunders, Mods::CustomAva_tienp, Mods::CustomAva_tiger, Mods::CustomAva_tlucas",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "modified_logic",
+      "message": "23 method(s) with substantial bytecode changes: Data::GamePlay.Init/3 (+14/-0); Data::GamePlay.Init_BattleMode/0 (+106/-1); Data::Global.<cinit>/0 (+31/-7); Data::Global.CalcPow/1 (+14/-0); Data::Global.GetStageLevel/3 (+1/-204); Data::Global.NewHeroLevel/0 (+1/-42); Game::ObjH.Run/0 (+250/-4); Game::ObjH.SetLevel/2 (+11/-0); Game::ObjI.Run/0 (+17/-0); Game::World.AmbushOut/4 (+42/-0); Game::World.AttackItemVictim/0 (+28/-1); Game::World.CheckAttackBody2/0 (+9/-0); Game::World.ImplementAttack/1 (+60/-0); Game::World.Run/0 (+154/-44); Game::World.SetVictimCounters/0 (+31/-0)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "Data::GamePlay.Init/3 (+14/-0); Data::GamePlay.Init_BattleMode/0 (+106/-1); Data::Global.<cinit>/0 (+31/-7); Data::Global.CalcPow/1 (+14/-0); Data::Global.GetStageLevel/3 (+1/-204); Data::Global.NewHeroLevel/0 (+1/-42); Game::ObjH.Run/0 (+250/-4); Game::ObjH.SetLevel/2 (+11/-0); Game::ObjI.Run/0 (+17/-0); Game::World.AmbushOut/4 (+42/-0); Game::World.AttackItemVictim/0 (+28/-1); Game::World.CheckAttackBody2/0 (+9/-0); Game::World.ImplementAttack/1 (+60/-0); Game::World.Run/0 (+154/-44); Game::World.SetVictimCounters/0 (+31/-0)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "suspicious_string",
+      "message": "Added persistence-related string: 'CustomHeroRegistry'",
+      "detail": "added constant pool string",
+      "evidence": "'CustomHeroRegistry'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "suspicious_string",
+      "message": "Added persistence-related string: 'CustomHeroRegistry.as$-1'",
+      "detail": "added constant pool string",
+      "evidence": "'CustomHeroRegistry.as$-1'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "suspicious_string",
+      "message": "Added persistence-related string: 'Mods:CustomHeroRegistry'",
+      "detail": "added constant pool string",
+      "evidence": "'Mods:CustomHeroRegistry'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "suspicious_string",
+      "message": "Added persistence-related string: 'Mods:CustomHeroRegistry/register'",
+      "detail": "added constant pool string",
+      "evidence": "'Mods:CustomHeroRegistry/register'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "suspicious_string",
+      "message": "Added persistence-related string: 'Mods:CustomHeroRegistry/registerMoves'",
+      "detail": "added constant pool string",
+      "evidence": "'Mods:CustomHeroRegistry/registerMoves'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "structure",
+      "message": "DoABC tag count changed: 1 \u2192 2",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "tag_change",
+      "message": "31 DefineBinaryData tag(s) added",
+      "detail": "Embedded binary blobs can carry payloads; inspect extracted data.",
+      "evidence": "#1260 size=324034; #1261 size=698435; #1262 size=273547; #1263 size=324230; #1264 size=176244",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: Mods::BattleRules.loadPrefs/0",
+      "detail": "001a: getlex flash.net::SharedObject",
+      "evidence": "Mods::BattleRules.loadPrefs/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: Mods::BattleRules.savePrefs/0",
+      "detail": "0013: getlex flash.net::SharedObject",
+      "evidence": "Mods::BattleRules.savePrefs/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: Mods::BattleRules.clampActReached/1",
+      "detail": "0063: getlex flash.net::SharedObject",
+      "evidence": "Mods::BattleRules.clampActReached/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: Mods::BattleRules.resetProgress/1",
+      "detail": "0126: getlex flash.net::SharedObject",
+      "evidence": "Mods::BattleRules.resetProgress/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: Mods::BattleRules.unlockAllProgress/1",
+      "detail": "0137: getlex flash.net::SharedObject",
+      "evidence": "Mods::BattleRules.unlockAllProgress/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'EventDispatcher'",
+      "detail": "added constant pool string",
+      "evidence": "'EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'Mods:BattleRules/patchAct3Unlocks'",
+      "detail": "added constant pool string",
+      "evidence": "'Mods:BattleRules/patchAct3Unlocks'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'Mods:BattleRules/patchSkills'",
+      "detail": "added constant pool string",
+      "evidence": "'Mods:BattleRules/patchSkills'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'Mods:BattleRules/patchTexts'",
+      "detail": "added constant pool string",
+      "evidence": "'Mods:BattleRules/patchTexts'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: 'http://adobe.com/AS3/2006/builtin'",
+      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
+      "evidence": "'http://adobe.com/AS3/2006/builtin'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'patchAct3Unlocks'",
+      "detail": "added constant pool string",
+      "evidence": "'patchAct3Unlocks'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'patchSkills'",
+      "detail": "added constant pool string",
+      "evidence": "'patchSkills'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'patchTexts'",
+      "detail": "added constant pool string",
+      "evidence": "'patchTexts'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'patchedAct3'",
+      "detail": "added constant pool string",
+      "evidence": "'patchedAct3'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'patchedAttacks'",
+      "detail": "added constant pool string",
+      "evidence": "'patchedAttacks'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'patchedItemSpt'",
+      "detail": "added constant pool string",
+      "evidence": "'patchedItemSpt'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "2115 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_increase",
+      "message": "API reference count increased for SharedObject: 7 \u2192 14",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "Data::Global.StartLoad/0: 000f: coerce flash.net::SharedObject",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "tag_change",
+      "message": "28 non-ABC tag payload(s) changed (codes: [76, 87])",
+      "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::act/1",
+      "detail": "0462: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::act/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::mouseDown/1",
+      "detail": "0027: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::mouseDown/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::mouseDown/1",
+      "detail": "0069: getlex flash.events::MouseEvent",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::mouseDown/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::mouseUp/1",
+      "detail": "0015: getlex flash.events::MouseEvent",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::mouseUp/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::mouseClick/1",
+      "detail": "001b: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::mouseClick/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::touchBegin/1",
+      "detail": "0045: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::touchBegin/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::touchMove/1",
+      "detail": "001a: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::touchMove/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::touchEnd/1",
+      "detail": "0029: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::touchEnd/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::requestResources/0",
+      "detail": "016f: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::requestResources/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::hide/0",
+      "detail": "0024: getlex flash.events::MouseEvent",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::hide/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay/0",
+      "detail": "002e: getlex flash.events::MouseEvent",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::onMapClick/1",
+      "detail": "000d: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::onMapClick/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::onOptClick/1",
+      "detail": "000d: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::onOptClick/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay/0",
+      "detail": "00a5: getlex flash.events::MouseEvent",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay::<nested fn 1>/1",
+      "detail": "000e: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay::<nested fn 1>/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay::<nested fn 1>/1",
+      "detail": "000e: findpropstrict flash.utils::getTimer",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay::<nested fn 1>/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: Mods::SummonMenu.<init>/1",
+      "detail": "0056: getlex flash.events::MouseEvent",
+      "evidence": "Mods::SummonMenu.<init>/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_increase",
+      "message": "API reference count increased for MouseEvent: 0 \u2192 12",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "Mods::SummonMenu.Mods:SummonMenu::mouseDown/1: 0069: getlex flash.events::MouseEvent",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "debug_opcodes",
+      "message": "Debug opcode mentions rose 0 \u2192 395 in changed methods",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "api_increase",
+      "message": "API reference count increased for getTimer: 10 \u2192 34",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "HeroFighterX_fla::MainTimeline.CoverRun/0: 1123: findpropstrict flash.utils::getTimer",
+      "confirmed_fact": true
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "identical": false,
+      "methods_added": 0,
+      "methods_removed": 0,
+      "methods_changed": 43,
+      "methods_unchanged": 5527,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "Data::GamePlay",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global",
+          "status": "changed"
+        },
+        {
+          "name": "Game::Obj",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjH",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjI",
+          "status": "changed"
+        },
+        {
+          "name": "Game::World",
+          "status": "changed"
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "changed"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name_before": "",
+      "name_after": "mod10-controls",
+      "identical": false,
+      "methods_added": 452,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Mods::BattleRules",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_eason00",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_heaters",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_icblood",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_jeatles",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_just",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_king",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_leo0",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_lincoln",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_lincoln1",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_lincoln2",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_lucas2",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_qilu",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_siczzy",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_sku2",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_thunders",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_tienp",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_tiger",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_tlucas",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_trevor",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomAva_zous",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomHeroRegistry",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_eason00",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_heaters",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_icbig",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_icblood",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_icdra",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_icex",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_icman",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_icsmall",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_jeatles",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_julian",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_just",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_king",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_leo0",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_licman",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_licman0",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_lincoln",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_lincoln1",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_lincoln2",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_lskull",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_lucas2",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_qilu",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_siczzy",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_sku2",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_thunders",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_tienp",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_tiger",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_tlucas",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_trevor",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_trevor0",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_zous",
+          "status": "added"
+        },
+        {
+          "name": "Mods::CustomSpt_zskull",
+          "status": "added"
+        },
+        {
+          "name": "Mods::SummonMenu",
+          "status": "added"
+        },
+        {
+          "name": "button_move_39",
+          "status": "added"
+        },
+        {
+          "name": "button_move_40",
+          "status": "added"
+        },
+        {
+          "name": "button_move_41",
+          "status": "added"
+        },
+        {
+          "name": "button_move_42",
+          "status": "added"
+        },
+        {
+          "name": "button_move_43",
+          "status": "added"
+        },
+        {
+          "name": "button_move_44",
+          "status": "added"
+        },
+        {
+          "name": "button_move_45",
+          "status": "added"
+        },
+        {
+          "name": "button_move_46",
+          "status": "added"
+        },
+        {
+          "name": "button_move_47",
+          "status": "added"
+        },
+        {
+          "name": "button_move_48",
+          "status": "added"
+        },
+        {
+          "name": "button_move_49",
+          "status": "added"
+        },
+        {
+          "name": "button_move_50",
+          "status": "added"
+        },
+        {
+          "name": "button_move_51",
+          "status": "added"
+        },
+        {
+          "name": "button_move_52",
+          "status": "added"
+        },
+        {
+          "name": "button_move_53",
+          "status": "added"
+        },
+        {
+          "name": "button_move_54",
+          "status": "added"
+        },
+        {
+          "name": "button_move_55",
+          "status": "added"
+        },
+        {
+          "name": "button_move_56",
+          "status": "added"
+        },
+        {
+          "name": "button_move_57",
+          "status": "added"
+        },
+        {
+          "name": "button_move_58",
+          "status": "added"
+        },
+        {
+          "name": "button_move_59",
+          "status": "added"
+        },
+        {
+          "name": "button_move_60",
+          "status": "added"
+        },
+        {
+          "name": "button_move_61",
+          "status": "added"
+        },
+        {
+          "name": "button_move_62",
+          "status": "added"
+        },
+        {
+          "name": "button_move_63",
+          "status": "added"
+        },
+        {
+          "name": "button_move_64",
+          "status": "added"
+        },
+        {
+          "name": "button_move_65",
+          "status": "added"
+        },
+        {
+          "name": "button_move_66",
+          "status": "added"
+        },
+        {
+          "name": "button_move_67",
+          "status": "added"
+        },
+        {
+          "name": "button_move_68",
+          "status": "added"
+        },
+        {
+          "name": "button_move_69",
+          "status": "added"
+        },
+        {
+          "name": "button_move_70",
+          "status": "added"
+        },
+        {
+          "name": "button_move_71",
+          "status": "added"
+        },
+        {
+          "name": "button_move_72",
+          "status": "added"
+        },
+        {
+          "name": "button_move_73",
+          "status": "added"
+        },
+        {
+          "name": "button_move_74",
+          "status": "added"
+        },
+        {
+          "name": "button_move_75",
+          "status": "added"
+        },
+        {
+          "name": "button_move_76",
+          "status": "added"
+        },
+        {
+          "name": "button_move_77",
+          "status": "added"
+        },
+        {
+          "name": "button_move_78",
+          "status": "added"
+        },
+        {
+          "name": "button_move_79",
+          "status": "added"
+        },
+        {
+          "name": "button_move_80",
+          "status": "added"
+        },
+        {
+          "name": "button_move_81",
+          "status": "added"
+        },
+        {
+          "name": "button_move_82",
+          "status": "added"
+        },
+        {
+          "name": "button_move_83",
+          "status": "added"
+        },
+        {
+          "name": "button_move_84",
+          "status": "added"
+        },
+        {
+          "name": "button_move_85",
+          "status": "added"
+        },
+        {
+          "name": "button_move_86",
+          "status": "added"
+        },
+        {
+          "name": "button_move_87",
+          "status": "added"
+        },
+        {
+          "name": "button_move_88",
+          "status": "added"
+        },
+        {
+          "name": "button_move_89",
+          "status": "added"
+        },
+        {
+          "name": "button_move_90",
+          "status": "added"
+        },
+        {
+          "name": "button_move_91",
+          "status": "added"
+        },
+        {
+          "name": "button_move_92",
+          "status": "added"
+        },
+        {
+          "name": "button_move_93",
+          "status": "added"
+        },
+        {
+          "name": "button_move_94",
+          "status": "added"
+        },
+        {
+          "name": "button_move_95",
+          "status": "added"
+        }
+      ]
+    }
+  ]
+}

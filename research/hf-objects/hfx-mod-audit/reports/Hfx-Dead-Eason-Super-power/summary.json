@@ -1,0 +1,410 @@
+{
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-07T15:37:15.343207+00:00",
+  "baseline": {
+    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "/tmp/opencode/hfx/apks/Hfx-Dead-Eason-Super-power.apk",
+    "sha256": "87ef7f97a138e4e4592014db83522a6e37801ed980de83982466c9933fa1c465",
+    "signature": "CWS",
+    "swf_version": 28,
+    "doabc_count": 7,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 179,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 133,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 16,
+      "36": 174,
+      "37": 6,
+      "39": 227,
+      "45": 1,
+      "69": 1,
+      "73": 10,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 7,
+      "83": 27,
+      "86": 1,
+      "87": 90,
+      "88": 11
+    }
+  },
+  "verdict": {
+    "status": "complete",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
+    "summary": "Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 6 DoABC tag(s) added/removed at container level; 15 class(es) added: Data::Global_bgm_18, button_move_39, button_move_40, <orphan>, Data::Global_leo0; 295 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+218/-176); Data::G.AddGameLog/2. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "summary": {
+    "blocks": 7,
+    "classes_added": 15,
+    "classes_removed": 0,
+    "classes_changed": 11,
+    "methods_added": 125,
+    "methods_removed": 98,
+    "methods_changed": 439,
+    "methods_ambiguous": 0,
+    "methods_unchanged": 5033,
+    "strings_added": 1842,
+    "strings_removed": 2,
+    "risks": 10,
+    "tag_changes": 169
+  },
+  "analysis_complete": true,
+  "incomplete_reasons": [],
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/1.swf' entry_bytes=55659916 entry_sha256=8ed214bb4ab8f274ff7eaffc68e830e599e663ea7832e6b8fd3a43bae6650ee1",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf"
+  ],
+  "risks": [
+    {
+      "severity": "high",
+      "category": "tag_change",
+      "message": "6 DoABC tag(s) added/removed at container level",
+      "detail": "",
+      "evidence": "added DoABC idx_b=None idx_a=976; added DoABC idx_b=None idx_a=1285; added DoABC idx_b=None idx_a=1289; added DoABC idx_b=None idx_a=1290; added DoABC idx_b=None idx_a=1291; added DoABC idx_b=None idx_a=1293",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "15 class(es) added: Data::Global_bgm_18, button_move_39, button_move_40, <orphan>, Data::Global_leo0Spt, <orphan>, Data::G_Assets__ava_eason00__3, <orphan>, Data::G_Assets__ava_leo0, <orphan>, Data::G_Assets__ava_eason00, <orphan>, Data::G_Assets__ava_lucas2, <orphan>, Data::Global_eason00Spt",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "Data::Global_bgm_18, button_move_39, button_move_40, <orphan>, Data::Global_leo0Spt, <orphan>, Data::G_Assets__ava_eason00__3, <orphan>, Data::G_Assets__ava_leo0, <orphan>, Data::G_Assets__ava_eason00, <orphan>, Data::G_Assets__ava_lucas2, <orphan>, Data::Global_eason00Spt",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "modified_logic",
+      "message": "295 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+218/-176); Data::G.AddGameLog/2 (+12/-11); Data::G.GameLogLater_Go/0 (+5/-5); Data::G.GenTextA/8 (+28/-17); Data::G.GetCharBGMRank/2 (+12/-10); Data::G.GetRandomBGMid/1 (+5/-4); Data::G.PlayBGM/2 (+14/-15); Data::G.PlaySfx/2 (+7/-5); Data::G.SeeIfChangeBGM/2 (+13/-12); Data::G.log/1 (+6/-5); Data::G.onBGMComplete/1 (+24/-24); Data::G_Assets.<cinit>/0 (+12/-0); Data::GamePlay.Init_BattleMode/0 (+9/-1); Data::Global.<cinit>/0 (+3605/-3327); Data::Global.AInfoSortOnX1/3 (+21/-16)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "Data::G.<cinit>/0 (+218/-176); Data::G.AddGameLog/2 (+12/-11); Data::G.GameLogLater_Go/0 (+5/-5); Data::G.GenTextA/8 (+28/-17); Data::G.GetCharBGMRank/2 (+12/-10); Data::G.GetRandomBGMid/1 (+5/-4); Data::G.PlayBGM/2 (+14/-15); Data::G.PlaySfx/2 (+7/-5); Data::G.SeeIfChangeBGM/2 (+13/-12); Data::G.log/1 (+6/-5); Data::G.onBGMComplete/1 (+24/-24); Data::G_Assets.<cinit>/0 (+12/-0); Data::GamePlay.Init_BattleMode/0 (+9/-1); Data::Global.<cinit>/0 (+3605/-3327); Data::Global.AInfoSortOnX1/3 (+21/-16)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "structure",
+      "message": "DoABC tag count changed: 1 \u2192 7",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "tag_change",
+      "message": "2 DefineBinaryData tag(s) added",
+      "detail": "Embedded binary blobs can carry payloads; inspect extracted data.",
+      "evidence": "#977 size=93827; #1292 size=726132",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'EventDispatcher'",
+      "detail": "added constant pool string",
+      "evidence": "'EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: 'http://adobe.com/AS3/2006/builtin'",
+      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
+      "evidence": "'http://adobe.com/AS3/2006/builtin'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "1842 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "tag_change",
+      "message": "128 non-ABC tag payload(s) changed (codes: [2, 11, 14, 21, 22, 32, 35, 36, 39, 75, 76, 83, 87])",
+      "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "debug_opcodes",
+      "message": "Debug opcode mentions rose 0 \u2192 848 in changed methods",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "identical": false,
+      "methods_added": 107,
+      "methods_removed": 98,
+      "methods_changed": 439,
+      "methods_unchanged": 5033,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "Data::Global_bgm_18",
+          "status": "added"
+        },
+        {
+          "name": "button_move_39",
+          "status": "added"
+        },
+        {
+          "name": "button_move_40",
+          "status": "added"
+        },
+        {
+          "name": "<orphan>",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets",
+          "status": "changed"
+        },
+        {
+          "name": "Data::GamePlay",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global",
+          "status": "changed"
+        },
+        {
+          "name": "Game::Obj",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjE",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjH",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjI",
+          "status": "changed"
+        },
+        {
+          "name": "Game::World",
+          "status": "changed"
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "changed"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name_before": "",
+      "name_after": "Data.Global_leo0Spt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_leo0Spt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_eason00__3",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason00__3",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_leo0",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_leo0",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_eason00",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_eason00",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_lucas2",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lucas2",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name_before": "",
+      "name_after": "Data.Global_eason00Spt",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_eason00Spt",
+          "status": "added"
+        }
+      ]
+    }
+  ]
+}

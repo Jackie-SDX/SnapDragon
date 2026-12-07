@@ -1,0 +1,4225 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-07 15:38:29
+
+BASELINE (before)
+  path     : /tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk
+  sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
+  signature: FWS  SWF version 28
+
+CANDIDATE (after)
+  path     : /tmp/opencode/hfx/apks/hfxmod64.apk
+  sha256   : 6d319b570ec79a8fb829b0c9a5d6981f8136bc128e053c0b6e282b0717407fdb
+  signature: FWS  SWF version 28
+
+SUMMARY
+  DoABC blocks          : 1 → 2
+  Classes  + / − / ~    : 112 / 0 / 7
+  Methods  + / − / ~ / ? / =: 452 / 0 / 43 / 0 / 5527
+  Strings  + / −        : 2115 / 2
+  Tag content changes   : 236
+  Risk findings         : 49
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 8 high/critical heuristic finding(s) requiring manual review: 1 DoABC tag(s) added/removed at container level; 112 class(es) added: <orphan>, Mods::BattleRules, Mods::CustomAva_eason00, Mods::CustomAva_heaters, ; 23 method(s) with substantial bytecode changes: Data::GamePlay.Init/3 (+14/-0); Data::GamePlay.Init_. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  DefineShape              (#  2)     174 →    223   Δ +49
+  DefineBitsLossless2      (# 36)     153 →    222   Δ +69
+  DefineSprite             (# 39)     224 →    281   Δ +57
+  DoABC                    (# 82)       1 →      2   Δ +1
+  DefineBinaryData         (# 87)      88 →    119   Δ +31
+
+SWF TAG CONTENT CHANGES (236 tag(s))
+  [changed ] DefineBinaryData         (# 87) b#896 → a#896  size 217730 → 217725
+             sha 1e2309503589b1fb… → 406467611d2fa819…
+  [changed ] DefineBinaryData         (# 87) b#898 → a#898  size 99905 → 496092
+             sha b38b5ae5f129170c… → 07b607657865fa93…
+  [changed ] DefineBinaryData         (# 87) b#899 → a#899  size 3172945 → 9558658
+             sha 4b4d7f7f00033c46… → 4a38c19fef94f33a…
+  [changed ] DefineBinaryData         (# 87) b#904 → a#904  size 7435 → 25130
+             sha 366cb76a824aca83… → 99ebecefffe962ab…
+  [changed ] DefineBinaryData         (# 87) b#908 → a#908  size 69861 → 69634
+             sha 7bb2ac67ae98d4c3… → 413cf398e3becacb…
+  [changed ] DefineBinaryData         (# 87) b#909 → a#909  size 211552 → 1308410
+             sha 5b6ec4318c3c07bf… → dce8567c961877ce…
+  [changed ] DefineBinaryData         (# 87) b#910 → a#910  size 220727 → 337025
+             sha f6adce588ae84c73… → 1c9ed6d1f2ba4b82…
+  [changed ] DefineBinaryData         (# 87) b#918 → a#918  size 173905 → 248723
+             sha 6150f7012fd643db… → 2cc347af9b8f048b…
+  [changed ] DefineBinaryData         (# 87) b#920 → a#920  size 176448 → 176440
+             sha 483434c2ffcb141d… → 042a6055e0051efc…
+  [changed ] DefineBinaryData         (# 87) b#927 → a#927  size 66532 → 92826
+             sha 86ee2f7ca7966aa7… → 685b59e5b1cb3884…
+  [changed ] DefineBinaryData         (# 87) b#933 → a#933  size 79486 → 275780
+             sha 43e3ad202327eb25… → 3d471b58eec54fe0…
+  [changed ] DefineBinaryData         (# 87) b#937 → a#937  size 208902 → 4815831
+             sha 1bb62268a85b12b3… → e6ca8f63eb261f81…
+  [changed ] DefineBinaryData         (# 87) b#943 → a#943  size 64003 → 124126
+             sha 703acce17efea9ce… → ada02b5e074d0df3…
+  [changed ] DefineBinaryData         (# 87) b#944 → a#944  size 4696 → 5896
+             sha 2172546d0f3c02ac… → c8724cd90595a44e…
+  [changed ] DefineBinaryData         (# 87) b#948 → a#948  size 113844 → 2185971
+             sha e60bc0ef4edc581d… → 012dac2595a64f7a…
+  [changed ] DefineBinaryData         (# 87) b#952 → a#952  size 506971 → 917026
+             sha 37211f889861a2a6… → f4c644ffcec2e26b…
+  [changed ] DefineBinaryData         (# 87) b#959 → a#959  size 203286 → 203282
+             sha 6c3cedf576bf96ce… → 4a660dab77b10d3d…
+  [changed ] DefineBinaryData         (# 87) b#965 → a#965  size 107635 → 3226961
+             sha 5f210213abff75e6… → 252cfcebe7d6f513…
+  [changed ] DefineBinaryData         (# 87) b#966 → a#966  size 47253 → 413197
+             sha 5799ef7834923a76… → c1590ef9ed067c53…
+  [changed ] DefineBinaryData         (# 87) b#969 → a#969  size 104272 → 131623
+             sha 261ced017951d9cd… → 27740ca139188d28…
+  [changed ] DefineBinaryData         (# 87) b#973 → a#973  size 40876 → 219580
+             sha 9af15db710af253e… → 3b5a6e2b34be41b5…
+  [changed ] DefineBinaryData         (# 87) b#977 → a#977  size 65887 → 92442
+             sha 558995db3af8a2a4… → 712ee154e717ebb8…
+  [changed ] DefineBinaryData         (# 87) b#983 → a#983  size 56796 → 636157
+             sha 583f47a29db3caa9… → 018d2c5775ea3a13…
+  [changed ] DefineBinaryData         (# 87) b#986 → a#986  size 158881 → 158878
+             sha 414c681e6d41a0e4… → f4c0f6d09a1aa4ed…
+  [changed ] DefineBinaryData         (# 87) b#991 → a#991  size 635679 → 1192010
+             sha 14047d44bc5cbe49… → aaf92fcdd70fb68a…
+  [changed ] DefineBinaryData         (# 87) b#994 → a#994  size 214433 → 214433
+             sha 4818a9c48cdbe235… → 30d4fa8563b5df36…
+  [changed ] DefineBinaryData         (# 87) b#996 → a#996  size 185214 → 185210
+             sha 1d50ade47f462bb6… → 7723c7a4ea518eb0…
+  [changed ] DoABC                    (# 82) b#1258 → a#1258  size 1363510 → 110778
+             sha d005cbee1f14f8f6… → 98b92555c6958ea9…
+  [added   ] DoABC                    (# 82) b#— → a#1259  size 0 → 1364581
+  [added   ] DefineBinaryData         (# 87) b#— → a#1260  size 0 → 324034
+  [added   ] DefineBinaryData         (# 87) b#— → a#1261  size 0 → 698435
+  [added   ] DefineBinaryData         (# 87) b#— → a#1262  size 0 → 273547
+  [added   ] DefineBinaryData         (# 87) b#— → a#1263  size 0 → 324230
+  [added   ] DefineBinaryData         (# 87) b#— → a#1264  size 0 → 176244
+  [added   ] DefineBinaryData         (# 87) b#— → a#1265  size 0 → 222862
+  [added   ] DefineBinaryData         (# 87) b#— → a#1266  size 0 → 724620
+  [added   ] DefineBinaryData         (# 87) b#— → a#1267  size 0 → 415755
+  [added   ] DefineBinaryData         (# 87) b#— → a#1268  size 0 → 444363
+  [added   ] DefineBinaryData         (# 87) b#— → a#1269  size 0 → 746039
+  [added   ] DefineBinaryData         (# 87) b#— → a#1270  size 0 → 838693
+  [added   ] DefineBinaryData         (# 87) b#— → a#1271  size 0 → 609633
+  [added   ] DefineBinaryData         (# 87) b#— → a#1272  size 0 → 463071
+  [added   ] DefineBinaryData         (# 87) b#— → a#1273  size 0 → 644586
+  [added   ] DefineBinaryData         (# 87) b#— → a#1274  size 0 → 328897
+  [added   ] DefineBinaryData         (# 87) b#— → a#1275  size 0 → 475783
+  [added   ] DefineBinaryData         (# 87) b#— → a#1276  size 0 → 408939
+  [added   ] DefineBinaryData         (# 87) b#— → a#1277  size 0 → 312630
+  [added   ] DefineBinaryData         (# 87) b#— → a#1278  size 0 → 572909
+  [added   ] DefineBinaryData         (# 87) b#— → a#1279  size 0 → 452279
+  [added   ] DefineBinaryData         (# 87) b#— → a#1280  size 0 → 601729
+  [added   ] DefineBinaryData         (# 87) b#— → a#1281  size 0 → 601396
+  [added   ] DefineBinaryData         (# 87) b#— → a#1282  size 0 → 87841
+  [added   ] DefineBinaryData         (# 87) b#— → a#1283  size 0 → 93923
+  [added   ] DefineBinaryData         (# 87) b#— → a#1284  size 0 → 93925
+  [added   ] DefineBinaryData         (# 87) b#— → a#1285  size 0 → 184971
+  [added   ] DefineBinaryData         (# 87) b#— → a#1286  size 0 → 87531
+  [added   ] DefineBinaryData         (# 87) b#— → a#1287  size 0 → 184876
+  [added   ] DefineBinaryData         (# 87) b#— → a#1288  size 0 → 135438
+  [added   ] DefineBinaryData         (# 87) b#— → a#1289  size 0 → 135143
+  [added   ] DefineBinaryData         (# 87) b#— → a#1290  size 0 → 93700
+  … 176 more tag changes (see JSON)
+
+RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           tag_change         1 DoABC tag(s) added/removed at container level
+      evidence: added DoABC idx_b=None idx_a=1259
+  [HIGH]           new_class          112 class(es) added: <orphan>, Mods::BattleRules, Mods::CustomAva_eason00, Mods::CustomAva_heaters, Mods::CustomAva_icblood, Mods::CustomAva_jeatles, Mods::CustomAva_just, Mods::CustomAva_king, Mods::CustomAva_leo0, Mods::CustomAva_lincoln, Mods::CustomAva_lincoln1, Mods::CustomAva_lincoln2, Mods::CustomAva_lucas2, Mods::CustomAva_qilu, Mods::CustomAva_siczzy, Mods::CustomAva_sku2, Mods::CustomAva_thunders, Mods::CustomAva_tienp, Mods::CustomAva_tiger, Mods::CustomAva_tlucas (+92 more)
+      detail: New classes are the primary vehicle for injected logic in mods.
+      evidence: <orphan>, Mods::BattleRules, Mods::CustomAva_eason00, Mods::CustomAva_heaters, Mods::CustomAva_icblood, Mods::CustomAva_jeatles, Mods::CustomAva_just, Mods::CustomAva_king, Mods::CustomAva_leo0, Mods::CustomAva_lincoln, Mods::CustomAva_lincoln1, Mods::CustomAva_lincoln2, Mods::CustomAva_lucas2, Mods::CustomAva_qilu, Mods::CustomAva_siczzy, Mods::CustomAva_sku2, Mods::CustomAva_thunders, Mods::CustomAva_tienp, Mods::CustomAva_tiger, Mods::CustomAva_tlucas
+  [HIGH]           modified_logic     23 method(s) with substantial bytecode changes: Data::GamePlay.Init/3 (+14/-0); Data::GamePlay.Init_BattleMode/0 (+106/-1); Data::Global.<cinit>/0 (+31/-7); Data::Global.CalcPow/1 (+14/-0); Data::Global.GetStageLevel/3 (+1/-204); Data::Global.NewHeroLevel/0 (+1/-42); Game::ObjH.Run/0 (+250/-4); Game::ObjH.SetLevel/2 (+11/-0); Game::ObjI.Run/0 (+17/-0); Game::World.AmbushOut/4 (+42/-0); Game::World.AttackItemVictim/0 (+28/-1); Game::World.CheckAttackBody2/0 (+9/-0); Game::World.ImplementAttack/1 (+60/-0); Game::World.Run/0 (+154/-44); Game::World.SetVictimCounters/0 (+31/-0)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: Data::GamePlay.Init/3 (+14/-0); Data::GamePlay.Init_BattleMode/0 (+106/-1); Data::Global.<cinit>/0 (+31/-7); Data::Global.CalcPow/1 (+14/-0); Data::Global.GetStageLevel/3 (+1/-204); Data::Global.NewHeroLevel/0 (+1/-42); Game::ObjH.Run/0 (+250/-4); Game::ObjH.SetLevel/2 (+11/-0); Game::ObjI.Run/0 (+17/-0); Game::World.AmbushOut/4 (+42/-0); Game::World.AttackItemVictim/0 (+28/-1); Game::World.CheckAttackBody2/0 (+9/-0); Game::World.ImplementAttack/1 (+60/-0); Game::World.Run/0 (+154/-44); Game::World.SetVictimCounters/0 (+31/-0)
+  [HIGH]           suspicious_string  Added persistence-related string: 'CustomHeroRegistry'
+      detail: added constant pool string
+      evidence: 'CustomHeroRegistry'
+  [HIGH]           suspicious_string  Added persistence-related string: 'CustomHeroRegistry.as$-1'
+      detail: added constant pool string
+      evidence: 'CustomHeroRegistry.as$-1'
+  [HIGH]           suspicious_string  Added persistence-related string: 'Mods:CustomHeroRegistry'
+      detail: added constant pool string
+      evidence: 'Mods:CustomHeroRegistry'
+  [HIGH]           suspicious_string  Added persistence-related string: 'Mods:CustomHeroRegistry/register'
+      detail: added constant pool string
+      evidence: 'Mods:CustomHeroRegistry/register'
+  [HIGH]           suspicious_string  Added persistence-related string: 'Mods:CustomHeroRegistry/registerMoves'
+      detail: added constant pool string
+      evidence: 'Mods:CustomHeroRegistry/registerMoves'
+  [MEDIUM]         structure          DoABC tag count changed: 1 → 2
+  [MEDIUM]         tag_change         31 DefineBinaryData tag(s) added
+      detail: Embedded binary blobs can carry payloads; inspect extracted data.
+      evidence: #1260 size=324034; #1261 size=698435; #1262 size=273547; #1263 size=324230; #1264 size=176244
+  [MEDIUM]         api_reference      added code references SharedObject: Mods::BattleRules.loadPrefs/0
+      detail: 001a: getlex flash.net::SharedObject
+      evidence: Mods::BattleRules.loadPrefs/0
+      
+  [MEDIUM]         api_reference      added code references SharedObject: Mods::BattleRules.savePrefs/0
+      detail: 0013: getlex flash.net::SharedObject
+      evidence: Mods::BattleRules.savePrefs/0
+      
+  [MEDIUM]         api_reference      added code references SharedObject: Mods::BattleRules.clampActReached/1
+      detail: 0063: getlex flash.net::SharedObject
+      evidence: Mods::BattleRules.clampActReached/1
+      
+  [MEDIUM]         api_reference      added code references SharedObject: Mods::BattleRules.resetProgress/1
+      detail: 0126: getlex flash.net::SharedObject
+      evidence: Mods::BattleRules.resetProgress/1
+      
+  [MEDIUM]         api_reference      added code references SharedObject: Mods::BattleRules.unlockAllProgress/1
+      detail: 0137: getlex flash.net::SharedObject
+      evidence: Mods::BattleRules.unlockAllProgress/1
+      
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
+      detail: added constant pool string
+      evidence: 'EventDispatcher'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'Mods:BattleRules/patchAct3Unlocks'
+      detail: added constant pool string
+      evidence: 'Mods:BattleRules/patchAct3Unlocks'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'Mods:BattleRules/patchSkills'
+      detail: added constant pool string
+      evidence: 'Mods:BattleRules/patchSkills'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'Mods:BattleRules/patchTexts'
+      detail: added constant pool string
+      evidence: 'Mods:BattleRules/patchTexts'
+  [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      evidence: 'http://adobe.com/AS3/2006/builtin'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'patchAct3Unlocks'
+      detail: added constant pool string
+      evidence: 'patchAct3Unlocks'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'patchSkills'
+      detail: added constant pool string
+      evidence: 'patchSkills'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'patchTexts'
+      detail: added constant pool string
+      evidence: 'patchTexts'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'patchedAct3'
+      detail: added constant pool string
+      evidence: 'patchedAct3'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'patchedAttacks'
+      detail: added constant pool string
+      evidence: 'patchedAttacks'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'patchedItemSpt'
+      detail: added constant pool string
+      evidence: 'patchedItemSpt'
+  [MEDIUM]         string_flood       2115 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [MEDIUM]         api_increase       API reference count increased for SharedObject: 7 → 14
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: Data::Global.StartLoad/0: 000f: coerce flash.net::SharedObject
+  [LOW]            tag_change         28 non-ABC tag payload(s) changed (codes: [76, 87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::act/1
+      detail: 0462: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::act/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::mouseDown/1
+      detail: 0027: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::mouseDown/1
+      
+  [LOW]            api_reference      added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::mouseDown/1
+      detail: 0069: getlex flash.events::MouseEvent
+      evidence: Mods::SummonMenu.Mods:SummonMenu::mouseDown/1
+      
+  [LOW]            api_reference      added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::mouseUp/1
+      detail: 0015: getlex flash.events::MouseEvent
+      evidence: Mods::SummonMenu.Mods:SummonMenu::mouseUp/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::mouseClick/1
+      detail: 001b: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::mouseClick/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::touchBegin/1
+      detail: 0045: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::touchBegin/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::touchMove/1
+      detail: 001a: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::touchMove/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::touchEnd/1
+      detail: 0029: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::touchEnd/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::requestResources/0
+      detail: 016f: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::requestResources/0
+      
+  [LOW]            api_reference      added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::hide/0
+      detail: 0024: getlex flash.events::MouseEvent
+      evidence: Mods::SummonMenu.Mods:SummonMenu::hide/0
+      
+  [LOW]            api_reference      added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay/0
+      detail: 002e: getlex flash.events::MouseEvent
+      evidence: Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay/0
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::onMapClick/1
+      detail: 000d: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::onMapClick/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::onOptClick/1
+      detail: 000d: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::onOptClick/1
+      
+  [LOW]            api_reference      added code references MouseEvent: Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay/0
+      detail: 00a5: getlex flash.events::MouseEvent
+      evidence: Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay/0
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay::<nested fn 1>/1
+      detail: 000e: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay::<nested fn 1>/1
+      
+  [LOW]            api_reference      added code references getTimer: Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay::<nested fn 1>/1
+      detail: 000e: findpropstrict flash.utils::getTimer
+      evidence: Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay::<nested fn 1>/1
+      
+  [LOW]            api_reference      added code references MouseEvent: Mods::SummonMenu.<init>/1
+      detail: 0056: getlex flash.events::MouseEvent
+      evidence: Mods::SummonMenu.<init>/1
+      
+  [LOW]            api_increase       API reference count increased for MouseEvent: 0 → 12
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: Mods::SummonMenu.Mods:SummonMenu::mouseDown/1: 0069: getlex flash.events::MouseEvent
+  [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 395 in changed methods
+  [INFO]           api_increase       API reference count increased for getTimer: 10 → 34
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: HeroFighterX_fla::MainTimeline.CoverRun/0: 1123: findpropstrict flash.utils::getTimer
+
+CLASS / METHOD CHANGES
+  DoABC block #0
+    abc sha before: 5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b
+    abc sha after : 1326d40d20bc522ed0621c359f0d64173b0854cacbd8e927aae8fad296b8c357
+    [CHANGED ] Data::GamePlay
+      [changed  ] Data::GamePlay.Init/3  (+14/-0 lines)
+      [changed  ] Data::GamePlay.Init_BattleMode/0  (+106/-1 lines)
+    [CHANGED ] Data::Global
+      [changed  ] Data::Global.<cinit>/0  (+31/-7 lines)
+      [changed  ] Data::Global.CalcPow/1  (+14/-0 lines)
+      [changed  ] Data::Global.GetHeroWithId/2  (+2/-0 lines)
+      [changed  ] Data::Global.GetHeroWithStar/4  (+4/-2 lines)
+      [changed  ] Data::Global.GetStageLevel/3  (+1/-204 lines)
+      [changed  ] Data::Global.LoadCardNum/1  (+1/-1 lines)
+      [changed  ] Data::Global.LoadGameSaveData/1  (+2/-0 lines)
+      [changed  ] Data::Global.NewHeroLevel/0  (+1/-42 lines)
+      [changed  ] Data::Global.SaveTrainingTime/1  (+4/-0 lines)
+      [changed  ] Data::Global.SetRuleParameters/3  (+1/-1 lines)
+      [changed  ] Data::Global.StartLoad/0  (+2/-0 lines)
+    [CHANGED ] Game::Obj
+      [changed  ] Game::Obj.SetA/3  (+7/-0 lines)
+    [CHANGED ] Game::ObjH
+      [changed  ] Game::ObjH.<cinit>/0  (+2/-2 lines)
+      [changed  ] Game::ObjH.Run/0  (+250/-4 lines)
+      [changed  ] Game::ObjH.SetLevel/2  (+11/-0 lines)
+      [changed  ] Game::ObjH.SetSpt/1  (+7/-0 lines)
+      [changed  ] Game::ObjH.ToActionGuard/1  (+5/-0 lines)
+      [changed  ] Game::ObjH.ToActionHit/1  (+5/-0 lines)
+    [CHANGED ] Game::ObjI
+      [changed  ] Game::ObjI.A_bla_sky/0  (+2/-0 lines)
+      [changed  ] Game::ObjI.Run/0  (+17/-0 lines)
+    [CHANGED ] Game::World
+      [changed  ] Game::World.AmbushOut/4  (+42/-0 lines)
+      [changed  ] Game::World.AttackHumanVictim/0  (+6/-0 lines)
+      [changed  ] Game::World.AttackItemVictim/0  (+28/-1 lines)
+      [changed  ] Game::World.CheckAttackBody2/0  (+9/-0 lines)
+      [changed  ] Game::World.CheckCatch/2  (+6/-0 lines)
+      [changed  ] Game::World.ImplementAttack/1  (+60/-0 lines)
+      [changed  ] Game::World.Run/0  (+154/-44 lines)
+      [changed  ] Game::World.SetVictimCounters/0  (+31/-0 lines)
+      [changed  ] Game::World.SetVictimVs/0  (+6/-0 lines)
+      [changed  ] Game::World.StrikeBack/1  (+34/-0 lines)
+    [CHANGED ] HeroFighterX_fla::MainTimeline
+      [changed  ] HeroFighterX_fla::MainTimeline.CalcExpGained/4  (+0/-190 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.CoverRun/0  (+12/-3 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.DrawGamePad/0  (+6/-0 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.GamePlayRun/0  (+77/-38 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.GameSetupRun/0  (+9/-1 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.GenRulesText/0  (+61/-27 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.HeroListRun/0  (+60/-23 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.ReferFriendsRun/0  (+4/-0 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_b5/0  (+2/-2 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SetLang_en/0  (+2/-2 lines)
+      [changed  ] HeroFighterX_fla::MainTimeline.SummaryRun/0  (+6/-2 lines)
+  DoABC block #1 name='mod10-controls'
+    abc sha before: (none)
+    abc sha after : 2aa66a161d7f272a1d1072cfdb7bce8228e99e5f0257cedff2aa27644eb9aba6
+    [ADDED   ] <orphan>
+      [added    ] <orphan>.#0/0
+                 sig: anonymous_0() -> *
+      [added    ] <orphan>.#58/0
+                 sig: anonymous_58() -> *
+      [added    ] <orphan>.#123/0
+                 sig: anonymous_123() -> *
+      [added    ] <orphan>.#126/0
+                 sig: anonymous_126() -> *
+      [added    ] <orphan>.#129/0
+                 sig: anonymous_129() -> *
+      [added    ] <orphan>.#132/0
+                 sig: anonymous_132() -> *
+      [added    ] <orphan>.#135/0
+                 sig: anonymous_135() -> *
+      [added    ] <orphan>.#138/0
+                 sig: anonymous_138() -> *
+      [added    ] <orphan>.#141/0
+                 sig: anonymous_141() -> *
+      [added    ] <orphan>.#144/0
+                 sig: anonymous_144() -> *
+      [added    ] <orphan>.#147/0
+                 sig: anonymous_147() -> *
+      [added    ] <orphan>.#150/0
+                 sig: anonymous_150() -> *
+      [added    ] <orphan>.#153/0
+                 sig: anonymous_153() -> *
+      [added    ] <orphan>.#156/0
+                 sig: anonymous_156() -> *
+      [added    ] <orphan>.#159/0
+                 sig: anonymous_159() -> *
+      [added    ] <orphan>.#162/0
+                 sig: anonymous_162() -> *
+      [added    ] <orphan>.#165/0
+                 sig: anonymous_165() -> *
+      [added    ] <orphan>.#168/0
+                 sig: anonymous_168() -> *
+      [added    ] <orphan>.#171/0
+                 sig: anonymous_171() -> *
+      [added    ] <orphan>.#174/0
+                 sig: anonymous_174() -> *
+      [added    ] <orphan>.#177/0
+                 sig: anonymous_177() -> *
+      [added    ] <orphan>.#180/0
+                 sig: anonymous_180() -> *
+      [added    ] <orphan>.#183/0
+                 sig: anonymous_183() -> *
+      [added    ] <orphan>.#188/0
+                 sig: anonymous_188() -> *
+      [added    ] <orphan>.#191/0
+                 sig: anonymous_191() -> *
+      [added    ] <orphan>.#194/0
+                 sig: anonymous_194() -> *
+      [added    ] <orphan>.#197/0
+                 sig: anonymous_197() -> *
+      [added    ] <orphan>.#200/0
+                 sig: anonymous_200() -> *
+      [added    ] <orphan>.#203/0
+                 sig: anonymous_203() -> *
+      [added    ] <orphan>.#206/0
+                 sig: anonymous_206() -> *
+      [added    ] <orphan>.#209/0
+                 sig: anonymous_209() -> *
+      [added    ] <orphan>.#212/0
+                 sig: anonymous_212() -> *
+      [added    ] <orphan>.#215/0
+                 sig: anonymous_215() -> *
+      [added    ] <orphan>.#218/0
+                 sig: anonymous_218() -> *
+      [added    ] <orphan>.#221/0
+                 sig: anonymous_221() -> *
+      [added    ] <orphan>.#224/0
+                 sig: anonymous_224() -> *
+      [added    ] <orphan>.#227/0
+                 sig: anonymous_227() -> *
+      [added    ] <orphan>.#230/0
+                 sig: anonymous_230() -> *
+      [added    ] <orphan>.#233/0
+                 sig: anonymous_233() -> *
+      [added    ] <orphan>.#236/0
+                 sig: anonymous_236() -> *
+      [added    ] <orphan>.#239/0
+                 sig: anonymous_239() -> *
+      [added    ] <orphan>.#242/0
+                 sig: anonymous_242() -> *
+      [added    ] <orphan>.#245/0
+                 sig: anonymous_245() -> *
+      [added    ] <orphan>.#248/0
+                 sig: anonymous_248() -> *
+      [added    ] <orphan>.#251/0
+                 sig: anonymous_251() -> *
+      [added    ] <orphan>.#254/0
+                 sig: anonymous_254() -> *
+      [added    ] <orphan>.#257/0
+                 sig: anonymous_257() -> *
+      [added    ] <orphan>.#260/0
+                 sig: anonymous_260() -> *
+      [added    ] <orphan>.#263/0
+                 sig: anonymous_263() -> *
+      [added    ] <orphan>.#266/0
+                 sig: anonymous_266() -> *
+      [added    ] <orphan>.#269/0
+                 sig: anonymous_269() -> *
+      [added    ] <orphan>.#272/0
+                 sig: anonymous_272() -> *
+      [added    ] <orphan>.#275/0
+                 sig: anonymous_275() -> *
+      [added    ] <orphan>.#278/0
+                 sig: anonymous_278() -> *
+      [added    ] <orphan>.#281/0
+                 sig: anonymous_281() -> *
+      [added    ] <orphan>.#284/0
+                 sig: anonymous_284() -> *
+      [added    ] <orphan>.#287/0
+                 sig: anonymous_287() -> *
+      [added    ] <orphan>.#290/0
+                 sig: anonymous_290() -> *
+      [added    ] <orphan>.#293/0
+                 sig: anonymous_293() -> *
+      [added    ] <orphan>.#296/0
+                 sig: anonymous_296() -> *
+      [added    ] <orphan>.#299/0
+                 sig: anonymous_299() -> *
+      [added    ] <orphan>.#302/0
+                 sig: anonymous_302() -> *
+      [added    ] <orphan>.#305/0
+                 sig: anonymous_305() -> *
+      [added    ] <orphan>.#308/0
+                 sig: anonymous_308() -> *
+      [added    ] <orphan>.#311/0
+                 sig: anonymous_311() -> *
+      [added    ] <orphan>.#314/0
+                 sig: anonymous_314() -> *
+      [added    ] <orphan>.#317/0
+                 sig: anonymous_317() -> *
+      [added    ] <orphan>.#320/0
+                 sig: anonymous_320() -> *
+      [added    ] <orphan>.#323/0
+                 sig: anonymous_323() -> *
+      [added    ] <orphan>.#326/0
+                 sig: anonymous_326() -> *
+      [added    ] <orphan>.#329/0
+                 sig: anonymous_329() -> *
+      [added    ] <orphan>.#332/0
+                 sig: anonymous_332() -> *
+      [added    ] <orphan>.#335/0
+                 sig: anonymous_335() -> *
+      [added    ] <orphan>.#338/0
+                 sig: anonymous_338() -> *
+      [added    ] <orphan>.#341/0
+                 sig: anonymous_341() -> *
+      [added    ] <orphan>.#344/0
+                 sig: anonymous_344() -> *
+      [added    ] <orphan>.#347/0
+                 sig: anonymous_347() -> *
+      [added    ] <orphan>.#350/0
+                 sig: anonymous_350() -> *
+      [added    ] <orphan>.#353/0
+                 sig: anonymous_353() -> *
+      [added    ] <orphan>.#356/0
+                 sig: anonymous_356() -> *
+      [added    ] <orphan>.#359/0
+                 sig: anonymous_359() -> *
+      [added    ] <orphan>.#362/0
+                 sig: anonymous_362() -> *
+      [added    ] <orphan>.#365/0
+                 sig: anonymous_365() -> *
+      [added    ] <orphan>.#368/0
+                 sig: anonymous_368() -> *
+      [added    ] <orphan>.#371/0
+                 sig: anonymous_371() -> *
+      [added    ] <orphan>.#374/0
+                 sig: anonymous_374() -> *
+      [added    ] <orphan>.#377/0
+                 sig: anonymous_377() -> *
+      [added    ] <orphan>.#380/0
+                 sig: anonymous_380() -> *
+      [added    ] <orphan>.#383/0
+                 sig: anonymous_383() -> *
+      [added    ] <orphan>.#386/0
+                 sig: anonymous_386() -> *
+      [added    ] <orphan>.#389/0
+                 sig: anonymous_389() -> *
+      [added    ] <orphan>.#392/0
+                 sig: anonymous_392() -> *
+      [added    ] <orphan>.#395/0
+                 sig: anonymous_395() -> *
+      [added    ] <orphan>.#398/0
+                 sig: anonymous_398() -> *
+      [added    ] <orphan>.#401/0
+                 sig: anonymous_401() -> *
+      [added    ] <orphan>.#404/0
+                 sig: anonymous_404() -> *
+      [added    ] <orphan>.#407/0
+                 sig: anonymous_407() -> *
+      [added    ] <orphan>.#410/0
+                 sig: anonymous_410() -> *
+      [added    ] <orphan>.#413/0
+                 sig: anonymous_413() -> *
+      [added    ] <orphan>.#416/0
+                 sig: anonymous_416() -> *
+      [added    ] <orphan>.#419/0
+                 sig: anonymous_419() -> *
+      [added    ] <orphan>.#422/0
+                 sig: anonymous_422() -> *
+      [added    ] <orphan>.#425/0
+                 sig: anonymous_425() -> *
+      [added    ] <orphan>.#428/0
+                 sig: anonymous_428() -> *
+      [added    ] <orphan>.#431/0
+                 sig: anonymous_431() -> *
+      [added    ] <orphan>.#434/0
+                 sig: anonymous_434() -> *
+      [added    ] <orphan>.#437/0
+                 sig: anonymous_437() -> *
+      [added    ] <orphan>.#440/0
+                 sig: anonymous_440() -> *
+      [added    ] <orphan>.#443/0
+                 sig: anonymous_443() -> *
+      [added    ] <orphan>.#446/0
+                 sig: anonymous_446() -> *
+      [added    ] <orphan>.#449/0
+                 sig: anonymous_449() -> *
+    [ADDED   ] Mods::BattleRules
+      [added    ] Mods::BattleRules.loadPrefs/0
+                 sig: Mods:BattleRules/loadPrefs() -> void
+      [added    ] Mods::BattleRules.savePrefs/0
+                 sig: Mods:BattleRules/savePrefs() -> void
+      [added    ] Mods::BattleRules.maxValidAct/0
+                 sig: Mods:BattleRules/maxValidAct() -> int
+      [added    ] Mods::BattleRules.clampActReached/1
+                 sig: Mods:BattleRules/clampActReached(Object) -> void
+      [added    ] Mods::BattleRules.resetProgress/1
+                 sig: Mods:BattleRules/resetProgress(Object) -> void
+      [added    ] Mods::BattleRules.unlockAllProgress/1
+                 sig: Mods:BattleRules/unlockAllProgress(Object) -> void
+      [added    ] Mods::BattleRules.onHeroList/1
+                 sig: Mods:BattleRules/onHeroList(Object) -> void
+      [added    ] Mods::BattleRules.onReferFriend/1
+                 sig: Mods:BattleRules/onReferFriend(Object) -> void
+      [added    ] Mods::BattleRules.Mods:BattleRules::isCustomHeroId/1
+                 sig: Mods:BattleRules/private/isCustomHeroId(String) -> Boolean
+      [added    ] Mods::BattleRules.normalizeCustomHeroes/0
+                 sig: Mods:BattleRules/normalizeCustomHeroes() -> void
+      [added    ] Mods::BattleRules.Mods:BattleRules::stripSptHpCost/0
+                 sig: Mods:BattleRules/private/stripSptHpCost() -> void
+      [added    ] Mods::BattleRules.onCover/1
+                 sig: Mods:BattleRules/onCover(Object) -> void
+      [added    ] Mods::BattleRules.patchTexts/1
+                 sig: Mods:BattleRules/patchTexts(Object) -> void
+      [added    ] Mods::BattleRules.Mods:BattleRules::addHeroRule/3
+                 sig: Mods:BattleRules/private/addHeroRule(Array, int, int) -> void
+      [added    ] Mods::BattleRules.patchAct3Unlocks/0
+                 sig: Mods:BattleRules/patchAct3Unlocks() -> void
+      [added    ] Mods::BattleRules.patchSkills/0
+                 sig: Mods:BattleRules/patchSkills() -> void
+      [added    ] Mods::BattleRules.clearTrainingCooldown/1
+                 sig: Mods:BattleRules/clearTrainingCooldown(Object) -> void
+      [added    ] Mods::BattleRules.reset/0
+                 sig: Mods:BattleRules/reset() -> void
+      [added    ] Mods::BattleRules.bind/1
+                 sig: Mods:BattleRules/bind(Object) -> void
+      [added    ] Mods::BattleRules.restoreCustomStage/0
+                 sig: Mods:BattleRules/restoreCustomStage() -> void
+      [added    ] Mods::BattleRules.startSpectatorMatch/3
+                 sig: Mods:BattleRules/startSpectatorMatch(Object, Array, String) -> void
+      [added    ] Mods::BattleRules.startEndlessMatch/2
+                 sig: Mods:BattleRules/startEndlessMatch(Object, String) -> void
+      [added    ] Mods::BattleRules.Mods:BattleRules::spawnUnit/8
+                 sig: Mods:BattleRules/private/spawnUnit(Object, String, int, Number, Number, int, Number, Boolean) -> Object
+      [added    ] Mods::BattleRules.Mods:BattleRules::pickLoaded/2
+                 sig: Mods:BattleRules/private/pickLoaded(Array, String) -> String
+      [added    ] Mods::BattleRules.Mods:BattleRules::spawnRecruitableSoldier/4
+                 sig: Mods:BattleRules/private/spawnRecruitableSoldier(Object, String, Number, Number) -> void
+      [added    ] Mods::BattleRules.Mods:BattleRules::spawnNextEndlessWave/1
+                 sig: Mods:BattleRules/private/spawnNextEndlessWave(Object) -> void
+      [added    ] Mods::BattleRules.isPlayer/1
+                 sig: Mods:BattleRules/isPlayer(Object) -> Boolean
+      [added    ] Mods::BattleRules.isAlly/1
+                 sig: Mods:BattleRules/isAlly(Object) -> Boolean
+      [added    ] Mods::BattleRules.isCastle/1
+                 sig: Mods:BattleRules/isCastle(Object) -> Boolean
+      [added    ] Mods::BattleRules.isAllyBuilding/1
+                 sig: Mods:BattleRules/isAllyBuilding(Object) -> Boolean
+      [added    ] Mods::BattleRules.ignoreHit/1
+                 sig: Mods:BattleRules/ignoreHit(Object) -> Boolean
+      [added    ] Mods::BattleRules.ignoreAttack/2
+                 sig: Mods:BattleRules/ignoreAttack(Object, Object) -> Boolean
+      [added    ] Mods::BattleRules.armored/1
+                 sig: Mods:BattleRules/armored(Object) -> Boolean
+      [added    ] Mods::BattleRules.clearArmor/1
+                 sig: Mods:BattleRules/clearArmor(Object) -> Boolean
+      [added    ] Mods::BattleRules.guardValue/2
+                 sig: Mods:BattleRules/guardValue(Object, Number) -> Number
+      [added    ] Mods::BattleRules.damage/3
+                 sig: Mods:BattleRules/damage(Object, Object, Number) -> Number
+      [added    ] Mods::BattleRules.Mods:BattleRules::hasAlivePlayer/1
+                 sig: Mods:BattleRules/private/hasAlivePlayer(Object) -> Boolean
+      [added    ] Mods::BattleRules.endingCounter/2
+                 sig: Mods:BattleRules/endingCounter(Object, int) -> int
+      [added    ] Mods::BattleRules.afterWorld/1
+                 sig: Mods:BattleRules/afterWorld(Object) -> void
+      [added    ] Mods::BattleRules.toggleEnding/1
+                 sig: Mods:BattleRules/toggleEnding(Object) -> void
+      [added    ] Mods::BattleRules.rosterReady/1
+                 sig: Mods:BattleRules/rosterReady(Array) -> Boolean
+      [added    ] Mods::BattleRules.restoreRoster/1
+                 sig: Mods:BattleRules/restoreRoster(Object) -> void
+      [added    ] Mods::BattleRules.prepareRoster/0
+                 sig: Mods:BattleRules/prepareRoster() -> void
+      [added    ] Mods::BattleRules.execute/2
+                 sig: Mods:BattleRules/execute(Object, int) -> int
+      [added    ] Mods::BattleRules.revivePlayer/1
+                 sig: Mods:BattleRules/revivePlayer(Object) -> String
+      [added    ] Mods::BattleRules.enemyTeamName/1
+                 sig: Mods:BattleRules/enemyTeamName(int) -> String
+      [added    ] Mods::BattleRules.Mods:BattleRules::teamColorCode/1
+                 sig: Mods:BattleRules/private/teamColorCode(int) -> uint
+      [added    ] Mods::BattleRules.Mods:BattleRules::checkWarEnemy/2
+                 sig: Mods:BattleRules/private/checkWarEnemy(Object, int) -> String
+      [added    ] Mods::BattleRules.fundEnemy/2
+                 sig: Mods:BattleRules/fundEnemy(Object, int) -> String
+      [added    ] Mods::BattleRules.plunderEnemy/2
+                 sig: Mods:BattleRules/plunderEnemy(Object, int) -> String
+      [added    ] Mods::BattleRules.allyWithEnemy/2
+                 sig: Mods:BattleRules/allyWithEnemy(Object, int) -> String
+      [added    ] Mods::BattleRules.forceWin/1
+                 sig: Mods:BattleRules/forceWin(Object) -> void
+      [added    ] Mods::BattleRules.syncKeySuper/0
+                 sig: Mods:BattleRules/syncKeySuper() -> void
+      [added    ] Mods::BattleRules.layoutSuperButtons/1
+                 sig: Mods:BattleRules/layoutSuperButtons(Object) -> void
+      [added    ] Mods::BattleRules.onHeroListPost/1
+                 sig: Mods:BattleRules/onHeroListPost(Object) -> void
+      [added    ] Mods::BattleRules.<init>/0
+                 sig: anonymous_56() -> *
+      [added    ] Mods::BattleRules.<cinit>/0
+                 sig: anonymous_57() -> *
+    [ADDED   ] Mods::CustomAva_eason00
+      [added    ] Mods::CustomAva_eason00.<init>/0
+                 sig: Mods:CustomAva_eason00/CustomAva_eason00() -> *
+      [added    ] Mods::CustomAva_eason00.<cinit>/0
+                 sig: anonymous_125() -> *
+    [ADDED   ] Mods::CustomAva_heaters
+      [added    ] Mods::CustomAva_heaters.<init>/0
+                 sig: Mods:CustomAva_heaters/CustomAva_heaters() -> *
+      [added    ] Mods::CustomAva_heaters.<cinit>/0
+                 sig: anonymous_128() -> *
+    [ADDED   ] Mods::CustomAva_icblood
+      [added    ] Mods::CustomAva_icblood.<init>/0
+                 sig: Mods:CustomAva_icblood/CustomAva_icblood() -> *
+      [added    ] Mods::CustomAva_icblood.<cinit>/0
+                 sig: anonymous_131() -> *
+    [ADDED   ] Mods::CustomAva_jeatles
+      [added    ] Mods::CustomAva_jeatles.<init>/0
+                 sig: Mods:CustomAva_jeatles/CustomAva_jeatles() -> *
+      [added    ] Mods::CustomAva_jeatles.<cinit>/0
+                 sig: anonymous_134() -> *
+    [ADDED   ] Mods::CustomAva_just
+      [added    ] Mods::CustomAva_just.<init>/0
+                 sig: Mods:CustomAva_just/CustomAva_just() -> *
+      [added    ] Mods::CustomAva_just.<cinit>/0
+                 sig: anonymous_137() -> *
+    [ADDED   ] Mods::CustomAva_king
+      [added    ] Mods::CustomAva_king.<init>/0
+                 sig: Mods:CustomAva_king/CustomAva_king() -> *
+      [added    ] Mods::CustomAva_king.<cinit>/0
+                 sig: anonymous_140() -> *
+    [ADDED   ] Mods::CustomAva_leo0
+      [added    ] Mods::CustomAva_leo0.<init>/0
+                 sig: Mods:CustomAva_leo0/CustomAva_leo0() -> *
+      [added    ] Mods::CustomAva_leo0.<cinit>/0
+                 sig: anonymous_143() -> *
+    [ADDED   ] Mods::CustomAva_lincoln
+      [added    ] Mods::CustomAva_lincoln.<init>/0
+                 sig: Mods:CustomAva_lincoln/CustomAva_lincoln() -> *
+      [added    ] Mods::CustomAva_lincoln.<cinit>/0
+                 sig: anonymous_146() -> *
+    [ADDED   ] Mods::CustomAva_lincoln1
+      [added    ] Mods::CustomAva_lincoln1.<init>/0
+                 sig: Mods:CustomAva_lincoln1/CustomAva_lincoln1() -> *
+      [added    ] Mods::CustomAva_lincoln1.<cinit>/0
+                 sig: anonymous_149() -> *
+    [ADDED   ] Mods::CustomAva_lincoln2
+      [added    ] Mods::CustomAva_lincoln2.<init>/0
+                 sig: Mods:CustomAva_lincoln2/CustomAva_lincoln2() -> *
+      [added    ] Mods::CustomAva_lincoln2.<cinit>/0
+                 sig: anonymous_152() -> *
+    [ADDED   ] Mods::CustomAva_lucas2
+      [added    ] Mods::CustomAva_lucas2.<init>/0
+                 sig: Mods:CustomAva_lucas2/CustomAva_lucas2() -> *
+      [added    ] Mods::CustomAva_lucas2.<cinit>/0
+                 sig: anonymous_155() -> *
+    [ADDED   ] Mods::CustomAva_qilu
+      [added    ] Mods::CustomAva_qilu.<init>/0
+                 sig: Mods:CustomAva_qilu/CustomAva_qilu() -> *
+      [added    ] Mods::CustomAva_qilu.<cinit>/0
+                 sig: anonymous_158() -> *
+    [ADDED   ] Mods::CustomAva_siczzy
+      [added    ] Mods::CustomAva_siczzy.<init>/0
+                 sig: Mods:CustomAva_siczzy/CustomAva_siczzy() -> *
+      [added    ] Mods::CustomAva_siczzy.<cinit>/0
+                 sig: anonymous_161() -> *
+    [ADDED   ] Mods::CustomAva_sku2
+      [added    ] Mods::CustomAva_sku2.<init>/0
+                 sig: Mods:CustomAva_sku2/CustomAva_sku2() -> *
+      [added    ] Mods::CustomAva_sku2.<cinit>/0
+                 sig: anonymous_164() -> *
+    [ADDED   ] Mods::CustomAva_thunders
+      [added    ] Mods::CustomAva_thunders.<init>/0
+                 sig: Mods:CustomAva_thunders/CustomAva_thunders() -> *
+      [added    ] Mods::CustomAva_thunders.<cinit>/0
+                 sig: anonymous_167() -> *
+    [ADDED   ] Mods::CustomAva_tienp
+      [added    ] Mods::CustomAva_tienp.<init>/0
+                 sig: Mods:CustomAva_tienp/CustomAva_tienp() -> *
+      [added    ] Mods::CustomAva_tienp.<cinit>/0
+                 sig: anonymous_170() -> *
+    [ADDED   ] Mods::CustomAva_tiger
+      [added    ] Mods::CustomAva_tiger.<init>/0
+                 sig: Mods:CustomAva_tiger/CustomAva_tiger() -> *
+      [added    ] Mods::CustomAva_tiger.<cinit>/0
+                 sig: anonymous_173() -> *
+    [ADDED   ] Mods::CustomAva_tlucas
+      [added    ] Mods::CustomAva_tlucas.<init>/0
+                 sig: Mods:CustomAva_tlucas/CustomAva_tlucas() -> *
+      [added    ] Mods::CustomAva_tlucas.<cinit>/0
+                 sig: anonymous_176() -> *
+    [ADDED   ] Mods::CustomAva_trevor
+      [added    ] Mods::CustomAva_trevor.<init>/0
+                 sig: Mods:CustomAva_trevor/CustomAva_trevor() -> *
+      [added    ] Mods::CustomAva_trevor.<cinit>/0
+                 sig: anonymous_179() -> *
+    [ADDED   ] Mods::CustomAva_zous
+      [added    ] Mods::CustomAva_zous.<init>/0
+                 sig: Mods:CustomAva_zous/CustomAva_zous() -> *
+      [added    ] Mods::CustomAva_zous.<cinit>/0
+                 sig: anonymous_182() -> *
+    [ADDED   ] Mods::CustomHeroRegistry
+      [added    ] Mods::CustomHeroRegistry.register/0
+                 sig: Mods:CustomHeroRegistry/register() -> void
+      [added    ] Mods::CustomHeroRegistry.registerMoves/1
+                 sig: Mods:CustomHeroRegistry/registerMoves(Object) -> void
+      [added    ] Mods::CustomHeroRegistry.<init>/0
+                 sig: anonymous_186() -> *
+      [added    ] Mods::CustomHeroRegistry.<cinit>/0
+                 sig: anonymous_187() -> *
+    [ADDED   ] Mods::CustomSpt_eason00
+      [added    ] Mods::CustomSpt_eason00.<init>/0
+                 sig: Mods:CustomSpt_eason00/CustomSpt_eason00() -> *
+      [added    ] Mods::CustomSpt_eason00.<cinit>/0
+                 sig: anonymous_190() -> *
+    [ADDED   ] Mods::CustomSpt_heaters
+      [added    ] Mods::CustomSpt_heaters.<init>/0
+                 sig: Mods:CustomSpt_heaters/CustomSpt_heaters() -> *
+      [added    ] Mods::CustomSpt_heaters.<cinit>/0
+                 sig: anonymous_193() -> *
+    [ADDED   ] Mods::CustomSpt_icbig
+      [added    ] Mods::CustomSpt_icbig.<init>/0
+                 sig: Mods:CustomSpt_icbig/CustomSpt_icbig() -> *
+      [added    ] Mods::CustomSpt_icbig.<cinit>/0
+                 sig: anonymous_196() -> *
+    [ADDED   ] Mods::CustomSpt_icblood
+      [added    ] Mods::CustomSpt_icblood.<init>/0
+                 sig: Mods:CustomSpt_icblood/CustomSpt_icblood() -> *
+      [added    ] Mods::CustomSpt_icblood.<cinit>/0
+                 sig: anonymous_199() -> *
+    [ADDED   ] Mods::CustomSpt_icdra
+      [added    ] Mods::CustomSpt_icdra.<init>/0
+                 sig: Mods:CustomSpt_icdra/CustomSpt_icdra() -> *
+      [added    ] Mods::CustomSpt_icdra.<cinit>/0
+                 sig: anonymous_202() -> *
+    [ADDED   ] Mods::CustomSpt_icex
+      [added    ] Mods::CustomSpt_icex.<init>/0
+                 sig: Mods:CustomSpt_icex/CustomSpt_icex() -> *
+      [added    ] Mods::CustomSpt_icex.<cinit>/0
+                 sig: anonymous_205() -> *
+    [ADDED   ] Mods::CustomSpt_icman
+      [added    ] Mods::CustomSpt_icman.<init>/0
+                 sig: Mods:CustomSpt_icman/CustomSpt_icman() -> *
+      [added    ] Mods::CustomSpt_icman.<cinit>/0
+                 sig: anonymous_208() -> *
+    [ADDED   ] Mods::CustomSpt_icsmall
+      [added    ] Mods::CustomSpt_icsmall.<init>/0
+                 sig: Mods:CustomSpt_icsmall/CustomSpt_icsmall() -> *
+      [added    ] Mods::CustomSpt_icsmall.<cinit>/0
+                 sig: anonymous_211() -> *
+    [ADDED   ] Mods::CustomSpt_jeatles
+      [added    ] Mods::CustomSpt_jeatles.<init>/0
+                 sig: Mods:CustomSpt_jeatles/CustomSpt_jeatles() -> *
+      [added    ] Mods::CustomSpt_jeatles.<cinit>/0
+                 sig: anonymous_214() -> *
+    [ADDED   ] Mods::CustomSpt_julian
+      [added    ] Mods::CustomSpt_julian.<init>/0
+                 sig: Mods:CustomSpt_julian/CustomSpt_julian() -> *
+      [added    ] Mods::CustomSpt_julian.<cinit>/0
+                 sig: anonymous_217() -> *
+    [ADDED   ] Mods::CustomSpt_just
+      [added    ] Mods::CustomSpt_just.<init>/0
+                 sig: Mods:CustomSpt_just/CustomSpt_just() -> *
+      [added    ] Mods::CustomSpt_just.<cinit>/0
+                 sig: anonymous_220() -> *
+    [ADDED   ] Mods::CustomSpt_king
+      [added    ] Mods::CustomSpt_king.<init>/0
+                 sig: Mods:CustomSpt_king/CustomSpt_king() -> *
+      [added    ] Mods::CustomSpt_king.<cinit>/0
+                 sig: anonymous_223() -> *
+    [ADDED   ] Mods::CustomSpt_leo0
+      [added    ] Mods::CustomSpt_leo0.<init>/0
+                 sig: Mods:CustomSpt_leo0/CustomSpt_leo0() -> *
+      [added    ] Mods::CustomSpt_leo0.<cinit>/0
+                 sig: anonymous_226() -> *
+    [ADDED   ] Mods::CustomSpt_licman
+      [added    ] Mods::CustomSpt_licman.<init>/0
+                 sig: Mods:CustomSpt_licman/CustomSpt_licman() -> *
+      [added    ] Mods::CustomSpt_licman.<cinit>/0
+                 sig: anonymous_229() -> *
+    [ADDED   ] Mods::CustomSpt_licman0
+      [added    ] Mods::CustomSpt_licman0.<init>/0
+                 sig: Mods:CustomSpt_licman0/CustomSpt_licman0() -> *
+      [added    ] Mods::CustomSpt_licman0.<cinit>/0
+                 sig: anonymous_232() -> *
+    [ADDED   ] Mods::CustomSpt_lincoln
+      [added    ] Mods::CustomSpt_lincoln.<init>/0
+                 sig: Mods:CustomSpt_lincoln/CustomSpt_lincoln() -> *
+      [added    ] Mods::CustomSpt_lincoln.<cinit>/0
+                 sig: anonymous_235() -> *
+    [ADDED   ] Mods::CustomSpt_lincoln1
+      [added    ] Mods::CustomSpt_lincoln1.<init>/0
+                 sig: Mods:CustomSpt_lincoln1/CustomSpt_lincoln1() -> *
+      [added    ] Mods::CustomSpt_lincoln1.<cinit>/0
+                 sig: anonymous_238() -> *
+    [ADDED   ] Mods::CustomSpt_lincoln2
+      [added    ] Mods::CustomSpt_lincoln2.<init>/0
+                 sig: Mods:CustomSpt_lincoln2/CustomSpt_lincoln2() -> *
+      [added    ] Mods::CustomSpt_lincoln2.<cinit>/0
+                 sig: anonymous_241() -> *
+    [ADDED   ] Mods::CustomSpt_lskull
+      [added    ] Mods::CustomSpt_lskull.<init>/0
+                 sig: Mods:CustomSpt_lskull/CustomSpt_lskull() -> *
+      [added    ] Mods::CustomSpt_lskull.<cinit>/0
+                 sig: anonymous_244() -> *
+    [ADDED   ] Mods::CustomSpt_lucas2
+      [added    ] Mods::CustomSpt_lucas2.<init>/0
+                 sig: Mods:CustomSpt_lucas2/CustomSpt_lucas2() -> *
+      [added    ] Mods::CustomSpt_lucas2.<cinit>/0
+                 sig: anonymous_247() -> *
+    [ADDED   ] Mods::CustomSpt_qilu
+      [added    ] Mods::CustomSpt_qilu.<init>/0
+                 sig: Mods:CustomSpt_qilu/CustomSpt_qilu() -> *
+      [added    ] Mods::CustomSpt_qilu.<cinit>/0
+                 sig: anonymous_250() -> *
+    [ADDED   ] Mods::CustomSpt_siczzy
+      [added    ] Mods::CustomSpt_siczzy.<init>/0
+                 sig: Mods:CustomSpt_siczzy/CustomSpt_siczzy() -> *
+      [added    ] Mods::CustomSpt_siczzy.<cinit>/0
+                 sig: anonymous_253() -> *
+    [ADDED   ] Mods::CustomSpt_sku2
+      [added    ] Mods::CustomSpt_sku2.<init>/0
+                 sig: Mods:CustomSpt_sku2/CustomSpt_sku2() -> *
+      [added    ] Mods::CustomSpt_sku2.<cinit>/0
+                 sig: anonymous_256() -> *
+    [ADDED   ] Mods::CustomSpt_thunders
+      [added    ] Mods::CustomSpt_thunders.<init>/0
+                 sig: Mods:CustomSpt_thunders/CustomSpt_thunders() -> *
+      [added    ] Mods::CustomSpt_thunders.<cinit>/0
+                 sig: anonymous_259() -> *
+    [ADDED   ] Mods::CustomSpt_tienp
+      [added    ] Mods::CustomSpt_tienp.<init>/0
+                 sig: Mods:CustomSpt_tienp/CustomSpt_tienp() -> *
+      [added    ] Mods::CustomSpt_tienp.<cinit>/0
+                 sig: anonymous_262() -> *
+    [ADDED   ] Mods::CustomSpt_tiger
+      [added    ] Mods::CustomSpt_tiger.<init>/0
+                 sig: Mods:CustomSpt_tiger/CustomSpt_tiger() -> *
+      [added    ] Mods::CustomSpt_tiger.<cinit>/0
+                 sig: anonymous_265() -> *
+    [ADDED   ] Mods::CustomSpt_tlucas
+      [added    ] Mods::CustomSpt_tlucas.<init>/0
+                 sig: Mods:CustomSpt_tlucas/CustomSpt_tlucas() -> *
+      [added    ] Mods::CustomSpt_tlucas.<cinit>/0
+                 sig: anonymous_268() -> *
+    [ADDED   ] Mods::CustomSpt_trevor
+      [added    ] Mods::CustomSpt_trevor.<init>/0
+                 sig: Mods:CustomSpt_trevor/CustomSpt_trevor() -> *
+      [added    ] Mods::CustomSpt_trevor.<cinit>/0
+                 sig: anonymous_271() -> *
+    [ADDED   ] Mods::CustomSpt_trevor0
+      [added    ] Mods::CustomSpt_trevor0.<init>/0
+                 sig: Mods:CustomSpt_trevor0/CustomSpt_trevor0() -> *
+      [added    ] Mods::CustomSpt_trevor0.<cinit>/0
+                 sig: anonymous_274() -> *
+    [ADDED   ] Mods::CustomSpt_zous
+      [added    ] Mods::CustomSpt_zous.<init>/0
+                 sig: Mods:CustomSpt_zous/CustomSpt_zous() -> *
+      [added    ] Mods::CustomSpt_zous.<cinit>/0
+                 sig: anonymous_277() -> *
+    [ADDED   ] Mods::CustomSpt_zskull
+      [added    ] Mods::CustomSpt_zskull.<init>/0
+                 sig: Mods:CustomSpt_zskull/CustomSpt_zskull() -> *
+      [added    ] Mods::CustomSpt_zskull.<cinit>/0
+                 sig: anonymous_280() -> *
+    [ADDED   ] Mods::SummonMenu
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::total/0
+                 sig: Mods:SummonMenu/private/total() -> int
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::label/1
+                 sig: Mods:SummonMenu/private/label(String) -> String
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::text/7
+                 sig: Mods:SummonMenu/private/text(String, Number, Number, Number, Number, int, uint) -> flash.text::TextField
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::inputBox/7
+                 sig: Mods:SummonMenu/private/inputBox(String, String, Number, Number, Number, Number, Function) -> flash.text::TextField
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::onAtkChange/1
+                 sig: Mods:SummonMenu/private/onAtkChange(flash.events::Event) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::onAllyAtkChange/1
+                 sig: Mods:SummonMenu/private/onAllyAtkChange(flash.events::Event) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::button/7
+                 sig: Mods:SummonMenu/private/button(String, String, Number, Number, Number, Number, uint) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::slider/5
+                 sig: Mods:SummonMenu/private/slider(String, Number, Number, Number, Number) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::render/0
+                 sig: Mods:SummonMenu/private/render() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::state/1
+                 sig: Mods:SummonMenu/private/state(Boolean) -> String
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::renderSettings/0
+                 sig: Mods:SummonMenu/private/renderSettings() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::renderOther/0
+                 sig: Mods:SummonMenu/private/renderOther() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::nameOf/1
+                 sig: Mods:SummonMenu/private/nameOf(Object) -> String
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::blockEvent/1
+                 sig: Mods:SummonMenu/private/blockEvent(flash.events::Event) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::clearInput/0
+                 sig: Mods:SummonMenu/private/clearInput() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::act/1
+                 sig: Mods:SummonMenu/private/act(String) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::dragValue/2
+                 sig: Mods:SummonMenu/private/dragValue(Number, Number) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::isSlider/1
+                 sig: Mods:SummonMenu/private/isSlider(String) -> Boolean
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::isInput/1
+                 sig: Mods:SummonMenu/private/isInput(Object) -> Boolean
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::mouseDown/1
+                 sig: Mods:SummonMenu/private/mouseDown(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::mouseMove/1
+                 sig: Mods:SummonMenu/private/mouseMove(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::mouseUp/1
+                 sig: Mods:SummonMenu/private/mouseUp(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::mouseClick/1
+                 sig: Mods:SummonMenu/private/mouseClick(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::touchBegin/1
+                 sig: Mods:SummonMenu/private/touchBegin(flash.events::TouchEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::touchMove/1
+                 sig: Mods:SummonMenu/private/touchMove(flash.events::TouchEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::touchEnd/1
+                 sig: Mods:SummonMenu/private/touchEnd(flash.events::TouchEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::needFile/2
+                 sig: Mods:SummonMenu/private/needFile(Array, String) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::limbReady/2
+                 sig: Mods:SummonMenu/private/limbReady(Object, Boolean) -> Boolean
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::prepareSpt/2
+                 sig: Mods:SummonMenu/private/prepareSpt(String, Object) -> Boolean
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::requestResources/0
+                 sig: Mods:SummonMenu/private/requestResources() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::ready/0
+                 sig: Mods:SummonMenu/private/ready() -> Boolean
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::strictPlayer/0
+                 sig: Mods:SummonMenu/private/strictPlayer() -> Object
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::player/0
+                 sig: Mods:SummonMenu/private/player() -> Object
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::mountPlayerHorse/2
+                 sig: Mods:SummonMenu/private/mountPlayerHorse(Object, String) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::spawn/3
+                 sig: Mods:SummonMenu/private/spawn(Object, Object, int) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::execute/0
+                 sig: Mods:SummonMenu/private/execute() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::hide/0
+                 sig: Mods:SummonMenu/private/hide() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::frame/1
+                 sig: Mods:SummonMenu/private/frame(flash.events::Event) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::unlockedHeroes/0
+                 sig: Mods:SummonMenu/private/unlockedHeroes() -> Array
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::specMaps/0
+                 sig: Mods:SummonMenu/private/specMaps() -> Array
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::mapBtn/8
+                 sig: Mods:SummonMenu/private/mapBtn(flash.display::Sprite, String, String, Number, Number, Number, Number, uint) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::mapTxt/8
+                 sig: Mods:SummonMenu/private/mapTxt(flash.display::Sprite, String, Number, Number, Number, Number, int, uint) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay/0
+                 sig: Mods:SummonMenu/private/renderMapOverlay() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::onMapClick/1
+                 sig: Mods:SummonMenu/private/onMapClick(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::onMapAct/1
+                 sig: Mods:SummonMenu/private/onMapAct(String) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::onOptClick/1
+                 sig: Mods:SummonMenu/private/onOptClick(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::onOptAct/1
+                 sig: Mods:SummonMenu/private/onOptAct(String) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay/0
+                 sig: Mods:SummonMenu/private/updateOptionsOverlay() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::updateMapOverlay/1
+                 sig: Mods:SummonMenu/private/updateMapOverlay(Boolean) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::updateCoverOverlay/0
+                 sig: Mods:SummonMenu/private/updateCoverOverlay() -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::update/1
+                 sig: Mods:SummonMenu/private/update(flash.events::Event) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay::<nested fn 0>/1
+                 sig: anonymous_110(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::renderMapOverlay::<nested fn 1>/1
+                 sig: anonymous_111(flash.events::TouchEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay::<nested fn 0>/1
+                 sig: anonymous_112(flash.events::MouseEvent) -> void
+      [added    ] Mods::SummonMenu.Mods:SummonMenu::updateOptionsOverlay::<nested fn 1>/1
+                 sig: anonymous_113(flash.events::TouchEvent) -> void
+      [added    ] Mods::SummonMenu.install/1
+                 sig: Mods:SummonMenu/install(Object) -> void
+      [added    ] Mods::SummonMenu.catalog/1
+                 sig: Mods:SummonMenu/catalog(int) -> Array
+      [added    ] Mods::SummonMenu.baseId/1
+                 sig: Mods:SummonMenu/baseId(String) -> String
+      [added    ] Mods::SummonMenu.mountId/1
+                 sig: Mods:SummonMenu/mountId(String) -> String
+      [added    ] Mods::SummonMenu.countValue/1
+                 sig: Mods:SummonMenu/countValue(Number) -> int
+      [added    ] Mods::SummonMenu.hpValue/1
+                 sig: Mods:SummonMenu/hpValue(Number) -> Number
+      [added    ] Mods::SummonMenu.teamValue/1
+                 sig: Mods:SummonMenu/teamValue(Number) -> int
+      [added    ] Mods::SummonMenu.<init>/1
+                 sig: Mods:SummonMenu/SummonMenu(Object) -> *
+      [added    ] Mods::SummonMenu.<cinit>/0
+                 sig: anonymous_122() -> *
+    [ADDED   ] button_move_39
+      [added    ] button_move_39.<init>/0
+                 sig: button_move_39/button_move_39() -> *
+      [added    ] button_move_39.<cinit>/0
+                 sig: anonymous_283() -> *
+    [ADDED   ] button_move_40
+      [added    ] button_move_40.<init>/0
+                 sig: button_move_40/button_move_40() -> *
+      [added    ] button_move_40.<cinit>/0
+                 sig: anonymous_286() -> *
+    [ADDED   ] button_move_41
+      [added    ] button_move_41.<init>/0
+                 sig: button_move_41/button_move_41() -> *
+      [added    ] button_move_41.<cinit>/0
+                 sig: anonymous_289() -> *
+    [ADDED   ] button_move_42
+      [added    ] button_move_42.<init>/0
+                 sig: button_move_42/button_move_42() -> *
+      [added    ] button_move_42.<cinit>/0
+                 sig: anonymous_292() -> *
+    [ADDED   ] button_move_43
+      [added    ] button_move_43.<init>/0
+                 sig: button_move_43/button_move_43() -> *
+      [added    ] button_move_43.<cinit>/0
+                 sig: anonymous_295() -> *
+    [ADDED   ] button_move_44
+      [added    ] button_move_44.<init>/0
+                 sig: button_move_44/button_move_44() -> *
+      [added    ] button_move_44.<cinit>/0
+                 sig: anonymous_298() -> *
+    [ADDED   ] button_move_45
+      [added    ] button_move_45.<init>/0
+                 sig: button_move_45/button_move_45() -> *
+      [added    ] button_move_45.<cinit>/0
+                 sig: anonymous_301() -> *
+    [ADDED   ] button_move_46
+      [added    ] button_move_46.<init>/0
+                 sig: button_move_46/button_move_46() -> *
+      [added    ] button_move_46.<cinit>/0
+                 sig: anonymous_304() -> *
+    [ADDED   ] button_move_47
+      [added    ] button_move_47.<init>/0
+                 sig: button_move_47/button_move_47() -> *
+      [added    ] button_move_47.<cinit>/0
+                 sig: anonymous_307() -> *
+    [ADDED   ] button_move_48
+      [added    ] button_move_48.<init>/0
+                 sig: button_move_48/button_move_48() -> *
+      [added    ] button_move_48.<cinit>/0
+                 sig: anonymous_310() -> *
+    [ADDED   ] button_move_49
+      [added    ] button_move_49.<init>/0
+                 sig: button_move_49/button_move_49() -> *
+      [added    ] button_move_49.<cinit>/0
+                 sig: anonymous_313() -> *
+    [ADDED   ] button_move_50
+      [added    ] button_move_50.<init>/0
+                 sig: button_move_50/button_move_50() -> *
+      [added    ] button_move_50.<cinit>/0
+                 sig: anonymous_316() -> *
+    [ADDED   ] button_move_51
+      [added    ] button_move_51.<init>/0
+                 sig: button_move_51/button_move_51() -> *
+      [added    ] button_move_51.<cinit>/0
+                 sig: anonymous_319() -> *
+    [ADDED   ] button_move_52
+      [added    ] button_move_52.<init>/0
+                 sig: button_move_52/button_move_52() -> *
+      [added    ] button_move_52.<cinit>/0
+                 sig: anonymous_322() -> *
+    [ADDED   ] button_move_53
+      [added    ] button_move_53.<init>/0
+                 sig: button_move_53/button_move_53() -> *
+      [added    ] button_move_53.<cinit>/0
+                 sig: anonymous_325() -> *
+    [ADDED   ] button_move_54
+      [added    ] button_move_54.<init>/0
+                 sig: button_move_54/button_move_54() -> *
+      [added    ] button_move_54.<cinit>/0
+                 sig: anonymous_328() -> *
+    [ADDED   ] button_move_55
+      [added    ] button_move_55.<init>/0
+                 sig: button_move_55/button_move_55() -> *
+      [added    ] button_move_55.<cinit>/0
+                 sig: anonymous_331() -> *
+    [ADDED   ] button_move_56
+      [added    ] button_move_56.<init>/0
+                 sig: button_move_56/button_move_56() -> *
+      [added    ] button_move_56.<cinit>/0
+                 sig: anonymous_334() -> *
+    [ADDED   ] button_move_57
+      [added    ] button_move_57.<init>/0
+                 sig: button_move_57/button_move_57() -> *
+      [added    ] button_move_57.<cinit>/0
+                 sig: anonymous_337() -> *
+    [ADDED   ] button_move_58
+      [added    ] button_move_58.<init>/0
+                 sig: button_move_58/button_move_58() -> *
+      [added    ] button_move_58.<cinit>/0
+                 sig: anonymous_340() -> *
+    [ADDED   ] button_move_59
+      [added    ] button_move_59.<init>/0
+                 sig: button_move_59/button_move_59() -> *
+      [added    ] button_move_59.<cinit>/0
+                 sig: anonymous_343() -> *
+    [ADDED   ] button_move_60
+      [added    ] button_move_60.<init>/0
+                 sig: button_move_60/button_move_60() -> *
+      [added    ] button_move_60.<cinit>/0
+                 sig: anonymous_346() -> *
+    [ADDED   ] button_move_61
+      [added    ] button_move_61.<init>/0
+                 sig: button_move_61/button_move_61() -> *
+      [added    ] button_move_61.<cinit>/0
+                 sig: anonymous_349() -> *
+    [ADDED   ] button_move_62
+      [added    ] button_move_62.<init>/0
+                 sig: button_move_62/button_move_62() -> *
+      [added    ] button_move_62.<cinit>/0
+                 sig: anonymous_352() -> *
+    [ADDED   ] button_move_63
+      [added    ] button_move_63.<init>/0
+                 sig: button_move_63/button_move_63() -> *
+      [added    ] button_move_63.<cinit>/0
+                 sig: anonymous_355() -> *
+    [ADDED   ] button_move_64
+      [added    ] button_move_64.<init>/0
+                 sig: button_move_64/button_move_64() -> *
+      [added    ] button_move_64.<cinit>/0
+                 sig: anonymous_358() -> *
+    [ADDED   ] button_move_65
+      [added    ] button_move_65.<init>/0
+                 sig: button_move_65/button_move_65() -> *
+      [added    ] button_move_65.<cinit>/0
+                 sig: anonymous_361() -> *
+    [ADDED   ] button_move_66
+      [added    ] button_move_66.<init>/0
+                 sig: button_move_66/button_move_66() -> *
+      [added    ] button_move_66.<cinit>/0
+                 sig: anonymous_364() -> *
+    [ADDED   ] button_move_67
+      [added    ] button_move_67.<init>/0
+                 sig: button_move_67/button_move_67() -> *
+      [added    ] button_move_67.<cinit>/0
+                 sig: anonymous_367() -> *
+    [ADDED   ] button_move_68
+      [added    ] button_move_68.<init>/0
+                 sig: button_move_68/button_move_68() -> *
+      [added    ] button_move_68.<cinit>/0
+                 sig: anonymous_370() -> *
+    [ADDED   ] button_move_69
+      [added    ] button_move_69.<init>/0
+                 sig: button_move_69/button_move_69() -> *
+      [added    ] button_move_69.<cinit>/0
+                 sig: anonymous_373() -> *
+    [ADDED   ] button_move_70
+      [added    ] button_move_70.<init>/0
+                 sig: button_move_70/button_move_70() -> *
+      [added    ] button_move_70.<cinit>/0
+                 sig: anonymous_376() -> *
+    [ADDED   ] button_move_71
+      [added    ] button_move_71.<init>/0
+                 sig: button_move_71/button_move_71() -> *
+      [added    ] button_move_71.<cinit>/0
+                 sig: anonymous_379() -> *
+    [ADDED   ] button_move_72
+      [added    ] button_move_72.<init>/0
+                 sig: button_move_72/button_move_72() -> *
+      [added    ] button_move_72.<cinit>/0
+                 sig: anonymous_382() -> *
+    [ADDED   ] button_move_73
+      [added    ] button_move_73.<init>/0
+                 sig: button_move_73/button_move_73() -> *
+      [added    ] button_move_73.<cinit>/0
+                 sig: anonymous_385() -> *
+    [ADDED   ] button_move_74
+      [added    ] button_move_74.<init>/0
+                 sig: button_move_74/button_move_74() -> *
+      [added    ] button_move_74.<cinit>/0
+                 sig: anonymous_388() -> *
+    [ADDED   ] button_move_75
+      [added    ] button_move_75.<init>/0
+                 sig: button_move_75/button_move_75() -> *
+      [added    ] button_move_75.<cinit>/0
+                 sig: anonymous_391() -> *
+    [ADDED   ] button_move_76
+      [added    ] button_move_76.<init>/0
+                 sig: button_move_76/button_move_76() -> *
+      [added    ] button_move_76.<cinit>/0
+                 sig: anonymous_394() -> *
+    [ADDED   ] button_move_77
+      [added    ] button_move_77.<init>/0
+                 sig: button_move_77/button_move_77() -> *
+      [added    ] button_move_77.<cinit>/0
+                 sig: anonymous_397() -> *
+    [ADDED   ] button_move_78
+      [added    ] button_move_78.<init>/0
+                 sig: button_move_78/button_move_78() -> *
+      [added    ] button_move_78.<cinit>/0
+                 sig: anonymous_400() -> *
+    [ADDED   ] button_move_79
+      [added    ] button_move_79.<init>/0
+                 sig: button_move_79/button_move_79() -> *
+      [added    ] button_move_79.<cinit>/0
+                 sig: anonymous_403() -> *
+    [ADDED   ] button_move_80
+      [added    ] button_move_80.<init>/0
+                 sig: button_move_80/button_move_80() -> *
+      [added    ] button_move_80.<cinit>/0
+                 sig: anonymous_406() -> *
+    [ADDED   ] button_move_81
+      [added    ] button_move_81.<init>/0
+                 sig: button_move_81/button_move_81() -> *
+      [added    ] button_move_81.<cinit>/0
+                 sig: anonymous_409() -> *
+    [ADDED   ] button_move_82
+      [added    ] button_move_82.<init>/0
+                 sig: button_move_82/button_move_82() -> *
+      [added    ] button_move_82.<cinit>/0
+                 sig: anonymous_412() -> *
+    [ADDED   ] button_move_83
+      [added    ] button_move_83.<init>/0
+                 sig: button_move_83/button_move_83() -> *
+      [added    ] button_move_83.<cinit>/0
+                 sig: anonymous_415() -> *
+    [ADDED   ] button_move_84
+      [added    ] button_move_84.<init>/0
+                 sig: button_move_84/button_move_84() -> *
+      [added    ] button_move_84.<cinit>/0
+                 sig: anonymous_418() -> *
+    [ADDED   ] button_move_85
+      [added    ] button_move_85.<init>/0
+                 sig: button_move_85/button_move_85() -> *
+      [added    ] button_move_85.<cinit>/0
+                 sig: anonymous_421() -> *
+    [ADDED   ] button_move_86
+      [added    ] button_move_86.<init>/0
+                 sig: button_move_86/button_move_86() -> *
+      [added    ] button_move_86.<cinit>/0
+                 sig: anonymous_424() -> *
+    [ADDED   ] button_move_87
+      [added    ] button_move_87.<init>/0
+                 sig: button_move_87/button_move_87() -> *
+      [added    ] button_move_87.<cinit>/0
+                 sig: anonymous_427() -> *
+    [ADDED   ] button_move_88
+      [added    ] button_move_88.<init>/0
+                 sig: button_move_88/button_move_88() -> *
+      [added    ] button_move_88.<cinit>/0
+                 sig: anonymous_430() -> *
+    [ADDED   ] button_move_89
+      [added    ] button_move_89.<init>/0
+                 sig: button_move_89/button_move_89() -> *
+      [added    ] button_move_89.<cinit>/0
+                 sig: anonymous_433() -> *
+    [ADDED   ] button_move_90
+      [added    ] button_move_90.<init>/0
+                 sig: button_move_90/button_move_90() -> *
+      [added    ] button_move_90.<cinit>/0
+                 sig: anonymous_436() -> *
+    [ADDED   ] button_move_91
+      [added    ] button_move_91.<init>/0
+                 sig: button_move_91/button_move_91() -> *
+      [added    ] button_move_91.<cinit>/0
+                 sig: anonymous_439() -> *
+    [ADDED   ] button_move_92
+      [added    ] button_move_92.<init>/0
+                 sig: button_move_92/button_move_92() -> *
+      [added    ] button_move_92.<cinit>/0
+                 sig: anonymous_442() -> *
+    [ADDED   ] button_move_93
+      [added    ] button_move_93.<init>/0
+                 sig: button_move_93/button_move_93() -> *
+      [added    ] button_move_93.<cinit>/0
+                 sig: anonymous_445() -> *
+    [ADDED   ] button_move_94
+      [added    ] button_move_94.<init>/0
+                 sig: button_move_94/button_move_94() -> *
+      [added    ] button_move_94.<cinit>/0
+                 sig: anonymous_448() -> *
+    [ADDED   ] button_move_95
+      [added    ] button_move_95.<init>/0
+                 sig: button_move_95/button_move_95() -> *
+      [added    ] button_move_95.<cinit>/0
+                 sig: anonymous_451() -> *
+
+UNIFIED BYTECODE DIFFS (43 changed method(s); showing up to 80 methods)
+
+  --- Game::ObjH.Run/0 ---
+  before sig: anonymous_1913() -> void
+  after  sig: anonymous_1913() -> void
+  --- before:Game::ObjH.Run/0
+  +++ after:Game::ObjH.Run/0
+  @@ -1,5 +1,62 @@
+   getlocal_0
+   pushscope
+  +getlocal_0
+  +getproperty outerBound
+  +iffalse label_
+  +getlocal_0
+  +getproperty type
+  +getlex Data::Spt
+  +getproperty HUMAN
+  +ifne label_
+  +getlocal_0
+  +getproperty team
+  +pushbyte 0
+  +ifle label_
+  +getlocal_0
+  +getproperty con
+  +pushbyte 255
+  +ifne label_
+  +getlocal_0
+  +getproperty hp
+  +pushbyte 0
+  +ifle label_
+  +getlex Data::Global
+  +getproperty playing_mode
+  +getlex Game::C
+  +getproperty mode_mission
+  +ifeq label_
+  +getlex Data::Global
+  +getproperty playing_mode
+  +getlex Game::C
+  +getproperty mode_story
+  +ifne label_
+  +getlocal_0
+  +getproperty world
+  +getproperty playingDrama
+  +iftrue label_
+  +getlocal_0
+  +getproperty x
+  +getlocal_0
+  +getproperty world
+  +getproperty left
+  +iflt label_
+  +getlocal_0
+  +getproperty x
+  +getlocal_0
+  +getproperty world
+  +getproperty right
+  +ifgt label_
+  +getlocal_0
+  +pushfalse
+  +setproperty outerBound
+  +getlocal_0
+  +getproperty rid
+  +pushnull
+  +ifeq label_
+  +getlocal_0
+  +getproperty rid
+  +pushfalse
+  +setproperty outerBound
+   getlex dieCounter
+   pushbyte 0
+   ifngt label_
+  @@ -21,6 +78,12 @@
+   pushnull
+   equals
+   iffalse label_
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex team
+   pushbyte 0
+   ifngt label_
+  @@ -87,7 +150,7 @@
+   astypelate
+   getproperty mlo
+   getproperty mHp
+  -pushdouble 0.5
+  +pushdouble 0.8
+   multiply
+   greaterthan
+   iffalse label_
+  @@ -172,7 +235,7 @@
+   astypelate
+   getproperty mlo
+   getproperty mHp
+  -pushdouble 0.5
+  +pushdouble 0.8
+   multiply
+   greaterthan
+   iffalse label_
+  @@ -596,6 +659,24 @@
+   findproperty hp
+   getlocal_0
+   getproperty mHp
+  +initproperty hp
+  +getlex team
+  +pushbyte 0
+  +ifne label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 4
+  +multiply
+  +initproperty hp
+  +getlex con
+  +pushbyte 0
+  +iflt label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 5
+  +multiply
+   initproperty hp
+   findproperty mp
+   getlocal_0
+  @@ -1155,6 +1236,12 @@
+   getlex tempO
+   pushbyte 156
+   setproperty invC
+  +getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex tempO
+   getlex tempi2
+   setproperty con
+  @@ -1519,6 +1606,12 @@
+   pushbyte 156
+   setproperty invC
+   getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+  +getlex tempO
+   pushbyte 0
+   setproperty con
+   getlex tempO
+  @@ -2556,6 +2649,12 @@
+   findproperty invC
+   pushbyte 251
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex spt
+   getproperty isSoldier
+   iftrue label_
+  @@ -3465,6 +3564,12 @@
+   getlex tempO
+   pushbyte 156
+   setproperty invC
+  +getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex tempO
+   getlex tempi2
+   setproperty con
+  @@ -3853,6 +3958,12 @@
+   getlex tempO
+   pushbyte 156
+   setproperty invC
+  +getlex tempO
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   getlex tempO
+   pushbyte 0
+   setproperty con
+  @@ -5917,6 +6028,12 @@
+   findproperty invC
+   pushbyte 226
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   jump label_
+   getlocal_0
+   getproperty rebornCastle
+  @@ -6112,6 +6229,24 @@
+   findproperty hp
+   getlex mHp
+   initproperty hp
+  +getlex team
+  +pushbyte 0
+  +ifne label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 4
+  +multiply
+  +initproperty hp
+  +getlex con
+  +pushbyte 0
+  +iflt label_
+  +findproperty hp
+  +getlocal_0
+  +getproperty mHp
+  +pushbyte 5
+  +multiply
+  +initproperty hp
+   getlocal_0
+   getlex world
+   getproperty clock
+  @@ -6144,10 +6279,22 @@
+   findproperty invC
+   pushbyte 136
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   jump label_
+   findproperty invC
+   pushbyte 251
+   initproperty invC
+  +getlocal_0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   findproperty dieCounter
+   pushbyte 0
+   initproperty dieCounter
+  @@ -6560,6 +6707,12 @@
+   getproperty mHpRed
+   pushshort 250
+   divide
+  +setlocal l4
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +pushnull
+  +getlocal l4
+  +callproperty damage 3
+   subtract
+   initproperty hp
+   getlex hp
+  @@ -9362,7 +9515,7 @@
+   callpropvoid SetLevel 1
+   getlex ooh
+   getlex ooh
+  -pushbyte 100
+  +pushshort 150
+   dup
+   setlocal_1
+   setproperty mMp
+  @@ -9373,7 +9526,7 @@
+   getlex ooh
+   getlex ooh
+   getproperty mHpRed
+  -pushdouble 0.05
+  +pushdouble 0.6
+   multiply
+   dup
+   setlocal_1
+  @@ -9835,6 +9988,12 @@
+   divide
+   getlex mHpRed
+   multiply
+  +setlocal l4
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +pushnull
+  +getlocal l4
+  +callproperty damage 3
+   subtract
+   initproperty hp
+   jump label_
+  @@ -10019,6 +10178,12 @@
+   divide
+   getlex mHpRed
+   multiply
+  +setlocal l4
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +pushnull
+  +getlocal l4
+  +callproperty damage 3
+   subtract
+   initproperty hp
+   jump label_
+  @@ -11292,6 +11457,87 @@
+   setproperty stun
+   kill l2
+   kill l1
+  +getlex aiClock
+  +getlex world
+  +getproperty clock
+  +iflt label_
+  +getlex cloneParent
+  +pushnull
+  +ifne label_
+  +getlex isSoldier
+  +not
+  +iffalse label_
+  +getlex team
+  +pushbyte 0
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushbyte 2
+  +multiply
+  +setproperty mHp
+  +getlocal_0
+  +pushbyte 1
+  +setproperty diff
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +pushnull
+  +ifeq label_
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +getproperty ||Data|::stars
+  +pushbyte 4
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushdouble 3.5
+  +multiply
+  +setproperty mHp
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +getproperty ||Data|::stars
+  +pushbyte 5
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushdouble 5.0
+  +multiply
+  +setproperty mHp
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_0
+  +getproperty spt
+  +getproperty id
+  +getproperty ||Data::[]
+  +getproperty ||Data|::stars
+  +pushbyte 6
+  +ifne label_
+  +getlocal_0
+  +getlex mHpRed
+  +pushbyte 5
+  +multiply
+  +setproperty mHp
+  +getlocal_0
+  +getlex mHp
+  +setproperty hp
+  +getlocal_0
+  +pushshort 20000
+  +setproperty mMp
+  +getlocal_0
+  +pushint 20000000
+  +setproperty mp_add
+  +nop
+   getlex selfStun
+   pushbyte 0
+   ifngt label_
+
+  --- Data::Global.GetStageLevel/3 ---
+  before sig: anonymous_338(int, int, int) -> int
+  after  sig: anonymous_338(int, int, int) -> int
+  --- before:Data::Global.GetStageLevel/3
+  +++ after:Data::Global.GetStageLevel/3
+  @@ -1,207 +1,4 @@
+   getlocal_0
+   pushscope
+  -pushfalse
+  -setlocal l4
+  -pushbyte 0
+  -setlocal l5
+  -pushbyte 0
+  -setlocal l6
+  -pushfalse
+  -setlocal l4
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -pushnull
+  -ifne label_
+  -getlex stage_lv
+  -getlocal_1
+  -newarray 0
+  -setproperty ||Data::[]
+  -pushtrue
+  -setlocal l4
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -pushnull
+  -ifne label_
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -newarray 0
+  -setproperty ||Data::[]
+  -pushtrue
+  -setlocal l4
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  -pushnull
+  -equals
+  -dup
+  -iftrue label_
+  -pop
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  -pushbyte 0
+  -equals
+  -iffalse label_
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -findpropstrict CalcStageLevel
+  -getlocal_1
+  -getlocal_2
+  -getlocal_3
+  -callproperty CalcStageLevel 3
+  -setproperty ||Data::[]
+  -getlocal_2
+  -getlex Game::C
+  -getproperty mode_story
+  -equals
+  -dup
+  -iffalse label_
+  -pop
+  -getlocal_1
+  -pushbyte 0
+  -greaterthan
+  -iffalse label_
+  -getlocal_1
+  -decrement
+  -convert_i
+  -setlocal l5
+  -jump label_
+  -label
+  -getlex stage_lv
+  -getlocal l5
+  -getproperty ||Data::[]
+  -pushnull
+  -ifne label_
+  -getlex stage_lv
+  -getlocal l5
+  -newarray 0
+  -setproperty ||Data::[]
+  -getlex stage_lv
+  -getlocal l5
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -pushnull
+  -ifne label_
+  -getlex stage_lv
+  -getlocal l5
+  -getproperty ||Data::[]
+  -getlocal_2
+  -newarray 0
+  -setproperty ||Data::[]
+  -getlex stage_lv
+  -getlocal l5
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  -pushnull
+  -equals
+  -dup
+  -iftrue label_
+  -pop
+  -getlex stage_lv
+  -getlocal l5
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  -pushshort 300
+  -getlocal_1
+  -getlocal l5
+  -subtract
+  -multiply
+  -subtract
+  -lessthan
+  -iffalse label_
+  -getlex stage_lv
+  -getlocal l5
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  -pushshort 300
+  -getlocal_1
+  -getlocal l5
+  -subtract
+  -multiply
+  -subtract
+  -setproperty ||Data::[]
+  -getlocal l5
+  -decrement_i
+  -setlocal l5
+  -getlocal l5
+  -pushbyte 0
+  -ifge label_
+  -pushtrue
+  -setlocal l4
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  -getlex last_lv
+  -pushshort 4000
+  -subtract
+  -ifnlt label_
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getlex last_lv
+  -pushshort 4000
+  -subtract
+  -setproperty ||Data::[]
+  -pushtrue
+  -setlocal l4
+  -getlocal l4
+  -iffalse label_
+  -findpropstrict SaveStageLevel
+  -getlex so
+  -callpropvoid SaveStageLevel 1
+  -getlex stage_lv
+  -getlocal_1
+  -getproperty ||Data::[]
+  -getlocal_2
+  -getproperty ||Data::[]
+  -getlocal_3
+  -getproperty ||Data::[]
+  +pushshort 1000
+   returnvalue
+
+  --- Game::World.Run/0 ---
+  before sig: anonymous_441() -> void
+  after  sig: anonymous_441() -> void
+  --- before:Game::World.Run/0
+  +++ after:Game::World.Run/0
+  @@ -5227,11 +5227,17 @@
+   getlex Data::Global
+   getproperty battleMode
+   iffalse label_
+  -getlocal_0
+  -getproperty clock
+  -getlex Data::Global
+  -getproperty bt_tl
+  -equals
+  +pushfalse
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+   dup
+   iffalse label_
+   pop
+  @@ -6047,14 +6053,6 @@
+   getproperty r0
+   getproperty ||Game::[]
+   not
+  -dup
+  -iftrue label_
+  -pop
+  -getlex bt_with_human
+  -getlocal_0
+  -getproperty r0
+  -getproperty ||Game::[]
+  -convert_b
+   iffalse label_
+   jump label_
+   getlex bt_lose
+  @@ -6069,7 +6067,7 @@
+   getlocal_0
+   getproperty r0
+   getproperty ||Game::[]
+  -pushbyte 0
+  +pushbyte 255
+   equals
+   not
+   iffalse label_
+  @@ -6288,6 +6286,12 @@
+   getlocal_0
+   getproperty r0
+   callpropvoid StrikeBack 1
+  +getlex bt_with_human
+  +getlocal_0
+  +getproperty r0
+  +getproperty ||Game::[]
+  +iffalse label_
+  +jump label_
+   getlocal_0
+   pushshort 9999
+   initproperty mR
+  @@ -8859,6 +8863,11 @@
+   ifne label_
+   getlocal_0
+   pushbyte 1
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   getlocal_0
+   getlex Data::Global
+  @@ -8872,6 +8881,11 @@
+   ifeq label_
+   getlocal_0
+   pushbyte 1
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   getlocal_0
+   getproperty winTeam
+  @@ -8997,6 +9011,11 @@
+   setlocal_3
+   getlocal_2
+   getlocal_3
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   setproperty winWaitC
+   kill l3
+   kill l2
+  @@ -9005,6 +9024,11 @@
+   iffalse label_
+   getlocal_0
+   pushbyte 80
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   getlocal_0
+   getproperty winWaitC
+  @@ -9012,6 +9036,11 @@
+   ifne label_
+   getlocal_0
+   pushbyte 81
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   getlocal_0
+   callpropvoid ClearKey 0
+  @@ -9386,6 +9415,11 @@
+   iffalse label_
+   getlocal_0
+   pushbyte 1
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   getlocal_0
+   getproperty mliOurBackup
+  @@ -9394,6 +9428,11 @@
+   ifngt label_
+   getlocal_0
+   pushbyte 0
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   jump label_
+   getlocal_0
+  @@ -9446,6 +9485,11 @@
+   iffalse label_
+   getlocal_0
+   pushbyte 0
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   jump label_
+   getlocal_0
+  @@ -9696,6 +9740,11 @@
+   setlocal_3
+   getlocal_2
+   getlocal_3
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   setproperty winWaitC
+   kill l3
+   kill l2
+  @@ -9705,6 +9754,11 @@
+   ifne label_
+   getlocal_0
+   pushbyte 81
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   getlocal_0
+   callpropvoid ClearKey 0
+  @@ -11216,6 +11270,11 @@
+   initproperty sentLevelUpMsg
+   getlocal_0
+   pushbyte 81
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal l5
+  +callproperty endingCounter 2
+   initproperty winWaitC
+   getlocal_0
+   pushbyte 0
+  @@ -14008,36 +14067,84 @@
+   pushstring 'enemy_up_money'
+   callproperty GetWord 1
+   callpropvoid AddGameLog 1
+  -getlex Data::Global
+  -getproperty bt_tl
+  -getlocal_0
+  -getproperty clock
+  -subtract
+  -pushshort 3960
+  -ifne label_
+  -getlocal_0
+  -pushshort 7099
+  -getlex Data::Global
+  -pushstring '2minshurry'
+  -callproperty GetWord 1
+  -pushint 16777215
+  -pushtrue
+  -callpropvoid AlertPush 4
+  -getlex Data::Global
+  -getproperty bt_tl
+  -getlocal_0
+  -getproperty clock
+  -subtract
+  -pushshort 9900
+  -ifne label_
+  -getlocal_0
+  -pushshort 7099
+  -getlex Data::Global
+  -pushstring '5minshurry'
+  -callproperty GetWord 1
+  -pushint 16777215
+  -pushtrue
+  -callpropvoid AlertPush 4
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+   getlocal_0
+   getproperty clock
+   pushshort 11880
+  @@ -14449,4 +14556,7 @@
+   initproperty last_hire_t
+   getlocal_0
+   callpropvoid FillKeys 0
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid afterWorld 1
+   returnvoid
+
+  --- HeroFighterX_fla::MainTimeline.CalcExpGained/4 ---
+  before sig: anonymous_4805(int, int, Number, Number) -> int
+  after  sig: anonymous_4805(int, int, Number, Number) -> int
+  --- before:HeroFighterX_fla::MainTimeline.CalcExpGained/4
+  +++ after:HeroFighterX_fla::MainTimeline.CalcExpGained/4
+  @@ -1,194 +1,4 @@
+   getlocal_0
+   pushscope
+  -pushnan
+  -setlocal l5
+  -pushnan
+  -setlocal l6
+   pushbyte 0
+  -setlocal l7
+  -pushshort 200
+  -pushbyte 33
+  -multiply
+  -convert_d
+  -setlocal l5
+  -pushbyte 0
+  -setlocal l7
+  -getlocal_1
+  -getlocal_2
+  -ifnlt label_
+  -getlocal_3
+  -getlocal l5
+  -divide
+  -getlex Math
+  -pushdouble 0.7
+  -getlocal_1
+  -getlocal_2
+  -subtract
+  -pushshort 2000
+  -divide
+  -callproperty pow 2
+  -multiply
+  -pushshort 1000
+  -multiply
+  -convert_d
+  -setlocal l6
+  -jump label_
+  -getlocal_3
+  -getlocal l5
+  -divide
+  -getlex Math
+  -pushdouble 0.45
+  -getlocal_1
+  -getlocal_2
+  -subtract
+  -pushshort 1000
+  -divide
+  -callproperty pow 2
+  -multiply
+  -pushshort 1000
+  -multiply
+  -convert_d
+  -setlocal l6
+  -getlocal l6
+  -getlocal l4
+  -multiply
+  -convert_d
+  -setlocal l6
+  -getlocal_1
+  -pushshort 2000
+  -ifnlt label_
+  -getlocal l6
+  -getlocal_1
+  -add
+  -pushshort 2000
+  -ifnlt label_
+  -pushshort 2050
+  -getlocal_1
+  -subtract
+  -getlex Math
+  -callproperty random 0
+  -pushbyte 100
+  -multiply
+  -add
+  -convert_d
+  -setlocal l6
+  -getlocal l6
+  -pushshort 500
+  -ifnlt label_
+  -pushshort 500
+  -getlex Math
+  -callproperty random 0
+  -pushbyte 80
+  -multiply
+  -add
+  -convert_d
+  -setlocal l6
+  -jump label_
+  -getlocal_3
+  -pushshort 495
+  -ifngt label_
+  -getlocal_1
+  -pushshort 3000
+  -ifnlt label_
+  -getlocal l6
+  -pushshort 500
+  -ifnlt label_
+  -pushshort 500
+  -getlex Math
+  -callproperty random 0
+  -pushbyte 80
+  -multiply
+  -add
+  -convert_d
+  -setlocal l6
+  -jump label_
+  -getlocal_1
+  -pushshort 4000
+  -ifnlt label_
+  -getlocal l6
+  -pushshort 330
+  -ifnlt label_
+  -pushshort 330
+  -getlex Math
+  -callproperty random 0
+  -pushbyte 80
+  -multiply
+  -add
+  -convert_d
+  -setlocal l6
+  -getlocal l6
+  -pushshort 2700
+  -ifngt label_
+  -pushshort 2700
+  -getlocal l6
+  -pushshort 2700
+  -subtract
+  -pushbyte 2
+  -divide
+  -add
+  -convert_d
+  -setlocal l6
+  -getlocal l6
+  -pushshort 4200
+  -ifngt label_
+  -pushshort 4200
+  -getlocal l6
+  -pushshort 4200
+  -subtract
+  -pushbyte 2
+  -divide
+  -add
+  -convert_d
+  -setlocal l6
+  -getlocal l6
+  -pushshort 4950
+  -ifngt label_
+  -pushshort 4900
+  -getlex Math
+  -callproperty random 0
+  -pushbyte 100
+  -multiply
+  -add
+  -convert_d
+  -setlocal l6
+  -jump label_
+  -label
+  -getlocal l6
+  -getlocal_1
+  -pushshort 1000
+  -modulo
+  -add
+  -pushshort 1000
+  -ifnlt label_
+  -getlocal l7
+  -getlocal l6
+  -add
+  -convert_i
+  -setlocal l7
+  -pushbyte 0
+  -convert_d
+  -setlocal l6
+  -jump label_
+  -getlocal l6
+  -pushshort 1000
+  -getlocal_1
+  -pushshort 1000
+  -modulo
+  -subtract
+  -subtract
+  -convert_d
+  -setlocal l6
+  -getlocal l7
+  -pushshort 1000
+  -getlocal_1
+  -pushshort 1000
+  -modulo
+  -subtract
+  -add
+  -convert_i
+  -setlocal l7
+  -getlocal l6
+  -pushbyte 0
+  -ifgt label_
+  -getlocal l7
+   returnvalue
+
+  --- HeroFighterX_fla::MainTimeline.GamePlayRun/0 ---
+  before sig: anonymous_4681() -> void
+  after  sig: anonymous_4681() -> void
+  --- before:HeroFighterX_fla::MainTimeline.GamePlayRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.GamePlayRun/0
+  @@ -1,5 +1,10 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +callpropvoid syncKeySuper 0
+  +getlex Mods::SummonMenu
+  +getlocal_0
+  +callpropvoid install 1
+   getlocal_0
+   getproperty gamepaused
+   not
+  @@ -4837,7 +4842,7 @@
+   initproperty temptext
+   getlocal_0
+   getproperty temptext
+  -pushtrue
+  +pushfalse
+   setproperty visible
+   getlocal_0
+   getlex Math
+  @@ -4849,43 +4854,77 @@
+   initproperty tempj
+   getlocal_0
+   getproperty temptext
+  -getlocal_0
+  -getproperty tempj
+  -pushbyte 10
+  -lessthan
+  -iffalse label_
+  -pushstring '0'
+  -getlocal_0
+  -getproperty tempj
+  -add
+  -coerce_a
+  -jump label_
+  -getlocal_0
+  -getproperty tempj
+  -coerce_a
+  -pushstring ':'
+  -add
+  -getlocal_0
+  -getproperty tempi
+  -pushbyte 60
+  -modulo
+  -pushbyte 10
+  -lessthan
+  -iffalse label_
+  -pushstring '0'
+  -getlocal_0
+  -getproperty tempi
+  -pushbyte 60
+  -modulo
+  -add
+  -coerce_a
+  -jump label_
+  -getlocal_0
+  -getproperty tempi
+  -pushbyte 60
+  -modulo
+  -coerce_a
+  -add
+  +pushstring ''
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+   setproperty text
+   getlocal_0
+   getproperty temptext
+
+  --- Data::GamePlay.Init_BattleMode/0 ---
+  before sig: anonymous_414() -> void
+  after  sig: anonymous_414() -> void
+  --- before:Data::GamePlay.Init_BattleMode/0
+  +++ after:Data::GamePlay.Init_BattleMode/0
+  @@ -1356,6 +1356,9 @@
+   setlocal l26
+   pushstring '$'
+   ifne label_
+  +getlocal_1
+  +pushbyte 0
+  +ifne label_
+   getlex Game::World
+   getproperty bt_money
+   getlocal_1
+  @@ -1363,7 +1366,18 @@
+   getproperty bt_money
+   getlocal_1
+   getproperty |Data|Game::[]
+  -pushbyte 50
+  +pushshort 1000
+  +add
+  +setproperty |Data|Game::[]
+  +jump label_
+  +getlex Game::World
+  +getproperty bt_money
+  +getlocal_1
+  +getlex Game::World
+  +getproperty bt_money
+  +getlocal_1
+  +getproperty |Data|Game::[]
+  +pushshort 40
+   add
+   setproperty |Data|Game::[]
+   jump label_
+  @@ -1560,6 +1574,97 @@
+   pushstring '!'
+   equals
+   iffalse label_
+  +getlocal_1
+  +pushbyte 0
+  +ifne label_
+  +getlocal l26
+  +pushstring 'v'
+  +equals
+  +iffalse label_
+  +pushstring 'drew'
+  +jump label_
+  +getlocal l26
+  +pushstring 'd'
+  +equals
+  +iffalse label_
+  +pushstring 'z_archer01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'b'
+  +equals
+  +iffalse label_
+  +pushstring 'z_swordsman01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'c'
+  +equals
+  +iffalse label_
+  +pushstring 'z_axeman'
+  +jump label_
+  +getlocal l26
+  +pushstring 'i'
+  +equals
+  +iffalse label_
+  +pushstring 'z_iceman'
+  +jump label_
+  +getlocal l26
+  +pushstring 'a'
+  +equals
+  +iffalse label_
+  +pushstring 'z_skull'
+  +jump label_
+  +getlocal l26
+  +pushstring 'w'
+  +equals
+  +iffalse label_
+  +pushstring 'z_wrestler'
+  +jump label_
+  +getlocal l26
+  +pushstring 's'
+  +equals
+  +iffalse label_
+  +pushstring 'z_sorcerer01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'k'
+  +equals
+  +iffalse label_
+  +pushstring 'z_sickle01'
+  +jump label_
+  +getlocal l26
+  +pushstring 'z'
+  +equals
+  +iffalse label_
+  +pushstring 'z_swordsman01'
+  +jump label_
+  +getlocal l26
+  +pushstring '!'
+  +equals
+  +iffalse label_
+  +pushstring 'z_iceman'
+  +jump label_
+  +getlocal l26
+  +pushstring '@'
+  +equals
+  +iffalse label_
+  +pushstring 'z_skull'
+  +jump label_
+  +getlocal l26
+  +pushstring 'x'
+  +equals
+  +iffalse label_
+  +pushstring 'z_axeman'
+  +jump label_
+  +getlocal l26
+  +pushstring '^'
+  +equals
+  +iffalse label_
+  +pushstring 'vivian'
+  +jump label_
+  +pushstring 'z_villager01'
+  +coerce_s
+  +setlocal l27
+  +jump label_
+   getlocal l26
+   pushstring 'v'
+   equals
+
+  --- HeroFighterX_fla::MainTimeline.GenRulesText/0 ---
+  before sig: anonymous_4655() -> String
+  after  sig: anonymous_4655() -> String
+  --- before:HeroFighterX_fla::MainTimeline.GenRulesText/0
+  +++ after:HeroFighterX_fla::MainTimeline.GenRulesText/0
+  @@ -63,33 +63,67 @@
+   add
+   coerce_s
+   setlocal_2
+  -getlex Data::Global
+  -getproperty bt_tl
+  -getlex Data::Global
+  -getproperty bt_tl0
+  -ifeq label_
+  -getlocal_2
+  -getlocal_0
+  -getproperty langtext
+  -pushstring 'time_limit'
+  -getproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -add
+  -getlex Math
+  -getlex Data::Global
+  -getproperty bt_tl
+  -pushbyte 33
+  -divide
+  -pushbyte 60
+  -divide
+  -callproperty floor 1
+  -add
+  -getlocal_0
+  -getproperty langtext
+  -pushstring 'time_limit2'
+  -getproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -add
+  -coerce_s
+  -setlocal_2
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+   getlex Data::Global
+   getproperty hire_only
+   pushbyte 255
+
+  --- HeroFighterX_fla::MainTimeline.HeroListRun/0 ---
+  before sig: anonymous_4699() -> void
+  after  sig: anonymous_4699() -> void
+  --- before:HeroFighterX_fla::MainTimeline.HeroListRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.HeroListRun/0
+  @@ -523,13 +523,19 @@
+   dup
+   iffalse label_
+   pop
+  -getlocal_0
+  -getproperty gamesetup_hero_assigned_to
+  -getlocal_0
+  -getproperty gamesetup_hero_was
+  -getproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -pushnull
+  -equals
+  +pushtrue
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+   iffalse label_
+   getlocal_0
+   getproperty gamesetup_hero_assigned_to
+  @@ -574,6 +580,9 @@
+   getlocal_0
+   getproperty drawing
+   iffalse label_
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid onHeroListPost 1
+   returnvoid
+   getlocal_0
+   getproperty tempbm
+  @@ -620,6 +629,9 @@
+   getlocal_0
+   pushbyte 8
+   initproperty herolist_w
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid onHeroList 1
+   jump label_
+   getlocal_0
+   getproperty herolist
+  @@ -658,6 +670,9 @@
+   getlocal_0
+   pushbyte 6
+   initproperty herolist_w
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid onHeroList 1
+   getlocal_0
+   getlocal_0
+   getproperty tempbm
+  @@ -7652,22 +7667,41 @@
+   pushbyte 13
+   pushnull
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -getlocal_0
+  -getproperty gamesetup_hero_assigned_to
+  -getlocal_0
+  -getproperty hero_chosen
+  -getproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -pushnull
+  -ifeq label_
+  -getlocal_0
+  -getproperty gamesetup_hero
+  -getlocal_0
+  -getproperty gamesetup_hero_assigned_to
+  -getlocal_0
+  -getproperty hero_chosen
+  -getproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -pushnull
+  -setproperty ||http://adobe.com/AS3/2006/builtin::[]
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+  +nop
+   getlocal_0
+   getproperty gamesetup_hero_assigned_to
+   getlocal_0
+  @@ -9508,4 +9542,7 @@
+   getlocal_0
+   pushfalse
+   initproperty released
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid onHeroListPost 1
+   returnvoid
+
+  --- Game::World.ImplementAttack/1 ---
+  before sig: anonymous_445(Game::Obj) -> void
+  after  sig: anonymous_445(Game::Obj) -> void
+  --- before:Game::World.ImplementAttack/1
+  +++ after:Game::World.ImplementAttack/1
+  @@ -631,6 +631,13 @@
+   iffalse label_
+   getlocal_0
+   pushbyte 0
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty guardValue 2
+   initproperty victimG
+   getlocal_0
+   getproperty victim
+  @@ -652,6 +659,13 @@
+   ifeq label_
+   getlocal_0
+   pushbyte 1
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty guardValue 2
+   initproperty victimG
+   getlocal_0
+   getproperty victim
+  @@ -682,12 +696,26 @@
+   getlocal_0
+   getproperty victim
+   getproperty g1
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty guardValue 2
+   initproperty victimG
+   jump label_
+   getlocal_0
+   getlocal_0
+   getproperty victim
+   getproperty g0
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty guardValue 2
+   initproperty victimG
+   getlocal_0
+   getproperty victim
+  @@ -716,6 +744,13 @@
+   getlocal_0
+   getproperty victim
+   getproperty g1
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty guardValue 2
+   initproperty victimG
+   jump label_
+   getlocal_0
+  @@ -725,6 +760,13 @@
+   getlocal_0
+   getproperty victim
+   getproperty g0
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty guardValue 2
+   initproperty victimG
+   getlocal_0
+   getproperty victim
+  @@ -1108,6 +1150,13 @@
+   ifnge label_
+   getlocal_0
+   pushbyte 0
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty guardValue 2
+   initproperty victimG
+   jump label_
+   getlocal_0
+  @@ -3443,6 +3492,15 @@
+   getproperty hp
+   getlocal_0
+   getproperty hpDeducted
+  +setlocal l4
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l4
+  +callproperty damage 3
+   subtract
+   setproperty hp
+   getlocal_0
+  @@ -3840,6 +3898,8 @@
+   getproperty grp
+   getproperty ||Game::[]
+   not
+  +pop
+  +pushtrue
+   iffalse label_
+   getlocal_0
+   getproperty victim
+
+  --- Data::Global.NewHeroLevel/0 ---
+  before sig: anonymous_336() -> int
+  after  sig: anonymous_336() -> int
+  --- before:Data::Global.NewHeroLevel/0
+  +++ after:Data::Global.NewHeroLevel/0
+  @@ -1,45 +1,4 @@
+   getlocal_0
+   pushscope
+  -pushbyte 0
+  -setlocal_1
+  -findpropstrict AverageLevel
+  -callproperty AverageLevel 0
+  -convert_i
+  -setlocal_1
+  -getlex act_reached
+  -pushbyte 3
+  -ifne label_
+  -getlocal_1
+  -decrement
+  -convert_i
+  -setlocal_1
+  -getlex act_reached
+  -pushbyte 4
+  -ifne label_
+  -getlocal_1
+  -decrement
+  -convert_i
+  -setlocal_1
+  -getlex act_reached
+  -pushbyte 5
+  -ifne label_
+  -getlocal_1
+  -pushbyte 2
+  -subtract
+  -convert_i
+  -setlocal_1
+  -getlex act_reached
+  -pushbyte 6
+  -ifnge label_
+  -getlocal_1
+  -pushbyte 4
+  -subtract
+  -convert_i
+  -setlocal_1
+  -getlocal_1
+  -pushbyte 2
+  -ifnlt label_
+  -pushbyte 2
+  -setlocal_1
+  -getlocal_1
+  +pushbyte 1
+   returnvalue
+
+  --- Game::World.AmbushOut/4 ---
+  before sig: anonymous_481(int, Boolean, int, int) -> void
+  after  sig: anonymous_481(int, Boolean, int, int) -> void
+  --- before:Game::World.AmbushOut/4
+  +++ after:Game::World.AmbushOut/4
+  @@ -4,6 +4,9 @@
+   getlocal_0
+   getproperty clock
+   initproperty last_ambush
+  +getlocal_1
+  +pushbyte 0
+  +ifle label_
+   getlocal_0
+   pushshort 7159
+   getlocal_2
+  @@ -15,6 +18,45 @@
+   jump label_
+   getlex Data::Global
+   pushstring 'enemy_ambush'
+  +callproperty GetWord 1
+  +coerce_s
+  +getlocal_1
+  +pushbyte 0
+  +equals
+  +iffalse label_
+  +pushint 5217279
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 1
+  +equals
+  +iffalse label_
+  +pushint 16742263
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 2
+  +equals
+  +iffalse label_
+  +pushint 10092441
+  +convert_u
+  +jump label_
+  +pushint 16768409
+  +convert_u
+  +pushfalse
+  +callpropvoid AlertPush 4
+  +jump label_
+  +getlocal_0
+  +pushshort 7159
+  +getlocal_2
+  +iffalse label_
+  +getlex Data::Global
+  +pushstring 'me_reinforcement'
+  +callproperty GetWord 1
+  +coerce_s
+  +jump label_
+  +getlex Data::Global
+  +pushstring 'me_ambush'
+   callproperty GetWord 1
+   coerce_s
+   getlocal_1
+
+  --- Data::Global.<cinit>/0 ---
+  before sig: anonymous_178() -> *
+  after  sig: anonymous_178() -> *
+  --- before:Data::Global.<cinit>/0
+  +++ after:Data::Global.<cinit>/0
+  @@ -3307,7 +3307,7 @@
+   pushbyte 16
+   pushbyte 254
+   pushbyte 254
+  -getlex no_rule
+  +pushint 5000000
+   pushstring 'taylor'
+   pushstring 'jenny'
+   pushstring 'gordon'
+  @@ -4181,7 +4181,7 @@
+   pushbyte 19
+   pushbyte 254
+   pushbyte 254
+  -getlex no_rule
+  +pushint 5000000
+   pushstring 'leo'
+   pushstring 'sinan'
+   pushstring 'titto'
+  @@ -5108,7 +5108,7 @@
+   pushbyte 22
+   pushbyte 254
+   pushbyte 254
+  -getlex no_rule
+  +pushint 6000000
+   pushstring 'raye'
+   pushstring 'heater'
+   pushstring 'iczzy'
+  @@ -5772,8 +5772,6 @@
+   getlex r_enemy_2x_hp
+   getlex r_no_jump_attack_to_get_mp
+   add
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   newarray 1
+   newarray 0
+  @@ -5968,6 +5966,8 @@
+   pushbyte 15
+   getlex r_enemy_4x_hp
+   getlex r_enemy_15x_attack_and_unlimited_mp_and_drain_blood
+  +add
+  +getlex r_add_5star_hero_when_clear
+   add
+   pushstring 'azrael'
+   newarray 1
+  @@ -6248,6 +6248,8 @@
+   getlex s_duel
+   pushbyte 16
+   getlex r_player_4_backup
+  +getlex r_add_5star_hero_when_clear
+  +add
+   pushstring 'raye'
+   pushstring 'yaga'
+   pushstring 'iczzy'
+  @@ -6723,8 +6725,6 @@
+   getlex s_battle
+   pushbyte 8
+   getlex r_get_potion_every_3_defeat_and_you_lose_mp_when_no_hit_7s
+  -getlex r_add_5star_hero_when_clear
+  -add
+   pushstring 'lucas'
+   pushstring 'jenny'
+   pushstring 'leo'
+  @@ -11631,6 +11631,14 @@
+   newobject 2
+   setproperty ||Data::[]
+   getlex langWords
+  +pushstring 'me_ambush'
+  +pushstring 'en'
+  +pushstring 'Ambush!!!'
+  +pushstring 'b5'
+  +pushstring '我方伏兵出現!!!'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+   pushstring 'enemy_reinforcement'
+   pushstring 'en'
+   pushstring 'Enemy Reinforcements!!!'
+  @@ -11639,11 +11647,27 @@
+   newobject 2
+   setproperty ||Data::[]
+   getlex langWords
+  +pushstring 'me_reinforcement'
+  +pushstring 'en'
+  +pushstring 'Reinforcements!!!'
+  +pushstring 'b5'
+  +pushstring '我方增援部隊出現!!!'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+   pushstring 'enemy_strikesback'
+   pushstring 'en'
+   pushstring 'Enemy strikes back!!!'
+   pushstring 'b5'
+   pushstring '敵方發動絕地反撀!!!'
+  +newobject 2
+  +setproperty ||Data::[]
+  +getlex langWords
+  +pushstring 'me_strikesback'
+  +pushstring 'en'
+  +pushstring 'Strikes back!!!'
+  +pushstring 'b5'
+  +pushstring '我方發動絕地反撀!!!'
+   newobject 2
+   setproperty ||Data::[]
+   getlex langWords
+
+  --- Game::World.StrikeBack/1 ---
+  before sig: anonymous_480(int) -> void
+  after  sig: anonymous_480(int) -> void
+  --- before:Game::World.StrikeBack/1
+  +++ after:Game::World.StrikeBack/1
+  @@ -1,9 +1,43 @@
+   getlocal_0
+   pushscope
+  +getlocal_1
+  +pushbyte 0
+  +ifle label_
+   getlocal_0
+   pushshort 7159
+   getlex Data::Global
+   pushstring 'enemy_strikesback'
+  +callproperty GetWord 1
+  +getlocal_1
+  +pushbyte 0
+  +equals
+  +iffalse label_
+  +pushint 5217279
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 1
+  +equals
+  +iffalse label_
+  +pushint 16742263
+  +convert_u
+  +jump label_
+  +getlocal_1
+  +pushbyte 2
+  +equals
+  +iffalse label_
+  +pushint 10092441
+  +convert_u
+  +jump label_
+  +pushint 16768409
+  +convert_u
+  +pushfalse
+  +callpropvoid AlertPush 4
+  +jump label_
+  +getlocal_0
+  +pushshort 7159
+  +getlex Data::Global
+  +pushstring 'me_strikesback'
+   callproperty GetWord 1
+   getlocal_1
+   pushbyte 0
+
+  --- Game::World.SetVictimCounters/0 ---
+  before sig: anonymous_451() -> void
+  after  sig: anonymous_451() -> void
+  --- before:Game::World.SetVictimCounters/0
+  +++ after:Game::World.SetVictimCounters/0
+  @@ -82,6 +82,15 @@
+   getlocal_0
+   getproperty a1
+   getproperty hp
+  +setlocal l1
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l1
+  +callproperty damage 3
+   subtract
+   setproperty hp
+   getlocal_0
+  @@ -804,6 +813,15 @@
+   getproperty hp
+   getlocal_0
+   getproperty hpDeducted
+  +setlocal l1
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l1
+  +callproperty damage 3
+   subtract
+   setproperty hp
+   getlocal_0
+  @@ -1267,6 +1285,8 @@
+   getproperty grp
+   getproperty ||Game::[]
+   not
+  +pop
+  +pushtrue
+   iffalse label_
+   getlocal_0
+   getproperty victim
+  @@ -1993,6 +2013,15 @@
+   getproperty hp
+   getlocal_0
+   getproperty hpDeducted
+  +setlocal l1
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l1
+  +callproperty damage 3
+   subtract
+   setproperty hp
+   getlocal_0
+  @@ -2055,6 +2084,8 @@
+   getproperty grp
+   getproperty ||Game::[]
+   not
+  +pop
+  +pushtrue
+   iffalse label_
+   getlocal_0
+   getproperty victim
+
+  --- Game::World.AttackItemVictim/0 ---
+  before sig: anonymous_452() -> void
+  after  sig: anonymous_452() -> void
+  --- before:Game::World.AttackItemVictim/0
+  +++ after:Game::World.AttackItemVictim/0
+  @@ -219,6 +219,15 @@
+   getproperty hp
+   pushdouble 2.5
+   divide
+  +setlocal l3
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l3
+  +callproperty damage 3
+   subtract
+   setproperty dura
+   jump label_
+  @@ -234,6 +243,15 @@
+   getlocal_0
+   getproperty a1
+   getproperty hp
+  +setlocal l3
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l3
+  +callproperty damage 3
+   subtract
+   setproperty dura
+   getlocal_0
+  @@ -309,6 +327,15 @@
+   getlocal_0
+   getproperty a1
+   getproperty hp
+  +setlocal l3
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +getlocal_0
+  +getproperty attacker
+  +getproperty aOwner
+  +getlocal l3
+  +callproperty damage 3
+   subtract
+   setproperty dura
+   getlocal_0
+  @@ -382,7 +409,7 @@
+   getlocal_0
+   getproperty tempk
+   getproperty ||Game::[]
+  -pushbyte 0
+  +pushbyte 255
+   equals
+   not
+   iffalse label_
+
+  --- Game::ObjI.Run/0 ---
+  before sig: anonymous_1956() -> void
+  after  sig: anonymous_1956() -> void
+  --- before:Game::ObjI.Run/0
+  +++ after:Game::ObjI.Run/0
+  @@ -822,6 +822,23 @@
+   initproperty standedBy
+   getlocal_0
+   callpropvoid ResetRepelW 0
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +ifge label_
+  +getlex ite_type
+  +getlex Game::C
+  +getproperty _itemType_castle
+  +ifne label_
+  +getlocal_0
+  +pushshort 20000
+  +setproperty dura
+  +getlocal_0
+  +pushshort 20000
+  +setproperty dura0
+  +getlocal_0
+  +pushshort 20000
+  +setproperty duraFull
+   getlex stun
+   pushbyte 0
+   ifngt label_
+
+  --- HeroFighterX_fla::MainTimeline.CoverRun/0 ---
+  before sig: anonymous_4705() -> void
+  after  sig: anonymous_4705() -> void
+  --- before:HeroFighterX_fla::MainTimeline.CoverRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.CoverRun/0
+  @@ -1,5 +1,8 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid onCover 1
+   pushnull
+   coerce flash.display::MovieClip
+   setlocal_1
+  @@ -2081,7 +2084,7 @@
+   jump label_
+   getlex Data::Global
+   getproperty pow
+  -pushstring 'shawn'
+  +pushstring 'taylor'
+   getproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getproperty ||http://adobe.com/AS3/2006/builtin|::state
+   pushstring 'a'
+  @@ -2106,8 +2109,8 @@
+   pushbyte 0
+   dup
+   pushbyte 4
+  -pushbyte 3
+  -pushbyte 0
+  +pushbyte 4
+  +pushbyte 4
+   dup
+   dup
+   pushbyte 0
+  @@ -2141,6 +2144,12 @@
+   getlex Data::Global
+   pushstring 'shawn'
+   callpropvoid GetHeroWithId 1
+  +getlex Data::Global
+  +pushstring 'jenny'
+  +callpropvoid GetHeroWithId 1
+  +getlex Data::Global
+  +pushstring 'taylor'
+  +callpropvoid GetHeroWithId 1
+   getlocal_0
+   getlocal_0
+   getproperty music_on
+
+  --- Data::GamePlay.Init/3 ---
+  before sig: anonymous_410(int, int, flash.display::Stage) -> void
+  after  sig: anonymous_410(int, int, flash.display::Stage) -> void
+  --- before:Data::GamePlay.Init/3
+  +++ after:Data::GamePlay.Init/3
+  @@ -1,5 +1,7 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +callpropvoid prepareRoster 0
+   pushnull
+   coerce Data::Spt
+   setlocal l4
+  @@ -833,17 +835,29 @@
+   getproperty lv
+   callpropvoid SetLevel 1
+   getlex Data::Global
+  +pop
+  +getlex Mods::BattleRules
+   getproperty player_backup
+   pushbyte 0
+   greaterthan
+   dup
+   iffalse label_
+   pop
+  +getlex Data::Global
+  +getproperty playing_mode
+  +getlex Game::C
+  +getproperty mode_tournament
+  +equals
+  +dup
+  +iffalse label_
+  +pop
+   getlocal l8
+   getlex Data::Global
+   getproperty gamesetup_hero
+   getproperty length
+   getlex Data::Global
+  +pop
+  +getlex Mods::BattleRules
+   getproperty player_backup
+   subtract
+   greaterequals
+
+  --- Data::Global.CalcPow/1 ---
+  before sig: anonymous_214(String) -> void
+  after  sig: anonymous_214(String) -> void
+  --- before:Data::Global.CalcPow/1
+  +++ after:Data::Global.CalcPow/1
+  @@ -1,5 +1,19 @@
+   getlocal_0
+   pushscope
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_1
+  +getproperty ||Data::[]
+  +getproperty c
+  +pushbyte 0
+  +greaterthan
+  +iffalse label_
+  +getlex Data::Global
+  +getproperty pow
+  +getlocal_1
+  +getproperty ||Data::[]
+  +pushshort 1000
+  +setproperty c
+   pushbyte 0
+   setlocal_2
+   pushbyte 0
+
+  --- Game::ObjH.SetLevel/2 ---
+  before sig: anonymous_1776(Number, int) -> void
+  after  sig: anonymous_1776(Number, int) -> void
+  --- before:Game::ObjH.SetLevel/2
+  +++ after:Game::ObjH.SetLevel/2
+  @@ -1,5 +1,16 @@
+   getlocal_0
+   pushscope
+  +pushbyte 1
+  +convert_d
+  +setlocal_1
+  +getlocal_0
+  +getproperty ml
+  +pushnull
+  +ifeq label_
+  +getlocal_0
+  +getproperty ml
+  +pushbyte 1
+  +setproperty level
+   getlocal_1
+   pushbyte 1
+   ifnlt label_
+
+  --- HeroFighterX_fla::MainTimeline.GameSetupRun/0 ---
+  before sig: anonymous_4701() -> void
+  after  sig: anonymous_4701() -> void
+  --- before:HeroFighterX_fla::MainTimeline.GameSetupRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.GameSetupRun/0
+  @@ -1,5 +1,8 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid restoreRoster 1
+   pushnull
+   coerce flash.geom::Rectangle
+   setlocal_1
+  @@ -181,6 +184,11 @@
+   getproperty tempn
+   pushbyte 0
+   equals
+  +pop
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty gamesetup_hero
+  +callproperty rosterReady 1
+   initproperty gamesetup_all_hero_chosen
+   getlocal_0
+   pushbyte 110
+  @@ -6528,7 +6536,7 @@
+   dup
+   setlocal l4
+   getproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -decrement
+  +increment
+   setlocal l5
+   getlocal_3
+   getlocal l4
+
+  --- Game::World.CheckAttackBody2/0 ---
+  before sig: anonymous_460() -> Boolean
+  after  sig: anonymous_460() -> Boolean
+  --- before:Game::World.CheckAttackBody2/0
+  +++ after:Game::World.CheckAttackBody2/0
+  @@ -1,5 +1,14 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty co1
+  +getlocal_0
+  +getproperty atk2
+  +callproperty ignoreAttack 2
+  +iffalse label_
+  +pushtrue
+  +returnvalue
+   getlocal_0
+   getproperty co2facing
+   pushbyte 0
+
+  --- HeroFighterX_fla::MainTimeline.SummaryRun/0 ---
+  before sig: anonymous_4752() -> void
+  after  sig: anonymous_4752() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SummaryRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.SummaryRun/0
+  @@ -523,7 +523,9 @@
+   pushstring 'l'
+   callpropvoid ShowUIText 8
+   getlex Data::Global
+  -getproperty battleMode
+  +pop
+  +pushfalse
+  +nop
+   convert_b
+   dup
+   iffalse label_
+  @@ -604,7 +606,9 @@
+   callproperty http://adobe.com/AS3/2006/builtin::toString 0
+   add
+   getlex Data::Global
+  -getproperty battleMode
+  +pop
+  +pushfalse
+  +nop
+   iffalse label_
+   pushstring ' / '
+   getlex Data::Global
+
+  --- Game::Obj.SetA/3 ---
+  before sig: anonymous_166(int, int, int) -> void
+  after  sig: anonymous_166(int, int, int) -> void
+  --- before:Game::Obj.SetA/3
+  +++ after:Game::Obj.SetA/3
+  @@ -404,6 +404,13 @@
+   pushbyte 30
+   getlex effStr
+   multiply
+  +setlocal l5
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getlocal_0
+  +getproperty aOwner
+  +getlocal l5
+  +callproperty damage 3
+   subtract
+   initproperty hp
+   getlocal_0
+
+  --- Game::ObjH.SetSpt/1 ---
+  before sig: anonymous_1774(Data::Spt) -> void
+  after  sig: anonymous_1774(Data::Spt) -> void
+  --- before:Game::ObjH.SetSpt/1
+  +++ after:Game::ObjH.SetSpt/1
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +findproperty aiClock
+  +getlex world
+  +getproperty clock
+  +pushbyte 50
+  +add
+  +setproperty aiClock
+   findproperty spt
+   getlocal_1
+   initproperty spt
+  @@ -242,4 +248,5 @@
+   getlocal_0
+   getlocal_1
+   callsupervoid SetSpt 1
+  +nop
+   returnvoid
+
+  --- Data::Global.GetHeroWithStar/4 ---
+  before sig: anonymous_307(int, flash.net::SharedObject, Boolean, int) -> String
+  after  sig: anonymous_307(int, flash.net::SharedObject, Boolean, int) -> String
+  --- before:Data::Global.GetHeroWithStar/4
+  +++ after:Data::Global.GetHeroWithStar/4
+  @@ -1,5 +1,7 @@
+   getlocal_0
+   pushscope
+  +pushbyte 1
+  +setlocal l4
+   pushbyte 0
+   setlocal l5
+   pushbyte 0
+  @@ -19,9 +21,9 @@
+   coerce Array
+   setlocal l11
+   getlocal l4
+  -pushbyte 2
+  +pushbyte 1
+   ifnlt label_
+  -pushbyte 2
+  +pushbyte 1
+   setlocal l4
+   getlocal_1
+   pushbyte 5
+
+  --- Game::World.AttackHumanVictim/0 ---
+  before sig: anonymous_453() -> void
+  after  sig: anonymous_453() -> void
+  --- before:Game::World.AttackHumanVictim/0
+  +++ after:Game::World.AttackHumanVictim/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +callproperty clearArmor 1
+  +iffalse label_
+  +returnvoid
+   findproperty sfx_rand
+   getlex Math
+   callproperty random 0
+
+  --- Game::World.CheckCatch/2 ---
+  before sig: anonymous_464(Game::ObjH, Game::ObjH) -> Boolean
+  after  sig: anonymous_464(Game::ObjH, Game::ObjH) -> Boolean
+  --- before:Game::World.CheckCatch/2
+  +++ after:Game::World.CheckCatch/2
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_2
+  +callproperty ignoreHit 1
+  +iffalse label_
+  +pushfalse
+  +returnvalue
+   getlocal_2
+   getproperty ai
+   getlex Game::C
+
+  --- Game::World.SetVictimVs/0 ---
+  before sig: anonymous_450() -> void
+  after  sig: anonymous_450() -> void
+  --- before:Game::World.SetVictimVs/0
+  +++ after:Game::World.SetVictimVs/0
+  @@ -1,5 +1,11 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +getproperty victim
+  +callproperty armored 1
+  +iffalse label_
+  +returnvoid
+   getlocal_0
+   getproperty victim
+   getproperty ite_type
+
+  --- HeroFighterX_fla::MainTimeline.DrawGamePad/0 ---
+  before sig: anonymous_4679() -> void
+  after  sig: anonymous_4679() -> void
+  --- before:HeroFighterX_fla::MainTimeline.DrawGamePad/0
+  +++ after:HeroFighterX_fla::MainTimeline.DrawGamePad/0
+  @@ -34,6 +34,9 @@
+   ifngt label_
+   getlocal_0
+   callpropvoid HideGamePad 0
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid layoutSuperButtons 1
+   returnvoid
+   getlocal_0
+   getproperty gamepad_dir_bm
+  @@ -4522,4 +4525,7 @@
+   getlocal_0
+   pushbyte 5
+   initproperty drama_count
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid layoutSuperButtons 1
+   returnvoid
+
+  --- Game::ObjH.ToActionGuard/1 ---
+  before sig: anonymous_1905(int) -> void
+  after  sig: anonymous_1905(int) -> void
+  --- before:Game::ObjH.ToActionGuard/1
+  +++ after:Game::ObjH.ToActionGuard/1
+  @@ -1,5 +1,10 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callproperty clearArmor 1
+  +iffalse label_
+  +returnvoid
+   getlex ag
+   getproperty action
+   getlex Game::C
+
+  --- Game::ObjH.ToActionHit/1 ---
+  before sig: anonymous_1899(int) -> void
+  after  sig: anonymous_1899(int) -> void
+  --- before:Game::ObjH.ToActionHit/1
+  +++ after:Game::ObjH.ToActionHit/1
+  @@ -1,5 +1,10 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callproperty clearArmor 1
+  +iffalse label_
+  +returnvoid
+   getlocal_0
+   callpropvoid CheckIceBreak 0
+   getlex ag
+
+  --- Data::Global.SaveTrainingTime/1 ---
+  before sig: anonymous_292(flash.net::SharedObject) -> void
+  after  sig: anonymous_292(flash.net::SharedObject) -> void
+  --- before:Data::Global.SaveTrainingTime/1
+  +++ after:Data::Global.SaveTrainingTime/1
+  @@ -1,5 +1,9 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_1
+  +callpropvoid clearTrainingCooldown 1
+  +returnvoid
+   getlocal_1
+   getproperty data
+   pushstring 'training_date'
+
+  --- Game::ObjH.<cinit>/0 ---
+  before sig: anonymous_1772() -> *
+  after  sig: anonymous_1772() -> *
+  --- before:Game::ObjH.<cinit>/0
+  +++ after:Game::ObjH.<cinit>/0
+  @@ -3,9 +3,9 @@
+   findproperty tempA
+   pushnull
+   setproperty tempA
+  -findproperty diff
+  +findproperty diff00
+   pushbyte 0
+  -setproperty diff
+  +setproperty diff00
+   findproperty diff02
+   pushbyte 0
+   setproperty diff02
+
+  --- HeroFighterX_fla::MainTimeline.ReferFriendsRun/0 ---
+  before sig: anonymous_4795() -> void
+  after  sig: anonymous_4795() -> void
+  --- before:HeroFighterX_fla::MainTimeline.ReferFriendsRun/0
+  +++ after:HeroFighterX_fla::MainTimeline.ReferFriendsRun/0
+  @@ -1,5 +1,9 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +getlocal_0
+  +callpropvoid onReferFriend 1
+  +returnvoid
+   pushnull
+   coerce_s
+   setlocal_1
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_b5/0 ---
+  before sig: anonymous_4657() -> void
+  after  sig: anonymous_4657() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_b5/0
+  @@ -1829,12 +1829,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+  +pushstring '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPayPal：martiwongkh@gmail.com'
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+  --- HeroFighterX_fla::MainTimeline.SetLang_en/0 ---
+  before sig: anonymous_4656() -> void
+  after  sig: anonymous_4656() -> void
+  --- before:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  +++ after:HeroFighterX_fla::MainTimeline.SetLang_en/0
+  @@ -1839,12 +1839,12 @@
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_energy'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com"
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+   pushstring 'full_version_gems'
+  -pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPatreon: https://www.patreon.com/martiwong"
+  +pushstring "This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support the\nauthor if you'd like to see this project continue. Any\ndonation amount is greatly appreciated!\nPayPal: martiwongkh@gmail.com"
+   setproperty ||http://adobe.com/AS3/2006/builtin::[]
+   getlocal_0
+   getproperty langtext
+
+  --- Data::Global.GetHeroWithId/2 ---
+  before sig: anonymous_306(String, int) -> void
+  after  sig: anonymous_306(String, int) -> void
+  --- before:Data::Global.GetHeroWithId/2
+  +++ after:Data::Global.GetHeroWithId/2
+  @@ -1,5 +1,7 @@
+   getlocal_0
+   pushscope
+  +pushbyte 1
+  +setlocal_2
+   pushnull
+   coerce_s
+   setlocal_3
+
+  --- Data::Global.LoadCardNum/1 ---
+  before sig: anonymous_290(flash.net::SharedObject) -> void
+  after  sig: anonymous_290(flash.net::SharedObject) -> void
+  --- before:Data::Global.LoadCardNum/1
+  +++ after:Data::Global.LoadCardNum/1
+  @@ -32,7 +32,7 @@
+   pushshort 999
+   ifngt label_
+   findproperty temphack
+  -pushtrue
+  +pushfalse
+   setproperty temphack
+   jump label_
+   findpropstrict tempi
+
+  --- Data::Global.LoadGameSaveData/1 ---
+  before sig: anonymous_280(flash.net::SharedObject) -> void
+  after  sig: anonymous_280(flash.net::SharedObject) -> void
+  --- before:Data::Global.LoadGameSaveData/1
+  +++ after:Data::Global.LoadGameSaveData/1
+  @@ -1287,4 +1287,6 @@
+   getlex _common::HTTP
+   getproperty request_invite_code
+   callpropvoid Send 1
+  +getlex Data::Global
+  +callpropvoid InitPow 0
+   returnvoid
+
+  --- Data::Global.SetRuleParameters/3 ---
+  before sig: anonymous_180(int, int, int) -> void
+  after  sig: anonymous_180(int, int, int) -> void
+  --- before:Data::Global.SetRuleParameters/3
+  +++ after:Data::Global.SetRuleParameters/3
+  @@ -156,7 +156,7 @@
+   setproperty enemy_hero
+   jump label_
+   findproperty not_allow_choose_enemy
+  -pushtrue
+  +pushfalse
+   setproperty not_allow_choose_enemy
+   getlocal_2
+   getlex Game::C
+
+  --- Data::Global.StartLoad/0 ---
+  before sig: anonymous_275() -> void
+  after  sig: anonymous_275() -> void
+  --- before:Data::Global.StartLoad/0
+  +++ after:Data::Global.StartLoad/0
+  @@ -1,5 +1,7 @@
+   getlocal_0
+   pushscope
+  +getlex Mods::BattleRules
+  +callpropvoid prepareRoster 0
+   pushnull
+   coerce Data::Bg_region
+   setlocal_1
+
+  --- Game::ObjI.A_bla_sky/0 ---
+  before sig: anonymous_1972() -> void
+  after  sig: anonymous_1972() -> void
+  --- before:Game::ObjI.A_bla_sky/0
+  +++ after:Game::ObjI.A_bla_sky/0
+  @@ -1461,6 +1461,8 @@
+   getproperty mp_add
+   pushshort 9999
+   greaterthan
+  +pop
+  +pushfalse
+   iffalse label_
+   getlocal_0
+   getlocal_0
+
+ADDED CONSTANT STRINGS (showing 40 of 2115)
+  + ''
+  + '\n'
+  + '\n待召唤：'
+  + '  '
+  + ' $500 资助（当前资金：$'
+  + ' / '
+  + ' / 无限MP'
+  + ' · '
+  + ' ×'
+  + ' 个'
+  + ' 个人物'
+  + ' 个（1～32）'
+  + ' 人；继续游戏后生效'
+  + ' 倍'
+  + ' 倍，可输入任意小数）'
+  + ' 全部金钱 $'
+  + ' 已与我军结盟'
+  + ' 并归入我军'
+  + ' 当前没有可掠夺的金钱'
+  + ' 波（强度 '
+  + ' 波）'
+  + ' 结盟'
+  + ' 资助 $500'
+  + '(期间再次使用可接二式·寒冰之域 MP-400)'
+  + '+'
+  + '+$activation'
+  + '---枪械武装'
+  + '.spt'
+  + '/'
+  + '0'
+  + '0-9.'
+  + '<[^>]*>'
+  + '@'
+  + 'AddAlert'
+  + 'AddObjI'
+  + 'AddObjToObj'
+  + 'Air Blade'
+  + 'AlertPush'
+  + 'Ambush!!!'
+  + 'Arial'
+  ... 2075 more
+
+REMOVED CONSTANT STRINGS (showing 2 of 2)
+  - 'This APK was repackaged by MangaD. Because it was\nno longer possible to buy gems, I have made full version\navailable for everyone. However, you should support t'
+  - '此APK已由MangaD重新打包。 因为那是\n不再可能购买宝石，我已制作完整版\n适用于所有人。 但是，您应该支持\n如果您希望看到这个项目继续，请提交。 任何\n捐款金额万分感谢！\nPatreon: https://www.patreon.com/martiwong'
+
+NOTES / INCOMPLETE ANALYSIS
+  * baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97
+  * baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+  * candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=69769363 entry_sha256=8b5067918ff429744c20b55dfd51cb0667b0025eee4af65fc4786a3337fb5346
+  * candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================
