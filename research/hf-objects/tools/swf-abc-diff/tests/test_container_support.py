@@ -737,5 +737,338 @@ class TestApkMeta(TempDirMixin, unittest.TestCase):
         self.assertIn("assets/game.swf", out)
 
 
+# ---------------------------------------------------------------------------
+# Container-level diff (ZIP inventory + manifest, PE sections, string usage)
+# ---------------------------------------------------------------------------
+
+
+class TestContainerDiff(TempDirMixin, unittest.TestCase):
+    def test_detect_kind(self):
+        from swf_abc_diff.container_diff import detect_container_kind
+
+        z = self.tmpdir / "k.zip"
+        _write_apk(z, [("a.txt", b"x")])
+        self.assertEqual(detect_container_kind(z), "zip")
+        p = self.tmpdir / "k.exe"
+        p.write_bytes(b"MZ" + b"\x00" * 64)
+        self.assertEqual(detect_container_kind(p), "pe")
+        s = self.tmpdir / "k.swf"
+        s.write_bytes(b"FWS" + b"\x00" * 32)
+        self.assertEqual(detect_container_kind(s), "raw")
+
+    def test_zip_inventory_added_removed_changed(self):
+        from swf_abc_diff.container_diff import diff_zip_containers
+
+        abc = _build_minimal_abc()
+        a = self.tmpdir / "inv_a.apk"
+        b = self.tmpdir / "inv_b.apk"
+        _write_apk(
+            a,
+            _apk_members(
+                abc,
+                extra=[
+                    ("keep.txt", b"same"),
+                    ("change.txt", b"old-content"),
+                    ("gone.txt", b"bye"),
+                ],
+            ),
+        )
+        _write_apk(
+            b,
+            _apk_members(
+                abc,
+                extra=[
+                    ("keep.txt", b"same"),
+                    ("change.txt", b"new-content-longer"),
+                    ("fresh.txt", b"hello"),
+                ],
+            ),
+        )
+        cd = diff_zip_containers(a, b)
+        self.assertEqual(cd.kind, "zip")
+        by = {f.name: f for f in cd.files}
+        self.assertEqual(by["fresh.txt"].kind, "added")
+        self.assertEqual(by["gone.txt"].kind, "removed")
+        self.assertEqual(by["change.txt"].kind, "changed")
+        self.assertEqual(by["change.txt"].size_before, len(b"old-content"))
+        self.assertEqual(by["change.txt"].size_after, len(b"new-content-longer"))
+        self.assertTrue(by["change.txt"].sha_before)
+        self.assertTrue(by["change.txt"].sha_after)
+        self.assertNotEqual(by["change.txt"].sha_before, by["change.txt"].sha_after)
+        self.assertNotIn("keep.txt", by)
+        self.assertEqual(cd.files_added, 1)
+        self.assertEqual(cd.files_removed, 1)
+        self.assertEqual(cd.files_changed, 1)
+
+    def test_zip_manifest_field_delta(self):
+        from swf_abc_diff.container_diff import diff_zip_containers
+
+        abc = _build_minimal_abc()
+
+        def _manifest(version: str, perm: str) -> bytes:
+            strings = [
+                "manifest",
+                "package",
+                "com.example.test",
+                "versionName",
+                version,
+                "versionCode",
+                "uses-permission",
+                "name",
+                perm,
+            ]
+            s = {n: i for i, n in enumerate(strings)}
+            chunks = [
+                _axml_string_pool(strings),
+                _axml_start_element(
+                    s["manifest"],
+                    [
+                        (s["package"], 0x03, s["com.example.test"]),
+                        (s["versionName"], 0x03, s[version]),
+                        (s["versionCode"], 0x10, 1091000),
+                    ],
+                ),
+                _axml_start_element(
+                    s["uses-permission"],
+                    [(s["name"], 0x03, s[perm])],
+                ),
+            ]
+            body = b"".join(chunks)
+            return struct.pack("<HHI", 0x0003, 8, 8 + len(body)) + body
+
+        a = self.tmpdir / "mf_a.apk"
+        b = self.tmpdir / "mf_b.apk"
+        _write_apk(
+            a,
+            _apk_members(
+                abc,
+                extra=[
+                    ("AndroidManifest.xml", _manifest("1.0.0", "android.permission.INTERNET"))
+                ],
+            ),
+        )
+        _write_apk(
+            b,
+            _apk_members(
+                abc,
+                extra=[
+                    (
+                        "AndroidManifest.xml",
+                        _manifest("2.0.0", "android.permission.CAMERA"),
+                    )
+                ],
+            ),
+        )
+        cd = diff_zip_containers(a, b)
+        fields = {d.field: d for d in cd.manifest}
+        self.assertIn("version_name", fields)
+        self.assertEqual(fields["version_name"].before, "1.0.0")
+        self.assertEqual(fields["version_name"].after, "2.0.0")
+        self.assertIn("permissions+", fields)
+        self.assertIn("android.permission.CAMERA", fields["permissions+"].after)
+        self.assertIn("permissions-", fields)
+        self.assertIn("android.permission.INTERNET", fields["permissions-"].before)
+
+    def test_pe_sections_and_overlay(self):
+        from swf_abc_diff.container_diff import diff_pe_containers, parse_pe
+
+        def _mini_pe(section_raw: bytes, overlay: bytes) -> bytes:
+            # Minimal PE32: DOS + PE signature + COFF + optional(0xE0) + 1 section
+            dos = bytearray(0x80)
+            dos[0:2] = b"MZ"
+            struct.pack_into("<I", dos, 0x3C, 0x80)
+            pe = bytearray(dos)
+            pe += b"PE\x00\x00"
+            # machine, nsections, ts, ptrsym, nsym, optsize, chars
+            pe += struct.pack("<HHIIIHH", 0x14C, 1, 0, 0, 0, 0xE0, 0x0102)
+            opt = bytearray(0xE0)
+            struct.pack_into("<H", opt, 0, 0x10B)  # PE32 magic
+            pe += opt
+            # section header: .text
+            raw_ptr = len(pe) + 40  # after this section header
+            # Actually section table comes right after optional; raw data after headers
+            # Rebuild properly: headers end after section table (40 bytes)
+            # We already appended opt; next 40 bytes are section header, then raw.
+            name = b".text\x00\x00\x00"
+            vsize = len(section_raw)
+            va = 0x1000
+            raw_size = len(section_raw)
+            # raw_ptr must point past the section header we're about to write
+            # Current len(pe) is start of section header; header is 40 bytes.
+            raw_ptr = len(pe) + 40
+            pe += name + struct.pack(
+                "<IIIIIIHHI", vsize, va, raw_size, raw_ptr, 0, 0, 0, 0, 0x60000020
+            )
+            # pad to raw_ptr if needed (should be exact)
+            if len(pe) < raw_ptr:
+                pe += b"\x00" * (raw_ptr - len(pe))
+            pe += section_raw
+            pe += overlay
+            return bytes(pe)
+
+        # Real minimal FWS (frame header + End) so the PE SWF scan can validate it.
+        swf = _build_swf_file([])
+        a_path = self.tmpdir / "pe_a.exe"
+        b_path = self.tmpdir / "pe_b.exe"
+        a_path.write_bytes(_mini_pe(b"AAAA" * 10, swf + b"ovl-old"))
+        b_path.write_bytes(_mini_pe(b"BBBB" * 10, swf + b"ovl-new-changed"))
+
+        secs_a, ov_a, sha_a = parse_pe(a_path.read_bytes())
+        self.assertEqual(len(secs_a), 1)
+        self.assertEqual(secs_a[0].name, ".text")
+        self.assertEqual(secs_a[0].raw_size, 40)
+        self.assertTrue(secs_a[0].sha256)
+        self.assertGreater(ov_a, 0)
+
+        cd = diff_pe_containers(a_path, b_path)
+        self.assertEqual(cd.kind, "pe")
+        self.assertEqual(len(cd.sections_before), 1)
+        self.assertEqual(len(cd.sections_after), 1)
+        self.assertNotEqual(cd.sections_before[0].sha256, cd.sections_after[0].sha256)
+        self.assertNotEqual(cd.overlay_sha_before, cd.overlay_sha_after)
+        self.assertGreaterEqual(cd.swf_offset_before, 0)
+        self.assertGreaterEqual(cd.swf_offset_after, 0)
+
+    def test_raw_swf_container_is_none(self):
+        from swf_abc_diff.container_diff import diff_containers
+
+        abc = _build_minimal_abc()
+        s1 = self.tmpdir / "r1.swf"
+        s2 = self.tmpdir / "r2.swf"
+        _write_swf(s1, [("", abc)])
+        _write_swf(s2, [("", abc)])
+        cd = diff_containers(s1, s2)
+        self.assertEqual(cd.kind, "none")
+        self.assertTrue(cd.is_empty() or not cd.files)
+
+    def test_mixed_container_kinds(self):
+        from swf_abc_diff.container_diff import diff_containers
+
+        abc = _build_minimal_abc()
+        z = self.tmpdir / "mix.zip"
+        _write_apk(z, _apk_members(abc))
+        s = self.tmpdir / "mix.swf"
+        _write_swf(s, [("", abc)])
+        cd = diff_containers(z, s)
+        self.assertEqual(cd.kind, "mismatch")
+        self.assertTrue(any("kinds differ" in n for n in cd.notes))
+
+    def test_end_to_end_apk_diff_has_container_section(self):
+        from swf_abc_diff.report import render_text, result_to_json
+
+        abc = _build_minimal_abc()
+        a = self.tmpdir / "e2e_a.apk"
+        b = self.tmpdir / "e2e_b.apk"
+        _write_apk(a, _apk_members(abc, extra=[("gone.txt", b"x")]))
+        _write_apk(b, _apk_members(abc, extra=[("fresh.txt", b"y")]))
+        r = diff_swfs(str(a), str(b))
+        self.assertIsNotNone(r.container)
+        self.assertEqual(r.container.kind, "zip")
+        self.assertEqual(r.container.files_added, 1)
+        self.assertEqual(r.container.files_removed, 1)
+        text = render_text(r)
+        self.assertIn("CONTAINER DIFF (zip)", text)
+        self.assertIn("fresh.txt", text)
+        data = result_to_json(r)
+        self.assertEqual(data["container"]["kind"], "zip")
+        self.assertEqual(data["container"]["files_added"], 1)
+        names = {f["name"] for f in data["container"]["files"]}
+        self.assertIn("fresh.txt", names)
+        self.assertIn("gone.txt", names)
+        # container risk findings are present (inventory changed)
+        self.assertTrue(any(f.category == "container_files" for f in r.risks))
+
+    def test_container_risk_findings_signer_and_permission(self):
+        from swf_abc_diff.container_diff import (
+            ContainerDiff,
+            ManifestDelta,
+            container_risk_findings,
+        )
+
+        cd = ContainerDiff(kind="zip", before_path="a", after_path="b")
+        cd.manifest = [
+            ManifestDelta("signer_sha256", "aa", "bb"),
+            ManifestDelta("permissions+", "", "android.permission.CAMERA"),
+            ManifestDelta("version_name", "1.0", "1.1"),
+        ]
+        findings = container_risk_findings(cd)
+        cats = {f.category for f in findings}
+        self.assertIn("manifest_change", cats)
+        signer = next(f for f in findings if "signer" in f.message)
+        self.assertEqual(signer.severity, "high")
+        perm = next(f for f in findings if "Permission" in f.message)
+        self.assertEqual(perm.severity, "medium")
+
+
+class TestStringUsageAttribution(TempDirMixin, unittest.TestCase):
+    def _abc_with_pushstring(self, url: str) -> bytes:
+        import struct as _struct
+
+        parts = bytearray()
+        parts += _struct.pack("<HH", 0, 46)
+        parts += _u30(0) + _u30(0) + _u30(0)
+        ub = url.encode("utf-8")
+        parts += _u30(2) + _u30(len(ub)) + ub
+        parts += _u30(1) + _u30(1) + _u30(1)  # ns, nsset, multiname counts
+        parts += _u30(1)  # method count
+        parts += _u30(0) + _u30(0) + _u30(0) + bytes([0])  # params, ret, name, flags
+        parts += _u30(0) + _u30(0) + _u30(0)  # metadata, class, script counts
+        code = bytes([0x2C, 0x01, 0x47])  # pushstring #1; returnvoid
+        parts += _u30(1)  # body count
+        parts += _u30(0) + _u30(1) + _u30(1) + _u30(0) + _u30(1)
+        parts += _u30(len(code)) + code
+        parts += _u30(0) + _u30(0)  # exceptions, traits
+        return bytes(parts)
+
+    def test_pushstring_site_is_reported(self):
+        from swf_abc_diff.abc import parse_abc
+        from swf_abc_diff.risk import attribute_string_usage
+
+        url = "http://1403522656-0dednc0rga.ap-shanghai.tencentscf.com/"
+        abc = parse_abc(self._abc_with_pushstring(url))
+        hits = attribute_string_usage([(0, abc)], url)
+        self.assertTrue(hits)
+        self.assertTrue(any("pushstring" in h for h in hits))
+        self.assertTrue(any("block 0" in h for h in hits))
+
+    def test_pool_only_string_reports_empty_usage(self):
+        from swf_abc_diff.abc import parse_abc
+        from swf_abc_diff.risk import attribute_string_usage, _usage_note
+
+        url = "http://1403522656-0dednc0rga.ap-shanghai.tencentscf.com/"
+        abc = parse_abc(self._abc_with_pushstring(url))
+        hits = attribute_string_usage([(0, abc)], "http://never-referenced.example/")
+        self.assertEqual(hits, [])
+        note = _usage_note(hits, "x")
+        self.assertIn("constant-pool-only", note)
+
+    def test_scan_strings_uses_usage_map_in_detail(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        url = "http://evil.example/payload"
+        usage = {url: ["block 1: method Foo.bar() -> * @pushstring string#7"]}
+        findings = _scan_strings_for_risk(
+            [url],
+            "added constant pool string",
+            string_usage=usage,
+        )
+        self.assertEqual(len(findings), 1)
+        self.assertIn("used at:", findings[0].detail)
+        self.assertIn("Foo.bar", findings[0].detail)
+        self.assertIn("pushstring", findings[0].evidence)
+
+    def test_scan_strings_pool_only_detail(self):
+        from swf_abc_diff.risk import _scan_strings_for_risk
+
+        url = "http://evil.example/unused"
+        findings = _scan_strings_for_risk(
+            [url],
+            "added constant pool string",
+            string_usage={},
+        )
+        self.assertEqual(len(findings), 1)
+        self.assertIn("constant-pool-only", findings[0].detail)
+
+
 if __name__ == "__main__":
     unittest.main()
