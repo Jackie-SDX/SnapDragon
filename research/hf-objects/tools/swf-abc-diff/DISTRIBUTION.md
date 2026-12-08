@@ -20,7 +20,7 @@ python3 -m unittest discover -s tests -v
 
 ## Included
 - Complete CLI and Python library source.
-- Unit and regression tests (84-test suite).
+- Unit and regression tests (98-test suite).
 - Validation script, pinned input/output manifest, and historical validation report.
 - Final employer-facing proof, batch report, limitations report, and the CSV/JSON summary for the full forum run (74 entries: 63 analyzed, 11 documented failures).
 - Committed per-mod diff reports (`batch-validation/results/`: text + HTML + gzipped JSON).

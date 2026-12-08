@@ -16,12 +16,24 @@ import difflib
 import hashlib
 import re
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
+from typing import (
+    TYPE_CHECKING,
+    Callable,
+    Dict,
+    List,
+    Optional,
+    Sequence,
+    Set,
+    Tuple,
+)
 
 from .abc import AbcError, AbcFile, ByteReader, parse_abc_partial
 from .disasm import DisasmResult, disassemble_result, method_signature
 from .opcodes import OPCODES
 from .swf import DoAbcBlock, SwfFile, load_swf
+
+if TYPE_CHECKING:
+    from .container_diff import ContainerDiff
 
 
 @dataclass
@@ -152,6 +164,11 @@ class DiffResult:
     strings_removed: List[str] = field(default_factory=list)
     notes: List[str] = field(default_factory=list)
     tag_changes: List[TagChange] = field(default_factory=list)
+    # Outer packaging layer (ZIP/APK inventory+manifest or PE sections+overlay).
+    # None when the caller skipped container diffing; kind='none' for raw SWF.
+    container: Optional["ContainerDiff"] = None
+    # needle → list of "block N: site" strings for added suspicious/URL constants
+    string_usage: Dict[str, List[str]] = field(default_factory=dict)
     verdict: AnalysisVerdict = field(
         default_factory=lambda: AnalysisVerdict(
             status="failed", category="analysis_incomplete", summary=""
@@ -1029,6 +1046,33 @@ def diff_swfs(
 
     result.notes.extend(info_notes)
 
+    # Outer container (ZIP/APK inventory + manifest, or PE sections/overlay).
+    # Failures are notes only — a packaging-layer gap never marks the
+    # bytecode analysis incomplete by itself.
+    try:
+        from .container_diff import diff_containers
+
+        _p("diffing outer container ...")
+        result.container = diff_containers(before_path, after_path)
+        for n in result.container.notes:
+            result.notes.append(f"container: {n}")
+        if result.container.kind == "zip":
+            _p(
+                f"container zip: +{result.container.files_added} "
+                f"/ −{result.container.files_removed} "
+                f"/ ~{result.container.files_changed} member(s), "
+                f"{len(result.container.manifest)} manifest delta(s)"
+            )
+        elif result.container.kind == "pe":
+            _p(
+                f"container pe: {len(result.container.sections_before)}→"
+                f"{len(result.container.sections_after)} sections, "
+                f"overlay {result.container.overlay_size_before}→"
+                f"{result.container.overlay_size_after}"
+            )
+    except Exception as e:  # noqa: BLE001 — container layer must not abort
+        result.notes.append(f"container diff failed: {e}")
+
     # Tag content-level diff
     _p("aligning tag streams ...")
     result.tag_changes = diff_tags(before, after)
@@ -1340,8 +1384,40 @@ def diff_swfs(
 
     from .risk import assess_diff, build_verdict
 
+    _p("attributing added string usage in candidate ABCs ...")
+    # Only attribute strings that can produce a risk finding (URL / shell /
+    # credential / C2 patterns) — a single multi-needle pass over candidate
+    # ABCs; everything else is reported without usage sites.
+    from .risk import SUSPICIOUS_STRING_RES, URL_RE, attribute_string_usage
+
+    _usage_needles: List[str] = []
+    _seen_needles: Set[str] = set()
+    for s in result.strings_added:
+        if not s or s in _seen_needles:
+            continue
+        if URL_RE.search(s) or any(
+            re.search(pat, s, re.I) for pat, _sev, _msg in SUSPICIOUS_STRING_RES
+        ):
+            _seen_needles.add(s)
+            _usage_needles.append(s)
+    if _usage_needles:
+        abcs_after_pairs: List[Tuple[int, AbcFile]] = [
+            (bb.index, ab)
+            for bb, ab, err in abc_pairs_a
+            if ab is not None and not err
+        ]
+        result.string_usage = attribute_string_usage(
+            abcs_after_pairs, _usage_needles
+        )
+        _p(
+            f"string usage attributed for {len(result.string_usage)} suspicious "
+            f"string(s)"
+        )
+
     _p("assessing risks and building verdict ...")
-    result.risks = assess_diff(result, before, after)
+    result.risks = assess_diff(
+        result, before, after, string_usage=result.string_usage
+    )
     result.verdict = build_verdict(result, before, after)
     if result.incomplete_reasons:
         # Structural failure: no trustworthy conclusion at all.

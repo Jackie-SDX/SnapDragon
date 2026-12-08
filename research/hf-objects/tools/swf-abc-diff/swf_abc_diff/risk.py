@@ -14,7 +14,9 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
+from .abc import AbcFile, CONSTANT_MULTINAME, CONSTANT_MULTINAME_A, CONSTANT_QNAME, CONSTANT_QNAME_A, CONSTANT_RTQNAME, CONSTANT_RTQNAME_A, CONSTANT_TYPE_NAME, Multiname
 from .diff import AnalysisVerdict, DiffResult, RiskFinding
+from .disasm import disassemble, method_signature
 from .swf import SwfFile
 
 # Flash Player APIs commonly abused for exfiltration / remote load / FS access
@@ -107,10 +109,124 @@ def _evidence_from_method(m, *, side: str = "after", max_lines: int = 6) -> str:
     return f"{m.key}\n" + "\n".join(head)
 
 
+def _multiname_name_index(m: Multiname) -> Optional[int]:
+    """String-pool index of the multiname's local name, when it has one."""
+    k = m.kind
+    if k in (CONSTANT_QNAME, CONSTANT_QNAME_A):
+        return m.b
+    if k in (CONSTANT_RTQNAME, CONSTANT_RTQNAME_A):
+        return m.a
+    if k in (CONSTANT_MULTINAME, CONSTANT_MULTINAME_A):
+        return m.a
+    if k == CONSTANT_TYPE_NAME:
+        return None  # base is a multiname index, not a string
+    return None
+
+
+def attribute_string_usage(
+    abcs: Sequence[Tuple[int, AbcFile]],
+    needles: Sequence[str],
+    *,
+    max_hits: int = 12,
+) -> Dict[str, List[str]]:
+    """Locate bytecode/pool references for many needles in a single pass.
+
+    One walk over each ABC's constant pool, multinames, namespaces, method
+    names, metadata, and method bodies — never re-disassembles per needle.
+    Returns ``needle → [site, …]``; a needle absent from the map (or mapped
+    to ``[]``) is pool-only with no scanned reference.
+    """
+    out: Dict[str, List[str]] = {n: [] for n in needles if n}
+    if not out:
+        return out
+    # Fast membership: exact needles plus length threshold for substring match
+    exact = set(out)
+    min_sub = min((len(n) for n in exact), default=0)
+    # Substring needles only useful when reasonably long (avoid O(n·m) noise)
+    sub = [n for n in exact if len(n) >= 16]
+
+    def _matches(s: str) -> List[str]:
+        if not s:
+            return []
+        hits = []
+        if s in exact:
+            hits.append(s)
+        for n in sub:
+            if n != s and n in s:
+                hits.append(n)
+        return hits
+
+    for block_index, abc in abcs:
+        cp = abc.constant_pool
+        # string pool index → needles that match the string at that index
+        idx_to_needles: Dict[int, List[str]] = {}
+        for i, s in enumerate(cp.strings):
+            for n in _matches(s):
+                idx_to_needles.setdefault(i, []).append(n)
+        if not idx_to_needles:
+            continue
+
+        def _add(idx: int, site: str) -> None:
+            entry = f"block {block_index}: {site}"
+            for n in idx_to_needles.get(idx, ()):
+                hits = out.setdefault(n, [])
+                if entry not in hits and len(hits) < max_hits:
+                    hits.append(entry)
+
+        for mi, m in enumerate(cp.multinames):
+            if m is None:
+                continue
+            ni = _multiname_name_index(m)
+            if ni is not None and ni in idx_to_needles:
+                _add(ni, f"multiname #{mi} {cp.multiname_str(mi)!r}")
+        for ns_i, ns in enumerate(cp.namespaces):
+            if ns is not None and ns.name_index in idx_to_needles:
+                _add(ns.name_index, f"namespace #{ns_i} {cp.string(ns.name_index)!r}")
+        for i, m in enumerate(abc.methods):
+            if m.name_index in idx_to_needles:
+                _add(m.name_index, f"method_info #{i} name={cp.string(m.name_index)!r}")
+        for i, md in enumerate(abc.metadata):
+            if md.name_index in idx_to_needles:
+                _add(md.name_index, f"metadata #{i} name={cp.string(md.name_index)!r}")
+            for key_i, val_i in md.items:
+                if key_i in idx_to_needles:
+                    _add(key_i, f"metadata #{i} key")
+                if val_i in idx_to_needles:
+                    _add(val_i, f"metadata #{i} value")
+
+        # One disassembly pass per body for ALL needles
+        for body in abc.bodies:
+            if all(len(v) >= max_hits for v in out.values()):
+                break
+            try:
+                insns = disassemble(body.code, abc)
+            except Exception:  # noqa: BLE001 — a broken body must not abort
+                continue
+            sig = method_signature(abc, body.method)
+            for ins in insns:
+                for kind, val in zip(ins.operand_kinds, ins.operands):
+                    if kind == "string" and val in idx_to_needles:
+                        _add(val, f"method {sig} @{ins.name} string#{val}")
+    return out
+
+
+def _usage_note(usage: Sequence[str], needle: str) -> str:
+    if usage:
+        shown = "; ".join(usage[:6])
+        more = "" if len(usage) <= 6 else f" (+{len(usage) - 6} more)"
+        return f"used at: {shown}{more}"
+    return (
+        "constant-pool-only: present in the candidate DoABC string pool but "
+        "no pushstring / multiname / namespace / method-name reference found "
+        "in any scanned method body"
+    )
+
+
 def _scan_strings_for_risk(
     strings: Sequence[str],
     prefix: str,
     baseline_strings: Optional[Set[str]] = None,
+    string_usage: Optional[Dict[str, List[str]]] = None,
 ) -> List[RiskFinding]:
     findings: List[RiskFinding] = []
     seen_urls: Set[str] = set()
@@ -119,6 +235,7 @@ def _scan_strings_for_risk(
     # avoids duplicate findings for one piece of evidence.
     urls_in_string_findings: Set[str] = set()
     base = baseline_strings or set()
+    usage_map = string_usage or {}
     for s in strings:
         # Only flag strings that are NEW relative to baseline when baseline given
         if baseline_strings is not None and s in base:
@@ -145,13 +262,18 @@ def _scan_strings_for_risk(
                         + " — host matches a well-known HF/Adobe/community domain; "
                         "still confirm it is intentional"
                     )
+                usage = usage_map.get(s) or usage_map.get(s.strip()) or []
+                detail = f"{detail}; {_usage_note(usage, s)}"
                 findings.append(
                     RiskFinding(
                         severity=sev,
                         category="suspicious_string",
                         message=f"{message}: {s[:200]!r}",
                         detail=detail,
-                        evidence=repr(s[:300]),
+                        evidence=(
+                            repr(s[:300])
+                            + (("\n" + "\n".join(usage[:6])) if usage else "")
+                        ),
                         confirmed=True,  # fact: string is present and new
                     )
                 )
@@ -167,13 +289,15 @@ def _scan_strings_for_risk(
             if any(h in m.lower() for h in BENIGN_URL_HINTS):
                 sev = "medium"
                 detail = prefix + " — known/community host"
+            usage = usage_map.get(s) or usage_map.get(m) or []
+            detail = f"{detail}; {_usage_note(usage, m)}"
             findings.append(
                 RiskFinding(
                     severity=sev,
                     category="url",
                     message=f"URL present: {m}",
                     detail=detail,
-                    evidence=m,
+                    evidence=m + (("\n" + "\n".join(usage[:6])) if usage else ""),
                     confirmed=True,
                 )
             )
@@ -372,8 +496,25 @@ def _tag_change_findings(result: DiffResult) -> List[RiskFinding]:
     return findings
 
 
-def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[RiskFinding]:
+def assess_diff(
+    result: DiffResult,
+    before: SwfFile,
+    after: SwfFile,
+    *,
+    string_usage: Optional[Dict[str, List[str]]] = None,
+) -> List[RiskFinding]:
     findings: List[RiskFinding] = []
+
+    # Container-level findings (APK inventory/manifest, PE sections/overlay).
+    # kind='none' (raw SWF vs raw SWF) is already covered by notes — no risk rows.
+    if getattr(result, "container", None) is not None and result.container.kind in (
+        "zip",
+        "pe",
+        "mismatch",
+    ):
+        from .container_diff import container_risk_findings
+
+        findings.extend(container_risk_findings(result.container))
 
     # 0. Identical files — factual, not a safety claim
     if result.before_sha256 == result.after_sha256:
@@ -470,7 +611,13 @@ def assess_diff(result: DiffResult, before: SwfFile, after: SwfFile) -> List[Ris
 
     # 3. Added strings (already new vs baseline by construction)
     if result.strings_added:
-        findings.extend(_scan_strings_for_risk(result.strings_added, "added constant pool string"))
+        findings.extend(
+            _scan_strings_for_risk(
+                result.strings_added,
+                "added constant pool string",
+                string_usage=string_usage,
+            )
+        )
         if len(result.strings_added) >= 50:
             findings.append(
                 RiskFinding(
@@ -527,8 +674,10 @@ def build_verdict(result: DiffResult, before: SwfFile, after: SwfFile) -> Analys
         "Heuristic findings are indicators, not proof of malware; absence of findings "
         "is not proof that a mod is safe.",
         "This tool does not evaluate the trustworthiness of the baseline itself.",
-        "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside "
-        "the SWF, and runtime data files are out of scope.",
+        "DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) "
+        "the outer container inventory/manifest or section table were compared; "
+        "PE/loader behaviour outside the section table, resources not inventoried, "
+        "and runtime data files remain out of scope.",
     ]
 
     structural_incomplete = bool(result.incomplete_reasons)

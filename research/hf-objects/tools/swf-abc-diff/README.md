@@ -12,6 +12,8 @@ Professional Python tool that compares two SWF files at the **ActionScript Bytec
 - Heuristic **risk findings** (URLs, file-system / network APIs, credential-like strings, string floods, …) with confirmed-vs-heuristic separation
 - Three report formats: **text**, **HTML**, **JSON**
 - Tag-census delta (asset/tag-level changes outside ABC)
+- **Container diff** (`zip`/`pe`/`mismatch`): ZIP/APK member inventory + AndroidManifest field deltas (package, versions, permissions, activities, ABIs, native libs, signer); PE sections/overlay/SWF-offset for EXE inputs
+- **Suspicious-string bytecode attribution**: for flagged strings, reports actual code sites (`pushstring` / multiname / namespace / method name) vs **constant-pool-only** (dead literal)
 
 ## Requirements
 
@@ -94,7 +96,7 @@ See `validation/REPORT.md` for the full evidence and `python3 validation/validat
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -v   # 84 tests
+python3 -m unittest discover -s tests -v   # 98 tests
 ```
 
 All tests create and clean up their own temporary directories (`tempfile.TemporaryDirectory`) — they pass from a fresh checkout with no pre-existing paths.
@@ -129,7 +131,7 @@ batch-validation/
 
 ## Final real-mod verification
 
-The regression suite contains **84 tests**, and `validation/validate.py`
+The regression suite contains **98 tests**, and `validation/validate.py`
 (pinned hashes + expected counts) passes end-to-end. See
 `batch-validation/PROOF.md` for the full-forum run: every reachable PC mod
 downloaded and diffed against the official vanilla baseline (63 analyzed,

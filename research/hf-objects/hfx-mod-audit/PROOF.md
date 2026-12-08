@@ -11,7 +11,7 @@ the tool on real, unmodified APK files — commands and key outputs verbatim.
 
 | Claim | Evidence |
 |-------|----------|
-| Tool test suite is green | `python3 -m unittest discover -s tests` → `Ran 84 tests in 0.216s` / `OK` (verbatim below) |
+| Tool test suite is green | `python3 -m unittest discover -s tests` → `Ran 98 tests in 0.395s` / `OK` (verbatim below) |
 | Baseline is the pinned official APK | sha256 `2c77513f…adf290a` printed by every `diff.txt` header (§3) |
 | Every one of the 11 APKs was analyzed | 11 directories under `reports/`, each with `diff.txt` + `summary.json` + `apk-info.txt` + `sha256.txt`; batch log `/tmp/opencode/hfx/batch.log` (runner-local) shows 11/11 diff runs, all rc 0 or 3 |
 | Extraction selects the real game SWF | per-mod game-SWF entry + sha256 in `inventory.csv`; entries match `apk-info.txt` swf listings |
@@ -39,7 +39,7 @@ python3 -m swf_abc_diff diff <HFX-FullVer-armv8.apk> <mod.apk> \
 
 ```
 $ python3 -m unittest discover -s tests
-Ran 84 tests in 0.216s
+Ran 98 tests in 0.395s
 OK
 ```
 
@@ -95,20 +95,22 @@ EOF
 ### 3.5 The one added external URL (hfx-Gokuicon)
 
 Extracted from `reports/hfx-Gokuicon/summary.json` (originally `diff.json`),
-risk entry:
+risk entry (tool 1.1.0, re-run with string attribution + container diff):
 
 ```json
 {
   "severity": "high",
   "category": "suspicious_string",
   "message": "Added URL string: 'http://1403522656-0dednc0rga.ap-shanghai.tencentscf.com/'",
-  "detail": "added constant pool string"
+  "detail": "added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body"
 }
 ```
 
 Cross-check across all 11 `diff.json` `strings_added` lists for non-Adobe
 `http(s)` literals returns **exactly one line**, the URL above. The same string
-does not appear in the baseline game SWF.
+does not appear in the baseline game SWF. Location: selected game SWF
+`assets/secure_HF.swf` (added file vs baseline), **DoABC block 1**, pool
+index **3007**/11346 — **0 bytecode references** (pool-only).
 
 ### 3.6 navigateToURL context (baseline also uses it)
 
