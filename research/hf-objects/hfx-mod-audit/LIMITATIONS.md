@@ -8,8 +8,9 @@ benign. Nothing here is verified-safe; `is_verified_safe` is false by design.
 1. **Static bytecode diff only.** No APK was executed, installed, or traced.
    Runtime behavior (actual URLs requested, code loaded at runtime, timers,
    decryption of embedded payloads) is not observed. The one added external
-   URL in hfx-Gokuicon (`tencentscf.com`) was found as a constant-pool string;
-   whether/when it is contacted is unknown.
+   URL in hfx-Gokuicon (`tencentscf.com`) was found as a constant-pool string
+   in `assets/secure_HF.swf` DoABC block 1 (index 3007) with **no bytecode
+   reference** (pool-only); whether/when it is contacted is unknown.
 2. **`partial` verdicts are lower bounds.** 6 of 11 diffs have ambiguous
    orphan methods (`?` counts 139–523). For those, added/removed/changed
    method counts can be undercounted and class deltas may miss re-homed
@@ -52,6 +53,8 @@ benign. Nothing here is verified-safe; `is_verified_safe` is false by design.
     `summary.json` are the durable subset; full JSON is regenerable by
     re-running `diff`.
 11. **Single-run evidence.** Results reflect tool state on `oc/session-198`
-    at commit `d03fef3`+ (84/84 tests). Two product bugs found this session
+    at commit `d03fef3`+ (98/98 tests). Two product bugs found this session
     (source_kind concatenation, dropped removed-blocks) were fixed before the
-    final batch; reports were generated after the fixes.
+    final batch; reports were generated after the fixes. hfx-Gokuicon was
+    re-diffed with tool 1.1.0 (container diff + string attribution) — risk
+    count 141→151; full JSON/text/HTML under the two report trees.

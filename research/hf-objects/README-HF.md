@@ -171,7 +171,7 @@ Analysis was produced by `swf-abc-diff` (Python package under
 `research/hf-objects/tools/swf-abc-diff/`): SWF container parsing (FWS/CWS/ZWS,
 Flash projector EXE, ZIP/APK with nested-projector fallback, MochiCrypt browser
 builds), ABC extraction, method-level structural diff, and heuristic risk findings.
-Unit tests: **86 / 86 OK**.
+Unit tests: **98 / 98 OK**.
 
 ## Limitations
 

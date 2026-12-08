@@ -3,7 +3,7 @@
 **Date:** 2026-12-07 · **Branch:** `oc/session-198`
 **Baseline:** `HFX-FullVer-armv8.apk` sha256 `2c77513f…adf290a`
 (game SWF `assets/HeroFighterX_FullVer.swf`, FWS, `e02c8ae7…f6c7ab97`)
-**Tool:** `swf-abc-diff` (84/84 unit tests OK)
+**Tool:** `swf-abc-diff` (98/98 unit tests OK)
 
 All 11 mod APKs were extracted, deduplicated, and diffed at the ActionScript
 bytecode level. Every diff verdict is **`suspicious_changes_detected`** — no
@@ -26,7 +26,7 @@ Counts: `+` methods added, `−` removed, `~` changed, `=` unchanged,
 | Hfx-Dead-Eason-Super-power | `assets/1.swf` 55,659,916 | **complete**/suspicious | 125/98/439/5033/0 | 15/0/11 | 10 | yes |
 | Hfx-boss-balrog | `assets/1.swf` 69,182,395 | partial/suspicious | 1211/948/2595/2003/150 | 156/33/772 | 75 | no |
 | hfx-3.0 | `assets/1.swf` 73,695,460 | partial/suspicious | 1183/954/2589/2000/139 | 142/36/769 | 76 | no |
-| hfx-Gokuicon | `assets/secure_HF.swf` 109,805,997 | partial/suspicious | 2123/1327/2216/1847/523 | 462/189/616 | 141 | no |
+| hfx-Gokuicon | `assets/secure_HF.swf` 109,805,997 | partial/suspicious | 2123/1327/2216/1847/523 | 462/189/616 | 151 | no |
 | hfxmod64 | `…FullVer.swf` 69,769,363 | **complete**/suspicious | 452/0/43/5527/0 | 112/0/7 | 49 | yes |
 
 - **5 complete, 6 partial.** Partial = baseline/candidate blocks with orphan
@@ -51,8 +51,24 @@ http://1403522656-0dednc0rga.ap-shanghai.tencentscf.com/
 Tencent Cloud SCF (serverless) endpoint, Shanghai region. It is **absent from
 the baseline** and is the **only non-Adobe literal URL added by any of the 11
 mods** (all other added URL-like strings across the set are standard Adobe/Flex
-namespace strings such as `http://adobe.com/AS3/2006/builtin`). What the mod
-does with it at runtime was not dynamically traced — see `LIMITATIONS.md`.
+namespace strings such as `http://adobe.com/AS3/2006/builtin`).
+
+**Precise location (re-verified with tool 1.1.0):**
+
+| Property | Value |
+|----------|-------|
+| Container | `hfx-Gokuicon.apk` (sha256 `45d21a78a458…`) |
+| Game SWF | `assets/secure_HF.swf` — **added** file (baseline ships `assets/HeroFighterX_FullVer.swf`); zip-member sha256 `c85f6852aa321750…` |
+| DoABC | **block 1** of that SWF (block 0 has no copy of the URL) |
+| Constant pool | string index **3007** of 11,346 |
+| Bytecode refs | **0** — no `pushstring`, multiname, namespace, or method-name reference in any scanned method body (**pool-only**) |
+| Other SWF members | URL not present in any ANE/library SWF or other APK member |
+
+So the mod *embeds* the endpoint as a dead-looking pool literal; runtime use
+was not dynamically traced — see `LIMITATIONS.md`. APK-level container diff vs
+baseline: members **+368 / −313 / ~7**, **9 manifest deltas** (signer switches
+from Martial Studio `SelfSign` to the stock Android debug cert; package kept,
+versions 1.091→3.2, target SDK 36→30).
 
 ### 2.2 `navigateToURL` "critical added references" — context matters
 

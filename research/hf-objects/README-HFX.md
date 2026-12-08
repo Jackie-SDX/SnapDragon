@@ -114,7 +114,15 @@ baseline and the “official” control are the same lineage.
 4. **`hfx-Gokuicon.apk`** adds a non-official network endpoint:
    `http://1403522656-0dednc0rga.ap-shanghai.tencentscf.com/` (Tencent SCF object
    storage URL) plus a large method delta on a variant base — **Elevated** review
-   priority.
+   priority. Precise location: selected game SWF `assets/secure_HF.swf`
+   (entry sha256 `c85f6852aa…`), **DoABC block 1**, constant-pool string
+   index **3007** of 11,346 — **pool-only** (no `pushstring` / multiname /
+   namespace / method-name reference in any scanned method body). The file
+   itself is **added** relative to the baseline (baseline ships
+   `assets/HeroFighterX_FullVer.swf` instead). Container diff vs baseline:
+   APK members **+368 / −313 / ~7**, **9 manifest deltas** (signer switches
+   from Martial Studio SelfSign to the stock Android debug cert; package kept
+   `air.com.martialstudio.herofighterx1`, versions 1.091→3.2).
 5. **Signers.** ChaoticWorld and CrazyAI armv7/armv8 APKs carry the **official Martial
    Studio Limited** certificate (same SHA-256 fingerprint as the baseline APK). Other
    community builds use debug/Google/local/custom CNs (`HFX`, `muhuaya`,
@@ -143,8 +151,10 @@ baseline and the “official” control are the same lineage.
 ## Tool
 
 `swf-abc-diff` (under `research/hf-objects/tools/swf-abc-diff/`) — APK/SWF container
-handling, signer/manifest metadata, method-level ABC diff, heuristic risk findings.
-Unit tests: **86 / 86 OK**. The same tool produces the PC report; APKs are accepted
+handling, signer/manifest metadata, method-level ABC diff, heuristic risk findings,
+**ZIP/PE container inventory + AndroidManifest delta**, and **suspicious-string
+bytecode attribution** (pool-only vs actual code reference). Unit tests:
+**98 / 98 OK**. The same tool produces the PC report; APKs are accepted
 directly on the `diff` command line.
 
 ## Limitations
