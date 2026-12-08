@@ -87,6 +87,63 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
 
     lines.extend(render_verdict_text(result))
 
+    # Outer container (ZIP/APK or PE) — packaging layer above the SWF
+    cd = getattr(result, "container", None)
+    if cd is not None and cd.kind in ("zip", "pe", "mismatch"):
+        w(f"CONTAINER DIFF ({cd.kind})")
+        if cd.kind == "zip":
+            w(
+                f"  members + / − / ~ : {cd.files_added} / "
+                f"{cd.files_removed} / {cd.files_changed}"
+            )
+            if cd.manifest:
+                w("  manifest deltas:")
+                for d in cd.manifest[:30]:
+                    w(f"    {d.field:16s} {d.before!r} → {d.after!r}")
+                if len(cd.manifest) > 30:
+                    w(f"    … {len(cd.manifest) - 30} more")
+            interesting = [
+                f
+                for f in cd.files
+                if f.kind == "changed"
+                or (f.kind == "added" and not f.name.startswith("res/"))
+            ][:25]
+            if interesting:
+                w("  file changes (sample):")
+                for f in interesting:
+                    if f.kind == "changed":
+                        w(
+                            f"    ~ {f.name}  {f.size_before} → {f.size_after}  "
+                            f"sha {f.sha_before[:12] or '—'}… → {f.sha_after[:12] or '—'}…"
+                        )
+                    else:
+                        w(f"    {f.kind[0]} {f.name}  size={f.size_after or f.size_before}")
+                total = cd.files_added + cd.files_removed + cd.files_changed
+                if total > len(interesting):
+                    w(f"    … {total - len(interesting)} more member(s) (see JSON)")
+        elif cd.kind == "pe":
+            w(
+                f"  sections : {len(cd.sections_before)} → {len(cd.sections_after)}"
+            )
+            w(
+                f"  overlay  : {cd.overlay_size_before} → {cd.overlay_size_after} bytes"
+            )
+            w(
+                f"  swf off  : {cd.swf_offset_before} → {cd.swf_offset_after} "
+                f"({cd.swf_sig_before or '—'} → {cd.swf_sig_after or '—'})"
+            )
+            names_b = [s.name for s in cd.sections_before]
+            names_a = [s.name for s in cd.sections_after]
+            if names_b != names_a:
+                w(f"  section names before: {names_b}")
+                w(f"  section names after : {names_a}")
+        else:
+            w(f"  note: {'; '.join(cd.notes)}")
+        for n in cd.notes:
+            if cd.kind != "mismatch":
+                w(f"  note: {n}")
+        w("")
+
     # Tag census delta
     w("SWF TAG CENSUS DELTA (non-zero count changes only)")
     all_codes = sorted(set(result.tag_hist_before) | set(result.tag_hist_after))
@@ -288,6 +345,8 @@ def result_to_json(result: DiffResult, *, include_unified: bool = True) -> Dict[
         ],
         "strings_added": result.strings_added,
         "strings_removed": result.strings_removed,
+        "string_usage": getattr(result, "string_usage", {}) or {},
+        "container": _container_to_json(getattr(result, "container", None)),
         "notes": result.notes,
         "blocks": [],
     }
@@ -404,6 +463,68 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 def _esc(s: str) -> str:
     return html.escape(s, quote=True)
+
+
+def _container_to_json(cd) -> Optional[Dict[str, Any]]:
+    if cd is None:
+        return None
+    data: Dict[str, Any] = {
+        "kind": cd.kind,
+        "before_path": cd.before_path,
+        "after_path": cd.after_path,
+        "notes": cd.notes,
+        "files_added": cd.files_added,
+        "files_removed": cd.files_removed,
+        "files_changed": cd.files_changed,
+        "manifest": [
+            {"field": d.field, "before": d.before, "after": d.after}
+            for d in cd.manifest
+        ],
+        "files": [
+            {
+                "name": f.name,
+                "kind": f.kind,
+                "size_before": f.size_before,
+                "size_after": f.size_after,
+                "crc_before": f.crc_before,
+                "crc_after": f.crc_after,
+                "sha_before": f.sha_before,
+                "sha_after": f.sha_after,
+            }
+            for f in cd.files
+        ],
+        "sections_before": [
+            {
+                "name": s.name,
+                "virtual_size": s.virtual_size,
+                "virtual_address": s.virtual_address,
+                "raw_size": s.raw_size,
+                "raw_offset": s.raw_offset,
+                "sha256": s.sha256,
+            }
+            for s in cd.sections_before
+        ],
+        "sections_after": [
+            {
+                "name": s.name,
+                "virtual_size": s.virtual_size,
+                "virtual_address": s.virtual_address,
+                "raw_size": s.raw_size,
+                "raw_offset": s.raw_offset,
+                "sha256": s.sha256,
+            }
+            for s in cd.sections_after
+        ],
+        "overlay_size_before": cd.overlay_size_before,
+        "overlay_size_after": cd.overlay_size_after,
+        "overlay_sha_before": cd.overlay_sha_before,
+        "overlay_sha_after": cd.overlay_sha_after,
+        "swf_offset_before": cd.swf_offset_before,
+        "swf_offset_after": cd.swf_offset_after,
+        "swf_sig_before": cd.swf_sig_before,
+        "swf_sig_after": cd.swf_sig_after,
+    }
+    return data
 
 
 def _render_unified_html(unified: List[str]) -> str:
@@ -535,6 +656,66 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
         else "<span class='badge sev-critical'>PARTIAL</span>"
     )
 
+    # Outer container section (ZIP/APK or PE)
+    cd = getattr(result, "container", None)
+    container_html = ""
+    if cd is not None and cd.kind in ("zip", "pe", "mismatch"):
+        rows: List[str] = []
+        if cd.kind == "zip":
+            rows.append(
+                f"<tr><td>members</td><td>+{cd.files_added} / −{cd.files_removed} / ~{cd.files_changed}</td></tr>"
+            )
+            for d in cd.manifest[:40]:
+                rows.append(
+                    f"<tr><td><code>{_esc(d.field)}</code></td>"
+                    f"<td>{_esc(d.before or '—')} → {_esc(d.after or '—')}</td></tr>"
+                )
+            for f in cd.files[:60]:
+                if f.kind == "changed":
+                    detail = (
+                        f"{f.size_before} → {f.size_after}; "
+                        f"sha {f.sha_before[:12] or '—'}… → {f.sha_after[:12] or '—'}…"
+                    )
+                else:
+                    detail = f"size={f.size_after or f.size_before}"
+                rows.append(
+                    f"<tr><td><span class='st-{_esc(f.kind)}'>[{_esc(f.kind)}]</span> "
+                    f"<code>{_esc(f.name)}</code></td><td>{_esc(detail)}</td></tr>"
+                )
+            if len(cd.files) > 60:
+                rows.append(
+                    f"<tr><td colspan='2' class='meta'>… {len(cd.files) - 60} more members (see JSON)</td></tr>"
+                )
+        elif cd.kind == "pe":
+            rows.append(
+                f"<tr><td>sections</td><td>{len(cd.sections_before)} → {len(cd.sections_after)}</td></tr>"
+            )
+            rows.append(
+                f"<tr><td>overlay</td><td>{cd.overlay_size_before} → {cd.overlay_size_after} bytes "
+                f"(sha {_esc(cd.overlay_sha_before[:12] or '—')}… → {_esc(cd.overlay_sha_after[:12] or '—')}…)</td></tr>"
+            )
+            rows.append(
+                f"<tr><td>swf offset</td><td>{cd.swf_offset_before} → {cd.swf_offset_after} "
+                f"({_esc(cd.swf_sig_before or '—')} → {_esc(cd.swf_sig_after or '—')})</td></tr>"
+            )
+            for s in cd.sections_after[:40]:
+                rows.append(
+                    f"<tr><td><code>{_esc(s.name)}</code></td>"
+                    f"<td>raw={s.raw_size}@0x{s.raw_offset:x} sha {_esc(s.sha256[:16] or '—')}…</td></tr>"
+                )
+        else:
+            for n in cd.notes:
+                rows.append(f"<tr><td colspan='2'>{_esc(n)}</td></tr>")
+        if not rows:
+            rows.append("<tr><td colspan='2' class='meta'>No container differences.</td></tr>")
+        container_html = f"""
+<h2>Container diff ({_esc(cd.kind)})</h2>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>{''.join(rows)}</tbody>
+</table>
+"""
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -592,6 +773,8 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
 <thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
 <tbody>{''.join(risks_html)}</tbody>
 </table>
+
+{container_html}
 
 <h2>SWF tag census delta</h2>
 <table>
