@@ -1385,27 +1385,34 @@ def diff_swfs(
     from .risk import assess_diff, build_verdict
 
     _p("attributing added string usage in candidate ABCs ...")
-    # Map each added suspicious/URL string to its bytecode/pool usage sites so
-    # findings can say *where* a constant is referenced (or that it is
-    # pool-only with no method-body reference).
-    _usage_needles = [
-        s
-        for s in result.strings_added
-        if s and (re.search(r"https?://|ftp://|ws://|wss://|file://", s, re.I) or len(s) >= 12)
-    ][:400]
+    # Only attribute strings that can produce a risk finding (URL / shell /
+    # credential / C2 patterns) — a single multi-needle pass over candidate
+    # ABCs; everything else is reported without usage sites.
+    from .risk import SUSPICIOUS_STRING_RES, URL_RE, attribute_string_usage
+
+    _usage_needles: List[str] = []
+    _seen_needles: Set[str] = set()
+    for s in result.strings_added:
+        if not s or s in _seen_needles:
+            continue
+        if URL_RE.search(s) or any(
+            re.search(pat, s, re.I) for pat, _sev, _msg in SUSPICIOUS_STRING_RES
+        ):
+            _seen_needles.add(s)
+            _usage_needles.append(s)
     if _usage_needles:
         abcs_after_pairs: List[Tuple[int, AbcFile]] = [
             (bb.index, ab)
             for bb, ab, err in abc_pairs_a
             if ab is not None and not err
         ]
-        from .risk import attribute_string_usage
-
-        for needle in _usage_needles:
-            hits = attribute_string_usage(abcs_after_pairs, needle)
-            if hits:
-                result.string_usage[needle] = hits
-        _p(f"string usage attributed for {len(result.string_usage)}/{len(_usage_needles)} needle(s)")
+        result.string_usage = attribute_string_usage(
+            abcs_after_pairs, _usage_needles
+        )
+        _p(
+            f"string usage attributed for {len(result.string_usage)} suspicious "
+            f"string(s)"
+        )
 
     _p("assessing risks and building verdict ...")
     result.risks = assess_diff(

@@ -125,61 +125,78 @@ def _multiname_name_index(m: Multiname) -> Optional[int]:
 
 def attribute_string_usage(
     abcs: Sequence[Tuple[int, AbcFile]],
-    needle: str,
+    needles: Sequence[str],
     *,
     max_hits: int = 12,
-) -> List[str]:
-    """Locate bytecode/pool references to ``needle`` inside parsed ABCs.
+) -> Dict[str, List[str]]:
+    """Locate bytecode/pool references for many needles in a single pass.
 
-    Scans method bodies (``pushstring`` / string operands), multiname local
-    names, namespaces, method names, and trait/metadata string indices.
-    Returns human-readable site descriptions; empty list means the string is
-    present in a constant pool but never referenced by any scanned structure.
+    One walk over each ABC's constant pool, multinames, namespaces, method
+    names, metadata, and method bodies — never re-disassembles per needle.
+    Returns ``needle → [site, …]``; a needle absent from the map (or mapped
+    to ``[]``) is pool-only with no scanned reference.
     """
-    if not needle:
-        return []
-    hits: List[str] = []
+    out: Dict[str, List[str]] = {n: [] for n in needles if n}
+    if not out:
+        return out
+    # Fast membership: exact needles plus length threshold for substring match
+    exact = set(out)
+    min_sub = min((len(n) for n in exact), default=0)
+    # Substring needles only useful when reasonably long (avoid O(n·m) noise)
+    sub = [n for n in exact if len(n) >= 16]
+
+    def _matches(s: str) -> List[str]:
+        if not s:
+            return []
+        hits = []
+        if s in exact:
+            hits.append(s)
+        for n in sub:
+            if n != s and n in s:
+                hits.append(n)
+        return hits
+
     for block_index, abc in abcs:
-        if len(hits) >= max_hits:
-            break
         cp = abc.constant_pool
-        # Exact pool membership: map matching string indices → needles
+        # string pool index → needles that match the string at that index
         idx_to_needles: Dict[int, List[str]] = {}
         for i, s in enumerate(cp.strings):
-            if s == needle or (needle and needle in s and len(needle) >= 8):
-                idx_to_needles.setdefault(i, []).append(needle)
+            for n in _matches(s):
+                idx_to_needles.setdefault(i, []).append(n)
         if not idx_to_needles:
             continue
 
-        def _add(site: str) -> None:
+        def _add(idx: int, site: str) -> None:
             entry = f"block {block_index}: {site}"
-            if entry not in hits and len(hits) < max_hits:
-                hits.append(entry)
+            for n in idx_to_needles.get(idx, ()):
+                hits = out.setdefault(n, [])
+                if entry not in hits and len(hits) < max_hits:
+                    hits.append(entry)
 
-        # Constant-pool structures that name things
         for mi, m in enumerate(cp.multinames):
             if m is None:
                 continue
             ni = _multiname_name_index(m)
             if ni is not None and ni in idx_to_needles:
-                _add(f"multiname #{mi} {cp.multiname_str(mi)!r}")
-        for ni_i, ns in enumerate(cp.namespaces):
+                _add(ni, f"multiname #{mi} {cp.multiname_str(mi)!r}")
+        for ns_i, ns in enumerate(cp.namespaces):
             if ns is not None and ns.name_index in idx_to_needles:
-                _add(f"namespace #{ni_i} {cp.string(ns.name_index)!r}")
+                _add(ns.name_index, f"namespace #{ns_i} {cp.string(ns.name_index)!r}")
         for i, m in enumerate(abc.methods):
             if m.name_index in idx_to_needles:
-                _add(f"method_info #{i} name={cp.string(m.name_index)!r}")
+                _add(m.name_index, f"method_info #{i} name={cp.string(m.name_index)!r}")
         for i, md in enumerate(abc.metadata):
             if md.name_index in idx_to_needles:
-                _add(f"metadata #{i} name={cp.string(md.name_index)!r}")
+                _add(md.name_index, f"metadata #{i} name={cp.string(md.name_index)!r}")
             for key_i, val_i in md.items:
-                if key_i in idx_to_needles or val_i in idx_to_needles:
-                    _add(f"metadata #{i} item")
-                    break
+                if key_i in idx_to_needles:
+                    _add(key_i, f"metadata #{i} key")
+                if val_i in idx_to_needles:
+                    _add(val_i, f"metadata #{i} value")
 
-        # Bytecode references
+        # One disassembly pass per body for ALL needles
         for body in abc.bodies:
-            if len(hits) >= max_hits:
+            if all(len(v) >= max_hits for v in out.values()):
                 break
             try:
                 insns = disassemble(body.code, abc)
@@ -187,15 +204,10 @@ def attribute_string_usage(
                 continue
             sig = method_signature(abc, body.method)
             for ins in insns:
-                if len(hits) >= max_hits:
-                    break
                 for kind, val in zip(ins.operand_kinds, ins.operands):
                     if kind == "string" and val in idx_to_needles:
-                        _add(f"method {sig} @{ins.name} string#{val}")
-                        break
-        # Instance names are multinames — covered by the multiname pool scan
-        # above; no separate pass needed.
-    return hits
+                        _add(val, f"method {sig} @{ins.name} string#{val}")
+    return out
 
 
 def _usage_note(usage: Sequence[str], needle: str) -> str:

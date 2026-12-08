@@ -1026,7 +1026,8 @@ class TestStringUsageAttribution(TempDirMixin, unittest.TestCase):
 
         url = "http://1403522656-0dednc0rga.ap-shanghai.tencentscf.com/"
         abc = parse_abc(self._abc_with_pushstring(url))
-        hits = attribute_string_usage([(0, abc)], url)
+        usage = attribute_string_usage([(0, abc)], [url])
+        hits = usage.get(url, [])
         self.assertTrue(hits)
         self.assertTrue(any("pushstring" in h for h in hits))
         self.assertTrue(any("block 0" in h for h in hits))
@@ -1037,7 +1038,8 @@ class TestStringUsageAttribution(TempDirMixin, unittest.TestCase):
 
         url = "http://1403522656-0dednc0rga.ap-shanghai.tencentscf.com/"
         abc = parse_abc(self._abc_with_pushstring(url))
-        hits = attribute_string_usage([(0, abc)], "http://never-referenced.example/")
+        usage = attribute_string_usage([(0, abc)], ["http://never-referenced.example/"])
+        hits = usage.get("http://never-referenced.example/", [])
         self.assertEqual(hits, [])
         note = _usage_note(hits, "x")
         self.assertIn("constant-pool-only", note)
