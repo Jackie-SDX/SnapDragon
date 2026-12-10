@@ -44,9 +44,11 @@ if ! gh api "/repos/$repo/issues/$target" > "$issue_json" 2>/dev/null; then
   printf '{"number":%s,"title":"","body":"","state":"unknown"}\n' "$target" > "$issue_json"
 fi
 
-memory_marker="<!-- oc-session-memory:v2 issue:$target -->"
-memory_end="<!-- /oc-session-memory -->"
-issue_memory="$(jq -r '.body // ""' "$issue_json" 2>/dev/null | awk -v a="$memory_marker" -v b="$memory_end" 'index($0,a){inside=1;next} index($0,b){inside=0;next} inside{print}' | sed -n '/^STATE-BEGIN$/,/^STATE-END$/p' | sed '1d;$d')"
+state_file="${OC_SESSION_STATE_FILE:-$runner_temp/oc-session-state.json}"
+issue_memory=""
+if [[ -s "$state_file" ]]; then
+  issue_memory="$(jq -c '{schema_version,session_id,active_branch,active_head_sha,phase,status,state_revision,current_request,target_repository,target_base,target_branch,next_action,durable_work,native_session_id,native_session_run_id,native_session_artifact,native_session_exported}' "$state_file" 2>/dev/null || true)"
+fi
 is_pr="$(jq -r 'if .pull_request then "true" else "false" end' "$issue_json" 2>/dev/null || printf false)"
 
 {
@@ -66,24 +68,20 @@ is_pr="$(jq -r 'if .pull_request then "true" else "false" end' "$issue_json" 2>/
   echo "## Issue comments (chronological)"
 } >> "$full"
 
-if ! gh api --paginate --jq '.[] | [.id, .user.login, .created_at, .body] | @base64' "/repos/$repo/issues/$target/comments?per_page=100" > "$comments_file" 2>/dev/null; then
+if ! gh api --paginate --slurp "/repos/$repo/issues/$target/comments?per_page=100" > "$runner_temp/oc-comments-response.json" 2>/dev/null; then
+  comments_complete=false
+  context_degraded=true
+  : > "$runner_temp/oc-comments-response.json"
+fi
+if [[ -s "$runner_temp/oc-comments-response.json" ]] && ! jq -r 'add // [] | .[]? | [(.id|tostring),(.user.login // "unknown"),(.created_at // ""),(.body // "" | @base64)] | @tsv' "$runner_temp/oc-comments-response.json" > "$comments_file" 2>/dev/null; then
   comments_complete=false
   context_degraded=true
   : > "$comments_file"
 fi
 
-while IFS= read -r encoded; do
-  [[ -n "$encoded" ]] || continue
-  row="$(printf "%s" "$encoded" | base64 -d 2>/dev/null || true)"
-  if [[ -z "$row" ]]; then
-    comments_complete=false
-    context_degraded=true
-    continue
-  fi
-  id="$(jq -r '.[0] // 0' <<<"$row")"
-  user="$(jq -r '.[1] // "unknown"' <<<"$row")"
-  created="$(jq -r '.[2] // ""' <<<"$row")"
-  body="$(jq -r '.[3] // ""' <<<"$row")"
+while IFS=$'\t' read -r id user created body_encoded; do
+  [[ -n "$id" ]] || continue
+  body="$(printf '%s' "$body_encoded" | base64 -d 2>/dev/null || true)"
   start="$(( $(wc -l < "$full") + 1 ))"
   {
     printf '### Comment #%s — @%s — %s\n\n' "$id" "$user" "$created"
@@ -97,19 +95,19 @@ done < "$comments_file"
 
 echo "## Pull-request review comments (chronological)" >> "$full"
 if [[ "$is_pr" == "true" ]]; then
-  if ! gh api --paginate --jq '.[] | [.id, .user.login, .created_at, .body] | @base64' "/repos/$repo/pulls/$target/comments?per_page=100" > "$reviews_file" 2>/dev/null; then
+  if ! gh api --paginate --slurp "/repos/$repo/pulls/$target/comments?per_page=100" > "$runner_temp/oc-review-comments-response.json" 2>/dev/null; then
+    reviews_complete=false
+    context_degraded=true
+    : > "$runner_temp/oc-review-comments-response.json"
+  fi
+  if [[ -s "$runner_temp/oc-review-comments-response.json" ]] && ! jq -r 'add // [] | .[]? | [(.id|tostring),(.user.login // "unknown"),(.created_at // ""),(.body // "" | @base64)] | @tsv' "$runner_temp/oc-review-comments-response.json" > "$reviews_file" 2>/dev/null; then
     reviews_complete=false
     context_degraded=true
     : > "$reviews_file"
   fi
-  while IFS= read -r encoded; do
-    [[ -n "$encoded" ]] || continue
-    row="$(printf "%s" "$encoded" | base64 -d 2>/dev/null || true)"
-    [[ -n "$row" ]] || { reviews_complete=false; context_degraded=true; continue; }
-    id="$(jq -r '.[0] // 0' <<<"$row")"
-    user="$(jq -r '.[1] // "unknown"' <<<"$row")"
-    created="$(jq -r '.[2] // ""' <<<"$row")"
-    body="$(jq -r '.[3] // ""' <<<"$row")"
+  while IFS=$'\t' read -r id user created body_encoded; do
+    [[ -n "$id" ]] || continue
+    body="$(printf '%s' "$body_encoded" | base64 -d 2>/dev/null || true)"
     start="$(( $(wc -l < "$full") + 1 ))"
     {
       printf '### Review comment #%s — @%s — %s\n\n' "$id" "$user" "$created"
@@ -129,7 +127,6 @@ while IFS= read -r url; do
   path="${url#https://github.com/}"
   owner="$(cut -d/ -f1 <<<"$path")"
   rrepo="$(cut -d/ -f2 <<<"$path")"
-  kind="$(cut -d/ -f3 <<<"$path")"
   number="$(cut -d/ -f4 <<<"$path")"
   [[ "$number" =~ ^[0-9]+$ ]] || continue
   {
@@ -177,11 +174,11 @@ if [[ -n "$target_head_sha" ]]; then
 fi
 
 if [[ -n "$target_head_sha" ]]; then
-  gh api --method GET --paginate -f "head_sha=$target_head_sha" -f "per_page=$ci_limit" "/repos/$target_repo/actions/runs" > "$runner_temp/oc-workflow-runs.json" 2>/dev/null || { ci_complete=false; context_degraded=true; : > "$runner_temp/oc-workflow-runs.json"; }
+  gh api --method GET -f "head_sha=$target_head_sha" -f "per_page=$ci_limit" "/repos/$target_repo/actions/runs" > "$runner_temp/oc-workflow-runs.json" 2>/dev/null || { ci_complete=false; context_degraded=true; : > "$runner_temp/oc-workflow-runs.json"; }
 elif [[ -n "$target_branch" ]]; then
-  gh api --method GET --paginate -f "branch=$target_branch" -f "per_page=$ci_limit" "/repos/$target_repo/actions/runs" > "$runner_temp/oc-workflow-runs.json" 2>/dev/null || { ci_complete=false; context_degraded=true; : > "$runner_temp/oc-workflow-runs.json"; }
+  gh api --method GET -f "branch=$target_branch" -f "per_page=$ci_limit" "/repos/$target_repo/actions/runs" > "$runner_temp/oc-workflow-runs.json" 2>/dev/null || { ci_complete=false; context_degraded=true; : > "$runner_temp/oc-workflow-runs.json"; }
 else
-  gh api --method GET --paginate -f "per_page=$ci_limit" "/repos/$target_repo/actions/runs" > "$runner_temp/oc-workflow-runs.json" 2>/dev/null || { ci_complete=false; context_degraded=true; : > "$runner_temp/oc-workflow-runs.json"; }
+  gh api --method GET -f "per_page=$ci_limit" "/repos/$target_repo/actions/runs" > "$runner_temp/oc-workflow-runs.json" 2>/dev/null || { ci_complete=false; context_degraded=true; : > "$runner_temp/oc-workflow-runs.json"; }
 fi
 
 echo "### Recent workflow runs" >> "$full"

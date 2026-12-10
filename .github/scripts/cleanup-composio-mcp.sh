@@ -2,11 +2,7 @@
 set -euo pipefail
 
 session_id="${SESSION_ID:-}"
-headers_file="${HEADERS_FILE:-}"
-if [[ -n "$headers_file" ]]; then
-  rm -f -- "$headers_file"
-fi
-if [[ -z "$session_id" || -z "${COMPOSIO_API_KEY:-}" ]]; then
+if [[ ! "$session_id" =~ ^[A-Za-z0-9_-]{8,128}$ || -z "${COMPOSIO_API_KEY:-}" ]]; then
   exit 0
 fi
 

@@ -65,11 +65,13 @@ EOF
 
 awk -f "$FILTER" "$TMP/input" | sed $'s/\033\[[0-9;]*m//g' > "$TMP/output"
 
-grep -Fq '▶ I now have the full picture; the remaining work is isolated to the controller logging layer.' "$TMP/output"
-grep -Fq '◆ I’ll update the presentation filter, then run the controller validation suite.' "$TMP/output"
-grep -Fq '• Reading file' "$TMP/output"
+grep -Fq '💭 : I now have the full picture; the remaining work is isolated to the controller logging layer.' "$TMP/output"
+# This assertion intentionally checks the curly apostrophe displayed to users.
+# shellcheck disable=SC1112
+grep -Fq '💭 : I’ll update the presentation filter, then run the controller validation suite.' "$TMP/output"
+grep -Fq '👾 : Reading file' "$TMP/output"
 grep -Fq '• Editing /home/runner/work/SnapDragon/SnapDragon/.github/workflows/opencode.yml' "$TMP/output"
-grep -Fq '→ Running command' "$TMP/output"
+grep -Fq '👾 : Running command' "$TMP/output"
 grep -Fq 'Useful finding: the controller contract is intact.' "$TMP/output"
 grep -Fq '✓ The logging change is implemented and the validation checks are green.' "$TMP/output"
 grep -Fq '🤖 : Let me explore the repository to understand what this setup contains.' "$TMP/output"

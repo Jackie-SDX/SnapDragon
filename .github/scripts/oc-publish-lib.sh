@@ -61,6 +61,39 @@ oc_git_push() {
   oc_git_authed push "$@"
 }
 
+oc_unstage_oversize_files() {
+  local dir="${1:-.}"
+  local limit="${OC_CHECKPOINT_MAX_FILE_BYTES:-5000000}"
+  local artifact_dir="${OC_GENERATED_ARTIFACT_DIR:-${RUNNER_TEMP:-/tmp}/oc-generated}/files"
+  local rel size dest scan_status
+  [[ "$limit" =~ ^[0-9]+$ ]] || limit=5000000
+  local -a staged_paths=()
+  mapfile -d '' -t staged_paths < <(git -C "$dir" diff --cached --name-only -z --diff-filter=AMR)
+  for rel in "${staged_paths[@]}"; do
+    [[ -f "$dir/$rel" && ! -L "$dir/$rel" ]] || continue
+    size="$(stat -c '%s' -- "$dir/$rel" 2>/dev/null || printf 0)"
+    [[ "$size" =~ ^[0-9]+$ ]] || size=0
+    (( size > limit )) || continue
+    dest="$artifact_dir/$rel"
+    mkdir -p "$(dirname "$dest")"
+    if grep -Eq '(gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)' "$dir/$rel"; then
+      echo "::warning title=Large file excluded from artifact::$rel exceeded the Git checkpoint limit and matched a credential pattern; it was not copied to the Actions artifact."
+    else
+      scan_status=$?
+      if (( scan_status == 1 )); then
+        if cp -p -- "$dir/$rel" "$dest"; then
+          echo "::warning title=Large checkpoint file moved to artifact::$rel ($size bytes) exceeds the $limit-byte Git checkpoint limit; preserved in the short-lived Actions artifact."
+        else
+          echo "::warning title=Large checkpoint file skipped::$rel ($size bytes) exceeds the Git checkpoint limit and could not be copied to the artifact."
+        fi
+      else
+        echo "::warning title=Large file excluded from artifact::$rel exceeded the Git checkpoint limit and could not be scanned for credentials; it was not copied to the Actions artifact."
+      fi
+    fi
+    git -C "$dir" reset -q -- "$rel" >/dev/null 2>&1 || true
+  done
+}
+
 # Stops publication when the staged tree contains structures that must never
 # be staged or published: nested Git repositories (mode 160000 gitlinks) and
 # temporary/test directories such as .octmp/. Also refuses high-confidence
@@ -75,6 +108,7 @@ oc_guard_repo_publication() {
     return 1
   fi
   git -C "$dir" add -A >/dev/null 2>&1 || true
+  oc_unstage_oversize_files "$dir"
 
   if git -C "$dir" ls-files -s | grep -Eq '^[0-9]+ 160000 '; then
     echo "::error title=Nested repository publication blocked::Refusing to publish a nested Git repository (mode 160000 gitlink). Remove the nested .git directory and re-run." >&2
@@ -86,7 +120,7 @@ oc_guard_repo_publication() {
     git -C "$dir" reset -q || true
     return 1
   fi
-  if git -C "$dir" diff --cached --binary | grep -Eiq "(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[A-Za-z0-9_-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)"; then
+  if git -C "$dir" diff --cached --binary | grep -Eiq "(gh[pous]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-or-v1-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)"; then
     echo "::error title=Secret material detected::Refusing to publish a staged diff containing a high-confidence credential pattern." >&2
     git -C "$dir" reset -q || true
     return 1

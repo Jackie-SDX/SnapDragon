@@ -2,7 +2,7 @@
 set -euo pipefail
 
 target="$TARGET_NUMBER"
-base_ref="$BASE_REF"
+base_ref="$(printenv BASE_REF || printf main)"
 repo="$GITHUB_REPOSITORY"
 [[ "$target" =~ ^[0-9]+$ && "$target" != "0" ]] || exit 0
 
@@ -13,9 +13,8 @@ target_repo="$(jq -r '.target_repository // empty' "$state_file" 2>/dev/null || 
 target_base="$(jq -r '.target_base // .base_ref // empty' "$state_file" 2>/dev/null || true)"
 phase="$(jq -r '.phase // empty' "$state_file" 2>/dev/null || true)"
 next_action="$(jq -r '.next_action // empty' "$state_file" 2>/dev/null || true)"
-goal="$(jq -r '.goal // .current_request // empty' "$state_file" 2>/dev/null || true)"
-completed_steps="$(jq -r 'if (.completed_steps|type)=="array" then (.completed_steps | map(tostring) | join("; ")) else "" end' "$state_file" 2>/dev/null || true)"
-remaining_steps="$(jq -r 'if (.remaining_steps|type)=="array" then (.remaining_steps | map(tostring) | join("; ")) else "" end' "$state_file" 2>/dev/null || true)"
+goal="$(jq -r '.current_request // empty' "$state_file" 2>/dev/null || true)"
+remaining_steps="$(jq -r '.next_action // "inspect current durable branch and continue"' "$state_file" 2>/dev/null || true)"
 termination="$(jq -r '.termination_reason // "timeout"' "$state_file" 2>/dev/null || true)"
 durable_work="$(jq -r '.durable_work // false' "$state_file" 2>/dev/null || printf "%s" "false")"
 mode="${OC_TARGET_MODE:-local}"
@@ -51,21 +50,15 @@ else
   checkpoint_detail="The OpenCode attempt stopped at the controller budget so the workflow has recovery room before GitHub Actions reaches its hard job limit."
 fi
 
-open_prs="$(
-  gh pr list --state open --limit 50 --json number,url,headRefName,headRefOid,baseRefName |
-    jq -r --arg a "opencode/issue$target-" --arg base "$base_ref" '
-      .[] | select(.baseRefName == $base) |
-      select(.headRefName | startswith($a)) |
-      "#\(.number) \(.url) \(.headRefName) \(.headRefOid)"
-    ' 2>/dev/null || true
-)"
-
 # Remote-target runs leave a machine-readable durable marker so a bare
 # "/oc continue" can recover the exact target base/branch on a later run.
 target_marker=""
 if [[ "$mode" == "remote" && -n "$target_repo" && -n "$branch" ]]; then
   target_marker="<!-- oc-target-repo:$target_repo base:$target_base branch:$branch -->"
 fi
+status_workspace="${OC_TARGET_WORKSPACE:-.}"
+status="$(git -C "$status_workspace" status --short --branch 2>/dev/null || true)"
+[[ -n "$status" ]] || status="clean or unavailable; inspect ${target_repo:-$repo}:${branch:-unknown} at ${sha:-unknown}"
 
 open_prs="none visible"
 if [[ -n "$target_repo" && -n "$branch" ]]; then
@@ -98,14 +91,14 @@ State:
 - HEAD: ${sha:-unknown}
 - next action: ${next_action:-recover the durable target branch and continue}
 
-Completed steps recorded:
-${completed_steps:-No structured completed-step list was recorded; use the durable branch, commits, logs, and CI as evidence.}
+Completed work:
+Review the durable target branch, its commits, issue/PR history, logs, and live CI state before continuing.
 
-Remaining steps recorded:
-${remaining_steps:-No structured remaining-step list was recorded; derive remaining work from the current target state and prior evidence before changing anything.}
+Next action:
+${remaining_steps:-inspect the durable target state before continuing}
 
 Working tree at checkpoint:
-${status:-unavailable}
+${status}
 
 Latest target commit:
 ${last_commit:-unknown}
