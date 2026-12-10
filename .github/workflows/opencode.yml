@@ -25,6 +25,19 @@ jobs:
       actions: read
       checks: read
       statuses: read
+          env:
+      UNIVERSAL_TOKEN: ${{ secrets.UNIVERSAL_TOKEN }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+      COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || github.repository_owner }}
+      OC_JOB_BUDGET_SECONDS: "18000"
+      OC_JOB_SAFETY_MARGIN_SECONDS: "1800"
+      OC_PROGRESS_INTERVAL_SECONDS: "30"
+      OC_MEMORY_RESERVE_PERCENT: "10"
+      OC_CONTEXT_SEED_BYTES: "60000"
     steps:
       - name: Checkout repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
