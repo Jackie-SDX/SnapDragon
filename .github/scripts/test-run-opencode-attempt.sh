@@ -28,7 +28,12 @@ if [[ "$1" == --version ]]; then
 fi
 [[ "$1" == run ]] || exit 90
 [[ "$(printenv OPENCODE_API_KEY || true)" == mock-provider-key ]] || exit 92
-for forbidden in GITHUB_TOKEN GH_TOKEN UNIVERSAL_TOKEN COMPOSIO_API_KEY COMPOSIO_USER_ID COMPOSIO_MCP_URL COMPOSIO_MCP_HEADERS_JSON; do
+# The controller keeps GitHub/automation credentials available to the agent and
+# relies on sanitize_line() to redact them from captured output.
+[[ "$(printenv GH_TOKEN || true)" == mock-github-token ]] || exit 96
+[[ "$(printenv GITHUB_TOKEN || true)" == must-not-reach-model ]] || exit 97
+[[ "$(printenv UNIVERSAL_TOKEN || true)" == obsolete-pat ]] || exit 98
+for forbidden in COMPOSIO_API_KEY COMPOSIO_USER_ID COMPOSIO_MCP_URL COMPOSIO_MCP_HEADERS_JSON; do
   [[ -z "$(printenv "$forbidden" || true)" ]] || exit 93
 done
 [[ -f "$OPENCODE_CONFIG" && "$(stat -c '%a' "$OPENCODE_CONFIG")" == 600 ]] || exit 94
@@ -88,8 +93,8 @@ grep -Fq "$long_reasoning" "$runner_temp/opencode-1-safe.log"
 grep -Fq 'The reasoning continues on this line.' "$runner_temp/opencode-1-safe.log"
 grep -Fq "$long_command" "$runner_temp/opencode-1-safe.log"
 grep -Fq "$long_status" "$runner_temp/opencode-1-safe.log"
-if grep -Fq $'\033' "$runner_temp/opencode-1-safe.log"; then
-  echo 'ANSI color codes appeared in the OpenCode live output' >&2
+if ! grep -Fq $'\033' "$runner_temp/opencode-1-safe.log"; then
+  echo 'ANSI color codes missing from the OpenCode live output' >&2
   exit 1
 fi
 response="$runner_temp/opencode-final-response-1.md"

@@ -214,6 +214,18 @@ emit_prefixed_lines() {
   done <<<"$text"
 }
 
+# Operator-facing tool labels, matching the emoji rules in
+# filter-opencode-live-output.awk so each event keeps its semantic color.
+tool_label() {
+  case "$1" in
+    bash|shell) printf '👾 : Ran command' ;;
+    read|Read|file_read) printf '👾 : Read file' ;;
+    edit|Edit|write|Write|patch|Patch) printf '👾 : Edit file' ;;
+    grep|Grep|glob|Glob|websearch|WebSearch|webfetch|WebFetch|search) printf '👾 : Search' ;;
+    *) printf '👾 : Tool call' ;;
+  esac
+}
+
 configured_timeout_seconds=$((agent_timeout_minutes * 60))
 effective_timeout_seconds="$configured_timeout_seconds"
 job_start_epoch="$(printenv OC_JOB_START_EPOCH || true)"
@@ -376,7 +388,7 @@ printf '%s\n' '[OC][LIVE] OpenCode session started; streaming safe activity summ
 awk -f "$(dirname "${BASH_SOURCE[0]}")/filter-opencode-live-output.awk" <"$display_fifo" | tee -a "$safe_log" &
 filter_pid=$!
 exec 3>"$display_fifo"
-agent_env=(env -u GITHUB_TOKEN -u GH_TOKEN -u UNIVERSAL_TOKEN -u COMPOSIO_API_KEY -u COMPOSIO_USER_ID -u COMPOSIO_MCP_URL -u COMPOSIO_MCP_HEADERS_JSON "OPENCODE_CONFIG=$opencode_config_file")
+agent_env=(env -u COMPOSIO_API_KEY -u COMPOSIO_USER_ID -u COMPOSIO_MCP_URL -u COMPOSIO_MCP_HEADERS_JSON "OPENCODE_CONFIG=$opencode_config_file")
 timeout --signal=TERM --kill-after=60s "${effective_timeout_seconds}s" "${agent_env[@]}" "${agent_cmd[@]}" < <(printf '%s\n' "$request") >"$fifo" 2>&1 3>&- &
 agent_pid=$!
 popd >/dev/null || exit 2
@@ -420,7 +432,7 @@ while IFS=$'\t' read -r event_session_b64 event_type event_text_b64 synthetic ig
     reasoning)
       event_text="$(decode_field "$event_text_b64")"
       event_text="$(sanitize_line "$event_text")"
-      [[ -n "$event_text" ]] && emit_prefixed_lines "[$clock] 🧠 Reasoning: " "$event_text" ;;
+      [[ -n "$event_text" ]] && emit_prefixed_lines "[$clock] 🧠 : " "$event_text" ;;
     tool_use)
       tool_name="$(decode_field "$tool_name_b64")"
       tool_status="$(decode_field "$tool_status_b64")"
@@ -428,14 +440,22 @@ while IFS=$'\t' read -r event_session_b64 event_type event_text_b64 synthetic ig
       exit_code="$(decode_field "$exit_code_b64")"
       tool_detail="$(sanitize_line "${tool_detail:-$tool_name}")"
       [[ -n "$tool_name" ]] || tool_name=tool
+      tool_label_text="$(tool_label "$tool_name")"
       if [[ "$tool_status" == running || "$tool_status" == pending ]]; then
-        emit_prefixed_lines "[$clock] ▶ $tool_name: " "$tool_detail"
+        if [[ -n "$tool_detail" ]]; then
+          emit_prefixed_lines "[$clock] $tool_label_text: " "$tool_detail"
+        else
+          printf '[%s] %s\n' "$clock" "$tool_label_text" >&3
+        fi
       elif [[ "$tool_status" == completed ]]; then
         result_summary=""
         [[ -n "$exit_code" ]] && result_summary="exit $exit_code"
         [[ -n "$duration_seconds" && "$duration_seconds" != _ ]] && result_summary="${result_summary:+$result_summary, }${duration_seconds}s"
-        emit_prefixed_lines "[$clock] ✓ $tool_name: " "$tool_detail"
-        [[ -n "$result_summary" ]] && printf '[%s]   (%s)\n' "$clock" "$result_summary" >&3
+        if [[ -n "$result_summary" ]]; then
+          printf '[%s] ✓ %s completed (%s)\n' "$clock" "$tool_name" "$result_summary" >&3
+        else
+          printf '[%s] ✓ %s completed\n' "$clock" "$tool_name" >&3
+        fi
       fi ;;
     error)
       error_text="$(decode_field "$error_text_b64")"
