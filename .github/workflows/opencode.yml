@@ -16,7 +16,7 @@ jobs:
       github.event.comment.user.type == 'User' &&
       github.event.comment.user.login == github.repository_owner &&
       (startsWith(github.event.comment.body, '/oc') || startsWith(github.event.comment.body, '/opencode'))
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     timeout-minutes: 300
     permissions:
       contents: write
