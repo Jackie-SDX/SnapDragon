@@ -23,23 +23,40 @@ cat > "$tmp/bin/opencode" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ "$1" == --version ]]; then
-  echo 2.5.1
+  echo "opencode-native v2.5.1"
   exit 0
+fi
+[[ "$1" == --standalone ]] || exit 89
+printf '%s\n' "$*" >> "$OC_MOCK_ISOLATION_LOG"
+shift
+check_isolated_environment() {
+  for forbidden in COMPOSIO_API_KEY COMPOSIO_USER_ID COMPOSIO_MCP_URL COMPOSIO_MCP_HEADERS_JSON; do
+    [[ -z "$(printenv "$forbidden" || true)" ]] || exit 93
+  done
+  [[ -f "$OPENCODE_CONFIG" && "$(stat -c '%a' "$OPENCODE_CONFIG")" == 600 ]] || exit 94
+  jq -e '.mcp.composio.type == "remote" and .mcp.composio.oauth == false and .mcp.composio.headers.Authorization == "Bearer mock-session"' "$OPENCODE_CONFIG" >/dev/null || exit 95
+}
+if [[ "$1" == session ]]; then
+  check_isolated_environment
+  case "${2:-}" in
+    import)
+      [[ -s "${3:-}" ]] || exit 99
+      exit 0 ;;
+    export)
+      [[ "${3:-}" == ses_mock_session ]] || exit 100
+      printf '{"sessionID":"%s"}\n' "$3"
+      exit 0 ;;
+    *) exit 90 ;;
+  esac
 fi
 [[ "$1" == run ]] || exit 90
 printf '%s\n' "$@" > "$OC_MOCK_ARGS_FILE"
 printf '%s\n' "$PWD" > "$OC_MOCK_CWD_FILE"
 [[ "$(printenv OPENCODE_API_KEY || true)" == mock-provider-key ]] || exit 92
-# The controller keeps GitHub/automation credentials available to the agent and
-# relies on sanitize_line() to redact them from captured output.
 [[ "$(printenv GH_TOKEN || true)" == mock-github-token ]] || exit 96
 [[ "$(printenv GITHUB_TOKEN || true)" == must-not-reach-model ]] || exit 97
 [[ "$(printenv UNIVERSAL_TOKEN || true)" == obsolete-pat ]] || exit 98
-for forbidden in COMPOSIO_API_KEY COMPOSIO_USER_ID COMPOSIO_MCP_URL COMPOSIO_MCP_HEADERS_JSON; do
-  [[ -z "$(printenv "$forbidden" || true)" ]] || exit 93
-done
-[[ -f "$OPENCODE_CONFIG" && "$(stat -c '%a' "$OPENCODE_CONFIG")" == 600 ]] || exit 94
-jq -e '.mcp.composio.type == "remote" and .mcp.composio.oauth == false and .mcp.composio.headers.Authorization == "Bearer mock-session"' "$OPENCODE_CONFIG" >/dev/null || exit 95
+check_isolated_environment
 printf '%s\n' '{"type":"step_start","part":{}}'
 long_reasoning="$(printf '%0255d' 0 | tr '0' 'R')"
 long_command="$(printf '%0230d' 0 | tr '0' 'C')"
@@ -55,6 +72,8 @@ cat > "$tmp/bin/npm" <<'EOF'
 exit 1
 EOF
 chmod +x "$tmp/bin/opencode" "$tmp/bin/npm"
+printf '{"sessionID":"ses_mock_session"}\n' > "$tmp/native-session.json"
+: > "$tmp/isolation.log"
 long_reasoning="$(printf '%0255d' 0 | tr '0' 'R')"
 long_command="$(printf '%0230d' 0 | tr '0' 'C')"
 long_status="$(printf '%0270d' 0 | tr '0' 'S')"
@@ -63,6 +82,7 @@ cd "$controller"
 PATH="$tmp/bin:$PATH" \
 OC_MOCK_ARGS_FILE="$tmp/opencode-args" \
 OC_MOCK_CWD_FILE="$tmp/opencode-cwd" \
+OC_MOCK_ISOLATION_LOG="$tmp/isolation.log" \
 RUNNER_TEMP="$runner_temp" \
 GITHUB_OUTPUT="$tmp/output" \
 GITHUB_ENV="$tmp/env" \
@@ -71,6 +91,12 @@ TARGET_NUMBER=42 \
 BASE_REF=main \
 ATTEMPT=1 \
 MODEL=mock/provider-model \
+VARIANT=mock-variant \
+OC_NATIVE_SESSION_ID=ses_mock_session \
+OC_NATIVE_SESSION_EXPORT_FILE="$tmp/native-session.json" \
+OC_SESSION_PHASE=working \
+OC_SESSION_STATUS=active \
+GITHUB_RUN_ID=mock-run-id \
 INITIAL_SHA="$initial_sha" \
 OC_INITIAL_SHA="$initial_sha" \
 OC_COMMAND_TEXT="/oc mock run" \
@@ -113,11 +139,17 @@ grep -Fxq -- "--format" "$tmp/opencode-args"
 grep -Fxq -- "json" "$tmp/opencode-args"
 grep -Fxq -- "--model" "$tmp/opencode-args"
 grep -Fxq -- "--agent" "$tmp/opencode-args"
-if grep -Eq '^(--dir|--thinking|--title)$' "$tmp/opencode-args"; then
-  echo "V1-only OpenCode run flags reached the V2 CLI" >&2
+grep -Fxq -- "--thinking" "$tmp/opencode-args"
+grep -Fxq -- "mock/provider-model#mock-variant" "$tmp/opencode-args"
+if grep -Eq '^(--dir|--variant)$' "$tmp/opencode-args"; then
+  echo "Unsupported OpenCode run flags reached the V2 CLI" >&2
   exit 1
 fi
+grep -Fq -- '--standalone session import' "$tmp/isolation.log"
+grep -Fq -- '--standalone run' "$tmp/isolation.log"
+grep -Fq -- '--standalone session export' "$tmp/isolation.log"
 grep -Fq "$runner_temp/opencode-agent-" "$tmp/opencode-cwd"
-grep -Fq "opencode session import \"\$native_restore_file\"" "$source_root/.github/scripts/run-opencode-attempt.sh"
-grep -Fq 'opencode session export ' "$source_root/.github/scripts/run-opencode-attempt.sh"
-echo 'OpenCode attempt native MCP, scoped environment, event stream, and artifact mock: OK'
+grep -Fq 'opencode --standalone session import' "$source_root/.github/scripts/run-opencode-attempt.sh"
+grep -Fq 'opencode --standalone session export' "$source_root/.github/scripts/run-opencode-attempt.sh"
+grep -Fq 'native_session_id=ses_mock_session' "$tmp/output"
+echo 'OpenCode attempt active-session isolation, V2 flags, MCP environment, event stream, and artifacts: OK'

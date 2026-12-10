@@ -54,4 +54,5 @@ jobs:
           bash .github/scripts/test-opencode-live-output.sh
           bash .github/scripts/test-prepare-composio-mcp.sh
           bash .github/scripts/test-run-opencode-attempt.sh
+          bash .github/scripts/test-preinstall-opencode-deps.sh
           node .github/scripts/test-opencode-v2-plugin.mjs

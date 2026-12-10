@@ -136,9 +136,12 @@ fi
 bash "$controller_root/.github/scripts/preinstall-opencode-deps.sh" "$agent_cwd" || true
 
 model_name="${MODEL:-opencode/mimo-v2.6-flash-free}"
-agent_cmd=(opencode run --format json --model "$model_name" --agent build)
 variant="$(printenv VARIANT || true)"
-[[ -n "$variant" ]] && agent_cmd+=(--variant "$variant")
+if [[ -n "$variant" ]]; then
+  model_name="${model_name%%#*}#$variant"
+fi
+opencode_isolated_env=(env -u COMPOSIO_API_KEY -u COMPOSIO_USER_ID -u COMPOSIO_MCP_URL -u COMPOSIO_MCP_HEADERS_JSON "OPENCODE_CONFIG=$opencode_config_file")
+agent_cmd=(opencode --standalone run --format json --model "$model_name" --agent build --thinking)
 
 restore_native_session() {
   [[ -n "$native_session_id" && -s "$native_restore_file" ]] || return 0
@@ -157,9 +160,8 @@ restore_native_session() {
 
   printf '%s\n' "$native_session_id" > "$native_session_id_file"
   echo "[OC] restoring active native session (limit=${native_import_timeout_seconds}s)"
-  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s "${native_import_timeout_seconds}s" opencode session import "$native_restore_file" >/dev/null 2>&1); then
-    agent_cmd=(opencode run --session "$native_session_id" --format json --model "$model_name" --agent build)
-    [[ -n "$variant" ]] && agent_cmd+=(--variant "$variant")
+  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s "${native_import_timeout_seconds}s" "${opencode_isolated_env[@]}" opencode --standalone session import "$native_restore_file" >/dev/null 2>&1); then
+    agent_cmd=(opencode --standalone run --session "$native_session_id" --format json --model "$model_name" --agent build --thinking)
     echo "[OC] native OpenCode session restored"
   else
     import_exit=$?
@@ -173,11 +175,8 @@ restore_native_session() {
     : > "$native_session_id_file"
   fi
 }
-restore_native_session
-
-# OpenCode 1.18.32 supports remote MCP directly. Keep the short-lived session
-# headers in a mode-600 runner-temp config rather than starting a local bridge
-# whose dependency installer can stall cold-runner startup.
+# OpenCode 2.x supports remote MCP directly. Keep the short-lived session
+# headers in a mode-600 runner-temp config instead of starting a local bridge.
 mcp_url="${COMPOSIO_MCP_URL:-}"
 mcp_headers="$(printenv COMPOSIO_MCP_HEADERS_JSON || printf '{}')"
 if [[ -n "$mcp_url" && "$mcp_url" =~ ^https://(app|backend)\.composio\.dev/tool_router/(v[0-9]+/)?[^/]+/mcp$ ]] \
@@ -193,6 +192,10 @@ else
   jq -cn '{"$schema":"https://opencode.ai/config.json","mcp":{}}' > "$opencode_config_file"
 fi
 chmod 600 "$opencode_config_file"
+
+# Import after the per-run config exists, so the private server sees the same
+# Composio MCP settings as the later agent run.
+restore_native_session
 
 sanitize_line() {
   local line="$1" secret
@@ -358,7 +361,7 @@ heartbeat() {
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
     if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
-      if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s opencode session export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
+      if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
         mv -f "$snapshot.tmp" "$snapshot"
         native_session_id="$sid"
         native_session_export_file="$snapshot"
@@ -388,7 +391,7 @@ printf '%s\n' '[OC][LIVE] OpenCode session started; streaming safe activity summ
 awk -f "$(dirname "${BASH_SOURCE[0]}")/filter-opencode-live-output.awk" <"$display_fifo" | tee -a "$safe_log" &
 filter_pid=$!
 exec 3>"$display_fifo"
-agent_env=(env -u COMPOSIO_API_KEY -u COMPOSIO_USER_ID -u COMPOSIO_MCP_URL -u COMPOSIO_MCP_HEADERS_JSON "OPENCODE_CONFIG=$opencode_config_file")
+agent_env=("${opencode_isolated_env[@]}")
 timeout --signal=TERM --kill-after=60s "${effective_timeout_seconds}s" "${agent_env[@]}" "${agent_cmd[@]}" < <(printf '%s\n' "$request") >"$fifo" 2>&1 3>&- &
 agent_pid=$!
 popd >/dev/null || exit 2
@@ -530,7 +533,7 @@ if [[ "$memory_pressure_stop" == true ]]; then
 elif [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   native_session_export_file="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   native_session_artifact="opencode-native-session-${TARGET_NUMBER:-0}-$native_session_id"
-  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 30s opencode session export "$native_session_id" > "$native_session_export_file" 2>/dev/null) && [[ -s "$native_session_export_file" ]]; then
+  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 30s "${opencode_isolated_env[@]}" opencode --standalone session export "$native_session_id" > "$native_session_export_file" 2>/dev/null) && [[ -s "$native_session_export_file" ]]; then
     {
       printf 'native_session_id=%s\n' "$native_session_id"
       printf 'native_session_export_file=%s\n' "$native_session_export_file"

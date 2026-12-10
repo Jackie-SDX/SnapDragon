@@ -17,8 +17,12 @@ skip() {
 command -v npm >/dev/null 2>&1 || skip "npm not available"
 command -v timeout >/dev/null 2>&1 || skip "timeout utility not available"
 
-version="$(opencode --version 2>/dev/null | head -n 1 | tr -d '[:space:]')"
-[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || skip "could not determine the OpenCode version"
+version_output="$(opencode --version 2>/dev/null | head -n 1 || true)"
+if [[ "$version_output" =~ ([0-9]+\.[0-9]+\.[0-9]+) ]]; then
+  version="${BASH_REMATCH[1]}"
+else
+  skip "could not determine the OpenCode version"
+fi
 
 dirs=("${XDG_CONFIG_HOME:-$HOME/.config}/opencode")
 [[ -d "$HOME/.opencode" ]] && dirs+=("$HOME/.opencode")
@@ -34,7 +38,7 @@ fi
 version_major="${version%%.*}"
 if (( version_major >= 2 )); then
   plugin_package="@opencode/plugin"
-  plugin_version="${OPENCODE_PLUGIN_SDK_VERSION:-2.5.0}"
+  plugin_version="${OPENCODE_PLUGIN_SDK_VERSION:-2.5.1}"
 else
   plugin_package="@opencode-ai/plugin"
   plugin_version="$version"
