@@ -51,6 +51,9 @@ Useful finding: the controller contract is intact.
 }
 OC-DONE: The logging change is implemented and the validation checks are green.
 🤖 : Let me explore the repository to understand what this setup contains.
+[00:04:05] 🧠 : Clock-prefixed reasoning must stay purple.
+[00:04:06] 👾 : Ran command
+[00:04:07] ✓ bash completed (exit 0, 3s)
 ⚡ Ran command
 ✓ bash completed
 📖 Read file
@@ -63,8 +66,9 @@ OC-DONE: The logging change is implemented and the validation checks are green.
 [OPENCODE] session idle
 EOF
 
-awk -f "$FILTER" "$TMP/input" > "$TMP/output"
-if grep -Fq $'\033' "$TMP/output"; then fail "ANSI colors should not be added to the live output"; fi
+awk -f "$FILTER" "$TMP/input" > "$TMP/color"
+if ! grep -Fq $'\033' "$TMP/color"; then fail "ANSI colors should be added to the live output"; fi
+sed $'s/\033\[[0-9;]*m//g' "$TMP/color" > "$TMP/output"
 
 grep -Fq '💭 : I now have the full picture; the remaining work is isolated to the controller logging layer.' "$TMP/output"
 # This assertion intentionally checks the curly apostrophe displayed to users.
@@ -76,6 +80,9 @@ grep -Fq '👾 : Running command' "$TMP/output"
 grep -Fq 'Useful finding: the controller contract is intact.' "$TMP/output"
 grep -Fq '✓ The logging change is implemented and the validation checks are green.' "$TMP/output"
 grep -Fq '🤖 : Let me explore the repository to understand what this setup contains.' "$TMP/output"
+grep -Fq '[00:04:05] 🧠 : Clock-prefixed reasoning must stay purple.' "$TMP/output"
+grep -Fq '[00:04:06] 👾 : Ran command' "$TMP/output"
+grep -Fq '[00:04:07] ✓ bash completed (exit 0, 3s)' "$TMP/output"
 grep -Fq '⚡ Ran command' "$TMP/output"
 grep -Fq '✓ bash completed' "$TMP/output"
 grep -Fq '📖 Read file' "$TMP/output"

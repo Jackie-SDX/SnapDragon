@@ -1,9 +1,9 @@
 # Human-oriented OpenCode live stream filter.
 # Input is secret-sanitized by run-opencode-attempt.sh.
-# Preserve reasoning/decisions, summarize tools, and show commands without
-# their stdout/stderr. Keep the output plain for consistent GitHub log display.
+# Keep operator logs concise: preserve reasoning/decisions, summarize tools,
+# show commands without their stdout/stderr, and color semantic events.
 
-function color(c,s) { return s }
+function color(c,s) { return c s "\033[0m" }
 function green(s) { return color("\033[92m",s) }
 function dark_green(s) { return color("\033[32m",s) }
 function cyan(s) { return color("\033[96m",s) }
@@ -18,7 +18,9 @@ function orange(s) { return color("\033[38;5;208m",s) }
 function bright_orange(s) { return color("\033[38;5;214m",s) }
 function red(s) { return color("\033[91m",s) }
 
-function emit(s) { print s; fflush() }
+# `stamp` carries a leading [HH:MM:SS] controller timestamp so event rules can
+# match on the emoji label alone while the displayed line keeps its timing.
+function emit(s) { print stamp s; fflush() }
 # Net brace delta outside of double-quoted strings; used to swallow a whole
 # structured INFO payload instead of leaking its member lines.
 function brace_delta(s,    i,ch,quoted,escaped,delta) {
@@ -39,6 +41,7 @@ function shell_summary(line,cmd) { cmd=line; sub(/^[[:space:]]*\$[[:space:]]+/,"
 function tool_summary(line,out,fields,tool) { out=line; sub(/^.*⚙[[:space:]]*/,"",out); split(out,fields,/[[:space:]]+/); tool=fields[1]; sub(/^composio_/,"",tool); gsub(/_/," ",tool); return tool }
 
 BEGIN {
+  stamp=""
   suppress_command_output=0
   suppress_info=0
   info_depth=0
@@ -57,6 +60,11 @@ BEGIN {
 
 {
   line=clean_line($0)
+  stamp=""
+  if (match(line, /^\[[0-9][0-9]:[0-9][0-9]:[0-9][0-9]\][[:space:]]+/)) {
+    stamp=substr(line, RSTART, RLENGTH)
+    line=substr(line, RSTART+RLENGTH)
+  }
 
   if (line ~ /^🧠[[:space:]]*:/) { emit(reasoning_purple(line)); suppress_command_output=0; next }
   if (line ~ /^💭[[:space:]]*:/) { emit(planning_blue(line)); suppress_command_output=0; next }
