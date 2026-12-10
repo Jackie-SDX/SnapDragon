@@ -21,6 +21,7 @@ export default Plugin.define({
   setup(ctx) {
     const controller = new AbortController()
     const assistantTextBySession = new Map()
+    let rootSessionID = ""
 
     const persistFinalResponse = (sessionID) => {
       const file = process.env.OC_FINAL_RESPONSE_FILE
@@ -37,7 +38,10 @@ export default Plugin.define({
       try {
         for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
           const data = event.data ?? {}
-          if (event.type === "session.text.started") {
+          if (event.type === "session.created") {
+            if (!rootSessionID && !data.parentID) rootSessionID = data.sessionID
+          } else if (event.type === "session.text.started") {
+            if (!rootSessionID) rootSessionID = data.sessionID
             assistantTextBySession.set(data.sessionID, "")
           } else if (event.type === "session.text.delta") {
             const current = assistantTextBySession.get(data.sessionID) ?? ""
@@ -50,7 +54,7 @@ export default Plugin.define({
             )
           } else if (event.type === "session.execution.failed") {
             emit("ERROR " + safe(data.error))
-          } else if (event.type === "session.idle") {
+          } else if (event.type === "session.idle" && data.sessionID === rootSessionID) {
             persistFinalResponse(data.sessionID)
           }
         }

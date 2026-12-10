@@ -118,6 +118,6 @@ if grep -Eq '^(--dir|--thinking|--title)$' "$tmp/opencode-args"; then
   exit 1
 fi
 grep -Fq "$runner_temp/opencode-agent-" "$tmp/opencode-cwd"
-grep -Fq 'opencode session import "$native_restore_file"' "$source_root/.github/scripts/run-opencode-attempt.sh"
+grep -Fq "opencode session import \"\$native_restore_file\"" "$source_root/.github/scripts/run-opencode-attempt.sh"
 grep -Fq 'opencode session export ' "$source_root/.github/scripts/run-opencode-attempt.sh"
 echo 'OpenCode attempt native MCP, scoped environment, event stream, and artifact mock: OK'
