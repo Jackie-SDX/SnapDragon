@@ -93,7 +93,7 @@ if grep -Fq $'\033' "$runner_temp/opencode-1-safe.log"; then
   exit 1
 fi
 response="$runner_temp/opencode-final-response-1.md"
-grep -Fq 'mock complete [REDACTED]' "$response"
+grep -Fq "mock complete $long_status [REDACTED]" "$response"
 if grep -R -Fq 'master-secret-must-not-leak' "$runner_temp/oc-generated" "$runner_temp/opencode-1-safe.log" "$response"; then
   echo 'credential text reached a generated log or response' >&2
   exit 1
