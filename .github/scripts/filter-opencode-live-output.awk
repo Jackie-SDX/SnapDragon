@@ -1,9 +1,9 @@
 # Human-oriented OpenCode live stream filter.
 # Input is secret-sanitized by run-opencode-attempt.sh.
-# Keep operator logs concise: preserve reasoning/decisions, summarize tools,
-# show commands without their stdout/stderr, and color semantic events.
+# Preserve reasoning/decisions, summarize tools, and show commands without
+# their stdout/stderr. Keep the output plain for consistent GitHub log display.
 
-function color(c,s) { return c s "\033[0m" }
+function color(c,s) { return s }
 function green(s) { return color("\033[92m",s) }
 function dark_green(s) { return color("\033[32m",s) }
 function cyan(s) { return color("\033[96m",s) }
@@ -35,7 +35,7 @@ function brace_delta(s,    i,ch,quoted,escaped,delta) {
 function clean_line(line) { gsub(/\033\[[0-9;]*m/, "", line); sub(/^[[:space:]]+/, "", line); sub(/[[:space:]]+$/, "", line); return line }
 function status_text(line,prefix,out) { out=line; sub(prefix,"",out); sub(/^[[:space:]]+/,"",out); sub(/[[:space:]]+$/,"",out); return out }
 function extract_file(line,file) { file=line; sub(/^.*file:[[:space:]]*"/,"",file); sub(/".*$/,"",file); return file }
-function shell_summary(line,cmd) { cmd=line; sub(/^[[:space:]]*\$[[:space:]]+/,"",cmd); if(length(cmd)>180) cmd=substr(cmd,1,177)"..."; return cmd }
+function shell_summary(line,cmd) { cmd=line; sub(/^[[:space:]]*\$[[:space:]]+/,"",cmd); return cmd }
 function tool_summary(line,out,fields,tool) { out=line; sub(/^.*⚙[[:space:]]*/,"",out); split(out,fields,/[[:space:]]+/); tool=fields[1]; sub(/^composio_/,"",tool); gsub(/_/," ",tool); return tool }
 
 BEGIN {

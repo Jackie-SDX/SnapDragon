@@ -204,7 +204,14 @@ sanitize_line() {
       -e 's/(gh[pousr]_[[:alnum:]_]{20,}|github_pat_[[:alnum:]_]{20,})/[REDACTED_GITHUB_TOKEN]/g' \
       -e 's/(sk-[[:alnum:]_-]{20,}|opencode_[[:alnum:]_-]{20,}|comp_[[:alnum:]_-]{20,})/[REDACTED_EXTERNAL_API_KEY]/g' \
       -e 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/g' |
-    tr '\r\n' '  ' | sed -E 's/[[:space:]]+/ /g'
+    sed -E 's/[[:space:]]+$//'
+}
+
+emit_prefixed_lines() {
+  local prefix="$1" text="$2" line
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    printf '%s%s\n' "$prefix" "$line" >&3
+  done <<<"$text"
 }
 
 configured_timeout_seconds=$((agent_timeout_minutes * 60))
@@ -407,13 +414,13 @@ while IFS=$'\t' read -r event_session_b64 event_type event_text_b64 synthetic ig
         printf '%s\n' "$event_text" > "$final_response_file"
         printf '📄 Final response captured\n' >&3
         if [[ "$event_text" == *OC-STATUS:* || "$event_text" == *OC-PLAN:* || "$event_text" == *OC-DONE:* ]]; then
-          printf '[%s] 📝 %s\n' "$clock" "${event_text:0:240}" >&3
+          emit_prefixed_lines "[$clock] 📝 " "$event_text"
         fi
       fi ;;
     reasoning)
       event_text="$(decode_field "$event_text_b64")"
       event_text="$(sanitize_line "$event_text")"
-      [[ -n "$event_text" ]] && printf '[%s] 🧠 Reasoning: %s\n' "$clock" "${event_text:0:200}" >&3 ;;
+      [[ -n "$event_text" ]] && emit_prefixed_lines "[$clock] 🧠 Reasoning: " "$event_text" ;;
     tool_use)
       tool_name="$(decode_field "$tool_name_b64")"
       tool_status="$(decode_field "$tool_status_b64")"
@@ -422,17 +429,18 @@ while IFS=$'\t' read -r event_session_b64 event_type event_text_b64 synthetic ig
       tool_detail="$(sanitize_line "${tool_detail:-$tool_name}")"
       [[ -n "$tool_name" ]] || tool_name=tool
       if [[ "$tool_status" == running || "$tool_status" == pending ]]; then
-        printf '[%s] ▶ %s: %s\n' "$clock" "$tool_name" "${tool_detail:0:180}" >&3
+        emit_prefixed_lines "[$clock] ▶ $tool_name: " "$tool_detail"
       elif [[ "$tool_status" == completed ]]; then
         result_summary=""
         [[ -n "$exit_code" ]] && result_summary="exit $exit_code"
         [[ -n "$duration_seconds" && "$duration_seconds" != _ ]] && result_summary="${result_summary:+$result_summary, }${duration_seconds}s"
-        printf '[%s] ✓ %s: %s%s\n' "$clock" "$tool_name" "${tool_detail:0:180}" "${result_summary:+ ($result_summary)}" >&3
+        emit_prefixed_lines "[$clock] ✓ $tool_name: " "$tool_detail"
+        [[ -n "$result_summary" ]] && printf '[%s]   (%s)\n' "$clock" "$result_summary" >&3
       fi ;;
     error)
       error_text="$(decode_field "$error_text_b64")"
       [[ -n "$error_text" ]] || error_text='OpenCode reported an error.'
-      printf '✗ Error: %s\n' "$(sanitize_line "$error_text")" >&3 ;;
+      emit_prefixed_lines '✗ Error: ' "$(sanitize_line "$error_text")" ;;
     raw)
       safe_non_json="$(sanitize_line "$(decode_field "$event_text_b64")")"
       if [[ -n "$safe_non_json" ]]; then printf '%s\n' "$safe_non_json" >&3; fi ;;

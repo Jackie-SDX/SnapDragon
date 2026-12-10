@@ -34,16 +34,23 @@ done
 [[ -f "$OPENCODE_CONFIG" && "$(stat -c '%a' "$OPENCODE_CONFIG")" == 600 ]] || exit 94
 jq -e '.mcp.composio.type == "remote" and .mcp.composio.oauth == false and .mcp.composio.headers.Authorization == "Bearer mock-session"' "$OPENCODE_CONFIG" >/dev/null || exit 95
 printf '%s\n' '{"type":"step_start","part":{}}'
-printf '%s\n' '{"type":"reasoning","part":{"text":"Checking the isolated mock runtime."}}'
-printf '%s\n' '{"type":"tool_use","part":{"tool":"bash","state":{"status":"running","input":{"command":"true"}}}}'
-printf '%s\n' '{"type":"tool_use","part":{"tool":"bash","state":{"status":"completed","time":{"start":1000,"end":2500},"metadata":{"exit":0},"input":{"command":"true"}}}}'
-printf '%s\n' '{"type":"text","part":{"text":"OC-DONE: mock complete master-secret-must-not-leak"}}'
+long_reasoning="$(printf '%0255d' 0 | tr '0' 'R')"
+long_command="$(printf '%0230d' 0 | tr '0' 'C')"
+long_status="$(printf '%0270d' 0 | tr '0' 'S')"
+reasoning_text="$(printf 'Checking the isolated mock runtime. %s\nThe reasoning continues on this line.' "$long_reasoning")"
+jq -cn --arg text "$reasoning_text" '{type:"reasoning",part:{text:$text}}'
+jq -cn --arg command "$long_command" '{type:"tool_use",part:{tool:"bash",state:{status:"running",input:{command:$command}}}}'
+jq -cn --arg command "$long_command" '{type:"tool_use",part:{tool:"bash",state:{status:"completed",time:{start:1000,end:2500},metadata:{exit:0},input:{command:$command}}}}'
+jq -cn --arg suffix "$long_status" '{type:"text",part:{text:("OC-DONE: mock complete " + $suffix + " master-secret-must-not-leak")}}'
 EOF
 cat > "$tmp/bin/npm" <<'EOF'
 #!/usr/bin/env bash
 exit 1
 EOF
 chmod +x "$tmp/bin/opencode" "$tmp/bin/npm"
+long_reasoning="$(printf '%0255d' 0 | tr '0' 'R')"
+long_command="$(printf '%0230d' 0 | tr '0' 'C')"
+long_status="$(printf '%0270d' 0 | tr '0' 'S')"
 
 cd "$controller"
 PATH="$tmp/bin:$PATH" \
@@ -77,8 +84,16 @@ bash .github/scripts/run-opencode-attempt.sh 1
 grep -Fq 'agent_outcome=success' "$tmp/output"
 grep -Fq 'clarification_required=false' "$tmp/output"
 grep -Fq 'first model event at +' "$runner_temp/opencode-1-safe.log"
+grep -Fq "$long_reasoning" "$runner_temp/opencode-1-safe.log"
+grep -Fq 'The reasoning continues on this line.' "$runner_temp/opencode-1-safe.log"
+grep -Fq "$long_command" "$runner_temp/opencode-1-safe.log"
+grep -Fq "$long_status" "$runner_temp/opencode-1-safe.log"
+if grep -Fq $'\033' "$runner_temp/opencode-1-safe.log"; then
+  echo 'ANSI color codes appeared in the OpenCode live output' >&2
+  exit 1
+fi
 response="$runner_temp/opencode-final-response-1.md"
-grep -Fq 'mock complete [REDACTED]' "$response"
+grep -Fq "mock complete $long_status [REDACTED]" "$response"
 if grep -R -Fq 'master-secret-must-not-leak' "$runner_temp/oc-generated" "$runner_temp/opencode-1-safe.log" "$response"; then
   echo 'credential text reached a generated log or response' >&2
   exit 1

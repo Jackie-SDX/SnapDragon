@@ -63,7 +63,8 @@ OC-DONE: The logging change is implemented and the validation checks are green.
 [OPENCODE] session idle
 EOF
 
-awk -f "$FILTER" "$TMP/input" | sed $'s/\033\[[0-9;]*m//g' > "$TMP/output"
+awk -f "$FILTER" "$TMP/input" > "$TMP/output"
+if grep -Fq $'\033' "$TMP/output"; then fail "ANSI colors should not be added to the live output"; fi
 
 grep -Fq '💭 : I now have the full picture; the remaining work is isolated to the controller logging layer.' "$TMP/output"
 # This assertion intentionally checks the curly apostrophe displayed to users.
