@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# shellcheck source=.github/scripts/oc-native-session-policy.sh
 source "$(dirname "$0")/oc-native-session-policy.sh"
 
 assert_restore() {

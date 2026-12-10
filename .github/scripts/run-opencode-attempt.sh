@@ -7,7 +7,7 @@ output_file="${GITHUB_OUTPUT:-/dev/null}"
 agent_timeout_minutes="$(printenv OPENCODE_AGENT_TIMEOUT_MINUTES || printf 270)"
 job_budget_seconds="$(printenv OC_JOB_BUDGET_SECONDS || printf 18000)"
 job_safety_seconds="$(printenv OC_JOB_SAFETY_MARGIN_SECONDS || printf 1800)"
-heartbeat_interval="$(printenv OC_PROGRESS_INTERVAL_SECONDS || printf 10)"
+heartbeat_interval="$(printenv OC_PROGRESS_INTERVAL_SECONDS || printf 60)"
 memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 40)"
 
 [[ "$agent_timeout_minutes" =~ ^[0-9]+$ && "$agent_timeout_minutes" -ge 1 && "$agent_timeout_minutes" -lt 360 ]] || {
@@ -16,7 +16,7 @@ memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 40)"
 }
 command -v timeout >/dev/null 2>&1 || { echo "::error title=Missing timeout utility::GNU timeout is required." >&2; exit 2; }
 command -v mkfifo >/dev/null 2>&1 || { echo "::error title=Missing mkfifo utility::mkfifo is required." >&2; exit 2; }
-[[ "$heartbeat_interval" =~ ^[0-9]+$ && "$heartbeat_interval" -ge 1 ]] || heartbeat_interval=10
+[[ "$heartbeat_interval" =~ ^[0-9]+$ && "$heartbeat_interval" -ge 1 ]] || heartbeat_interval=60
 [[ "$memory_reserve_percent" =~ ^[0-9]+$ && "$memory_reserve_percent" -ge 10 && "$memory_reserve_percent" -le 70 ]] || memory_reserve_percent=40
 
 safe_log="$runner_temp/opencode-$attempt-safe.log"
@@ -25,12 +25,13 @@ fifo="$runner_temp/opencode-$attempt.fifo"
 display_fifo="$runner_temp/opencode-$attempt-display.fifo"
 final_response_file="$runner_temp/opencode-final-response-$attempt.md"
 memory_stop_file="$runner_temp/opencode-$attempt-memory-stop"
+memory_report_file="$runner_temp/opencode-$attempt-memory-report.txt"
+generated_artifact_dir="${OC_GENERATED_ARTIFACT_DIR:-$runner_temp/oc-generated}"
+export OC_GENERATED_ARTIFACT_DIR="$generated_artifact_dir"
 native_session_id_file="$runner_temp/opencode-$attempt-native-session-id"
-native_archive_branch="oc-native-session-${TARGET_NUMBER:-0}"
-native_archive_path="session.json.enc"
-native_archive_commit_file="$runner_temp/opencode-$attempt-native-archive-commit"
+opencode_config_file="$runner_temp/opencode-$attempt-session-config.json"
 
-rm -f "$safe_log" "$progress_log" "$fifo" "$display_fifo" "$final_response_file" "$native_session_id_file" "$memory_stop_file"
+rm -f "$safe_log" "$progress_log" "$fifo" "$display_fifo" "$final_response_file" "$native_session_id_file" "$memory_stop_file" "$memory_report_file" "$opencode_config_file"
 : > "$native_session_id_file"
 printf 'OC_FINAL_RESPONSE_FILE=%s\n' "$final_response_file" >> "$GITHUB_ENV"
 printf 'OC_FINAL_RESPONSE_FILE=%s\n' "$final_response_file"
@@ -46,6 +47,7 @@ if [[ ! "$native_import_timeout_seconds" =~ ^[0-9]+$ ]] || (( native_import_time
   echo "::warning title=Invalid native import timeout::Using the safe default of 90 seconds."
   native_import_timeout_seconds=90
 fi
+# shellcheck source=.github/scripts/oc-native-session-policy.sh
 source "$(dirname "${BASH_SOURCE[0]}")/oc-native-session-policy.sh"
 native_session_export_file=""
 native_session_artifact=""
@@ -65,7 +67,7 @@ fi
 if [[ -z "$context_block" ]]; then
   state_file="$(printenv OC_SESSION_STATE_FILE 2>/dev/null || true)"
   if [[ -n "$state_file" && -s "$state_file" ]]; then
-    context_block="$(jq -c '{session_id,active_branch,active_head_sha,current_request,goal,phase,status,state_revision,completed_steps,remaining_steps,tests_run,ci_runs,warnings,next_action,native_session_id,native_session_run_id,native_session_artifact}' "$state_file" 2>/dev/null || true)"
+    context_block="$(jq -c '{session_id,active_branch,active_head_sha,current_request,phase,status,state_revision,next_action,target_repository,target_base,target_branch,durable_work,native_session_id,native_session_run_id,native_session_artifact}' "$state_file" 2>/dev/null || true)"
   fi
 fi
 if [[ -n "$context_block" ]]; then
@@ -100,13 +102,16 @@ initial_sha="$(printenv OC_INITIAL_SHA 2>/dev/null || true)"
 [[ -n "$initial_sha" ]] || initial_sha="$(printenv INITIAL_SHA 2>/dev/null || true)"
 [[ -n "$initial_sha" ]] || initial_sha="$(git rev-parse HEAD)"
 
+# shellcheck disable=SC2317
 cleanup() {
-  [[ -n "${heartbeat_pid:-}" ]] && kill "$heartbeat_pid" 2>/dev/null || true
+  if [[ -n "${heartbeat_pid:-}" ]]; then kill "$heartbeat_pid" 2>/dev/null || true; fi
+  if [[ -n "${watchdog_pid:-}" ]]; then kill "$watchdog_pid" 2>/dev/null || true; fi
   [[ -n "$agent_worktree" && -d "$agent_worktree" ]] && {
-    bash "$controller_root/.github/scripts/checkpoint-oc-working-tree.sh" "$agent_worktree" || true
+    timeout --signal=TERM --kill-after=5s "${OC_CHECKPOINT_TIMEOUT_SECONDS:-60}s" bash "$controller_root/.github/scripts/checkpoint-oc-working-tree.sh" "$agent_worktree" || true
     git -C "$controller_root" worktree remove --force "$agent_worktree" >/dev/null 2>&1 || true
   }
-  [[ -n "${filter_pid:-}" ]] && kill "$filter_pid" 2>/dev/null || true
+  if [[ -n "${filter_pid:-}" ]]; then kill "$filter_pid" 2>/dev/null || true; fi
+  rm -f "$opencode_config_file"
   rm -f "$fifo" "$display_fifo"
 }
 trap cleanup EXIT
@@ -127,6 +132,8 @@ else
     exit 2
   }
 fi
+
+bash "$controller_root/.github/scripts/preinstall-opencode-deps.sh" "$agent_cwd" || true
 
 model_name="${MODEL:-opencode/mimo-v2.6-flash-free}"
 agent_cmd=(opencode run --thinking --format json --dir "$agent_cwd" --model "$model_name" --agent build --title "oc ${TARGET_NUMBER:-issue}")
@@ -168,13 +175,36 @@ restore_native_session() {
 }
 restore_native_session
 
+# OpenCode 1.18.32 supports remote MCP directly. Keep the short-lived session
+# headers in a mode-600 runner-temp config rather than starting a local bridge
+# whose dependency installer can stall cold-runner startup.
+mcp_url="${COMPOSIO_MCP_URL:-}"
+mcp_headers="$(printenv COMPOSIO_MCP_HEADERS_JSON || printf '{}')"
+if [[ -n "$mcp_url" && "$mcp_url" =~ ^https://(app|backend)\.composio\.dev/tool_router/(v[0-9]+/)?[^/]+/mcp$ ]] \
+   && jq -e 'type == "object" and all(to_entries[]; (.key | test("^[A-Za-z0-9-]+$")) and (.value | type == "string" and (test("[\\r\\n]") | not)))' >/dev/null 2>&1 <<<"$mcp_headers"; then
+  jq -cn --arg url "$mcp_url" --argjson headers "$mcp_headers" '{
+    "$schema":"https://opencode.ai/config.json",
+    mcp:{composio:{type:"remote",url:$url,oauth:false,headers:$headers,enabled:true,timeout:20000}}
+  }' > "$opencode_config_file"
+else
+  if [[ -n "$mcp_url" ]]; then
+    echo "::warning title=Composio MCP configuration rejected::The session endpoint or headers failed validation; OpenCode will continue without Composio tools."
+  fi
+  jq -cn '{"$schema":"https://opencode.ai/config.json","mcp":{}}' > "$opencode_config_file"
+fi
+chmod 600 "$opencode_config_file"
+
 sanitize_line() {
   local line="$1" secret
-  for secret in "${COMPOSIO_API_KEY:-}" "${OPENCODE_API_KEY:-}" "${GITHUB_TOKEN:-}" "${GH_TOKEN:-}" "${UNIVERSAL_TOKEN:-}"; do
+  for secret in "${COMPOSIO_API_KEY:-}" "${COMPOSIO_MCP_URL:-}" "${COMPOSIO_MCP_HEADERS_JSON:-}" "${OPENCODE_API_KEY:-}" "${GITHUB_TOKEN:-}" "${GH_TOKEN:-}" "${UNIVERSAL_TOKEN:-}"; do
     [[ -n "$secret" ]] && line="${line//$secret/[REDACTED]}"
   done
   printf '%s' "$line" |
-    sed -E       -e 's/(AIza[[:alnum:]_-]{20,})/[REDACTED_GOOGLE_KEY]/g'       -e 's/(gh[ps]_[[:alnum:]_]{20,}|github_pat_[[:alnum:]_]{20,})/[REDACTED_GITHUB_TOKEN]/g'       -e 's/(sk-or-v1-[[:alnum:]_-]{20,})/[REDACTED_EXTERNAL_API_KEY]/g'       -e 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/g'
+    sed -E -e 's/(AIza[[:alnum:]_-]{20,})/[REDACTED_GOOGLE_KEY]/g' \
+      -e 's/(gh[pousr]_[[:alnum:]_]{20,}|github_pat_[[:alnum:]_]{20,})/[REDACTED_GITHUB_TOKEN]/g' \
+      -e 's/(sk-[[:alnum:]_-]{20,}|opencode_[[:alnum:]_-]{20,}|comp_[[:alnum:]_-]{20,})/[REDACTED_EXTERNAL_API_KEY]/g' \
+      -e 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/g' |
+    tr '\r\n' '  ' | sed -E 's/[[:space:]]+/ /g'
 }
 
 configured_timeout_seconds=$((agent_timeout_minutes * 60))
@@ -192,11 +222,30 @@ fi
 
 start_epoch="$(date +%s)"
 
+memory_metrics() {
+  local total_kb available_kb cgroup_max cgroup_current
+  if [[ -r /sys/fs/cgroup/memory.max && -r /sys/fs/cgroup/memory.current ]]; then
+    cgroup_max="$(cat /sys/fs/cgroup/memory.max 2>/dev/null || true)"
+    cgroup_current="$(cat /sys/fs/cgroup/memory.current 2>/dev/null || true)"
+    if [[ "$cgroup_max" =~ ^[0-9]+$ && "$cgroup_current" =~ ^[0-9]+$ ]] && (( cgroup_max > 0 )); then
+      total_kb=$((cgroup_max / 1024))
+      available_kb=$(((cgroup_max - cgroup_current) / 1024))
+      (( available_kb >= 0 )) || available_kb=0
+      printf '%s %s\n' "$total_kb" "$available_kb"
+      return 0
+    fi
+  fi
+  total_kb="$(awk '/^MemTotal:/ {print $2; exit}' /proc/meminfo 2>/dev/null || true)"
+  available_kb="$(awk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo 2>/dev/null || true)"
+  printf '%s %s\n' "$total_kb" "$available_kb"
+}
+
 runner_memory_snapshot() {
-  local stamp
+  local stamp total_kb available_kb
   stamp="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  read -r total_kb available_kb < <(memory_metrics)
   printf '[OC][DIAG] runner memory snapshot at %s\n' "$stamp"
-  free -h | awk 'NR==2 {printf "[OC][DIAG] mem total=%s used=%s free=%s shared=%s cache=%s available=%s\n",$2,$3,$4,$5,$6,$7}'
+  printf '[OC][DIAG] memory_total_kb=%s available_kb=%s\n' "$total_kb" "$available_kb"
   if [[ -r /sys/fs/cgroup/memory.current ]]; then
     printf '[OC][DIAG] cgroup_memory_current_bytes=%s\n' "$(cat /sys/fs/cgroup/memory.current)"
   fi
@@ -229,13 +278,19 @@ stop_process_tree() {
 memory_guard() {
   local total_kb available_kb
   [[ -r /proc/meminfo ]] || return 0
-  total_kb="$(awk '/^MemTotal:/ {print $2; exit}' /proc/meminfo 2>/dev/null || true)"
-  available_kb="$(awk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo 2>/dev/null || true)"
+  read -r total_kb available_kb < <(memory_metrics)
   [[ "$total_kb" =~ ^[0-9]+$ && "$available_kb" =~ ^[0-9]+$ && "$total_kb" -gt 0 ]] || return 0
 
   if (( available_kb * 100 <= total_kb * memory_reserve_percent )); then
-    printf '[OC][DIAG] memory reserve reached: available_kb=%s total_kb=%s reserve_percent=%s; stopping OpenCode early\n' \
-      "$available_kb" "$total_kb" "$memory_reserve_percent" | tee -a "$progress_log"
+    {
+      printf '[OC][DIAG] memory reserve reached: available_kb=%s total_kb=%s reserve_percent=%s; stopping OpenCode early\n' \
+        "$available_kb" "$total_kb" "$memory_reserve_percent"
+      runner_memory_snapshot
+      if [[ -r "/proc/$agent_pid/smaps_rollup" ]]; then
+        printf '[OC][DIAG] opencode_smaps_rollup:\n'
+        cat "/proc/$agent_pid/smaps_rollup"
+      fi
+    } >> "$memory_report_file"
     : > "$memory_stop_file"
     stop_process_tree "$agent_pid"
     return 1
@@ -243,10 +298,12 @@ memory_guard() {
   return 0
 }
 
-runner_memory_snapshot | tee -a "$progress_log"
-echo "[OC][attempt=$attempt] started route=$model_name" | tee -a "$progress_log"
+runner_memory_snapshot >> "$progress_log"
+echo "[OC][attempt=$attempt] started route=$model_name" >> "$progress_log"
 mkfifo "$fifo"
 mkfifo "$display_fifo"
+mkdir -p "$generated_artifact_dir"
+printf 'OC_GENERATED_ARTIFACT_DIR=%s\n' "$generated_artifact_dir" >> "$GITHUB_ENV"
 
 checkpoint_session_state() {
   local elapsed="$1" branch="" head="" dirty="false" durable="false"
@@ -261,20 +318,29 @@ checkpoint_session_state() {
 }
 
 heartbeat() {
-  local elapsed last_native_export=0 next_checkpoint=300 sid snapshot
+  local elapsed last_native_export=0 next_checkpoint=300 sid snapshot rss_kb available_kb total_kb last_rss=0 last_sample=0 growth_per_min clock
   while kill -0 "$agent_pid" 2>/dev/null; do
     sleep "$heartbeat_interval"
     kill -0 "$agent_pid" 2>/dev/null || break
     elapsed=$(( $(date +%s) - start_epoch ))
-    printf '[OC][attempt=%s][elapsed=%ss] heartbeat state=running\n' "$attempt" "$elapsed" | tee -a "$progress_log"
-    runner_memory_snapshot | tee -a "$progress_log"
-    if ! memory_guard; then break; fi
+    read -r total_kb available_kb < <(memory_metrics)
+    rss_kb="$(ps -eo rss=,comm= | awk '$2 == "opencode" {sum += $1} END {print sum+0}')"
+    growth_per_min=0
+    if (( last_sample > 0 && rss_kb > last_rss )); then
+      growth_per_min=$(((rss_kb - last_rss) * 60 / (elapsed - last_sample)))
+    fi
+    clock="$(printf '%02d:%02d:%02d' $((elapsed / 3600)) $(((elapsed % 3600) / 60)) $((elapsed % 60)))"
+    printf '♥ %s | opencode %.1f GiB | available %.1f GiB\n' "$clock" "$(awk -v n="$rss_kb" 'BEGIN {printf "%.1f", n/1048576}' 2>/dev/null)" "$(awk -v n="$available_kb" 'BEGIN {printf "%.1f", n/1048576}' 2>/dev/null)" | tee -a "$progress_log"
+    if [[ "$total_kb" =~ ^[0-9]+$ && "$available_kb" =~ ^[0-9]+$ ]] && (( available_kb * 100 <= total_kb * 30 || growth_per_min > 512000 )); then
+      runner_memory_snapshot >> "$progress_log"
+    fi
+    last_rss="$rss_kb"
+    last_sample="$elapsed"
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
     if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
-      if (cd "$agent_cwd" && timeout 60s opencode export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
+      if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s opencode export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
         mv -f "$snapshot.tmp" "$snapshot"
-        NATIVE_SESSION_ID="$sid" NATIVE_SESSION_EXPORT_FILE="$snapshot" OC_NATIVE_ARCHIVE_BRANCH="$native_archive_branch" OC_NATIVE_ARCHIVE_PATH="$native_archive_path" OC_NATIVE_ARCHIVE_COMMIT_FILE="$native_archive_commit_file" bash "$controller_root/.github/scripts/persist-oc-native-session.sh" || true
         native_session_id="$sid"
         native_session_export_file="$snapshot"
         last_native_export="$elapsed"
@@ -283,10 +349,18 @@ heartbeat() {
       fi
     fi
     if (( elapsed >= next_checkpoint )); then
-      bash "$controller_root/.github/scripts/checkpoint-oc-working-tree.sh" "$agent_cwd" || true
+      timeout --signal=TERM --kill-after=5s "${OC_CHECKPOINT_TIMEOUT_SECONDS:-60}s" bash "$controller_root/.github/scripts/checkpoint-oc-working-tree.sh" "$agent_cwd" || true
       checkpoint_session_state "$elapsed"
       next_checkpoint=$((elapsed + 300))
     fi
+  done
+}
+
+memory_watchdog() {
+  while kill -0 "$agent_pid" 2>/dev/null; do
+    sleep 2
+    kill -0 "$agent_pid" 2>/dev/null || break
+    memory_guard || break
   done
 }
 
@@ -295,69 +369,97 @@ printf '%s\n' '[OC][LIVE] OpenCode session started; streaming safe activity summ
 awk -f "$(dirname "${BASH_SOURCE[0]}")/filter-opencode-live-output.awk" <"$display_fifo" | tee -a "$safe_log" &
 filter_pid=$!
 exec 3>"$display_fifo"
-timeout --signal=TERM --kill-after=60s "${effective_timeout_seconds}s" "${agent_cmd[@]}" < <(printf '%s\n' "$request") >"$fifo" 2>&1 &
+agent_env=(env -u GITHUB_TOKEN -u GH_TOKEN -u UNIVERSAL_TOKEN -u COMPOSIO_API_KEY -u COMPOSIO_USER_ID -u COMPOSIO_MCP_URL -u COMPOSIO_MCP_HEADERS_JSON "OPENCODE_CONFIG=$opencode_config_file")
+timeout --signal=TERM --kill-after=60s "${effective_timeout_seconds}s" "${agent_env[@]}" "${agent_cmd[@]}" < <(printf '%s\n' "$request") >"$fifo" 2>&1 3>&- &
 agent_pid=$!
-popd >/dev/null
+popd >/dev/null || exit 2
 
-heartbeat &
+heartbeat 3>&- &
 heartbeat_pid=$!
+memory_watchdog 3>&- &
+watchdog_pid=$!
 
-while IFS= read -r raw_line || [[ -n "$raw_line" ]]; do
-  if jq -e . >/dev/null 2>&1 <<<"$raw_line"; then
-    event_session_id="$(jq -r '.sessionID // empty' <<<"$raw_line")"
-    if [[ "$event_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
-      native_session_id="$event_session_id"
-      printf '%s\n' "$native_session_id" > "$native_session_id_file"
-    fi
-    case "$(jq -r '.type // empty' <<<"$raw_line")" in
-      text)
-        event_text="$(jq -r '.part.text // empty' <<<"$raw_line")"
-        synthetic="$(jq -r '.part.synthetic // false' <<<"$raw_line")"
-        ignored="$(jq -r '.part.ignored // false' <<<"$raw_line")"
-        compact="$(jq -r '.part.metadata.compaction_continue // false' <<<"$raw_line")"
-        if [[ "$synthetic" != true && "$ignored" != true && "$compact" != true && -n "$event_text" ]]; then
-          event_text="$(sanitize_line "$event_text")"
-          printf '%s\n' "$event_text" > "$final_response_file"
-          printf '📄 Final response captured\n' >&3
-        fi ;;
-      reasoning)
-        event_text="$(jq -r '.part.text // empty' <<<"$raw_line")"
-        [[ -n "$event_text" ]] && printf '🧠 : %s\n' "$(sanitize_line "$event_text")" >&3 ;;
-      tool_use)
-        tool_name="$(jq -r '.part.tool // empty' <<<"$raw_line")"
-        tool_status="$(jq -r '.part.state.status // empty' <<<"$raw_line")"
-        case "$tool_name" in
-          bash|shell)
-            printf '👾 : Ran command\n' >&3
-            [[ "$tool_status" == "completed" ]] && printf '✓ %s completed\n' "$tool_name" >&3 ;;
-          read|Read|file_read)
-            printf '👾 : Read file\n' >&3
-            [[ "$tool_status" == "completed" ]] && printf '✓ %s completed\n' "$tool_name" >&3 ;;
-          edit|Edit|write|Write|patch|Patch)
-            printf '👾 : Edit file\n' >&3
-            [[ "$tool_status" == "completed" ]] && printf '✓ %s completed\n' "$tool_name" >&3 ;;
-          grep|Grep|glob|Glob|websearch|WebSearch|webfetch|WebFetch|search)
-            printf '👾 : Search\n' >&3
-            [[ "$tool_status" == "completed" ]] && printf '✓ %s completed\n' "$tool_name" >&3 ;;
-          *)
-            printf '👾 : Tool call\n' >&3
-            if [[ "$tool_status" == "completed" ]]; then
-              [[ -n "$tool_name" ]] || tool_name=tool
-              printf '✓ %s completed\n' "$tool_name" >&3
-            fi ;;
-        esac ;;
-      step_start) : ;;
-      step_finish) : ;;
-      error)
-        error_text="$(jq -r '.error.data.message // .error.message // empty' <<<"$raw_line")"
-        [[ -n "$error_text" ]] || error_text='OpenCode reported an error.'
-        printf '✗ Error: %s\n' "$(sanitize_line "$error_text")" >&3 ;;
-    esac
-  else
-    safe_non_json="$(sanitize_line "$raw_line")"
-    [[ -n "$safe_non_json" ]] && printf '%s\n' "$safe_non_json" >&3 || true
+decode_field() {
+  [[ "$1" == "_" || -z "$1" ]] && return 0
+  printf '%s' "$1" | base64 -d 2>/dev/null || true
+}
+
+first_model_event=false
+while IFS=$'\t' read -r event_session_b64 event_type event_text_b64 synthetic ignored compact tool_name_b64 tool_status_b64 tool_detail_b64 duration_seconds exit_code_b64 error_text_b64; do
+  event_session_id="$(decode_field "$event_session_b64")"
+  if [[ "$event_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
+    native_session_id="$event_session_id"
+    printf '%s\n' "$native_session_id" > "$native_session_id_file"
   fi
-done <"$fifo"
+  elapsed=$(( $(date +%s) - start_epoch ))
+  clock="$(printf '%02d:%02d:%02d' $((elapsed / 3600)) $(((elapsed % 3600) / 60)) $((elapsed % 60)))"
+  if [[ "$first_model_event" != true && ( "$event_type" == step_start || "$event_type" == reasoning || "$event_type" == tool_use || "$event_type" == text ) ]]; then
+    first_model_event=true
+    printf '[%s] first model event at +%ss\n' "$clock" "$elapsed" >&3
+    (( elapsed <= 60 )) || echo "::warning title=OpenCode first model event delayed::The first model event arrived after ${elapsed}s."
+  fi
+
+  case "$event_type" in
+    text)
+      event_text="$(decode_field "$event_text_b64")"
+      if [[ "$synthetic" != true && "$ignored" != true && "$compact" != true && -n "$event_text" ]]; then
+        event_text="$(sanitize_line "$event_text")"
+        printf '%s\n' "$event_text" > "$final_response_file"
+        printf '📄 Final response captured\n' >&3
+        if [[ "$event_text" == *OC-STATUS:* || "$event_text" == *OC-PLAN:* || "$event_text" == *OC-DONE:* ]]; then
+          printf '[%s] 📝 %s\n' "$clock" "${event_text:0:240}" >&3
+        fi
+      fi ;;
+    reasoning)
+      event_text="$(decode_field "$event_text_b64")"
+      event_text="$(sanitize_line "$event_text")"
+      [[ -n "$event_text" ]] && printf '[%s] 🧠 Reasoning: %s\n' "$clock" "${event_text:0:200}" >&3 ;;
+    tool_use)
+      tool_name="$(decode_field "$tool_name_b64")"
+      tool_status="$(decode_field "$tool_status_b64")"
+      tool_detail="$(decode_field "$tool_detail_b64")"
+      exit_code="$(decode_field "$exit_code_b64")"
+      tool_detail="$(sanitize_line "${tool_detail:-$tool_name}")"
+      [[ -n "$tool_name" ]] || tool_name=tool
+      if [[ "$tool_status" == running || "$tool_status" == pending ]]; then
+        printf '[%s] ▶ %s: %s\n' "$clock" "$tool_name" "${tool_detail:0:180}" >&3
+      elif [[ "$tool_status" == completed ]]; then
+        result_summary=""
+        [[ -n "$exit_code" ]] && result_summary="exit $exit_code"
+        [[ -n "$duration_seconds" && "$duration_seconds" != _ ]] && result_summary="${result_summary:+$result_summary, }${duration_seconds}s"
+        printf '[%s] ✓ %s: %s%s\n' "$clock" "$tool_name" "${tool_detail:0:180}" "${result_summary:+ ($result_summary)}" >&3
+      fi ;;
+    error)
+      error_text="$(decode_field "$error_text_b64")"
+      [[ -n "$error_text" ]] || error_text='OpenCode reported an error.'
+      printf '✗ Error: %s\n' "$(sanitize_line "$error_text")" >&3 ;;
+    raw)
+      safe_non_json="$(sanitize_line "$(decode_field "$event_text_b64")")"
+      if [[ -n "$safe_non_json" ]]; then printf '%s\n' "$safe_non_json" >&3; fi ;;
+  esac
+done < <(jq -Rr --unbuffered '
+  def field: if . == null or . == "" then "_" else tostring | @base64 end;
+  . as $line
+  | (try fromjson catch null) as $event
+  | if ($event | type) != "object" then
+      ["_", "raw", ($line | field), "false", "false", "false", "_", "_", "_", "_", "_", "_"] | @tsv
+    else
+      [
+        ($event.sessionID // $event.sessionId // "" | field),
+        ($event.type // ""),
+        ($event.part.text // "" | field),
+        ($event.part.synthetic // false | tostring),
+        ($event.part.ignored // false | tostring),
+        ($event.part.metadata.compaction_continue // false | tostring),
+        ($event.part.tool // "" | field),
+        ($event.part.state.status // "" | field),
+        ($event.part.state.title // $event.part.state.input.command // $event.part.state.input.cmd // $event.part.state.input.filePath // $event.part.state.input.path // $event.part.state.input.pattern // "" | field),
+        (if (($event.part.state.time.start? | type) == "number" and ($event.part.state.time.end? | type) == "number") then (($event.part.state.time.end - $event.part.state.time.start) / 1000 | tostring) else "_" end),
+        ($event.part.state.metadata.exit // $event.part.state.metadata.exitCode // $event.part.state.exitCode // "" | field),
+        ($event.error.data.message // $event.error.message // "" | field)
+      ] | @tsv
+    end
+' < "$fifo")
 exec 3>&-
 wait "$filter_pid" 2>/dev/null || true
 
@@ -366,7 +468,7 @@ exit_code=$?
 memory_pressure_stop=false
 [[ -f "$memory_stop_file" ]] && memory_pressure_stop=true
 
-bash "$controller_root/.github/scripts/checkpoint-oc-working-tree.sh" "$agent_cwd" || true
+timeout --signal=TERM --kill-after=5s "${OC_CHECKPOINT_TIMEOUT_SECONDS:-60}s" bash "$controller_root/.github/scripts/checkpoint-oc-working-tree.sh" "$agent_cwd" || true
 agent_branch="$(git -C "$agent_cwd" branch --show-current 2>/dev/null || true)"
 session_head_sha="$(git -C "$agent_cwd" rev-parse HEAD 2>/dev/null || true)"
 durable_work="false"
@@ -401,35 +503,49 @@ elif [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   native_session_export_file="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   native_session_artifact="opencode-native-session-${TARGET_NUMBER:-0}-$native_session_id"
   if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 30s opencode export "$native_session_id" > "$native_session_export_file" 2>/dev/null) && [[ -s "$native_session_export_file" ]]; then
-    printf 'native_session_id=%s\n' "$native_session_id" >> "$output_file"
-    printf 'native_session_export_file=%s\n' "$native_session_export_file" >> "$output_file"
-    printf 'native_session_artifact=%s\n' "$native_session_artifact" >> "$output_file"
+    {
+      printf 'native_session_id=%s\n' "$native_session_id"
+      printf 'native_session_export_file=%s\n' "$native_session_export_file"
+      printf 'native_session_artifact=%s\n' "$native_session_artifact"
+    } >> "$output_file"
     export OC_NATIVE_SESSION_ID="$native_session_id"
     export OC_NATIVE_SESSION_RUN_ID="$GITHUB_RUN_ID"
     export OC_NATIVE_SESSION_ARTIFACT="$native_session_artifact"
     export OC_NATIVE_SESSION_EXPORTED=true
-    printf 'OC_NATIVE_SESSION_ID=%s\n' "$native_session_id" >> "$GITHUB_ENV"
-    printf 'OC_NATIVE_SESSION_RUN_ID=%s\n' "$GITHUB_RUN_ID" >> "$GITHUB_ENV"
-    printf 'OC_NATIVE_SESSION_ARTIFACT=%s\n' "$native_session_artifact" >> "$GITHUB_ENV"
-    printf 'OC_NATIVE_SESSION_EXPORTED=true\n' >> "$GITHUB_ENV"
+    {
+      printf 'OC_NATIVE_SESSION_ID=%s\n' "$native_session_id"
+      printf 'OC_NATIVE_SESSION_RUN_ID=%s\n' "$GITHUB_RUN_ID"
+      printf 'OC_NATIVE_SESSION_ARTIFACT=%s\n' "$native_session_artifact"
+      printf 'OC_NATIVE_SESSION_EXPORTED=true\n'
+    } >> "$GITHUB_ENV"
 
-    archive_err="$runner_temp/opencode-native-archive-error-$attempt.log"
-    if ! NATIVE_SESSION_ID="$native_session_id" NATIVE_SESSION_EXPORT_FILE="$native_session_export_file" OC_NATIVE_ARCHIVE_BRANCH="$native_archive_branch" OC_NATIVE_ARCHIVE_PATH="$native_archive_path" OC_NATIVE_ARCHIVE_COMMIT_FILE="$native_archive_commit_file" bash "$controller_root/.github/scripts/persist-oc-native-session.sh" > /dev/null 2>"$archive_err"; then
-      archive_detail="$(tail -n 1 "$archive_err" 2>/dev/null | sed -E 's/[[:space:]]+/ /g' | cut -c1-240 || true)"
-      warning_text="The live native session artifact is preserved; the optional Git archive was not updated."
-      [[ -n "$archive_detail" ]] && warning_text="$warning_text Detail: $archive_detail"
-      echo "::warning title=Native session archive degraded::$warning_text"
-    fi
-    rm -f "$archive_err"
   else
     rm -f "$native_session_export_file"
     echo "::warning title=Native session export skipped::OpenCode session export did not finish within 30 seconds."
   fi
 fi
 
+if [[ "$first_model_event" != true && "$elapsed" -gt 60 ]]; then
+  echo "::warning title=OpenCode first model event missing::No step-start, reasoning, tool, or text event arrived before the attempt ended (${elapsed}s)."
+fi
+
+artifact_logs="$generated_artifact_dir/controller"
+mkdir -p "$artifact_logs"
+for artifact_file in "$safe_log" "$progress_log" "$final_response_file" "$memory_report_file"; do
+  [[ -s "$artifact_file" ]] || continue
+  cp -- "$artifact_file" "$artifact_logs/$(basename "$artifact_file")"
+done
+
 agent_outcome=failure
 [[ "$exit_code" -eq 0 && "$memory_pressure_stop" != true ]] && agent_outcome=success
 [[ "$clarification_required" == true && "$memory_pressure_stop" != true ]] && agent_outcome=clarification
+if [[ "$agent_outcome" == success ]]; then
+  # Completed turns resume from durable branch and issue context; the unchanged
+  # restore policy intentionally skips importing a completed native transcript.
+  native_session_artifact=""
+  native_session_export_file=""
+  printf 'OC_NATIVE_SESSION_ARTIFACT=\nOC_NATIVE_SESSION_EXPORTED=false\nOC_NATIVE_SESSION_EXPORT_FILE=\n' >> "$GITHUB_ENV"
+fi
 
 final_phase="completed"
 final_status="complete"
@@ -455,22 +571,25 @@ OC_SESSION_PHASE="$final_phase" OC_SESSION_STATUS="$final_status" OC_SESSION_MIL
 
 timed_out=false
 [[ "$termination_reason" == timeout ]] && timed_out=true
-printf 'agent_outcome=%s\n' "$agent_outcome" >> "$output_file"
-printf 'timed_out=%s\n' "$timed_out" >> "$output_file"
-printf 'memory_pressure_stop=%s\n' "$memory_pressure_stop" >> "$output_file"
-printf 'durable_work=%s\n' "$durable_work" >> "$output_file"
-printf 'safe_log_path=%s\n' "$safe_log" >> "$output_file"
-printf 'native_session_id=%s\n' "${native_session_id:-}" >> "$output_file"
-printf 'native_session_export_file=%s\n' "${native_session_export_file:-}" >> "$output_file"
-printf 'native_session_artifact=%s\n' "${native_session_artifact:-}" >> "$output_file"
-printf 'attempt_elapsed_seconds=%s\n' "$elapsed" >> "$output_file"
 result_state=failed
 [[ "$agent_outcome" == success ]] && result_state=completed
 [[ "$agent_outcome" == clarification ]] && result_state=awaiting-input
 [[ "$durable_work" == true && "$agent_outcome" != success ]] && result_state=checkpointed
 [[ "$termination_reason" == "memory_pressure" ]] && result_state=checkpointed
-printf 'agent_exit_code=%s\n' "$exit_code" >> "$output_file"
-printf 'result_state=%s\n' "$result_state" >> "$output_file"
+{
+  printf 'agent_outcome=%s\n' "$agent_outcome"
+  printf 'timed_out=%s\n' "$timed_out"
+  printf 'memory_pressure_stop=%s\n' "$memory_pressure_stop"
+  printf 'durable_work=%s\n' "$durable_work"
+  printf 'safe_log_path=%s\n' "$safe_log"
+  printf 'generated_artifact_dir=%s\n' "$generated_artifact_dir"
+  printf 'native_session_id=%s\n' "${native_session_id:-}"
+  printf 'native_session_export_file=%s\n' "${native_session_export_file:-}"
+  printf 'native_session_artifact=%s\n' "${native_session_artifact:-}"
+  printf 'attempt_elapsed_seconds=%s\n' "$elapsed"
+  printf 'agent_exit_code=%s\n' "$exit_code"
+  printf 'result_state=%s\n' "$result_state"
+} >> "$output_file"
 
 controller_exit_code="$exit_code"
 if [[ "$memory_pressure_stop" == true ]]; then

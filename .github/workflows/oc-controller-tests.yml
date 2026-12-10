@@ -1,27 +1,54 @@
 name: OpenCode controller tests
 
 on:
+  push:
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/opencode.yml"
+      - ".github/workflows/oc-controller-tests.yml"
+      - ".opencode/**"
+      - "opencode.json"
   pull_request:
     paths:
       - ".github/scripts/**"
-      - ".github/actions/oc-attempt/**"
       - ".github/workflows/opencode.yml"
       - ".github/workflows/oc-controller-tests.yml"
+      - ".opencode/**"
+      - "opencode.json"
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-      - name: Validate controller shell syntax
+      - name: Install shellcheck and actionlint
         shell: bash
         run: |
           set -euo pipefail
-          bash -n .github/scripts/run-opencode-attempt.sh
-          bash -n .github/scripts/oc-native-session-policy.sh
-          bash -n .github/scripts/test-oc-native-session-policy.sh
-      - name: Test native-session restore policy
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          gopath="$(go env GOPATH)"
+          export PATH="$gopath/bin:$PATH"
+          echo "$gopath/bin" >> "$GITHUB_PATH"
+          actionlint .github/workflows/opencode.yml .github/workflows/oc-controller-tests.yml
+      - name: Validate controller shell syntax and style
         shell: bash
-        run: bash .github/scripts/test-oc-native-session-policy.sh
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' script; do
+            bash -n "$script"
+          done < <(find .github/scripts -maxdepth 1 -type f -name '*.sh' -print0)
+          shellcheck .github/scripts/*.sh
+      - name: Test controller contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash .github/scripts/test-oc-native-session-policy.sh
+          bash .github/scripts/test-oc-context.sh
+          bash .github/scripts/test-oc-session-state.sh
+          bash .github/scripts/test-opencode-live-output.sh
+          bash .github/scripts/test-prepare-composio-mcp.sh
+          bash .github/scripts/test-run-opencode-attempt.sh

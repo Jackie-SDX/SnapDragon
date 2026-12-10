@@ -51,7 +51,10 @@ json="$(jq --arg branch "$branch" --arg base "$base" --arg head "$head_sha" --ar
    .phase=(if .phase=="received" then "branch_ready" else "resuming" end) |
    .state_revision=((.state_revision//0)+1) | .updated_at=$now |
    .next_action="inspect current durable branch, then continue the task" |
-   .warnings=((.warnings//[]) | unique)' "$state_file")"
+   del(.goal,.milestone,.capabilities,.last_verified_evidence,.last_processed_comment_id,
+       .completed_steps,.remaining_steps,.tests_run,.ci_runs,.research_sources,.warnings,.artifacts,
+       .native_session_archive_branch,.native_session_archive_path,.native_session_archive_commit,
+       .last_run_id,.agent_attempt,.last_checkpoint_at)' "$state_file")"
 printf '%s\n' "$json" > "$state_file"
 
 emit_env OC_SESSION_ID "$session_id"

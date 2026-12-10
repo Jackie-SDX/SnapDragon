@@ -13,6 +13,7 @@ result_marker="<!-- oc-controller-result:run-$run_id -->"
 marker="$result_marker"
 published_exists=false
 final_response_captured=false
+runner_temp="$(printenv RUNNER_TEMP || printf /tmp)"
 
 emit_env() { printf '%s=%s\n' "$1" "$2" >> "${GITHUB_ENV:-/dev/null}"; }
 emit_env OC_RESULT_PUBLISHED false
@@ -25,7 +26,7 @@ if gh api --paginate --slurp "/repos/$repo/issues/$target/comments?per_page=100"
 fi
 
 body=""
-clarification_file="$RUNNER_TEMP/oc-clarification.md"
+clarification_file="$runner_temp/oc-clarification.md"
 
 sanitize_response() {
   local file="$1"
@@ -38,9 +39,10 @@ sanitize_response() {
     -e '/^[[:space:]]*Thinking:[[:space:]]*/d' \
     -e '/^[[:space:]]*⚙[[:space:]]*/d' \
     -e '/^[[:space:]]*\\$[[:space:]]+/d' \
-    -e 's/(gh[ps]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})/[REDACTED_GITHUB_TOKEN]/g' \
+    -e 's/(gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})/[REDACTED_GITHUB_TOKEN]/g' \
+    -e 's/(sk-or-v1-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,})/[REDACTED_API_KEY]/g' \
     -e 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/g' \
-    "$file" | tr -d '\r' | sed 's/[[:space:]]*$//' | cut -c1-12000
+    "$file" | tr -d '\r' | sed 's/[[:space:]]*$//' | python3 -c 'import sys; s=sys.stdin.buffer.read().decode("utf-8", "replace"); limit=58000; sys.stdout.write(s if len(s)<=limit else s[:limit-50]+"\n\n[Response truncated to fit the GitHub comment limit.]\n")'
 }
 
 if [ -s "$clarification_file" ]; then
@@ -57,7 +59,6 @@ elif [[ "${MERGE_REQUESTED:-false}" == "true" ]]; then
     body="$(printf "%s\n## /oc\nMerge command did not complete successfully. No merge success is claimed." "$marker")"
   fi
 else
-  runner_temp="$(printenv RUNNER_TEMP || printf /tmp)"
   response_file="$runner_temp/opencode-final-response-1.md"
   answer=""
   a1="$(printenv A1 || true)"
