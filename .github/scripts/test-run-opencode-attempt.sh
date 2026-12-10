@@ -23,10 +23,12 @@ cat > "$tmp/bin/opencode" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ "$1" == --version ]]; then
-  echo 1.18.32
+  echo 2.5.1
   exit 0
 fi
 [[ "$1" == run ]] || exit 90
+printf '%s\n' "$@" > "$OC_MOCK_ARGS_FILE"
+printf '%s\n' "$PWD" > "$OC_MOCK_CWD_FILE"
 [[ "$(printenv OPENCODE_API_KEY || true)" == mock-provider-key ]] || exit 92
 # The controller keeps GitHub/automation credentials available to the agent and
 # relies on sanitize_line() to redact them from captured output.
@@ -59,6 +61,8 @@ long_status="$(printf '%0270d' 0 | tr '0' 'S')"
 
 cd "$controller"
 PATH="$tmp/bin:$PATH" \
+OC_MOCK_ARGS_FILE="$tmp/opencode-args" \
+OC_MOCK_CWD_FILE="$tmp/opencode-cwd" \
 RUNNER_TEMP="$runner_temp" \
 GITHUB_OUTPUT="$tmp/output" \
 GITHUB_ENV="$tmp/env" \
@@ -104,4 +108,16 @@ if grep -R -Fq 'master-secret-must-not-leak' "$runner_temp/oc-generated" "$runne
   exit 1
 fi
 test -s "$runner_temp/oc-generated/controller/opencode-final-response-1.md"
+grep -Fxq -- "run" "$tmp/opencode-args"
+grep -Fxq -- "--format" "$tmp/opencode-args"
+grep -Fxq -- "json" "$tmp/opencode-args"
+grep -Fxq -- "--model" "$tmp/opencode-args"
+grep -Fxq -- "--agent" "$tmp/opencode-args"
+if grep -Eq '^(--dir|--thinking|--title)$' "$tmp/opencode-args"; then
+  echo "V1-only OpenCode run flags reached the V2 CLI" >&2
+  exit 1
+fi
+grep -Fq "$runner_temp/opencode-agent-" "$tmp/opencode-cwd"
+grep -Fq 'opencode session import "$native_restore_file"' "$source_root/.github/scripts/run-opencode-attempt.sh"
+grep -Fq 'opencode session export ' "$source_root/.github/scripts/run-opencode-attempt.sh"
 echo 'OpenCode attempt native MCP, scoped environment, event stream, and artifact mock: OK'

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pre-install OpenCode's plugin dependency tree with real npm in every config
-# directory OpenCode checks. This keeps the plugin while avoiding its slow,
-# memory-heavy in-process install on cold runners.
+# directory OpenCode checks. This keeps plugin loading away from cold-runner
+# npm resolution while preserving the V1 path for explicitly pinned V1 CLI use.
 set -uo pipefail
 
 agent_cwd="${1:-}"
@@ -31,6 +31,17 @@ if [[ -d "$agent_cwd/.opencode" ]]; then
 fi
 [[ -n "${OPENCODE_CONFIG_DIR:-}" && -d "$OPENCODE_CONFIG_DIR" ]] && dirs+=("$OPENCODE_CONFIG_DIR")
 
+version_major="${version%%.*}"
+if (( version_major >= 2 )); then
+  plugin_package="@opencode/plugin"
+  plugin_version="${OPENCODE_PLUGIN_SDK_VERSION:-2.5.0}"
+else
+  plugin_package="@opencode-ai/plugin"
+  plugin_version="$version"
+fi
+[[ "$plugin_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || skip "invalid plugin SDK version"
+package_spec="$plugin_package@$plugin_version"
+
 declare -A seen=()
 ok=0
 total=0
@@ -48,13 +59,14 @@ for dir in "${dirs[@]}"; do
   }
   [[ -e "$dir/.gitignore" ]] || printf 'node_modules\npackage.json\npackage-lock.json\nbun.lock\n' > "$dir/.gitignore"
   [[ -f "$dir/package.json" ]] || printf '{"name":"opencode-deps","private":true}\n' > "$dir/package.json"
-  if (cd "$dir" && timeout --signal=TERM --kill-after=5s 60s npm install "@opencode-ai/plugin@$version" --ignore-scripts --no-audit --no-fund --no-progress --fetch-retries=1 --fetch-timeout=20000 --loglevel=error >/dev/null 2>&1) \
-     && [[ -f "$dir/node_modules/@opencode-ai/plugin/package.json" ]]; then
+  package_dir="$dir/node_modules/$plugin_package"
+  if (cd "$dir" && timeout --signal=TERM --kill-after=5s 60s npm install "$package_spec" --ignore-scripts --no-audit --no-fund --no-progress --fetch-retries=1 --fetch-timeout=20000 --loglevel=error >/dev/null 2>&1) \
+     && [[ -f "$package_dir/package.json" ]]; then
     ok=$((ok + 1))
   else
     echo "::warning title=OpenCode dependency pre-install incomplete::$dir; OpenCode will use its built-in installer there."
   fi
 done
 
-echo "[OC] OpenCode plugin dependencies pre-installed in $ok/$total config dirs (v$version) in $((SECONDS - started))s"
+echo "[OC] OpenCode plugin dependencies pre-installed in $ok/$total config dirs (CLI v$version; SDK $plugin_version) in $((SECONDS - started))s"
 exit 0

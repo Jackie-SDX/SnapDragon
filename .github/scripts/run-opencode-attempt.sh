@@ -136,7 +136,7 @@ fi
 bash "$controller_root/.github/scripts/preinstall-opencode-deps.sh" "$agent_cwd" || true
 
 model_name="${MODEL:-opencode/mimo-v2.6-flash-free}"
-agent_cmd=(opencode run --thinking --format json --dir "$agent_cwd" --model "$model_name" --agent build --title "oc ${TARGET_NUMBER:-issue}")
+agent_cmd=(opencode run --format json --model "$model_name" --agent build)
 variant="$(printenv VARIANT || true)"
 [[ -n "$variant" ]] && agent_cmd+=(--variant "$variant")
 
@@ -157,8 +157,8 @@ restore_native_session() {
 
   printf '%s\n' "$native_session_id" > "$native_session_id_file"
   echo "[OC] restoring active native session (limit=${native_import_timeout_seconds}s)"
-  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s "${native_import_timeout_seconds}s" opencode import "$native_restore_file" >/dev/null 2>&1); then
-    agent_cmd=(opencode run --session "$native_session_id" --thinking --format json --dir "$agent_cwd" --model "$model_name" --agent build --title "oc ${TARGET_NUMBER:-issue}")
+  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s "${native_import_timeout_seconds}s" opencode session import "$native_restore_file" >/dev/null 2>&1); then
+    agent_cmd=(opencode run --session "$native_session_id" --format json --model "$model_name" --agent build)
     [[ -n "$variant" ]] && agent_cmd+=(--variant "$variant")
     echo "[OC] native OpenCode session restored"
   else
@@ -358,7 +358,7 @@ heartbeat() {
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
     if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
-      if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s opencode export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
+      if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s opencode session export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
         mv -f "$snapshot.tmp" "$snapshot"
         native_session_id="$sid"
         native_session_export_file="$snapshot"
@@ -530,7 +530,7 @@ if [[ "$memory_pressure_stop" == true ]]; then
 elif [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   native_session_export_file="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   native_session_artifact="opencode-native-session-${TARGET_NUMBER:-0}-$native_session_id"
-  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 30s opencode export "$native_session_id" > "$native_session_export_file" 2>/dev/null) && [[ -s "$native_session_export_file" ]]; then
+  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 30s opencode session export "$native_session_id" > "$native_session_export_file" 2>/dev/null) && [[ -s "$native_session_export_file" ]]; then
     {
       printf 'native_session_id=%s\n' "$native_session_id"
       printf 'native_session_export_file=%s\n' "$native_session_export_file"

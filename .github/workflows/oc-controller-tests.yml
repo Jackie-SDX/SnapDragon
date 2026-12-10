@@ -43,6 +43,7 @@ jobs:
             bash -n "$script"
           done < <(find .github/scripts -maxdepth 1 -type f -name '*.sh' -print0)
           shellcheck .github/scripts/*.sh
+          node --input-type=module --check < .opencode/plugins/agentic-observability.js
       - name: Test controller contracts
         shell: bash
         run: |
@@ -53,3 +54,4 @@ jobs:
           bash .github/scripts/test-opencode-live-output.sh
           bash .github/scripts/test-prepare-composio-mcp.sh
           bash .github/scripts/test-run-opencode-attempt.sh
+          node .github/scripts/test-opencode-v2-plugin.mjs

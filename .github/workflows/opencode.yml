@@ -30,6 +30,7 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
       OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
+      OPENCODE_PLUGIN_SDK_VERSION: "2.5.0"
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
       COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || github.repository_owner }}
@@ -98,7 +99,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          OPENCODE_VERSION_PIN: ${{ vars.OPENCODE_VERSION || '1.18.32' }}
+          OPENCODE_VERSION_PIN: ${{ vars.OPENCODE_VERSION || '2.5.1' }}
         run: |
           set -euo pipefail
           json="$(mktemp)"
