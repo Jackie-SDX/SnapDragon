@@ -568,11 +568,7 @@ agent_outcome=failure
 [[ "$exit_code" -eq 0 && "$memory_pressure_stop" != true ]] && agent_outcome=success
 [[ "$clarification_required" == true && "$memory_pressure_stop" != true ]] && agent_outcome=clarification
 if [[ "$agent_outcome" == success ]]; then
-  # Completed turns resume from durable branch and issue context; the unchanged
-  # restore policy intentionally skips importing a completed native transcript.
-  native_session_artifact=""
-  native_session_export_file=""
-  printf 'OC_NATIVE_SESSION_ARTIFACT=\nOC_NATIVE_SESSION_EXPORTED=false\nOC_NATIVE_SESSION_EXPORT_FILE=\n' >> "$GITHUB_ENV"
+  printf 'OC_NATIVE_SESSION_EXPORTED=true\n' >> "$GITHUB_ENV"
 fi
 
 final_phase="completed"
