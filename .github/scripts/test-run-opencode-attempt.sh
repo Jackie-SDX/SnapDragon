@@ -83,7 +83,7 @@ OC_JOB_BUDGET_SECONDS=600 \
 OC_JOB_SAFETY_MARGIN_SECONDS=30 \
 OC_JOB_START_EPOCH="$(date +%s)" \
 OC_PROGRESS_INTERVAL_SECONDS=60 \
-OC_MEMORY_RESERVE_PERCENT=40 \
+OC_MEMORY_RESERVE_PERCENT=10 \
 bash .github/scripts/run-opencode-attempt.sh 1
 
 grep -Fq 'agent_outcome=success' "$tmp/output"

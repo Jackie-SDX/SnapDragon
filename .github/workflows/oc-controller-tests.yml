@@ -29,11 +29,12 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y shellcheck
-          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
           gopath="$(go env GOPATH)"
           export PATH="$gopath/bin:$PATH"
           echo "$gopath/bin" >> "$GITHUB_PATH"
-          actionlint .github/workflows/opencode.yml .github/workflows/oc-controller-tests.yml
+          # GitHub GA supports Ubuntu 26.04 ARM; Actionlint's runner-label catalogue is not updated yet.
+          actionlint -ignore 'label "ubuntu-26\\.04-arm" is unknown' .github/workflows/opencode.yml .github/workflows/oc-controller-tests.yml
       - name: Validate controller shell syntax and style
         shell: bash
         run: |

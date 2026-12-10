@@ -8,7 +8,7 @@ agent_timeout_minutes="$(printenv OPENCODE_AGENT_TIMEOUT_MINUTES || printf 270)"
 job_budget_seconds="$(printenv OC_JOB_BUDGET_SECONDS || printf 18000)"
 job_safety_seconds="$(printenv OC_JOB_SAFETY_MARGIN_SECONDS || printf 1800)"
 heartbeat_interval="$(printenv OC_PROGRESS_INTERVAL_SECONDS || printf 60)"
-memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 40)"
+memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 10)"
 
 [[ "$agent_timeout_minutes" =~ ^[0-9]+$ && "$agent_timeout_minutes" -ge 1 && "$agent_timeout_minutes" -lt 360 ]] || {
   echo "::error title=Invalid OpenCode timeout::Expected 1-359 minutes." >&2
@@ -17,7 +17,7 @@ memory_reserve_percent="$(printenv OC_MEMORY_RESERVE_PERCENT || printf 40)"
 command -v timeout >/dev/null 2>&1 || { echo "::error title=Missing timeout utility::GNU timeout is required." >&2; exit 2; }
 command -v mkfifo >/dev/null 2>&1 || { echo "::error title=Missing mkfifo utility::mkfifo is required." >&2; exit 2; }
 [[ "$heartbeat_interval" =~ ^[0-9]+$ && "$heartbeat_interval" -ge 1 ]] || heartbeat_interval=60
-[[ "$memory_reserve_percent" =~ ^[0-9]+$ && "$memory_reserve_percent" -ge 10 && "$memory_reserve_percent" -le 70 ]] || memory_reserve_percent=40
+[[ "$memory_reserve_percent" =~ ^[0-9]+$ && "$memory_reserve_percent" -ge 10 && "$memory_reserve_percent" -le 70 ]] || memory_reserve_percent=10
 
 safe_log="$runner_temp/opencode-$attempt-safe.log"
 progress_log="$runner_temp/opencode-$attempt-progress.log"
