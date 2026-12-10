@@ -16,7 +16,7 @@ jobs:
       github.event.comment.user.type == 'User' &&
       github.event.comment.user.login == github.repository_owner &&
       (startsWith(github.event.comment.body, '/oc') || startsWith(github.event.comment.body, '/opencode'))
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 300
     permissions:
       contents: write
@@ -111,8 +111,14 @@ jobs:
           fi
           tag="$(jq -r '.tag_name' "$json")"
           version="${tag#v}"
-          url="$(jq -r '.assets[] | select(.name == "opencode-linux-x64.tar.gz") | .browser_download_url' "$json")"
-          digest="$(jq -r '.assets[] | select(.name == "opencode-linux-x64.tar.gz") | .digest' "$json")"
+          case "$(uname -m)" in
+            aarch64|arm64) asset_name="opencode-linux-arm64.tar.gz" ;;
+            x86_64|amd64) asset_name="opencode-linux-x64.tar.gz" ;;
+            *) echo "::error title=Unsupported runner architecture::$(uname -m)" >&2; exit 1 ;;
+          esac
+          echo "Selecting native OpenCode asset: $asset_name"
+          url="$(jq -r --arg asset "$asset_name" '.assets[] | select(.name == $asset) | .browser_download_url' "$json")"
+          digest="$(jq -r --arg asset "$asset_name" '.assets[] | select(.name == $asset) | .digest' "$json")"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
           [[ -n "$url" && "$url" != "null" ]] || exit 1
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
