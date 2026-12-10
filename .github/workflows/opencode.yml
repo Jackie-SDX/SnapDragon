@@ -16,7 +16,7 @@ jobs:
       github.event.comment.user.type == 'User' &&
       github.event.comment.user.login == github.repository_owner &&
       (startsWith(github.event.comment.body, '/oc') || startsWith(github.event.comment.body, '/opencode'))
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 300
     permissions:
       contents: write
@@ -35,8 +35,8 @@ jobs:
       COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || github.repository_owner }}
       OC_JOB_BUDGET_SECONDS: "18000"
       OC_JOB_SAFETY_MARGIN_SECONDS: "1800"
-      OC_PROGRESS_INTERVAL_SECONDS: "30"
-      OC_MEMORY_RESERVE_PERCENT: "10"
+      OC_PROGRESS_INTERVAL_SECONDS: "10"
+      OC_MEMORY_RESERVE_PERCENT: "40"
       OC_CONTEXT_SEED_BYTES: "60000"
     steps:
       - name: Checkout repository
@@ -196,7 +196,7 @@ jobs:
           OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
           OC_JOB_BUDGET_SECONDS: "18000"
           OC_JOB_SAFETY_MARGIN_SECONDS: "1800"
-          OC_PROGRESS_INTERVAL_SECONDS: "60"
+          OC_PROGRESS_INTERVAL_SECONDS: "10"
           OC_MEMORY_RESERVE_PERCENT: "40"
           OC_CONTEXT_SEED_BYTES: "60000"
         shell: bash
@@ -204,14 +204,14 @@ jobs:
 
 
       - name: Persist native OpenCode session artifact
-        if: always() && steps.attempt_1.outputs.agent_outcome != 'success' && steps.attempt_1.outputs.native_session_export_file != '' && steps.attempt_1.outputs.native_session_artifact != ''
+        if: always() && steps.attempt_1.outputs.native_session_export_file != '' && steps.attempt_1.outputs.native_session_artifact != ''
         continue-on-error: true
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: ${{ steps.attempt_1.outputs.native_session_artifact }}
           path: ${{ steps.attempt_1.outputs.native_session_export_file }}
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
 
 
       - name: Upload generated session artifacts
@@ -222,7 +222,7 @@ jobs:
           name: opencode-generated-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/oc-generated/**
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 90
 
 
       - name: Post controlled stop continuation
