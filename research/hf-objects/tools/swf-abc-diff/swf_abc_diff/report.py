@@ -132,6 +132,27 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
                 f"  swf off  : {cd.swf_offset_before} → {cd.swf_offset_after} "
                 f"({cd.swf_sig_before or '—'} → {cd.swf_sig_after or '—'})"
             )
+            ident = cd.projector_identical
+            label = {True: "IDENTICAL", False: "DIFFERENT", None: "UNKNOWN"}[ident]
+            w(f"  projector: {label} (Flash Player projector executable)")
+            for tag, p in (
+                ("baseline", cd.projector_before),
+                ("candidate", cd.projector_after),
+            ):
+                if p is None:
+                    w(f"  {tag:9s}: not identified")
+                    continue
+                w(
+                    f"  {tag:9s}: Flash Player {p.version_label}"
+                    + (f" ({p.version_source})" if p.version_source else "")
+                    + f" | fp {p.projector_sha256[:16] or '—'}…"
+                    + f" | swf {p.swf_signature or '—'}@{p.swf_offset}"
+                )
+                if p.product_name or p.file_description:
+                    w(
+                        f"            {p.product_name or p.file_description}"
+                        + (f" · {p.company_name}" if p.company_name else "")
+                    )
             names_b = [s.name for s in cd.sections_before]
             names_a = [s.name for s in cd.sections_after]
             if names_b != names_a:
@@ -523,8 +544,25 @@ def _container_to_json(cd) -> Optional[Dict[str, Any]]:
         "swf_offset_after": cd.swf_offset_after,
         "swf_sig_before": cd.swf_sig_before,
         "swf_sig_after": cd.swf_sig_after,
+        "projector_before": _projector_to_json(cd.projector_before),
+        "projector_after": _projector_to_json(cd.projector_after),
+        "projector_identical": cd.projector_identical,
+        "projector_flash_version_before": (
+            cd.projector_before.flash_version if cd.projector_before else ""
+        ),
+        "projector_flash_version_after": (
+            cd.projector_after.flash_version if cd.projector_after else ""
+        ),
     }
     return data
+
+
+def _projector_to_json(pi) -> Optional[Dict[str, Any]]:
+    """Serialize a :class:`~swf_abc_diff.projector.ProjectorInfo` (or None)."""
+    if pi is None:
+        return None
+    to_dict = getattr(pi, "to_dict", None)
+    return to_dict() if callable(to_dict) else None
 
 
 def _render_unified_html(unified: List[str]) -> str:
@@ -698,6 +736,39 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
                 f"<tr><td>swf offset</td><td>{cd.swf_offset_before} → {cd.swf_offset_after} "
                 f"({_esc(cd.swf_sig_before or '—')} → {_esc(cd.swf_sig_after or '—')})</td></tr>"
             )
+            if cd.projector_identical is None:
+                proj_label, proj_badge = "UNKNOWN", "sev-info"
+            elif cd.projector_identical:
+                proj_label, proj_badge = "IDENTICAL", "sev-low"
+            else:
+                proj_label, proj_badge = "DIFFERENT", "sev-medium"
+            rows.append(
+                f"<tr><td>projector</td><td><span class='badge {proj_badge}'>{proj_label}</span> "
+                "Flash Player projector executable (PE image minus the game SWF)</td></tr>"
+            )
+            for tag, p in (
+                ("baseline", cd.projector_before),
+                ("candidate", cd.projector_after),
+            ):
+                if p is None:
+                    rows.append(
+                        f"<tr><td>{tag} projector</td>"
+                        "<td class='meta'>not identified</td></tr>"
+                    )
+                    continue
+                ident_line = _esc(
+                    p.product_name or p.file_description or "Flash projector"
+                )
+                company = f" · {_esc(p.company_name)}" if p.company_name else ""
+                rows.append(
+                    f"<tr><td>{tag} projector</td>"
+                    f"<td><strong>Flash Player {_esc(p.version_label)}</strong> "
+                    f"<span class='meta'>({_esc(p.version_source or 'version source unknown')})</span><br>"
+                    f"<span class='hash'>sha256 {_esc(p.projector_sha256 or '—')}</span><br>"
+                    f"<span class='meta'>{ident_line}{company} · swf "
+                    f"{_esc(p.swf_signature or '—')}@{p.swf_offset} · "
+                    f"{_esc(p.fingerprint_method)}</span></td></tr>"
+                )
             for s in cd.sections_after[:40]:
                 rows.append(
                     f"<tr><td><code>{_esc(s.name)}</code></td>"

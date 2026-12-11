@@ -38,6 +38,17 @@ def _cmd_info(path: str) -> int:
         if chosen is None:
             print("error: no plausible game SWF inside container", file=sys.stderr)
             return 2
+    if head[:2] == b"MZ":
+        # PE input: identify the Flash projector runtime + its version first.
+        from .projector import format_projector_info, projector_info
+
+        try:
+            pi = projector_info(Path(path).read_bytes(), path=path)
+            print("PROJECTOR (Flash Player runtime)")
+            print(format_projector_info(pi, header=False))
+            print("")
+        except SwfError as e:
+            print(f"projector  : not identified ({e})")
     swf = load_swf(path)
     print(f"path         : {swf.path}")
     print(f"sha256       : {swf.sha256}")
@@ -149,6 +160,16 @@ def _cmd_apk_info(path: str) -> int:
         print(f"game swf      : {chosen}")
     except SwfError as e:
         print(f"game swf      : none ({e})")
+    return 0
+
+
+def _cmd_projector_info(path: str) -> int:
+    """Print Flash projector identity + embedded Flash Player version for a PE."""
+    from .projector import format_projector_info, projector_info
+
+    data = Path(path).read_bytes()
+    pi = projector_info(data, path=path)
+    print(format_projector_info(pi))
     return 0
 
 
