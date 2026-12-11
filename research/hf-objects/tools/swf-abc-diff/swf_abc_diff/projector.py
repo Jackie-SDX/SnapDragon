@@ -411,12 +411,18 @@ def _parse_version_blob(blob: bytes) -> Tuple[Dict[str, str], Dict[str, str]]:
             return
         rel = (kpos - pos + 3) & ~3
         vpos = pos + rel
-        try:
-            value, child = _value_and_children(
-                blob, pos, vpos, block_end, w_type, w_value_length
-            )
-        except Exception:  # noqa: BLE001
-            value, child = b"", vpos
+        if w_value_length and vpos < block_end and key not in _NON_STRING_KEYS:
+            # String-table entries are always leaves; toolchains disagree on
+            # whether their wValueLength counts words or bytes, so the block's
+            # own wLength is the only reliable bound.
+            value, child = blob[vpos:block_end], block_end
+        else:
+            try:
+                value, child = _value_and_children(
+                    blob, pos, vpos, block_end, w_type, w_value_length
+                )
+            except Exception:  # noqa: BLE001
+                value, child = b"", vpos
 
         if key == "VS_VERSION_INFO" and len(value) >= 52:
             (sig,) = struct.unpack_from("<I", value, 0)
@@ -429,13 +435,16 @@ def _parse_version_blob(blob: bytes) -> Tuple[Dict[str, str], Dict[str, str]]:
             if text and key not in strings:
                 strings[key] = text
 
-        # Children: each is a self-describing block with its own wLength.
+        # Children: each is a self-describing block with its own wLength and
+        # 4-byte alignment (real projector resources pad between entries —
+        # verified against HFv0.7+.exe, where FileDescription follows
+        # CompanyName at align4(pos + wLength)).
         while child + 6 <= block_end:
             (c_len,) = struct.unpack_from("<H", blob, child)
             if c_len < 6 or child + c_len > block_end:
                 break
             walk(child, depth + 1)
-            child += c_len
+            child = (child + c_len + 3) & ~3
 
     walk(0, 0)
     return strings, fixed
