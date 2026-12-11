@@ -1,6 +1,4 @@
 {
-  "issue": 198,
-  "branch": "oc/session-198",
   "tool": "swf-abc-diff",
   "date": "2026-12-06",
   "inputs": {
@@ -10,7 +8,7 @@
       "sha256": "4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4"
     },
     "vanilla_swf": {
-      "path_hint": "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
+      "path_hint": "samples/HF_v0.7plus_vanilla.swf",
       "bytes": 30626200,
       "sha256": "42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8",
       "signature": "FWS",
@@ -24,7 +22,7 @@
       "sha256": "583702fd84c6a68c2a24dcf58c7df862321fa59c7ea5b02b1b5da5b1db527f6a"
     },
     "mod_swf": {
-      "path_hint": "/tmp/opencode/samples/Iczzy_VS_Heater.swf",
+      "path_hint": "samples/Iczzy_VS_Heater.swf",
       "bytes": 39321721,
       "sha256": "50a9d6abf3c70a7e9c163e57ed4694d7aea0c77076c53ace9feced7f42c46d67",
       "signature": "FWS",
@@ -40,10 +38,10 @@
         "-m",
         "swf_abc_diff",
         "diff",
-        "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
-        "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
+        "samples/HF_v0.7plus_vanilla.swf",
+        "samples/HF_v0.7plus_vanilla.swf",
         "-o",
-        "/tmp/opencode/samples/out_identical",
+        "samples/out_identical",
         "--formats",
         "text,json,html"
       ],
@@ -85,10 +83,10 @@
         "-m",
         "swf_abc_diff",
         "diff",
-        "/tmp/opencode/samples/HF_v0.7plus_vanilla.swf",
-        "/tmp/opencode/samples/Iczzy_VS_Heater.swf",
+        "samples/HF_v0.7plus_vanilla.swf",
+        "samples/Iczzy_VS_Heater.swf",
         "-o",
-        "/tmp/opencode/samples/out_mod",
+        "samples/out_mod",
         "--formats",
         "text,json,html"
       ],
@@ -142,7 +140,7 @@
         }
       },
       "outputs_committed": false,
-      "outputs_note": "Large artifacts live under /tmp/opencode/samples/out_*; regenerate via validate.py or the cmd above."
+      "outputs_note": "Large artifacts live under samples/out_*; regenerate via validate.py or the cmd above."
     }
   },
   "independent_crosscheck": {
@@ -158,7 +156,7 @@
   },
   "tests": {
     "command": "python3 -m unittest discover -s tests -v",
-    "passed": 51,
+    "passed": 117,
     "failed": 0
   },
   "matcher_fixes": [

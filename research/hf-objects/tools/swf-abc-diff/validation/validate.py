@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Re-run #198 validation: hash inputs, self-diff, mod-diff, assert counts.
+"""Re-run the pinned validation: hash inputs, self-diff, mod-diff, assert counts.
 
-Usage (from tools/swf-abc-diff):
+Usage (from the tool root):
     python3 validation/validate.py
 
-Requires the sample SWFs at the paths in manifest.json (or SAMPLES_DIR).
-Exits 0 on success; 1 on assertion/hash failure.
+Sample inputs are not bundled. Place the two sample SWFs named in
+manifest.json under ./samples (the default) or point SAMPLES_DIR at
+their location. Exits 0 on success; 1 on assertion/hash failure.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MANIFEST = json.loads((HERE / "manifest.json").read_text())
-SAMPLES = Path(__import__("os").environ.get("SAMPLES_DIR", "/tmp/opencode/samples"))
+SAMPLES = Path(__import__("os").environ.get("SAMPLES_DIR", "samples"))
 
 
 def sha256(path: Path) -> str:
