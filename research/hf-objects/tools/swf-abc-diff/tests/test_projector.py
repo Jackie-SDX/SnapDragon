@@ -87,14 +87,16 @@ def _version_blob(
     *,
     file_version: str = "11.1.202.550",
     product_version: str = "11.1.202.550",
+    fixed_file_version: str = None,
+    fixed_product_version: str = None,
     product_name: str = "Adobe Flash Player",
     file_description: str = "Adobe Flash Player",
     company_name: str = "Adobe Inc.",
     original_filename: str = "FlashPlayer.exe",
     with_strings: bool = True,
 ) -> bytes:
-    fms, fls = _ver_pair(file_version)
-    pms, pls = _ver_pair(product_version)
+    fms, fls = _ver_pair(fixed_file_version or file_version)
+    pms, pls = _ver_pair(fixed_product_version or product_version)
     fixed = struct.pack(
         "<13I",
         0xFEEF04BD,  # dwSignature
@@ -318,6 +320,32 @@ class TestProjectorVersion(TempDirMixin, unittest.TestCase):
         self.assertEqual(pi.flash_version, "")
         self.assertIn("unknown", pi.version_source)
         self.assertEqual(pi.version_label, "unknown version")
+
+    def test_game_owned_version_resource_uses_fixed_info(self):
+        """HFv0.7+.exe pattern: the game overwrites the string table.
+
+        ProductName/ProductVersion describe the game ("Hero Fighter" 0.7.1)
+        while the runtime version lives in VS_FIXEDFILEINFO — the fixed-info
+        version must win, not the game's.
+        """
+        exe = _projector_exe(
+            version_kwargs={
+                "file_version": "0.7.1",
+                "product_version": "0.7.1",
+                "fixed_file_version": "10.3.183.11",
+                "fixed_product_version": "10.3.183.11",
+                "product_name": "Hero Fighter",
+                "file_description": "Hero Fighter v0.7+",
+                "company_name": "Martial Studio",
+                "original_filename": "HeroFighter.exe",
+            }
+        )
+        pi = projector_info(exe)
+        self.assertEqual(pi.product_version, "0.7.1")  # the game's own claim
+        self.assertEqual(pi.fixed_product_version, "10.3.183.11")
+        self.assertEqual(pi.flash_version, "10.3.183.11")
+        self.assertIn("VS_FIXEDFILEINFO", pi.version_source)
+        self.assertNotEqual(pi.flash_marker, "adobe")  # no Flash identity
 
     def test_non_pe_raises(self):
         with self.assertRaises(SwfError) as ctx:

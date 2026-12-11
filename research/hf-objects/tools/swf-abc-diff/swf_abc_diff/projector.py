@@ -71,6 +71,20 @@ _UNICODE_FLASH_RE = re.compile(
 )
 _UNICODE_BUILD_RE = re.compile(r"(?i)\b(?:WIN|LNX|MAC)\s+\d+,\d+,\d+,\d+\b")
 
+# Tokens that identify a VERSIONINFO string table as *the projector's*
+# (rather than the game's, which frequently overwrites ProductName etc.).
+FLASH_MARKER_TOKENS = (
+    "adobe flash player",
+    "macromedia flash player",
+    "shockwave flash",
+    "saflashplayer",
+    "macromedia flash",
+    "adobe flash",
+    "flash player",
+    "macromedia",
+    "adobe",
+)
+
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -457,6 +471,23 @@ def _looks_like_version(value: str) -> bool:
     return bool(re.fullmatch(r"\d+(?:[.,]\d+){1,3}", v))
 
 
+def _looks_like_player_version(value: str) -> bool:
+    """Would this version plausibly be a Flash Player (5.x … 64.x) release?
+
+    Guards against a game-owned ``VS_FIXEDFILEINFO`` (e.g. ``0.7.1.0``) being
+    reported as the embedded player version. Standalone Flash projectors have
+    shipped versions 5 through 32 so far; the widened ceiling leaves room for
+    future/major builds while rejecting game-style ``0.x``/``1.x`` values.
+    """
+    if not _looks_like_version(value):
+        return False
+    try:
+        major = int(re.split(r"[.,]", value.strip())[0])
+    except (ValueError, IndexError):
+        return False
+    return 5 <= major <= 64
+
+
 # ---------------------------------------------------------------------------
 # Fallback version scan
 # ---------------------------------------------------------------------------
@@ -625,34 +656,59 @@ def projector_info(
     pi.legal_copyright = strings.get("LegalCopyright", "")
 
     # --- best single version answer ---------------------------------------
-    chosen = ("", "")
-    for key in ("ProductVersion", "FileVersion"):
-        v = strings.get(key, "")
-        if v and _looks_like_version(v):
-            chosen = (v.replace(",", "."), f"StringFileInfo {key}")
-            break
-    if not chosen[0] and pi.fixed_product_version not in ("", "0.0.0.0"):
-        chosen = (pi.fixed_product_version, "VS_FIXEDFILEINFO ProductVersion")
-    if not chosen[0] and pi.fixed_file_version not in ("", "0.0.0.0"):
-        chosen = (pi.fixed_file_version, "VS_FIXEDFILEINFO FileVersion")
-    pi.flash_version, pi.version_source = chosen
-
-    if not pi.flash_version:
-        ver, source, build = _scan_flash_version(img)
-        pi.flash_version = ver
-        pi.version_source = source or "unknown (no version resource or recognizable version string)"
-        pi.build_string = build
-    else:
-        _v, _s, build = _scan_flash_version(img)
-        pi.build_string = build
-
+    # The VERSIONINFO resource is often owned by the *game*, not by the
+    # projector runtime (verified: HFv0.7+.exe carries ProductName
+    # "Hero Fighter" / ProductVersion 0.7.1 while the actual Flash Player
+    # 10.3.183.11 sits in VS_FIXEDFILEINFO). So a string-table version is
+    # only trusted as "the Flash Player version" when the string table
+    # itself identifies Flash Player; otherwise the fixed-info version (which
+    # the projector toolchain stamps) or the file scan wins.
     marker_blob = " ".join(
         (pi.product_name, pi.file_description, pi.company_name, pi.original_filename)
     ).lower()
-    for token in ("adobe flash player", "macromedia flash player", "flash player", "macromedia", "adobe"):
+    for token in FLASH_MARKER_TOKENS:
         if token in marker_blob:
             pi.flash_marker = token
             break
+
+    string_ver, string_source = "", ""
+    for key in ("ProductVersion", "FileVersion"):
+        v = strings.get(key, "")
+        if v and _looks_like_version(v):
+            string_ver, string_source = v.replace(",", "."), f"StringFileInfo {key}"
+            break
+    fixed_ver, fixed_source = "", ""
+    if pi.fixed_product_version not in ("", "0.0.0.0"):
+        fixed_ver = pi.fixed_product_version
+        fixed_source = "VS_FIXEDFILEINFO ProductVersion"
+    elif pi.fixed_file_version not in ("", "0.0.0.0"):
+        fixed_ver = pi.fixed_file_version
+        fixed_source = "VS_FIXEDFILEINFO FileVersion"
+
+    scan_ver, scan_source, build = _scan_flash_version(img)
+    pi.build_string = build
+
+    chosen = ("", "")
+    if string_ver and pi.flash_marker:
+        chosen = (string_ver, string_source)
+    elif fixed_ver and _looks_like_player_version(fixed_ver):
+        chosen = (fixed_ver, fixed_source)
+    elif scan_ver:
+        chosen = (scan_ver, scan_source)
+    elif string_ver:
+        chosen = (string_ver, string_source)
+        pi.notes.append(
+            "string table does not identify Flash Player — version reported "
+            "from StringFileInfo may describe the game, not the runtime"
+        )
+    elif fixed_ver:
+        chosen = (fixed_ver, fixed_source)
+    else:
+        chosen = (
+            "",
+            "unknown (no version resource or recognizable version string)",
+        )
+    pi.flash_version, pi.version_source = chosen
 
     # --- identity fingerprint ---------------------------------------------
     try:
