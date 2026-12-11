@@ -8,7 +8,10 @@ Two questions are answered for every PE input:
   lives *inside* a section is masked out. Two EXEs that wrap their game in
   the same Flash Player runtime therefore fingerprint identically even though
   the embedded games differ; a rebuilt/re-versioned/foreign projector does
-  not.
+  not. A second **runtime** tier additionally excludes ``.rsrc`` — the icon /
+  ``VERSIONINFO`` / manifest that the *game* stamps over the projector — so
+  "same runtime code, differently stamped resources" is reported as the same
+  runtime rather than as a change.
 * **Which Flash Player version is it?** — the PE ``VERSIONINFO`` resource
   (``VS_FIXEDFILEINFO`` + ``StringFileInfo``) is parsed directly; when no
   version resource exists (stripped or custom wrappers) the file is scanned
@@ -547,14 +550,22 @@ def _scan_flash_version(img: _PeImage) -> Tuple[str, str, str]:
 # ---------------------------------------------------------------------------
 
 
-def _fingerprint(img: _PeImage, swf_off: int, swf_sig: str) -> Tuple[str, str]:
-    """Hash the PE image minus the game SWF → ``(sha256, method_note)``.
+def _fingerprint(
+    img: _PeImage, swf_off: int, swf_sig: str
+) -> Tuple[str, str, str, str]:
+    """Hash the PE image minus the game SWF → two identity tiers.
 
-    Overlay bytes (``data[end_raw:]``) are always excluded: that is where a
-    projector keeps its appended game SWF, and modders routinely re-pad it.
-    An SWF found *inside* a section is masked (declared length for FWS, else
-    to the containing section's raw end) so two builds of the same projector
-    still compare equal.
+    ``(image_sha256, image_method, runtime_sha256, runtime_method)``:
+
+    * **image** — headers + section raw data with the game SWF excluded
+      (overlay dropped, in-section SWF masked). Any byte difference in the
+      projector image changes it.
+    * **runtime** — the same region with ``.rsrc`` additionally masked. The
+      resource section holds the icon, ``VERSIONINFO`` and manifest that the
+      *game* stamps over the projector's (verified: `Iczzy VS Heater.exe`
+      and `Boss Duel v0.14.exe` carry byte-identical Flash 11.4 code and
+      differ only in ``.rsrc``), so equality here means "the same Flash
+      Player runtime executable", even when the stamped resources differ.
     """
     data = img.data
     end = img.end_raw
@@ -584,7 +595,29 @@ def _fingerprint(img: _PeImage, swf_off: int, swf_sig: str) -> Tuple[str, str]:
         method = (
             "PE headers + section raw data (game SWF appended in overlay, excluded)"
         )
-    return hashlib.sha256(region).hexdigest(), method
+
+    runtime = bytearray(region)
+    masked_sections: List[str] = []
+    for s in img.sections:
+        if s.name.strip().lower() != ".rsrc" or not s.raw_size:
+            continue
+        if s.raw_offset < 0 or s.raw_offset >= len(runtime):
+            continue
+        stop = min(s.raw_offset + s.raw_size, len(runtime))
+        runtime[s.raw_offset:stop] = b"\x00" * (stop - s.raw_offset)
+        masked_sections.append(s.name)
+    runtime_method = method
+    if masked_sections:
+        runtime_method = (
+            f"{method}; runtime tier additionally excludes "
+            f"{'+'.join(masked_sections)} (game-stamped icon/VERSIONINFO/manifest)"
+        )
+    return (
+        hashlib.sha256(region).hexdigest(),
+        method,
+        hashlib.sha256(runtime).hexdigest(),
+        runtime_method,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -718,7 +751,12 @@ def projector_info(
 
     # --- identity fingerprint ---------------------------------------------
     try:
-        pi.projector_sha256, pi.fingerprint_method = _fingerprint(img, off, sig)
+        (
+            pi.projector_sha256,
+            pi.fingerprint_method,
+            pi.projector_runtime_sha256,
+            pi.runtime_fingerprint_method,
+        ) = _fingerprint(img, off, sig)
     except Exception as e:  # noqa: BLE001 — identity is best-effort
         pi.notes.append(f"projector fingerprint failed: {e}")
     if not pi.is_projector:
@@ -750,8 +788,15 @@ def format_projector_info(pi: ProjectorInfo, *, header: bool = True) -> str:
         )
     )
     lines.append(f"projector sha256  : {pi.projector_sha256 or '(unavailable)'}")
+    if pi.projector_runtime_sha256:
+        lines.append(f"runtime sha256    : {pi.projector_runtime_sha256}")
     if pi.fingerprint_method:
         lines.append(f"fingerprint basis : {pi.fingerprint_method}")
+    if (
+        pi.runtime_fingerprint_method
+        and pi.runtime_fingerprint_method != pi.fingerprint_method
+    ):
+        lines.append(f"runtime basis     : {pi.runtime_fingerprint_method}")
     lines.append(
         f"version resource  : {'present' if pi.has_version_resource else 'absent'}"
     )

@@ -135,6 +135,11 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
             ident = cd.projector_identical
             label = {True: "IDENTICAL", False: "DIFFERENT", None: "UNKNOWN"}[ident]
             w(f"  projector: {label} (Flash Player projector executable)")
+            if cd.projector_resources_differ:
+                w(
+                    "            same runtime code — only the game-stamped .rsrc "
+                    "(icon/VERSIONINFO/manifest) differs"
+                )
             for tag, p in (
                 ("baseline", cd.projector_before),
                 ("candidate", cd.projector_after),
@@ -142,10 +147,16 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
                 if p is None:
                     w(f"  {tag:9s}: not identified")
                     continue
+                rt = (
+                    f" | rt {p.projector_runtime_sha256[:16]}…"
+                    if p.projector_runtime_sha256
+                    and p.projector_runtime_sha256 != p.projector_sha256
+                    else ""
+                )
                 w(
                     f"  {tag:9s}: Flash Player {p.version_label}"
                     + (f" ({p.version_source})" if p.version_source else "")
-                    + f" | fp {p.projector_sha256[:16] or '—'}…"
+                    + f" | fp {p.projector_sha256[:16] or '—'}…{rt}"
                     + f" | swf {p.swf_signature or '—'}@{p.swf_offset}"
                 )
                 if p.product_name or p.file_description:
@@ -547,6 +558,7 @@ def _container_to_json(cd) -> Optional[Dict[str, Any]]:
         "projector_before": _projector_to_json(cd.projector_before),
         "projector_after": _projector_to_json(cd.projector_after),
         "projector_identical": cd.projector_identical,
+        "projector_resources_differ": cd.projector_resources_differ,
         "projector_flash_version_before": (
             cd.projector_before.flash_version if cd.projector_before else ""
         ),
@@ -738,6 +750,8 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
             )
             if cd.projector_identical is None:
                 proj_label, proj_badge = "UNKNOWN", "sev-info"
+            elif cd.projector_resources_differ:
+                proj_label, proj_badge = "IDENTICAL (RUNTIME)", "sev-low"
             elif cd.projector_identical:
                 proj_label, proj_badge = "IDENTICAL", "sev-low"
             else:
@@ -746,6 +760,11 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
                 f"<tr><td>projector</td><td><span class='badge {proj_badge}'>{proj_label}</span> "
                 "Flash Player projector executable (PE image minus the game SWF)</td></tr>"
             )
+            if cd.projector_resources_differ:
+                rows.append(
+                    "<tr><td>projector note</td><td class='meta'>same runtime code — "
+                    "only the game-stamped .rsrc (icon/VERSIONINFO/manifest) differs</td></tr>"
+                )
             for tag, p in (
                 ("baseline", cd.projector_before),
                 ("candidate", cd.projector_after),
@@ -765,7 +784,13 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
                     f"<td><strong>Flash Player {_esc(p.version_label)}</strong> "
                     f"<span class='meta'>({_esc(p.version_source or 'version source unknown')})</span><br>"
                     f"<span class='hash'>sha256 {_esc(p.projector_sha256 or '—')}</span><br>"
-                    f"<span class='meta'>{ident_line}{company} · swf "
+                    + (
+                        f"<span class='hash'>runtime {_esc(p.projector_runtime_sha256)}</span><br>"
+                        if p.projector_runtime_sha256
+                        and p.projector_runtime_sha256 != p.projector_sha256
+                        else ""
+                    )
+                    + f"<span class='meta'>{ident_line}{company} · swf "
                     f"{_esc(p.swf_signature or '—')}@{p.swf_offset} · "
                     f"{_esc(p.fingerprint_method)}</span></td></tr>"
                 )

@@ -451,6 +451,47 @@ class TestProjectorIdentity(TempDirMixin, unittest.TestCase):
             "baseline 10.1.53.64 vs candidate 11.1.202.550", change[0].message
         )
 
+    def test_same_runtime_different_stamped_resources_is_identical(self):
+        """Iczzy VS Heater vs Boss Duel: identical runtime code, different .rsrc.
+
+        Both real EXEs carry byte-identical Flash 11.4 sections and differ
+        only in the game-stamped resource section — that is the *same*
+        runtime, not a projector change.
+        """
+        p1 = self._write("stamped_a.exe", _projector_exe())
+        p2 = self._write(
+            "stamped_b.exe",
+            _projector_exe(
+                version_kwargs={"product_name": "Some Other Game"},
+            ),
+        )
+        pi1 = projector_info(p1.read_bytes())
+        pi2 = projector_info(p2.read_bytes())
+        # full image differs (section table / .rsrc bytes) …
+        self.assertNotEqual(pi1.projector_sha256, pi2.projector_sha256)
+        # … but the runtime tier matches
+        self.assertTrue(pi1.projector_runtime_sha256)
+        self.assertEqual(pi1.projector_runtime_sha256, pi2.projector_runtime_sha256)
+        self.assertIn(".rsrc", pi1.runtime_fingerprint_method)
+
+        cd = diff_pe_containers(p1, p2)
+        self.assertIs(cd.projector_identical, True)
+        self.assertIs(cd.projector_resources_differ, True)
+        findings = container_risk_findings(cd)
+        ident = [f for f in findings if f.category == "projector_identity"]
+        self.assertEqual(len(ident), 1)
+        self.assertIn("stamped resources differ", ident[0].message)
+        self.assertFalse(
+            any(f.category == "projector_change" for f in findings)
+        )
+
+        text = render_text(r)
+        self.assertIn("projector: IDENTICAL", text)
+        self.assertIn("same runtime code", text)
+        self.assertIs(
+            result_to_json(r)["container"]["projector_resources_differ"], True
+        )
+
     def test_pe_without_swf_is_unknown_identity(self):
         bare = self._write(
             "bare.exe",

@@ -108,8 +108,10 @@ class ContainerDiff:
     def projector_identical(self) -> Optional[bool]:
         """True/False when both PE sides are identified projectors, else None.
 
-        The fingerprint covers the PE image minus the game SWF, so ``True``
-        means "the same Flash projector executable", not "the same file".
+        Compared on the **runtime** fingerprint (PE image minus the game SWF
+        and minus the game-stamped ``.rsrc``), falling back to the full
+        image fingerprint when no runtime tier was produced. ``True`` means
+        "the same Flash projector runtime executable", not "the same file".
         Sides that are not PEs, or PEs with no locatable SWF, yield ``None``
         (unknown) rather than a misleading answer.
         """
@@ -118,9 +120,26 @@ class ContainerDiff:
             return None
         if not (b.is_projector and a.is_projector):
             return None
-        if not b.projector_sha256 or not a.projector_sha256:
+        hb = b.projector_runtime_sha256 or b.projector_sha256
+        ha = a.projector_runtime_sha256 or a.projector_sha256
+        if not hb or not ha:
             return None
-        return b.projector_sha256 == a.projector_sha256
+        return hb == ha
+
+    @property
+    def projector_resources_differ(self) -> Optional[bool]:
+        """True when the runtime matches but the full image does not.
+
+        That combination means both EXEs embed the same Flash Player code
+        while the game-stamped resource section (icon/VERSIONINFO/manifest)
+        differs — packaging, not a different runtime.
+        """
+        if self.projector_identical is not True:
+            return None
+        b, a = self.projector_before, self.projector_after
+        if b is None or a is None or not b.projector_sha256 or not a.projector_sha256:
+            return None
+        return b.projector_sha256 != a.projector_sha256
 
     def is_empty(self) -> bool:
         return (
@@ -559,22 +578,38 @@ def container_risk_findings(cd: ContainerDiff):
         ident = cd.projector_identical
         pb, pa = cd.projector_before, cd.projector_after
         if ident is True and pb is not None:
+            resources_differ = cd.projector_resources_differ
+            if resources_differ:
+                detail = (
+                    "Both EXEs embed the same Flash Player runtime executable "
+                    "(runtime fingerprint matches with the game SWF and the "
+                    "game-stamped .rsrc resource section excluded); only the "
+                    "stamped resources — icon/VERSIONINFO/manifest — differ, "
+                    "which is normal when a game re-brands its projector. "
+                    "Packaging evidence only, not a safety verdict."
+                )
+                message_extra = " (stamped resources differ)"
+            else:
+                detail = (
+                    "The PE image minus the game SWF (headers + section raw "
+                    "data) hashes match, so both EXEs wrap their games in the "
+                    "same Flash projector build. Packaging evidence only — "
+                    "not a safety verdict about either file."
+                )
+                message_extra = ""
             findings.append(
                 RiskFinding(
                     severity="info",
                     category="projector_identity",
                     message=(
                         "Flash Player projector is identical in both inputs "
-                        f"({pb.version_label})"
+                        f"({pb.version_label}){message_extra}"
                     ),
-                    detail=(
-                        "The PE image minus the game SWF (headers + section raw data) "
-                        "hashes match, so both EXEs wrap their games in the same "
-                        "Flash projector build. Packaging evidence only — not a "
-                        "safety verdict about either file."
-                    ),
+                    detail=detail,
                     evidence=(
-                        f"projector sha256={pb.projector_sha256}; "
+                        f"runtime sha256="
+                        f"{pb.projector_runtime_sha256 or pb.projector_sha256}; "
+                        f"image sha256={pb.projector_sha256}; "
                         f"method={pb.fingerprint_method}; version source="
                         f"{pb.version_source or 'unknown'}"
                     ),
@@ -599,7 +634,10 @@ def container_risk_findings(cd: ContainerDiff):
                         "Packaging evidence only, not a code-risk verdict."
                     ),
                     evidence=(
-                        f"fp {pb.projector_sha256[:16]}… → {pa.projector_sha256[:16]}…; "
+                        f"image fp {pb.projector_sha256[:16]}… → "
+                        f"{pa.projector_sha256[:16]}…; runtime fp "
+                        f"{(pb.projector_runtime_sha256 or pb.projector_sha256)[:16]}… → "
+                        f"{(pa.projector_runtime_sha256 or pa.projector_sha256)[:16]}…; "
                         f"coff ts {pb.coff_timestamp} → {pa.coff_timestamp}; "
                         f"version source: {pb.version_source or 'unknown'} → "
                         f"{pa.version_source or 'unknown'}"
