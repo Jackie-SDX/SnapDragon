@@ -432,12 +432,17 @@ class TestProjectorIdentity(TempDirMixin, unittest.TestCase):
     def test_different_flash_versions_are_reported(self):
         p1 = self._write(
             "old.exe",
-            _projector_exe(version_kwargs={
-                "file_version": "10.1.53.64",
-                "product_version": "10.1.53.64",
-            }),
+            _projector_exe(
+                text=b"\x90" * 64,
+                version_kwargs={
+                    "file_version": "10.1.53.64",
+                    "product_version": "10.1.53.64",
+                },
+            ),
         )
-        p2 = self._write("new.exe", _projector_exe())
+        # A different Flash Player build ships different runtime code, so the
+        # fixture varies the section bytes as well as the version resource.
+        p2 = self._write("new.exe", _projector_exe(text=b"\x91" * 64))
         pi1 = projector_info(p1.read_bytes())
         pi2 = projector_info(p2.read_bytes())
         self.assertEqual(pi1.flash_version, "10.1.53.64")
@@ -485,6 +490,7 @@ class TestProjectorIdentity(TempDirMixin, unittest.TestCase):
             any(f.category == "projector_change" for f in findings)
         )
 
+        r = diff_swfs(str(p1), str(p2))
         text = render_text(r)
         self.assertIn("projector: IDENTICAL", text)
         self.assertIn("same runtime code", text)

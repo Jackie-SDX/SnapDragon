@@ -557,15 +557,18 @@ def _fingerprint(
 
     ``(image_sha256, image_method, runtime_sha256, runtime_method)``:
 
-    * **image** — headers + section raw data with the game SWF excluded
-      (overlay dropped, in-section SWF masked). Any byte difference in the
-      projector image changes it.
-    * **runtime** — the same region with ``.rsrc`` additionally masked. The
-      resource section holds the icon, ``VERSIONINFO`` and manifest that the
-      *game* stamps over the projector's (verified: `Iczzy VS Heater.exe`
-      and `Boss Duel v0.14.exe` carry byte-identical Flash 11.4 code and
-      differ only in ``.rsrc``), so equality here means "the same Flash
-      Player runtime executable", even when the stamped resources differ.
+    * **image** — raw headers + section raw data with the game SWF excluded
+      (overlay dropped, in-section SWF masked). Byte-exact: any difference
+      anywhere in the projector image changes it.
+    * **runtime** — a canonical, layout-independent view: machine + each
+      section's name and content hash, with ``.rsrc`` excluded. The resource
+      section (icon/``VERSIONINFO``/manifest) is stamped by the *game*, and
+      its size shifts every raw offset, ``VA`` and ``SizeOfImage`` after it,
+      so those fields carry no runtime information. Verified on real inputs:
+      `Iczzy VS Heater.exe` and `Boss Duel v0.14.exe` hold byte-identical
+      Flash 11.4 sections and differ only in ``.rsrc`` — the same runtime
+      executable under different game branding, which the image tier alone
+      would call "different".
     """
     data = img.data
     end = img.end_raw
@@ -596,26 +599,37 @@ def _fingerprint(
             "PE headers + section raw data (game SWF appended in overlay, excluded)"
         )
 
-    runtime = bytearray(region)
-    masked_sections: List[str] = []
+    # Runtime tier: canonical code view, independent of stamped resources
+    # and of the layout shifts their size causes.
+    h = hashlib.sha256()
+    h.update(b"swf-abc-diff/projector-runtime/v1")
+    h.update(struct.pack("<I", img.machine))
+    has_rsrc = False
     for s in img.sections:
-        if s.name.strip().lower() != ".rsrc" or not s.raw_size:
+        name = s.name.strip().lower().encode("ascii", errors="replace")[:8]
+        h.update(name.ljust(8, b"\x00"))
+        if name == b".rsrc":
+            has_rsrc = True
+            h.update(b"stamped-resources-excluded")
             continue
-        if s.raw_offset < 0 or s.raw_offset >= len(runtime):
+        if s.raw_size <= 0 or s.raw_offset < 0 or s.raw_offset >= len(region):
+            h.update(b"empty")
             continue
-        stop = min(s.raw_offset + s.raw_size, len(runtime))
-        runtime[s.raw_offset:stop] = b"\x00" * (stop - s.raw_offset)
-        masked_sections.append(s.name)
-    runtime_method = method
-    if masked_sections:
-        runtime_method = (
-            f"{method}; runtime tier additionally excludes "
-            f"{'+'.join(masked_sections)} (game-stamped icon/VERSIONINFO/manifest)"
-        )
+        stop = min(s.raw_offset + s.raw_size, len(region))
+        content = bytes(region[s.raw_offset:stop])
+        h.update(struct.pack("<I", len(content)))
+        h.update(hashlib.sha256(content).digest())
+    runtime_method = (
+        "runtime view: machine + per-section content hashes "
+        "(game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)"
+        if has_rsrc
+        else "runtime view: machine + per-section content hashes "
+        "(game SWF excluded; no .rsrc present; raw offsets/sizes/VAs ignored)"
+    )
     return (
         hashlib.sha256(region).hexdigest(),
         method,
-        hashlib.sha256(runtime).hexdigest(),
+        h.hexdigest(),
         runtime_method,
     )
 
