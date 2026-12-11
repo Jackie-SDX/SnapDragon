@@ -13,7 +13,7 @@ Professional Python tool that compares two SWF files at the **ActionScript Bytec
 - Three report formats: **text**, **HTML**, **JSON**
 - Tag-census delta (asset/tag-level changes outside ABC)
 - **Container diff** (`zip`/`pe`/`mismatch`): ZIP/APK member inventory + AndroidManifest field deltas (package, versions, permissions, activities, ABIs, native libs, signer); PE sections/overlay/SWF-offset for EXE inputs
-- **Flash projector identity + Flash Player version** (`projector-info`, also inside `info`/`diff` for EXE inputs): SHA-256 fingerprint of the PE image *minus the game SWF* (overlay excluded, in-section SWF masked) — answers "do both EXEs embed the same Flash Player runtime?" — plus the embedded Flash Player version from the `VERSIONINFO` resource (string table → `VS_FIXEDFILEINFO` → file-scan fallback → honest `unknown`)
+- **Flash projector identity + Flash Player version** (`projector-info`, also inside `info`/`diff` for EXE inputs): two-tier SHA-256 fingerprint of the PE image *minus the game SWF* — an exact **image** tier and a layout-independent **runtime** tier (per-section content hashes, `.rsrc` excluded) that answers "do both EXEs embed the same Flash Player runtime?" — plus the embedded Flash Player version from the `VERSIONINFO` resource (string table → `VS_FIXEDFILEINFO` → file-scan fallback → honest `unknown`)
 - **Suspicious-string bytecode attribution**: for flagged strings, reports actual code sites (`pushstring` / multiname / namespace / method name) vs **constant-pool-only** (dead literal)
 
 ## Requirements
@@ -96,13 +96,16 @@ See `validation/REPORT.md` for the full evidence and `python3 validation/validat
 - **Risk rules are heuristics**, not a verdict — findings carry severity, evidence, and `confirmed_fact` flags; a URL already covered by a `suspicious_string` finding is not duplicated as a separate `url` finding. Always review unified diffs for gameplay-relevant methods.
 - Reports embed a generation timestamp and the input paths, so **report file hashes are run-specific** — compare report *contents*, not hashes, across runs. Analysis results (counts, verdicts, findings) are deterministic for identical inputs. Reports are designed for offline review (no network calls).
 - `extract-swf` scans a container (EXE/projector) for a valid SWF, skipping decoy/malformed signatures; plain `.zip` archives must be unzipped first.
-- **Projector identity** hashes the PE image *without* the game payload (headers + section raw data; overlay excluded, in-section SWF masked), so two EXEs wrapping different games in the same Flash Player runtime fingerprint identically — while a re-versioned/re-packed/foreign runtime does not. `diff` reports this as `projector: IDENTICAL/DIFFERENT/UNKNOWN` with a `projector_identity` (info) or `projector_change` (low) finding; it is packaging evidence only and never raises the risk verdict by itself.
+- **Projector identity is two-tier** (both exclude the game payload: overlay dropped, in-section SWF masked):
+  - *image* — raw headers + section data; byte-exact, so any difference in the projector image shows up.
+  - *runtime* — machine + per-section content hashes with `.rsrc` excluded and raw offsets/sizes/VAs ignored. The resource section holds the icon/`VERSIONINFO`/manifest the **game** stamps over the projector, and its size shifts every offset after it, so those fields carry no runtime information.
+  Two EXEs wrapping different games in the same Flash Player runtime fingerprint identically; a re-versioned/re-packed/foreign runtime does not. `diff` reports `projector: IDENTICAL/DIFFERENT/UNKNOWN` (plus "same runtime code — only the game-stamped .rsrc differs" when only the image tier differs) with a `projector_identity` (info) or `projector_change` (low) finding; it is packaging evidence only and never raises the risk verdict by itself. Real check: `Iczzy VS Heater.exe` vs `Boss Duel v0.14.exe` → identical Flash 11.4.402.278 runtime (`runtime sha256 70d969aa…`), stamped resources differ; `HFv0.7+.exe` (UPX, 10.3.183.11) vs either → different.
 - **Flash Player version** resolution: a `StringFileInfo` version is trusted only when that string table identifies Flash (many games overwrite it — `HFv0.7+.exe` reports `Hero Fighter 0.7.1` there while the runtime is `10.3.183.11` in `VS_FIXEDFILEINFO`); otherwise `VS_FIXEDFILEINFO` → whole-file/rsrc string scan → `unknown`. Version parsing tolerates the `wType`/`wValueLength` ambiguities real projector toolchains emit and never aborts a report on a malformed resource.
 
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -v   # 116 tests
+python3 -m unittest discover -s tests -v   # 117 tests
 ```
 
 All tests create and clean up their own temporary directories (`tempfile.TemporaryDirectory`) — they pass from a fresh checkout with no pre-existing paths.
@@ -141,7 +144,7 @@ batch-validation/
 
 ## Final real-mod verification
 
-The regression suite contains **116 tests**, and `validation/validate.py`
+The regression suite contains **117 tests**, and `validation/validate.py`
 (pinned hashes + expected counts) passes end-to-end. See
 `batch-validation/PROOF.md` for the full-forum run: every reachable PC mod
 downloaded and diffed against the official vanilla baseline (63 analyzed,

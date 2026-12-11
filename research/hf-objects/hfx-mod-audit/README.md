@@ -44,7 +44,7 @@ are diffed against the armv8 baseline APK.
 
 ```bash
 cd research/hf-abc-diff 2>/dev/null || cd research/hf-objects/tools/swf-abc-diff
-python -m unittest discover -s tests          # 116 tests, must be OK
+python -m unittest discover -s tests          # 117 tests, must be OK
 python -m swf_abc_diff apk-info <mod.apk>
 python -m swf_abc_diff extract-swf --entry <game.swf> <mod.apk> -o out.swf
 python -m swf_abc_diff diff HFX-FullVer-armv8.apk <mod.apk>
