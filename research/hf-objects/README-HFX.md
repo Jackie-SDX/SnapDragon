@@ -152,9 +152,11 @@ baseline and the “official” control are the same lineage.
 
 `swf-abc-diff` (under `research/hf-objects/tools/swf-abc-diff/`) — APK/SWF container
 handling, signer/manifest metadata, method-level ABC diff, heuristic risk findings,
-**ZIP/PE container inventory + AndroidManifest delta**, and **suspicious-string
-bytecode attribution** (pool-only vs actual code reference). Unit tests:
-**98 / 98 OK**. The same tool produces the PC report; APKs are accepted
+**ZIP/PE container inventory + AndroidManifest delta**, **suspicious-string
+bytecode attribution** (pool-only vs actual code reference), and **Flash projector
+identity/version** (`projector-info`: two-tier PE-image fingerprint with the game
+SWF excluded + embedded Flash Player version). Unit tests: **117 / 117 OK**. The
+same tool produces the PC report; APKs are accepted
 directly on the `diff` command line.
 
 ## Limitations

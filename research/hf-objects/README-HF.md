@@ -170,8 +170,10 @@ nested-member fallback in the analysis tool and complete successfully in this ba
 Analysis was produced by `swf-abc-diff` (Python package under
 `research/hf-objects/tools/swf-abc-diff/`): SWF container parsing (FWS/CWS/ZWS,
 Flash projector EXE, ZIP/APK with nested-projector fallback, MochiCrypt browser
-builds), ABC extraction, method-level structural diff, and heuristic risk findings.
-Unit tests: **98 / 98 OK**.
+builds), ABC extraction, method-level structural diff, heuristic risk findings,
+and **Flash projector identity/version** (`projector-info`: two-tier PE-image
+fingerprint with the game SWF excluded + embedded Flash Player version from the
+`VERSIONINFO` resource). Unit tests: **117 / 117 OK**.
 
 ## Limitations
 

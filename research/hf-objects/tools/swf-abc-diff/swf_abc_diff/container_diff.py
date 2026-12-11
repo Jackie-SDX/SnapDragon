@@ -1,11 +1,15 @@
-"""Container-level diffs: ZIP/APK inventory + manifest, PE sections + overlay.
+"""Container-level diffs: ZIP/APK inventory + manifest, PE sections + overlay,
+and Flash Player projector identity/version.
 
 Complements the DoABC bytecode diff with the outer packaging layer:
 
 * ZIP/APK — every member (added/removed/changed with size, CRC, and sha256
   for changed members) plus field-level AndroidManifest deltas;
-* PE/EXE  — section table (name, sizes, raw hashes), overlay size/hash, and
-  the offset of the embedded SWF payload.
+* PE/EXE  — section table (name, sizes, raw hashes), overlay size/hash, the
+  offset of the embedded SWF payload, plus the projector layer: whether both
+  EXEs use the *same* Adobe Flash Player projector executable (PE image
+  fingerprint with the game SWF excluded) and which Flash Player version
+  each one embeds (VERSIONINFO resource, see ``projector.py``).
 
 Stdlib only; no aapt/androguard/pefile.
 """
@@ -17,9 +21,12 @@ import struct
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 
 from .swf import SwfError, _find_swf_in_bytes
+
+if TYPE_CHECKING:  # pragma: no cover — typing only
+    from .projector import ProjectorInfo
 
 
 # ---------------------------------------------------------------------------
@@ -81,6 +88,8 @@ class ContainerDiff:
     swf_offset_after: int = -1
     swf_sig_before: str = ""
     swf_sig_after: str = ""
+    projector_before: Optional["ProjectorInfo"] = None
+    projector_after: Optional["ProjectorInfo"] = None
     notes: List[str] = field(default_factory=list)
 
     @property
@@ -94,6 +103,43 @@ class ContainerDiff:
     @property
     def files_changed(self) -> int:
         return sum(1 for f in self.files if f.kind == "changed")
+
+    @property
+    def projector_identical(self) -> Optional[bool]:
+        """True/False when both PE sides are identified projectors, else None.
+
+        Compared on the **runtime** fingerprint (PE image minus the game SWF
+        and minus the game-stamped ``.rsrc``), falling back to the full
+        image fingerprint when no runtime tier was produced. ``True`` means
+        "the same Flash projector runtime executable", not "the same file".
+        Sides that are not PEs, or PEs with no locatable SWF, yield ``None``
+        (unknown) rather than a misleading answer.
+        """
+        b, a = self.projector_before, self.projector_after
+        if b is None or a is None:
+            return None
+        if not (b.is_projector and a.is_projector):
+            return None
+        hb = b.projector_runtime_sha256 or b.projector_sha256
+        ha = a.projector_runtime_sha256 or a.projector_sha256
+        if not hb or not ha:
+            return None
+        return hb == ha
+
+    @property
+    def projector_resources_differ(self) -> Optional[bool]:
+        """True when the runtime matches but the full image does not.
+
+        That combination means both EXEs embed the same Flash Player code
+        while the game-stamped resource section (icon/VERSIONINFO/manifest)
+        differs — packaging, not a different runtime.
+        """
+        if self.projector_identical is not True:
+            return None
+        b, a = self.projector_before, self.projector_after
+        if b is None or a is None or not b.projector_sha256 or not a.projector_sha256:
+            return None
+        return b.projector_sha256 != a.projector_sha256
 
     def is_empty(self) -> bool:
         return (
@@ -357,7 +403,13 @@ def parse_pe(data: bytes) -> Tuple[List[PeSectionInfo], int, int]:
 
 
 def diff_pe_containers(before_path: str | Path, after_path: str | Path) -> ContainerDiff:
-    """Section-table / overlay / embedded-SWF-offset diff for PE projectors."""
+    """Section-table / overlay / embedded-SWF diff + Flash projector identity.
+
+    Also populates ``projector_before``/``projector_after`` (Flash Player
+    version + PE-image fingerprint with the game SWF excluded) so the report
+    can state whether both EXEs use the same projector executable and which
+    Flash Player version each one ships.
+    """
     cd = ContainerDiff(
         kind="pe",
         before_path=str(before_path),
@@ -394,6 +446,28 @@ def diff_pe_containers(before_path: str | Path, after_path: str | Path) -> Conta
                 cd.swf_sig_after = sig
         except SwfError as e:
             cd.notes.append(f"{tag} embedded SWF not found: {e}")
+
+        # Flash projector identity + version (reuse the SWF scan above).
+        try:
+            from .projector import projector_info
+
+            if tag == "baseline":
+                known = (cd.swf_offset_before, cd.swf_sig_before)
+            else:
+                known = (cd.swf_offset_after, cd.swf_sig_after)
+            pi = projector_info(
+                data,
+                path=str(before_path if tag == "baseline" else after_path),
+                known_swf=known,
+            )
+            if tag == "baseline":
+                cd.projector_before = pi
+            else:
+                cd.projector_after = pi
+            for n in pi.notes:
+                cd.notes.append(f"{tag} projector: {n}")
+        except SwfError as e:
+            cd.notes.append(f"{tag} projector identification failed: {e}")
 
     # Section-level deltas are implied by the two lists; add a compact note
     # when the tables differ in size or membership.
@@ -500,6 +574,77 @@ def container_risk_findings(cd: ContainerDiff):
             )
 
     if cd.kind == "pe":
+        # Flash projector identity + version — packaging-level evidence.
+        ident = cd.projector_identical
+        pb, pa = cd.projector_before, cd.projector_after
+        if ident is True and pb is not None:
+            resources_differ = cd.projector_resources_differ
+            if resources_differ:
+                detail = (
+                    "Both EXEs embed the same Flash Player runtime executable "
+                    "(runtime fingerprint matches with the game SWF and the "
+                    "game-stamped .rsrc resource section excluded); only the "
+                    "stamped resources — icon/VERSIONINFO/manifest — differ, "
+                    "which is normal when a game re-brands its projector. "
+                    "Packaging evidence only, not a safety verdict."
+                )
+                message_extra = " (stamped resources differ)"
+            else:
+                detail = (
+                    "The PE image minus the game SWF (headers + section raw "
+                    "data) hashes match, so both EXEs wrap their games in the "
+                    "same Flash projector build. Packaging evidence only — "
+                    "not a safety verdict about either file."
+                )
+                message_extra = ""
+            findings.append(
+                RiskFinding(
+                    severity="info",
+                    category="projector_identity",
+                    message=(
+                        "Flash Player projector is identical in both inputs "
+                        f"({pb.version_label}){message_extra}"
+                    ),
+                    detail=detail,
+                    evidence=(
+                        f"runtime sha256="
+                        f"{pb.projector_runtime_sha256 or pb.projector_sha256}; "
+                        f"image sha256={pb.projector_sha256}; "
+                        f"method={pb.fingerprint_method}; version source="
+                        f"{pb.version_source or 'unknown'}"
+                    ),
+                    confirmed=True,
+                )
+            )
+        elif ident is False and pb is not None and pa is not None:
+            findings.append(
+                RiskFinding(
+                    severity="low",
+                    category="projector_change",
+                    message=(
+                        "Flash Player projector differs: baseline "
+                        f"{pb.version_label} vs candidate {pa.version_label}"
+                    ),
+                    detail=(
+                        "The candidate does not embed the baseline's projector "
+                        "executable: a different Flash Player version/build, different "
+                        "packing, or a different wrapper was used. Equal reported "
+                        "versions with different fingerprint bytes usually means "
+                        "re-packing — inspect the version lines in this report. "
+                        "Packaging evidence only, not a code-risk verdict."
+                    ),
+                    evidence=(
+                        f"image fp {pb.projector_sha256[:16]}… → "
+                        f"{pa.projector_sha256[:16]}…; runtime fp "
+                        f"{(pb.projector_runtime_sha256 or pb.projector_sha256)[:16]}… → "
+                        f"{(pa.projector_runtime_sha256 or pa.projector_sha256)[:16]}…; "
+                        f"coff ts {pb.coff_timestamp} → {pa.coff_timestamp}; "
+                        f"version source: {pb.version_source or 'unknown'} → "
+                        f"{pa.version_source or 'unknown'}"
+                    ),
+                    confirmed=True,
+                )
+            )
         if cd.sections_before != cd.sections_after:
             findings.append(
                 RiskFinding(

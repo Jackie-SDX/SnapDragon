@@ -18,7 +18,8 @@ def _cmd_info(path: str) -> int:
     # which one the analyzer selected (and why).
     from .container import list_zip_swfs, select_game_swf
 
-    head = Path(path).read_bytes()[:4]
+    with open(path, "rb") as _fh:
+        head = _fh.read(4)
     if head == b"PK\x03\x04":
         entries = list_zip_swfs(path)
         try:
@@ -38,6 +39,17 @@ def _cmd_info(path: str) -> int:
         if chosen is None:
             print("error: no plausible game SWF inside container", file=sys.stderr)
             return 2
+    if head[:2] == b"MZ":
+        # PE input: identify the Flash projector runtime + its version first.
+        from .projector import format_projector_info, projector_info
+
+        try:
+            pi = projector_info(Path(path).read_bytes(), path=path)
+            print("PROJECTOR (Flash Player runtime)")
+            print(format_projector_info(pi, header=False))
+            print("")
+        except SwfError as e:
+            print(f"projector  : not identified ({e})")
     swf = load_swf(path)
     print(f"path         : {swf.path}")
     print(f"sha256       : {swf.sha256}")
@@ -149,6 +161,16 @@ def _cmd_apk_info(path: str) -> int:
         print(f"game swf      : {chosen}")
     except SwfError as e:
         print(f"game swf      : none ({e})")
+    return 0
+
+
+def _cmd_projector_info(path: str) -> int:
+    """Print Flash projector identity + embedded Flash Player version for a PE."""
+    from .projector import format_projector_info, projector_info
+
+    data = Path(path).read_bytes()
+    pi = projector_info(data, path=path)
+    print(format_projector_info(pi))
     return 0
 
 
@@ -438,6 +460,7 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=(
             "examples:\n"
             "  swf-abc-diff info game.swf\n"
+            "  swf-abc-diff projector-info game.exe\n"
             "  swf-abc-diff diff baseline.swf mod.swf -o out/\n"
             "  swf-abc-diff diff vanilla.swf mod.swf --formats text,json --fail-on-risk\n"
         ),
@@ -456,6 +479,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pa.add_argument("apk", help="Path to an .apk")
     pa.set_defaults(func=lambda a: _cmd_apk_info(a.apk))
+
+    pp = sub.add_parser(
+        "projector-info",
+        aliases=["pe-info"],
+        help=(
+            "Show Flash Player projector identity + embedded Flash Player "
+            "version for an .exe"
+        ),
+    )
+    pp.add_argument("exe", help="Path to a Flash projector .exe (PE)")
+    pp.set_defaults(func=lambda a: _cmd_projector_info(a.exe))
 
     pd = sub.add_parser("dump-abc", help="Extract one DoABC payload as a raw .abc file")
     pd.add_argument("swf")
