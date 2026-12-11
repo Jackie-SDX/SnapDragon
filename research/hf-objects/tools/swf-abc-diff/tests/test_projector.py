@@ -60,7 +60,7 @@ from test_swf_abc_diff import TempDirMixin, _build_minimal_abc  # noqa: E402
 
 def _ver_pair(ver: str) -> tuple:
     """``"11.1.202.550"`` → ``(FileVersionMS, FileVersionLS)`` dwords."""
-    parts = [int(p) for p in ver.split(".")]
+    parts = [int(p) for p in ver.replace(",", ".").split(".")]
     while len(parts) < 4:
         parts.append(0)
     return (parts[0] << 16) | parts[1], (parts[2] << 16) | parts[3]
@@ -380,9 +380,11 @@ class TestProjectorIdentity(TempDirMixin, unittest.TestCase):
         change = [f for f in findings if f.category == "projector_change"]
         self.assertEqual(len(change), 1)
         self.assertEqual(change[0].severity, "low")
-        self.assertIn("11.1.202.550 vs 11.1.202.550", change[0].message)
+        self.assertIn(
+            "baseline 11.1.202.550 vs candidate 11.1.202.550", change[0].message
+        )
         self.assertTrue(change[0].confirmed)
-        self.assertIn("projector_sha256", change[0].evidence + "projector_sha256")
+        self.assertIn("fp ", change[0].evidence)
 
     def test_different_flash_versions_are_reported(self):
         p1 = self._write(
@@ -402,7 +404,9 @@ class TestProjectorIdentity(TempDirMixin, unittest.TestCase):
         findings = container_risk_findings(cd)
         change = [f for f in findings if f.category == "projector_change"]
         self.assertEqual(len(change), 1)
-        self.assertIn("10.1.53.64 vs 11.1.202.550", change[0].message)
+        self.assertIn(
+            "baseline 10.1.53.64 vs candidate 11.1.202.550", change[0].message
+        )
 
     def test_pe_without_swf_is_unknown_identity(self):
         bare = self._write(
@@ -484,11 +488,7 @@ class TestProjectorReporting(TempDirMixin, unittest.TestCase):
 
         data = result_to_json(r)
         self.assertIs(data["container"]["projector_identical"], False)
-        change = [
-            f for f in r.risks if f.get("category") == "projector_change"
-        ] if r.risks and isinstance(r.risks[0], dict) else [
-            f for f in r.risks if f.category == "projector_change"
-        ]
+        change = [f for f in r.risks if f.category == "projector_change"]
         self.assertEqual(len(change), 1)
         self.assertTrue(r.analysis_complete)
         # a low packaging finding never flips the verdict to "suspicious"
