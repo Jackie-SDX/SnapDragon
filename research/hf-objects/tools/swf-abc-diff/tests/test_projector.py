@@ -324,6 +324,21 @@ class TestProjectorVersion(TempDirMixin, unittest.TestCase):
             projector_info(_build_swf_file([]))
         self.assertIn("not a PE", str(ctx.exception))
 
+    def test_root_wtype0_real_world_layout(self):
+        """Real projector toolchains write wType=0 on the VS_VERSION_INFO root.
+
+        The spec says wType=0 → length in words; these builds mean bytes.
+        Both the fixed-info versions and the string table must survive.
+        """
+        blob = bytearray(_version_blob())
+        struct.pack_into("<H", blob, 4, 0)  # wType := 0 (as in HF/Boss Duel)
+        exe = _projector_exe(version_blob=bytes(blob))
+        pi = projector_info(exe)
+        self.assertEqual(pi.flash_version, "11.1.202.550")
+        self.assertEqual(pi.fixed_product_version, "11.1.202.550")
+        self.assertEqual(pi.product_name, "Adobe Flash Player")
+        self.assertEqual(pi.file_version, "11.1.202.550")
+
 
 # ---------------------------------------------------------------------------
 # Projector identity

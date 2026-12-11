@@ -350,6 +350,43 @@ def _dotted(ms: int, ls: int) -> str:
     return f"{(ms >> 16) & 0xFFFF}.{ms & 0xFFFF}.{(ls >> 16) & 0xFFFF}.{ls & 0xFFFF}"
 
 
+def _value_and_children(
+    blob: bytes, pos: int, vpos: int, block_end: int, w_type: int, w_value_length: int
+) -> Tuple[bytes, int]:
+    """Split a version block into ``(value_bytes, first_child_pos)``.
+
+    ``wType``/``wValueLength`` semantics are ambiguous in the wild — verified
+    against real Flash projector resources:
+
+    * the ``VS_VERSION_INFO`` root writes ``wType=0`` with a **byte** length
+      for its binary ``VS_FIXEDFILEINFO`` (spec would say words);
+    * ``String`` leaves write ``wType=1`` with a **word** length (spec would
+      say bytes).
+
+    So both interpretations are tried for a child position (bytes first, then
+    words), and a block with no parseable child is treated as a leaf whose
+    value runs to the end of the block (NUL-terminated for strings).
+    """
+    if not w_value_length or vpos >= block_end:
+        return b"", vpos
+
+    def children_after(nbytes: int) -> int:
+        return pos + (((vpos + nbytes) - pos + 3) & ~3)
+
+    def valid_child(c: int) -> bool:
+        if c + 6 > block_end:
+            return False
+        (length,) = struct.unpack_from("<H", blob, c)
+        return 6 <= length and c + length <= block_end
+
+    for nbytes in dict.fromkeys((w_value_length, w_value_length * 2)):
+        child = children_after(nbytes)
+        if valid_child(child):
+            return blob[vpos : min(vpos + nbytes, block_end)], child
+    # Leaf: no children — the value occupies the rest of the block.
+    return blob[vpos:block_end], block_end
+
+
 def _parse_version_blob(blob: bytes) -> Tuple[Dict[str, str], Dict[str, str]]:
     """Parse a VS_VERSIONINFO blob → ``(string_table, fixed_info)``.
 
@@ -374,13 +411,12 @@ def _parse_version_blob(blob: bytes) -> Tuple[Dict[str, str], Dict[str, str]]:
             return
         rel = (kpos - pos + 3) & ~3
         vpos = pos + rel
-        value = b""
-        if w_type == 1 and w_value_length and vpos < block_end:
-            vend = min(vpos + w_value_length, block_end)
-            value = blob[vpos:vend]
-            child = pos + ((vend - pos + 3) & ~3)
-        else:
-            child = vpos
+        try:
+            value, child = _value_and_children(
+                blob, pos, vpos, block_end, w_type, w_value_length
+            )
+        except Exception:  # noqa: BLE001
+            value, child = b"", vpos
 
         if key == "VS_VERSION_INFO" and len(value) >= 52:
             (sig,) = struct.unpack_from("<I", value, 0)
