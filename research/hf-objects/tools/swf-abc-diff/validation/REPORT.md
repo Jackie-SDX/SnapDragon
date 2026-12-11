@@ -1,7 +1,7 @@
-# swf-abc-diff validation report (issue #198)
+# swf-abc-diff validation report
 
-Branch: `oc/session-198`  
-Date: 2026-12-06 (corrected matcher run)  
+Tool: `swf-abc-diff`  
+Date: 2026-12-06 (corrected matcher run) · re-verified 2026-12-11 (v1.2.0)  
 Status: **reproducible — honest completeness; mod run is `partial` by design**
 
 ## Scope
@@ -29,24 +29,25 @@ Note: `HFv0.7+.zip` contains `HFv0.7+.exe` (not a bare SWF) — `extract-swf` mu
 ## Reproduce
 
 ```bash
-cd research/hf-objects/tools/swf-abc-diff
-python3 -m unittest discover -s tests -v        # 84 tests
+cd swf-abc-diff
+python3 -m unittest discover -s tests -v        # 117 tests
 
-# inputs at /tmp/opencode/samples (SAMPLES_DIR overrides)
-python3 -m swf_abc_diff extract-swf "/tmp/opencode/samples/hf_unzipped/HFv0.7+.exe" \
-  -o /tmp/opencode/samples/HF_v0.7plus_vanilla.swf
-python3 -m swf_abc_diff extract-swf "/tmp/opencode/samples/Iczzy VS Heater.exe" \
-  -o /tmp/opencode/samples/Iczzy_VS_Heater.swf
-
-python3 -m swf_abc_diff diff \
-  /tmp/opencode/samples/HF_v0.7plus_vanilla.swf \
-  /tmp/opencode/samples/HF_v0.7plus_vanilla.swf \
-  -o /tmp/opencode/samples/out_identical --formats text,json,html
+# Sample inputs are not bundled: place the extracted sample SWFs in
+# ./samples (or set SAMPLES_DIR to their location), then:
+python3 -m swf_abc_diff extract-swf "/path/to/hf_unzipped/HFv0.7+.exe" \
+  -o ./samples/HF_v0.7plus_vanilla.swf
+python3 -m swf_abc_diff extract-swf "/path/to/Iczzy VS Heater.exe" \
+  -o ./samples/Iczzy_VS_Heater.swf
 
 python3 -m swf_abc_diff diff \
-  /tmp/opencode/samples/HF_v0.7plus_vanilla.swf \
-  /tmp/opencode/samples/Iczzy_VS_Heater.swf \
-  -o /tmp/opencode/samples/out_mod --formats text,json,html
+  ./samples/HF_v0.7plus_vanilla.swf \
+  ./samples/HF_v0.7plus_vanilla.swf \
+  -o ./samples/out_identical --formats text,json,html
+
+python3 -m swf_abc_diff diff \
+  ./samples/HF_v0.7plus_vanilla.swf \
+  ./samples/Iczzy_VS_Heater.swf \
+  -o ./samples/out_mod --formats text,json,html
 ```
 
 Or: `python3 validation/validate.py` (asserts hashes, counts, verdicts, risk dedup).
@@ -91,7 +92,7 @@ Report SHA-256 (this run):
 - `diff.json` `80a69dea163fe552482f6a67c0c4e4fa79187b76123105ba89eec3d9b714b831`
 - `diff.html` `829776e573d948e0f01f504fe8478792c3de7cbd5492b55cd4f70fce08064665`
 
-Full reports are **not** committed (JSON ≈ 20 MB); regenerate with the commands above. Hashes above pin this run's outputs under `/tmp/opencode/samples/out_*` — they are **run-specific** (reports embed a generation timestamp and input paths); input SWF hashes are stable and must match exactly.
+Full reports are **not** committed (JSON ≈ 20 MB); regenerate with the commands above. Hashes above pin this run's outputs under the `out_*` directories — they are **run-specific** (reports embed a generation timestamp and input paths); input SWF hashes are stable and must match exactly.
 
 ### Why the numbers changed (matcher corrections)
 
@@ -138,4 +139,4 @@ Ambiguity sources (mod run): two orphan populations with no reliable corresponde
 - `swf_abc_diff/diff.py` — matcher (`_diff_method_records`, `_diff_anonymous_orphans`, newfunction reachability, ambiguity accounting, completeness verdict)
 - `swf_abc_diff/risk.py` — URL/string dedup, verdict builder
 - `swf_abc_diff/report.py` — text/HTML/JSON renderers incl. `methods_ambiguous`
-- `tests/` — 84 tests (extraction, matching, completeness, CLI, container/APK/MochiCrypt; all use `tempfile.TemporaryDirectory`)
+- `tests/` — 117 tests (extraction, matching, completeness, CLI, container/APK/MochiCrypt, projector identity/version; all use `tempfile.TemporaryDirectory`)

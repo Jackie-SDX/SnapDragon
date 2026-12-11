@@ -132,7 +132,7 @@ tests/
 validation/
   validate.py            # end-to-end assertions vs pinned sample hashes
   manifest.json          # input/output hashes, expected counts
-  REPORT.md              # evidence report for issue #198
+  REPORT.md              # pinned-sample end-to-end validation evidence
 batch-validation/
   PROOF.md               # proof the tool ran on the full real-mod batch
   REPORT.md              # full-run batch narrative + recurring findings
