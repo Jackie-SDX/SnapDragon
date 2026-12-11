@@ -106,13 +106,17 @@ class ContainerDiff:
 
     @property
     def projector_identical(self) -> Optional[bool]:
-        """True/False when both PE sides yielded a fingerprint, else None.
+        """True/False when both PE sides are identified projectors, else None.
 
         The fingerprint covers the PE image minus the game SWF, so ``True``
         means "the same Flash projector executable", not "the same file".
+        Sides that are not PEs, or PEs with no locatable SWF, yield ``None``
+        (unknown) rather than a misleading answer.
         """
         b, a = self.projector_before, self.projector_after
         if b is None or a is None:
+            return None
+        if not (b.is_projector and a.is_projector):
             return None
         if not b.projector_sha256 or not a.projector_sha256:
             return None
