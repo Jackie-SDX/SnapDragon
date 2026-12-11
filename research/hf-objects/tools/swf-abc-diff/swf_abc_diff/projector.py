@@ -127,6 +127,10 @@ class ProjectorInfo:
     # Identity fingerprint (PE image minus the game SWF)
     projector_sha256: str = ""
     fingerprint_method: str = ""
+    # Runtime-tier fingerprint: same as above but also excluding ``.rsrc``
+    # (icon/VERSIONINFO/manifest — stamped by the game, not by the player).
+    projector_runtime_sha256: str = ""
+    runtime_fingerprint_method: str = ""
     notes: List[str] = field(default_factory=list)
 
     @property
@@ -164,6 +168,8 @@ class ProjectorInfo:
             "flash_marker": self.flash_marker,
             "projector_sha256": self.projector_sha256,
             "fingerprint_method": self.fingerprint_method,
+            "projector_runtime_sha256": self.projector_runtime_sha256,
+            "runtime_fingerprint_method": self.runtime_fingerprint_method,
             "notes": list(self.notes),
         }
 
