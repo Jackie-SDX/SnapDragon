@@ -57,7 +57,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <body>
 <header>
   <h1>SWF / ActionScript Bytecode Diff</h1>
-  <p class="meta">Generated 2026-12-07 00:15:13 UTC ·
+  <p class="meta">Generated 2026-12-12 17:42:50 UTC ·
   heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
 </header>
 
@@ -66,21 +66,21 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>identical</code></p>
   <p>Inputs are byte-identical. There are no differences to analyze. This does NOT mean either file is safe — only that they are the same bytes.</p>
   <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
-  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.</li></ul></details>
 </section>
 
 <section class="grid">
   <div class="card">
     <h3>Baseline (before)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/tmp/opencode/baseline/vanilla.swf</div>
+    <div class="meta">baseline_vanilla.swf</div>
     <div class="hash">42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
   <div class="card">
     <h3>Candidate (after)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/tmp/opencode/baseline/vanilla.swf</div>
+    <div class="meta">baseline_vanilla.swf</div>
     <div class="hash">42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
@@ -103,6 +103,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
 <tbody><tr><td><span class='badge sev-info'>info</span></td><td>identical</td><td>Files are byte-identical — no code differences to analyze.<div class="meta">This is a factual observation about the two inputs only. It is NOT a &#x27;verified safe&#x27; verdict about either file.</div></td></tr></tbody>
 </table>
+
+
 
 <h2>SWF tag census delta</h2>
 <table>
@@ -129,7 +131,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <h2>Added constant strings</h2>
 <ul><li class='meta'>none</li></ul>
 
-
+<h2>Notes</h2><ul><li>container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer</li></ul>
 
 
 <footer>
