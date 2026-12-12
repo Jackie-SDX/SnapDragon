@@ -1,2 +1,2 @@
-06fc230a1897334e6918605695e3e70da826e4576705088348ec1e0bc7b6995a  /tmp/opencode/hfx/apks/hfx-3.0.apk
-2eda1f2086caceeca1b76a1387a0cbed3851c52a4fc9f83ceb2325b648e41cfc  /tmp/opencode/hfx/extracted/hfx-3.0.swf
+06fc230a1897334e6918605695e3e70da826e4576705088348ec1e0bc7b6995a  files/HFx_3_0_P_air_com_martialstudio_herofighjhuterxhopixiugecaaabic0xab.apk
+2eda1f2086caceeca1b76a1387a0cbed3851c52a4fc9f83ceb2325b648e41cfc  extracted/hfx-3.0.swf

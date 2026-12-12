@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-08 00:43:17
+Generated (UTC): 2026-12-12 18:50:59
 
 BASELINE (before)
-  path     : /tmp/opencode/hfx-samples/HFX-FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 
 CANDIDATE (after)
-  path     : /tmp/opencode/hfx-samples/hfx-Gokuicon.apk
+  path     : files/hfx-Gokuicon.apk
   sha256   : 45d21a78a458079153527ab9b09c577cf428fe5270a5259402f7bc9e8e2f008a
   signature: CWS  SWF version 28
 
@@ -41,8 +41,8 @@ CONTAINER DIFF (zip)
     version_name     '1.091' → '3.2'
     version_code     '1091000' → '3002000'
     target_sdk       '36' → '30'
-    signer_subject   'C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign' → 'C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com'
-    signer_issuer    'C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign' → 'C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com'
+    signer_subject   'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com'
+    signer_issuer    'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com'
     signer_sha256    '29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777' → 'a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc'
     activities+      '' → '.AppEntry'
     activities-      'air.com.martialstudio.herofighterx1.AIRAppEntry, com.chartboost.sdk.CBImpressionActivity, com.google.ads.AdActivity, com.jirbo.adcolony.AdColonyBrowser, com.jirbo.adcolony.AdColonyFullscreen, com.jirbo.adcolony.AdColonyOverlay' → ''
@@ -185,9 +185,9 @@ RISK FINDINGS (heuristic — manual review required)
       detail: 1141: findpropstrict flash.net::navigateToURL
       evidence: --__-_-_-_-::MainTimeline.---__-_-_-/1
       
-  [HIGH]           manifest_change    APK signer_subject changed: 'C = HK, O = Martial Stud' → 'C = US, ST = California,'
+  [HIGH]           manifest_change    APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'C=US, ST=California, L=M'
       detail: field=signer_subject
-      evidence: signer_subject: C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign → C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com
+      evidence: signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com
   [HIGH]           manifest_change    APK signer_sha256 changed: '29f02b52ec1619399509c887' → 'a40da80a59d170caa950cf15'
       detail: field=signer_sha256
       evidence: signer_sha256: 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777 → a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
@@ -724,9 +724,9 @@ RISK FINDINGS (heuristic — manual review required)
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: --__-_-_-_-::MainTimeline.-_____-___-_/0: 2419: getlex flash.system::Capabilities
   [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 2237 in changed methods
-  [INFO]           manifest_change    Manifest field signer_issuer: 'C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign' → 'C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com'
+  [INFO]           manifest_change    Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com'
       detail: field=signer_issuer
-      evidence: signer_issuer: C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign → C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com
+      evidence: signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com
   [INFO]           manifest_change    Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry, com.chartboost.sdk.CBImpressionActivity, com.google.ads.AdActivity, com.jirbo.adcolony.AdColonyBrowser, com.jirbo.adcolony.AdColonyFullscreen, com.jirbo.adcolony.AdColonyOverlay' → ''
       detail: field=activities-
       evidence: activities-: air.com.martialstudio.herofighterx1.AIRAppEntry, com.chartboost.sdk.CBImpressionActivity, com.google.ads.AdActivity, com.jirbo.adcolony.AdColonyBrowser, com.jirbo.adcolony.AdColonyFullscreen, com.jirbo.adcolony.AdColonyOverlay → 
