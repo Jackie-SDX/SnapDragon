@@ -1,1927 +1,1927 @@
 {
- "tool": "swf-abc-diff",
- "generated_utc": "2026-12-12T18:46:59.702212+00:00",
- "verdict": {
-  "status": "complete",
-  "category": "suspicious_changes_detected",
-  "label": "SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED",
-  "summary": "Changes relative to baseline include 4 high/critical heuristic finding(s) requiring manual review: APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighter; 49 DoABC tag(s) added/removed at container level; 98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, . This is NOT a malware verdict — inspect the evidence before trusting the mod.",
-  "limitations": [
-   "Static analysis only — no execution, sandboxing, or behavioural monitoring.",
-   "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
-   "This tool does not evaluate the trustworthiness of the baseline itself.",
-   "DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope."
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-12T18:46:59.702212+00:00",
+  "verdict": {
+    "status": "complete",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED",
+    "summary": "Changes relative to baseline include 4 high/critical heuristic finding(s) requiring manual review: APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighter; 49 DoABC tag(s) added/removed at container level; 98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, . This is NOT a malware verdict — inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only — no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "analysis_complete": true,
+  "incomplete_reasons": [],
+  "baseline": {
+    "path": "files/HeroFighterX_FullVer-armv8.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "files/HeroFighterX_CrazyAI-armv7.apk",
+    "sha256": "98235981ad4c3b9343dc22a14630ea91f27b02e19a8d6f2b03c85d51821673f2",
+    "signature": "CWS",
+    "swf_version": 28,
+    "doabc_count": 50,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 209,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 193,
+      "37": 6,
+      "39": 258,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 50,
+      "83": 27,
+      "86": 1,
+      "87": 100,
+      "88": 11
+    }
+  },
+  "summary": {
+    "blocks": 50,
+    "classes_added": 98,
+    "classes_removed": 0,
+    "classes_changed": 11,
+    "methods_added": 154,
+    "methods_removed": 0,
+    "methods_changed": 73,
+    "methods_ambiguous": 0,
+    "methods_unchanged": 5497,
+    "strings_added": 593,
+    "strings_removed": 2,
+    "risks": 17,
+    "tag_changes": 185
+  },
+  "risks": [
+    {
+      "severity": "high",
+      "category": "manifest_change",
+      "message": "APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterx1crazyai'",
+      "detail": "field=package",
+      "evidence": "package: air.com.martialstudio.herofighterx1 → air.com.martialstudio.herofighterx1crazyai",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "tag_change",
+      "message": "49 DoABC tag(s) added/removed at container level",
+      "detail": "",
+      "evidence": "added DoABC idx_b=None idx_a=1261; added DoABC idx_b=None idx_a=1262; added DoABC idx_b=None idx_a=1263; added DoABC idx_b=None idx_a=1264; added DoABC idx_b=None idx_a=1265; added DoABC idx_b=None idx_a=1271",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, Data::Global_tigerSpt, <orphan>, Data::Global_tienSpt, <orphan>, Data::Global_tankSpt, <orphan>, Data::Global_tank2Spt, <orphan>, Data::G_Assets__ava_tien, <orphan>, Data::G_Assets__ava_tiger, <orphan>, Data::G_Assets__ava_tank, <orphan>, Data::Global_titanSpt (+78 more)",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "<orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, Data::Global_tigerSpt, <orphan>, Data::Global_tienSpt, <orphan>, Data::Global_tankSpt, <orphan>, Data::Global_tank2Spt, <orphan>, Data::G_Assets__ava_tien, <orphan>, Data::G_Assets__ava_tiger, <orphan>, Data::G_Assets__ava_tank, <orphan>, Data::Global_titanSpt",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "modified_logic",
+      "message": "61 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "manifest_change",
+      "message": "activities added: air.com.martialstudio.herofighterx1crazyai.AIRAppEntry",
+      "detail": "field=activities+",
+      "evidence": "activities+:  → air.com.martialstudio.herofighterx1crazyai.AIRAppEntry",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "manifest_change",
+      "message": "abis added: armeabi-v7a",
+      "detail": "field=abis+",
+      "evidence": "abis+:  → armeabi-v7a",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "manifest_change",
+      "message": "native_libs added: lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so",
+      "detail": "field=native_libs+",
+      "evidence": "native_libs+:  → lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "structure",
+      "message": "DoABC tag count changed: 1 → 50",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "tag_change",
+      "message": "12 DefineBinaryData tag(s) added",
+      "detail": "Embedded binary blobs can carry payloads; inspect extracted data.",
+      "evidence": "#1260 size=145900; #1266 size=812272; #1267 size=542273; #1268 size=346978; #1269 size=7005",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'EventDispatcher'",
+      "detail": "added constant pool string; used at: block 0: multiname #2396 'flash.events::EventDispatcher'; block 7: multiname #10 'flash.events::EventDispatcher'; block 8: multiname #5 'flash.events::EventDispatcher'; block 9: multiname #6 'flash.events::EventDispatcher'; block 12: multiname #6 'flash.events::EventDispatcher'; block 15: multiname #8 'flash.events::EventDispatcher' (+6 more)",
+      "evidence": "'EventDispatcher'\nblock 0: multiname #2396 'flash.events::EventDispatcher'\nblock 7: multiname #10 'flash.events::EventDispatcher'\nblock 8: multiname #5 'flash.events::EventDispatcher'\nblock 9: multiname #6 'flash.events::EventDispatcher'\nblock 12: multiname #6 'flash.events::EventDispatcher'\nblock 15: multiname #8 'flash.events::EventDispatcher'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added URL string: 'http://adobe.com/AS3/2006/builtin'",
+      "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 5: namespace #1 'http://adobe.com/AS3/2006/builtin' (+6 more)",
+      "evidence": "'http://adobe.com/AS3/2006/builtin'\nblock 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'\nblock 1: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 2: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 3: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 4: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 5: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "593 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "container_files",
+      "message": "APK file inventory changed: +3 / −3 / ~8",
+      "detail": "Compare the file list (and hashes for changed members) before trusting the package.",
+      "evidence": "changed AndroidManifest.xml; changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; added assets/HeroFighterX_CrazyAI.swf; removed assets/HeroFighterX_FullVer.swf; changed assets/META-INF/AIR/application.xml; changed assets/META-INF/AIR/license.txt",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "tag_change",
+      "message": "14 non-ABC tag payload(s) changed (codes: [14, 36, 76, 87])",
+      "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''",
+      "detail": "field=activities-",
+      "evidence": "activities-: air.com.martialstudio.herofighterx1.AIRAppEntry → ",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field abis-: 'arm64-v8a' → ''",
+      "detail": "field=abis-",
+      "evidence": "abis-: arm64-v8a → ",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field native_libs-: 'lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so' → ''",
+      "detail": "field=native_libs-",
+      "evidence": "native_libs-: lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so → ",
+      "confirmed_fact": true
+    }
   ],
-  "is_verified_safe": false,
-  "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
- },
- "analysis_complete": true,
- "incomplete_reasons": [],
- "baseline": {
-  "path": "files/HeroFighterX_FullVer-armv8.apk",
-  "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
-  "signature": "FWS",
-  "swf_version": 28,
-  "doabc_count": 1,
-  "tag_histogram": {
-   "0": 1,
-   "1": 1,
-   "2": 174,
-   "6": 2,
-   "8": 1,
-   "9": 1,
-   "11": 107,
-   "14": 132,
-   "20": 1,
-   "21": 88,
-   "22": 43,
-   "32": 68,
-   "33": 2,
-   "35": 15,
-   "36": 153,
-   "37": 6,
-   "39": 224,
-   "45": 1,
-   "69": 1,
-   "73": 11,
-   "74": 87,
-   "75": 11,
-   "76": 1,
-   "78": 3,
-   "82": 1,
-   "83": 27,
-   "86": 1,
-   "87": 88,
-   "88": 11
-  }
- },
- "candidate": {
-  "path": "files/HeroFighterX_CrazyAI-armv7.apk",
-  "sha256": "98235981ad4c3b9343dc22a14630ea91f27b02e19a8d6f2b03c85d51821673f2",
-  "signature": "CWS",
-  "swf_version": 28,
-  "doabc_count": 50,
-  "tag_histogram": {
-   "0": 1,
-   "1": 1,
-   "2": 209,
-   "6": 2,
-   "8": 1,
-   "9": 1,
-   "11": 107,
-   "14": 132,
-   "20": 1,
-   "21": 88,
-   "22": 43,
-   "32": 68,
-   "33": 2,
-   "35": 15,
-   "36": 193,
-   "37": 6,
-   "39": 258,
-   "45": 1,
-   "69": 1,
-   "73": 11,
-   "74": 87,
-   "75": 11,
-   "76": 1,
-   "78": 3,
-   "82": 50,
-   "83": 27,
-   "86": 1,
-   "87": 100,
-   "88": 11
-  }
- },
- "summary": {
-  "blocks": 50,
-  "classes_added": 98,
-  "classes_removed": 0,
-  "classes_changed": 11,
-  "methods_added": 154,
-  "methods_removed": 0,
-  "methods_changed": 73,
-  "methods_ambiguous": 0,
-  "methods_unchanged": 5497,
-  "strings_added": 593,
-  "strings_removed": 2,
-  "risks": 17,
-  "tag_changes": 185
- },
- "risks": [
-  {
-   "severity": "high",
-   "category": "manifest_change",
-   "message": "APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterx1crazyai'",
-   "detail": "field=package",
-   "evidence": "package: air.com.martialstudio.herofighterx1 → air.com.martialstudio.herofighterx1crazyai",
-   "confirmed_fact": true
+  "string_usage": {
+    "EventDispatcher": [
+      "block 0: multiname #2396 'flash.events::EventDispatcher'",
+      "block 7: multiname #10 'flash.events::EventDispatcher'",
+      "block 8: multiname #5 'flash.events::EventDispatcher'",
+      "block 9: multiname #6 'flash.events::EventDispatcher'",
+      "block 12: multiname #6 'flash.events::EventDispatcher'",
+      "block 15: multiname #8 'flash.events::EventDispatcher'",
+      "block 16: multiname #8 'flash.events::EventDispatcher'",
+      "block 17: multiname #11 'flash.events::EventDispatcher'",
+      "block 18: multiname #8 'flash.events::EventDispatcher'",
+      "block 19: multiname #8 'flash.events::EventDispatcher'",
+      "block 20: multiname #8 'flash.events::EventDispatcher'",
+      "block 22: multiname #6 'flash.events::EventDispatcher'"
+    ],
+    "http://adobe.com/AS3/2006/builtin": [
+      "block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'",
+      "block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 5: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 6: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 7: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 8: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 9: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 10: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 11: namespace #1 'http://adobe.com/AS3/2006/builtin'"
+    ]
   },
-  {
-   "severity": "high",
-   "category": "tag_change",
-   "message": "49 DoABC tag(s) added/removed at container level",
-   "detail": "",
-   "evidence": "added DoABC idx_b=None idx_a=1261; added DoABC idx_b=None idx_a=1262; added DoABC idx_b=None idx_a=1263; added DoABC idx_b=None idx_a=1264; added DoABC idx_b=None idx_a=1265; added DoABC idx_b=None idx_a=1271",
-   "confirmed_fact": true
+  "container": {
+    "kind": "zip",
+    "before_path": "files/HeroFighterX_FullVer-armv8.apk",
+    "after_path": "files/HeroFighterX_CrazyAI-armv7.apk",
+    "notes": [],
+    "files_added": 3,
+    "files_removed": 3,
+    "files_changed": 8,
+    "manifest": [
+      {
+        "field": "package",
+        "before": "air.com.martialstudio.herofighterx1",
+        "after": "air.com.martialstudio.herofighterx1crazyai"
+      },
+      {
+        "field": "activities+",
+        "before": "",
+        "after": "air.com.martialstudio.herofighterx1crazyai.AIRAppEntry"
+      },
+      {
+        "field": "activities-",
+        "before": "air.com.martialstudio.herofighterx1.AIRAppEntry",
+        "after": ""
+      },
+      {
+        "field": "abis+",
+        "before": "",
+        "after": "armeabi-v7a"
+      },
+      {
+        "field": "abis-",
+        "before": "arm64-v8a",
+        "after": ""
+      },
+      {
+        "field": "native_libs+",
+        "before": "",
+        "after": "lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so"
+      },
+      {
+        "field": "native_libs-",
+        "before": "lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so",
+        "after": ""
+      }
+    ],
+    "files": [
+      {
+        "name": "AndroidManifest.xml",
+        "kind": "changed",
+        "size_before": 9556,
+        "size_after": 9612,
+        "crc_before": 1220268688,
+        "crc_after": 2440121325,
+        "sha_before": "6ebe43f6c4463566ed88b0f8cc1f445f47089428531a11cba17e8bb6c777fca6",
+        "sha_after": "5cf31cd9eefbcd4b1ab8e911ad0e0eb4c7e5582404e15c0fd1a7a47ed988e1f5"
+      },
+      {
+        "name": "META-INF/CERT.RSA",
+        "kind": "changed",
+        "size_before": 1314,
+        "size_after": 1314,
+        "crc_before": 133967527,
+        "crc_after": 3742030700,
+        "sha_before": "5abefc3c9f29d229dc78a667ee43734919269debf72f2d4f19aadfbd1261c00d",
+        "sha_after": "35dd3e477caca551f5d95e13e61087f4b8bae8ee85b76f20427f6915353c2346"
+      },
+      {
+        "name": "META-INF/CERT.SF",
+        "kind": "changed",
+        "size_before": 29474,
+        "size_after": 29478,
+        "crc_before": 621614675,
+        "crc_after": 3494898033,
+        "sha_before": "cba0fa80c5014d010b82564629c9a38eb012ab84050c78a7d4c01142b168b527",
+        "sha_after": "2775472051ed04fd3754717d2d22daf86cc2ee398d474265f61f08386d13e578"
+      },
+      {
+        "name": "META-INF/MANIFEST.MF",
+        "kind": "changed",
+        "size_before": 29400,
+        "size_after": 29404,
+        "crc_before": 804637543,
+        "crc_after": 1003976268,
+        "sha_before": "9f81c21c73f988ede901432373496fa5a33f24b990371f5a09bad8732d132bd6",
+        "sha_after": "0103efb74189f0b63266945336a44fa38e2c5036cab79039d0bb394ebce5c557"
+      },
+      {
+        "name": "assets/HeroFighterX_CrazyAI.swf",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 55956747,
+        "crc_before": -1,
+        "crc_after": 582033435,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "assets/HeroFighterX_FullVer.swf",
+        "kind": "removed",
+        "size_before": 35001258,
+        "size_after": 0,
+        "crc_before": 4013592098,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "assets/META-INF/AIR/application.xml",
+        "kind": "changed",
+        "size_before": 6744,
+        "size_after": 6778,
+        "crc_before": 460658575,
+        "crc_after": 2916545923,
+        "sha_before": "1621ee4d4c4785ddc61c1484073785e03f205e7df2957decdfab587149098d6b",
+        "sha_after": "481bf22053f5e2670e86eda5c9bd96705c52c5a1619b621d8c7c14f8b2159ae5"
+      },
+      {
+        "name": "assets/META-INF/AIR/license.txt",
+        "kind": "changed",
+        "size_before": 792,
+        "size_after": 792,
+        "crc_before": 1420806054,
+        "crc_after": 3525245041,
+        "sha_before": "1908f28bbfae6b0f069f64f890de944dbcdfb1417cb63e710699d02129248142",
+        "sha_after": "e6b5a9f5905d165dc1ccede1e7897db293b7ffb487283605fe85667c55cc3658"
+      },
+      {
+        "name": "classes.dex",
+        "kind": "changed",
+        "size_before": 3154520,
+        "size_after": 3154596,
+        "crc_before": 1109658543,
+        "crc_after": 1916972623,
+        "sha_before": "c0b9684350db5b4633d09313b6c5bfeead61b7c318ba8737b11da2cc9be43437",
+        "sha_after": "7a71a401aa3b39f47d16e4c3f7a2edeba69ebd6e12ed5f9bcd3c7a61e75f5e07"
+      },
+      {
+        "name": "lib/arm64-v8a/libCore.so",
+        "kind": "removed",
+        "size_before": 21849904,
+        "size_after": 0,
+        "crc_before": 957143709,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "lib/arm64-v8a/libysshared.so",
+        "kind": "removed",
+        "size_before": 334376,
+        "size_after": 0,
+        "crc_before": 1108705254,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "lib/armeabi-v7a/libCore.so",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 15370116,
+        "crc_before": -1,
+        "crc_after": 3213979549,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "lib/armeabi-v7a/libysshared.so",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 276159,
+        "crc_before": -1,
+        "crc_after": 2785476688,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "resources.arsc",
+        "kind": "changed",
+        "size_before": 185348,
+        "size_after": 185356,
+        "crc_before": 3165442844,
+        "crc_after": 567407000,
+        "sha_before": "2e5931e24a43964f601ff84a6a8b738f200fa0fa2386d1aefdf2e80c6c371e90",
+        "sha_after": "6477d3537ab39e3be4f490626773eb1094a9f98c7300f863f560049ef9f467df"
+      }
+    ],
+    "sections_before": [],
+    "sections_after": [],
+    "overlay_size_before": 0,
+    "overlay_size_after": 0,
+    "overlay_sha_before": "",
+    "overlay_sha_after": "",
+    "swf_offset_before": -1,
+    "swf_offset_after": -1,
+    "swf_sig_before": "",
+    "swf_sig_after": "",
+    "projector_before": null,
+    "projector_after": null,
+    "projector_identical": null,
+    "projector_resources_differ": null,
+    "projector_flash_version_before": "",
+    "projector_flash_version_after": ""
   },
-  {
-   "severity": "high",
-   "category": "new_class",
-   "message": "98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, Data::Global_tigerSpt, <orphan>, Data::Global_tienSpt, <orphan>, Data::Global_tankSpt, <orphan>, Data::Global_tank2Spt, <orphan>, Data::G_Assets__ava_tien, <orphan>, Data::G_Assets__ava_tiger, <orphan>, Data::G_Assets__ava_tank, <orphan>, Data::Global_titanSpt (+78 more)",
-   "detail": "New classes are the primary vehicle for injected logic in mods.",
-   "evidence": "<orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, Data::Global_tigerSpt, <orphan>, Data::Global_tienSpt, <orphan>, Data::Global_tankSpt, <orphan>, Data::Global_tank2Spt, <orphan>, Data::G_Assets__ava_tien, <orphan>, Data::G_Assets__ava_tiger, <orphan>, Data::G_Assets__ava_tank, <orphan>, Data::Global_titanSpt",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "high",
-   "category": "modified_logic",
-   "message": "61 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)",
-   "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
-   "evidence": "Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "manifest_change",
-   "message": "activities added: air.com.martialstudio.herofighterx1crazyai.AIRAppEntry",
-   "detail": "field=activities+",
-   "evidence": "activities+:  → air.com.martialstudio.herofighterx1crazyai.AIRAppEntry",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "manifest_change",
-   "message": "abis added: armeabi-v7a",
-   "detail": "field=abis+",
-   "evidence": "abis+:  → armeabi-v7a",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "manifest_change",
-   "message": "native_libs added: lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so",
-   "detail": "field=native_libs+",
-   "evidence": "native_libs+:  → lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "structure",
-   "message": "DoABC tag count changed: 1 → 50",
-   "detail": "",
-   "evidence": "",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "tag_change",
-   "message": "12 DefineBinaryData tag(s) added",
-   "detail": "Embedded binary blobs can carry payloads; inspect extracted data.",
-   "evidence": "#1260 size=145900; #1266 size=812272; #1267 size=542273; #1268 size=346978; #1269 size=7005",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "suspicious_string",
-   "message": "Added security-sensitive keyword: 'EventDispatcher'",
-   "detail": "added constant pool string; used at: block 0: multiname #2396 'flash.events::EventDispatcher'; block 7: multiname #10 'flash.events::EventDispatcher'; block 8: multiname #5 'flash.events::EventDispatcher'; block 9: multiname #6 'flash.events::EventDispatcher'; block 12: multiname #6 'flash.events::EventDispatcher'; block 15: multiname #8 'flash.events::EventDispatcher' (+6 more)",
-   "evidence": "'EventDispatcher'\nblock 0: multiname #2396 'flash.events::EventDispatcher'\nblock 7: multiname #10 'flash.events::EventDispatcher'\nblock 8: multiname #5 'flash.events::EventDispatcher'\nblock 9: multiname #6 'flash.events::EventDispatcher'\nblock 12: multiname #6 'flash.events::EventDispatcher'\nblock 15: multiname #8 'flash.events::EventDispatcher'",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "suspicious_string",
-   "message": "Added URL string: 'http://adobe.com/AS3/2006/builtin'",
-   "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 5: namespace #1 'http://adobe.com/AS3/2006/builtin' (+6 more)",
-   "evidence": "'http://adobe.com/AS3/2006/builtin'\nblock 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'\nblock 1: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 2: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 3: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 4: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 5: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "medium",
-   "category": "string_flood",
-   "message": "593 new constant-pool strings",
-   "detail": "Large string additions often accompany injected networking or UI.",
-   "evidence": "",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "low",
-   "category": "container_files",
-   "message": "APK file inventory changed: +3 / −3 / ~8",
-   "detail": "Compare the file list (and hashes for changed members) before trusting the package.",
-   "evidence": "changed AndroidManifest.xml; changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; added assets/HeroFighterX_CrazyAI.swf; removed assets/HeroFighterX_FullVer.swf; changed assets/META-INF/AIR/application.xml; changed assets/META-INF/AIR/license.txt",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "low",
-   "category": "tag_change",
-   "message": "14 non-ABC tag payload(s) changed (codes: [14, 36, 76, 87])",
-   "detail": "Asset/timeline changes are common in gameplay mods; review if unexpected.",
-   "evidence": "",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "info",
-   "category": "manifest_change",
-   "message": "Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''",
-   "detail": "field=activities-",
-   "evidence": "activities-: air.com.martialstudio.herofighterx1.AIRAppEntry → ",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "info",
-   "category": "manifest_change",
-   "message": "Manifest field abis-: 'arm64-v8a' → ''",
-   "detail": "field=abis-",
-   "evidence": "abis-: arm64-v8a → ",
-   "confirmed_fact": true
-  },
-  {
-   "severity": "info",
-   "category": "manifest_change",
-   "message": "Manifest field native_libs-: 'lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so' → ''",
-   "detail": "field=native_libs-",
-   "evidence": "native_libs-: lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so → ",
-   "confirmed_fact": true
-  }
- ],
- "string_usage": {
-  "EventDispatcher": [
-   "block 0: multiname #2396 'flash.events::EventDispatcher'",
-   "block 7: multiname #10 'flash.events::EventDispatcher'",
-   "block 8: multiname #5 'flash.events::EventDispatcher'",
-   "block 9: multiname #6 'flash.events::EventDispatcher'",
-   "block 12: multiname #6 'flash.events::EventDispatcher'",
-   "block 15: multiname #8 'flash.events::EventDispatcher'",
-   "block 16: multiname #8 'flash.events::EventDispatcher'",
-   "block 17: multiname #11 'flash.events::EventDispatcher'",
-   "block 18: multiname #8 'flash.events::EventDispatcher'",
-   "block 19: multiname #8 'flash.events::EventDispatcher'",
-   "block 20: multiname #8 'flash.events::EventDispatcher'",
-   "block 22: multiname #6 'flash.events::EventDispatcher'"
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/HeroFighterX_CrazyAI.swf' entry_bytes=55956747 entry_sha256=d95110671fba3d2351db123db2b777593926d4640f280a1b4cc26d2d6c26c777",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
   ],
-  "http://adobe.com/AS3/2006/builtin": [
-   "block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'",
-   "block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 5: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 6: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 7: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 8: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 9: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 10: namespace #1 'http://adobe.com/AS3/2006/builtin'",
-   "block 11: namespace #1 'http://adobe.com/AS3/2006/builtin'"
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "sha_before": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b",
+      "sha_after": "eab8350aa4bee9f76f432effab410150ed1e0df178fa8285bf8f5cc6ac6a3610",
+      "identical": false,
+      "methods_added": 7,
+      "methods_removed": 0,
+      "methods_changed": 73,
+      "methods_unchanged": 5497,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 446,
+      "strings_removed_count": 2,
+      "classes": [
+        {
+          "name": "Data::G",
+          "status": "changed"
+        },
+        {
+          "name": "Data::G_Assets",
+          "status": "changed"
+        },
+        {
+          "name": "Data::GamePlay",
+          "status": "changed"
+        },
+        {
+          "name": "Data::Global",
+          "status": "changed"
+        },
+        {
+          "name": "Game::C",
+          "status": "changed"
+        },
+        {
+          "name": "Game::Obj",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjH",
+          "status": "changed"
+        },
+        {
+          "name": "Game::ObjI",
+          "status": "changed"
+        },
+        {
+          "name": "Game::World",
+          "status": "changed"
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "changed"
+        },
+        {
+          "name": "mx.binding::BindabilityInfo",
+          "status": "changed"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name_before": "",
+      "name_after": "Data.Global_PClucasLmi",
+      "sha_before": "",
+      "sha_after": "bfabacda06a5dc35d787fb63d839953938bcbc7118b6507a35d0166fc170062d",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_PClucasLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name_before": "",
+      "name_after": "Data.PCeasonLmi",
+      "sha_before": "",
+      "sha_after": "db4542bae0e820f77f90de20e44c96354a77a6575ac1a8b447c12409bec8b6bd",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_PCeasonLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name_before": "",
+      "name_after": "Data.Global_tigerSpt",
+      "sha_before": "",
+      "sha_after": "690b1edb113a494b3970e20a5cfb82134d71c9a95d34f0253cc2d145f8c38179",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tigerSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name_before": "",
+      "name_after": "Data.Global_tienSpt",
+      "sha_before": "",
+      "sha_after": "a8298c31c9c7867befc9c894615ab97975ddc71d5757f1e482408aee446957ba",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tienSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name_before": "",
+      "name_after": "Data.Global_tankSpt",
+      "sha_before": "",
+      "sha_after": "bec84f952acd7abf9518151080d899d9ab916b5ae1a36220f7ef920155b731f3",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tankSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name_before": "",
+      "name_after": "Data.Global_tank2Spt",
+      "sha_before": "",
+      "sha_after": "8358ed8473e6af0e70c18cf3ca806c498d0d3a31168fab4ee0549e6c5a945a8b",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_tank2Spt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_tien",
+      "sha_before": "",
+      "sha_after": "f2033ceca6c319e2c057c3fc379f4ddcfa859dd3e0374f1614b1a16e6ebe28c5",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 16,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tien",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name_before": "",
+      "name_after": "G_Assets__ava_tiger",
+      "sha_before": "",
+      "sha_after": "b143f7583292639067b2430955330a9e807f62da91c64c7f6279415e0674662b",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tiger",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_tank",
+      "sha_before": "",
+      "sha_after": "6a71722ed59e761c8c491b9add6699215af816774272f4dab555488778556d12",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_tank",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name_before": "",
+      "name_after": "Data.Global_titanSpt",
+      "sha_before": "",
+      "sha_after": "389bb33db386754ad82f46e3c5a0c92229e2349aadb6cbe546bae2066a4a41d3",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_titanSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "name_before": "",
+      "name_after": "Data.Global_titanLmi",
+      "sha_before": "",
+      "sha_after": "b536b39897765e0e9728ad4bf294820922b0b6e5ab0442795c285858d8ffad77",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_titanLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_titan",
+      "sha_before": "",
+      "sha_after": "5cec05c563174a954e4e8f9ff3c60283ec52da44d1186ca1bc145d3bc8cb03af",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_titan",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "name_before": "",
+      "name_after": "Data.Global_lincolnLmi",
+      "sha_before": "",
+      "sha_after": "2da6ed91f1a18ea76c6bb847c174452d02a72810f601542a19dccfd4f8eae5b1",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lincolnLmi",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "name_before": "",
+      "name_after": "Data.Global_lincolnSpt",
+      "sha_before": "",
+      "sha_after": "2b6f84dffc589c63a6eef1bad5ed81db1c98d753001d11cd75ba907af4c005b4",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_lincolnSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "name_before": "",
+      "name_after": "card21",
+      "sha_before": "",
+      "sha_after": "734a38ea9c68d834e5db5c75f7e914283f7c923d8c121b00d80066c44ba1fcb1",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card21",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "name_before": "",
+      "name_after": "card22",
+      "sha_before": "",
+      "sha_after": "4a662d71aada070fd953fffdb083f7d16c5b0c06ee568eeaa6ce05310b9bf60e",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card22",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "name_before": "",
+      "name_after": "card23",
+      "sha_before": "",
+      "sha_after": "a2a2129b16be640c5b9df0d2c15c5b6d22c577dbbf0c6fd0e949c87e54d9fa72",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card23",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "name_before": "",
+      "name_after": "card24",
+      "sha_before": "",
+      "sha_after": "b289bb702ceff47bdf0cb8b89e17f4facc0f9aae83833b56aa26055db422568b",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card24",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "name_before": "",
+      "name_after": "card25",
+      "sha_before": "",
+      "sha_after": "4b57f444098bd468454151f767a8a44400519c7f9e3132e2eaeee4942748d360",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card25",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "name_before": "",
+      "name_after": "card26",
+      "sha_before": "",
+      "sha_after": "cf57b317790fdeb6790b43f7450c1e23800b0cf443808d67797670a6b1dc6535",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card26",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "name_before": "",
+      "name_after": "Data.Global_jeatlesSpt",
+      "sha_before": "",
+      "sha_after": "4c587bd32881f066e8a63b6f52c43502c21412e32076e72c69e700ce439b9746",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::Global_jeatlesSpt",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_jeatles",
+      "sha_before": "",
+      "sha_after": "424566b4b13ccfa41d12303cc7b63d77cf5f9e7e7522624597f9de72e53a9f0a",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_jeatles",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "name_before": "",
+      "name_after": "Data.G_Assets__ava_lincoln",
+      "sha_before": "",
+      "sha_after": "433b55ebefa2de7472eb5dbda3cb951d2ebc8e01677e69bc965c1f4c768c8a6a",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "Data::G_Assets__ava_lincoln",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "name_before": "",
+      "name_after": "card27",
+      "sha_before": "",
+      "sha_after": "5880a5c34247e71d8700a82193053831c85f4549a79457e405ffb52d18de8dd9",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card27",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "name_before": "",
+      "name_after": "card28",
+      "sha_before": "",
+      "sha_after": "a50abd97de0d5eb8b7b98023dadf78932b03265be6360893bdafdda10f0ba32a",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card28",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "name_before": "",
+      "name_after": "card29",
+      "sha_before": "",
+      "sha_after": "19b40658f218298b07b5d2d3db6cce71dda7fdecd2ada4d1a74bcb4673e07dcb",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card29",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "name_before": "",
+      "name_after": "card30",
+      "sha_before": "",
+      "sha_after": "187b36509aaf358b0f1d080922b9176f125c91a2efa517c6cdbd3e46106df0d0",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card30",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "name_before": "",
+      "name_after": "card31",
+      "sha_before": "",
+      "sha_after": "7e6e0172c00083ba1e9095973a7304b939411efc335151b336eefd94c34b5c17",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card31",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "name_before": "",
+      "name_after": "card32",
+      "sha_before": "",
+      "sha_after": "7a266c3867bb0239fae37d8df990b7da839915324324bc311d34a84330437841",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card32",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "name_before": "",
+      "name_after": "card33",
+      "sha_before": "",
+      "sha_after": "6a2189ae186b68fe4f8868928186ddc1c2b94dfd2fba29d4eaf51da35b41e09c",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card33",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "name_before": "",
+      "name_after": "card34",
+      "sha_before": "",
+      "sha_after": "0e3b95f822e19745b284c536f74895d6d994a0a4037c0e1f313a5efe39e80bc3",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card34",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "name_before": "",
+      "name_after": "card35",
+      "sha_before": "",
+      "sha_after": "47e981d67f9b47e8d73dfc3d35e2adc48f65780c900f68f072f82efabb979357",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card35",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "name_before": "",
+      "name_after": "card36",
+      "sha_before": "",
+      "sha_after": "3ec8684e600961394cc917c3520a4e2567d5731b8201c8502d538b846c6d4032",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card36",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "name_before": "",
+      "name_after": "card37",
+      "sha_before": "",
+      "sha_after": "f803f339d8eeeb8241b8584a5fa845c92ccb1348e5b00a71b3a594269a15aacd",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card37",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "name_before": "",
+      "name_after": "card38",
+      "sha_before": "",
+      "sha_after": "38289e6276c019223131cfa5b585df0b674d3be13a9a3a268ec58ba1f222beb9",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card38",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "name_before": "",
+      "name_after": "card39",
+      "sha_before": "",
+      "sha_after": "8aaec9db663fc7b4e20e452e9e4a6b9bc2c5b7eca1d03a2875e60cd2cb427a04",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card39",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "name_before": "",
+      "name_after": "card40",
+      "sha_before": "",
+      "sha_after": "06d16a59011d0f638709b8f4a351e8001784f56e330adb35f93cb2b3298ba523",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card40",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "name_before": "",
+      "name_after": "card41",
+      "sha_before": "",
+      "sha_after": "9a21886d5cfbb50743cad18ddbebb7352a8ca669ee2cb417a92c3c8b3e52ab08",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card41",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "name_before": "",
+      "name_after": "card42",
+      "sha_before": "",
+      "sha_after": "9065bfd2f702049018e1d5c13322ea7465277c171e17fc7c73b59c5c18c67f23",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card42",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "name_before": "",
+      "name_after": "card43",
+      "sha_before": "",
+      "sha_after": "ae9bf3765a4293d47c37b241045e97f58ce5424461f51951edf76b98dcda0daf",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card43",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "name_before": "",
+      "name_after": "card44",
+      "sha_before": "",
+      "sha_after": "f93fe6dcb1e36eb74c3af7ab7bed5fc609593e97e870ded2f5bed3264debce78",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card44",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "name_before": "",
+      "name_after": "card45",
+      "sha_before": "",
+      "sha_after": "e98f3be77636ec43b47fa83208580cab23a9da0b810bde2439d7486cc704fbfb",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card45",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "name_before": "",
+      "name_after": "card46",
+      "sha_before": "",
+      "sha_after": "d5cffb09f46c68771eda3730c842f7c752b613719e1235b02907033bca8d0c92",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card46",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "name_before": "",
+      "name_after": "card47",
+      "sha_before": "",
+      "sha_after": "57d9dc9f0bbfcc5d5f59cb5af75f41cce5cec444371bbee60208b69da1204256",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card47",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "name_before": "",
+      "name_after": "card48",
+      "sha_before": "",
+      "sha_after": "2a0d3f1287dfc2bc6a8e87182374e1f98c25e9970c87e7e46e4544da937d46b0",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card48",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "name_before": "",
+      "name_after": "card49",
+      "sha_before": "",
+      "sha_after": "c1fc4ea2e91763371985d453d8d998aa44eeadede2bf8dcf317f331e564d1dfd",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card49",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "name_before": "",
+      "name_after": "card50",
+      "sha_before": "",
+      "sha_after": "65807a76c10bf3cd508906ee465dcca1c1a47c947820e836b70c7477bd885b3a",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 17,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "card50",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "name_before": "",
+      "name_after": "button_move_39",
+      "sha_before": "",
+      "sha_after": "edd3dede4a74c40ef151a381cf242b669e2fd510336f20f93a238a0870a70d15",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 14,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "button_move_39",
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "name_before": "",
+      "name_after": "button_move_40",
+      "sha_before": "",
+      "sha_after": "20172999bcdfeb91a95932d92bb4adf2fddd7d3c53a059aea731546c33210e63",
+      "identical": false,
+      "methods_added": 3,
+      "methods_removed": 0,
+      "methods_changed": 0,
+      "methods_unchanged": 0,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 14,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "<orphan>",
+          "status": "added"
+        },
+        {
+          "name": "button_move_40",
+          "status": "added"
+        }
+      ]
+    }
   ]
- },
- "container": {
-  "kind": "zip",
-  "before_path": "files/HeroFighterX_FullVer-armv8.apk",
-  "after_path": "files/HeroFighterX_CrazyAI-armv7.apk",
-  "notes": [],
-  "files_added": 3,
-  "files_removed": 3,
-  "files_changed": 8,
-  "manifest": [
-   {
-    "field": "package",
-    "before": "air.com.martialstudio.herofighterx1",
-    "after": "air.com.martialstudio.herofighterx1crazyai"
-   },
-   {
-    "field": "activities+",
-    "before": "",
-    "after": "air.com.martialstudio.herofighterx1crazyai.AIRAppEntry"
-   },
-   {
-    "field": "activities-",
-    "before": "air.com.martialstudio.herofighterx1.AIRAppEntry",
-    "after": ""
-   },
-   {
-    "field": "abis+",
-    "before": "",
-    "after": "armeabi-v7a"
-   },
-   {
-    "field": "abis-",
-    "before": "arm64-v8a",
-    "after": ""
-   },
-   {
-    "field": "native_libs+",
-    "before": "",
-    "after": "lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so"
-   },
-   {
-    "field": "native_libs-",
-    "before": "lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so",
-    "after": ""
-   }
-  ],
-  "files": [
-   {
-    "name": "AndroidManifest.xml",
-    "kind": "changed",
-    "size_before": 9556,
-    "size_after": 9612,
-    "crc_before": 1220268688,
-    "crc_after": 2440121325,
-    "sha_before": "6ebe43f6c4463566ed88b0f8cc1f445f47089428531a11cba17e8bb6c777fca6",
-    "sha_after": "5cf31cd9eefbcd4b1ab8e911ad0e0eb4c7e5582404e15c0fd1a7a47ed988e1f5"
-   },
-   {
-    "name": "META-INF/CERT.RSA",
-    "kind": "changed",
-    "size_before": 1314,
-    "size_after": 1314,
-    "crc_before": 133967527,
-    "crc_after": 3742030700,
-    "sha_before": "5abefc3c9f29d229dc78a667ee43734919269debf72f2d4f19aadfbd1261c00d",
-    "sha_after": "35dd3e477caca551f5d95e13e61087f4b8bae8ee85b76f20427f6915353c2346"
-   },
-   {
-    "name": "META-INF/CERT.SF",
-    "kind": "changed",
-    "size_before": 29474,
-    "size_after": 29478,
-    "crc_before": 621614675,
-    "crc_after": 3494898033,
-    "sha_before": "cba0fa80c5014d010b82564629c9a38eb012ab84050c78a7d4c01142b168b527",
-    "sha_after": "2775472051ed04fd3754717d2d22daf86cc2ee398d474265f61f08386d13e578"
-   },
-   {
-    "name": "META-INF/MANIFEST.MF",
-    "kind": "changed",
-    "size_before": 29400,
-    "size_after": 29404,
-    "crc_before": 804637543,
-    "crc_after": 1003976268,
-    "sha_before": "9f81c21c73f988ede901432373496fa5a33f24b990371f5a09bad8732d132bd6",
-    "sha_after": "0103efb74189f0b63266945336a44fa38e2c5036cab79039d0bb394ebce5c557"
-   },
-   {
-    "name": "assets/HeroFighterX_CrazyAI.swf",
-    "kind": "added",
-    "size_before": 0,
-    "size_after": 55956747,
-    "crc_before": -1,
-    "crc_after": 582033435,
-    "sha_before": "",
-    "sha_after": ""
-   },
-   {
-    "name": "assets/HeroFighterX_FullVer.swf",
-    "kind": "removed",
-    "size_before": 35001258,
-    "size_after": 0,
-    "crc_before": 4013592098,
-    "crc_after": -1,
-    "sha_before": "",
-    "sha_after": ""
-   },
-   {
-    "name": "assets/META-INF/AIR/application.xml",
-    "kind": "changed",
-    "size_before": 6744,
-    "size_after": 6778,
-    "crc_before": 460658575,
-    "crc_after": 2916545923,
-    "sha_before": "1621ee4d4c4785ddc61c1484073785e03f205e7df2957decdfab587149098d6b",
-    "sha_after": "481bf22053f5e2670e86eda5c9bd96705c52c5a1619b621d8c7c14f8b2159ae5"
-   },
-   {
-    "name": "assets/META-INF/AIR/license.txt",
-    "kind": "changed",
-    "size_before": 792,
-    "size_after": 792,
-    "crc_before": 1420806054,
-    "crc_after": 3525245041,
-    "sha_before": "1908f28bbfae6b0f069f64f890de944dbcdfb1417cb63e710699d02129248142",
-    "sha_after": "e6b5a9f5905d165dc1ccede1e7897db293b7ffb487283605fe85667c55cc3658"
-   },
-   {
-    "name": "classes.dex",
-    "kind": "changed",
-    "size_before": 3154520,
-    "size_after": 3154596,
-    "crc_before": 1109658543,
-    "crc_after": 1916972623,
-    "sha_before": "c0b9684350db5b4633d09313b6c5bfeead61b7c318ba8737b11da2cc9be43437",
-    "sha_after": "7a71a401aa3b39f47d16e4c3f7a2edeba69ebd6e12ed5f9bcd3c7a61e75f5e07"
-   },
-   {
-    "name": "lib/arm64-v8a/libCore.so",
-    "kind": "removed",
-    "size_before": 21849904,
-    "size_after": 0,
-    "crc_before": 957143709,
-    "crc_after": -1,
-    "sha_before": "",
-    "sha_after": ""
-   },
-   {
-    "name": "lib/arm64-v8a/libysshared.so",
-    "kind": "removed",
-    "size_before": 334376,
-    "size_after": 0,
-    "crc_before": 1108705254,
-    "crc_after": -1,
-    "sha_before": "",
-    "sha_after": ""
-   },
-   {
-    "name": "lib/armeabi-v7a/libCore.so",
-    "kind": "added",
-    "size_before": 0,
-    "size_after": 15370116,
-    "crc_before": -1,
-    "crc_after": 3213979549,
-    "sha_before": "",
-    "sha_after": ""
-   },
-   {
-    "name": "lib/armeabi-v7a/libysshared.so",
-    "kind": "added",
-    "size_before": 0,
-    "size_after": 276159,
-    "crc_before": -1,
-    "crc_after": 2785476688,
-    "sha_before": "",
-    "sha_after": ""
-   },
-   {
-    "name": "resources.arsc",
-    "kind": "changed",
-    "size_before": 185348,
-    "size_after": 185356,
-    "crc_before": 3165442844,
-    "crc_after": 567407000,
-    "sha_before": "2e5931e24a43964f601ff84a6a8b738f200fa0fa2386d1aefdf2e80c6c371e90",
-    "sha_after": "6477d3537ab39e3be4f490626773eb1094a9f98c7300f863f560049ef9f467df"
-   }
-  ],
-  "sections_before": [],
-  "sections_after": [],
-  "overlay_size_before": 0,
-  "overlay_size_after": 0,
-  "overlay_sha_before": "",
-  "overlay_sha_after": "",
-  "swf_offset_before": -1,
-  "swf_offset_after": -1,
-  "swf_sig_before": "",
-  "swf_sig_after": "",
-  "projector_before": null,
-  "projector_after": null,
-  "projector_identical": null,
-  "projector_resources_differ": null,
-  "projector_flash_version_before": "",
-  "projector_flash_version_after": ""
- },
- "notes": [
-  "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
-  "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
-  "candidate: info: container=zip entry='assets/HeroFighterX_CrazyAI.swf' entry_bytes=55956747 entry_sha256=d95110671fba3d2351db123db2b777593926d4640f280a1b4cc26d2d6c26c777",
-  "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
- ],
- "blocks": [
-  {
-   "index": 0,
-   "name_before": "",
-   "name_after": "",
-   "sha_before": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b",
-   "sha_after": "eab8350aa4bee9f76f432effab410150ed1e0df178fa8285bf8f5cc6ac6a3610",
-   "identical": false,
-   "methods_added": 7,
-   "methods_removed": 0,
-   "methods_changed": 73,
-   "methods_unchanged": 5497,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 446,
-   "strings_removed_count": 2,
-   "classes": [
-    {
-     "name": "Data::G",
-     "status": "changed"
-    },
-    {
-     "name": "Data::G_Assets",
-     "status": "changed"
-    },
-    {
-     "name": "Data::GamePlay",
-     "status": "changed"
-    },
-    {
-     "name": "Data::Global",
-     "status": "changed"
-    },
-    {
-     "name": "Game::C",
-     "status": "changed"
-    },
-    {
-     "name": "Game::Obj",
-     "status": "changed"
-    },
-    {
-     "name": "Game::ObjH",
-     "status": "changed"
-    },
-    {
-     "name": "Game::ObjI",
-     "status": "changed"
-    },
-    {
-     "name": "Game::World",
-     "status": "changed"
-    },
-    {
-     "name": "HeroFighterX_fla::MainTimeline",
-     "status": "changed"
-    },
-    {
-     "name": "mx.binding::BindabilityInfo",
-     "status": "changed"
-    }
-   ]
-  },
-  {
-   "index": 1,
-   "name_before": "",
-   "name_after": "Data.Global_PClucasLmi",
-   "sha_before": "",
-   "sha_after": "bfabacda06a5dc35d787fb63d839953938bcbc7118b6507a35d0166fc170062d",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_PClucasLmi",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 2,
-   "name_before": "",
-   "name_after": "Data.PCeasonLmi",
-   "sha_before": "",
-   "sha_after": "db4542bae0e820f77f90de20e44c96354a77a6575ac1a8b447c12409bec8b6bd",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 11,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_PCeasonLmi",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 3,
-   "name_before": "",
-   "name_after": "Data.Global_tigerSpt",
-   "sha_before": "",
-   "sha_after": "690b1edb113a494b3970e20a5cfb82134d71c9a95d34f0253cc2d145f8c38179",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_tigerSpt",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 4,
-   "name_before": "",
-   "name_after": "Data.Global_tienSpt",
-   "sha_before": "",
-   "sha_after": "a8298c31c9c7867befc9c894615ab97975ddc71d5757f1e482408aee446957ba",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_tienSpt",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 5,
-   "name_before": "",
-   "name_after": "Data.Global_tankSpt",
-   "sha_before": "",
-   "sha_after": "bec84f952acd7abf9518151080d899d9ab916b5ae1a36220f7ef920155b731f3",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_tankSpt",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 6,
-   "name_before": "",
-   "name_after": "Data.Global_tank2Spt",
-   "sha_before": "",
-   "sha_after": "8358ed8473e6af0e70c18cf3ca806c498d0d3a31168fab4ee0549e6c5a945a8b",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_tank2Spt",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 7,
-   "name_before": "",
-   "name_after": "Data.G_Assets__ava_tien",
-   "sha_before": "",
-   "sha_after": "f2033ceca6c319e2c057c3fc379f4ddcfa859dd3e0374f1614b1a16e6ebe28c5",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 16,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::G_Assets__ava_tien",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 8,
-   "name_before": "",
-   "name_after": "G_Assets__ava_tiger",
-   "sha_before": "",
-   "sha_after": "b143f7583292639067b2430955330a9e807f62da91c64c7f6279415e0674662b",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 13,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::G_Assets__ava_tiger",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 9,
-   "name_before": "",
-   "name_after": "Data.G_Assets__ava_tank",
-   "sha_before": "",
-   "sha_after": "6a71722ed59e761c8c491b9add6699215af816774272f4dab555488778556d12",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 12,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::G_Assets__ava_tank",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 10,
-   "name_before": "",
-   "name_after": "Data.Global_titanSpt",
-   "sha_before": "",
-   "sha_after": "389bb33db386754ad82f46e3c5a0c92229e2349aadb6cbe546bae2066a4a41d3",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_titanSpt",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 11,
-   "name_before": "",
-   "name_after": "Data.Global_titanLmi",
-   "sha_before": "",
-   "sha_after": "b536b39897765e0e9728ad4bf294820922b0b6e5ab0442795c285858d8ffad77",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_titanLmi",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 12,
-   "name_before": "",
-   "name_after": "Data.G_Assets__ava_titan",
-   "sha_before": "",
-   "sha_after": "5cec05c563174a954e4e8f9ff3c60283ec52da44d1186ca1bc145d3bc8cb03af",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 12,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::G_Assets__ava_titan",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 13,
-   "name_before": "",
-   "name_after": "Data.Global_lincolnLmi",
-   "sha_before": "",
-   "sha_after": "2da6ed91f1a18ea76c6bb847c174452d02a72810f601542a19dccfd4f8eae5b1",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_lincolnLmi",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 14,
-   "name_before": "",
-   "name_after": "Data.Global_lincolnSpt",
-   "sha_before": "",
-   "sha_after": "2b6f84dffc589c63a6eef1bad5ed81db1c98d753001d11cd75ba907af4c005b4",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_lincolnSpt",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 15,
-   "name_before": "",
-   "name_after": "card21",
-   "sha_before": "",
-   "sha_after": "734a38ea9c68d834e5db5c75f7e914283f7c923d8c121b00d80066c44ba1fcb1",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card21",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 16,
-   "name_before": "",
-   "name_after": "card22",
-   "sha_before": "",
-   "sha_after": "4a662d71aada070fd953fffdb083f7d16c5b0c06ee568eeaa6ce05310b9bf60e",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card22",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 17,
-   "name_before": "",
-   "name_after": "card23",
-   "sha_before": "",
-   "sha_after": "a2a2129b16be640c5b9df0d2c15c5b6d22c577dbbf0c6fd0e949c87e54d9fa72",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card23",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 18,
-   "name_before": "",
-   "name_after": "card24",
-   "sha_before": "",
-   "sha_after": "b289bb702ceff47bdf0cb8b89e17f4facc0f9aae83833b56aa26055db422568b",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card24",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 19,
-   "name_before": "",
-   "name_after": "card25",
-   "sha_before": "",
-   "sha_after": "4b57f444098bd468454151f767a8a44400519c7f9e3132e2eaeee4942748d360",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card25",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 20,
-   "name_before": "",
-   "name_after": "card26",
-   "sha_before": "",
-   "sha_after": "cf57b317790fdeb6790b43f7450c1e23800b0cf443808d67797670a6b1dc6535",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card26",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 21,
-   "name_before": "",
-   "name_after": "Data.Global_jeatlesSpt",
-   "sha_before": "",
-   "sha_after": "4c587bd32881f066e8a63b6f52c43502c21412e32076e72c69e700ce439b9746",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 9,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::Global_jeatlesSpt",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 22,
-   "name_before": "",
-   "name_after": "Data.G_Assets__ava_jeatles",
-   "sha_before": "",
-   "sha_after": "424566b4b13ccfa41d12303cc7b63d77cf5f9e7e7522624597f9de72e53a9f0a",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 12,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::G_Assets__ava_jeatles",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 23,
-   "name_before": "",
-   "name_after": "Data.G_Assets__ava_lincoln",
-   "sha_before": "",
-   "sha_after": "433b55ebefa2de7472eb5dbda3cb951d2ebc8e01677e69bc965c1f4c768c8a6a",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 12,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "Data::G_Assets__ava_lincoln",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 24,
-   "name_before": "",
-   "name_after": "card27",
-   "sha_before": "",
-   "sha_after": "5880a5c34247e71d8700a82193053831c85f4549a79457e405ffb52d18de8dd9",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card27",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 25,
-   "name_before": "",
-   "name_after": "card28",
-   "sha_before": "",
-   "sha_after": "a50abd97de0d5eb8b7b98023dadf78932b03265be6360893bdafdda10f0ba32a",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card28",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 26,
-   "name_before": "",
-   "name_after": "card29",
-   "sha_before": "",
-   "sha_after": "19b40658f218298b07b5d2d3db6cce71dda7fdecd2ada4d1a74bcb4673e07dcb",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card29",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 27,
-   "name_before": "",
-   "name_after": "card30",
-   "sha_before": "",
-   "sha_after": "187b36509aaf358b0f1d080922b9176f125c91a2efa517c6cdbd3e46106df0d0",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card30",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 28,
-   "name_before": "",
-   "name_after": "card31",
-   "sha_before": "",
-   "sha_after": "7e6e0172c00083ba1e9095973a7304b939411efc335151b336eefd94c34b5c17",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card31",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 29,
-   "name_before": "",
-   "name_after": "card32",
-   "sha_before": "",
-   "sha_after": "7a266c3867bb0239fae37d8df990b7da839915324324bc311d34a84330437841",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card32",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 30,
-   "name_before": "",
-   "name_after": "card33",
-   "sha_before": "",
-   "sha_after": "6a2189ae186b68fe4f8868928186ddc1c2b94dfd2fba29d4eaf51da35b41e09c",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card33",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 31,
-   "name_before": "",
-   "name_after": "card34",
-   "sha_before": "",
-   "sha_after": "0e3b95f822e19745b284c536f74895d6d994a0a4037c0e1f313a5efe39e80bc3",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card34",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 32,
-   "name_before": "",
-   "name_after": "card35",
-   "sha_before": "",
-   "sha_after": "47e981d67f9b47e8d73dfc3d35e2adc48f65780c900f68f072f82efabb979357",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card35",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 33,
-   "name_before": "",
-   "name_after": "card36",
-   "sha_before": "",
-   "sha_after": "3ec8684e600961394cc917c3520a4e2567d5731b8201c8502d538b846c6d4032",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card36",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 34,
-   "name_before": "",
-   "name_after": "card37",
-   "sha_before": "",
-   "sha_after": "f803f339d8eeeb8241b8584a5fa845c92ccb1348e5b00a71b3a594269a15aacd",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card37",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 35,
-   "name_before": "",
-   "name_after": "card38",
-   "sha_before": "",
-   "sha_after": "38289e6276c019223131cfa5b585df0b674d3be13a9a3a268ec58ba1f222beb9",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card38",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 36,
-   "name_before": "",
-   "name_after": "card39",
-   "sha_before": "",
-   "sha_after": "8aaec9db663fc7b4e20e452e9e4a6b9bc2c5b7eca1d03a2875e60cd2cb427a04",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card39",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 37,
-   "name_before": "",
-   "name_after": "card40",
-   "sha_before": "",
-   "sha_after": "06d16a59011d0f638709b8f4a351e8001784f56e330adb35f93cb2b3298ba523",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card40",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 38,
-   "name_before": "",
-   "name_after": "card41",
-   "sha_before": "",
-   "sha_after": "9a21886d5cfbb50743cad18ddbebb7352a8ca669ee2cb417a92c3c8b3e52ab08",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card41",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 39,
-   "name_before": "",
-   "name_after": "card42",
-   "sha_before": "",
-   "sha_after": "9065bfd2f702049018e1d5c13322ea7465277c171e17fc7c73b59c5c18c67f23",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card42",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 40,
-   "name_before": "",
-   "name_after": "card43",
-   "sha_before": "",
-   "sha_after": "ae9bf3765a4293d47c37b241045e97f58ce5424461f51951edf76b98dcda0daf",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card43",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 41,
-   "name_before": "",
-   "name_after": "card44",
-   "sha_before": "",
-   "sha_after": "f93fe6dcb1e36eb74c3af7ab7bed5fc609593e97e870ded2f5bed3264debce78",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card44",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 42,
-   "name_before": "",
-   "name_after": "card45",
-   "sha_before": "",
-   "sha_after": "e98f3be77636ec43b47fa83208580cab23a9da0b810bde2439d7486cc704fbfb",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card45",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 43,
-   "name_before": "",
-   "name_after": "card46",
-   "sha_before": "",
-   "sha_after": "d5cffb09f46c68771eda3730c842f7c752b613719e1235b02907033bca8d0c92",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card46",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 44,
-   "name_before": "",
-   "name_after": "card47",
-   "sha_before": "",
-   "sha_after": "57d9dc9f0bbfcc5d5f59cb5af75f41cce5cec444371bbee60208b69da1204256",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card47",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 45,
-   "name_before": "",
-   "name_after": "card48",
-   "sha_before": "",
-   "sha_after": "2a0d3f1287dfc2bc6a8e87182374e1f98c25e9970c87e7e46e4544da937d46b0",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card48",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 46,
-   "name_before": "",
-   "name_after": "card49",
-   "sha_before": "",
-   "sha_after": "c1fc4ea2e91763371985d453d8d998aa44eeadede2bf8dcf317f331e564d1dfd",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card49",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 47,
-   "name_before": "",
-   "name_after": "card50",
-   "sha_before": "",
-   "sha_after": "65807a76c10bf3cd508906ee465dcca1c1a47c947820e836b70c7477bd885b3a",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 17,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "card50",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 48,
-   "name_before": "",
-   "name_after": "button_move_39",
-   "sha_before": "",
-   "sha_after": "edd3dede4a74c40ef151a381cf242b669e2fd510336f20f93a238a0870a70d15",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 14,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "button_move_39",
-     "status": "added"
-    }
-   ]
-  },
-  {
-   "index": 49,
-   "name_before": "",
-   "name_after": "button_move_40",
-   "sha_before": "",
-   "sha_after": "20172999bcdfeb91a95932d92bb4adf2fddd7d3c53a059aea731546c33210e63",
-   "identical": false,
-   "methods_added": 3,
-   "methods_removed": 0,
-   "methods_changed": 0,
-   "methods_unchanged": 0,
-   "methods_ambiguous": 0,
-   "before_complete": true,
-   "after_complete": true,
-   "notes": [],
-   "strings_added_count": 14,
-   "strings_removed_count": 0,
-   "classes": [
-    {
-     "name": "<orphan>",
-     "status": "added"
-    },
-    {
-     "name": "button_move_40",
-     "status": "added"
-    }
-   ]
-  }
- ]
 }
