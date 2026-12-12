@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 17:20:54
+Generated (UTC): 2026-12-12 17:46:30
 
 BASELINE (before)
-  path     : /tmp/opencode/hf-work/downloads/HeroFighter_v0.7_browser.swf
+  path     : downloads/HeroFighter_v0.7_browser.swf
   sha256   : 19b99855b63923941366281b2311c44023a8663d64c1de88ecedf93b4bd30920
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /tmp/opencode/hf-work/downloads/Boss_Duel_v0.14.swf
+  path     : downloads/Boss_Duel_v0.14.swf
   sha256   : 01ae2d8f7ec013c38227c2e2cd1f20bb9fb2fe8b1b31f9d4efab8c4ba6e67989
   signature: FWS  SWF version 10
 
@@ -30,7 +30,7 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
@@ -160,16 +160,17 @@ SWF TAG CONTENT CHANGES (91 tag(s))
 
 RISK FINDINGS (heuristic — manual review required)
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_3039() -> void @pushstring string#18603
       evidence: 'http://hf-empire.top/forum'
+      block 1: method anonymous_3039() -> void @pushstring string#18603
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.top/forum'
   [MEDIUM]         modified_logic     5 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/0 (+109/-86); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.<init>/0 (+296/-2); Web_misc::SelectCharPanel.<cinit>/0 (+30/-2)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/0 (+109/-86); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.<init>/0 (+296/-2); Web_misc::SelectCharPanel.<cinit>/0 (+30/-2)
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.com/forum'
   [MEDIUM]         string_flood       231 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
@@ -2603,6 +2604,7 @@ ADDED CONSTANT STRINGS (showing 40 of 231)
 
 NOTES / INCOMPLETE ANALYSIS
   * baseline: info: mochicrypt decrypted payload -> swf_sha256=25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9 bytes=31158958
+  * container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

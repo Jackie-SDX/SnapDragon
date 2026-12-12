@@ -1,7 +1,7 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-12 17:42:50
+Generated (UTC): 2026-12-12 17:50:10
 
 BASELINE (before)
   path     : baseline_vanilla.swf
