@@ -144,6 +144,45 @@ relative to the browser v0.7 baseline.
   matching the v0.7 era. That is a useful sanity check: a “mod” shipping a v28 SWF
   would be a different product generation.
 
+## Projector identity & Flash Player version
+
+Every PE input in the collection is fingerprinted with
+`swf-abc-diff projector-info`: a two-tier identity of the Flash
+projector image (PE headers + section raw data, with the appended
+game SWF excluded from the hash) plus the runtime view (machine +
+per-section content hashes, `.rsrc` excluded), together with the
+embedded **Flash Player** version read from the `VERSIONINFO`
+resource. Machine-readable rollup: `PROJECTOR-INDEX.csv`.
+
+| Metric | Value |
+|--------|------:|
+| PE files fingerprinted | 61 |
+| Flash projectors (embedded SWF recovered) | **56** |
+| Non-projector PEs (protected/encrypted, no SWF) | 5 |
+| Distinct runtime fingerprints | 14 |
+| PE machine types | amd64 (0x8664) ×4, i386 (0x014c) ×57 |
+
+**Embedded Flash Player versions** (from the projector's
+`VERSIONINFO`):
+
+| Flash Player | Files | Note |
+|--------------|------:|------|
+| 11.4.402.278 | 50 | the stock Adobe projector most HF mods are built on |
+| 30.0.0.113 | 4 | modern re-published projector (64-bit-era player) |
+| 10.3.183.11 | 1 | older player kept by one offline build |
+| 11.1.102.55 | 1 | older player kept by one offline build |
+
+The dominant runtime fingerprint `70d969aacabd9f23…` (34 files) is the same
+Adobe projector binary shared across the HFE/BD-skin family; the
+remaining 13 fingerprints are repackaged or tool-specific
+projector images (e.g. the 4 files on Flash Player 30).
+
+The 5 PEs that report **no** embedded SWF are exactly the
+protected/encrypted executables listed under
+*Failures* below — their identity is recorded
+(`PE machine`, COFF timestamp, runtime fingerprint, version
+resource) even though no game payload is recoverable.
+
 ## Failures (11) — expected, not silent
 
 | Class | Files | Reason |

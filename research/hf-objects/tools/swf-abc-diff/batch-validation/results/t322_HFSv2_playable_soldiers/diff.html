@@ -57,7 +57,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <body>
 <header>
   <h1>SWF / ActionScript Bytecode Diff</h1>
-  <p class="meta">Generated 2026-12-07 01:18:04 UTC ·
+  <p class="meta">Generated 2026-12-12 18:38:38 UTC ·
   heuristic risk indicators — not a security verdict · analysis <span class='badge sev-critical'>PARTIAL</span></p>
 </header>
 
@@ -66,21 +66,21 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   <p><strong>Status:</strong> partial · <strong>Category:</strong> <code>suspicious_changes_detected</code></p>
   <p>Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 5231 method(s) with substantial bytecode changes: ErrorField.SparkDownloadProgressBar.as$645:ErrorFi. This is NOT a malware verdict — inspect the evidence before trusting the mod.</p>
   <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
-  <details><summary>Limitations (5)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li><li>2260 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.</li></ul></details>
+  <details><summary>Limitations (5)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.</li><li>2260 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.</li></ul></details>
 </section>
 
 <section class="grid">
   <div class="card">
     <h3>Baseline (before)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/tmp/opencode/baseline/vanilla.swf</div>
+    <div class="meta">vanilla.swf</div>
     <div class="hash">42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
   <div class="card">
     <h3>Candidate (after)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t322_HFSv2_playable_soldiers/extracted.swf</div>
+    <div class="meta">extracted.swf</div>
     <div class="hash">1c017ea9d3203c57a807c01686bfcfb14a08a1f36cefe3131d11333b65765952</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
@@ -101,8 +101,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <h2>Risk findings</h2>
 <table>
 <thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
-<tbody><tr><td><span class='badge sev-high'>high</span></td><td>modified_logic</td><td>5231 method(s) with substantial bytecode changes: ErrorField.SparkDownloadProgressBar.as$645:ErrorField::labelFormat/0 (+8/-1); ErrorField.show/1 (+45/-0); _Console_mx_managers_SystemManager.&lt;init&gt;/0 (+8/-0); _Console_mx_managers_SystemManager.allowDomain/0 (+29/-0); _Console_mx_managers_SystemManager.allowInsecureDomain/0 (+21/-0); _Console_mx_managers_SystemManager.create/0 (+19/-0); _Console_mx_managers_SystemManager.info/0 (+46/-0); _Console_mx_managers_SystemManager.preloadedRSLs/0 (+13/-0); mx.core::Singleton.&lt;cinit&gt;/0 (+8/-0); mx.core::Singleton.getInstance/1 (+10/-0); mx.events::FlexEvent.&lt;cinit&gt;/0 (+31/-0); mx.events::SandboxMouseEvent.&lt;cinit&gt;/0 (+22/-0); mx.events::SandboxMouseEvent.marshal/1 (+31/-0); mx.managers::SystemManager.getChildListIndex/2 (+22/-0); mx.managers::SystemManager.getSWFRoot/1 (+50/-0)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">ErrorField.SparkDownloadProgressBar.as$645:ErrorField::labelFormat/0 (+8/-1); ErrorField.show/1 (+45/-0); _Console_mx_managers_SystemManager.&lt;init&gt;/0 (+8/-0); _Console_mx_managers_SystemManager.allowDomain/0 (+29/-0); _Console_mx_managers_SystemManager.allowInsecureDomain/0 (+21/-0); _Console_mx_managers_SystemManager.create/0 (+19/-0); _Console_mx_managers_SystemManager.info/0 (+46/-0); _Console_mx_managers_SystemManager.preloadedRSLs/0 (+13/-0); mx.core::Singleton.&lt;cinit&gt;/0 (+8/-0); mx.core::Singleton.getInstance/1 (+10/-0); mx.events::FlexEvent.&lt;cinit&gt;/0 (+31/-0); mx.events::SandboxMouseEvent.&lt;cinit&gt;/0 (+22/-0); mx.events::SandboxMouseEvent.marshal/1 (+31/-0); mx.managers::SystemManager.getChildListIndex/2 (+22/-0); mx.managers::SystemManager.getSWFRoot/1 (+50/-0)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;http://ztage.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional</div><pre class="evidence">&#x27;http://ztage.com/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>57 non-ABC tag payload(s) changed (codes: [36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+<tbody><tr><td><span class='badge sev-high'>high</span></td><td>modified_logic</td><td>5231 method(s) with substantial bytecode changes: ErrorField.SparkDownloadProgressBar.as$645:ErrorField::labelFormat/0 (+8/-1); ErrorField.show/1 (+45/-0); _Console_mx_managers_SystemManager.&lt;init&gt;/0 (+8/-0); _Console_mx_managers_SystemManager.allowDomain/0 (+29/-0); _Console_mx_managers_SystemManager.allowInsecureDomain/0 (+21/-0); _Console_mx_managers_SystemManager.create/0 (+19/-0); _Console_mx_managers_SystemManager.info/0 (+46/-0); _Console_mx_managers_SystemManager.preloadedRSLs/0 (+13/-0); mx.core::Singleton.&lt;cinit&gt;/0 (+8/-0); mx.core::Singleton.getInstance/1 (+10/-0); mx.events::FlexEvent.&lt;cinit&gt;/0 (+31/-0); mx.events::SandboxMouseEvent.&lt;cinit&gt;/0 (+22/-0); mx.events::SandboxMouseEvent.marshal/1 (+31/-0); mx.managers::SystemManager.getChildListIndex/2 (+22/-0); mx.managers::SystemManager.getSWFRoot/1 (+50/-0)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">ErrorField.SparkDownloadProgressBar.as$645:ErrorField::labelFormat/0 (+8/-1); ErrorField.show/1 (+45/-0); _Console_mx_managers_SystemManager.&lt;init&gt;/0 (+8/-0); _Console_mx_managers_SystemManager.allowDomain/0 (+29/-0); _Console_mx_managers_SystemManager.allowInsecureDomain/0 (+21/-0); _Console_mx_managers_SystemManager.create/0 (+19/-0); _Console_mx_managers_SystemManager.info/0 (+46/-0); _Console_mx_managers_SystemManager.preloadedRSLs/0 (+13/-0); mx.core::Singleton.&lt;cinit&gt;/0 (+8/-0); mx.core::Singleton.getInstance/1 (+10/-0); mx.events::FlexEvent.&lt;cinit&gt;/0 (+31/-0); mx.events::SandboxMouseEvent.&lt;cinit&gt;/0 (+22/-0); mx.events::SandboxMouseEvent.marshal/1 (+31/-0); mx.managers::SystemManager.getChildListIndex/2 (+22/-0); mx.managers::SystemManager.getSWFRoot/1 (+50/-0)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;http://ztage.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body</div><pre class="evidence">&#x27;http://ztage.com/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>57 non-ABC tag payload(s) changed (codes: [36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
 </table>
+
+
 
 <h2>SWF tag census delta</h2>
 <table>
@@ -24134,7 +24136,7 @@ Shift+Q: Quit
 Shift+M: Auto Zoom On/Off
 Shift+H: Resolution High/Low</code></li><li><code>FocusManager.getChildIndex failed</code></li><li><code>HFE v0.1.5</code></li><li><code>Microsoft JhengHei, Arial</code></li><li><code>Microsoft JhengHei, Arial Unicode MS</code></li><li><code>Temple&#x27;s Gate</code></li><li><code>http://ztage.com/forum</code></li><li><code>ver 0.7</code></li></ul>
 
-<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+<h2>Notes</h2><ul><li>container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer</li><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
 
 
 <footer>
