@@ -1,16 +1,16 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-12 17:46:11
+Generated (UTC): 2026-12-12 17:54:36
 
 BASELINE (before)
-  path     : baseline_vanilla.swf
+  path     : vanilla.swf
   sha256   : 42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : files/HFE v1.exe
-  sha256   : a1b2cbc2f16c2bfcc7e19981c5f60d37ea9b5f19701ff5cb46c5fa228c70bbf3
+  path     : extracted.swf
+  sha256   : d7082c45a44759df691834e1ea39c04e708279cb244be227599e974fd25f038b
   signature: FWS  SWF version 10
 
 SUMMARY
@@ -20,7 +20,7 @@ SUMMARY
     (? = ambiguous: unreferenced methods with no reliable cross-file correspondence — NOT counted as confirmed changes)
   Strings  + / −        : 388 / 47
   Tag content changes   : 74
-  Risk findings         : 22
+  Risk findings         : 20
   Analysis complete     : NO — partial
 
 ANALYSIS VERDICT
@@ -34,11 +34,6 @@ ANALYSIS VERDICT
     - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 2260 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
-
-CONTAINER DIFF (mismatch)
-  note: container kinds differ: baseline=raw, candidate=pe
-  candidate: Flash Player 11.4.402.278 (StringFileInfo ProductVersion) | fp efc9364ea95f2866… | rt 4efe15c3b2f7eb41… | swf FWS@8834992
-            Shockwave Flash · Adobe Systems, Inc.
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DoABC                    (# 82)       2 →      3   Δ +1
@@ -238,10 +233,6 @@ RISK FINDINGS (heuristic — manual review required)
       evidence: Console.AddClickAwayAd/0: 0020: coerce flash.net::SharedObject
   [LOW]            tag_change         70 non-ABC tag payload(s) changed (codes: [14, 36, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
-  [INFO]           container          container kinds differ: baseline=raw, candidate=pe
-  [INFO]           projector_identity Candidate input is a Flash Player 11.4.402.278 projector — packaging evidence only
-      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
-      evidence: Flash Player 11.4.402.278 (StringFileInfo ProductVersion); image sha256=efc9364ea95f286613cc93a606ac69a15afd54d38870ce7ec9f5ccb262650f89; runtime sha256=4efe15c3b2f7eb416be9857ced866a0802c001b1530aa298674b34e7369cedd8; swf FWS@8834992
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'
@@ -46265,7 +46256,7 @@ REMOVED CONSTANT STRINGS (showing 20 of 47)
   - 'Small Hut v2'
 
 NOTES / INCOMPLETE ANALYSIS
-  * container: container kinds differ: baseline=raw, candidate=pe
+  * container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.
