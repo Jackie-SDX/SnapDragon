@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 15:36:50
+Generated (UTC): 2026-12-12 18:46:40
 
 BASELINE (before)
-  path     : /tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 
 CANDIDATE (after)
-  path     : /tmp/opencode/hfx/apks/HeroFighterX_ChaoticWorld-armv8.apk
+  path     : files/HeroFighterX_ChaoticWorld-armv8.apk
   sha256   : a4fa6bd92ae3fad841bc361ef03f50cf0b490aba49a27c2958b43565e7f4d69d
   signature: CWS  SWF version 28
 
@@ -20,20 +20,38 @@ SUMMARY
     (? = ambiguous: unreferenced methods with no reliable cross-file correspondence — NOT counted as confirmed changes)
   Strings  + / −        : 3633 / 6964
   Tag content changes   : 874
-  Risk findings         : 105
+  Risk findings         : 109
   Analysis complete     : NO — partial
 
 ANALYSIS VERDICT
   status   : partial
   category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
-  summary  : Matching incomplete: 368 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 23 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: HeroFighterX_fla::----_-__.AskUpdateAppRun/0; added code references navigateToURL: HeroFighterX_fla::----_-__.---__-__---/0; added code references navigateToURL: HeroFighterX_fla::----_-__.AskCodeRun/0. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  summary  : Matching incomplete: 368 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 24 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: HeroFighterX_fla::----_-__.AskUpdateAppRun/0; added code references navigateToURL: HeroFighterX_fla::----_-__.---__-__---/0; added code references navigateToURL: HeroFighterX_fla::----_-__.AskCodeRun/0. This is NOT a malware verdict — inspect the evidence before trusting the mod.
   limitations:
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 368 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (zip)
+  members + / − / ~ : 1 / 1 / 8
+  manifest deltas:
+    package          'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterx1chaoticworld'
+    activities+      '' → 'air.com.martialstudio.herofighterx1chaoticworld.AIRAppEntry'
+    activities-      'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''
+  file changes (sample):
+    ~ AndroidManifest.xml  9556 → 9664  sha 6ebe43f6c446… → 82d8cf21b9e4…
+    ~ META-INF/CERT.RSA  1314 → 1314  sha 5abefc3c9f29… → f31cc3f3e578…
+    ~ META-INF/CERT.SF  29474 → 29479  sha cba0fa80c501… → d1fb89ff6c8c…
+    ~ META-INF/MANIFEST.MF  29400 → 29405  sha 9f81c21c73f9… → c9c8ad2808e0…
+    a assets/HeroFighterX_ChaoticWorld.swf  size=69657812
+    ~ assets/META-INF/AIR/application.xml  6744 → 6798  sha 1621ee4d4c47… → fe6c1dcd2f90…
+    ~ assets/META-INF/AIR/license.txt  792 → 792  sha 1908f28bbfae… → 6852c98c7b12…
+    ~ classes.dex  3154520 → 3154652  sha c0b9684350db… → 874c3834d165…
+    ~ resources.arsc  185348 → 185360  sha 2e5931e24a43… → 22f381442e81…
+    … 1 more member(s) (see JSON)
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineShape              (#  2)     174 →    239   Δ +65
@@ -218,6 +236,9 @@ RISK FINDINGS (heuristic — manual review required)
   [CRITICAL]       api_increase       API reference count increased for navigateToURL: 18 → 24
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: HeroFighterX_fla::----_-__.AskUpdateAppRun/0: 0d95: findpropstrict flash.net::navigateToURL
+  [HIGH]           manifest_change    APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterx1chaoticworld'
+      detail: field=package
+      evidence: package: air.com.martialstudio.herofighterx1 → air.com.martialstudio.herofighterx1chaoticworld
   [HIGH]           tag_change         224 DoABC tag(s) added/removed at container level
       evidence: added DoABC idx_b=None idx_a=6; added DoABC idx_b=None idx_a=1275; added DoABC idx_b=None idx_a=1276; added DoABC idx_b=None idx_a=1277; added DoABC idx_b=None idx_a=1278; added DoABC idx_b=None idx_a=1279
   [HIGH]           new_class          555 class(es) added: *::AuthenticationAgent, *::AuthenticationMessageResponder, *::ClusterMessageResponder, *::CursorQueueItem, *::DirectHTTPMessageResponder, *::FactoryInfo, *::HTTPOperation, *::ListCollectionViewBookmark, *::ListCollectionViewCursor, *::LocaleID, *::LocaleRegistry, *::ModuleInfo, *::ModuleInfoProxy, *::ModuleManagerImpl, *::NetConnectionMessageResponder, *::PendingSend, *::PollCommandMessageResponder, *::ResourceEventDispatcher, *::ResourceModuleInfo, *::StyleEventDispatcher (+535 more)
@@ -239,17 +260,22 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Data::AMF_util.RegisterClassAlias/1 (+65/-13); Data::Action.<cinit>/0 (+1952/-481); Data::Action.<init>/3 (+47/-0); Data::ActionGroup.<init>/0 (+66/-6); Data::Attack.<cinit>/0 (+190/-27); Data::Attack.AttackWN/1 (+365/-76); Data::Attack.CopyRefAttributes/2 (+222/-36); Data::AttackingInfo.<init>/8 (+137/-17); Data::Bg.<init>/0 (+166/-27); Data::Bg.AllLayersReady/0 (+86/-7); Data::Bg.CleanCache/0 (+75/-27); Data::Bg.CreateUnfinishedLayerFromCap/0 (+267/-43); Data::Bg.DrawOnStage/7 (+1899/-784); Data::Bg.GenLayers/0 (+54/-7); Data::Bg.GenObjBg/1 (+130/-21)
   [HIGH]           suspicious_string  Added credential-related string: 'displayAsPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #9719 'displayAsPassword'
       evidence: 'displayAsPassword'
+      block 1: multiname #9719 'displayAsPassword'
   [HIGH]           suspicious_string  Added credential-related string: 'show_password'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #1855 'show_password'
       evidence: 'show_password'
+      block 1: multiname #1855 'show_password'
   [HIGH]           api_increase       API reference count increased for HTTPService: 9 → 39
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: <orphan>.#3897/0: 0002: findpropstrict mx.rpc.http::HTTPService
   [HIGH]           api_increase       API reference count increased for NetConnection: 0 → 2
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: <orphan>.SendSave2/0: 0002: findpropstrict flash.net::NetConnection
+  [MEDIUM]         manifest_change    activities added: air.com.martialstudio.herofighterx1chaoticworld.AIRAppEntry
+      detail: field=activities+
+      evidence: activities+:  → air.com.martialstudio.herofighterx1chaoticworld.AIRAppEntry
   [MEDIUM]         structure          DoABC tag count changed: 1 → 225
   [MEDIUM]         tag_change         44 DefineBinaryData tag(s) added
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
@@ -356,17 +382,33 @@ RISK FINDINGS (heuristic — manual review required)
       
   [MEDIUM]         removed_class      101 class(es) removed: AuthenticationAgent, AuthenticationMessageResponder, ClusterMessageResponder, CursorQueueItem, Data::Global_z_icemanLmi, DirectHTTPMessageResponder, FactoryInfo, Game::ObjBg, Game::ObjE, Game::ObjH, Game::ObjH_bars, Game::ObjH_barsH, Game::Sfx, HTTPOperation, HeroFighterX_fla::MainTimeline, ListCollectionViewBookmark, ListCollectionViewCursor, LocaleID, LocaleRegistry, Main
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #22 'flash.events::EventDispatcher'; block 1: multiname #8505 'flash.events::EventDispatcher'; block 8: multiname #4 'flash.events::EventDispatcher'; block 9: multiname #4 'flash.events::EventDispatcher'; block 10: multiname #5 'flash.events::EventDispatcher'; block 13: multiname #4 'flash.events::EventDispatcher' (+6 more)
       evidence: 'EventDispatcher'
+      block 0: multiname #22 'flash.events::EventDispatcher'
+      block 1: multiname #8505 'flash.events::EventDispatcher'
+      block 8: multiname #4 'flash.events::EventDispatcher'
+      block 9: multiname #4 'flash.events::EventDispatcher'
+      block 10: multiname #5 'flash.events::EventDispatcher'
+      block 13: multiname #4 'flash.events::EventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'flash.events:EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: namespace #4 'flash.events:EventDispatcher'; block 1: namespace #517 'flash.events:EventDispatcher'
       evidence: 'flash.events:EventDispatcher'
+      block 0: namespace #4 'flash.events:EventDispatcher'
+      block 1: namespace #517 'flash.events:EventDispatcher'
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #13 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #2076 'http://adobe.com/AS3/2006/builtin'; block 185: namespace #58 'http://adobe.com/AS3/2006/builtin'; block 192: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 219: namespace #51 'http://adobe.com/AS3/2006/builtin'; block 220: namespace #1 'http://adobe.com/AS3/2006/builtin'
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #13 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #2076 'http://adobe.com/AS3/2006/builtin'
+      block 185: namespace #58 'http://adobe.com/AS3/2006/builtin'
+      block 192: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 219: namespace #51 'http://adobe.com/AS3/2006/builtin'
+      block 220: namespace #1 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.adobe.com/2006/flex/mx/internal'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #7 'http://www.adobe.com/2006/flex/mx/internal'; block 1: namespace #631 'http://www.adobe.com/2006/flex/mx/internal'
       evidence: 'http://www.adobe.com/2006/flex/mx/internal'
+      block 0: namespace #7 'http://www.adobe.com/2006/flex/mx/internal'
+      block 1: namespace #631 'http://www.adobe.com/2006/flex/mx/internal'
   [MEDIUM]         string_flood       3633 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [MEDIUM]         api_increase       API reference count increased for SharedObject: 33 → 36
@@ -378,6 +420,9 @@ RISK FINDINGS (heuristic — manual review required)
   [MEDIUM]         api_increase       API reference count increased for getDefinitionByName: 38 → 62
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: HeroFighterX_fla::----_-__.DrawGamePad/0: 2a98: findpropstrict flash.utils::getDefinitionByName
+  [LOW]            container_files    APK file inventory changed: +1 / −1 / ~8
+      detail: Compare the file list (and hashes for changed members) before trusting the package.
+      evidence: changed AndroidManifest.xml; changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; added assets/HeroFighterX_ChaoticWorld.swf; removed assets/HeroFighterX_FullVer.swf; changed assets/META-INF/AIR/application.xml; changed assets/META-INF/AIR/license.txt
   [LOW]            tag_change         189 non-ABC tag payload(s) changed (codes: [2, 11, 14, 21, 22, 32, 35, 36, 39, 75, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
   [LOW]            api_reference      added code references Security: *::DirectHTTPMessageResponder.securityErrorHandler/1
@@ -551,6 +596,9 @@ RISK FINDINGS (heuristic — manual review required)
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Storys::-------_-_.---_-_----/1: 0026: findpropstrict XML
   [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 75 in changed methods
+  [INFO]           manifest_change    Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''
+      detail: field=activities-
+      evidence: activities-: air.com.martialstudio.herofighterx1.AIRAppEntry → 
   [INFO]           api_increase       API reference count increased for getTimer: 192 → 206
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: HeroFighterX_fla::----_-__.-___-_/1: 1345: findpropstrict flash.utils::getTimer

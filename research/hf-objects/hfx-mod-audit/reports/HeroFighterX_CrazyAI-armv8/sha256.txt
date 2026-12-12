@@ -1,2 +1,2 @@
-f3e2f5df517dd38b33c046bf6a7cea5732a18ab6eb0cb8f116af4867703d09ca  /tmp/opencode/hfx/apks/HeroFighterX_CrazyAI-armv8.apk
-ddd6d9e35fc2dd81ac0b3cd75f7e8d750a380f3a3523b53784bde7f2ed047d41  /tmp/opencode/hfx/extracted/HeroFighterX_CrazyAI-armv8.swf
+f3e2f5df517dd38b33c046bf6a7cea5732a18ab6eb0cb8f116af4867703d09ca  files/HeroFighterX_CrazyAI-armv8.apk
+ddd6d9e35fc2dd81ac0b3cd75f7e8d750a380f3a3523b53784bde7f2ed047d41  extracted/HeroFighterX_CrazyAI-armv8.swf

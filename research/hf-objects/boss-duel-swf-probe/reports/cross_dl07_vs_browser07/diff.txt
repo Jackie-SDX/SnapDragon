@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 17:23:19
+Generated (UTC): 2026-12-12 18:42:36
 
 BASELINE (before)
-  path     : /tmp/opencode/hf-work/downloads/HF_v0.7_downloadable.swf
+  path     : downloads/HF_v0.7_downloadable.swf
   sha256   : 6fcbcb1fd1c9b485fc9c8c6b36ff258d673bceb915673875580c3b48a2e44a70
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /tmp/opencode/hf-work/downloads/HFv0.7_unencrypted_browser.swf
+  path     : downloads/HFv0.7_unencrypted_browser.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
@@ -31,7 +31,7 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 2068 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
 
@@ -42630,6 +42630,9 @@ UNIFIED BYTECODE DIFFS (5324 changed method(s); showing up to 80 methods)
 
 REMOVED CONSTANT STRINGS (showing 1 of 1)
   - 'c862232051e0a94e1c3609b3916ddb17'
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

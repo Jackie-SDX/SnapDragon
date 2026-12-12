@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 15:36:27
+Generated (UTC): 2026-12-12 18:46:59
 
 BASELINE (before)
-  path     : /tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 
 CANDIDATE (after)
-  path     : /tmp/opencode/hfx/apks/HeroFighterX_CrazyAI-armv7.apk
+  path     : files/HeroFighterX_CrazyAI-armv7.apk
   sha256   : 98235981ad4c3b9343dc22a14630ea91f27b02e19a8d6f2b03c85d51821673f2
   signature: CWS  SWF version 28
 
@@ -19,19 +19,43 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 154 / 0 / 73 / 0 / 5497
   Strings  + / −        : 593 / 2
   Tag content changes   : 185
-  Risk findings         : 9
+  Risk findings         : 17
   Analysis complete     : yes
 
 ANALYSIS VERDICT
   status   : complete
   category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
-  summary  : Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 49 DoABC tag(s) added/removed at container level; 98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, ; 61 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  summary  : Changes relative to baseline include 4 high/critical heuristic finding(s) requiring manual review: APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighter; 49 DoABC tag(s) added/removed at container level; 98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, . This is NOT a malware verdict — inspect the evidence before trusting the mod.
   limitations:
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (zip)
+  members + / − / ~ : 3 / 3 / 8
+  manifest deltas:
+    package          'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterx1crazyai'
+    activities+      '' → 'air.com.martialstudio.herofighterx1crazyai.AIRAppEntry'
+    activities-      'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''
+    abis+            '' → 'armeabi-v7a'
+    abis-            'arm64-v8a' → ''
+    native_libs+     '' → 'lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so'
+    native_libs-     'lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so' → ''
+  file changes (sample):
+    ~ AndroidManifest.xml  9556 → 9612  sha 6ebe43f6c446… → 5cf31cd9eefb…
+    ~ META-INF/CERT.RSA  1314 → 1314  sha 5abefc3c9f29… → 35dd3e477cac…
+    ~ META-INF/CERT.SF  29474 → 29478  sha cba0fa80c501… → 2775472051ed…
+    ~ META-INF/MANIFEST.MF  29400 → 29404  sha 9f81c21c73f9… → 0103efb74189…
+    a assets/HeroFighterX_CrazyAI.swf  size=55956747
+    ~ assets/META-INF/AIR/application.xml  6744 → 6778  sha 1621ee4d4c47… → 481bf22053f5…
+    ~ assets/META-INF/AIR/license.txt  792 → 792  sha 1908f28bbfae… → e6b5a9f5905d…
+    ~ classes.dex  3154520 → 3154596  sha c0b9684350db… → 7a71a401aa3b…
+    a lib/armeabi-v7a/libCore.so  size=15370116
+    a lib/armeabi-v7a/libysshared.so  size=276159
+    ~ resources.arsc  185348 → 185356  sha 2e5931e24a43… → 6477d3537ab3…
+    … 3 more member(s) (see JSON)
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineShape              (#  2)     174 →    209   Δ +35
@@ -119,6 +143,9 @@ SWF TAG CONTENT CHANGES (185 tag(s))
   … 125 more tag changes (see JSON)
 
 RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           manifest_change    APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterx1crazyai'
+      detail: field=package
+      evidence: package: air.com.martialstudio.herofighterx1 → air.com.martialstudio.herofighterx1crazyai
   [HIGH]           tag_change         49 DoABC tag(s) added/removed at container level
       evidence: added DoABC idx_b=None idx_a=1261; added DoABC idx_b=None idx_a=1262; added DoABC idx_b=None idx_a=1263; added DoABC idx_b=None idx_a=1264; added DoABC idx_b=None idx_a=1265; added DoABC idx_b=None idx_a=1271
   [HIGH]           new_class          98 class(es) added: <orphan>, Data::Global_PClucasLmi, <orphan>, Data::Global_PCeasonLmi, <orphan>, Data::Global_tigerSpt, <orphan>, Data::Global_tienSpt, <orphan>, Data::Global_tankSpt, <orphan>, Data::Global_tank2Spt, <orphan>, Data::G_Assets__ava_tien, <orphan>, Data::G_Assets__ava_tiger, <orphan>, Data::G_Assets__ava_tank, <orphan>, Data::Global_titanSpt (+78 more)
@@ -127,20 +154,53 @@ RISK FINDINGS (heuristic — manual review required)
   [HIGH]           modified_logic     61 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Data::G.<cinit>/0 (+50/-1); Data::G_Assets.<cinit>/0 (+18/-0); Data::GamePlay.Init/3 (+118/-0); Data::GamePlay.Init_BattleMode/0 (+361/-0); Data::Global.<cinit>/0 (+1680/-175); Data::Global.CalcObjLevel/3 (+388/-8); Data::Global.ClearRuleParameters/0 (+18/-0); Data::Global.GetHeroWithStar/4 (+11/-0); Data::Global.SetRuleParameters/3 (+83/-7); Data::Global.SetStrDef/1 (+449/-0); Data::Global.SptFilesToLoad_push/1 (+53/-0); Data::Global.StartLoad/0 (+51/-1); Game::Obj.SetA/3 (+22/-0); Game::ObjH.AI/0 (+424/-0); Game::ObjH.A_Custom/0 (+16/-0)
+  [MEDIUM]         manifest_change    activities added: air.com.martialstudio.herofighterx1crazyai.AIRAppEntry
+      detail: field=activities+
+      evidence: activities+:  → air.com.martialstudio.herofighterx1crazyai.AIRAppEntry
+  [MEDIUM]         manifest_change    abis added: armeabi-v7a
+      detail: field=abis+
+      evidence: abis+:  → armeabi-v7a
+  [MEDIUM]         manifest_change    native_libs added: lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so
+      detail: field=native_libs+
+      evidence: native_libs+:  → lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so
   [MEDIUM]         structure          DoABC tag count changed: 1 → 50
   [MEDIUM]         tag_change         12 DefineBinaryData tag(s) added
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
       evidence: #1260 size=145900; #1266 size=812272; #1267 size=542273; #1268 size=346978; #1269 size=7005
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #2396 'flash.events::EventDispatcher'; block 7: multiname #10 'flash.events::EventDispatcher'; block 8: multiname #5 'flash.events::EventDispatcher'; block 9: multiname #6 'flash.events::EventDispatcher'; block 12: multiname #6 'flash.events::EventDispatcher'; block 15: multiname #8 'flash.events::EventDispatcher' (+6 more)
       evidence: 'EventDispatcher'
+      block 0: multiname #2396 'flash.events::EventDispatcher'
+      block 7: multiname #10 'flash.events::EventDispatcher'
+      block 8: multiname #5 'flash.events::EventDispatcher'
+      block 9: multiname #6 'flash.events::EventDispatcher'
+      block 12: multiname #6 'flash.events::EventDispatcher'
+      block 15: multiname #8 'flash.events::EventDispatcher'
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 5: namespace #1 'http://adobe.com/AS3/2006/builtin' (+6 more)
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 5: namespace #1 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         string_flood       593 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
+  [LOW]            container_files    APK file inventory changed: +3 / −3 / ~8
+      detail: Compare the file list (and hashes for changed members) before trusting the package.
+      evidence: changed AndroidManifest.xml; changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; added assets/HeroFighterX_CrazyAI.swf; removed assets/HeroFighterX_FullVer.swf; changed assets/META-INF/AIR/application.xml; changed assets/META-INF/AIR/license.txt
   [LOW]            tag_change         14 non-ABC tag payload(s) changed (codes: [14, 36, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           manifest_change    Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''
+      detail: field=activities-
+      evidence: activities-: air.com.martialstudio.herofighterx1.AIRAppEntry → 
+  [INFO]           manifest_change    Manifest field abis-: 'arm64-v8a' → ''
+      detail: field=abis-
+      evidence: abis-: arm64-v8a → 
+  [INFO]           manifest_change    Manifest field native_libs-: 'lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so' → ''
+      detail: field=native_libs-
+      evidence: native_libs-: lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so → 
 
 CLASS / METHOD CHANGES
   DoABC block #0

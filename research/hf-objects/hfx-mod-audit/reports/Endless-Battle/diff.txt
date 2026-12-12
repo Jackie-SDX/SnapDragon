@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 15:36:07
+Generated (UTC): 2026-12-12 18:44:18
 
 BASELINE (before)
-  path     : /tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 
 CANDIDATE (after)
-  path     : /tmp/opencode/hfx/apks/Endless-Battle.apk
+  path     : files/Endless-Battle.apk
   sha256   : c75f3192295091cbac90c235e7283b624dfd2046bd4233f5ee2c364718e3016e
   signature: CWS  SWF version 28
 
@@ -20,20 +20,50 @@ SUMMARY
     (? = ambiguous: unreferenced methods with no reliable cross-file correspondence — NOT counted as confirmed changes)
   Strings  + / −        : 4553 / 7915
   Tag content changes   : 722
-  Risk findings         : 78
+  Risk findings         : 90
   Analysis complete     : NO — partial
 
 ANALYSIS VERDICT
   status   : partial
   category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
-  summary  : Matching incomplete: 323 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 13 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051; added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492; added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  summary  : Matching incomplete: 323 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 16 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051; added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214231492; added code references navigateToURL: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214233187. This is NOT a malware verdict — inspect the evidence before trusting the mod.
   limitations:
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 323 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (zip)
+  members + / − / ~ : 43 / 313 / 7
+  manifest deltas:
+    package          'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.laowaijiulian'
+    version_name     '1.091' → '国际版久炼'
+    version_code     '1091000' → '1'
+    target_sdk       '36' → '31'
+    signer_subject   'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com'
+    signer_issuer    'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com'
+    signer_sha256    '29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777' → 'a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc'
+    permissions-     'android.permission.ACCESS_NETWORK_STATE, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.VIBRATE, android.permission.WAKE_LOCK, android.permission.WRITE_EXTERNAL_STORAGE, com.android.vending.BILLING' → ''
+    activities+      '' → '.AppEntry'
+    activities-      'air.com.martialstudio.herofighterx1.AIRAppEntry, com.chartboost.sdk.CBImpressionActivity, com.google.ads.AdActivity, com.jirbo.adcolony.AdColonyBrowser, com.jirbo.adcolony.AdColonyFullscreen, com.jirbo.adcolony.AdColonyOverlay' → ''
+    native_libs+     '' → 'lib/arm64-v8a/libc++.so, lib/arm64-v8a/libc++_shared.so'
+  file changes (sample):
+    ~ AndroidManifest.xml  9556 → 5164  sha 6ebe43f6c446… → e93802eb301b…
+    a META-INF/ANDROID.RSA  size=1722
+    a META-INF/ANDROID.SF  size=4909
+    ~ META-INF/MANIFEST.MF  29400 → 4833  sha 9f81c21c73f9… → f903dbcf0881…
+    ~ assets/META-INF/AIR/application.xml  6744 → 993  sha 1621ee4d4c47… → 47d1c7d0897b…
+    a assets/icons/32.png  size=2941
+    a assets/久炼.swf  size=141432021
+    ~ classes.dex  3154520 → 430068  sha c0b9684350db… → 60b62a223599…
+    ~ lib/arm64-v8a/libCore.so  21849904 → 20435120  sha 72cda855e2e8… → 40ce5b3222c2…
+    a lib/arm64-v8a/libc++.so  size=38
+    a lib/arm64-v8a/libc++_shared.so  size=1058904
+    ~ lib/arm64-v8a/libysshared.so  334376 → 333656  sha c808e1895a5f… → abf21718bfcd…
+    ~ resources.arsc  185348 → 62508  sha 2e5931e24a43… → 0fda8ece2e59…
+    … 350 more member(s) (see JSON)
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineShape              (#  2)     174 →    282   Δ +108
@@ -190,6 +220,15 @@ RISK FINDINGS (heuristic — manual review required)
   [CRITICAL]       api_increase       API reference count increased for navigateToURL: 18 → 28
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232051232064123423632234/0: 1338: findpropstrict flash.net::navigateToURL
+  [HIGH]           manifest_change    APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.laowaijiulian'
+      detail: field=package
+      evidence: package: air.com.martialstudio.herofighterx1 → air.com.martialstudio.laowaijiulian
+  [HIGH]           manifest_change    APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'C=US, ST=California, L=M'
+      detail: field=signer_subject
+      evidence: signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com
+  [HIGH]           manifest_change    APK signer_sha256 changed: '29f02b52ec1619399509c887' → 'a40da80a59d170caa950cf15'
+      detail: field=signer_sha256
+      evidence: signer_sha256: 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777 → a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
   [HIGH]           tag_change         14 DoABC tag(s) added/removed at container level
       evidence: added DoABC idx_b=None idx_a=6; added DoABC idx_b=None idx_a=1795; added DoABC idx_b=None idx_a=1796; added DoABC idx_b=None idx_a=1797; added DoABC idx_b=None idx_a=1798; added DoABC idx_b=None idx_a=1799
   [HIGH]           new_class          340 class(es) added: *::AuthenticationAgent, *::AuthenticationMessageResponder, *::ClusterMessageResponder, *::CursorQueueItem, *::DirectHTTPMessageResponder, *::FactoryInfo, *::HTTPOperation, *::ListCollectionViewBookmark, *::ListCollectionViewCursor, *::LocaleID, *::LocaleRegistry, *::ModuleInfo, *::ModuleInfoProxy, *::ModuleManagerImpl, *::NetConnectionMessageResponder, *::PendingSend, *::PollCommandMessageResponder, *::ResourceEventDispatcher, *::ResourceModuleInfo, *::StyleEventDispatcher (+320 more)
@@ -210,6 +249,12 @@ RISK FINDINGS (heuristic — manual review required)
   [HIGH]           modified_logic     457 method(s) with substantial bytecode changes: Data::AMF_util.AMFbytesToObject/2 (+9/-0); Data::AMF_util.RegisterClassAlias/1 (+70/-12); Data::A_KeyTgr.SetAttributes/10 (+225/-17); Data::Action.<cinit>/0 (+6486/-481); Data::Action.<init>/3 (+50/-2); Data::ActionGroup.<init>/0 (+60/-1); Data::Attack.<cinit>/0 (+319/-27); Data::Attack.AttackWN/1 (+380/-92); Data::Attack.CopyRefAttributes/2 (+160/-20); Data::AttackingInfo.<init>/8 (+121/-16); Data::Bg.<init>/0 (+162/-23); Data::Bg.AllLayersReady/0 (+149/-8); Data::Bg.CleanCache/0 (+104/-28); Data::Bg.CreateUnfinishedLayerFromCap/0 (+346/-41); Data::Bg.DrawOnStage/7 (+2859/-900)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Data::AMF_util.AMFbytesToObject/2 (+9/-0); Data::AMF_util.RegisterClassAlias/1 (+70/-12); Data::A_KeyTgr.SetAttributes/10 (+225/-17); Data::Action.<cinit>/0 (+6486/-481); Data::Action.<init>/3 (+50/-2); Data::ActionGroup.<init>/0 (+60/-1); Data::Attack.<cinit>/0 (+319/-27); Data::Attack.AttackWN/1 (+380/-92); Data::Attack.CopyRefAttributes/2 (+160/-20); Data::AttackingInfo.<init>/8 (+121/-16); Data::Bg.<init>/0 (+162/-23); Data::Bg.AllLayersReady/0 (+149/-8); Data::Bg.CleanCache/0 (+104/-28); Data::Bg.CreateUnfinishedLayerFromCap/0 (+346/-41); Data::Bg.DrawOnStage/7 (+2859/-900)
+  [MEDIUM]         manifest_change    activities added: .AppEntry
+      detail: field=activities+
+      evidence: activities+:  → .AppEntry
+  [MEDIUM]         manifest_change    native_libs added: lib/arm64-v8a/libc++.so, lib/arm64-v8a/libc++_shared.so
+      detail: field=native_libs+
+      evidence: native_libs+:  → lib/arm64-v8a/libc++.so, lib/arm64-v8a/libc++_shared.so
   [MEDIUM]         structure          DoABC tag count changed: 1 → 15
   [MEDIUM]         tag_change         88 DefineBinaryData tag(s) added
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
@@ -296,17 +341,24 @@ RISK FINDINGS (heuristic — manual review required)
       
   [MEDIUM]         removed_class      35 class(es) removed: AuthenticationAgent, AuthenticationMessageResponder, ClusterMessageResponder, CursorQueueItem, Data::G, Data::G_Assets, DirectHTTPMessageResponder, FactoryInfo, Game::C, Game::Obj, Game::ObjBg, Game::ObjE, Game::ObjH, Game::ObjH_bars, Game::ObjH_barsH, Game::ObjI, Game::Sfx, Game::World, HTTPOperation, HeroFighterX_fla::MainTimeline
   [MEDIUM]         suspicious_string  Added URL string: ' http://adobe.com/AS3/2006/builtin '
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: namespace #980 ' http://adobe.com/AS3/2006/builtin '
       evidence: ' http://adobe.com/AS3/2006/builtin '
+      block 1: namespace #980 ' http://adobe.com/AS3/2006/builtin '
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #22 'flash.events::EventDispatcher'; block 1: multiname #9049 'flash.events::EventDispatcher'
       evidence: 'EventDispatcher'
+      block 0: multiname #22 'flash.events::EventDispatcher'
+      block 1: multiname #9049 'flash.events::EventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'flash.events:EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: namespace #4 'flash.events:EventDispatcher'; block 1: namespace #603 'flash.events:EventDispatcher'
       evidence: 'flash.events:EventDispatcher'
+      block 0: namespace #4 'flash.events:EventDispatcher'
+      block 1: namespace #603 'flash.events:EventDispatcher'
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.adobe.com/2006/flex/mx/internal'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #7 'http://www.adobe.com/2006/flex/mx/internal'; block 1: namespace #752 'http://www.adobe.com/2006/flex/mx/internal'
       evidence: 'http://www.adobe.com/2006/flex/mx/internal'
+      block 0: namespace #7 'http://www.adobe.com/2006/flex/mx/internal'
+      block 1: namespace #752 'http://www.adobe.com/2006/flex/mx/internal'
   [MEDIUM]         string_flood       4553 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [MEDIUM]         api_increase       API reference count increased for SharedObject: 33 → 35
@@ -315,6 +367,21 @@ RISK FINDINGS (heuristic — manual review required)
   [MEDIUM]         api_increase       API reference count increased for URLRequest: 55 → 65
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: *::ModuleInfo.load/4: 0035: findpropstrict flash.net::URLRequest
+  [LOW]            container_files    APK file inventory changed: +43 / −313 / ~7
+      detail: Compare the file list (and hashes for changed members) before trusting the package.
+      evidence: changed AndroidManifest.xml; added META-INF/ANDROID.RSA; added META-INF/ANDROID.SF; removed META-INF/CERT.RSA; removed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; removed META-INF/com/android/build/gradle/app-metadata.properties; removed META-INF/version-control-info.textproto
+  [LOW]            manifest_change    Manifest field version_name: '1.091' → '国际版久炼'
+      detail: field=version_name
+      evidence: version_name: 1.091 → 国际版久炼
+  [LOW]            manifest_change    Manifest field version_code: '1091000' → '1'
+      detail: field=version_code
+      evidence: version_code: 1091000 → 1
+  [LOW]            manifest_change    Manifest field target_sdk: '36' → '31'
+      detail: field=target_sdk
+      evidence: target_sdk: 36 → 31
+  [LOW]            manifest_change    Permission(s) removed: android.permission.ACCESS_NETWORK_STATE, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.VIBRATE, android.permission.WAKE_LOCK, android.permission.WRITE_EXTERNAL_STORAGE, com.android.vending.BILLING
+      detail: field=permissions-
+      evidence: permissions-: android.permission.ACCESS_NETWORK_STATE, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.VIBRATE, android.permission.WAKE_LOCK, android.permission.WRITE_EXTERNAL_STORAGE, com.android.vending.BILLING → 
   [LOW]            tag_change         167 non-ABC tag payload(s) changed (codes: [2, 11, 14, 21, 22, 32, 35, 36, 39, 75, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
   [LOW]            api_reference      added code references Security: *::DirectHTTPMessageResponder.securityErrorHandler/1
@@ -450,6 +517,12 @@ RISK FINDINGS (heuristic — manual review required)
       evidence: tmrNB5214232862232875123423632234::MainTimeline.tmrNB5214232862232875123423632234::frame1/0
       
   [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 895 in changed methods
+  [INFO]           manifest_change    Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com'
+      detail: field=signer_issuer
+      evidence: signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com
+  [INFO]           manifest_change    Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry, com.chartboost.sdk.CBImpressionActivity, com.google.ads.AdActivity, com.jirbo.adcolony.AdColonyBrowser, com.jirbo.adcolony.AdColonyFullscreen, com.jirbo.adcolony.AdColonyOverlay' → ''
+      detail: field=activities-
+      evidence: activities-: air.com.martialstudio.herofighterx1.AIRAppEntry, com.chartboost.sdk.CBImpressionActivity, com.google.ads.AdActivity, com.jirbo.adcolony.AdColonyBrowser, com.jirbo.adcolony.AdColonyFullscreen, com.jirbo.adcolony.AdColonyOverlay → 
 
 CLASS / METHOD CHANGES
   DoABC block #0
