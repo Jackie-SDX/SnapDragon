@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T18:56:57.257881+00:00",
+ "generated_at": "2026-12-12T18:57:54.227922+00:00",
  "baseline": {
   "zip": "HFv0.7+.zip",
   "zip_sha256": "4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4",
@@ -185,7 +185,7 @@
    "risks": [],
    "url_findings": [],
    "reports": {},
-   "detail": ""
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
   },
   {
    "index": 2,
@@ -359,7 +359,7 @@
    "risks": [],
    "url_findings": [],
    "reports": {},
-   "detail": ""
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
   },
   {
    "index": 4,
@@ -389,7 +389,7 @@
    "risks": [],
    "url_findings": [],
    "reports": {},
-   "detail": ""
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
   },
   {
    "index": 5,
@@ -2338,7 +2338,7 @@
    "risks": [],
    "url_findings": [],
    "reports": {},
-   "detail": ""
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
   },
   {
    "index": 28,
@@ -2398,7 +2398,7 @@
    "risks": [],
    "url_findings": [],
    "reports": {},
-   "detail": ""
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
   },
   {
    "index": 30,
@@ -5181,7 +5181,7 @@
    "risks": [],
    "url_findings": [],
    "reports": {},
-   "detail": ""
+   "detail": "error: no plausible SWF signature found (FWS/CWS/ZWS)\n"
   },
   {
    "index": 73,
