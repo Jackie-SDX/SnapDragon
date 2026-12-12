@@ -1,6 +1,6 @@
 # Proof — HFX Android Mod APK Audit
 
-**Date:** 2026-12-07 · **Branch:** `oc/session-198`
+**Date:** 2026-12-07 · **Re-run:** 2026-12-12
 **Tool:** `research/hf-objects/tools/swf-abc-diff` (Python CLI, no external services)
 **Purpose:** objective evidence that every result in `REPORT.md` was produced by
 the tool on real, unmodified APK files — commands and key outputs verbatim.
@@ -11,7 +11,7 @@ the tool on real, unmodified APK files — commands and key outputs verbatim.
 
 | Claim | Evidence |
 |-------|----------|
-| Tool test suite is green | `python3 -m unittest discover -s tests` → `Ran 98 tests in 0.395s` / `OK` (verbatim below) |
+| Tool test suite is green | `python3 -m unittest discover -s tests` → `Ran 117 tests in 0.278s` / `OK` (verbatim below) |
 | Baseline is the pinned official APK | sha256 `2c77513f…adf290a` printed by every `diff.txt` header (§3) |
 | Every one of the 11 APKs was analyzed | 11 directories under `reports/`, each with `diff.txt` + `summary.json` + `apk-info.txt` + `sha256.txt`; batch log `/tmp/opencode/hfx/batch.log` (runner-local) shows 11/11 diff runs, all rc 0 or 3 |
 | Extraction selects the real game SWF | per-mod game-SWF entry + sha256 in `inventory.csv`; entries match `apk-info.txt` swf listings |
@@ -39,7 +39,7 @@ python3 -m swf_abc_diff diff <HFX-FullVer-armv8.apk> <mod.apk> \
 
 ```
 $ python3 -m unittest discover -s tests
-Ran 98 tests in 0.395s
+Ran 117 tests in 0.278s
 OK
 ```
 
@@ -49,10 +49,10 @@ OK
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 15:38:13
+Generated (UTC): 2026-12-12 18:49:40
 
 BASELINE (before)
-  path     : /tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 ```
@@ -95,7 +95,7 @@ EOF
 ### 3.5 The one added external URL (hfx-Gokuicon)
 
 Extracted from `reports/hfx-Gokuicon/summary.json` (originally `diff.json`),
-risk entry (tool 1.1.0, re-run with string attribution + container diff):
+risk entry (tool 1.2.0):
 
 ```json
 {
@@ -106,8 +106,9 @@ risk entry (tool 1.1.0, re-run with string attribution + container diff):
 }
 ```
 
-Cross-check across all 11 `diff.json` `strings_added` lists for non-Adobe
-`http(s)` literals returns **exactly one line**, the URL above. The same string
+Cross-check across all 11 reports' added-string lists (batch `diff.json`
+outputs, regenerable with `diff --json`) for non-Adobe `http(s)` literals
+returns **exactly one line**, the URL above. The same string
 does not appear in the baseline game SWF. Location: selected game SWF
 `assets/secure_HF.swf` (added file vs baseline), **DoABC block 1**, pool
 index **3007**/11346 — **0 bytecode references** (pool-only).

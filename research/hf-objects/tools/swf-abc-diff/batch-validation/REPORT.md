@@ -1,7 +1,7 @@
 # HF Forum Full-Run Batch Report (fid=37)
 
-**Date:** 2026-12-07 (full run; supersedes the earlier 20-mod smoke batch)
-**Tool:** `swf-abc-diff` @ `oc/session-198`
+**Date:** 2026-12-07 (full run; supersedes the earlier 20-mod smoke batch) · **Re-run:** 2026-12-12
+**Tool:** `swf-abc-diff` 1.2.0
 **Wall-clock:** ~1 h 10 min for 68 sequential diffs (peak ~320 MB RSS each)
 **Baseline:** official HF v0.7+ (`HFv0.7+.zip` → `HFv0.7+.exe` → vanilla SWF)
 
@@ -19,7 +19,7 @@
 Self-diff control (`results/000_vanilla_self_diff/`): **`complete/identical`**,
 15,979 methods unchanged, 0 changed/added/removed, `analysis_complete=true`.
 
-Unit + regression tests: **84/84 OK**; `validation/validate.py` end-to-end
+Unit + regression tests: **117/117 OK**; `validation/validate.py` end-to-end
 assertions: **all checks passed** (pinned hashes + expected counts).
 
 ## Coverage

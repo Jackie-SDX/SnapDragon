@@ -4,7 +4,7 @@ Reverse-engineering and runtime validation of **Hero Fighter PC v0.7+**
 object mechanics (and a secondary HFX comparison), tracked on
 [Jackie-SDX/SnapDragon#198](https://github.com/Jackie-SDX/SnapDragon/issues/198).
 
-**Branch:** `oc/session-198` · **Main is never modified by this work.**
+**Main is never modified by this work.**
 
 ---
 
@@ -86,7 +86,7 @@ python3 -m unittest discover -s tests   # expect 28/28
 ## Status
 
 **Phases 1–3 and the Phase 3.1 equivalence correction are complete; the B5
-documentation closeout is recorded on `oc/session-198`.**  
+documentation closeout is recorded in this tree.**  
 The validation matrix records 9 runtime PASS rows and classifies the
 Whirlwind cost and pickup mechanism as source-confirmed `STATIC-ONLY` claims.
 Whirlwind costs 20 MP on entry and each continuation (`ObjH.as:2617-2619`,
