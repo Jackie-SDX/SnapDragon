@@ -57,7 +57,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <body>
 <header>
   <h1>SWF / ActionScript Bytecode Diff</h1>
-  <p class="meta">Generated 2026-12-07 21:24:15 UTC ·
+  <p class="meta">Generated 2026-12-12 17:25:46 UTC ·
   heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
 </header>
 
@@ -66,21 +66,21 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>changes_detected</code></p>
   <p>Differences from baseline detected (419 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a &#x27;verified safe&#x27; result.</p>
   <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
-  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.</li></ul></details>
 </section>
 
 <section class="grid">
   <div class="card">
     <h3>Baseline (before)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf</div>
+    <div class="meta">files/HFv0.7_unencrypted.swf</div>
     <div class="hash">25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
   <div class="card">
     <h3>Candidate (after)</h3>
     <div class="value">v10 CWS</div>
-    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/Coronation Wars 0.82.exe</div>
+    <div class="meta">files/Coronation Wars 0.82.exe</div>
     <div class="hash">ce0d1385b7dade9f767c085d9063679c74cb26a2a110158c61a7f875d63f5ce8</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
@@ -101,8 +101,16 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <h2>Risk findings</h2>
 <table>
 <thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
-<tbody><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>4 method(s) with substantial bytecode changes: Data::Global.&lt;cinit&gt;/0 (+284/-284); Game::ObjH.GenNameBitmap/0 (+121/-9); Page::KeySetting.Run/6 (+8/-8); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+75/-19)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Data::Global.&lt;cinit&gt;/0 (+284/-284); Game::ObjH.GenNameBitmap/0 (+121/-9); Page::KeySetting.Run/6 (+8/-8); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+75/-19)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>266 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>120 non-ABC tag payload(s) changed (codes: [14, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+<tbody><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>4 method(s) with substantial bytecode changes: Data::Global.&lt;cinit&gt;/0 (+284/-284); Game::ObjH.GenNameBitmap/0 (+121/-9); Page::KeySetting.Run/6 (+8/-8); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+75/-19)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Data::Global.&lt;cinit&gt;/0 (+284/-284); Game::ObjH.GenNameBitmap/0 (+121/-9); Page::KeySetting.Run/6 (+8/-8); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+75/-19)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>266 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>120 non-ABC tag payload(s) changed (codes: [14, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr><tr><td><span class='badge sev-info'>info</span></td><td>container</td><td>container kinds differ: baseline=raw, candidate=pe</td></tr><tr><td><span class='badge sev-info'>info</span></td><td>projector_identity</td><td>Candidate input is a Flash Player 11.4.402.278 projector — packaging evidence only<div class="meta">The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.</div><pre class="evidence">Flash Player 11.4.402.278 (StringFileInfo ProductVersion); image sha256=23a3320d43f5e2b5d02093fcdc3651eafc3b5b1fcc9b24963d9bd4fc75f721b0; runtime sha256=70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169; swf CWS@8895408</pre></td></tr></tbody>
 </table>
+
+
+<h2>Container diff (mismatch)</h2>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody><tr><td colspan='2'>container kinds differ: baseline=raw, candidate=pe</td></tr><tr><td>candidate projector</td><td><strong>Flash Player 11.4.402.278</strong> <span class='meta'>(StringFileInfo ProductVersion)</span><br><span class='hash'>sha256 23a3320d43f5e2b5d02093fcdc3651eafc3b5b1fcc9b24963d9bd4fc75f721b0</span><br><span class='hash'>runtime 70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169</span><br><span class='meta'>Shockwave Flash · Adobe Systems, Inc. · swf CWS@8895408 · PE headers + section raw data (game SWF appended in overlay, excluded)</span></td></tr></tbody>
+</table>
+
 
 <h2>SWF tag census delta</h2>
 <table>
@@ -1050,7 +1058,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <ul><li><code>  </code></li><li><code> ! </code></li><li><code> (英雄無冕加成的平均值)</code></li><li><code> (解謎中)</code></li><li><code> (連同 Giggs, Sinan), 必須完成「第六話」故事 或 「完成加冕」.</code></li><li><code> (連同 Giggs, Titto), 必須完成「第六話」故事 或 「完成加冕」.</code></li><li><code> (連同 Legge), 必須於「困難」完成「第七話」故事 或 「完成加冕」.</code></li><li><code> (連同 Titto, Sinan), 必須成「第六話」故事 或 「完成加冕」.</code></li><li><code> (連同 Vivian), 必須於「困難」完成「第七話」故事 或 「完成加冕」.</code></li><li><code> (連同其他「至高領主」), 必須「完成加冕」.</code></li><li><code> 人!  &lt;font color=&#x27;#00FFFF&#x27;&gt;全隊成員的攻/防 +10%! (現在是 </code></li><li><code> 人!&lt;/font&gt;  &lt;font color=&#x27;#00FFFF&#x27;&gt;獎賞: 復活次數  +1, HP/MP 100% 回復!&lt;/font&gt;</code></li><li><code> 停止了時間.</code></li><li><code> 再起不能.</code></li><li><code> 加冕!</code></li><li><code> 將接受SL的調教.</code></li><li><code> 恭喜您! 新的戰士已步入加冕之戰!</code></li><li><code> 或 自閉25秒.</code></li><li><code> 打斷了加冕儀式.</code></li><li><code> 拒絕加冕.</code></li><li><code> 獲得成長性 </code></li><li><code> 的&lt;font color=&#x27;#FF99FF&#x27;&gt;聖殿&lt;/font&gt;</code></li><li><code> 的「征服指數」是 </code></li><li><code> 的「征服指數」被提升到 </code></li><li><code> 邀請 </code></li><li><code>(。•ω&lt;。)/♡: </code></li><li><code>(。•ω&lt;。)/♥: </code></li><li><code>(一人加冕)</code></li><li><code>(只可與同版本CW聯機)</code></li><li><code>(成長性被扣除... 因為未注冊玩家的角色不被容許到無冕加成 3)</code></li><li><code>(無冕加成 </code></li><li><code>+ Puppet</code></li><li><code>, 必須完成「第三話」故事 或 「完成加冕」.</code></li><li><code>, 必須完成「第二話」故事 或 「完成加冕」.</code></li><li><code>, 必須完成「第五話」故事 或 「完成加冕」.</code></li><li><code>, 必須完成「第四話」故事 或 「完成加冕」.</code></li><li><code>, 收穫 </code></li><li><code>1. 你想跟別人對戰, 但他的「征服指數」比你長很多. 為了公平, 你可把你的「征服指數」提高到跟對方一樣.
 </code></li><li><code>12點方向</code></li><li><code>2. 如果你發覺連線遊戲很遲緩(可能是因為你的電腦不夠快, 或者你展開了超大型混戰, 又或者你的電腦在一個非常不穩定的網絡中), 提高「征服指數」或能令遊戲較暢順.</code></li><li><code>20倍加分</code></li><li><code>3點方向</code></li><li><code>50倍加分</code></li><li><code>6點方向</code></li><li><code>9點方向</code></li><li><code>Add Puppet Player</code></li><li><code>BEBD</code></li><li><code>CT</code></li><li><code>Congratulations!!!</code></li><li><code>Coronation Wars</code></li><li class='meta'>… 216 more</li></ul>
 
-<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+<h2>Notes</h2><ul><li>container: container kinds differ: baseline=raw, candidate=pe</li><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
 
 
 <footer>

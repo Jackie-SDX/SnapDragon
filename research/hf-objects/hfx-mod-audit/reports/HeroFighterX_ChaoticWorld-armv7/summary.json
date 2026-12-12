@@ -1,8 +1,25 @@
 {
   "tool": "swf-abc-diff",
-  "generated_utc": "2026-12-07T15:35:29.886165+00:00",
+  "generated_utc": "2026-12-12T18:45:29.547913+00:00",
+  "verdict": {
+    "status": "partial",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED",
+    "summary": "Matching incomplete: 368 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 24 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: HeroFighterX_fla::----_-__.AskUpdateAppRun/0; added code references navigateToURL: HeroFighterX_fla::----_-__.---__-__---/0; added code references navigateToURL: HeroFighterX_fla::----_-__.AskCodeRun/0. This is NOT a malware verdict — inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only — no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.",
+      "368 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "analysis_complete": false,
+  "incomplete_reasons": [],
   "baseline": {
-    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "path": "files/HeroFighterX_FullVer-armv8.apk",
     "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
     "signature": "FWS",
     "swf_version": 28,
@@ -40,7 +57,7 @@
     }
   },
   "candidate": {
-    "path": "/tmp/opencode/hfx/apks/HeroFighterX_ChaoticWorld-armv7.apk",
+    "path": "files/HeroFighterX_ChaoticWorld-armv7.apk",
     "sha256": "1709def15c5632a925f27d52c6d4dec334a93e7b7070e85e3b1d1cba900e9788",
     "signature": "CWS",
     "swf_version": 28,
@@ -78,21 +95,6 @@
       "255": 1
     }
   },
-  "verdict": {
-    "status": "partial",
-    "category": "suspicious_changes_detected",
-    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
-    "summary": "Matching incomplete: 368 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 23 high/critical heuristic finding(s) requiring manual review: added code references navigateToURL: HeroFighterX_fla::----_-__.AskUpdateAppRun/0; added code references navigateToURL: HeroFighterX_fla::----_-__.---__-__---/0; added code references navigateToURL: HeroFighterX_fla::----_-__.AskCodeRun/0. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
-    "limitations": [
-      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
-      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
-      "This tool does not evaluate the trustworthiness of the baseline itself.",
-      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.",
-      "368 unreferenced method correspondence(s) unresolved (ambiguous) \u2014 reported separately and excluded from confirmed change counts."
-    ],
-    "is_verified_safe": false,
-    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
-  },
   "summary": {
     "blocks": 225,
     "classes_added": 555,
@@ -105,17 +107,9 @@
     "methods_unchanged": 1852,
     "strings_added": 3633,
     "strings_removed": 6964,
-    "risks": 105,
+    "risks": 113,
     "tag_changes": 874
   },
-  "analysis_complete": false,
-  "incomplete_reasons": [],
-  "notes": [
-    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
-    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
-    "candidate: info: container=zip entry='assets/HeroFighterX_ChaoticWorld.swf' entry_bytes=69657812 entry_sha256=ef4a56353d323458369bc94df48574e76c0e0ba2785d92a5a88c22f33dd8ab63",
-    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
-  ],
   "risks": [
     {
       "severity": "critical",
@@ -208,7 +202,7 @@
     {
       "severity": "critical",
       "category": "api_increase",
-      "message": "API reference count increased for Socket: 0 \u2192 6",
+      "message": "API reference count increased for Socket: 0 → 6",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "NetworkManager.Connect/0: 015a: findpropstrict flash.net::Socket",
       "confirmed_fact": true
@@ -216,9 +210,17 @@
     {
       "severity": "critical",
       "category": "api_increase",
-      "message": "API reference count increased for navigateToURL: 18 \u2192 24",
+      "message": "API reference count increased for navigateToURL: 18 → 24",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "HeroFighterX_fla::----_-__.AskUpdateAppRun/0: 0d95: findpropstrict flash.net::navigateToURL",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "manifest_change",
+      "message": "APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterx1chaoticworld'",
+      "detail": "field=package",
+      "evidence": "package: air.com.martialstudio.herofighterx1 → air.com.martialstudio.herofighterx1chaoticworld",
       "confirmed_fact": true
     },
     {
@@ -273,22 +275,22 @@
       "severity": "high",
       "category": "suspicious_string",
       "message": "Added credential-related string: 'displayAsPassword'",
-      "detail": "added constant pool string",
-      "evidence": "'displayAsPassword'",
+      "detail": "added constant pool string; used at: block 1: multiname #9719 'displayAsPassword'",
+      "evidence": "'displayAsPassword'\nblock 1: multiname #9719 'displayAsPassword'",
       "confirmed_fact": true
     },
     {
       "severity": "high",
       "category": "suspicious_string",
       "message": "Added credential-related string: 'show_password'",
-      "detail": "added constant pool string",
-      "evidence": "'show_password'",
+      "detail": "added constant pool string; used at: block 1: multiname #1855 'show_password'",
+      "evidence": "'show_password'\nblock 1: multiname #1855 'show_password'",
       "confirmed_fact": true
     },
     {
       "severity": "high",
       "category": "api_increase",
-      "message": "API reference count increased for HTTPService: 9 \u2192 39",
+      "message": "API reference count increased for HTTPService: 9 → 39",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "<orphan>.#3897/0: 0002: findpropstrict mx.rpc.http::HTTPService",
       "confirmed_fact": true
@@ -296,15 +298,39 @@
     {
       "severity": "high",
       "category": "api_increase",
-      "message": "API reference count increased for NetConnection: 0 \u2192 2",
+      "message": "API reference count increased for NetConnection: 0 → 2",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "<orphan>.SendSave2/0: 0002: findpropstrict flash.net::NetConnection",
       "confirmed_fact": true
     },
     {
       "severity": "medium",
+      "category": "manifest_change",
+      "message": "activities added: air.com.martialstudio.herofighterx1chaoticworld.AIRAppEntry",
+      "detail": "field=activities+",
+      "evidence": "activities+:  → air.com.martialstudio.herofighterx1chaoticworld.AIRAppEntry",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "manifest_change",
+      "message": "abis added: armeabi-v7a",
+      "detail": "field=abis+",
+      "evidence": "abis+:  → armeabi-v7a",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "manifest_change",
+      "message": "native_libs added: lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so",
+      "detail": "field=native_libs+",
+      "evidence": "native_libs+:  → lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
       "category": "structure",
-      "message": "DoABC tag count changed: 1 \u2192 225",
+      "message": "DoABC tag count changed: 1 → 225",
       "detail": "",
       "evidence": "",
       "confirmed_fact": true
@@ -529,32 +555,32 @@
       "severity": "medium",
       "category": "suspicious_string",
       "message": "Added security-sensitive keyword: 'EventDispatcher'",
-      "detail": "added constant pool string",
-      "evidence": "'EventDispatcher'",
+      "detail": "added constant pool string; used at: block 0: multiname #22 'flash.events::EventDispatcher'; block 1: multiname #8505 'flash.events::EventDispatcher'; block 8: multiname #4 'flash.events::EventDispatcher'; block 9: multiname #4 'flash.events::EventDispatcher'; block 10: multiname #5 'flash.events::EventDispatcher'; block 13: multiname #4 'flash.events::EventDispatcher' (+6 more)",
+      "evidence": "'EventDispatcher'\nblock 0: multiname #22 'flash.events::EventDispatcher'\nblock 1: multiname #8505 'flash.events::EventDispatcher'\nblock 8: multiname #4 'flash.events::EventDispatcher'\nblock 9: multiname #4 'flash.events::EventDispatcher'\nblock 10: multiname #5 'flash.events::EventDispatcher'\nblock 13: multiname #4 'flash.events::EventDispatcher'",
       "confirmed_fact": true
     },
     {
       "severity": "medium",
       "category": "suspicious_string",
       "message": "Added security-sensitive keyword: 'flash.events:EventDispatcher'",
-      "detail": "added constant pool string",
-      "evidence": "'flash.events:EventDispatcher'",
+      "detail": "added constant pool string; used at: block 0: namespace #4 'flash.events:EventDispatcher'; block 1: namespace #517 'flash.events:EventDispatcher'",
+      "evidence": "'flash.events:EventDispatcher'\nblock 0: namespace #4 'flash.events:EventDispatcher'\nblock 1: namespace #517 'flash.events:EventDispatcher'",
       "confirmed_fact": true
     },
     {
       "severity": "medium",
       "category": "suspicious_string",
       "message": "Added URL string: 'http://adobe.com/AS3/2006/builtin'",
-      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
-      "evidence": "'http://adobe.com/AS3/2006/builtin'",
+      "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #13 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #2076 'http://adobe.com/AS3/2006/builtin'; block 185: namespace #58 'http://adobe.com/AS3/2006/builtin'; block 192: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 219: namespace #51 'http://adobe.com/AS3/2006/builtin'; block 220: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "evidence": "'http://adobe.com/AS3/2006/builtin'\nblock 0: namespace #13 'http://adobe.com/AS3/2006/builtin'\nblock 1: namespace #2076 'http://adobe.com/AS3/2006/builtin'\nblock 185: namespace #58 'http://adobe.com/AS3/2006/builtin'\nblock 192: namespace #1 'http://adobe.com/AS3/2006/builtin'\nblock 219: namespace #51 'http://adobe.com/AS3/2006/builtin'\nblock 220: namespace #1 'http://adobe.com/AS3/2006/builtin'",
       "confirmed_fact": true
     },
     {
       "severity": "medium",
       "category": "suspicious_string",
       "message": "Added URL string: 'http://www.adobe.com/2006/flex/mx/internal'",
-      "detail": "added constant pool string \u2014 host matches a well-known HF/Adobe/community domain; still confirm it is intentional",
-      "evidence": "'http://www.adobe.com/2006/flex/mx/internal'",
+      "detail": "added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #7 'http://www.adobe.com/2006/flex/mx/internal'; block 1: namespace #631 'http://www.adobe.com/2006/flex/mx/internal'",
+      "evidence": "'http://www.adobe.com/2006/flex/mx/internal'\nblock 0: namespace #7 'http://www.adobe.com/2006/flex/mx/internal'\nblock 1: namespace #631 'http://www.adobe.com/2006/flex/mx/internal'",
       "confirmed_fact": true
     },
     {
@@ -568,7 +594,7 @@
     {
       "severity": "medium",
       "category": "api_increase",
-      "message": "API reference count increased for SharedObject: 33 \u2192 36",
+      "message": "API reference count increased for SharedObject: 33 → 36",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "HeroFighterX_fla::----_-__.HeroFighterX_fla::frame1/0: 03b3: getlex flash.net::SharedObject",
       "confirmed_fact": true
@@ -576,7 +602,7 @@
     {
       "severity": "medium",
       "category": "api_increase",
-      "message": "API reference count increased for URLRequest: 55 \u2192 65",
+      "message": "API reference count increased for URLRequest: 55 → 65",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "*::ModuleInfo.load/4: 0035: findpropstrict flash.net::URLRequest",
       "confirmed_fact": true
@@ -584,9 +610,17 @@
     {
       "severity": "medium",
       "category": "api_increase",
-      "message": "API reference count increased for getDefinitionByName: 38 \u2192 62",
+      "message": "API reference count increased for getDefinitionByName: 38 → 62",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "HeroFighterX_fla::----_-__.DrawGamePad/0: 2a98: findpropstrict flash.utils::getDefinitionByName",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "container_files",
+      "message": "APK file inventory changed: +3 / −3 / ~8",
+      "detail": "Compare the file list (and hashes for changed members) before trusting the package.",
+      "evidence": "changed AndroidManifest.xml; changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; added assets/HeroFighterX_ChaoticWorld.swf; removed assets/HeroFighterX_FullVer.swf; changed assets/META-INF/AIR/application.xml; changed assets/META-INF/AIR/license.txt",
       "confirmed_fact": true
     },
     {
@@ -928,7 +962,7 @@
     {
       "severity": "low",
       "category": "api_increase",
-      "message": "API reference count increased for System: 9 \u2192 10",
+      "message": "API reference count increased for System: 9 → 10",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "HeroFighterX_fla::----_-__.SetPage/1: 0526: getlex flash.system::System",
       "confirmed_fact": true
@@ -936,7 +970,7 @@
     {
       "severity": "low",
       "category": "api_increase",
-      "message": "API reference count increased for XML: 140 \u2192 150",
+      "message": "API reference count increased for XML: 140 → 150",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "Storys::-------_-_.---_-_----/1: 0026: findpropstrict XML",
       "confirmed_fact": true
@@ -944,25 +978,299 @@
     {
       "severity": "low",
       "category": "debug_opcodes",
-      "message": "Debug opcode mentions rose 0 \u2192 75 in changed methods",
+      "message": "Debug opcode mentions rose 0 → 75 in changed methods",
       "detail": "",
       "evidence": "",
       "confirmed_fact": true
     },
     {
       "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''",
+      "detail": "field=activities-",
+      "evidence": "activities-: air.com.martialstudio.herofighterx1.AIRAppEntry → ",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field abis-: 'arm64-v8a' → ''",
+      "detail": "field=abis-",
+      "evidence": "abis-: arm64-v8a → ",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field native_libs-: 'lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so' → ''",
+      "detail": "field=native_libs-",
+      "evidence": "native_libs-: lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so → ",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
       "category": "api_increase",
-      "message": "API reference count increased for getTimer: 192 \u2192 206",
+      "message": "API reference count increased for getTimer: 192 → 206",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "HeroFighterX_fla::----_-__.-___-_/1: 1345: findpropstrict flash.utils::getTimer",
       "confirmed_fact": true
     }
+  ],
+  "string_usage": {
+    "EventDispatcher": [
+      "block 0: multiname #22 'flash.events::EventDispatcher'",
+      "block 1: multiname #8505 'flash.events::EventDispatcher'",
+      "block 8: multiname #4 'flash.events::EventDispatcher'",
+      "block 9: multiname #4 'flash.events::EventDispatcher'",
+      "block 10: multiname #5 'flash.events::EventDispatcher'",
+      "block 13: multiname #4 'flash.events::EventDispatcher'",
+      "block 16: multiname #5 'flash.events::EventDispatcher'",
+      "block 17: multiname #5 'flash.events::EventDispatcher'",
+      "block 18: multiname #5 'flash.events::EventDispatcher'",
+      "block 19: multiname #6 'flash.events::EventDispatcher'",
+      "block 20: multiname #6 'flash.events::EventDispatcher'",
+      "block 21: multiname #5 'flash.events::EventDispatcher'"
+    ],
+    "displayAsPassword": [
+      "block 1: multiname #9719 'displayAsPassword'"
+    ],
+    "flash.events:EventDispatcher": [
+      "block 0: namespace #4 'flash.events:EventDispatcher'",
+      "block 1: namespace #517 'flash.events:EventDispatcher'"
+    ],
+    "http://adobe.com/AS3/2006/builtin": [
+      "block 0: namespace #13 'http://adobe.com/AS3/2006/builtin'",
+      "block 1: namespace #2076 'http://adobe.com/AS3/2006/builtin'",
+      "block 185: namespace #58 'http://adobe.com/AS3/2006/builtin'",
+      "block 192: namespace #1 'http://adobe.com/AS3/2006/builtin'",
+      "block 219: namespace #51 'http://adobe.com/AS3/2006/builtin'",
+      "block 220: namespace #1 'http://adobe.com/AS3/2006/builtin'"
+    ],
+    "http://www.adobe.com/2006/flex/mx/internal": [
+      "block 0: namespace #7 'http://www.adobe.com/2006/flex/mx/internal'",
+      "block 1: namespace #631 'http://www.adobe.com/2006/flex/mx/internal'"
+    ],
+    "show_password": [
+      "block 1: multiname #1855 'show_password'"
+    ]
+  },
+  "container": {
+    "kind": "zip",
+    "before_path": "files/HeroFighterX_FullVer-armv8.apk",
+    "after_path": "files/HeroFighterX_ChaoticWorld-armv7.apk",
+    "notes": [],
+    "files_added": 3,
+    "files_removed": 3,
+    "files_changed": 8,
+    "manifest": [
+      {
+        "field": "package",
+        "before": "air.com.martialstudio.herofighterx1",
+        "after": "air.com.martialstudio.herofighterx1chaoticworld"
+      },
+      {
+        "field": "activities+",
+        "before": "",
+        "after": "air.com.martialstudio.herofighterx1chaoticworld.AIRAppEntry"
+      },
+      {
+        "field": "activities-",
+        "before": "air.com.martialstudio.herofighterx1.AIRAppEntry",
+        "after": ""
+      },
+      {
+        "field": "abis+",
+        "before": "",
+        "after": "armeabi-v7a"
+      },
+      {
+        "field": "abis-",
+        "before": "arm64-v8a",
+        "after": ""
+      },
+      {
+        "field": "native_libs+",
+        "before": "",
+        "after": "lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libysshared.so"
+      },
+      {
+        "field": "native_libs-",
+        "before": "lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so",
+        "after": ""
+      }
+    ],
+    "files": [
+      {
+        "name": "AndroidManifest.xml",
+        "kind": "changed",
+        "size_before": 9556,
+        "size_after": 9664,
+        "crc_before": 1220268688,
+        "crc_after": 2713394064,
+        "sha_before": "6ebe43f6c4463566ed88b0f8cc1f445f47089428531a11cba17e8bb6c777fca6",
+        "sha_after": "5d88222fa9274f40afb16efb00dfcc2fd32b70dae87b149cd2e9c3b0ad72845f"
+      },
+      {
+        "name": "META-INF/CERT.RSA",
+        "kind": "changed",
+        "size_before": 1314,
+        "size_after": 1314,
+        "crc_before": 133967527,
+        "crc_after": 1386659786,
+        "sha_before": "5abefc3c9f29d229dc78a667ee43734919269debf72f2d4f19aadfbd1261c00d",
+        "sha_after": "02b7d1fc27a9096c13062628c5b564e1e8378ac3aa393e538a707a3cc93f6e1e"
+      },
+      {
+        "name": "META-INF/CERT.SF",
+        "kind": "changed",
+        "size_before": 29474,
+        "size_after": 29483,
+        "crc_before": 621614675,
+        "crc_after": 2114141809,
+        "sha_before": "cba0fa80c5014d010b82564629c9a38eb012ab84050c78a7d4c01142b168b527",
+        "sha_after": "7c99c326523e6ba78f86e4a08af3d1b17a7d19286302ba8c0fb72e87b603d328"
+      },
+      {
+        "name": "META-INF/MANIFEST.MF",
+        "kind": "changed",
+        "size_before": 29400,
+        "size_after": 29409,
+        "crc_before": 804637543,
+        "crc_after": 3608660341,
+        "sha_before": "9f81c21c73f988ede901432373496fa5a33f24b990371f5a09bad8732d132bd6",
+        "sha_after": "b07f22da07c78d34e63d79bb1bdab9536a6f7384c486b75e0b201930ab3b5acb"
+      },
+      {
+        "name": "assets/HeroFighterX_ChaoticWorld.swf",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 69657812,
+        "crc_before": -1,
+        "crc_after": 2686047118,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "assets/HeroFighterX_FullVer.swf",
+        "kind": "removed",
+        "size_before": 35001258,
+        "size_after": 0,
+        "crc_before": 4013592098,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "assets/META-INF/AIR/application.xml",
+        "kind": "changed",
+        "size_before": 6744,
+        "size_after": 6798,
+        "crc_before": 460658575,
+        "crc_after": 1815042810,
+        "sha_before": "1621ee4d4c4785ddc61c1484073785e03f205e7df2957decdfab587149098d6b",
+        "sha_after": "fe6c1dcd2f90e878be42462efd48ddd201b972b36daea187b5fd300976e0cbde"
+      },
+      {
+        "name": "assets/META-INF/AIR/license.txt",
+        "kind": "changed",
+        "size_before": 792,
+        "size_after": 792,
+        "crc_before": 1420806054,
+        "crc_after": 4093244314,
+        "sha_before": "1908f28bbfae6b0f069f64f890de944dbcdfb1417cb63e710699d02129248142",
+        "sha_after": "273229b70b02c04335062ab0ae664bf2b986568388e559bc8ea4a038d9fcecfc"
+      },
+      {
+        "name": "classes.dex",
+        "kind": "changed",
+        "size_before": 3154520,
+        "size_after": 3154652,
+        "crc_before": 1109658543,
+        "crc_after": 2136958899,
+        "sha_before": "c0b9684350db5b4633d09313b6c5bfeead61b7c318ba8737b11da2cc9be43437",
+        "sha_after": "874c3834d165ee94c121fe772dff626b90d80bafeb87b06958439b640a1ac540"
+      },
+      {
+        "name": "lib/arm64-v8a/libCore.so",
+        "kind": "removed",
+        "size_before": 21849904,
+        "size_after": 0,
+        "crc_before": 957143709,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "lib/arm64-v8a/libysshared.so",
+        "kind": "removed",
+        "size_before": 334376,
+        "size_after": 0,
+        "crc_before": 1108705254,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "lib/armeabi-v7a/libCore.so",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 15370116,
+        "crc_before": -1,
+        "crc_after": 3213979549,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "lib/armeabi-v7a/libysshared.so",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 276159,
+        "crc_before": -1,
+        "crc_after": 2785476688,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "resources.arsc",
+        "kind": "changed",
+        "size_before": 185348,
+        "size_after": 185360,
+        "crc_before": 3165442844,
+        "crc_after": 2865356833,
+        "sha_before": "2e5931e24a43964f601ff84a6a8b738f200fa0fa2386d1aefdf2e80c6c371e90",
+        "sha_after": "22f381442e81b36694248b2143d5d7bfa60e6249bc5efcdb471a1c68bf4b67c5"
+      }
+    ],
+    "sections_before": [],
+    "sections_after": [],
+    "overlay_size_before": 0,
+    "overlay_size_after": 0,
+    "overlay_sha_before": "",
+    "overlay_sha_after": "",
+    "swf_offset_before": -1,
+    "swf_offset_after": -1,
+    "swf_sig_before": "",
+    "swf_sig_after": "",
+    "projector_before": null,
+    "projector_after": null,
+    "projector_identical": null,
+    "projector_resources_differ": null,
+    "projector_flash_version_before": "",
+    "projector_flash_version_after": ""
+  },
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/HeroFighterX_ChaoticWorld.swf' entry_bytes=69657812 entry_sha256=ef4a56353d323458369bc94df48574e76c0e0ba2785d92a5a88c22f33dd8ab63",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
   ],
   "blocks": [
     {
       "index": 0,
       "name_before": "",
       "name_after": "",
+      "sha_before": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b",
+      "sha_after": "57353b5e3c8bf2dca4beac8ac1bed4f006abe89b881f4fbb144cf10b38c1e115",
       "identical": false,
       "methods_added": 1868,
       "methods_removed": 1260,
@@ -971,6 +1279,9 @@
       "methods_ambiguous": 368,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 2918,
+      "strings_removed_count": 6964,
       "classes": [
         {
           "name": "*::AuthenticationAgent",
@@ -4602,6 +4913,8 @@
       "index": 1,
       "name_before": "",
       "name_after": "961921237",
+      "sha_before": "",
+      "sha_after": "fc2e37e9b3ed4267ec360c3a346faa572e2e22e7e832c2f251a54441e655f7e6",
       "identical": false,
       "methods_added": 36,
       "methods_removed": 0,
@@ -4610,6 +4923,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 75,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4653,6 +4969,8 @@
       "index": 2,
       "name_before": "",
       "name_after": "Data.Global_PClucasLmi",
+      "sha_before": "",
+      "sha_after": "445c18fb0916ce78c36b7a278127429d865ee7b864445cf67ccd9195d2a5e6a5",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -4661,6 +4979,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4676,6 +4997,8 @@
       "index": 3,
       "name_before": "",
       "name_after": "Data.PCeasonLmi",
+      "sha_before": "",
+      "sha_after": "7f16e6312f71bfcc3c4bb0e46d2c1074d54a2749c8977d9a91a679718a7338c0",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -4684,6 +5007,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4699,6 +5025,8 @@
       "index": 4,
       "name_before": "",
       "name_after": "Data.Global_tigerSpt",
+      "sha_before": "",
+      "sha_after": "e0def5a675f229aec86243677057a383c3a0260e7b9371cf4b9a58b0aaf4d686",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4707,6 +5035,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4722,6 +5053,8 @@
       "index": 5,
       "name_before": "",
       "name_after": "Data.Global_tienSpt",
+      "sha_before": "",
+      "sha_after": "7888158f808963f986560971687a588bad7e6b395a3b1fb1f740d2fd27f367bf",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4730,6 +5063,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4745,6 +5081,8 @@
       "index": 6,
       "name_before": "",
       "name_after": "Data.Global_tankSpt",
+      "sha_before": "",
+      "sha_after": "f888f9ecaeecd1f18c058582a546d69a717f547f04e843cb1d0062bbf994b7cc",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4753,6 +5091,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4768,6 +5109,8 @@
       "index": 7,
       "name_before": "",
       "name_after": "Data.Global_tank2Spt",
+      "sha_before": "",
+      "sha_after": "4cb0bccc41750967a6a440c016e8e4a2d2880ea91c490718316a447d06d18a9b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4776,6 +5119,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4791,6 +5137,8 @@
       "index": 8,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_tien",
+      "sha_before": "",
+      "sha_after": "4d14167261df6831032b557afbd8e67af03adcc3c69b4cc9d6ca7be7d341ceb9",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4799,6 +5147,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4814,6 +5165,8 @@
       "index": 9,
       "name_before": "",
       "name_after": "G_Assets__ava_tiger",
+      "sha_before": "",
+      "sha_after": "84dbdfe7b6fd466876c89463a9f8cb4971aab66c4fe4a5e991047f7a8017ccb0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4822,6 +5175,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4837,6 +5193,8 @@
       "index": 10,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_tank",
+      "sha_before": "",
+      "sha_after": "fbc1ea3d7af0075591a0b3c08a4d5ea10f4a582db659e4a2634c3bf997232ce1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4845,6 +5203,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4860,6 +5221,8 @@
       "index": 11,
       "name_before": "",
       "name_after": "Data.Global_titanSpt",
+      "sha_before": "",
+      "sha_after": "84eb9755b183145977811b552dfb6632717b33694d911895417acb7556ac5b25",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4868,6 +5231,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4883,6 +5249,8 @@
       "index": 12,
       "name_before": "",
       "name_after": "Data.Global_titanLmi",
+      "sha_before": "",
+      "sha_after": "28e26280cedd0a7fea62a673338856fb1c482c4a0f18490194ca3cb752ee8372",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -4891,6 +5259,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4906,6 +5277,8 @@
       "index": 13,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_titan",
+      "sha_before": "",
+      "sha_after": "bcf8fb160f9c39b98570323ab0cf438124682b86403ed14a02a3c7c3ce9c0e50",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4914,6 +5287,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4929,6 +5305,8 @@
       "index": 14,
       "name_before": "",
       "name_after": "Data.Global_lincolnLmi",
+      "sha_before": "",
+      "sha_after": "895e3c813ccf0414053c1f156a0ce0a36df508525b321b8afd201edeeceb0373",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -4937,6 +5315,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4952,6 +5333,8 @@
       "index": 15,
       "name_before": "",
       "name_after": "Data.Global_lincolnSpt",
+      "sha_before": "",
+      "sha_after": "7abaa5d30adaf17ec8960dc18ec46c84a07a75df4080c29417c5704ef050a242",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4960,6 +5343,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4975,6 +5361,8 @@
       "index": 16,
       "name_before": "",
       "name_after": "card21",
+      "sha_before": "",
+      "sha_after": "7e05158c7e1e0d4ccc9ea8329862afac09f35a44fc171f49fde4ffef1e1fab8a",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -4983,6 +5371,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -4998,6 +5389,8 @@
       "index": 17,
       "name_before": "",
       "name_after": "card22",
+      "sha_before": "",
+      "sha_after": "b553d04f633d026212bed5344e0b641da5147e0909ff63504ac6a02acebbab1f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5006,6 +5399,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5021,6 +5417,8 @@
       "index": 18,
       "name_before": "",
       "name_after": "card23",
+      "sha_before": "",
+      "sha_after": "e9444abceed23ac165100789dfe82c12be996077aa512ef881334f58cfa22e62",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5029,6 +5427,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5044,6 +5445,8 @@
       "index": 19,
       "name_before": "",
       "name_after": "card24",
+      "sha_before": "",
+      "sha_after": "384e6b7870ca84ebfc6c22b64f6d801ecca3dd0097db4f5793bbbcb227c14c66",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5052,6 +5455,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5067,6 +5473,8 @@
       "index": 20,
       "name_before": "",
       "name_after": "card25",
+      "sha_before": "",
+      "sha_after": "6d226b4473f65d74b063e3ca1b344d2e17a7ce354b4bb91a5f53b53c51491f51",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5075,6 +5483,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5090,6 +5501,8 @@
       "index": 21,
       "name_before": "",
       "name_after": "card26",
+      "sha_before": "",
+      "sha_after": "28d1c61f51095f8206dd6a48698b1defb14d6e046fe97161387280391b6e7d08",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5098,6 +5511,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5113,6 +5529,8 @@
       "index": 22,
       "name_before": "",
       "name_after": "Data.Global_jeatlesSpt",
+      "sha_before": "",
+      "sha_after": "04a7dff6754efc201e79ab35b959e6ecdd60af19c5a45a8667fee1b2071cea9f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5121,6 +5539,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5136,6 +5557,8 @@
       "index": 23,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_jeatles",
+      "sha_before": "",
+      "sha_after": "423ef91190e438d4ff21c29d08f79e4f5784f63f703036a3dcc338dd5e1ccbb8",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5144,6 +5567,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5159,6 +5585,8 @@
       "index": 24,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_lincoln",
+      "sha_before": "",
+      "sha_after": "b5214c0d8e7c3596c65b06b48402ca818dc6da92168c2aa0e4b46f78a38629bd",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5167,6 +5595,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5182,6 +5613,8 @@
       "index": 25,
       "name_before": "",
       "name_after": "card27",
+      "sha_before": "",
+      "sha_after": "892f00ecce6a70899f8a0d453278b11bcae16554de5f5c8d369e25a16a364f3b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5190,6 +5623,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5205,6 +5641,8 @@
       "index": 26,
       "name_before": "",
       "name_after": "card28",
+      "sha_before": "",
+      "sha_after": "ad449c67e7a517ea841d386c8f283d0b62e88f410a3730b26b53f82cc2efcaea",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5213,6 +5651,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5228,6 +5669,8 @@
       "index": 27,
       "name_before": "",
       "name_after": "card29",
+      "sha_before": "",
+      "sha_after": "216d181c57a41a3975710666943be496cc770c4dc27e9c272d16146bd9acf27d",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5236,6 +5679,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5251,6 +5697,8 @@
       "index": 28,
       "name_before": "",
       "name_after": "card30",
+      "sha_before": "",
+      "sha_after": "0d707b35a8a36a773dadfa6ed74954fc66584ac8c7a0a1aecb2261140efb0ce2",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5259,6 +5707,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5274,6 +5725,8 @@
       "index": 29,
       "name_before": "",
       "name_after": "card31",
+      "sha_before": "",
+      "sha_after": "e2ba303433bd10f3a17fe0916bc9655ae67df03f0caf01bd94cd148c792b91b2",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5282,6 +5735,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5297,6 +5753,8 @@
       "index": 30,
       "name_before": "",
       "name_after": "card32",
+      "sha_before": "",
+      "sha_after": "fbdab036a70fc95f43815cb35f6524615d0655b55366be54dce232f2c726d24e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5305,6 +5763,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5320,6 +5781,8 @@
       "index": 31,
       "name_before": "",
       "name_after": "card33",
+      "sha_before": "",
+      "sha_after": "92ed140c9ccaeeb7884af1da4c0b5ee001517827c6982b5ca4fae7eb80aecc34",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5328,6 +5791,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5343,6 +5809,8 @@
       "index": 32,
       "name_before": "",
       "name_after": "card34",
+      "sha_before": "",
+      "sha_after": "3a9209a08a3eee7c37f9fc1c5d53f2dd903caa4c2f948de0f4ca3667fd6fb507",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5351,6 +5819,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5366,6 +5837,8 @@
       "index": 33,
       "name_before": "",
       "name_after": "card35",
+      "sha_before": "",
+      "sha_after": "b8774820da200644c66221d7554a39eba73017811c886a5d6afcde7f32794524",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5374,6 +5847,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5389,6 +5865,8 @@
       "index": 34,
       "name_before": "",
       "name_after": "card36",
+      "sha_before": "",
+      "sha_after": "f7f49ebe44992d24a58db6c007c544aa51f39ca94ef703b57ca893ce95956fe7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5397,6 +5875,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5412,6 +5893,8 @@
       "index": 35,
       "name_before": "",
       "name_after": "card37",
+      "sha_before": "",
+      "sha_after": "2d963467769b78ff069b5810b8653a7f78c8f00f3f0b4c31d2b3c742697cb257",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5420,6 +5903,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5435,6 +5921,8 @@
       "index": 36,
       "name_before": "",
       "name_after": "card38",
+      "sha_before": "",
+      "sha_after": "729f4039ec3e7549ecae69b9ef07711a0761917846b169a4a15881be3ae2c439",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5443,6 +5931,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5458,6 +5949,8 @@
       "index": 37,
       "name_before": "",
       "name_after": "card39",
+      "sha_before": "",
+      "sha_after": "364b24c05d53c7c9076a065a0dcc4e0072fbdfa1ebca653ba6bea3f499d9e214",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5466,6 +5959,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5481,6 +5977,8 @@
       "index": 38,
       "name_before": "",
       "name_after": "card40",
+      "sha_before": "",
+      "sha_after": "7b43c9053f2e35bcc8cd588e915311fda31f475995d0a7c16607fdd7ec226a57",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5489,6 +5987,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5504,6 +6005,8 @@
       "index": 39,
       "name_before": "",
       "name_after": "card41",
+      "sha_before": "",
+      "sha_after": "206205aa2cf4075a8ccdf27819c70e4a35d319e3335afba50868e5f516d6dc89",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5512,6 +6015,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5527,6 +6033,8 @@
       "index": 40,
       "name_before": "",
       "name_after": "card42",
+      "sha_before": "",
+      "sha_after": "37d433c4877b39a901264f907dcb242269ddf257635d8ab6e03939458bcc25e0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5535,6 +6043,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5550,6 +6061,8 @@
       "index": 41,
       "name_before": "",
       "name_after": "card43",
+      "sha_before": "",
+      "sha_after": "96eb1c9bd890a4b7cb6e6573fe73b2c04a79a8ba38d9a63135ad62ce224d179e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5558,6 +6071,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5573,6 +6089,8 @@
       "index": 42,
       "name_before": "",
       "name_after": "card44",
+      "sha_before": "",
+      "sha_after": "6af7915840fcc29a44901e455d9273d4c6bb441cc6eee7d4aee81735ea09d07d",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5581,6 +6099,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5596,6 +6117,8 @@
       "index": 43,
       "name_before": "",
       "name_after": "card45",
+      "sha_before": "",
+      "sha_after": "932fc9eda417a5ad950c80bd07ef550d5989b3ff81184e3faaaf8c2490ccd5d0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5604,6 +6127,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5619,6 +6145,8 @@
       "index": 44,
       "name_before": "",
       "name_after": "card46",
+      "sha_before": "",
+      "sha_after": "a73a4c617bd5851b830ebf3932bf18ee541809d293941a919cce318c5f3c2ba7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5627,6 +6155,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5642,6 +6173,8 @@
       "index": 45,
       "name_before": "",
       "name_after": "card47",
+      "sha_before": "",
+      "sha_after": "deef38102a0370cf5ae225c21a385c7df24d58a28d8b2045ca4d2b06162ddd8d",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5650,6 +6183,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5665,6 +6201,8 @@
       "index": 46,
       "name_before": "",
       "name_after": "card48",
+      "sha_before": "",
+      "sha_after": "96a229fe3bd4265a0c551153bef2d07ad74afd84af1f19e63c0aa07d368c6f31",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5673,6 +6211,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5688,6 +6229,8 @@
       "index": 47,
       "name_before": "",
       "name_after": "card49",
+      "sha_before": "",
+      "sha_after": "4a824c229cc02ed0663533a94fe93b6b88b628189a3dab020a14e11e5698a42d",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5696,6 +6239,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5711,6 +6257,8 @@
       "index": 48,
       "name_before": "",
       "name_after": "card50",
+      "sha_before": "",
+      "sha_after": "3a506bce805b4afe7fb3092133caac498052a5c768b105badde154aa0b4acebd",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5719,6 +6267,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5734,6 +6285,8 @@
       "index": 49,
       "name_before": "",
       "name_after": "button_move_39",
+      "sha_before": "",
+      "sha_after": "682403f2c013deb9f3b01711094d96f507424d3b8a30659fba3e7be2d18c491d",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5742,6 +6295,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5757,6 +6313,8 @@
       "index": 50,
       "name_before": "",
       "name_after": "button_move_40",
+      "sha_before": "",
+      "sha_after": "3cd5b6109bbb6b23bfc5df796eacdda95d469ba412fc67d787d7ac3ad738233a",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5765,6 +6323,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5780,6 +6341,8 @@
       "index": 51,
       "name_before": "",
       "name_after": "button_move_41",
+      "sha_before": "",
+      "sha_after": "9b2a134df53d752b685918d086cc2e89a0abf9d6982653eb6f30db6340f9de9a",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5788,6 +6351,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5803,6 +6369,8 @@
       "index": 52,
       "name_before": "",
       "name_after": "hero_star2",
+      "sha_before": "",
+      "sha_after": "25c86e07f7ff415c2d9f4196c3a9efa6d22d52dd8e022ad18671361ed65dc346",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5811,6 +6379,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 7,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5826,6 +6397,8 @@
       "index": 53,
       "name_before": "",
       "name_after": "box_levelcap_button900",
+      "sha_before": "",
+      "sha_after": "ee0f127d5fc88e97042cc4e8e8b715da8abeeb2f84c2373f0606036dad4be478",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5834,6 +6407,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5849,6 +6425,8 @@
       "index": 54,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_copier",
+      "sha_before": "",
+      "sha_after": "26335eacf704ca78b64faf9214e069cf1ee6af9e6e55563a05d959c0281231d2",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5857,6 +6435,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5872,6 +6453,8 @@
       "index": 55,
       "name_before": "",
       "name_after": "Data.Global_copierSpt",
+      "sha_before": "",
+      "sha_after": "683c46b8cfd8238a4400a431d8ea8c47a5a0793c7c097cd7e7cc46b3d625c8e3",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5880,6 +6463,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5895,6 +6481,8 @@
       "index": 56,
       "name_before": "",
       "name_after": "Data.Global_copierLmi",
+      "sha_before": "",
+      "sha_after": "01779f00b0223c7e2a50be45e20029d5f9cea7711e5ba62661f8d13e57092b44",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -5903,6 +6491,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5918,6 +6509,8 @@
       "index": 57,
       "name_before": "",
       "name_after": "button_move_42",
+      "sha_before": "",
+      "sha_after": "c4679adcef9066bff1c46974bb84c6dead08fb3c3658af319e338f74a32e09c1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5926,6 +6519,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5941,6 +6537,8 @@
       "index": 58,
       "name_before": "",
       "name_after": "button_move_43",
+      "sha_before": "",
+      "sha_after": "7ddba46a3f692cbcc45929f92129adf4cb6eeef15006675c88fc9b771f0c271f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5949,6 +6547,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5964,6 +6565,8 @@
       "index": 59,
       "name_before": "",
       "name_after": "button_move_44",
+      "sha_before": "",
+      "sha_after": "dea8cb8696e6140f1bb0dbb4ee2fec3adb66258cfffab94ad780ce7a00a41c45",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5972,6 +6575,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -5987,6 +6593,8 @@
       "index": 60,
       "name_before": "",
       "name_after": "button_move_45",
+      "sha_before": "",
+      "sha_after": "abf0729c0d8094b33c6c37713fb867f574918c7216542f7462cbcce44e116f30",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -5995,6 +6603,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6010,6 +6621,8 @@
       "index": 61,
       "name_before": "",
       "name_after": "button_move_46",
+      "sha_before": "",
+      "sha_after": "077927d24551eecbb80f87e3883d804995531d8f5e1952ca080b51ea1d3b64c5",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6018,6 +6631,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6033,6 +6649,8 @@
       "index": 62,
       "name_before": "",
       "name_after": "button_move_47",
+      "sha_before": "",
+      "sha_after": "b15b83492a1287ed7756f25ff8bbf6be253f0eb09b10fd3a6a34c084ec487e63",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6041,6 +6659,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6056,6 +6677,8 @@
       "index": 63,
       "name_before": "",
       "name_after": "button_move_48",
+      "sha_before": "",
+      "sha_after": "ccbb80ecd306a304dcf5a45c6c8434771f5d5125e4f9526da8f058f747ee101a",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6064,6 +6687,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6079,6 +6705,8 @@
       "index": 64,
       "name_before": "",
       "name_after": "button_move_49",
+      "sha_before": "",
+      "sha_after": "8c689f2872350843edaca99cd328e5850712c4c1477a2a0c0f6d6078bab90c49",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6087,6 +6715,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6102,6 +6733,8 @@
       "index": 65,
       "name_before": "",
       "name_after": "button_move_50",
+      "sha_before": "",
+      "sha_after": "8bb5e5e9c826434ceef9b1ab9c2d5f86fa40c9b780a44fa27e3b9701e86ae436",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6110,6 +6743,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6125,6 +6761,8 @@
       "index": 66,
       "name_before": "",
       "name_after": "button_move_51",
+      "sha_before": "",
+      "sha_after": "d9b6c9ca7afc8977b9b704f9288b12e9bed99ff4cb4d728b1cf1cc3b77595fb7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6133,6 +6771,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6148,6 +6789,8 @@
       "index": 67,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_iczzy2",
+      "sha_before": "",
+      "sha_after": "ce06c48f3470d64c293a7afb0b975efc41febe98254dc981887298484c2ef8f7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6156,6 +6799,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6171,6 +6817,8 @@
       "index": 68,
       "name_before": "",
       "name_after": "Data.Global_iczzy2Spt",
+      "sha_before": "",
+      "sha_after": "69b524ce1dc5989cdb1c8fbf5150bfbcac4b1d416731feeb3db98d6e4be2fa59",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -6179,6 +6827,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 10,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6194,6 +6845,8 @@
       "index": 69,
       "name_before": "",
       "name_after": "Data.G_Assets__map8",
+      "sha_before": "",
+      "sha_after": "b21f134a24abc75a080f5224f30f1d0303f0c8d8d09dac0f9b4960d4409d1937",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6202,6 +6855,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6217,6 +6873,8 @@
       "index": 70,
       "name_before": "",
       "name_after": "G_Assets__ava_light_maker__0",
+      "sha_before": "",
+      "sha_after": "4428be94296b91eefb54f8d37609f85fe7518a3d664107d10d13d3a5e5d95448",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6225,6 +6883,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6240,6 +6901,8 @@
       "index": 71,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_magician_ball_maker__0",
+      "sha_before": "",
+      "sha_after": "1faae019a65315b03534d3930a596c4d7a65f516b48fb2d73e9ceb517220cade",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6248,6 +6911,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6263,6 +6929,8 @@
       "index": 72,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_Cannon__0",
+      "sha_before": "",
+      "sha_after": "5658da450c0e65956a177b9c733e3177138b5e23340c51d581285cfed1792b48",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6271,6 +6939,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6286,6 +6957,8 @@
       "index": 73,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_Mortar__0",
+      "sha_before": "",
+      "sha_after": "a64577235ed8bf551af92262fc02cc7d4ef9a1355cb5ac68c7c7066b33c75d84",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6294,6 +6967,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6309,6 +6985,8 @@
       "index": 74,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_Gun__0",
+      "sha_before": "",
+      "sha_after": "4a11fe7eb500733f22f1cb902984f32bc564fdb818ac7e7e4b979d8a0660b18d",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6317,6 +6995,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6332,6 +7013,8 @@
       "index": 75,
       "name_before": "",
       "name_after": "G_Assets__ava_light_tower__0",
+      "sha_before": "",
+      "sha_after": "7443464c09a136ee3afcf037eb8190031abcb089bb33de8ae71fd072c677b3d6",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6340,6 +7023,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6355,6 +7041,8 @@
       "index": 76,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_event1",
+      "sha_before": "",
+      "sha_after": "3388408251390d3bb5981e9469efc95bfd1bbd27516dab09858ad50178458e63",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6363,6 +7051,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6378,6 +7069,8 @@
       "index": 77,
       "name_before": "",
       "name_after": "box_event_button1",
+      "sha_before": "",
+      "sha_after": "3c2292d20415b43bd32b596abf4bc05d79d9b1fb59d22acd7753e23f454a93e8",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6386,6 +7079,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6401,6 +7097,8 @@
       "index": 78,
       "name_before": "",
       "name_after": "box_event_button2",
+      "sha_before": "",
+      "sha_after": "e1fbcd755c69239ba99ba42c59ba3eb5344b2df6d0fa5e3b8b4fa256b4ae17d4",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6409,6 +7107,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6424,6 +7125,8 @@
       "index": 79,
       "name_before": "",
       "name_after": "button_castle",
+      "sha_before": "",
+      "sha_after": "c7d5c9aa0c57f05ffa9f8e40264ef8771da1a15a0199e9376f1d5943b5cf7327",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6432,6 +7135,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6447,6 +7153,8 @@
       "index": 80,
       "name_before": "",
       "name_after": "Data.Global_bgm_18",
+      "sha_before": "",
+      "sha_after": "1abfb9fc259db1fa747b7d518e88b670933fc61c41223953652155057216e0d8",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6455,6 +7163,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 10,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6470,6 +7181,8 @@
       "index": 81,
       "name_before": "",
       "name_after": "Data.Global_engSpt",
+      "sha_before": "",
+      "sha_after": "fa4d8848e09b4177a3d019359d36e924b24a064c7e9db2b1d784eb33a26fbd9e",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -6478,6 +7191,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6493,6 +7209,8 @@
       "index": 82,
       "name_before": "",
       "name_after": "G_Assets__ava_engineer01",
+      "sha_before": "",
+      "sha_after": "066c24f4bb0bc42c23d7bbac719e86afb132787eeee560234f1fcc004c648be6",
       "identical": false,
       "methods_added": 6,
       "methods_removed": 0,
@@ -6501,6 +7219,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6516,6 +7237,8 @@
       "index": 83,
       "name_before": "",
       "name_after": "Data.Global_PCz_infantry01Lmi",
+      "sha_before": "",
+      "sha_after": "2297eeaebc89af5540cf829f7ad295137df9ec335f6186a147d52eb02758d7c2",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -6524,6 +7247,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6539,6 +7265,8 @@
       "index": 84,
       "name_before": "",
       "name_after": "G_Assets__ava_z_shield01__0",
+      "sha_before": "",
+      "sha_after": "14ca6e2672c58c611d5580b12694c1eda0e5de7b0ce0a1ce9957cb53b426b435",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6547,6 +7275,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6562,6 +7293,8 @@
       "index": 85,
       "name_before": "",
       "name_after": "Data.Global_z_shield01Spt",
+      "sha_before": "",
+      "sha_after": "b0f0aac187ea457343c2b320de47cbc4f86e199caf163cd2106862eb47651d74",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6570,6 +7303,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6585,6 +7321,8 @@
       "index": 86,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_z_bomber01__0",
+      "sha_before": "",
+      "sha_after": "baad785110c12e642ae21d11e1ce952d4c1e25681140ab1b339bfc251d5765b6",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6593,6 +7331,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6608,6 +7349,8 @@
       "index": 87,
       "name_before": "",
       "name_after": "Data.Global_bomberSpt",
+      "sha_before": "",
+      "sha_after": "13becc11d187f71e4c96f155c3bdd0633b6a3dadbdd56baaf68ab5dc11768e4b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6616,6 +7359,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6631,6 +7377,8 @@
       "index": 88,
       "name_before": "",
       "name_after": "button_all_b5",
+      "sha_before": "",
+      "sha_after": "145d3685d3d5639a01a979bac78b854faca1043f466aa1a5411ed8b0f414272b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6639,6 +7387,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6654,6 +7405,8 @@
       "index": 89,
       "name_before": "",
       "name_after": "button_one_b5",
+      "sha_before": "",
+      "sha_after": "a8d7c99591291cc2535905f7fa156def4d958e59b51ac2328b2be46fc4f3648f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6662,6 +7415,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6677,6 +7433,8 @@
       "index": 90,
       "name_before": "",
       "name_after": "G_Assets__ava_wep0",
+      "sha_before": "",
+      "sha_after": "3b4bca7945317652ef363325011bc1a72286ee6a1100554844bf5f2c8a5c91f3",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6685,6 +7443,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6700,6 +7461,8 @@
       "index": 91,
       "name_before": "",
       "name_after": "button_wep1",
+      "sha_before": "",
+      "sha_after": "dba5310b881a2bc936a93defdf51f0d9831546b9ad0a22e0607894012f73ba0f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6708,6 +7471,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6723,6 +7489,8 @@
       "index": 92,
       "name_before": "",
       "name_after": "button_wep2",
+      "sha_before": "",
+      "sha_after": "e153122812ed7d6bab55296cf176ebec2c7401bcfc361b4d2cdf3c58b61a08ff",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6731,6 +7499,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6746,6 +7517,8 @@
       "index": 93,
       "name_before": "",
       "name_after": "button_wep3",
+      "sha_before": "",
+      "sha_after": "2234ee3c1bc211ca174becf697032826a3174669394f75f5bded52a12c8ece5d",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6754,6 +7527,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6769,6 +7545,8 @@
       "index": 94,
       "name_before": "",
       "name_after": "button_wep4",
+      "sha_before": "",
+      "sha_after": "eed1d8b58b4f481af5b8141ee59f8a2dccbed1432037e7d53f1a65c8aa26b3a0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6777,6 +7555,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6792,6 +7573,8 @@
       "index": 95,
       "name_before": "",
       "name_after": "button_wep5",
+      "sha_before": "",
+      "sha_after": "27d3adde850a14a2b6af295e19dea1315eb96d0ac89218ac89e79ab105255458",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6800,6 +7583,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6815,6 +7601,8 @@
       "index": 96,
       "name_before": "",
       "name_after": "button_wep6",
+      "sha_before": "",
+      "sha_after": "fff6f7a32eb507797e92b4c55ad2f17cfdc1b6c9668869294cdb07c15fa8693f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6823,6 +7611,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6838,6 +7629,8 @@
       "index": 97,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_mine__0",
+      "sha_before": "",
+      "sha_after": "a4408047785fa7ec70ee2ce749961063966bac173bdd57526bba8a4637f46b48",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6846,6 +7639,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6861,6 +7657,8 @@
       "index": 98,
       "name_before": "",
       "name_after": "G_Assets__ava_iron",
+      "sha_before": "",
+      "sha_after": "d8743a3c9503bd83dc740418272528daee20aa3be89d665517fcd966e6c98b20",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6869,6 +7667,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6884,6 +7685,8 @@
       "index": 99,
       "name_before": "",
       "name_after": "Data.Global_ironSpt",
+      "sha_before": "",
+      "sha_after": "ea3cdb2b97fb5a5641545ee1733b31c6139c735877d29ef685d9e75d6baf3f32",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -6892,6 +7695,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 10,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6907,6 +7713,8 @@
       "index": 100,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_z_airman01__0",
+      "sha_before": "",
+      "sha_after": "a67542ce0bf685f72a18bd710220f90c90fa8cc34eae0d9560015ba19bcb9a6b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6915,6 +7723,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6930,6 +7741,8 @@
       "index": 101,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_z_bomb01__0",
+      "sha_before": "",
+      "sha_after": "280159dd7d726e439d758921e6cf2f0b1eba810485927679b978ae49fc0bef11",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6938,6 +7751,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6953,6 +7769,8 @@
       "index": 102,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_z_fire01__0",
+      "sha_before": "",
+      "sha_after": "4bc0be91aa25b61a9efe45a4a2e853f55d80c8e2152441e39cdd0a523d71be29",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6961,6 +7779,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6976,6 +7797,8 @@
       "index": 103,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_swordsman",
+      "sha_before": "",
+      "sha_after": "0266c6e992ac9a7fbb1243c087a017da0c328f3a3931b6cb25237b232bca4de9",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -6984,6 +7807,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -6999,6 +7825,8 @@
       "index": 104,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_magician",
+      "sha_before": "",
+      "sha_after": "9cd0186c9e2dc3dc482c1d64a6fd1b2032de00d7b47ed0578da6d473bf19448f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7007,6 +7835,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7022,6 +7853,8 @@
       "index": 105,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_flagman",
+      "sha_before": "",
+      "sha_after": "b6d00f2a3b57c7e4779ad301994b175511d7a5d29998d863edec80f0a3d751f1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7030,6 +7863,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7045,6 +7881,8 @@
       "index": 106,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_xemy",
+      "sha_before": "",
+      "sha_after": "09a6997a9487d23a13aa14fae588502dc91d2efa54d5c1cc3d1b071757536d73",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7053,6 +7891,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7068,6 +7909,8 @@
       "index": 107,
       "name_before": "",
       "name_after": "button_wep7",
+      "sha_before": "",
+      "sha_after": "ae86e62d8dcc21d9657dbc371219568f0e297f16889103e6417e1fbeab3dbb59",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7076,6 +7919,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7091,6 +7937,8 @@
       "index": 108,
       "name_before": "",
       "name_after": "button_wep8",
+      "sha_before": "",
+      "sha_after": "4f94ac3e8d5f6c05a3329329bcf04f945632ded6c5fb2847a7b3b64a91d4cc06",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7099,6 +7947,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7114,6 +7965,8 @@
       "index": 109,
       "name_before": "",
       "name_after": "button_wep9",
+      "sha_before": "",
+      "sha_after": "b8f15f1b40d5cf5f0581c98327e3431265225decd9d7364d30327d0c61d41480",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7122,6 +7975,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7137,6 +7993,8 @@
       "index": 110,
       "name_before": "",
       "name_after": "button_wep10",
+      "sha_before": "",
+      "sha_after": "c71a9369fcf61fca61b36d94f4b465b496283ffd8b080b6d838e5005ebb360a3",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7145,6 +8003,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7160,6 +8021,8 @@
       "index": 111,
       "name_before": "",
       "name_after": "button_wep11",
+      "sha_before": "",
+      "sha_after": "938f167b6c2d03e5fdc7dfe7db1853882104ef5b28e78844e1f1f6f0ab669d51",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7168,6 +8031,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7183,6 +8049,8 @@
       "index": 112,
       "name_before": "",
       "name_after": "button_wep12",
+      "sha_before": "",
+      "sha_after": "db293d258e832a0331714d0027cce1dda278ce6de236ee30dcdb661139fdb038",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7191,6 +8059,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7206,6 +8077,8 @@
       "index": 113,
       "name_before": "",
       "name_after": "button_wep13",
+      "sha_before": "",
+      "sha_after": "46fa468ba7f0f020f66438dc67c7bd412ff60b03f5cfa575ff66f0bd87e7e009",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7214,6 +8087,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7229,6 +8105,8 @@
       "index": 114,
       "name_before": "",
       "name_after": "button_wep14",
+      "sha_before": "",
+      "sha_after": "fc058e08e25c5efba49986eb22b24170538e348c7b46390f593beb04a2724778",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7237,6 +8115,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7252,6 +8133,8 @@
       "index": 115,
       "name_before": "",
       "name_after": "button_wep15",
+      "sha_before": "",
+      "sha_after": "b25d88d5f7b1bf7c6166026d51dbd751c3a6830806e03789b93a5507d80fa398",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7260,6 +8143,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7275,6 +8161,8 @@
       "index": 116,
       "name_before": "",
       "name_after": "Data.Global_weaponLmi",
+      "sha_before": "",
+      "sha_after": "358bf1e5f41a52efde3e57b8dc43a368c254007b793434201d00e6e1a342f58b",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -7283,6 +8171,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7298,6 +8189,8 @@
       "index": 117,
       "name_before": "",
       "name_after": "Data.Global_item2Lmi",
+      "sha_before": "",
+      "sha_after": "28acb56dfa3fef247950d7234511a26bf3bd639a4085a8d843f41f92ea301578",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -7306,6 +8199,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7321,6 +8217,8 @@
       "index": 118,
       "name_before": "",
       "name_after": "button_wep_b5",
+      "sha_before": "",
+      "sha_after": "ff880ee0eda27ccd22a12ff8061faaa9bc6e9430a3e7616618c8797bea3ca1f3",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7329,6 +8227,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7344,6 +8245,8 @@
       "index": 119,
       "name_before": "",
       "name_after": "button_team",
+      "sha_before": "",
+      "sha_after": "a16ea02143a28b1c9c8b42d2a5909b6cb39eac659f21a8136d27a4080fbbe715",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7352,6 +8255,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7367,6 +8273,8 @@
       "index": 120,
       "name_before": "",
       "name_after": "player_label2",
+      "sha_before": "",
+      "sha_after": "0ac9fb33c9eeddff40bf740beddbb38270664359b1bb80d2bfddc5396ec62bb1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7375,6 +8283,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7390,6 +8301,8 @@
       "index": 121,
       "name_before": "",
       "name_after": "button_challenge",
+      "sha_before": "",
+      "sha_after": "85c78b32bfb65f2780dac345351d4eaa5f83352c34cd4043e8699b64de2f5b00",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7398,6 +8311,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7413,6 +8329,8 @@
       "index": 122,
       "name_before": "",
       "name_after": "G_Assets__ava_player",
+      "sha_before": "",
+      "sha_after": "ac024febd70ac1f5097a25bdfb8b10cba15476946f01a8c127534a8e5a57ffb8",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7421,6 +8339,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7436,6 +8357,8 @@
       "index": 123,
       "name_before": "",
       "name_after": "Data.Global_player3Spt",
+      "sha_before": "",
+      "sha_after": "3ce8bdebfa7c4caf1637f4381ac562dce29441fe5ec1397f84b58131941506b7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7444,6 +8367,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7459,6 +8385,8 @@
       "index": 124,
       "name_before": "",
       "name_after": "Data.Global_playerLmi",
+      "sha_before": "",
+      "sha_after": "7fca1acf1eefc74370c49a5baa735df26da858125c0430146dae47ccdb644e53",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -7467,6 +8395,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7482,6 +8413,8 @@
       "index": 125,
       "name_before": "",
       "name_after": "button_move_52",
+      "sha_before": "",
+      "sha_after": "e117d0c49d4294b73d763aaaf88af902925f50d9e0733f9fc383717e1adc41a1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7490,6 +8423,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7505,6 +8441,8 @@
       "index": 126,
       "name_before": "",
       "name_after": "button_move_53",
+      "sha_before": "",
+      "sha_after": "c355885a2acdd94e837c1dea0885844662ccd0471835cacf3379bcaac53c4620",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7513,6 +8451,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7528,6 +8469,8 @@
       "index": 127,
       "name_before": "",
       "name_after": "button_move_54",
+      "sha_before": "",
+      "sha_after": "07c6cfd7953d87fbcb6c8171501afb7107abc1b2fab5f58ed24d4c1f660247d1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7536,6 +8479,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7551,6 +8497,8 @@
       "index": 128,
       "name_before": "",
       "name_after": "button_move_55",
+      "sha_before": "",
+      "sha_after": "d22339cee84de00471c76b3cc1344f2431ff71b79f8c33c7fad4e3e2ade085a9",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7559,6 +8507,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7574,6 +8525,8 @@
       "index": 129,
       "name_before": "",
       "name_after": "button_move_56",
+      "sha_before": "",
+      "sha_after": "0a72cc32bc5daf1db288f39dec5ed3477079908516d3e0f59500f8268f8a59bf",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7582,6 +8535,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7597,6 +8553,8 @@
       "index": 130,
       "name_before": "",
       "name_after": "Data.Global_xemySpt",
+      "sha_before": "",
+      "sha_after": "3c6a3852d26492326c97d27a039d081d47691ab32aa164cbde0cdaf3eb0b3d4f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7605,6 +8563,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7620,6 +8581,8 @@
       "index": 131,
       "name_before": "",
       "name_after": "Data.Global_xemy0Spt",
+      "sha_before": "",
+      "sha_after": "1f6d7ab085422c609c9cb3d1148b2be66ff1f6988f38571379a556d45c3154cf",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7628,6 +8591,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7643,6 +8609,8 @@
       "index": 132,
       "name_before": "",
       "name_after": "Data.Global_z_airman01Spt",
+      "sha_before": "",
+      "sha_after": "85530c21065baafc424b589b5ebfa5d707d6361e018b3a01bae833b2fd03e551",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7651,6 +8619,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7666,6 +8637,8 @@
       "index": 133,
       "name_before": "",
       "name_after": "Data.Global_z_fire01Spt",
+      "sha_before": "",
+      "sha_after": "494d47ccf4b77a904be6f2a70cdf2697a800568c5aca7f4c05c22c36722766de",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7674,6 +8647,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7689,6 +8665,8 @@
       "index": 134,
       "name_before": "",
       "name_after": "Data.Global_z_bomb01Spt",
+      "sha_before": "",
+      "sha_after": "3d8dd4fda39802606d3758203bee4544ea97739255d4f4c6365cc02c10519918",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7697,6 +8675,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7712,6 +8693,8 @@
       "index": 135,
       "name_before": "",
       "name_after": "Data.Global_tien0Spt",
+      "sha_before": "",
+      "sha_after": "d7da5a4d3f41f7d8ea0f38ee787d13d9ba909ae0a64cd4fd2f1877beb26bfd65",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -7720,6 +8703,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7735,6 +8721,8 @@
       "index": 136,
       "name_before": "",
       "name_after": "Data.Global_iczzy3Spt",
+      "sha_before": "",
+      "sha_after": "f8d87ad2db2f3d42e5cdee4c10cce390101827b7a85463814750d14cb6086567",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -7743,6 +8731,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 10,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7758,6 +8749,8 @@
       "index": 137,
       "name_before": "",
       "name_after": "Data.Global_copier0Spt",
+      "sha_before": "",
+      "sha_after": "a39a81fe808bd076ffb391f9b0d29c3db85c26ac060a84692c5d34ccd6e08ed5",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7766,6 +8759,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7781,6 +8777,8 @@
       "index": 138,
       "name_before": "",
       "name_after": "Data.Global_player0Spt",
+      "sha_before": "",
+      "sha_after": "c44aeacfe609bc21aeab4b9c587a88d7bca6ff79d163e3d64ca4fdf004ef3e39",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7789,6 +8787,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7804,6 +8805,8 @@
       "index": 139,
       "name_before": "",
       "name_after": "Data.Global_player2Spt",
+      "sha_before": "",
+      "sha_after": "16c201fe66c583b016f630a4c7c71ac1ca8d23ef110650643b955dc2956d50be",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7812,6 +8815,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7827,6 +8833,8 @@
       "index": 140,
       "name_before": "",
       "name_after": "Data.Global_player1Spt",
+      "sha_before": "",
+      "sha_after": "6a6eec41b22587513909f82ecb9a84c944b02d1adff047a001fe87c99c65ae01",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7835,6 +8843,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7850,6 +8861,8 @@
       "index": 141,
       "name_before": "",
       "name_after": "box_lc1_button",
+      "sha_before": "",
+      "sha_after": "04918f58b432b73fa549a7303f4d967aa9a10cb92f0b8eef6516f60cd3ef4724",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7858,6 +8871,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7873,6 +8889,8 @@
       "index": 142,
       "name_before": "",
       "name_after": "box_lc2_button",
+      "sha_before": "",
+      "sha_after": "d54c9728382fefc884b3484208b978b84553de00b687e047b40887767aa3b431",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7881,6 +8899,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7896,6 +8917,8 @@
       "index": 143,
       "name_before": "",
       "name_after": "-_-_---_--",
+      "sha_before": "",
+      "sha_after": "707b0d076879e0d4b559005d4c0bdb9d656c193687da8e28742d58fed4f835b1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7904,6 +8927,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "-_-_---_--",
@@ -7919,6 +8945,8 @@
       "index": 144,
       "name_before": "",
       "name_after": "box_gold_button2",
+      "sha_before": "",
+      "sha_after": "86f6d2c3c7297bffd81b3508ef5105778049f88c82ae0401eceb2b6173e0b284",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7927,6 +8955,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -7942,6 +8973,8 @@
       "index": 145,
       "name_before": "",
       "name_after": "--__-_-_--_",
+      "sha_before": "",
+      "sha_after": "093a9daca55c4a5c5dc46c98ba1a7df9e5198d156c6fa376ecc3259d54dd92e3",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7950,6 +8983,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "--__-_-_--_",
@@ -7965,6 +9001,8 @@
       "index": 146,
       "name_before": "",
       "name_after": "--_---_",
+      "sha_before": "",
+      "sha_after": "fdf579bf191325f56441b809a5e8a96b976267c35c0be1b38606a512f8cf2144",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7973,6 +9011,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "--_---_",
@@ -7988,6 +9029,8 @@
       "index": 147,
       "name_before": "",
       "name_after": "card_break",
+      "sha_before": "",
+      "sha_after": "3ca6b54ef2ece2189de204e2c53be8312945345ce054a1a5f66748788ab45019",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -7996,6 +9039,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 13,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8011,6 +9057,8 @@
       "index": 148,
       "name_before": "",
       "name_after": "box_diff_button0",
+      "sha_before": "",
+      "sha_after": "a4b5d1c4ff290d39890e5082ae5e6dcdeee0894f8a27402f62ec637c9db35a93",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8019,6 +9067,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8034,6 +9085,8 @@
       "index": 149,
       "name_before": "",
       "name_after": "box_diff_button1",
+      "sha_before": "",
+      "sha_after": "6bd30405ffe24980059f19a1fe44f3f90425cee2ae3778a736599d4d5eea0166",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8042,6 +9095,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8057,6 +9113,8 @@
       "index": 150,
       "name_before": "",
       "name_after": "box_diff_button2",
+      "sha_before": "",
+      "sha_after": "9aa858e0a299f00c70c4f0385ca1ef95edd2f5b88b3fc0483c965705dbe30831",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8065,6 +9123,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8080,6 +9141,8 @@
       "index": 151,
       "name_before": "",
       "name_after": "box_diff_button3",
+      "sha_before": "",
+      "sha_after": "6bd5384ed9de5460ec9a9a07961b0103c749c96bc6b9eef8a4b9f879df137004",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8088,6 +9151,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8103,6 +9169,8 @@
       "index": 152,
       "name_before": "",
       "name_after": "box_diff_button4",
+      "sha_before": "",
+      "sha_after": "3db9f1cacc4f75b078257c6f7a7c49e8c636d55fa761ae9f22d8fd31527ee9b2",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8111,6 +9179,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8126,6 +9197,8 @@
       "index": 153,
       "name_before": "",
       "name_after": "---_--_-___",
+      "sha_before": "",
+      "sha_after": "b72d9a0ecf35b7e338803bede127fa92559dd3fc542d0495fd3f193d73795d6c",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8134,6 +9207,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "---_--_-___",
@@ -8149,6 +9225,8 @@
       "index": 154,
       "name_before": "",
       "name_after": "slip_bar",
+      "sha_before": "",
+      "sha_after": "0464ca3161a4f92f1bd1de084212825e02fd95f16a53500d829ec5869ce56974",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8157,6 +9235,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8172,6 +9253,8 @@
       "index": 155,
       "name_before": "",
       "name_after": "slip_box",
+      "sha_before": "",
+      "sha_after": "c5dec740b9283568df73c79e728e6c51f2cc9da8e4415eb9c85fd796cf33ab5c",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8180,6 +9263,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8195,6 +9281,8 @@
       "index": 156,
       "name_before": "",
       "name_after": "-____---__--",
+      "sha_before": "",
+      "sha_after": "c731b4dc557baf39786b0f9b5ce72a68f0d290488e0e3e9316178464f002e1e0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8203,6 +9291,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "-____---__--",
@@ -8218,6 +9309,8 @@
       "index": 157,
       "name_before": "",
       "name_after": "box_setting2_button",
+      "sha_before": "",
+      "sha_after": "9d3eb22b41fb2c7ced9281d8560398f07b1c845c9286b764893a39973ded5a9b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8226,6 +9319,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8241,6 +9337,8 @@
       "index": 158,
       "name_before": "",
       "name_after": "-___--___",
+      "sha_before": "",
+      "sha_after": "92a1693fe6f56aedca583d167b9a16d313e11ea2a640eb0434aff66ab2d8005e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8249,6 +9347,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "-___--___",
@@ -8264,6 +9365,8 @@
       "index": 159,
       "name_before": "",
       "name_after": "card3_back",
+      "sha_before": "",
+      "sha_after": "5c3533ec95b5ceec150ae25cdf0d1cf5ed6ee3bd68009de4045ee5d3b1f253de",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8272,6 +9375,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8287,6 +9393,8 @@
       "index": 160,
       "name_before": "",
       "name_after": "card4_back",
+      "sha_before": "",
+      "sha_after": "55e0634683279b1fb4ca7bb0ffed7e07491800a854cb26ca3a7c011e219a046b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8295,6 +9403,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 9,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8310,6 +9421,8 @@
       "index": 161,
       "name_before": "",
       "name_after": "Data.Global_lucas3Jts",
+      "sha_before": "",
+      "sha_after": "1715e6a5eb54ac06c39a0c2a75f472df15e08beef59e1445c216e8de9e42b68a",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8318,6 +9431,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8333,6 +9449,8 @@
       "index": 162,
       "name_before": "",
       "name_after": "button_move_57",
+      "sha_before": "",
+      "sha_after": "59535424ab70b6487577a9ec2ca010cd2dee18b458afb2b7cfb12414342058c7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8341,6 +9459,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8356,6 +9477,8 @@
       "index": 163,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_lucas_back",
+      "sha_before": "",
+      "sha_after": "c7955c4bd9bd0a9534441881d1e4bc9ae01f658de69b194a2450349f4296b82f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8364,6 +9487,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8379,6 +9505,8 @@
       "index": 164,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_lucas3_back",
+      "sha_before": "",
+      "sha_after": "f763669108f99cb3bee44b5e97a83b4b25becc3547cbbe55b5718285302daf78",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8387,6 +9515,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8402,6 +9533,8 @@
       "index": 165,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_raye_back",
+      "sha_before": "",
+      "sha_after": "277eda978186f3011063539c0b15209b4ab3832dc4604fb911820b46aaa89782",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8410,6 +9543,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8425,6 +9561,8 @@
       "index": 166,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_raye3_back",
+      "sha_before": "",
+      "sha_after": "c64a75e6c33b475208e16e88495c5eae6dda16517098b6433f9dc5957f4a2a43",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8433,6 +9571,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8448,6 +9589,8 @@
       "index": 167,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_raye3",
+      "sha_before": "",
+      "sha_after": "65a0fa4168256a85905e3dea9081221b3c1938b9da31f53c46314e2406459fab",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8456,6 +9599,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8471,6 +9617,8 @@
       "index": 168,
       "name_before": "",
       "name_after": "button_move_58",
+      "sha_before": "",
+      "sha_after": "a748468b62036bc0dce4bbcd46a9d0f3e2a1df5a6b1bd4a8ea3d76affeab78e7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8479,6 +9627,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8494,6 +9645,8 @@
       "index": 169,
       "name_before": "",
       "name_after": "button_move_59",
+      "sha_before": "",
+      "sha_after": "74303295ea9734e8d76de4c0fea7a9f52d976392ec67a04d8fad8026245a0ea2",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8502,6 +9655,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8517,6 +9673,8 @@
       "index": 170,
       "name_before": "",
       "name_after": "button_move_60",
+      "sha_before": "",
+      "sha_after": "4763cdf4f866c3d9073c7cddbb7b4f95c01b94bf6b463563ee7238775f924a30",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8525,6 +9683,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8540,6 +9701,8 @@
       "index": 171,
       "name_before": "",
       "name_after": "button_move_61",
+      "sha_before": "",
+      "sha_after": "6a3f0550fa54b4a4bd8cf664e1f915ab319288c7d52edf3c7f545426a9ad8da0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8548,6 +9711,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8563,6 +9729,8 @@
       "index": 172,
       "name_before": "",
       "name_after": "button_move_62",
+      "sha_before": "",
+      "sha_after": "13f045125eade9f3fb288bcf76444c4a68ce72ae389e5c21d416974cc9982190",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8571,6 +9739,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8586,6 +9757,8 @@
       "index": 173,
       "name_before": "",
       "name_after": "button_move_63",
+      "sha_before": "",
+      "sha_after": "1e012abe2236389cefaffe84f1dd4c52f1f8fa15a1aa47afb8d92b70a5a9d124",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8594,6 +9767,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8609,6 +9785,8 @@
       "index": 174,
       "name_before": "",
       "name_after": "box_ex_button",
+      "sha_before": "",
+      "sha_after": "d287c8ded86e7f4795ee313537ebaa32f3eee1ab5df4d824aad634c4a2f1f120",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8617,6 +9795,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8632,6 +9813,8 @@
       "index": 175,
       "name_before": "",
       "name_after": "Data.Global_raye3Spt",
+      "sha_before": "",
+      "sha_after": "1465c1e8c27518a97454736c4cf0276d0504345731be75dcc5137b1f546828a0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8640,6 +9823,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8655,6 +9841,8 @@
       "index": 176,
       "name_before": "",
       "name_after": "Data.Data.Global_raye3Bcn",
+      "sha_before": "",
+      "sha_after": "3c87ca4af7f0f967891d6a18ac36ebe2dac138706f8aa83cb43abe79e96428b7",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8663,6 +9851,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8678,6 +9869,8 @@
       "index": 177,
       "name_before": "",
       "name_after": "Data.Global_skull0Jts",
+      "sha_before": "",
+      "sha_after": "61b5a4848ade6e17397778748db79e345557755261c6662070b7e2bd5fdb6e88",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8686,6 +9879,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8701,6 +9897,8 @@
       "index": 178,
       "name_before": "",
       "name_after": "Data.Global_titan0Jts",
+      "sha_before": "",
+      "sha_after": "9daf7a08d354c308c217b40045b0689e7cca88363dcb72be6a0bf22c17398b74",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8709,6 +9907,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8724,6 +9925,8 @@
       "index": 179,
       "name_before": "",
       "name_after": "Data.G_Assets__ava_skull0",
+      "sha_before": "",
+      "sha_after": "7862b3f2fe19faa6bdb4e13b522b8410d99062879b89763508700a83360559d0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8732,6 +9935,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8747,6 +9953,8 @@
       "index": 180,
       "name_before": "",
       "name_after": "button_move_64",
+      "sha_before": "",
+      "sha_after": "3ade67346f811ff617423c3891f92e985fa6ddebdcf079282140826c81b9591e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8755,6 +9963,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8770,6 +9981,8 @@
       "index": 181,
       "name_before": "",
       "name_after": "Data.Global_xemy3Spt",
+      "sha_before": "",
+      "sha_after": "12a19c8deab2d1c3ed788cce33a6298e71566bc81ef8a4bf88f20c3651d1defc",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8778,6 +9991,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 8,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8793,6 +10009,8 @@
       "index": 182,
       "name_before": "",
       "name_after": "Data.G_Assets__bg_sea",
+      "sha_before": "",
+      "sha_after": "8386a5ba36f7c6cab8bb06867991e6207d9287530065c8e7c3fe3d531c9c1dfd",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8801,6 +10019,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 11,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8816,6 +10037,8 @@
       "index": 183,
       "name_before": "",
       "name_after": "box_silver_button",
+      "sha_before": "",
+      "sha_after": "112f54f47ec5b7f2f8fd51128f148c689d3eb48938e11fcb361b0cc5c682637f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8824,6 +10047,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8839,6 +10065,8 @@
       "index": 184,
       "name_before": "",
       "name_after": "box_silver_button2",
+      "sha_before": "",
+      "sha_after": "029af0d1f361db9622432257f502fccb9f152425a5d8f4f0dee1dfb32ff3ff80",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8847,6 +10075,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8862,6 +10093,8 @@
       "index": 185,
       "name_before": "",
       "name_after": "NetworkManager",
+      "sha_before": "",
+      "sha_after": "b88bc984e5a39aa4ed47816fa1ddd4d6acd9935625ec55b6f960fabd55b4d924",
       "identical": false,
       "methods_added": 34,
       "methods_removed": 0,
@@ -8870,6 +10103,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 168,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8885,6 +10121,8 @@
       "index": 186,
       "name_before": "",
       "name_after": "NetworkData.ClientsData",
+      "sha_before": "",
+      "sha_after": "1b174867c882c3cf88dc4f8e2aa19855229ef7b6992d0532410fc47e9cc16a78",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8893,6 +10131,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8908,6 +10149,8 @@
       "index": 187,
       "name_before": "",
       "name_after": "NetworkData.ClientEasy",
+      "sha_before": "",
+      "sha_after": "d42f4da985ec8dd9e79a587d21fc92882e8b27bbc7abdb2bfeeb3d63eea1ee2c",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8916,6 +10159,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 31,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8931,6 +10177,8 @@
       "index": 188,
       "name_before": "",
       "name_after": "NetworkData.KeysData",
+      "sha_before": "",
+      "sha_after": "003b06e8f7c6ba01d1b8c2f65388f95a940d9ec158ca9a9f1134afc448963a9f",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8939,6 +10187,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8954,6 +10205,8 @@
       "index": 189,
       "name_before": "",
       "name_after": "NetworkData.JoinData",
+      "sha_before": "",
+      "sha_after": "169545274a76767f0f64a77849e5993c00a9150040e363ba428eb99cf55514d0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8962,6 +10215,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 25,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -8977,6 +10233,8 @@
       "index": 190,
       "name_before": "",
       "name_after": "NetworkData.RoomListData",
+      "sha_before": "",
+      "sha_after": "198d5ab736ae608fa2e3cf8f28688f0017298833b0889610ad1384debea7fcb5",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -8985,6 +10243,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 24,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9000,6 +10261,8 @@
       "index": 191,
       "name_before": "",
       "name_after": "-_-___--",
+      "sha_before": "",
+      "sha_after": "db760b8a014701c813dcf41ca4aa703534b9023ab85a4a5b45a5a57950e1abf8",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9008,6 +10271,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "-_-___--",
@@ -9023,6 +10289,8 @@
       "index": 192,
       "name_before": "",
       "name_after": "ChatManager",
+      "sha_before": "",
+      "sha_after": "d4df18f30cb8ef29139d0ee07a35f65a456adc24ad107425c2738e1522fc4203",
       "identical": false,
       "methods_added": 7,
       "methods_removed": 0,
@@ -9031,6 +10299,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 33,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9046,6 +10317,8 @@
       "index": 193,
       "name_before": "",
       "name_after": "button_team0",
+      "sha_before": "",
+      "sha_after": "11aa17d565aecbde2e578df1317d0ede8d999a30e61da5b3b8879c3e3bfe3f86",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9054,6 +10327,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9069,6 +10345,8 @@
       "index": 194,
       "name_before": "",
       "name_after": "button_send",
+      "sha_before": "",
+      "sha_after": "54e63a0e4eb9180ee1c2285565f865b7aa28f2e07f0f273d011177bb53d16f56",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9077,6 +10355,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9092,6 +10373,8 @@
       "index": 195,
       "name_before": "",
       "name_after": "--__----",
+      "sha_before": "",
+      "sha_after": "5becbbbbbf973737837cc680a15523caa6782f6f488f1cca381ccfa657e2d063",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9100,6 +10383,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "--__----",
@@ -9115,6 +10401,8 @@
       "index": 196,
       "name_before": "",
       "name_after": "button_reload",
+      "sha_before": "",
+      "sha_after": "81c081184ff1f1bfb7aa5d75ec250040663b5ec631ea8f6b1c181a4e13ea7c4b",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9123,6 +10411,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9138,6 +10429,8 @@
       "index": 197,
       "name_before": "",
       "name_after": "button_move_65",
+      "sha_before": "",
+      "sha_after": "5c51d1a44ebcc593a16e0489d39a9d85b434121a998bfa906f2b2d4e83b90568",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9146,6 +10439,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9161,6 +10457,8 @@
       "index": 198,
       "name_before": "",
       "name_after": "button_move_66",
+      "sha_before": "",
+      "sha_after": "b807c788a8f0a490a793a47062e10431087656447ad77e3b4302f9ba25061f4e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9169,6 +10467,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9184,6 +10485,8 @@
       "index": 199,
       "name_before": "",
       "name_after": "button_move_67",
+      "sha_before": "",
+      "sha_after": "49976bf51a60990713911959032f71c2ff69102dd2d5f1e90d6ece84a8db7070",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9192,6 +10495,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9207,6 +10513,8 @@
       "index": 200,
       "name_before": "",
       "name_after": "com.milkmangames.nativeextensions.android.events.AndroidBillingErrorEvent",
+      "sha_before": "",
+      "sha_after": "ea706f7d34e0864203df5183b8ad255fd8e8ab68a4afbd4222f91dd3ca7f78f0",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9215,6 +10523,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9230,6 +10541,8 @@
       "index": 201,
       "name_before": "",
       "name_after": "com.milkmangames.nativeextensions.android.events.AndroidBillingEvent",
+      "sha_before": "",
+      "sha_after": "8cd775fb9f260b922e5a688480f27ec5987b77c40e0be6a87118ca3dcae623cc",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9238,6 +10551,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9253,6 +10569,8 @@
       "index": 202,
       "name_before": "",
       "name_after": "com.milkmangames.nativeextensions.android.events.hello",
+      "sha_before": "",
+      "sha_after": "743dd284bb64f21220d5f8350969594e967b47152da6becc938e43aace5a9d35",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9261,6 +10579,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9276,6 +10597,8 @@
       "index": 203,
       "name_before": "",
       "name_after": "com.milkmangames.nativeextensions.android.haha",
+      "sha_before": "",
+      "sha_after": "529bb9c9d55be6e732f8e8053889e186a30d799dcfdfb4b001b7126b7fb26267",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9284,6 +10607,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9299,6 +10625,8 @@
       "index": 204,
       "name_before": "",
       "name_after": "com.milkmangames.nativeextensions.CoreMoblie",
+      "sha_before": "",
+      "sha_after": "1dd302c4e1b7d5544929b9846a2528fad7e4da6ffdfd6731a43b0983f14355a9",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9307,6 +10635,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9322,6 +10653,8 @@
       "index": 205,
       "name_before": "",
       "name_after": "com.milkmangames.nativeextensions.GoViral",
+      "sha_before": "",
+      "sha_after": "c011031ce573b6fe1a27aaedb09504f846c8c017e83dde3d5c5c069ad9a67e31",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9330,6 +10663,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9345,6 +10681,8 @@
       "index": 206,
       "name_before": "",
       "name_after": "com.milkmangames.nativeextensions.GVSocialServiceType",
+      "sha_before": "",
+      "sha_after": "26aa4226ee052ac5f9a4d5c96ab4d196e9884ea2ab98484b485d24d9efc6fbf2",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9353,6 +10691,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9368,6 +10709,8 @@
       "index": 207,
       "name_before": "",
       "name_after": "com.jirbo.airadc.AirAdColony",
+      "sha_before": "",
+      "sha_after": "78266274e419aecc130a037ea0506b5a10756ee608ce3db068204766472b94d6",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9376,6 +10719,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9391,6 +10737,8 @@
       "index": 208,
       "name_before": "",
       "name_after": "com.chartboost.plugin.air.CBClickError",
+      "sha_before": "",
+      "sha_after": "064c9c196ccc6501652ce11c8605f579ae6c541eb8a099572011f1f283f1603a",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9399,6 +10747,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9414,6 +10765,8 @@
       "index": 209,
       "name_before": "",
       "name_after": "com.chartboost.plugin.air.CBLoadError",
+      "sha_before": "",
+      "sha_after": "60ab8c3607ff6b3dbe2569ec7cd2d69110b19da686633b94c6a396e9f1dca19e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9422,6 +10775,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9437,6 +10793,8 @@
       "index": 210,
       "name_before": "",
       "name_after": "com.chartboost.plugin.air.CBLocation",
+      "sha_before": "",
+      "sha_after": "ca3ee568034f7b282e01043e41adaf67e78be067f8caede6af58c370b59a8935",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9445,6 +10803,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9460,6 +10821,8 @@
       "index": 211,
       "name_before": "",
       "name_after": "com.chartboost.plugin.air.Chartboost",
+      "sha_before": "",
+      "sha_after": "6cf16f29506109ed05f4a98b5eed81e848c5b9c397a86974a9c8d2b7cb60c8e9",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9468,6 +10831,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9483,6 +10849,8 @@
       "index": 212,
       "name_before": "",
       "name_after": "com.chartboost.plugin.air.ChartboostEvent",
+      "sha_before": "",
+      "sha_after": "49414d91133b4ef465453ca360968c4beb37a2aade304fa138d2ddd2f68067cd",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9491,6 +10859,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9506,6 +10877,8 @@
       "index": 213,
       "name_before": "",
       "name_after": "com.adobe.ane.social.SocialUI",
+      "sha_before": "",
+      "sha_after": "0623322366c7b2453419fefba8962deac4f5bb05fd29c1dfbe6476b591b2d39e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9514,6 +10887,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9529,6 +10905,8 @@
       "index": 214,
       "name_before": "",
       "name_after": "com.adobe.ane.social.SocialServiceType",
+      "sha_before": "",
+      "sha_after": "ec506b263996ca4a3ad08c1c95053e11939a1cf7717eb5dc7971547a989de4bb",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9537,6 +10915,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 5,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9552,6 +10933,8 @@
       "index": 215,
       "name_before": "",
       "name_after": "-_-__-----_",
+      "sha_before": "",
+      "sha_after": "e08652c29a68df7ae4ce103d65a4b58e758d2de3ad543a9e7935cddd5e01edbe",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9560,6 +10943,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "-_-__-----_",
@@ -9575,6 +10961,8 @@
       "index": 216,
       "name_before": "",
       "name_after": "button_move68",
+      "sha_before": "",
+      "sha_after": "6b0cdb04374de66acd231d08d687946be5766879907eabd76f8fff50e80ab49e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9583,6 +10971,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9598,6 +10989,8 @@
       "index": 217,
       "name_before": "",
       "name_after": "button_move69",
+      "sha_before": "",
+      "sha_after": "a05c2759fa02cb29dd98c2fd355bb1f44ff43e14a812c361c90985ae9e5c7c29",
       "identical": false,
       "methods_added": 4,
       "methods_removed": 0,
@@ -9606,6 +10999,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9621,6 +11017,8 @@
       "index": 218,
       "name_before": "",
       "name_after": "button_move_70",
+      "sha_before": "",
+      "sha_after": "55dd34e7d88dc4e0731998f4b1d133016f56fc4bb881f7184a6a5ea82cfe938c",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9629,6 +11027,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9644,6 +11045,8 @@
       "index": 219,
       "name_before": "",
       "name_after": "SaveManager",
+      "sha_before": "",
+      "sha_after": "7a4bfe49e1764ca76e40c7f05ce0d05497d711bd0f251bfdb6fe0566714ae963",
       "identical": false,
       "methods_added": 29,
       "methods_removed": 0,
@@ -9652,6 +11055,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 95,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9667,6 +11073,8 @@
       "index": 220,
       "name_before": "",
       "name_after": "InputSystem",
+      "sha_before": "",
+      "sha_after": "f8321ee28a4804df9d3f29b42eec02d928b71154d45a9694fc422e848cb7fa95",
       "identical": false,
       "methods_added": 11,
       "methods_removed": 0,
@@ -9675,6 +11083,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 46,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9690,6 +11101,8 @@
       "index": 221,
       "name_before": "",
       "name_after": "Data.sad",
+      "sha_before": "",
+      "sha_after": "d5f0ada361a5ecef937ee56d893255c7a35b968ab3e738a6a4ee5e0781ab3f14",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9698,6 +11111,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 7,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9713,6 +11129,8 @@
       "index": 222,
       "name_before": "",
       "name_after": "button_move_71",
+      "sha_before": "",
+      "sha_after": "2008305ae586b79217468772c2c051cf62cdfb008100f8fb64ce9aee4c7c47d1",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9721,6 +11139,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9736,6 +11157,8 @@
       "index": 223,
       "name_before": "",
       "name_after": "button_move_72",
+      "sha_before": "",
+      "sha_after": "503fc8e2a9e0cab9f0e572a8ebbb7a82688266b5a25804d15b002f6544276c7e",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9744,6 +11167,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",
@@ -9759,6 +11185,8 @@
       "index": 224,
       "name_before": "",
       "name_after": "button_move_73",
+      "sha_before": "",
+      "sha_after": "1a84f71a4a7cab7ef5101a7178ba4305f77e13632bf769eeff08898e126fb2a8",
       "identical": false,
       "methods_added": 3,
       "methods_removed": 0,
@@ -9767,6 +11195,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 12,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "<orphan>",

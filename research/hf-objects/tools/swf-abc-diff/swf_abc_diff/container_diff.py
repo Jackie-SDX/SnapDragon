@@ -190,12 +190,66 @@ def diff_containers(before_path: str | Path, after_path: str | Path) -> Containe
             after_path=str(after_path),
             notes=["both inputs are raw SWF/projector payloads — no ZIP/PE container layer"],
         )
-    return ContainerDiff(
+    cd = ContainerDiff(
         kind="mismatch",
         before_path=str(before_path),
         after_path=str(after_path),
         notes=[f"container kinds differ: baseline={kb}, candidate={ka}"],
     )
+    _identify_single_side_projectors(cd, before_path, after_path, kb, ka)
+    return cd
+
+
+def _identify_single_side_projectors(
+    cd: ContainerDiff,
+    before_path: str | Path,
+    after_path: str | Path,
+    kb: str,
+    ka: str,
+) -> None:
+    """Identify the Flash projector on whichever side actually is one.
+
+    The common HF case is ``baseline=raw`` (a bare game SWF) vs
+    ``candidate=pe`` (a Flash projector .exe), so there is no projector
+    *comparison* to make — but the Flash Player version and the PE-image
+    fingerprint of the executable side are still real packaging evidence
+    and belong in the report.
+    """
+    if kb != "pe" and ka != "pe":
+        return
+    for tag, path in (("baseline", before_path), ("candidate", after_path)):
+        if (kb if tag == "baseline" else ka) != "pe":
+            continue
+        try:
+            data = Path(path).read_bytes()
+        except OSError as e:
+            cd.notes.append(f"{tag} projector identification failed: {e}")
+            continue
+        try:
+            off, sig = _find_swf_in_bytes(data)
+        except SwfError as e:
+            cd.notes.append(f"{tag} embedded SWF not found: {e}")
+            off, sig = -1, ""
+        if tag == "baseline":
+            cd.swf_offset_before, cd.swf_sig_before = off, sig
+        else:
+            cd.swf_offset_after, cd.swf_sig_after = off, sig
+        try:
+            from .projector import projector_info
+
+            pi = projector_info(
+                data,
+                path=str(path),
+                known_swf=(off, sig),
+            )
+            if tag == "baseline":
+                cd.projector_before = pi
+            else:
+                cd.projector_after = pi
+            for n in pi.notes:
+                cd.notes.append(f"{tag} projector: {n}")
+        except SwfError as e:
+            cd.notes.append(f"{tag} projector identification failed: {e}")
 
 
 # ---------------------------------------------------------------------------
@@ -509,6 +563,45 @@ def container_risk_findings(cd: ContainerDiff):
                     severity="info",
                     category="container",
                     message=n,
+                    confirmed=True,
+                )
+            )
+        pb, pa = cd.projector_before, cd.projector_after
+        if pb is not None or pa is not None:
+            side = "baseline" if pb is not None else "candidate"
+            p = pb if pb is not None else pa
+            other = "candidate" if side == "baseline" else "baseline"
+            findings.append(
+                RiskFinding(
+                    severity="info",
+                    category="projector_identity",
+                    message=(
+                        f"{side.capitalize()} input is a Flash Player "
+                        f"{p.version_label} projector — packaging evidence only"
+                    ),
+                    detail=(
+                        f"The {side} is a Flash projector executable, so its "
+                        "Adobe Flash Player runtime version and PE-image "
+                        f"fingerprint are reported. The {other} input has no "
+                        "PE projector layer, so no projector comparison is "
+                        "possible here. Not a safety verdict."
+                    ),
+                    evidence=(
+                        f"Flash Player {p.version_label}"
+                        + (f" ({p.version_source})" if p.version_source else "")
+                        + f"; image sha256={p.projector_sha256 or 'unknown'}"
+                        + (
+                            f"; runtime sha256={p.projector_runtime_sha256}"
+                            if p.projector_runtime_sha256
+                            and p.projector_runtime_sha256 != p.projector_sha256
+                            else ""
+                        )
+                        + (
+                            f"; swf {p.swf_signature or '—'}@{p.swf_offset}"
+                            if p.swf_offset >= 0
+                            else ""
+                        )
+                    ),
                     confirmed=True,
                 )
             )

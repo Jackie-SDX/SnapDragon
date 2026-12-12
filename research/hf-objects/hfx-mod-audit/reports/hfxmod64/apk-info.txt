@@ -1,4 +1,4 @@
-path          : /tmp/opencode/hfx/apks/hfxmod64.apk
+path          : files/hfxmod64.apk
 size          : 80343320
 sha256        : 6d319b570ec79a8fb829b0c9a5d6981f8136bc128e053c0b6e282b0717407fdb
 package       : air.com.martialstudio.herofighterxbdskin.rebuild64
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : CN = Hero Fighter X Compatibility Test (issuer CN = Hero Fighter X Compatibility Test)
+signer        : CN=Hero Fighter X Compatibility Test (issuer CN=Hero Fighter X Compatibility Test)
 signer sha256 : 4b946eafd42d466435bbcfa8266d0dc8be8fed20ae8282eccebc39cbd3fc57a3
 sig files     : META-INF/COMPATIB.RSA
 swf entries   : 13

@@ -1,7 +1,6 @@
 # Proof of Tool Operation — `swf-abc-diff` on Real HF PC Mods (Full Run)
 
-**Date:** 2026-12-07
-**Branch:** `oc/session-198`
+**Date:** 2026-12-07 · **Re-run:** 2026-12-12
 **Tool:** `research/hf-objects/tools/swf-abc-diff` (Python CLI, no external services)
 **Purpose:** Objective evidence that the published tool successfully extracts
 ActionScript bytecode from real Hero Fighter PC mods and diffs it against the

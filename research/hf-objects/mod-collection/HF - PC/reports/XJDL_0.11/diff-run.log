@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/XJDL_0.11.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/XJDL_0.11.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/XJDL_0.11.exe/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 10 high/critical heuristic finding(s) requiring manual review: 10 DoABC tag(s) added/removed at container level; 20 class(es) added: <orphan>, Console_mp3_087, <or
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 10 high/critical heuristic finding(s) requiring manual review: 10 DoABC tag(s) added/removed at container level; 20 class(es) added: <orphan>, Console_mp3_087, <or

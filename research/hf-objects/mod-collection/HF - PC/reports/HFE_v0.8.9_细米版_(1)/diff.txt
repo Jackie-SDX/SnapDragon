@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:27:29
+Generated (UTC): 2026-12-12 17:28:22
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HFE v0.8.9 细米版 (1).exe
+  path     : files/HFE v0.8.9 细米版 (1).exe
   sha256   : aa2556b301290467637069455538444f4acccd8c6e21d858fdf8fae1ac482901
   signature: CWS  SWF version 10
 
@@ -19,7 +19,7 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 30 / 0 / 326 / 0 / 15653
   Strings  + / −        : 371 / 0
   Tag content changes   : 221
-  Risk findings         : 17
+  Risk findings         : 19
   Analysis complete     : yes
 
 ANALYSIS VERDICT
@@ -30,8 +30,13 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=pe
+  candidate: Flash Player 11.4.402.278 (StringFileInfo ProductVersion) | fp 202f0d1abb4be74e… | rt 7412e333687c78e6… | swf CWS@52210722
+            Shockwave Flash · Adobe Systems, Inc.
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineSound              (# 14)     100 →    110   Δ +10
@@ -160,43 +165,68 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Console.<init>/0 (+30/-0); Console.InitSfx/0 (+80/-0); Console.receiveData/1 (+37/-0); Data::Global.<cinit>/0 (+128/-105); Data::Spt.RenderFrame/4 (+9/-9); Data::Spt.RenderFrame0/4 (+9/-9); Data::Spt.RenderFrame0_old/4 (+9/-9); Data::Spt.RenderFrameOnBitmap/8 (+9/-9); Data::Spt.RenderFrameOnBitmap_old/8 (+9/-9); Data::Spt.RenderFrame_old/4 (+9/-9); Game::ObjH.CheckSomerSault/0 (+1/-9); Game::ObjH.GenNameBitmap/0 (+121/-9); Game::ObjH.Run/0 (+9/-1); Game::ObjI.A_bla_sky/0 (+12/-7); Game::World.CheckRepel/2 (+44/-0)
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top/forum'
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum/'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top/forum/'
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top:8081'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top:8081'
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top:8081/'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top:8081/'
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 11: method anonymous_3039() -> void @pushstring string#18675; block 11: method anonymous_6934() -> * @pushstring string#18674; block 11: method anonymous_11350() -> Object @pushstring string#18675; block 11: method anonymous_11358(flash.events::MouseEvent) -> void @pushstring string#18675; block 11: method anonymous_11359(flash.events::MouseEvent) -> void @pushstring string#18675
       evidence: 'https://hf-empire.top'
+      block 11: method anonymous_3039() -> void @pushstring string#18675
+      block 11: method anonymous_6934() -> * @pushstring string#18674
+      block 11: method anonymous_11350() -> Object @pushstring string#18675
+      block 11: method anonymous_11358(flash.events::MouseEvent) -> void @pushstring string#18675
+      block 11: method anonymous_11359(flash.events::MouseEvent) -> void @pushstring string#18675
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top/'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 11: method anonymous_6934() -> * @pushstring string#18674
       evidence: 'https://hf-empire.top/'
+      block 11: method anonymous_6934() -> * @pushstring string#18674
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.top/forum'
   [MEDIUM]         structure          DoABC tag count changed: 2 → 12
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #772 'flash.events::EventDispatcher'; block 1: multiname #4 'flash.events::EventDispatcher'; block 2: multiname #4 'flash.events::EventDispatcher'; block 3: multiname #4 'flash.events::EventDispatcher'; block 4: multiname #4 'flash.events::EventDispatcher'; block 5: multiname #4 'flash.events::EventDispatcher' (+6 more)
       evidence: 'EventDispatcher'
+      block 0: multiname #772 'flash.events::EventDispatcher'
+      block 1: multiname #4 'flash.events::EventDispatcher'
+      block 2: multiname #4 'flash.events::EventDispatcher'
+      block 3: multiname #4 'flash.events::EventDispatcher'
+      block 4: multiname #4 'flash.events::EventDispatcher'
+      block 5: multiname #4 'flash.events::EventDispatcher'
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 5: namespace #1 'http://adobe.com/AS3/2006/builtin' (+6 more)
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 5: namespace #1 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         suspicious_string  Added URL string: 'http://herofighter.com/'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 11: method anonymous_980(mx.rpc.events::ResultEvent) -> void @pushstring string#18640; block 11: method anonymous_4711() -> String @pushstring string#14286; block 11: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
       evidence: 'http://herofighter.com/'
+      block 11: method anonymous_980(mx.rpc.events::ResultEvent) -> void @pushstring string#18640
+      block 11: method anonymous_4711() -> String @pushstring string#14286
+      block 11: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.com/forum'
   [MEDIUM]         string_flood       371 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [LOW]            tag_change         198 non-ABC tag payload(s) changed (codes: [14, 32, 36, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           container          container kinds differ: baseline=raw, candidate=pe
+  [INFO]           projector_identity Candidate input is a Flash Player 11.4.402.278 projector — packaging evidence only
+      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
+      evidence: Flash Player 11.4.402.278 (StringFileInfo ProductVersion); image sha256=202f0d1abb4be74e405a07041916fa94294a19a04b3a64e307dc66e18ddff1b4; runtime sha256=7412e333687c78e674daff2fca5ddf887fdaeee03cd4c1e19b8fa79d3472fb95; swf CWS@52210722
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'
@@ -3558,6 +3588,9 @@ ADDED CONSTANT STRINGS (showing 40 of 371)
   + ':Console_mp3_093'
   + ':Console_mp3_093/Console_mp3_093'
   ... 331 more
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: container kinds differ: baseline=raw, candidate=pe
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

@@ -57,7 +57,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <body>
 <header>
   <h1>SWF / ActionScript Bytecode Diff</h1>
-  <p class="meta">Generated 2026-12-07 17:21:07 UTC ·
+  <p class="meta">Generated 2026-12-12 17:46:45 UTC ·
   heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
 </header>
 
@@ -66,21 +66,21 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>suspicious_changes_detected</code></p>
   <p>Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: Added URL string: &#x27;http://hf-empire.top/forum&#x27;; Added URL string: &#x27;https://hf-empire.top/forum&#x27;. This is NOT a malware verdict — inspect the evidence before trusting the mod.</p>
   <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
-  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.</li></ul></details>
 </section>
 
 <section class="grid">
   <div class="card">
     <h3>Baseline (before)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/tmp/opencode/hf-work/downloads/HFv0.7_unencrypted_browser.swf</div>
+    <div class="meta">downloads/HFv0.7_unencrypted_browser.swf</div>
     <div class="hash">25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
   <div class="card">
     <h3>Candidate (after)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/tmp/opencode/hf-work/downloads/Boss_Duel_v0.14.swf</div>
+    <div class="meta">downloads/Boss_Duel_v0.14.swf</div>
     <div class="hash">01ae2d8f7ec013c38227c2e2cd1f20bb9fb2fe8b1b31f9d4efab8c4ba6e67989</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
@@ -101,8 +101,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <h2>Risk findings</h2>
 <table>
 <thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
-<tbody><tr><td><span class='badge sev-high'>high</span></td><td>suspicious_string</td><td>Added URL string: &#x27;http://hf-empire.top/forum&#x27;<div class="meta">added constant pool string</div><pre class="evidence">&#x27;http://hf-empire.top/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-high'>high</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.top/forum&#x27;<div class="meta">added constant pool string</div><pre class="evidence">&#x27;https://hf-empire.top/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>5 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+109/-86); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+296/-2); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+30/-2)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+109/-86); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+296/-2); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+30/-2)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional</div><pre class="evidence">&#x27;https://hf-empire.com/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>231 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>88 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+<tbody><tr><td><span class='badge sev-high'>high</span></td><td>suspicious_string</td><td>Added URL string: &#x27;http://hf-empire.top/forum&#x27;<div class="meta">added constant pool string; used at: block 1: method anonymous_3039() -&gt; void @pushstring string#18603</div><pre class="evidence">&#x27;http://hf-empire.top/forum&#x27;
+block 1: method anonymous_3039() -&gt; void @pushstring string#18603</pre></td></tr><tr><td><span class='badge sev-high'>high</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.top/forum&#x27;<div class="meta">added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body</div><pre class="evidence">&#x27;https://hf-empire.top/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>5 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+109/-86); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+296/-2); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+30/-2)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+109/-86); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+296/-2); Web_misc::SelectCharPanel.&lt;cinit&gt;/0 (+30/-2)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body</div><pre class="evidence">&#x27;https://hf-empire.com/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>231 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>88 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
 </table>
+
+
 
 <h2>SWF tag census delta</h2>
 <table>
@@ -1563,7 +1566,7 @@ Shift+Q: Quit
 Shift+M: Auto Zoom On/Off
 Shift+H: Resolution High/Low</code></li><li><code>Battle2</code></li><li><code>Battle3</code></li><li><code>Battle4</code></li><li><code>Black Taylor</code></li><li><code>Black Taylor 黑泰</code></li><li><code>Boss duel v0.1</code></li><li><code>Boss duel v0.11</code></li><li><code>Boss duel v0.12</code></li><li><code>Boss duel v0.13</code></li><li><code>Boss duel v0.14</code></li><li><code>CT</code></li><li><code>CT 无双</code></li><li><code>Clan War (Yaga + Saws + Azrael)</code></li><li><code>Clan War (Yaga + Saws + Azreal)</code></li><li><code>Clan War (Yaga + Saws)</code></li><li><code>Crime Drew</code></li><li><code>Crime Drew 罪褚</code></li><li><code>Death Q</code></li><li><code>Desert</code></li><li><code>Desert at Night</code></li><li><code>Desert at Sunset</code></li><li><code>Desert at Sunset2</code></li><li><code>Dry Trees</code></li><li><code>Dry Trees at Night</code></li><li><code>Floor Dry</code></li><li><code>Floor Pillar</code></li><li><code>Forest at Night</code></li><li><code>Giggs&#x27; Camp</code></li><li><code>Grass Forest</code></li><li><code>Grass Hill</code></li><li><code>HFE v0.1.5</code></li><li class='meta'>… 181 more</li></ul>
 
-<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+<h2>Notes</h2><ul><li>container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer</li><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
 
 
 <footer>

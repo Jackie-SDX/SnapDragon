@@ -1,6 +1,6 @@
 # HFX Android Mod APK Audit
 
-**Date:** 2026-12-07 · **Branch:** `oc/session-198` · **Tool:** `research/hf-objects/tools/swf-abc-diff`
+**Date:** 2026-12-07 · **Re-run:** 2026-12-12 · **Tool:** `research/hf-objects/tools/swf-abc-diff`
 
 Objective, reproducible bytecode-level audit of every genuine HFX (Hero Fighter X)
 Android mod APK found this session, diffed against the official repackaged HFX

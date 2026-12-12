@@ -1,0 +1,23 @@
+path              : files/HFE0.1.5 (BD Skin Beach).exe
+file sha256       : 0c683a94f517bff9b67b11aed5164570969266b78ae43aaf84364779614161c0
+file bytes        : 78041712
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2018-06-02 00:01:01 UTC (0x5b11de3d)
+flash projector   : yes — embedded CWS SWF at offset 16173568
+projector sha256  : ad425ff0ad3c824df0eab9ac6044e196cab361892976346e1ca9fbeef063e67e
+runtime sha256    : 7da4054ef496dea31e481d83cfe672ce45b6098b6b6eba73d1fbd1fc7d066d84
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 30.0.0.113
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 30,0,0,113
+FileVersion      : 30,0,0,113
+ProductVersion   : 30,0,0,113
+FixedFileVersion : 30.0.0.113
+FixedProductVersion: 30.0.0.113
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 30.0 r0
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996-2018 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

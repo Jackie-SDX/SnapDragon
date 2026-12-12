@@ -57,7 +57,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <body>
 <header>
   <h1>SWF / ActionScript Bytecode Diff</h1>
-  <p class="meta">Generated 2026-12-07 21:23:51 UTC ·
+  <p class="meta">Generated 2026-12-12 17:33:35 UTC ·
   heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
 </header>
 
@@ -66,21 +66,21 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>suspicious_changes_detected</code></p>
   <p>Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 9 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/. This is NOT a malware verdict — inspect the evidence before trusting the mod.</p>
   <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
-  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.</li></ul></details>
 </section>
 
 <section class="grid">
   <div class="card">
     <h3>Baseline (before)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf</div>
+    <div class="meta">files/HFv0.7_unencrypted.swf</div>
     <div class="hash">25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
   <div class="card">
     <h3>Candidate (after)</h3>
     <div class="value">v10 CWS</div>
-    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/7dnV0.007b.exe</div>
+    <div class="meta">files/7dnV0.007b.exe</div>
     <div class="hash">202a8a4cf9104a5bbce3b012569d09c505aefa9f5f720d0381bcfca0aab40a92</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
@@ -101,8 +101,17 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <h2>Risk findings</h2>
 <table>
 <thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
-<tbody><tr><td><span class='badge sev-high'>high</span></td><td>modified_logic</td><td>9 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+31/-8); Game::World.ImplementAttack/1 (+32/-0); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GamePlay.Init_StoryMode/0 (+1/-22); Page::GameSettingMenu.&lt;init&gt;/0 (+240/-2); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 89&gt;/0 (+7/-6); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 98&gt;/0 (+7/-5); Page::StoryMenu.RefreshButtons/0 (+1/-22)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+31/-8); Game::World.ImplementAttack/1 (+32/-0); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GamePlay.Init_StoryMode/0 (+1/-22); Page::GameSettingMenu.&lt;init&gt;/0 (+240/-2); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 89&gt;/0 (+7/-6); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 98&gt;/0 (+7/-5); Page::StoryMenu.RefreshButtons/0 (+1/-22)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional</div><pre class="evidence">&#x27;https://hf-empire.com/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>83 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>190 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+<tbody><tr><td><span class='badge sev-high'>high</span></td><td>modified_logic</td><td>9 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+31/-8); Game::World.ImplementAttack/1 (+32/-0); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GamePlay.Init_StoryMode/0 (+1/-22); Page::GameSettingMenu.&lt;init&gt;/0 (+240/-2); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 89&gt;/0 (+7/-6); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 98&gt;/0 (+7/-5); Page::StoryMenu.RefreshButtons/0 (+1/-22)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+31/-8); Game::World.ImplementAttack/1 (+32/-0); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GamePlay.Init_StoryMode/0 (+1/-22); Page::GameSettingMenu.&lt;init&gt;/0 (+240/-2); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 89&gt;/0 (+7/-6); Page::GameSettingMenu.&lt;init&gt;::&lt;nested fn 98&gt;/0 (+7/-5); Page::StoryMenu.RefreshButtons/0 (+1/-22)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3039() -&gt; void @pushstring string#18462</div><pre class="evidence">&#x27;https://hf-empire.com/forum&#x27;
+block 1: method anonymous_3039() -&gt; void @pushstring string#18462</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>83 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>190 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr><tr><td><span class='badge sev-info'>info</span></td><td>container</td><td>container kinds differ: baseline=raw, candidate=pe</td></tr><tr><td><span class='badge sev-info'>info</span></td><td>projector_identity</td><td>Candidate input is a Flash Player 30.0.0.113 projector — packaging evidence only<div class="meta">The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.</div><pre class="evidence">Flash Player 30.0.0.113 (StringFileInfo ProductVersion); image sha256=a3c1d476f7d374174fdaaa2787167780cb043206d8890f5b36c247a05344ccb9; runtime sha256=fab8131c70a09552c2ad32da97f26a5e4511b27b9a97c5f1fd5fece55485244f; swf CWS@15426048</pre></td></tr></tbody>
 </table>
+
+
+<h2>Container diff (mismatch)</h2>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody><tr><td colspan='2'>container kinds differ: baseline=raw, candidate=pe</td></tr><tr><td>candidate projector</td><td><strong>Flash Player 30.0.0.113</strong> <span class='meta'>(StringFileInfo ProductVersion)</span><br><span class='hash'>sha256 a3c1d476f7d374174fdaaa2787167780cb043206d8890f5b36c247a05344ccb9</span><br><span class='hash'>runtime fab8131c70a09552c2ad32da97f26a5e4511b27b9a97c5f1fd5fece55485244f</span><br><span class='meta'>Shockwave Flash · Adobe Systems, Inc. · swf CWS@15426048 · PE headers + section raw data (game SWF appended in overlay, excluded)</span></td></tr></tbody>
+</table>
+
 
 <h2>SWF tag census delta</h2>
 <table>
@@ -1243,7 +1252,7 @@ Shift+Q: Quit
 Shift+M: Auto Zoom On/Off
 Shift+H: Resolution High/Low</code></li><li><code>Battle 2</code></li><li><code>Battle 3</code></li><li><code>Battle 4</code></li><li><code>Desert</code></li><li><code>Desert at Sunset</code></li><li><code>Dry Trees</code></li><li><code>Dry Trees at Night</code></li><li><code>Forest at Night</code></li><li><code>Giggs&#x27; Camp</code></li><li><code>Grass Forest</code></li><li><code>Grass Hill</code></li><li><code>HFE v0.1.5</code></li><li><code>Hell</code></li><li><code>Hero Base</code></li><li><code>Hero Base at Night</code></li><li><code>Last Update 2019.08.30</code></li><li><code>Last Update 2019.09.06</code></li><li><code>Last Update 2019.09.12</code></li><li><code>Microsoft JhengHei, Arial</code></li><li><code>Microsoft JhengHei, Arial Unicode MS</code></li><li><code>Mountains</code></li><li><code>Mud Hill</code></li><li><code>Mud Trees</code></li><li><code>Music #OFF</code></li><li><code>Northern Gate</code></li><li><code>Northern Gate at Night</code></li><li><code>Outside Temple</code></li><li><code>Outside Temple Sunset</code></li><li><code>Phoenix Grounds</code></li><li><code>Phoenix Grounds (trees)</code></li><li><code>Phoenix Temple</code></li><li><code>Prison 1</code></li><li><code>Prison 2</code></li><li><code>Romance</code></li><li><code>Taylor&#x27;s Illusion</code></li><li><code>Temple at Night</code></li><li><code>Temple&#x27;s Gate</code></li><li><code>Temple&#x27;s Wall</code></li><li><code>The Big 3 Theme</code></li><li><code>Trees</code></li><li><code>You are banned on this room.</code></li><li><code>desert</code></li><li><code>error_roomBanned_text</code></li><li><code>forest_grass</code></li><li class='meta'>… 33 more</li></ul>
 
-<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+<h2>Notes</h2><ul><li>container: container kinds differ: baseline=raw, candidate=pe</li><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
 
 
 <footer>

@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_Eyja_0.1.6_.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_Eyja_0.1.6_.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_Eyja_0.1.6_.exe/diff.json
-verdict: [partial/suspicious_changes_detected] Matching incomplete: 2 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high/cr
+error: verdict: [partial/suspicious_changes_detected] Matching incomplete: 2 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high/cr

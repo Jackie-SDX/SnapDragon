@@ -1,8 +1,24 @@
 {
   "tool": "swf-abc-diff",
-  "generated_utc": "2026-12-07T15:36:56.270035+00:00",
+  "generated_utc": "2026-12-12T18:47:29.908871+00:00",
+  "verdict": {
+    "status": "complete",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED",
+    "summary": "Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'CN=HFX Epic Mode persona'; APK signer_sha256 changed: '29f02b52ec1619399509c887' → '3aae76b0bfa79964791b96e3'; 37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Ga. This is NOT a malware verdict — inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only — no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "analysis_complete": true,
+  "incomplete_reasons": [],
   "baseline": {
-    "path": "/tmp/opencode/hfx/baselines/HFX-FullVer-armv8.apk",
+    "path": "files/HeroFighterX_FullVer-armv8.apk",
     "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
     "signature": "FWS",
     "swf_version": 28,
@@ -40,7 +56,7 @@
     }
   },
   "candidate": {
-    "path": "/tmp/opencode/hfx/apks/HeroFighterX_Epic_Mode-armv8_build15.apk",
+    "path": "files/HeroFighterX_Epic_Mode-armv8_build15.apk",
     "sha256": "690cd2a6b5f9f11514f8698935421a01c2c87d7d4bd2fd7b37e8c612ef6872d5",
     "signature": "FWS",
     "swf_version": 28,
@@ -77,20 +93,6 @@
       "88": 11
     }
   },
-  "verdict": {
-    "status": "complete",
-    "category": "suspicious_changes_detected",
-    "label": "SUSPICIOUS CHANGES DETECTED \u2014 MANUAL REVIEW REQUIRED",
-    "summary": "Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Ga. This is NOT a malware verdict \u2014 inspect the evidence before trusting the mod.",
-    "limitations": [
-      "Static analysis only \u2014 no execution, sandboxing, or behavioural monitoring.",
-      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
-      "This tool does not evaluate the trustworthiness of the baseline itself.",
-      "Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope."
-    ],
-    "is_verified_safe": false,
-    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
-  },
   "summary": {
     "blocks": 1,
     "classes_added": 37,
@@ -103,18 +105,26 @@
     "methods_unchanged": 5564,
     "strings_added": 728,
     "strings_removed": 0,
-    "risks": 27,
+    "risks": 31,
     "tag_changes": 3
   },
-  "analysis_complete": true,
-  "incomplete_reasons": [],
-  "notes": [
-    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
-    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
-    "candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=49867055 entry_sha256=111e0e421c66fd444c0180691d786c4ab71dce5362ec5fab6d36cea355423678",
-    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
-  ],
   "risks": [
+    {
+      "severity": "high",
+      "category": "manifest_change",
+      "message": "APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'CN=HFX Epic Mode persona'",
+      "detail": "field=signer_subject",
+      "evidence": "signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → CN=HFX Epic Mode personal build",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "manifest_change",
+      "message": "APK signer_sha256 changed: '29f02b52ec1619399509c887' → '3aae76b0bfa79964791b96e3'",
+      "detail": "field=signer_sha256",
+      "evidence": "signer_sha256: 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777 → 3aae76b0bfa79964791b96e3ea9e1052b750edd91bfeda491e4561770d8fd81b",
+      "confirmed_fact": true
+    },
     {
       "severity": "high",
       "category": "new_class",
@@ -159,8 +169,8 @@
       "severity": "medium",
       "category": "suspicious_string",
       "message": "Added security-sensitive keyword: '<story>\\n\\t<storyid>epic10</storyid>\\n\\t<storylevel>16</storylevel>\\n\\t<bar>\\n\\t\\t<bgm>09.mp3</bgm>\\n\\t\\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\\n\\t\\t<left>0</left>\\n\\t\\t<right>40000<'",
-      "detail": "added constant pool string",
-      "evidence": "'<story>\\n\\t<storyid>epic10</storyid>\\n\\t<storylevel>16</storylevel>\\n\\t<bar>\\n\\t\\t<bgm>09.mp3</bgm>\\n\\t\\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\\n\\t\\t<left>0</left>\\n\\t\\t<right>40000</right>\\n\\t\\t<effect>showTitle</effect>\\n\\t\\t<drama><state>start</state><o><s>lucas</s><id>lucas</id><f>0<'",
+      "detail": "added constant pool string; used at: block 0: method anonymous_5681() -> * @pushstring string#14846",
+      "evidence": "'<story>\\n\\t<storyid>epic10</storyid>\\n\\t<storylevel>16</storylevel>\\n\\t<bar>\\n\\t\\t<bgm>09.mp3</bgm>\\n\\t\\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\\n\\t\\t<left>0</left>\\n\\t\\t<right>40000</right>\\n\\t\\t<effect>showTitle</effect>\\n\\t\\t<drama><state>start</state><o><s>lucas</s><id>lucas</id><f>0<'\nblock 0: method anonymous_5681() -> * @pushstring string#14846",
       "confirmed_fact": true
     },
     {
@@ -174,7 +184,7 @@
     {
       "severity": "medium",
       "category": "api_increase",
-      "message": "API reference count increased for SharedObject: 0 \u2192 1",
+      "message": "API reference count increased for SharedObject: 0 → 1",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "Game::HFMod.Game:HFMod::soGet/0: 000d: getlex flash.net::SharedObject",
       "confirmed_fact": true
@@ -182,9 +192,17 @@
     {
       "severity": "medium",
       "category": "api_increase",
-      "message": "API reference count increased for getDefinitionByName: 0 \u2192 10",
+      "message": "API reference count increased for getDefinitionByName: 0 → 10",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "Game::HFMod.Game:HFMod::fanGet/1: 00a6: findpropstrict flash.utils::getDefinitionByName",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "container_files",
+      "message": "APK file inventory changed: +0 / −0 / ~5",
+      "detail": "Compare the file list (and hashes for changed members) before trusting the package.",
+      "evidence": "changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; changed assets/HeroFighterX_FullVer.swf; changed assets/META-INF/AIR/license.txt",
       "confirmed_fact": true
     },
     {
@@ -302,7 +320,7 @@
     {
       "severity": "low",
       "category": "api_increase",
-      "message": "API reference count increased for MouseEvent: 0 \u2192 6",
+      "message": "API reference count increased for MouseEvent: 0 → 6",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "Game::HFMod.Game:HFMod::ui/0: 0100: getlex flash.events::MouseEvent",
       "confirmed_fact": true
@@ -310,7 +328,7 @@
     {
       "severity": "low",
       "category": "api_increase",
-      "message": "API reference count increased for XML: 0 \u2192 2",
+      "message": "API reference count increased for XML: 0 → 2",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "Game::HFMod.Game:HFMod::fanGet/1: 00bd: findpropstrict XML",
       "confirmed_fact": true
@@ -318,25 +336,140 @@
     {
       "severity": "low",
       "category": "debug_opcodes",
-      "message": "Debug opcode mentions rose 0 \u2192 561 in changed methods",
+      "message": "Debug opcode mentions rose 0 → 561 in changed methods",
       "detail": "",
       "evidence": "",
       "confirmed_fact": true
     },
     {
       "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'CN=HFX Epic Mode personal build'",
+      "detail": "field=signer_issuer",
+      "evidence": "signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → CN=HFX Epic Mode personal build",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
       "category": "api_increase",
-      "message": "API reference count increased for getTimer: 6 \u2192 32",
+      "message": "API reference count increased for getTimer: 6 → 32",
       "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
       "evidence": "Game::HFMod.toggle/0: 0024: findpropstrict flash.utils::getTimer",
       "confirmed_fact": true
     }
+  ],
+  "string_usage": {
+    "<story>\n\t<storyid>epic10</storyid>\n\t<storylevel>16</storylevel>\n\t<bar>\n\t\t<bgm>09.mp3</bgm>\n\t\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>40000</right>\n\t\t<effect>showTitle</effect>\n\t\t<drama><state>start</state><o><s>lucas</s><id>lucas</id><f>0</f><x>3300</x><z>860</z><c>-2</c></o><o><s>drew</s><id>drew</id><f>0</f><x>3050</x><z>760</z><c>-3</c></o><o><s>shawn</s><id>shawn</id><f>0</f><x>2950</x><z>930</z><c>-3</c></o><o><s>taylor</s><id>taylor</id><f>0</f><x>2750</x><z>800</z><c>-3</c></o><o><s>jenny</s><id>jenny</id><f>0</f><x>2650</x><z>900</z><c>-3</c></o><o><s>legge</s><id>legge</id><f>1</f><x>3800</x><z>840</z><c>-2</c></o></drama>\n\t</bar>\n\t<bar>\n\t\t<drama><a><t><en>Venue: The Moore wastes, on the road to the Vase of Darkness</en><b5>Venue: The Moore wastes, on the road to the Vase of Darkness</b5><i>10</i></t></a><a><t><s>legge</s><en>I held the door for him.  I will carry that.  But I know where he is going, and I know he cannot be allowed to get there.</en><b5>I held the door for him.  I will carry that.  But I know where he is going, and I know he cannot be allowed to get there.</b5><i>20</i></t></a><a><t><s>taylor</s><en>You expect us to trust you?  You stood there and let him take Leo!</en><b5>You expect us to trust you?  You stood there and let him take Leo!</b5><i>30</i></t></a><a><t><s>legge</s><en>I expect you to use me.  The Moore clan worships that vase.  They will throw everything they have at us.</en><b5>I expect you to use me.  The Moore clan worships that vase.  They will throw everything they have at us.</b5><i>40</i></t></a><a><t><s>lucas</s><en>Master can't walk.  The sword chose me.  So I go, and whoever comes, comes.</en><b5>Master can't walk.  The sword chose me.  So I go, and whoever comes, comes.</b5><i>50</i></t></a><a><t><s>drew</s><en>Well I ain't lettin my little buddy have all the fun.  Count me in!</en><b5>Well I ain't lettin my little buddy have all the fun.  Count me in!</b5><i>60</i></t></a><a><t><s>shawn</s><en>All of us, then.  To the end.</en><b5>All of us, then.  To the end.</b5><i>70</i></t></a></drama>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>12.mp3</bgm>\n\t\t<bg><bgid>story07c</bgid><x>850</x><z>810</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>3000</right>\n\t</bar>\n\t<bar>\n\t\t<drama><state>end</state></drama>\n\t\t<effect>fadeFromBlack</effect>\n\t</bar>\n\t<bar>\n\t</bar>\n\t<bar>\n\t\t<left>0</left>\n\t\t<right>3000</right>\n\t\t<obj><id>legge</id><hp>200</hp><times>1</times><facing>0</facing><toHire></toHire><x>500</x><z>700</z></obj>\n\t\t<obj><id>z_infantry01</id><times>15</times><facing>0</facing><toHire></toHire><x>350</x><z>950</z></obj>\n\t\t<obj><id>z_woman01</id><times>10</times><facing>0</facing><toHire></toHire><x>250</x><z>820</z></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_bandit01</id><times>2</times><po>potion_red</po></obj>\n\t\t<obj><id>z_skull</id><times>2</times><ratio>.99</ratio></obj>\n\t\t<obj><id>z_skull</id><times>2</times><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<left>1000</left>\n\t\t<right>4500</right>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_axeman</id><times>2</times><a>b</a><po>potion_red</po></obj>\n\t\t<obj><id>z_axeman</id><times>2</times><a>b</a></obj>\n\t\t<obj><id>giggs</id><times>1</times><wk>a</wk><n>Enemy</n><po>potion_blue</po></obj>\n\t\t<obj><id>z_axeman</id><times>2</times><a>b</a><ratio>.99</ratio></obj>\n\t\t<obj><id>z_axeman</id><times>2</times><a>b</a><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<left>2500</left>\n\t\t<right>6500</right>\n\t\t<effect>cavalry_coming</effect>\n\t\t<obj><id>z_cavalry01</id><times>1</times><h>pt</h><po>potion_puppet_hp</po><grp>2</grp></obj>\n\t\t<obj><id>z_cavalry01</id><times>1</times><h>ot</h><grp>2</grp></obj>\n\t\t<obj><id>z_bandit01</id><times>2</times><h>p</h><po>potion_red</po><grp>2</grp></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_skull</id><times>3</times></obj>\n\t\t<obj><id>z_skull</id><times>2</times><ratio>.99</ratio></obj>\n\t\t<obj><id>z_skull</id><times>2</times><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<left>4000</left>\n\t\t<right>8000</right>\n\t\t<obj><id>titto</id><times>2</times><wk>a</wk><n>Enemy</n><po>potion_red</po></obj>\n\t\t<obj><id>giggs</id><times>2</times><wk>a</wk><n>Enemy</n><po>potion_blue</po></obj>\n\t\t<obj><id>z_skull</id><times>4</times></obj>\n\t\t<obj><id>z_skull</id><times>4</times></obj>\n\t\t<obj><id>z_skull</id><times>4</times></obj>\n\t\t<obj><id>z_axeman</id><times>2</times><a>b</a><po>potion_puppet_hp</po></obj>\n\t\t<obj><id>z_skull</id><times>3</times><ratio>.99</ratio></obj>\n\t\t<obj><id>z_skull</id><times>3</times><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<bgm>01.mp3</bgm>\n\t\t<left>5500</left>\n\t\t<right>9500</right>\n\t\t<obj><id>z_skull</id><hp>400</hp><n>Moore Chief</n><po>potion_puppet_hp</po><grp>1</grp></obj>\n\t\t<obj><id>z_wrestler</id><hp>250</hp><n>Moore Guard</n><po>potion_red</po><grp>1</grp></obj>\n\t\t<obj><id>z_skull</id><times>8</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>8</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>8</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_axeman</id><times>5</times><a>b</a><po>potion_blue</po><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>4</times><ratio>.99</ratio></obj>\n\t\t<obj><id>z_skull</id><times>4</times><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<effect>clearCount</effect>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>04.mp3</bgm>\n\t\t<bg><bgid>story06c</bgid><x>1700</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>12000</right>\n\t\t<effect>fadeFromBlack</effect>\n\t\t<drama><state>start_and_kill_all_com_teammates</state><o><s>lucas</s><id>lucas</id><f>0</f><x>6600</x><z>805</z><c>-2</c></o><o><s>drew</s><id>drew</id><f>0</f><x>6350</x><z>720</z><c>-3</c></o><o><s>shawn</s><id>shawn</id><f>0</f><x>6300</x><z>920</z><c>-3</c></o><o><s>jenny</s><id>jenny</id><f>0</f><x>6100</x><z>820</z><c>-3</c></o><o><s>legge</s><id>legge</id><f>1</f><x>7150</x><z>805</z><c>-2</c></o></drama>\n\t</bar>\n\t<bar>\n\t\t<drama><a><t><en>Venue: The gate of the vase</en><b5>Venue: The gate of the vase</b5><i>80</i></t></a><a><t><s>legge</s><en>This is as far as I walk with you.</en><b5>This is as far as I walk with you.</b5><i>90</i></t></a><a><t><s>jenny</s><en>I knew it!  He was leading us here for Eason!</en><b5>I knew it!  He was leading us here for Eason!</b5><i>100</i></t></a><a><t><s>legge</s><en>No.  Eason is past that gate, and he is not the man who trained me any more.  The blade speaks for him now.</en><b5>No.  Eason is past that gate, and he is not the man who trained me any more.  The blade speaks for him now.</b5><i>110</i></t></a><a><a><id>legge</id><ac>guard</ac></a></a><a><t><s>legge</s><en>If you cannot beat me, he will kill you without noticing.  So come.  All of you.  I won't hold back.</en><b5>If you cannot beat me, he will kill you without noticing.  So come.  All of you.  I won't hold back.</b5><i>120</i></t></a></drama>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>04.mp3</bgm>\n\t\t<bg><bgid>story06c</bgid><x>3500</x><z>810</z><y>0</y><facing>0</facing></bg>\n\t\t<left>3000</left>\n\t\t<right>5500</right>\n\t</bar>\n\t<bar>\n\t\t<drama><state>end</state></drama>\n\t\t<effect>fadeFromBlack</effect>\n\t</bar>\n\t<bar>\n\t</bar>\n\t<bar>\n\t\t<left>3000</left>\n\t\t<right>6500</right>\n\t\t<obj><id>legge</id><hp>300</hp><po>potion_puppet_hp</po><grp>1</grp></obj>\n\t\t<obj><id>z_swordsman01</id><times>6</times><a>e</a><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_swordsman01</id><times>6</times><a>e</a><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_archer01</id><times>4</times><a>a</a><po>potion_red</po><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_swordsman01</id><times>4</times><a>e</a><ratio>.99</ratio></obj>\n\t\t<obj><id>z_swordsman01</id><times>4</times><a>e</a><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>04.mp3</bgm>\n\t\t<bg><bgid>story06d2</bgid><x>1700</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>12000</right>\n\t\t<effect>fadeFromBlack</effect>\n\t\t<drama><state>start_and_kill_all_com_teammates</state><o><s>lucas</s><id>lucas</id><f>0</f><x>6600</x><z>805</z><c>-2</c></o><o><s>drew</s><id>drew</id><f>0</f><x>6350</x><z>700</z><c>-3</c></o><o><s>shawn</s><id>shawn</id><f>0</f><x>6300</x><z>920</z><c>-3</c></o><o><s>legge</s><id>legge</id><f>0</f><x>5900</x><z>805</z><c>-3</c></o><o><s>eason</s><id>eason</id><f>1</f><x>7400</x><z>780</z><c>-2</c></o><o><s>leo</s><id>leo</id><f>1</f><x>7900</x><z>900</z><c>-3</c></o><a><a><id>legge</id><ac>kneel</ac></a><a><id>leo</id><ac>lie</ac></a></a></drama>\n\t</bar>\n\t<bar>\n\t\t<drama><a><t><s>legge</s><en>(kneeling) ...Good.  That's good.  Go on.  Bring him back, if there is anything left to bring.</en><b5>(kneeling) ...Good.  That's good.  Go on.  Bring him back, if there is anything left to bring.</b5><i>130</i></t></a><a><t><s>eason</s><en>You are late, son of Lincoln.  The seal is already drinking.</en><b5>You are late, son of Lincoln.  The seal is already drinking.</b5><i>140</i></t></a><a><t><s>lucas</s><en>Give me my brother, Eason.</en><b5>Give me my brother, Eason.</b5><i>150</i></t></a><a><t><s>eason</s><en>I gave Vivian my sword and she died holding it.  I will not be told what to give up again!</en><b5>I gave Vivian my sword and she died holding it.  I will not be told what to give up again!</b5><i>160</i></t></a><a><t><s>lucas</s><en>She would hate this.  You know she would.</en><b5>She would hate this.  You know she would.</b5><i>170</i></t></a><a><a><id>eason</id><ac>guard</ac></a></a><a><t><s>eason</s><en>...Then make me stop.</en><b5>...Then make me stop.</b5><i>180</i></t></a></drama>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>13.mp3</bgm>\n\t\t<bg><bgid>story06d2</bgid><x>1500</x><z>810</z><y>0</y><facing>0</facing></bg>\n\t\t<left>1000</left>\n\t\t<right>4000</right>\n\t</bar>\n\t<bar>\n\t\t<drama><state>end</state></drama>\n\t\t<effect>fadeFromBlack</effect>\n\t</bar>\n\t<bar>\n\t</bar>\n\t<bar>\n\t\t<left>1000</left>\n\t\t<right>4500</right>\n\t\t<obj><id>eason</id><hp>350</hp><mp>160</mp><po>potion_puppet_hp</po><grp>1</grp></obj>\n\t\t<obj><id>z_skull</id><times>8</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>8</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>8</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_axeman</id><times>5</times><a>b</a><po>potion_red</po><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>4</times><ratio>.99</ratio></obj>\n\t\t<obj><id>z_skull</id><times>4</times><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>13.mp3</bgm>\n\t\t<bg><bgid>story06d2</bgid><x>1700</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>12000</right>\n\t\t<effect>fadeFromBlack</effect>\n\t\t<drama><state>start_and_kill_all_com_teammates</state><o><s>lucas</s><id>lucas</id><f>0</f><x>6600</x><z>805</z><c>-2</c></o><o><s>drew</s><id>drew</id><f>0</f><x>6350</x><z>700</z><c>-3</c></o><o><s>shawn</s><id>shawn</id><f>0</f><x>6300</x><z>920</z><c>-3</c></o><o><s>eason</s><id>eason</id><f>1</f><x>7200</x><z>780</z><c>-2</c></o><o><s>leo</s><id>leo</id><f>1</f><x>7900</x><z>900</z><c>-3</c></o><a><a><id>eason</id><ac>kneel</ac></a><a><id>leo</id><ac>lie</ac></a></a></drama>\n\t</bar>\n\t<bar>\n\t\t<drama><a><t><s>eason</s><en>(kneeling) The blade...  it is not letting go of me...</en><b5>(kneeling) The blade...  it is not letting go of me...</b5><i>190</i></t></a><a><t><en>(The Sword of Azrael tore itself out of Eason's hand.  The vase cracked from lip to foot.)</en><b5>(The Sword of Azrael tore itself out of Eason's hand.  The vase cracked from lip to foot.)</b5><i>200</i></t></a><a><t><en>Azrael:  Fifteen years in a jar.  And Lincoln's own blood opens the lid.  How kind.</en><b5>Azrael:  Fifteen years in a jar.  And Lincoln's own blood opens the lid.  How kind.</b5><i>210</i></t></a><a><t><s>leo</s><en>(weak) Lucas...  the sword...  both hands...</en><b5>(weak) Lucas...  the sword...  both hands...</b5><i>220</i></t></a><a><t><s>lucas2</s><en>Father sealed you once.  I have his sword, his blood, and better friends than he had.  Come on!</en><b5>Father sealed you once.  I have his sword, his blood, and better friends than he had.  Come on!</b5><i>230</i></t></a></drama>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>13.mp3</bgm>\n\t\t<bg><bgid>story06d2</bgid><x>1500</x><z>810</z><y>0</y><facing>0</facing></bg>\n\t\t<left>1000</left>\n\t\t<right>4000</right>\n\t</bar>\n\t<bar>\n\t\t<drama><state>end</state></drama>\n\t\t<effect>fadeFromBlack</effect>\n\t</bar>\n\t<bar>\n\t</bar>\n\t<bar>\n\t\t<left>1000</left>\n\t\t<right>5000</right>\n\t\t<obj><id>azrael</id><hp>300</hp><mp>160</mp><n>Azrael</n><po>potion_puppet_hp</po><grp>1</grp></obj>\n\t\t<obj><id>livermore</id><hp>220</hp><n>Shadow</n><po>potion_red</po><grp>1</grp></obj>\n\t\t<obj><id>z_skull</id><times>12</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>12</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>12</times><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_sorcerer01</id><times>6</times><a>0</a><po>potion_blue</po><bossGrp>1</bossGrp></obj>\n\t\t<obj><id>z_skull</id><times>6</times><ratio>.99</ratio></obj>\n\t\t<obj><id>z_skull</id><times>6</times><ratio>.7</ratio></obj>\n\t</bar>\n\t<bar>\n\t\t<effect>fadeToBlack</effect>\n\t</bar>\n\t<bar>\n\t\t<bgm>08.mp3</bgm>\n\t\t<bg><bgid>story04b</bgid><x>6300</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>14000</left>\n\t\t<right>22000</right>\n\t\t<effect>fadeFromBlack</effect>\n\t\t<drama><state>start_and_kill_all_com_teammates</state><o><s>lucas</s><id>lucas</id><f>0</f><x>16250</x><z>860</z><c>-2</c></o><o><s>leo</s><id>leo</id><f>0</f><x>16050</x><z>780</z><c>-2</c></o><o><s>drew</s><id>drew</id><f>0</f><x>15800</x><z>900</z><c>-3</c></o><o><s>shawn</s><id>shawn</id><f>0</f><x>15700</x><z>780</z><c>-3</c></o><o><s>eason</s><id>eason</id><f>1</f><x>16800</x><z>820</z><c>-2</c></o><o><s>legge</s><id>legge</id><f>1</f><x>17050</x><z>920</z><c>-3</c></o><a><a><id>eason</id><ac>kneel</ac></a></a></drama>\n\t</bar>\n\t<bar>\n\t\t<drama><a><t><en>(The Demon Lord came apart like smoke in wind.  This time there was no vase to hold what was left, because nothing was.)</en><b5>(The Demon Lord came apart like smoke in wind.  This time there was no vase to hold what was left, because nothing was.)</b5><i>240</i></t></a><a><t><s>eason</s><en>Kill me, Lucas.  It is the least I am owed.</en><b5>Kill me, Lucas.  It is the least I am owed.</b5><i>250</i></t></a><a><t><s>lucas</s><en>No.  You are going back to the cliff.  And this time Legge and I are bringing lunch until you actually listen.</en><b5>No.  You are going back to the cliff.  And this time Legge and I are bringing lunch until you actually listen.</b5><i>260</i></t></a><a><t><s>legge</s><en>...He means it, Eason.</en><b5>...He means it, Eason.</b5><i>270</i></t></a><a><t><s>leo</s><en>Let's go home.  Master will want to shout at all of us.</en><b5>Let's go home.  Master will want to shout at all of us.</b5><i>280</i></t></a><a><t><s>drew</s><en>Home!  And somebody else is cookin!</en><b5>Home!  And somebody else is cookin!</b5><i>290</i></t></a><a><t><en>--- THE END ---  (Stages 8 to 10 are a fan-made ending written for Epic Mode.  The official chapters were never released.)</en><b5>--- THE END ---  (Stages 8 to 10 are a fan-made ending written for Epic Mode.  The official chapters were never released.)</b5><i>300</i></t></a></drama>\n\t</bar>\n\t<bar>\n\t\t<bgm>off</bgm>\n\t\t<effect>storyend</effect>\n\t</bar>\n</story>\n": [
+      "block 0: method anonymous_5681() -> * @pushstring string#14846"
+    ]
+  },
+  "container": {
+    "kind": "zip",
+    "before_path": "files/HeroFighterX_FullVer-armv8.apk",
+    "after_path": "files/HeroFighterX_Epic_Mode-armv8_build15.apk",
+    "notes": [],
+    "files_added": 0,
+    "files_removed": 0,
+    "files_changed": 5,
+    "manifest": [
+      {
+        "field": "signer_subject",
+        "before": "C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign",
+        "after": "CN=HFX Epic Mode personal build"
+      },
+      {
+        "field": "signer_issuer",
+        "before": "C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign",
+        "after": "CN=HFX Epic Mode personal build"
+      },
+      {
+        "field": "signer_sha256",
+        "before": "29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777",
+        "after": "3aae76b0bfa79964791b96e3ea9e1052b750edd91bfeda491e4561770d8fd81b"
+      }
+    ],
+    "files": [
+      {
+        "name": "META-INF/CERT.RSA",
+        "kind": "changed",
+        "size_before": 1314,
+        "size_after": 1269,
+        "crc_before": 133967527,
+        "crc_after": 2915793797,
+        "sha_before": "5abefc3c9f29d229dc78a667ee43734919269debf72f2d4f19aadfbd1261c00d",
+        "sha_after": "cf5d2e00cc54e984d443658e895590569c2a931127d36acaecae975cb0c7cff0"
+      },
+      {
+        "name": "META-INF/CERT.SF",
+        "kind": "changed",
+        "size_before": 29474,
+        "size_after": 29480,
+        "crc_before": 621614675,
+        "crc_after": 3919420987,
+        "sha_before": "cba0fa80c5014d010b82564629c9a38eb012ab84050c78a7d4c01142b168b527",
+        "sha_after": "6ef4c537dc160218ada49383861b225a4a459b59afd928fbff6f7fdf866a21f8"
+      },
+      {
+        "name": "META-INF/MANIFEST.MF",
+        "kind": "changed",
+        "size_before": 29400,
+        "size_after": 29383,
+        "crc_before": 804637543,
+        "crc_after": 2475197152,
+        "sha_before": "9f81c21c73f988ede901432373496fa5a33f24b990371f5a09bad8732d132bd6",
+        "sha_after": "be2f8305df788bd55fabe777b74960fa665855d6d02a03fffa1eceb8096007d6"
+      },
+      {
+        "name": "assets/HeroFighterX_FullVer.swf",
+        "kind": "changed",
+        "size_before": 35001258,
+        "size_after": 49867055,
+        "crc_before": 4013592098,
+        "crc_after": 3019461484,
+        "sha_before": "e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+        "sha_after": "111e0e421c66fd444c0180691d786c4ab71dce5362ec5fab6d36cea355423678"
+      },
+      {
+        "name": "assets/META-INF/AIR/license.txt",
+        "kind": "changed",
+        "size_before": 792,
+        "size_after": 888,
+        "crc_before": 1420806054,
+        "crc_after": 275204536,
+        "sha_before": "1908f28bbfae6b0f069f64f890de944dbcdfb1417cb63e710699d02129248142",
+        "sha_after": "03f2d57788dbd183ae9e39cd8a071d3b479561b11cd09d8b2d62ed86177862c6"
+      }
+    ],
+    "sections_before": [],
+    "sections_after": [],
+    "overlay_size_before": 0,
+    "overlay_size_after": 0,
+    "overlay_sha_before": "",
+    "overlay_sha_after": "",
+    "swf_offset_before": -1,
+    "swf_offset_after": -1,
+    "swf_sig_before": "",
+    "swf_sig_after": "",
+    "projector_before": null,
+    "projector_after": null,
+    "projector_identical": null,
+    "projector_resources_differ": null,
+    "projector_flash_version_before": "",
+    "projector_flash_version_after": ""
+  },
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=49867055 entry_sha256=111e0e421c66fd444c0180691d786c4ab71dce5362ec5fab6d36cea355423678",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
   ],
   "blocks": [
     {
       "index": 0,
       "name_before": "",
       "name_after": "",
+      "sha_before": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b",
+      "sha_after": "787af01c92adc05a750946eee3826220d23b6f5d57aa00067f014cb59ad7605b",
       "identical": false,
       "methods_added": 220,
       "methods_removed": 0,
@@ -345,6 +478,9 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
+      "strings_added_count": 728,
+      "strings_removed_count": 0,
       "classes": [
         {
           "name": "Game::HFA19",

@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 17:19:47
+Generated (UTC): 2026-12-12 18:41:01
 
 BASELINE (before)
-  path     : /tmp/opencode/hf-work/downloads/HF_v0.7_downloadable.swf
+  path     : downloads/HF_v0.7_downloadable.swf
   sha256   : 6fcbcb1fd1c9b485fc9c8c6b36ff258d673bceb915673875580c3b48a2e44a70
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /tmp/opencode/hf-work/downloads/Boss_Duel_v0.14.swf
+  path     : downloads/Boss_Duel_v0.14.swf
   sha256   : 01ae2d8f7ec013c38227c2e2cd1f20bb9fb2fe8b1b31f9d4efab8c4ba6e67989
   signature: FWS  SWF version 10
 
@@ -31,7 +31,7 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 2068 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
 
@@ -165,13 +165,14 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: ErrorField.<init>/1 (+0/-10); ErrorField.SparkDownloadProgressBar.as$645:ErrorField::labelFormat/0 (+8/-1); ErrorField.show/1 (+62/-61); _Console_mx_managers_SystemManager.<init>/0 (+8/-0); _Console_mx_managers_SystemManager.allowDomain/0 (+32/-0); _Console_mx_managers_SystemManager.allowInsecureDomain/0 (+23/-15); _Console_mx_managers_SystemManager.create/0 (+21/-30); _Console_mx_managers_SystemManager.info/0 (+54/-42); _Console_mx_managers_SystemManager.preloadedRSLs/0 (+14/-0); mx.core::RSLListLoader.<cinit>/0 (+7/-5); mx.core::Singleton.<cinit>/0 (+8/-0); mx.core::Singleton.getClass/1 (+6/-13); mx.core::Singleton.getInstance/1 (+11/-39); mx.events::FlexEvent.<cinit>/0 (+34/-77); mx.events::SandboxMouseEvent.<cinit>/0 (+23/-4)
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_3039() -> void @pushstring string#18603
       evidence: 'http://hf-empire.top/forum'
+      block 1: method anonymous_3039() -> void @pushstring string#18603
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.top/forum'
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.com/forum'
   [MEDIUM]         string_flood       231 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
@@ -42806,6 +42807,9 @@ ADDED CONSTANT STRINGS (showing 40 of 231)
 
 REMOVED CONSTANT STRINGS (showing 1 of 1)
   - 'c862232051e0a94e1c3609b3916ddb17'
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

@@ -1,4 +1,4 @@
-path          : /tmp/opencode/hfx/apks/Hfx-boss-balrog.apk
+path          : files/Hfx-boss-balrog.apk
 size          : 81515418
 sha256        : 6212f0ea75e9cba21dcb8ad135bb9ed8134e8ad4bdf5e415f4b26bc4dd00b320
 package       : air.com.martialstudio.herofighjhuterxhopixiug
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer        : C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com (issuer C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com)
 signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
 sig files     : META-INF/ANDROID.RSA
 swf entries   : 13

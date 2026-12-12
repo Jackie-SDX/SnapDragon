@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:23:46
+Generated (UTC): 2026-12-12 17:23:15
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/ASL v1.4.7.exe
+  path     : files/ASL v1.4.7.exe
   sha256   : 3330bea999fe24936200f00a4f6937efb2a48a7e11932767acddce36d05f9560
   signature: CWS  SWF version 10
 
@@ -19,7 +19,7 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 0 / 0 / 292 / 0 / 15687
   Strings  + / −        : 33 / 0
   Tag content changes   : 131
-  Risk findings         : 2
+  Risk findings         : 4
   Analysis complete     : yes
 
 ANALYSIS VERDICT
@@ -30,8 +30,13 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=pe
+  candidate: Flash Player 30.0.0.113 (StringFileInfo ProductVersion) | fp 940db89d18edc039… | rt 7da4054ef496dea3… | swf CWS@16122368
+            Shockwave Flash · Adobe Systems, Inc.
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineBitsJPEG2          (# 21)       0 →      2   Δ +2
@@ -159,6 +164,10 @@ RISK FINDINGS (heuristic — manual review required)
       evidence: Data::Global.<cinit>/0 (+34/-34); Data::Global.LoadAllData/1 (+4/-4)
   [LOW]            tag_change         123 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           container          container kinds differ: baseline=raw, candidate=pe
+  [INFO]           projector_identity Candidate input is a Flash Player 30.0.0.113 projector — packaging evidence only
+      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
+      evidence: Flash Player 30.0.0.113 (StringFileInfo ProductVersion); image sha256=940db89d18edc039f42a4c8e4277b7e6d47dec779eb368a6644c6c81ca48fea5; runtime sha256=7da4054ef496dea31e481d83cfe672ce45b6098b6b6eba73d1fbd1fc7d066d84; swf CWS@16122368
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'  [identical]
@@ -2063,6 +2072,9 @@ ADDED CONSTANT STRINGS (showing 33 of 33)
   + '雪绒花'
   + '鞭挞者'
   + '魔剑士'
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: container kinds differ: baseline=raw, candidate=pe
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

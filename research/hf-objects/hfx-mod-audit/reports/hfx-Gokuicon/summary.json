@@ -1,6 +1,6 @@
 {
   "tool": "swf-abc-diff",
-  "generated_utc": "2026-12-08T00:43:17.182002+00:00",
+  "generated_utc": "2026-12-12T18:50:59.818447+00:00",
   "verdict": {
     "status": "partial",
     "category": "suspicious_changes_detected",
@@ -19,7 +19,7 @@
   "analysis_complete": false,
   "incomplete_reasons": [],
   "baseline": {
-    "path": "/tmp/opencode/hfx-samples/HFX-FullVer-armv8.apk",
+    "path": "files/HeroFighterX_FullVer-armv8.apk",
     "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
     "signature": "FWS",
     "swf_version": 28,
@@ -57,7 +57,7 @@
     }
   },
   "candidate": {
-    "path": "/tmp/opencode/hfx-samples/hfx-Gokuicon.apk",
+    "path": "files/hfx-Gokuicon.apk",
     "sha256": "45d21a78a458079153527ab9b09c577cf428fe5270a5259402f7bc9e8e2f008a",
     "signature": "CWS",
     "swf_version": 28,
@@ -171,9 +171,9 @@
     {
       "severity": "high",
       "category": "manifest_change",
-      "message": "APK signer_subject changed: 'C = HK, O = Martial Stud' → 'C = US, ST = California,'",
+      "message": "APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'C=US, ST=California, L=M'",
       "detail": "field=signer_subject",
-      "evidence": "signer_subject: C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign → C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com",
+      "evidence": "signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com",
       "confirmed_fact": true
     },
     {
@@ -1299,9 +1299,9 @@
     {
       "severity": "info",
       "category": "manifest_change",
-      "message": "Manifest field signer_issuer: 'C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign' → 'C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com'",
+      "message": "Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com'",
       "detail": "field=signer_issuer",
-      "evidence": "signer_issuer: C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign → C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com",
+      "evidence": "signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com",
       "confirmed_fact": true
     },
     {
@@ -1364,8 +1364,8 @@
   },
   "container": {
     "kind": "zip",
-    "before_path": "/tmp/opencode/hfx-samples/HFX-FullVer-armv8.apk",
-    "after_path": "/tmp/opencode/hfx-samples/hfx-Gokuicon.apk",
+    "before_path": "files/HeroFighterX_FullVer-armv8.apk",
+    "after_path": "files/hfx-Gokuicon.apk",
     "notes": [],
     "files_added": 368,
     "files_removed": 313,
@@ -1388,13 +1388,13 @@
       },
       {
         "field": "signer_subject",
-        "before": "C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign",
-        "after": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com"
+        "before": "C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign",
+        "after": "C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com"
       },
       {
         "field": "signer_issuer",
-        "before": "C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign",
-        "after": "C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com"
+        "before": "C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign",
+        "after": "C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com"
       },
       {
         "field": "signer_sha256",
@@ -8308,7 +8308,13 @@
     "swf_offset_before": -1,
     "swf_offset_after": -1,
     "swf_sig_before": "",
-    "swf_sig_after": ""
+    "swf_sig_after": "",
+    "projector_before": null,
+    "projector_after": null,
+    "projector_identical": null,
+    "projector_resources_differ": null,
+    "projector_flash_version_before": "",
+    "projector_flash_version_after": ""
   },
   "notes": [
     "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
@@ -8331,6 +8337,7 @@
       "methods_ambiguous": 523,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 4203,
       "strings_removed_count": 7171,
       "classes": [
@@ -12982,6 +12989,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 75,
       "strings_removed_count": 0,
       "classes": [
@@ -13037,6 +13045,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13064,6 +13073,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13091,6 +13101,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13118,6 +13129,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13145,6 +13157,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13172,6 +13185,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13199,6 +13213,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13226,6 +13241,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 11,
       "strings_removed_count": 0,
       "classes": [
@@ -13253,6 +13269,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 11,
       "strings_removed_count": 0,
       "classes": [
@@ -13280,6 +13297,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 11,
       "strings_removed_count": 0,
       "classes": [
@@ -13307,6 +13325,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13334,6 +13353,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13361,6 +13381,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 11,
       "strings_removed_count": 0,
       "classes": [
@@ -13388,6 +13409,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13415,6 +13437,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13442,6 +13465,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13469,6 +13493,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13496,6 +13521,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13523,6 +13549,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13550,6 +13577,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13577,6 +13605,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13604,6 +13633,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 8,
       "strings_removed_count": 0,
       "classes": [
@@ -13631,6 +13661,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 11,
       "strings_removed_count": 0,
       "classes": [
@@ -13658,6 +13689,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 11,
       "strings_removed_count": 0,
       "classes": [
@@ -13685,6 +13717,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13712,6 +13745,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13739,6 +13773,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13766,6 +13801,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13793,6 +13829,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13820,6 +13857,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13847,6 +13885,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13874,6 +13913,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13901,6 +13941,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13928,6 +13969,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13955,6 +13997,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -13982,6 +14025,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14009,6 +14053,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14036,6 +14081,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14063,6 +14109,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14090,6 +14137,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14117,6 +14165,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14144,6 +14193,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14171,6 +14221,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14198,6 +14249,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14225,6 +14277,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14252,6 +14305,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14279,6 +14333,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14306,6 +14361,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 13,
       "strings_removed_count": 0,
       "classes": [
@@ -14333,6 +14389,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 12,
       "strings_removed_count": 0,
       "classes": [
@@ -14360,6 +14417,7 @@
       "methods_ambiguous": 0,
       "before_complete": true,
       "after_complete": true,
+      "notes": [],
       "strings_added_count": 20,
       "strings_removed_count": 0,
       "classes": [

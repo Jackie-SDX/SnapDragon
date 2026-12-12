@@ -1,6 +1,6 @@
 # Limitations — `swf-abc-diff` full fid=37 run
 
-**Date:** 2026-12-07 · **Branch:** `oc/session-198`
+**Date:** 2026-12-07 · **Re-run:** 2026-12-12
 
 Honest scope statement for the full forum run. Nothing here is hidden in the
 CSV/JSON: every item below also appears as `not_analyzed` rows or verdict

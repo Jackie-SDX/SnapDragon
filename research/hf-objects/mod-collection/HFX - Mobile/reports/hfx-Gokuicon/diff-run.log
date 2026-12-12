@@ -1,8 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4300-1/research/hf-objects/mod-collection/HFX - Mobile/reports/hfx-Gokuicon/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4300-1/research/hf-objects/mod-collection/HFX - Mobile/reports/hfx-Gokuicon/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4300-1/research/hf-objects/mod-collection/HFX - Mobile/reports/hfx-Gokuicon/diff.json.gz
-wrote /tmp/opencode/hfx-samples/out-goku/diff.txt
-wrote /tmp/opencode/hfx-samples/out-goku/diff.html
-wrote /tmp/opencode/hfx-samples/out-goku/diff.json
-verdict: [partial/suspicious_changes_detected] Matching incomplete: 523 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 37 high
-verdict: partial 
+error: verdict: [partial/suspicious_changes_detected] Matching incomplete: 523 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 37 high

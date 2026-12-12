@@ -1,4 +1,4 @@
-path          : /tmp/opencode/hfx/apks/hfx-3.0.apk
+path          : files/HFx_3_0_P_air_com_martialstudio_herofighjhuterxhopixiugecaaabic0xab.apk
 size          : 86471578
 sha256        : 06fc230a1897334e6918605695e3e70da826e4576705088348ec1e0bc7b6995a
 package       : air.com.martialstudio.herofighjhuterxhopixiugecaaabic0xab
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer        : C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com (issuer C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com)
 signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
 sig files     : META-INF/ANDROID.RSA
 swf entries   : 13

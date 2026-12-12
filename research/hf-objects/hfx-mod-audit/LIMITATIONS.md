@@ -52,9 +52,10 @@ benign. Nothing here is verified-safe; `is_verified_safe` is false by design.
     45 MB `diff.json` files are not committed. `reports/*/diff.txt` +
     `summary.json` are the durable subset; full JSON is regenerable by
     re-running `diff`.
-11. **Single-run evidence.** Results reflect tool state on `oc/session-198`
-    at commit `d03fef3`+ (98/98 tests). Two product bugs found this session
-    (source_kind concatenation, dropped removed-blocks) were fixed before the
-    final batch; reports were generated after the fixes. hfx-Gokuicon was
-    re-diffed with tool 1.1.0 (container diff + string attribution) — risk
-    count 141→151; full JSON/text/HTML under the two report trees.
+11. **Evidence snapshot.** Results reflect `swf-abc-diff` 1.2.0
+    (117/117 tests); the 11 reports were re-generated 2026-12-12. Two product
+    bugs found during development (source_kind concatenation, dropped
+    removed-blocks) were fixed before the batch that produced these reports.
+    An earlier 1.1.0 re-diff (container diff + string attribution) had already
+    raised hfx-Gokuicon's risk count 141→151; full JSON/text under the two
+    report trees.

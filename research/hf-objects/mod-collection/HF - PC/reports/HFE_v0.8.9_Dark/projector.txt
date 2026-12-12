@@ -1,0 +1,23 @@
+path              : files/HFE v0.8.9 Dark.exe
+file sha256       : 6f0ec29f1b11548f87ffcec47f2bba6dbb8196d7a766e8f3bd4e01bf430cc670
+file bytes        : 52121297
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2012-09-16 23:15:58 UTC (0x50565dae)
+flash projector   : yes — embedded FWS SWF at offset 8834992
+projector sha256  : c10cb2ae253a8aeb7f2f339df315e8da1f4ed46671c3fc7ba0e58bf41c829476
+runtime sha256    : 46f1967d9ad6617ac4bc6ca5552a1318df198ed54d0452715e5e5cff2de3d3df
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 11.4.402.278
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 11,4,402,278
+FileVersion      : 11,4,402,278
+ProductVersion   : 11,4,402,278
+FixedFileVersion : 11.4.402.278
+FixedProductVersion: 11.4.402.278
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 11.4 r402
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

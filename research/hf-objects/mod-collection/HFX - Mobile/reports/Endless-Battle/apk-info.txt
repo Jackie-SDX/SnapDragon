@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Endless-Battle.apk
+path          : /tmp/opencode/hf-batch/files/Endless-Battle.apk
 size          : 150851262
 sha256        : c75f3192295091cbac90c235e7283b624dfd2046bd4233f5ee2c364718e3016e
 package       : air.com.martialstudio.laowaijiulian
@@ -9,7 +9,7 @@ abis          : arm64-v8a
 native libs   : 4
 permissions   : 1
   - android.permission.INTERNET
-signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer        : C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com (issuer C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com)
 signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
 sig files     : META-INF/ANDROID.RSA
 swf entries   : 1

@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:30:41
+Generated (UTC): 2026-12-12 17:16:54
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HFv0.7+ Epic Mode 3.9.exe
+  path     : files/HFv0.7+ Epic Mode 3.9.exe
   sha256   : 925662dd3dd8d4ca161255450a5c50d837add735afd4dff0043c20728a6900f8
   signature: FWS  SWF version 10
 
@@ -20,7 +20,7 @@ SUMMARY
     (? = ambiguous: unreferenced methods with no reliable cross-file correspondence — NOT counted as confirmed changes)
   Strings  + / −        : 1091 / 3
   Tag content changes   : 5
-  Risk findings         : 28
+  Risk findings         : 30
   Analysis complete     : NO — partial
 
 ANALYSIS VERDICT
@@ -31,9 +31,14 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 2261 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=pe
+  candidate: Flash Player 10.3.183.11 (VS_FIXEDFILEINFO ProductVersion) | fp 3b3fe97d92f6de2d… | rt dcf33c533aaddbe4… | swf FWS@2630656
+            Hero Fighter · Martial Studio
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   (no tag count changes)
@@ -66,14 +71,22 @@ RISK FINDINGS (heuristic — manual review required)
       evidence: Game::HFMod.Game:HFMod::moreLoad/0
       
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: '<story>\n\t<storyid>story10</storyid>\n\t<storylevel>16</storylevel>\n\t<bar>\n\t\t<bgm>09.mp3</bgm>\n\t\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>40000'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_15596() -> * @pushstring string#19525
       evidence: '<story>\n\t<storyid>story10</storyid>\n\t<storylevel>16</storylevel>\n\t<bar>\n\t\t<bgm>09.mp3</bgm>\n\t\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>40000</right>\n\t\t<effect>showTitle</effect>\n\t\t<drama><state>start</state><o><s>lucas</s><id>lucas</id><f>0'
+      block 1: method anonymous_15596() -> * @pushstring string#19525
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_4126() -> void @pushstring string#14720; block 1: method anonymous_4268(flash.events::MouseEvent) -> void @pushstring string#684; block 1: method anonymous_5703(flash.events::MouseEvent) -> void @pushstring string#684; block 1: method anonymous_6933(flash.events::MouseEvent) -> void @pushstring string#684
       evidence: 'https://hf-empire.com/forum'
+      block 1: method anonymous_4126() -> void @pushstring string#14720
+      block 1: method anonymous_4268(flash.events::MouseEvent) -> void @pushstring string#684
+      block 1: method anonymous_5703(flash.events::MouseEvent) -> void @pushstring string#684
+      block 1: method anonymous_6933(flash.events::MouseEvent) -> void @pushstring string#684
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum/showthread.php?tid=316'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_4268(flash.events::MouseEvent) -> void @pushstring string#684; block 1: method anonymous_5703(flash.events::MouseEvent) -> void @pushstring string#684; block 1: method anonymous_6933(flash.events::MouseEvent) -> void @pushstring string#684
       evidence: 'https://hf-empire.com/forum/showthread.php?tid=316'
+      block 1: method anonymous_4268(flash.events::MouseEvent) -> void @pushstring string#684
+      block 1: method anonymous_5703(flash.events::MouseEvent) -> void @pushstring string#684
+      block 1: method anonymous_6933(flash.events::MouseEvent) -> void @pushstring string#684
   [MEDIUM]         string_flood       1091 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [MEDIUM]         api_increase       API reference count increased for SharedObject: 27 → 28
@@ -143,6 +156,10 @@ RISK FINDINGS (heuristic — manual review required)
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Game::HFMod.Game:HFMod::boot2/0: 0156: findpropstrict XML
   [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 834 in changed methods
+  [INFO]           container          container kinds differ: baseline=raw, candidate=pe
+  [INFO]           projector_identity Candidate input is a Flash Player 10.3.183.11 projector — packaging evidence only
+      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
+      evidence: Flash Player 10.3.183.11 (VS_FIXEDFILEINFO ProductVersion); image sha256=3b3fe97d92f6de2db8044f1ee5b36b0992864d890d8a23aae9d4dedaee98c5fa; runtime sha256=dcf33c533aaddbe4aa28db22ec0a254b131710e6a8259439953a807a4d1496a8; swf FWS@2630656
   [INFO]           api_increase       API reference count increased for getTimer: 62 → 88
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Game::HFMod.Game:HFMod::inFight/0: 0010: findpropstrict flash.utils::getTimer
@@ -46536,6 +46553,9 @@ REMOVED CONSTANT STRINGS (showing 3 of 3)
   - 'FocusManager.getChildIndex failed'
   - 'http://ztage.com/forum'
   - 'ver 0.7'
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: container kinds differ: baseline=raw, candidate=pe
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

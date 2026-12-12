@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v0.7.9_BD-skin_8p.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v0.7.9_BD-skin_8p.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_v0.7.9_BD-skin_8p.exe/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: Added URL string: 'http://hf-empire.top/forum'; Added URL string: 'https://hf-empire.top/forum'. This
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: Added URL string: 'http://hf-empire.top/forum'; Added URL string: 'https://hf-empire.top/forum'. This

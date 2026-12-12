@@ -1,9 +1,9 @@
 # Report — HFX Android Mod APK Audit
 
-**Date:** 2026-12-07 · **Branch:** `oc/session-198`
+**Date:** 2026-12-07 · **Re-run:** 2026-12-12
 **Baseline:** `HFX-FullVer-armv8.apk` sha256 `2c77513f…adf290a`
 (game SWF `assets/HeroFighterX_FullVer.swf`, FWS, `e02c8ae7…f6c7ab97`)
-**Tool:** `swf-abc-diff` (98/98 unit tests OK)
+**Tool:** `swf-abc-diff` (117/117 unit tests OK)
 
 All 11 mod APKs were extracted, deduplicated, and diffed at the ActionScript
 bytecode level. Every diff verdict is **`suspicious_changes_detected`** — no
@@ -17,17 +17,17 @@ Counts: `+` methods added, `−` removed, `~` changed, `=` unchanged,
 
 | Mod APK | game SWF (entry, bytes) | status | +/−/~/=/? | classes +/−/~ | risks | complete |
 |---|---|---|---|---|---|---|
-| Endless-Battle | `assets/久炼.swf` 141,432,021 | partial/suspicious | 2222/1130/2418/1996/323 | 340/35/771 | 78 | no |
-| ChaoticWorld-armv7 | `…ChaoticWorld.swf` 69,657,812 | partial/suspicious | 2660/1260/2287/1852/368 | 555/101/705 | 105 | no |
-| ChaoticWorld-armv8 | *(identical SWF to armv7)* | partial/suspicious | 2660/1260/2287/1852/368 | 555/101/705 | 105 | no |
-| CrazyAI-armv7 | `…CrazyAI.swf` 55,956,747 | **complete**/suspicious | 154/0/73/5497/0 | 98/0/11 | 9 | yes |
-| CrazyAI-armv8 | *(identical SWF to armv7)* | **complete**/suspicious | 154/0/73/5497/0 | 98/0/11 | 9 | yes |
-| Epic_Mode build15 | `…FullVer.swf` 49,867,055 | **complete**/suspicious | 220/0/6/5564/0 | 37/0/5 | 27 | yes |
-| Hfx-Dead-Eason-Super-power | `assets/1.swf` 55,659,916 | **complete**/suspicious | 125/98/439/5033/0 | 15/0/11 | 10 | yes |
-| Hfx-boss-balrog | `assets/1.swf` 69,182,395 | partial/suspicious | 1211/948/2595/2003/150 | 156/33/772 | 75 | no |
-| hfx-3.0 | `assets/1.swf` 73,695,460 | partial/suspicious | 1183/954/2589/2000/139 | 142/36/769 | 76 | no |
+| Endless-Battle | `assets/久炼.swf` 141,432,021 | partial/suspicious | 2222/1130/2418/1996/323 | 340/35/771 | 90 | no |
+| ChaoticWorld-armv7 | `…ChaoticWorld.swf` 69,657,812 | partial/suspicious | 2660/1260/2287/1852/368 | 555/101/705 | 113 | no |
+| ChaoticWorld-armv8 | *(identical SWF to armv7)* | partial/suspicious | 2660/1260/2287/1852/368 | 555/101/705 | 109 | no |
+| CrazyAI-armv7 | `…CrazyAI.swf` 55,956,747 | **complete**/suspicious | 154/0/73/5497/0 | 98/0/11 | 17 | yes |
+| CrazyAI-armv8 | *(identical SWF to armv7)* | **complete**/suspicious | 154/0/73/5497/0 | 98/0/11 | 13 | yes |
+| Epic_Mode build15 | `…FullVer.swf` 49,867,055 | **complete**/suspicious | 220/0/6/5564/0 | 37/0/5 | 31 | yes |
+| Hfx-Dead-Eason-Super-power | `assets/1.swf` 55,659,916 | **complete**/suspicious | 125/98/439/5033/0 | 15/0/11 | 25 | yes |
+| Hfx-boss-balrog | `assets/1.swf` 69,182,395 | partial/suspicious | 1211/948/2595/2003/150 | 156/33/772 | 89 | no |
+| hfx-3.0 | `assets/1.swf` 73,695,460 | partial/suspicious | 1183/954/2589/2000/139 | 142/36/769 | 90 | no |
 | hfx-Gokuicon | `assets/secure_HF.swf` 109,805,997 | partial/suspicious | 2123/1327/2216/1847/523 | 462/189/616 | 151 | no |
-| hfxmod64 | `…FullVer.swf` 69,769,363 | **complete**/suspicious | 452/0/43/5527/0 | 112/0/7 | 49 | yes |
+| hfxmod64 | `…FullVer.swf` 69,769,363 | **complete**/suspicious | 452/0/43/5527/0 | 112/0/7 | 59 | yes |
 
 - **5 complete, 6 partial.** Partial = baseline/candidate blocks with orphan
   methods (`?`), i.e. pairing ambiguity — counts for those rows are lower
@@ -53,7 +53,7 @@ the baseline** and is the **only non-Adobe literal URL added by any of the 11
 mods** (all other added URL-like strings across the set are standard Adobe/Flex
 namespace strings such as `http://adobe.com/AS3/2006/builtin`).
 
-**Precise location (re-verified with tool 1.1.0):**
+**Precise location:**
 
 | Property | Value |
 |----------|-------|
@@ -106,8 +106,11 @@ namespaces.
 
 CrazyAI goes from 1 → 50 DoABC blocks with 12 `DefineBinaryData` tags added
 and 98 classes added — consistent with re-packaging assets/sounds as embedded
-binary data. Only 154 methods added / 0 removed, 9 risks, all benign-looking.
-Lowest-risk profile of the set (still not "verified safe").
+binary data. Only 154 methods added / 0 removed. Its 17 risks (armv7) / 13
+(armv8) are dominated by that re-packaging (package renamed to
+`…herofighterx1crazyai`, 49 DoABC tags re-added, 61 methods with substantial
+bytecode changes — mostly static initializers/asset setup). Still the
+lowest-risk profile of the set (not "verified safe").
 
 ### 2.7 Signing and packaging metadata
 
@@ -131,10 +134,11 @@ Four signer groups across the 11 APKs:
   versionName crediting the author + QQ number.
 - Permissions: baseline has 6 (`INTERNET`, `ACCESS_NETWORK_STATE`,
   `RECEIVE_BOOT_COMPLETED`, `VIBRATE`, `WAKE_LOCK`, `WRITE_EXTERNAL_STORAGE`);
-  every mod has those 6 **plus `com.android.vending.BILLING`** — consistent
-  with retaining the `AndroidIAB` AIR extension the official repack dropped.
-  No other permission differences across the set — see
-  `reports/*/apk-info.txt`.
+  10 of the 11 mods declare those 6 **plus `com.android.vending.BILLING`** —
+  consistent with retaining the `AndroidIAB` AIR extension the official repack
+  dropped. The exception is `Endless-Battle.apk`, which declares only
+  `android.permission.INTERNET`. No other permission differences across the
+  set — see `reports/*/apk-info.txt`.
 
 ## 3. What changed overall
 
@@ -144,8 +148,8 @@ The 11 mods fall into two behavioral camps:
    complete diffs, small method deltas (125–452 added, mostly 0 removed),
    classes added for new features/registry, no external endpoints.
 2. **Heavily reworked/obfuscated builds (Endless-Battle, ChaoticWorld ×2,
-   boss-balrog, hfx-3.0, hfx-Gokuicon):** 1,100–2,700 methods added and
-   950–1,300 removed, hundreds of ambiguous orphans, hundreds of classes
+   boss-balrog, hfx-3.0, hfx-Gokuicon):** 1,183–2,660 methods added and
+   948–1,327 removed, hundreds of ambiguous orphans, hundreds of classes
    changed — consistent with obfuscation + large content edits. Exact counts
    are lower bounds (see `LIMITATIONS.md`).
 

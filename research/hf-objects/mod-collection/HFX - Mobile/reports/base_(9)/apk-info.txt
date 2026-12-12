@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/base (9).apk
+path          : /tmp/opencode/hf-batch/files/base (9).apk
 size          : 70617518
 sha256        : afeb3e515173b7f773284c592d19baae260cfab82479505b19e21f70b48bf693
 package       : com.upgadata.up7723
@@ -182,7 +182,7 @@ permissions   : 174
   - me.everything.badger.permission.BADGE_COUNT_WRITE
   - oplus.permission.settings.LAUNCH_FOR_EXPORT
   - sec.android.permission.READ_MSG_PREF
-signer        : C = cn, ST = fujian, L = amoy, O = zhuoyou, OU = zhuoyou, CN = tian (issuer C = cn, ST = fujian, L = amoy, O = zhuoyou, OU = zhuoyou, CN = tian)
+signer        : C=cn, ST=fujian, L=amoy, O=zhuoyou, OU=zhuoyou, CN=tian (issuer C=cn, ST=fujian, L=amoy, O=zhuoyou, OU=zhuoyou, CN=tian)
 signer sha256 : 3ac1fd50601793023bf9c1b8771e3168fa2ca810ac73e6e6960cdb14d7b50d04
 sig files     : META-INF/ZHUSHOUH.RSA
 swf entries   : 0

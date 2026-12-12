@@ -1,6 +1,6 @@
 # Boss Duel v0.14 — which HF SWF did the author use?
 
-**Date:** 2026-12-07 · **Tool:** `swf-abc-diff` 1.0.0 (`oc/session-198`, 84/84 tests OK)
+**Date:** 2026-12-07 · **Re-run:** 2026-12-12 · **Tool:** `swf-abc-diff` 1.2.0 (117/117 tests OK)
 **Question:** is Boss Duel v0.14 closer to the *downloadable-version* HF SWF or the
 *browser-version* HF SWF? The answer identifies which SWF the mod author used as base.
 

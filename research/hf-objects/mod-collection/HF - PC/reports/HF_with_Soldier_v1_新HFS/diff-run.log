@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_with_Soldier_v1_HFS_.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_with_Soldier_v1_HFS_.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_with_Soldier_v1_HFS_.exe/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: 1 class(es) added: Data::Global_z_horsearcherSpt; 8 method(s) with substantial bytecode changes: Cons
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: 1 class(es) added: Data::Global_z_horsearcherSpt; 8 method(s) with substantial bytecode changes: Cons

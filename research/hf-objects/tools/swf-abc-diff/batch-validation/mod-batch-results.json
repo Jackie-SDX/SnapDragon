@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T01:34:13.743753+00:00",
+ "generated_at": "2026-12-12T18:57:54.227922+00:00",
  "baseline": {
   "zip": "HFv0.7+.zip",
   "zip_sha256": "4dcb2fce28d5a83cbe15a81ad537a6565dc2685438e148d0e37c8fe5593fc9f4",
@@ -150,11 +150,12 @@
    ],
    "url_findings": [],
    "reports": {
-    "txt": 54074,
-    "html": 71082,
-    "json": 206190
+    "txt": 54312,
+    "html": 71320,
+    "json": 27529,
+    "json_gz": true
    },
-   "detail": "/results/t498_HFv0.7+_Epic_Mode_3.9/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t498_HFv0.7+_Epic_Mode_3.9/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t498_HFv0.7+_Epic_Mode_3.9/diff.json\nverdict: [complete/suspicious_changes_detected] C"
+   "detail": "wrote results/t498_HFv0.7+_Epic_Mode_3.9/diff.txt\nwrote results/t498_HFv0.7+_Epic_Mode_3.9/diff.html\nwrote results/t498_HFv0.7+_Epic_Mode_3.9/diff.json\nverdict: [complete/suspicious_changes_detected] Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 1 class(es) added: Game::HFMod. This is NOT a malware verdict — inspect the evidence before trusting "
   },
   {
    "index": 1,
@@ -323,11 +324,12 @@
     "https://hf-empire.xyz/showthread.php?tid=88"
    ],
    "reports": {
-    "txt": 1742711,
-    "html": 2859089,
-    "json": 20927924
+    "txt": 1746908,
+    "html": 2863305,
+    "json": 1262961,
+    "json_gz": true
    },
-   "detail": "abc-diff/batch-validation/results/t481_HFE_T_v1.3.2b/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t481_HFE_T_v1.3.2b/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t481_HFE_T_v1.3.2b/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t481_HFE_T_v1.3.2b/diff.txt\nwrote results/t481_HFE_T_v1.3.2b/diff.html\nwrote results/t481_HFE_T_v1.3.2b/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2269 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 14 hig"
   },
   {
    "index": 3,
@@ -511,11 +513,12 @@
     "https://hf-empire.top/showthread.php?tid=88"
    ],
    "reports": {
-    "txt": 1736949,
-    "html": 2849751,
-    "json": 20896081
+    "txt": 1740645,
+    "html": 2853466,
+    "json": 1260416,
+    "json_gz": true
    },
-   "detail": "39_HFE_Random_Version_V0.1.1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_Random_Version_V0.1.1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_Random_Version_V0.1.1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_Random_Version_V0.1.1/diff.txt\nwrote results/t339_HFE_Random_Version_V0.1.1/diff.html\nwrote results/t339_HFE_Random_Version_V0.1.1/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 11 hig"
   },
   {
    "index": 6,
@@ -594,11 +597,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733325,
-    "html": 2835227,
-    "json": 20811566
+    "txt": 1735551,
+    "html": 2837430,
+    "json": 1250084,
+    "json_gz": true
    },
-   "detail": "ch-validation/results/t339_HF-_Lunar_gravity/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HF-_Lunar_gravity/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HF-_Lunar_gravity/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HF-_Lunar_gravity/diff.txt\nwrote results/t339_HF-_Lunar_gravity/diff.html\nwrote results/t339_HF-_Lunar_gravity/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 6 high"
   },
   {
    "index": 7,
@@ -722,11 +726,12 @@
     "https://hf-empire.top/showthread.php?tid=88"
    ],
    "reports": {
-    "txt": 1736865,
-    "html": 2849603,
-    "json": 20894551
+    "txt": 1740580,
+    "html": 2853337,
+    "json": 1260242,
+    "json_gz": true
    },
-   "detail": "hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_v1/diff.txt\nwrote results/t339_HFE_v1/diff.html\nwrote results/t339_HFE_v1/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 11 hig"
   },
   {
    "index": 8,
@@ -865,11 +870,12 @@
     "https://hf-empire.xyz/showthread.php?tid=88"
    ],
    "reports": {
-    "txt": 1737463,
-    "html": 2850765,
-    "json": 20897606
+    "txt": 1741663,
+    "html": 2854984,
+    "json": 1260607,
+    "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v1.0.2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1.0.2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v1.0.2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_v1.0.2/diff.txt\nwrote results/t339_HFE_v1.0.2/diff.html\nwrote results/t339_HFE_v1.0.2/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 14 hig"
   },
   {
    "index": 9,
@@ -958,11 +964,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733810,
-    "html": 2836953,
-    "json": 20816851
+    "txt": 1736369,
+    "html": 2839489,
+    "json": 1251210,
+    "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.9/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.9/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.9/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_v0.8.9/diff.txt\nwrote results/t339_HFE_v0.8.9/diff.html\nwrote results/t339_HFE_v0.8.9/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 10,
@@ -1051,11 +1058,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733701,
-    "html": 2836052,
-    "json": 20813771
+    "txt": 1736260,
+    "html": 2838588,
+    "json": 1250379,
+    "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_v0.8.7/diff.txt\nwrote results/t339_HFE_v0.8.7/diff.html\nwrote results/t339_HFE_v0.8.7/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 11,
@@ -1134,11 +1142,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733293,
-    "html": 2835195,
-    "json": 20812185
+    "txt": 1735526,
+    "html": 2837405,
+    "json": 1250077,
+    "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.4/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.4/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.4/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_v0.8.4/diff.txt\nwrote results/t339_HFE_v0.8.4/diff.html\nwrote results/t339_HFE_v0.8.4/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 6 high"
   },
   {
    "index": 12,
@@ -1207,11 +1216,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1732516,
-    "html": 2834070,
-    "json": 20808553
+    "txt": 1734423,
+    "html": 2835954,
+    "json": 1249090,
+    "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_v0.8.3/diff.txt\nwrote results/t339_HFE_v0.8.3/diff.html\nwrote results/t339_HFE_v0.8.3/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 4 high"
   },
   {
    "index": 13,
@@ -1280,12 +1290,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1732585,
-    "html": 2836391,
-    "json": 1169665,
+    "txt": 1734488,
+    "html": 2838271,
+    "json": 1252244,
     "json_gz": true
    },
-   "detail": "-diff/batch-validation/results/t339_HFE_v0.8.3_BED/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3_BED/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t339_HFE_v0.8.3_BED/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t339_HFE_v0.8.3_BED/diff.txt\nwrote results/t339_HFE_v0.8.3_BED/diff.html\nwrote results/t339_HFE_v0.8.3_BED/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 4 high"
   },
   {
    "index": 14,
@@ -1374,12 +1384,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733861,
-    "html": 2836984,
-    "json": 1168875,
+    "txt": 1736427,
+    "html": 2839527,
+    "json": 1251484,
     "json_gz": true
    },
-   "detail": "research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_0.2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_0.2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_0.2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t466_0.2/diff.txt\nwrote results/t466_0.2/diff.html\nwrote results/t466_0.2/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 15,
@@ -1489,12 +1499,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1739734,
-    "html": 2847684,
-    "json": 1191105,
+    "txt": 1743784,
+    "html": 2851879,
+    "json": 1274544,
     "json_gz": true
    },
-   "detail": "s/tools/swf-abc-diff/batch-validation/results/t466_XJDL_0.11/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_XJDL_0.11/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t466_XJDL_0.11/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t466_XJDL_0.11/diff.txt\nwrote results/t466_XJDL_0.11/diff.html\nwrote results/t466_XJDL_0.11/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 10 hig"
   },
   {
    "index": 16,
@@ -1564,12 +1574,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1733914,
-    "html": 2836918,
-    "json": 1167293,
+    "txt": 1734694,
+    "html": 2837731,
+    "json": 1249500,
     "json_gz": true
    },
-   "detail": "objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V666/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V666/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V666/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t465_HF_V666/diff.txt\nwrote results/t465_HF_V666/diff.html\nwrote results/t465_HF_V666/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 17,
@@ -1639,12 +1649,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1733775,
-    "html": 2836810,
-    "json": 1167200,
+    "txt": 1734557,
+    "html": 2837625,
+    "json": 1249375,
     "json_gz": true
    },
-   "detail": "ch/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t465_HF_V1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t465_HF_V1/diff.txt\nwrote results/t465_HF_V1/diff.html\nwrote results/t465_HF_V1/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 18,
@@ -1733,12 +1743,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1735440,
-    "html": 2840938,
-    "json": 1171074,
+    "txt": 1737994,
+    "html": 2843469,
+    "json": 1253751,
     "json_gz": true
    },
-   "detail": "ff/batch-validation/results/t439_SW_v0.20_bdskin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_SW_v0.20_bdskin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_SW_v0.20_bdskin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_SW_v0.20_bdskin/diff.txt\nwrote results/t439_SW_v0.20_bdskin/diff.html\nwrote results/t439_SW_v0.20_bdskin/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 19,
@@ -1831,12 +1841,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1765387,
-    "html": 2869065,
-    "json": 1148530,
+    "txt": 1767943,
+    "html": 2871598,
+    "json": 1230033,
     "json_gz": true
    },
-   "detail": "abc-diff/batch-validation/results/t463_HF_Eyja_0.1.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t463_HF_Eyja_0.1.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t463_HF_Eyja_0.1.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t463_HF_Eyja_0.1.6/diff.txt\nwrote results/t463_HF_Eyja_0.1.6/diff.html\nwrote results/t463_HF_Eyja_0.1.6/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 20,
@@ -1893,12 +1903,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1724980,
-    "html": 2835547,
-    "json": 1161480,
+    "txt": 1725221,
+    "html": 2835765,
+    "json": 1242920,
     "json_gz": true
    },
-   "detail": "esults/t462_HF_with_Soldier_v1_HFS/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t462_HF_with_Soldier_v1_HFS/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t462_HF_with_Soldier_v1_HFS/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t462_HF_with_Soldier_v1_HFS/diff.txt\nwrote results/t462_HF_with_Soldier_v1_HFS/diff.html\nwrote results/t462_HF_with_Soldier_v1_HFS/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2261 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 2 high"
   },
   {
    "index": 21,
@@ -1943,12 +1953,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1730662,
-    "html": 2839757,
-    "json": 1169744,
+    "txt": 1730897,
+    "html": 2839969,
+    "json": 1251896,
     "json_gz": true
    },
-   "detail": "g_Shooting_Star_v1.9.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t460_Shining_Shooting_Star_v1.9.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t460_Shining_Shooting_Star_v1.9.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t460_Shining_Shooting_Star_v1.9.6/diff.txt\nwrote results/t460_Shining_Shooting_Star_v1.9.6/diff.html\nwrote results/t460_Shining_Shooting_Star_v1.9.6/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 22,
@@ -1993,12 +2003,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1730441,
-    "html": 2840269,
-    "json": 1171944,
+    "txt": 1730694,
+    "html": 2840499,
+    "json": 1254208,
     "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t459_ASL_v1.4.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t459_ASL_v1.4.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t459_ASL_v1.4.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t459_ASL_v1.4.7/diff.txt\nwrote results/t459_ASL_v1.4.7/diff.html\nwrote results/t459_ASL_v1.4.7/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 23,
@@ -2047,12 +2057,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731669,
-    "html": 2832299,
-    "json": 1165836,
+    "txt": 1731944,
+    "html": 2832551,
+    "json": 1247903,
     "json_gz": true
    },
-   "detail": "research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_mod/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_mod/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_mod/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t383_mod/diff.txt\nwrote results/t383_mod/diff.html\nwrote results/t383_mod/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 24,
@@ -2157,12 +2167,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1783807,
-    "html": 2935455,
-    "json": 1199286,
+    "txt": 1786007,
+    "html": 2937786,
+    "json": 1283031,
     "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t383_HFT_V0.3.6/diff.txt\nwrote results/t383_HFT_V0.3.6/diff.html\nwrote results/t383_HFT_V0.3.6/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 6 high"
   },
   {
    "index": 25,
@@ -2225,12 +2235,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1740032,
-    "html": 2862715,
-    "json": 1183647,
+    "txt": 1740611,
+    "html": 2863271,
+    "json": 1265995,
     "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t383_HFT_V0.3.2/diff.txt\nwrote results/t383_HFT_V0.3.2/diff.html\nwrote results/t383_HFT_V0.3.2/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 26,
@@ -2293,12 +2303,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1739889,
-    "html": 2860370,
-    "json": 1183544,
+    "txt": 1740468,
+    "html": 2860926,
+    "json": 1265862,
     "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.0/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.0/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t383_HFT_V0.3.0/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t383_HFT_V0.3.0/diff.txt\nwrote results/t383_HFT_V0.3.0/diff.html\nwrote results/t383_HFT_V0.3.0/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 27,
@@ -2467,12 +2477,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731556,
-    "html": 2841567,
-    "json": 1175999,
+    "txt": 1731814,
+    "html": 2841802,
+    "json": 1257850,
     "json_gz": true
    },
-   "detail": "ch/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_56_23/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_56_23/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_56_23/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t375_56_23/diff.txt\nwrote results/t375_56_23/diff.html\nwrote results/t375_56_23/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 32,
@@ -2517,12 +2527,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1722154,
-    "html": 2830379,
-    "json": 1158159,
+    "txt": 1722402,
+    "html": 2830604,
+    "json": 1239497,
     "json_gz": true
    },
-   "detail": "ff/batch-validation/results/t375_Iczzy_VS_Heater/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Iczzy_VS_Heater/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Iczzy_VS_Heater/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t375_Iczzy_VS_Heater/diff.txt\nwrote results/t375_Iczzy_VS_Heater/diff.html\nwrote results/t375_Iczzy_VS_Heater/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 33,
@@ -2571,12 +2581,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1733625,
-    "html": 2836870,
-    "json": 1191613,
+    "txt": 1733883,
+    "html": 2837105,
+    "json": 1274081,
     "json_gz": true
    },
-   "detail": "tion/results/t375_Coronation_Wars_v1.1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_v1.1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_v1.1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t375_Coronation_Wars_v1.1/diff.txt\nwrote results/t375_Coronation_Wars_v1.1/diff.html\nwrote results/t375_Coronation_Wars_v1.1/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 34,
@@ -2625,12 +2635,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1732256,
-    "html": 2843038,
-    "json": 1175093,
+    "txt": 1732499,
+    "html": 2843258,
+    "json": 1256989,
     "json_gz": true
    },
-   "detail": "tion/results/t375_Coronation_Wars_0.82/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_0.82/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Coronation_Wars_0.82/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t375_Coronation_Wars_0.82/diff.txt\nwrote results/t375_Coronation_Wars_0.82/diff.html\nwrote results/t375_Coronation_Wars_0.82/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 35,
@@ -2689,12 +2699,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1732337,
-    "html": 2835515,
-    "json": 1172908,
+    "txt": 1732911,
+    "html": 2836066,
+    "json": 1255209,
     "json_gz": true
    },
-   "detail": "ff/batch-validation/results/t375_Boss_Duel_v0.14/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Boss_Duel_v0.14/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t375_Boss_Duel_v0.14/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t375_Boss_Duel_v0.14/diff.txt\nwrote results/t375_Boss_Duel_v0.14/diff.html\nwrote results/t375_Boss_Duel_v0.14/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 36,
@@ -2804,12 +2814,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1737005,
-    "html": 2848568,
-    "json": 1174086,
+    "txt": 1739951,
+    "html": 2851533,
+    "json": 1257079,
     "json_gz": true
    },
-   "detail": "s/tools/swf-abc-diff/batch-validation/results/t461_HF_V1.2.0/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t461_HF_V1.2.0/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t461_HF_V1.2.0/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t461_HF_V1.2.0/diff.txt\nwrote results/t461_HF_V1.2.0/diff.html\nwrote results/t461_HF_V1.2.0/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 10 hig"
   },
   {
    "index": 37,
@@ -2854,12 +2864,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1729548,
-    "html": 2829655,
-    "json": 1164138,
+    "txt": 1729816,
+    "html": 2829900,
+    "json": 1246007,
     "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t439_funny_skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_funny_skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_funny_skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_funny_skin/diff.txt\nwrote results/t439_funny_skin/diff.html\nwrote results/t439_funny_skin/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 38,
@@ -2908,12 +2918,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1733214,
-    "html": 2837031,
-    "json": 1179896,
+    "txt": 1733467,
+    "html": 2837261,
+    "json": 1261583,
     "json_gz": true
    },
-   "detail": "39_HFEv0.2.6_SSS_ASL_BD_Skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFEv0.2.6_SSS_ASL_BD_Skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFEv0.2.6_SSS_ASL_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFEv0.2.6_SSS_ASL_BD_Skin/diff.txt\nwrote results/t439_HFEv0.2.6_SSS_ASL_BD_Skin/diff.html\nwrote results/t439_HFEv0.2.6_SSS_ASL_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 39,
@@ -3002,12 +3012,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733802,
-    "html": 2838059,
-    "json": 1169767,
+    "txt": 1736351,
+    "html": 2840585,
+    "json": 1252391,
     "json_gz": true
    },
-   "detail": "tion/results/t439_HFE_v0.8.9_BD_22_9_8/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_8/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_8/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.9_BD_22_9_8/diff.txt\nwrote results/t439_HFE_v0.8.9_BD_22_9_8/diff.html\nwrote results/t439_HFE_v0.8.9_BD_22_9_8/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 40,
@@ -3096,12 +3106,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733809,
-    "html": 2838397,
-    "json": 1170100,
+    "txt": 1736357,
+    "html": 2840922,
+    "json": 1252706,
     "json_gz": true
    },
-   "detail": "n/results/t439_HFE_v0.8.9_BD_22_9_22/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_22/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_9_22/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.9_BD_22_9_22/diff.txt\nwrote results/t439_HFE_v0.8.9_BD_22_9_22/diff.html\nwrote results/t439_HFE_v0.8.9_BD_22_9_22/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 41,
@@ -3190,12 +3200,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733822,
-    "html": 2837651,
-    "json": 1169330,
+    "txt": 1736370,
+    "html": 2840176,
+    "json": 1251939,
     "json_gz": true
    },
-   "detail": "n/results/t439_HFE_v0.8.9_BD_22_5_23/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_5_23/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_BD_22_5_23/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.9_BD_22_5_23/diff.txt\nwrote results/t439_HFE_v0.8.9_BD_22_5_23/diff.html\nwrote results/t439_HFE_v0.8.9_BD_22_5_23/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 42,
@@ -3305,12 +3315,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1739669,
-    "html": 2847660,
-    "json": 1187502,
+    "txt": 1743716,
+    "html": 2851852,
+    "json": 1270729,
     "json_gz": true
    },
-   "detail": "wf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_1/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_1/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_1/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.9_1/diff.txt\nwrote results/t439_HFE_v0.8.9_1/diff.html\nwrote results/t439_HFE_v0.8.9_1/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 10 hig"
   },
   {
    "index": 43,
@@ -3399,12 +3409,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733823,
-    "html": 2838223,
-    "json": 1169885,
+    "txt": 1736379,
+    "html": 2840756,
+    "json": 1252495,
     "json_gz": true
    },
-   "detail": "abc-diff/batch-validation/results/t439_HFE_v0.8.9_NL/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_NL/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_NL/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.9_NL/diff.txt\nwrote results/t439_HFE_v0.8.9_NL/diff.html\nwrote results/t439_HFE_v0.8.9_NL/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 44,
@@ -3422,7 +3432,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 82.0,
+   "seconds": 45.4,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7827,
@@ -3493,12 +3503,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733784,
-    "html": 2837164,
-    "json": 1168858,
+    "txt": 1736338,
+    "html": 2839695,
+    "json": 1251458,
     "json_gz": true
    },
-   "detail": "ff/batch-validation/results/t439_HFE_v0.8.9_Dark/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_Dark/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.9_Dark/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.9_Dark/diff.txt\nwrote results/t439_HFE_v0.8.9_Dark/diff.html\nwrote results/t439_HFE_v0.8.9_Dark/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 8 high"
   },
   {
    "index": 45,
@@ -3516,7 +3526,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 80.6,
+   "seconds": 45.0,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7827,
@@ -3577,12 +3587,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733331,
-    "html": 2836036,
-    "json": 1168274,
+    "txt": 1735544,
+    "html": 2838226,
+    "json": 1250838,
     "json_gz": true
    },
-   "detail": "BD_skin2_hhg_laugh/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin2_hhg_laugh/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin2_hhg_laugh/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.5a_BD_skin2_hhg_laugh/diff.txt\nwrote results/t439_HFE_v0.8.5a_BD_skin2_hhg_laugh/diff.html\nwrote results/t439_HFE_v0.8.5a_BD_skin2_hhg_laugh/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 6 high"
   },
   {
    "index": 46,
@@ -3600,7 +3610,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 80.0,
+   "seconds": 45.1,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7827,
@@ -3661,12 +3671,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733320,
-    "html": 2835567,
-    "json": 1167795,
+    "txt": 1735544,
+    "html": 2837768,
+    "json": 1250359,
     "json_gz": true
    },
-   "detail": "idation/results/t439_HFE_v0.8.5a_BD_skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.8.5a_BD_skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.8.5a_BD_skin/diff.txt\nwrote results/t439_HFE_v0.8.5a_BD_skin/diff.html\nwrote results/t439_HFE_v0.8.5a_BD_skin/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 6 high"
   },
   {
    "index": 47,
@@ -3684,7 +3694,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 83.2,
+   "seconds": 44.8,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7826,
@@ -3725,12 +3735,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1732213,
-    "html": 2834462,
-    "json": 1167487,
+    "txt": 1732781,
+    "html": 2835007,
+    "json": 1249765,
     "json_gz": true
    },
-   "detail": "n/results/t439_HFE_v0.7.9_BD-skin_8p/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.7.9_BD-skin_8p/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_v0.7.9_BD-skin_8p/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_v0.7.9_BD-skin_8p/diff.txt\nwrote results/t439_HFE_v0.7.9_BD-skin_8p/diff.html\nwrote results/t439_HFE_v0.7.9_BD-skin_8p/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 48,
@@ -3748,7 +3758,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 81.4,
+   "seconds": 45.9,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7835,
@@ -3854,12 +3864,12 @@
     "https://hf-empire.top/showthread.php?tid=88"
    ],
    "reports": {
-    "txt": 1736888,
-    "html": 2850395,
-    "json": 1178159,
+    "txt": 1740586,
+    "html": 2854112,
+    "json": 1261097,
     "json_gz": true
    },
-   "detail": "lts/t439_HFE_V1_BDskin_2024_1_14/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2024_1_14/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2024_1_14/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_V1_BDskin_2024_1_14/diff.txt\nwrote results/t439_HFE_V1_BDskin_2024_1_14/diff.html\nwrote results/t439_HFE_V1_BDskin_2024_1_14/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 11 hig"
   },
   {
    "index": 49,
@@ -3877,7 +3887,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 81.7,
+   "seconds": 45.9,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7835,
@@ -3983,12 +3993,12 @@
     "https://hf-empire.top/showthread.php?tid=88"
    ],
    "reports": {
-    "txt": 1736887,
-    "html": 2850378,
-    "json": 1177879,
+    "txt": 1740586,
+    "html": 2854096,
+    "json": 1260914,
     "json_gz": true
    },
-   "detail": "esults/t439_HFE_V1_BDskin_2023_8_5/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2023_8_5/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HFE_V1_BDskin_2023_8_5/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HFE_V1_BDskin_2023_8_5/diff.txt\nwrote results/t439_HFE_V1_BDskin_2023_8_5/diff.html\nwrote results/t439_HFE_V1_BDskin_2023_8_5/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 11 hig"
   },
   {
    "index": 50,
@@ -4006,7 +4016,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 81.3,
+   "seconds": 44.8,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7827,
@@ -4057,12 +4067,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733746,
-    "html": 2837507,
-    "json": 1172396,
+    "txt": 1735637,
+    "html": 2839375,
+    "json": 1255055,
     "json_gz": true
    },
-   "detail": "HF-EX_0.2.5_-_Esdeath_SKIN/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HF-EX_0.2.5_-_Esdeath_SKIN/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t439_HF-EX_0.2.5_-_Esdeath_SKIN/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t439_HF-EX_0.2.5_-_Esdeath_SKIN/diff.txt\nwrote results/t439_HF-EX_0.2.5_-_Esdeath_SKIN/diff.html\nwrote results/t439_HF-EX_0.2.5_-_Esdeath_SKIN/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 4 high"
   },
   {
    "index": 51,
@@ -4080,7 +4090,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 81.8,
+   "seconds": 46.4,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4111,12 +4121,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731655,
-    "html": 2834266,
-    "json": 1173564,
+    "txt": 1731922,
+    "html": 2834510,
+    "json": 1255907,
     "json_gz": true
    },
-   "detail": "s/swf-abc-diff/batch-validation/results/t328_BD_SKIN_0.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_BD_SKIN_0.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_BD_SKIN_0.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t328_BD_SKIN_0.7/diff.txt\nwrote results/t328_BD_SKIN_0.7/diff.html\nwrote results/t328_BD_SKIN_0.7/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 52,
@@ -4134,7 +4144,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 80.0,
+   "seconds": 45.8,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7826,
@@ -4165,12 +4175,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731832,
-    "html": 2845098,
-    "json": 1184060,
+    "txt": 1732074,
+    "html": 2845317,
+    "json": 1266140,
     "json_gz": true
    },
-   "detail": "-1.8.5/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.8.5/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.8.5/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t370_Promised_Mystery_of_Moisture_V-1.8.5/diff.txt\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.8.5/diff.html\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.8.5/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 53,
@@ -4188,7 +4198,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 81.4,
+   "seconds": 45.7,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7826,
@@ -4219,12 +4229,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731400,
-    "html": 2837054,
-    "json": 1183800,
+    "txt": 1731642,
+    "html": 2837273,
+    "json": 1265795,
     "json_gz": true
    },
-   "detail": "-1.7.0/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.7.0/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.7.0/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t370_Promised_Mystery_of_Moisture_V-1.7.0/diff.txt\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.7.0/diff.html\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.7.0/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 54,
@@ -4242,7 +4252,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 91.0,
+   "seconds": 51.0,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7826,
@@ -4273,12 +4283,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731210,
-    "html": 2836987,
-    "json": 1183594,
+    "txt": 1731449,
+    "html": 2837203,
+    "json": 1265608,
     "json_gz": true
    },
-   "detail": "/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6__2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6__2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t370_Promised_Mystery_of_Moisture_V-1.5.6__2/diff.txt\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.5.6__2/diff.html\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.5.6__2/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 55,
@@ -4296,7 +4306,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 89.4,
+   "seconds": 50.5,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7826,
@@ -4327,12 +4337,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731229,
-    "html": 2837008,
-    "json": 1183652,
+    "txt": 1731471,
+    "html": 2837227,
+    "json": 1265670,
     "json_gz": true
    },
-   "detail": "-1.5.6/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t370_Promised_Mystery_of_Moisture_V-1.5.6/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t370_Promised_Mystery_of_Moisture_V-1.5.6/diff.txt\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.5.6/diff.html\nwrote results/t370_Promised_Mystery_of_Moisture_V-1.5.6/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 56,
@@ -4350,7 +4360,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 80.9,
+   "seconds": 46.8,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7828,
@@ -4391,12 +4401,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1734596,
-    "html": 2841952,
-    "json": 1176139,
+    "txt": 1735200,
+    "html": 2842533,
+    "json": 1258239,
     "json_gz": true
    },
-   "detail": "validation/results/t371_HLF_01.05.21_fixed/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_HLF_01.05.21_fixed/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_HLF_01.05.21_fixed/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t371_HLF_01.05.21_fixed/diff.txt\nwrote results/t371_HLF_01.05.21_fixed/diff.html\nwrote results/t371_HLF_01.05.21_fixed/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 57,
@@ -4414,7 +4424,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 86.0,
+   "seconds": 47.1,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4441,12 +4451,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1730995,
-    "html": 2832369,
-    "json": 1178933,
+    "txt": 1731263,
+    "html": 2832614,
+    "json": 1260750,
     "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t371_7dnV0.007b/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_7dnV0.007b/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t371_7dnV0.007b/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t371_7dnV0.007b/diff.txt\nwrote results/t371_7dnV0.007b/diff.html\nwrote results/t371_7dnV0.007b/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 58,
@@ -4464,7 +4474,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 80.3,
+   "seconds": 44.8,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7827,
@@ -4515,12 +4525,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1733731,
-    "html": 2837492,
-    "json": 1172412,
+    "txt": 1735636,
+    "html": 2839374,
+    "json": 1255074,
     "json_gz": true
    },
-   "detail": "wf-abc-diff/batch-validation/results/t382_HF-EX_V0.2.5/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t382_HF-EX_V0.2.5/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t382_HF-EX_V0.2.5/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t382_HF-EX_V0.2.5/diff.txt\nwrote results/t382_HF-EX_V0.2.5/diff.html\nwrote results/t382_HF-EX_V0.2.5/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 4 high"
   },
   {
    "index": 59,
@@ -4538,7 +4548,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 79.2,
+   "seconds": 45.2,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7822,
@@ -4565,12 +4575,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1721997,
-    "html": 2830258,
-    "json": 1158030,
+    "txt": 1722250,
+    "html": 2830488,
+    "json": 1239379,
     "json_gz": true
    },
-   "detail": "ools/swf-abc-diff/batch-validation/results/t242_War_HFv0.7/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t242_War_HFv0.7/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t242_War_HFv0.7/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t242_War_HFv0.7/diff.txt\nwrote results/t242_War_HFv0.7/diff.html\nwrote results/t242_War_HFv0.7/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 60,
@@ -4588,7 +4598,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 85.0,
+   "seconds": 47.0,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7822,
@@ -4620,12 +4630,12 @@
     "https://hf-empire.com/forum/showthread.php?tid=315"
    ],
    "reports": {
-    "txt": 1723968,
-    "html": 2824795,
-    "json": 1158541,
+    "txt": 1724404,
+    "html": 2825208,
+    "json": 1239832,
     "json_gz": true
    },
-   "detail": "ch/hf-objects/tools/swf-abc-diff/batch-validation/results/t337_HFZ_2/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t337_HFZ_2/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t337_HFZ_2/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t337_HFZ_2/diff.txt\nwrote results/t337_HFZ_2/diff.html\nwrote results/t337_HFZ_2/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 61,
@@ -4643,7 +4653,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 82.3,
+   "seconds": 44.7,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4674,12 +4684,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731549,
-    "html": 2832018,
-    "json": 1165439,
+    "txt": 1731811,
+    "html": 2832257,
+    "json": 1247488,
     "json_gz": true
    },
-   "detail": "batch-validation/results/t330_HFE_v0.3_Azreal+/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t330_HFE_v0.3_Azreal+/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t330_HFE_v0.3_Azreal+/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t330_HFE_v0.3_Azreal+/diff.txt\nwrote results/t330_HFE_v0.3_Azreal+/diff.html\nwrote results/t330_HFE_v0.3_Azreal+/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 62,
@@ -4697,7 +4707,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 82.9,
+   "seconds": 44.9,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4724,12 +4734,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1734767,
-    "html": 2836822,
-    "json": 1172142,
+    "txt": 1735023,
+    "html": 2837055,
+    "json": 1254273,
     "json_gz": true
    },
-   "detail": "esults/t328_HFE0.1.5_BD_Skin_Beach/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE0.1.5_BD_Skin_Beach/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE0.1.5_BD_Skin_Beach/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t328_HFE0.1.5_BD_Skin_Beach/diff.txt\nwrote results/t328_HFE0.1.5_BD_Skin_Beach/diff.html\nwrote results/t328_HFE0.1.5_BD_Skin_Beach/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 63,
@@ -4747,7 +4757,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 79.3,
+   "seconds": 45.0,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7825,
@@ -4788,12 +4798,12 @@
     "https://hf-empire.top/forum"
    ],
    "reports": {
-    "txt": 1732056,
-    "html": 2834168,
-    "json": 1167297,
+    "txt": 1732631,
+    "html": 2834720,
+    "json": 1249544,
     "json_gz": true
    },
-   "detail": "-diff/batch-validation/results/t328_HFE_v0.7.9_BDE/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.7.9_BDE/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.7.9_BDE/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t328_HFE_v0.7.9_BDE/diff.txt\nwrote results/t328_HFE_v0.7.9_BDE/diff.html\nwrote results/t328_HFE_v0.7.9_BDE/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 3 high"
   },
   {
    "index": 64,
@@ -4811,7 +4821,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 82.8,
+   "seconds": 44.7,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4842,12 +4852,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1731676,
-    "html": 2834320,
-    "json": 1169825,
+    "txt": 1731937,
+    "html": 2834558,
+    "json": 1251993,
     "json_gz": true
    },
-   "detail": "ch-validation/results/t328_HFE_v0.65_BD_Skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.65_BD_Skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.65_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t328_HFE_v0.65_BD_Skin/diff.txt\nwrote results/t328_HFE_v0.65_BD_Skin/diff.html\nwrote results/t328_HFE_v0.65_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 65,
@@ -4865,7 +4875,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 82.0,
+   "seconds": 45.3,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4896,12 +4906,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1733048,
-    "html": 2837029,
-    "json": 1179440,
+    "txt": 1733310,
+    "html": 2837268,
+    "json": 1261073,
     "json_gz": true
    },
-   "detail": "batch-validation/results/t328_HFE_v0.3_BD_Skin/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.3_BD_Skin/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t328_HFE_v0.3_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t328_HFE_v0.3_BD_Skin/diff.txt\nwrote results/t328_HFE_v0.3_BD_Skin/diff.html\nwrote results/t328_HFE_v0.3_BD_Skin/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 66,
@@ -4919,7 +4929,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 82.6,
+   "seconds": 45.3,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4946,12 +4956,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1730996,
-    "html": 2832370,
-    "json": 1178936,
+    "txt": 1731263,
+    "html": 2832614,
+    "json": 1260750,
     "json_gz": true
    },
-   "detail": "s/swf-abc-diff/batch-validation/results/t326_7DN_v0.007b/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t326_7DN_v0.007b/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t326_7DN_v0.007b/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t326_7DN_v0.007b/diff.txt\nwrote results/t326_7DN_v0.007b/diff.html\nwrote results/t326_7DN_v0.007b/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 67,
@@ -4969,7 +4979,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 81.5,
+   "seconds": 44.9,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -4996,12 +5006,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1730522,
-    "html": 2830062,
-    "json": 1164525,
+    "txt": 1730777,
+    "html": 2830294,
+    "json": 1246520,
     "json_gz": true
    },
-   "detail": "lts/t322_HFSv2_playable_soldiers/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t322_HFSv2_playable_soldiers/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t322_HFSv2_playable_soldiers/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t322_HFSv2_playable_soldiers/diff.txt\nwrote results/t322_HFSv2_playable_soldiers/diff.html\nwrote results/t322_HFSv2_playable_soldiers/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 68,
@@ -5018,8 +5028,8 @@
    "swf_sha256": null,
    "ok": false,
    "step": "no-container",
-   "exit_code": null,
-   "seconds": 0.018825531005859375,
+   "exit_code": 1,
+   "seconds": 0.1,
    "verdict": null,
    "analysis_complete": null,
    "methods_changed": null,
@@ -5049,7 +5059,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 83.9,
+   "seconds": 45.6,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7822,
@@ -5076,12 +5086,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1730757,
-    "html": 2837639,
-    "json": 1164353,
+    "txt": 1730996,
+    "html": 2837855,
+    "json": 1246202,
     "json_gz": true
    },
-   "detail": "/t422_Amalgam_Advantrue_in_SSS/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t422_Amalgam_Advantrue_in_SSS/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t422_Amalgam_Advantrue_in_SSS/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t422_Amalgam_Advantrue_in_SSS/diff.txt\nwrote results/t422_Amalgam_Advantrue_in_SSS/diff.html\nwrote results/t422_Amalgam_Advantrue_in_SSS/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   },
   {
    "index": 70,
@@ -5098,8 +5108,8 @@
    "swf_sha256": null,
    "ok": false,
    "step": "no-container",
-   "exit_code": null,
-   "seconds": 0.017628908157348633,
+   "exit_code": 1,
+   "seconds": 0.1,
    "verdict": null,
    "analysis_complete": null,
    "methods_changed": null,
@@ -5128,8 +5138,8 @@
    "swf_sha256": null,
    "ok": false,
    "step": "no-container",
-   "exit_code": null,
-   "seconds": 0.02066183090209961,
+   "exit_code": 1,
+   "seconds": 0.1,
    "verdict": null,
    "analysis_complete": null,
    "methods_changed": null,
@@ -5158,8 +5168,8 @@
    "swf_sha256": null,
    "ok": false,
    "step": "extract-failed",
-   "exit_code": null,
-   "seconds": 0.18252778053283691,
+   "exit_code": 1,
+   "seconds": 0.2,
    "verdict": null,
    "analysis_complete": null,
    "methods_changed": null,
@@ -5189,7 +5199,7 @@
    "ok": true,
    "step": "done",
    "exit_code": 3,
-   "seconds": 81.2,
+   "seconds": 44.8,
    "verdict": "partial/suspicious_changes_detected",
    "analysis_complete": false,
    "methods_changed": 7824,
@@ -5216,12 +5226,12 @@
     "http://ztage.com/forum"
    ],
    "reports": {
-    "txt": 1723799,
-    "html": 2824750,
-    "json": 1159864,
+    "txt": 1724069,
+    "html": 2824997,
+    "json": 1241300,
     "json_gz": true
    },
-   "detail": "ects/tools/swf-abc-diff/batch-validation/results/t252_HF_v0.7+/diff.txt\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t252_HF_v0.7+/diff.html\nwrote /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t252_HF_v0.7+/diff.json\nverdict: [partial/suspicious_changes_detected] M"
+   "detail": "wrote results/t252_HF_v0.7+/diff.txt\nwrote results/t252_HF_v0.7+/diff.html\nwrote results/t252_HF_v0.7+/diff.json\nverdict: [partial/suspicious_changes_detected] Matching incomplete: 2260 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 1 high"
   }
  ],
  "not_analyzed_detail": [

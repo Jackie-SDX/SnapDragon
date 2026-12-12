@@ -1,0 +1,23 @@
+path              : files/ASL v1.4.7.exe
+file sha256       : 3330bea999fe24936200f00a4f6937efb2a48a7e11932767acddce36d05f9560
+file bytes        : 124520281
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2018-06-02 00:01:01 UTC (0x5b11de3d)
+flash projector   : yes — embedded CWS SWF at offset 16122368
+projector sha256  : 940db89d18edc039f42a4c8e4277b7e6d47dec779eb368a6644c6c81ca48fea5
+runtime sha256    : 7da4054ef496dea31e481d83cfe672ce45b6098b6b6eba73d1fbd1fc7d066d84
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 30.0.0.113
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 30,0,0,113
+FileVersion      : 30,0,0,113
+ProductVersion   : 30,0,0,113
+FixedFileVersion : 30.0.0.113
+FixedProductVersion: 30.0.0.113
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 30.0 r0
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996-2018 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

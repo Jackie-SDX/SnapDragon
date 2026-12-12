@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_V666.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_V666.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HF_V666.exe/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 2 DoABC tag(s) added/removed at container level; 4 class(es) added: <orphan>, Data::Global_hopeSpt, <
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 2 DoABC tag(s) added/removed at container level; 4 class(es) added: <orphan>, Data::Global_hopeSpt, <

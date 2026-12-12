@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:37:35
+Generated (UTC): 2026-12-12 17:21:50
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HF 爬塔版 V1.zip
+  path     : files/HF 爬塔版 V1.zip
   sha256   : 905251f8c6c199df00a4b14c5f643067dcd81a3360896b860fa707b086cdf8c5
   signature: CWS  SWF version 10
 
@@ -19,7 +19,7 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 6 / 0 / 305 / 0 / 15674
   Strings  + / −        : 122 / 0
   Tag content changes   : 53
-  Risk findings         : 9
+  Risk findings         : 10
   Analysis complete     : yes
 
 ANALYSIS VERDICT
@@ -30,8 +30,11 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=zip
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DoABC                    (# 82)       2 →      4   Δ +2
@@ -155,15 +158,21 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
       evidence: #489 size=458525; #490 size=247608
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 3: namespace #1567 'http://adobe.com/AS3/2006/builtin'
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 3: namespace #1567 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 3: method anonymous_3039() -> void @pushstring string#18462
       evidence: 'https://hf-empire.com/forum'
+      block 3: method anonymous_3039() -> void @pushstring string#18462
   [MEDIUM]         string_flood       122 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [LOW]            tag_change         47 non-ABC tag payload(s) changed (codes: [14, 36, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           container          container kinds differ: baseline=raw, candidate=zip
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'
@@ -2789,6 +2798,7 @@ ADDED CONSTANT STRINGS (showing 40 of 122)
 NOTES / INCOMPLETE ANALYSIS
   * candidate: info: no raw *.swf member; using nested projector member 'HF ╬ú╗·╓╪╓╪┼└╦■░µ V1.exe'
   * candidate: info: container=zip entry='HF ╬ú╗·╓╪╓╪┼└╦■░µ V1.exe' entry_bytes=43872846 entry_sha256=779009674cecf1e0092dd10af95a967508f3584763989b6ffbc630d442c2d81c
+  * container: container kinds differ: baseline=raw, candidate=zip
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

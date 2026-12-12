@@ -30,7 +30,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -78,7 +78,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -114,7 +114,7 @@
   "swf_version": "CWSv10",
   "high_risks": {},
   "added_urls": [],
-  "risks_n": 3,
+  "risks_n": 5,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7822",
   "old_ambiguous": "2260",
@@ -141,7 +141,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -168,7 +168,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -191,7 +191,7 @@
   "swf_version": "CWSv10",
   "high_risks": {},
   "added_urls": [],
-  "risks_n": 2,
+  "risks_n": 4,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7823",
   "old_ambiguous": "2260",
@@ -214,7 +214,7 @@
   "swf_version": "CWSv10",
   "high_risks": {},
   "added_urls": [],
-  "risks_n": 2,
+  "risks_n": 4,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7822",
   "old_ambiguous": "2260",
@@ -241,7 +241,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -270,7 +270,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 6,
+  "risks_n": 8,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -293,7 +293,7 @@
   "swf_version": "CWSv10",
   "high_risks": {},
   "added_urls": [],
-  "risks_n": 3,
+  "risks_n": 5,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7822",
   "old_ambiguous": "2260",
@@ -320,7 +320,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 5,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7825",
   "old_ambiguous": "2260",
@@ -352,7 +352,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 8,
+  "risks_n": 10,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -384,7 +384,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 8,
+  "risks_n": 9,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -418,7 +418,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 10,
+  "risks_n": 12,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -443,7 +443,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -493,7 +493,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.com/forum/showthread.php?tid=404"
   ],
-  "risks_n": 20,
+  "risks_n": 22,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7836",
   "old_ambiguous": "2260",
@@ -543,7 +543,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.com/forum/showthread.php?tid=404"
   ],
-  "risks_n": 23,
+  "risks_n": 25,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7836",
   "old_ambiguous": "2269",
@@ -593,7 +593,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.com/forum/showthread.php?tid=404"
   ],
-  "risks_n": 20,
+  "risks_n": 22,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7835",
   "old_ambiguous": "2260",
@@ -630,7 +630,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.com/forum/showthread.php?tid=404"
   ],
-  "risks_n": 20,
+  "risks_n": 22,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7835",
   "old_ambiguous": "2260",
@@ -655,7 +655,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -680,7 +680,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -705,7 +705,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -734,7 +734,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 6,
+  "risks_n": 8,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -763,7 +763,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 6,
+  "risks_n": 8,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7825",
   "old_ambiguous": "2260",
@@ -795,7 +795,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 8,
+  "risks_n": 10,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -827,7 +827,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 8,
+  "risks_n": 10,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -861,7 +861,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 10,
+  "risks_n": 12,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -895,7 +895,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 10,
+  "risks_n": 12,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -929,7 +929,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 10,
+  "risks_n": 12,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -964,7 +964,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -999,7 +999,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1036,7 +1036,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top"
   ],
-  "risks_n": 17,
+  "risks_n": 19,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1071,7 +1071,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1106,7 +1106,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1141,7 +1141,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1176,7 +1176,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1211,7 +1211,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1248,7 +1248,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.com/forum/showthread.php?tid=404"
   ],
-  "risks_n": 23,
+  "risks_n": 25,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7835",
   "old_ambiguous": "2260",
@@ -1285,7 +1285,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.com/forum/showthread.php?tid=404"
   ],
-  "risks_n": 20,
+  "risks_n": 22,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7835",
   "old_ambiguous": "2260",
@@ -1310,7 +1310,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -1335,7 +1335,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -1365,7 +1365,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 7,
+  "risks_n": 8,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7832",
   "old_ambiguous": "2260",
@@ -1395,7 +1395,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 7,
+  "risks_n": 8,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7832",
   "old_ambiguous": "2260",
@@ -1429,7 +1429,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top/forum"
   ],
-  "risks_n": 17,
+  "risks_n": 18,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7860",
   "old_ambiguous": "2260",
@@ -1458,7 +1458,7 @@
    "https://hf-empire.com/forum/showthread.php?tid=315",
    "https://hf-empire.com/forum/showthread.php?tid=316"
   ],
-  "risks_n": 6,
+  "risks_n": 8,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7822",
   "old_ambiguous": "2260",
@@ -1493,7 +1493,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 13,
+  "risks_n": 15,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7784",
   "old_ambiguous": "2260",
@@ -1543,7 +1543,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top"
   ],
-  "risks_n": 17,
+  "risks_n": 19,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7833",
   "old_ambiguous": "2260",
@@ -1573,7 +1573,7 @@
    "http://adobe.com/AS3/2006/builtin",
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 9,
+  "risks_n": 10,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7831",
   "old_ambiguous": "2260",
@@ -1603,7 +1603,7 @@
    "http://adobe.com/AS3/2006/builtin",
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 9,
+  "risks_n": 11,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7831",
   "old_ambiguous": "2260",
@@ -1628,7 +1628,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",
@@ -1654,7 +1654,7 @@
    "modified_logic": 1
   },
   "added_urls": [],
-  "risks_n": 5,
+  "risks_n": 7,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2261",
@@ -1683,7 +1683,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.com/forum/showthread.php?tid=316"
   ],
-  "risks_n": 28,
+  "risks_n": 30,
   "old_status": "complete/suspicious_changes_detected",
   "old_changed": "34",
   "old_ambiguous": "0",
@@ -1712,7 +1712,7 @@
    "http://hf-empire.top/forum/",
    "http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter)"
   ],
-  "risks_n": 5,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7828",
   "old_ambiguous": "2260",
@@ -1735,7 +1735,7 @@
   "swf_version": "CWSv10",
   "high_risks": {},
   "added_urls": [],
-  "risks_n": 2,
+  "risks_n": 4,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7822",
   "old_ambiguous": "2260",
@@ -1762,7 +1762,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -1789,7 +1789,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -1816,7 +1816,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -1843,7 +1843,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7826",
   "old_ambiguous": "2260",
@@ -1878,7 +1878,7 @@
    "https://hf-empire.top",
    "https://hf-empire.top/"
   ],
-  "risks_n": 12,
+  "risks_n": 14,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -1901,7 +1901,7 @@
   "swf_version": "CWSv10",
   "high_risks": {},
   "added_urls": [],
-  "risks_n": 2,
+  "risks_n": 4,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7822",
   "old_ambiguous": "2260",
@@ -1963,7 +1963,7 @@
   "swf_version": "FWSv10",
   "high_risks": {},
   "added_urls": [],
-  "risks_n": 2,
+  "risks_n": 4,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7822",
   "old_ambiguous": "2260",
@@ -2000,7 +2000,7 @@
    "https://hf-empire.com/forum",
    "https://hf-empire.top"
   ],
-  "risks_n": 17,
+  "risks_n": 19,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7827",
   "old_ambiguous": "2260",
@@ -2038,7 +2038,7 @@
   "added_urls": [
    "https://hf-empire.com/forum"
   ],
-  "risks_n": 4,
+  "risks_n": 6,
   "old_status": "partial/suspicious_changes_detected",
   "old_changed": "7824",
   "old_ambiguous": "2260",

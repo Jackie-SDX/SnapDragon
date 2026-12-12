@@ -47,6 +47,52 @@ def render_verdict_text(result: DiffResult) -> List[str]:
     return lines
 
 
+def _projector_rows_text(cd) -> List[str]:
+    """Text-report rows for Flash projector identity / Flash Player version.
+
+    Used for the one-sided (``mismatch``) case where only one input is a PE
+    projector — the both-PE case is rendered by the ``pe`` branch itself.
+    """
+    rows: List[str] = []
+    ident = cd.projector_identical
+    if ident is not None and cd.projector_before and cd.projector_after:
+        label = {True: "IDENTICAL", False: "DIFFERENT", None: "UNKNOWN"}[ident]
+        rows.append(f"  projector: {label} (Flash Player projector executable)")
+        if cd.projector_resources_differ:
+            rows.append(
+                "            same runtime code — only the game-stamped .rsrc "
+                "(icon/VERSIONINFO/manifest) differs"
+            )
+    for tag, p in (
+        ("baseline", cd.projector_before),
+        ("candidate", cd.projector_after),
+    ):
+        if p is None:
+            continue
+        rt = (
+            f" | rt {p.projector_runtime_sha256[:16]}…"
+            if p.projector_runtime_sha256
+            and p.projector_runtime_sha256 != p.projector_sha256
+            else ""
+        )
+        swf = (
+            f" | swf {p.swf_signature or '—'}@{p.swf_offset}"
+            if p.swf_offset >= 0
+            else ""
+        )
+        rows.append(
+            f"  {tag:9s}: Flash Player {p.version_label}"
+            + (f" ({p.version_source})" if p.version_source else "")
+            + f" | fp {p.projector_sha256[:16] or '—'}…{rt}{swf}"
+        )
+        if p.product_name or p.file_description:
+            rows.append(
+                f"            {p.product_name or p.file_description}"
+                + (f" · {p.company_name}" if p.company_name else "")
+            )
+    return rows
+
+
 def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
     lines: List[str] = []
     w = lines.append
@@ -171,6 +217,8 @@ def render_text(result: DiffResult, *, max_unified: int = 80) -> str:
                 w(f"  section names after : {names_a}")
         else:
             w(f"  note: {'; '.join(cd.notes)}")
+            for row in _projector_rows_text(cd):
+                w(row)
         for n in cd.notes:
             if cd.kind != "mismatch":
                 w(f"  note: {n}")
@@ -802,6 +850,31 @@ def render_html(result: DiffResult, *, max_unified: int = 60) -> str:
         else:
             for n in cd.notes:
                 rows.append(f"<tr><td colspan='2'>{_esc(n)}</td></tr>")
+            for tag, p in (
+                ("baseline", cd.projector_before),
+                ("candidate", cd.projector_after),
+            ):
+                if p is None:
+                    continue
+                ident_line = _esc(
+                    p.product_name or p.file_description or "Flash projector"
+                )
+                company = f" · {_esc(p.company_name)}" if p.company_name else ""
+                rows.append(
+                    f"<tr><td>{tag} projector</td>"
+                    f"<td><strong>Flash Player {_esc(p.version_label)}</strong> "
+                    f"<span class='meta'>({_esc(p.version_source or 'version source unknown')})</span><br>"
+                    f"<span class='hash'>sha256 {_esc(p.projector_sha256 or '—')}</span><br>"
+                    + (
+                        f"<span class='hash'>runtime {_esc(p.projector_runtime_sha256)}</span><br>"
+                        if p.projector_runtime_sha256
+                        and p.projector_runtime_sha256 != p.projector_sha256
+                        else ""
+                    )
+                    + f"<span class='meta'>{ident_line}{company} · swf "
+                    f"{_esc(p.swf_signature or '—')}@{p.swf_offset} · "
+                    f"{_esc(p.fingerprint_method)}</span></td></tr>"
+                )
         if not rows:
             rows.append("<tr><td colspan='2' class='meta'>No container differences.</td></tr>")
         container_html = f"""
