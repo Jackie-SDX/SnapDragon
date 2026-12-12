@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/Hero_Fighter_hopixiugfa1yfx.apk/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/Hero_Fighter_hopixiugfa1yfx.apk/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/Hero_Fighter_hopixiugfa1yfx.apk/diff.json
-verdict: [complete/changes_detected] Differences from baseline detected (239 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighter;

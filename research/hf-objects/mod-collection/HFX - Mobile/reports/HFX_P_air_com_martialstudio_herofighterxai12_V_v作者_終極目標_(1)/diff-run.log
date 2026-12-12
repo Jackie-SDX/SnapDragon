@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_P_air_com_martialstudio_herofighterxai12_V_v_1_.apk/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_P_air_com_martialstudio_herofighterxai12_V_v_1_.apk/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_P_air_com_martialstudio_herofighterxai12_V_v_1_.apk/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 91 DoABC tag(s) added/removed at container level; 182 class(es) added: <orphan>, Data::G_Assets__ava_
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 6 high/critical heuristic finding(s) requiring manual review: APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighter;

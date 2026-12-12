@@ -1,1 +1,1 @@
-error: not a readable ZIP/APK: /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/7dnV0.007b.apk: File is not a zip file
+error: error: not a readable ZIP/APK: /tmp/opencode/hf-batch/files/7dnV0.007b.apk: File is not a zip file

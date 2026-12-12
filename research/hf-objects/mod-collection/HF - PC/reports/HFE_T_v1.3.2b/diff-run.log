@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_T_v1.3.2b.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_T_v1.3.2b.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFE_T_v1.3.2b.exe/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 14 high/critical heuristic finding(s) requiring manual review: 1 DoABC tag(s) added/removed at container level; 10 class(es) added: Data::Global_azraelSpt, Data::G
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 14 high/critical heuristic finding(s) requiring manual review: 1 DoABC tag(s) added/removed at container level; 10 class(es) added: Data::Global_azraelSpt, Data::G

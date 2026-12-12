@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:37:56
+Generated (UTC): 2026-12-12 17:33:15
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HLF_01.05.21 fixed.zip
+  path     : files/HLF_01.05.21 fixed.zip
   sha256   : 18e6b1f2cbf8947adceb4bcc8eefed52f3390fede5988ef551280653f24bd858
   signature: CWS  SWF version 10
 
@@ -19,7 +19,7 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 4 / 1 / 233 / 0 / 15745
   Strings  + / −        : 250 / 0
   Tag content changes   : 131
-  Risk findings         : 5
+  Risk findings         : 6
   Analysis complete     : yes
 
 ANALYSIS VERDICT
@@ -30,8 +30,11 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=zip
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineBitsLossless2      (# 36)     181 →    186   Δ +5
@@ -159,15 +162,18 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Console.PagePop/0 (+11/-0); Console.PagePush/1 (+10/-0); Data::Global.<cinit>/0 (+560/-191); Data::Global.LoginStatusMessage/1 (+42/-18); Game::ObjH.FindTg/0 (+14/-63); Game::ObjH.Run/0 (+245/-0); Game::ObjH.SetSpt/1 (+21/-0); Game::ObjH.Draw/1#1 (+359/-7); Game::World.<cinit>/0 (+11/-1); Game::World.AttackItemVictim/0 (+48/-48); Game::World.CheckRepel/2 (+10/-0); Game::World.GenLevelUpMsg/0 (+29/-13); Game::World.ImplementAttack/1 (+1969/-9); Game::World.Run/2 (+15/-7); Game::World.SetVictimCounters/0 (+100/-0)
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum/'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_3039() -> void @pushstring string#18557
       evidence: 'http://hf-empire.top/forum/'
+      block 1: method anonymous_3039() -> void @pushstring string#18557
   [HIGH]           suspicious_string  Added URL string: 'http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter)'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_7351(flash.events::MouseEvent) -> void @pushstring string#18554
       evidence: 'http://www.mediafire.com/folder/ayvsu7339aj0x/HLF_(Hero_Little_Fighter)'
+      block 1: method anonymous_7351(flash.events::MouseEvent) -> void @pushstring string#18554
   [MEDIUM]         string_flood       250 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [LOW]            tag_change         125 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           container          container kinds differ: baseline=raw, candidate=zip
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'  [identical]
@@ -5139,6 +5145,7 @@ ADDED CONSTANT STRINGS (showing 40 of 250)
 NOTES / INCOMPLETE ANALYSIS
   * candidate: info: no raw *.swf member; using nested projector member 'HLF_01.05.21 ╨▐╕┤░µ.exe'
   * candidate: info: container=zip entry='HLF_01.05.21 ╨▐╕┤░µ.exe' entry_bytes=108746925 entry_sha256=bf47d9d78a5c50f1b4934f6069616dc50cd83a44a194fbcd4ac62a6818ee1ccc
+  * container: container kinds differ: baseline=raw, candidate=zip
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/hfxmod64.apk/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/hfxmod64.apk/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/hfxmod64.apk/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 8 high/critical heuristic finding(s) requiring manual review: 1 DoABC tag(s) added/removed at container level; 112 class(es) added: <orphan>, Mods::BattleRules, Mo
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 11 high/critical heuristic finding(s) requiring manual review: APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighter

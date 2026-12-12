@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v作者朽歌q3951496729.apk
+path          : /tmp/opencode/hf-batch/files/HF_P_air_com_martialstudio_herofighjhuterxhopixiugecaaaa_V_v作者朽歌q3951496729.apk
 size          : 85263258
 sha256        : 50a176a07311a591bac24f61d0fdd78c0576913791cdb009abef8707c5924938
 package       : air.com.martialstudio.herofighjhuterxhopixiugecaaaa
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer        : C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com (issuer C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com)
 signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
 sig files     : META-INF/ANDROID.RSA
 swf entries   : 13

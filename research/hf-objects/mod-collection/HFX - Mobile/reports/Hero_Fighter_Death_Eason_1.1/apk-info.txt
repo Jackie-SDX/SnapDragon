@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero Fighter Death Eason 1.1.apk
+path          : /tmp/opencode/hf-batch/files/Hero Fighter Death Eason 1.1.apk
 size          : 68981665
 sha256        : fd8d7e22bd364e2687294f0663f2cfcb2cff9b93e2d8a396ff1a68dd61b88fbe
 package       : air.com.martialstudio.herofighterxhopixiuge
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer        : C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com (issuer C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com)
 signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
 sig files     : META-INF/ANDROID.RSA
 swf entries   : 13

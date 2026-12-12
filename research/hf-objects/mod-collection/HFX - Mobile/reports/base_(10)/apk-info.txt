@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/base (10).apk
+path          : /tmp/opencode/hf-batch/files/base (10).apk
 size          : 256403519
 sha256        : 6621cf2eae9396696d9aa4a9c2151f970efcedb3b908fca95e48b5e2e6d53b3f
 package       : air.com.martialstudio.hfxebpro
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = US, O = Local, OU = Local, CN = HFX EB Pro (issuer C = US, O = Local, OU = Local, CN = HFX EB Pro)
+signer        : C=US, O=Local, OU=Local, CN=HFX EB Pro (issuer C=US, O=Local, OU=Local, CN=HFX EB Pro)
 signer sha256 : d86674c6db09a565b0d3effa7194222ca64179694bac67c5ffe6be8017754dca
 sig files     : META-INF/HFX-EB-P.RSA
 swf entries   : 13

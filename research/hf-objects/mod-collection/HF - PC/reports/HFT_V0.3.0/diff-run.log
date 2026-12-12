@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFT_V0.3.0.zip/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFT_V0.3.0.zip/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/HFT_V0.3.0.zip/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 70 method(s) with substantial bytecode changes: Console.InitSfx/0 (+0/-28); Console.readManListMsg/1;
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: 70 method(s) with substantial bytecode changes: Console.InitSfx/0 (+0/-28); Console.readManListMsg/1;

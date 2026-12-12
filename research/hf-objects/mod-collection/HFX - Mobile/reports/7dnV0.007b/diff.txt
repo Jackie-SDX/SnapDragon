@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 20:57:31
+Generated (UTC): 2026-12-12 17:38:08
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HeroFighterX_FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/7dnV0.007b.apk
+  path     : files/7dnV0.007b.apk
   sha256   : 202a8a4cf9104a5bbce3b012569d09c505aefa9f5f720d0381bcfca0aab40a92
   signature: CWS  SWF version 10
 
@@ -20,7 +20,7 @@ SUMMARY
     (? = ambiguous: unreferenced methods with no reliable cross-file correspondence — NOT counted as confirmed changes)
   Strings  + / −        : 10850 / 5734
   Tag content changes   : 1691
-  Risk findings         : 533
+  Risk findings         : 535
   Analysis complete     : NO — partial
 
 ANALYSIS VERDICT
@@ -31,9 +31,14 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 1964 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=zip, candidate=pe
+  candidate: Flash Player 30.0.0.113 (StringFileInfo ProductVersion) | fp a3c1d476f7d37417… | rt fab8131c70a09552… | swf CWS@15426048
+            Shockwave Flash · Adobe Systems, Inc.
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   ShowFrame                (#  1)       1 →      2   Δ +1
@@ -177,8 +182,9 @@ RISK FINDINGS (heuristic — manual review required)
       evidence: mx.core::Application.mx.core:Application::menuItemSelectHandler/1
       
   [CRITICAL]       suspicious_string  Added C2/exfiltration keyword: '&c2='
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_6436() -> void @pushstring string#14564
       evidence: '&c2='
+      block 1: method anonymous_6436() -> void @pushstring string#14564
   [CRITICAL]       api_increase       API reference count increased for Socket: 0 → 8
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Console.sendMessage/1: 0035: pushstring 'Socket Error sending data: '
@@ -255,278 +261,429 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: AuthenticationAgent.<init>/1 (+19/-0); AuthenticationAgent.acknowledge/2 (+35/-0); AuthenticationAgent.fault/2 (+87/-0); AuthenticationAgent.registerToken/1 (+23/-0); AuthenticationMessageResponder.<init>/4 (+17/-0); ClusterMessageResponder.<init>/2 (+19/-0); CursorQueueItem.<cinit>/0 (+13/-1); CursorQueueItem.<init>/0 (+10/-0); Data::AMF_util.<cinit>/0 (+12/-0); Data::AMF_util.<init>/0 (+12/-0); Data::A_KeyTgr.SetAttributes/10 (+37/-6); Data::Action.<cinit>/0 (+432/-0); Data::ActionGroup.<init>/0 (+13/-0); Data::Attack.<cinit>/0 (+36/-0); Data::Attack.AttackWN/1 (+245/-1)
   [HIGH]           suspicious_string  Added credential-related string: 'AskPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #3822 'AskPassword'
       evidence: 'AskPassword'
+      block 1: multiname #3822 'AskPassword'
   [HIGH]           suspicious_string  Added persistence-related string: 'EmbeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: method anonymous_208() -> void @pushstring string#744; block 0: method anonymous_208() -> void @pushstring string#745; block 1: multiname #22 'mx.core::IEmbeddedFontRegistry'; block 1: multiname #10606 'mx.core::EmbeddedFontRegistry'; block 1: multiname #10607 'mx.core::IEmbeddedFontRegistry'; block 1: multiname #17506 'mx.core::EmbeddedFontRegistry' (+6 more)
       evidence: 'EmbeddedFontRegistry'
+      block 0: method anonymous_208() -> void @pushstring string#744
+      block 0: method anonymous_208() -> void @pushstring string#745
+      block 1: multiname #22 'mx.core::IEmbeddedFontRegistry'
+      block 1: multiname #10606 'mx.core::EmbeddedFontRegistry'
+      block 1: multiname #10607 'mx.core::IEmbeddedFontRegistry'
+      block 1: multiname #17506 'mx.core::EmbeddedFontRegistry'
   [HIGH]           suspicious_string  Added persistence-related string: 'IEmbeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: method anonymous_208() -> void @pushstring string#744; block 1: multiname #22 'mx.core::IEmbeddedFontRegistry'; block 1: multiname #10607 'mx.core::IEmbeddedFontRegistry'; block 1: namespace #153 'mx.core:IEmbeddedFontRegistry'; block 1: method anonymous_195() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739; block 1: method anonymous_1521() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739 (+4 more)
       evidence: 'IEmbeddedFontRegistry'
+      block 0: method anonymous_208() -> void @pushstring string#744
+      block 1: multiname #22 'mx.core::IEmbeddedFontRegistry'
+      block 1: multiname #10607 'mx.core::IEmbeddedFontRegistry'
+      block 1: namespace #153 'mx.core:IEmbeddedFontRegistry'
+      block 1: method anonymous_195() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739
+      block 1: method anonymous_1521() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739
   [HIGH]           suspicious_string  Added persistence-related string: 'LocaleSorter.as$831:LocaleRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #1271 'LocaleSorter.as$831:LocaleRegistry'; block 1: namespace #2085 'LocaleSorter.as$831:LocaleRegistry'
       evidence: 'LocaleSorter.as$831:LocaleRegistry'
+      block 1: namespace #1271 'LocaleSorter.as$831:LocaleRegistry'
+      block 1: namespace #2085 'LocaleSorter.as$831:LocaleRegistry'
   [HIGH]           suspicious_string  Added credential-related string: 'MemberChangePassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #3991 'Page::MemberChangePassword'; block 1: multiname #4029 '_MemberChangePassword_HTTPService1_i'; block 1: multiname #4030 '_MemberChangePassword_HTTPService2_i'; block 1: multiname #4031 '___MemberChangePassword_PageWeb1_creationComplete'; block 1: multiname #4032 '___MemberChangePassword_GlassButton1_click'; block 1: multiname #4033 '___MemberChangePassword_GlassButton2_click' (+6 more)
       evidence: 'MemberChangePassword'
+      block 1: multiname #3991 'Page::MemberChangePassword'
+      block 1: multiname #4029 '_MemberChangePassword_HTTPService1_i'
+      block 1: multiname #4030 '_MemberChangePassword_HTTPService2_i'
+      block 1: multiname #4031 '___MemberChangePassword_PageWeb1_creationComplete'
+      block 1: multiname #4032 '___MemberChangePassword_GlassButton1_click'
+      block 1: multiname #4033 '___MemberChangePassword_GlassButton2_click'
   [HIGH]           suspicious_string  Added credential-related string: 'MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #9434 'Page::MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'; block 1: namespace #890 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
       evidence: 'MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: multiname #9434 'Page::MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: namespace #890 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
   [HIGH]           suspicious_string  Added credential-related string: 'MemberForgetPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2818 'Page::MemberForgetPassword'; block 1: multiname #2859 '_MemberForgetPassword_HTTPService1_i'; block 1: multiname #2862 '_MemberForgetPassword_HTTPService2_i'; block 1: multiname #2865 '___MemberForgetPassword_PageWeb1_creationComplete'; block 1: multiname #2869 '___MemberForgetPassword_GlassButton1_click'; block 1: multiname #2873 '___MemberForgetPassword_GlassButton2_click' (+6 more)
       evidence: 'MemberForgetPassword'
+      block 1: multiname #2818 'Page::MemberForgetPassword'
+      block 1: multiname #2859 '_MemberForgetPassword_HTTPService1_i'
+      block 1: multiname #2862 '_MemberForgetPassword_HTTPService2_i'
+      block 1: multiname #2865 '___MemberForgetPassword_PageWeb1_creationComplete'
+      block 1: multiname #2869 '___MemberForgetPassword_GlassButton1_click'
+      block 1: multiname #2873 '___MemberForgetPassword_GlassButton2_click'
   [HIGH]           suspicious_string  Added credential-related string: 'MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #8916 'Page::MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'; block 1: namespace #784 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
       evidence: 'MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: multiname #8916 'Page::MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: namespace #784 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
   [HIGH]           suspicious_string  Added credential-related string: 'Page:MemberChangePassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #369 'Page:MemberChangePassword'; block 1: namespace #890 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'; block 1: namespace #1737 'Page:MemberChangePassword'
       evidence: 'Page:MemberChangePassword'
+      block 1: namespace #369 'Page:MemberChangePassword'
+      block 1: namespace #890 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: namespace #1737 'Page:MemberChangePassword'
   [HIGH]           suspicious_string  Added credential-related string: 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #890 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
       evidence: 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: namespace #890 'Page:MemberChangePassword__embed_mxml_______assets_title_small_png_778843483'
   [HIGH]           suspicious_string  Added credential-related string: 'Page:MemberForgetPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #273 'Page:MemberForgetPassword'; block 1: namespace #784 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'; block 1: namespace #1687 'Page:MemberForgetPassword'
       evidence: 'Page:MemberForgetPassword'
+      block 1: namespace #273 'Page:MemberForgetPassword'
+      block 1: namespace #784 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: namespace #1687 'Page:MemberForgetPassword'
   [HIGH]           suspicious_string  Added credential-related string: 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #784 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
       evidence: 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
+      block 1: namespace #784 'Page:MemberForgetPassword__embed_mxml_______assets_title_small_png_778843483'
   [HIGH]           suspicious_string  Added credential-related string: 'SendPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #3823 'SendPassword'
       evidence: 'SendPassword'
+      block 1: multiname #3823 'SendPassword'
   [HIGH]           suspicious_string  Added credential-related string: '_MemberChangePassword_HTTPService1_i'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4029 '_MemberChangePassword_HTTPService1_i'
       evidence: '_MemberChangePassword_HTTPService1_i'
+      block 1: multiname #4029 '_MemberChangePassword_HTTPService1_i'
   [HIGH]           suspicious_string  Added credential-related string: '_MemberChangePassword_HTTPService2_i'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4030 '_MemberChangePassword_HTTPService2_i'
       evidence: '_MemberChangePassword_HTTPService2_i'
+      block 1: multiname #4030 '_MemberChangePassword_HTTPService2_i'
   [HIGH]           suspicious_string  Added credential-related string: '_MemberForgetPassword_HTTPService1_i'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2859 '_MemberForgetPassword_HTTPService1_i'
       evidence: '_MemberForgetPassword_HTTPService1_i'
+      block 1: multiname #2859 '_MemberForgetPassword_HTTPService1_i'
   [HIGH]           suspicious_string  Added credential-related string: '_MemberForgetPassword_HTTPService2_i'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2862 '_MemberForgetPassword_HTTPService2_i'
       evidence: '_MemberForgetPassword_HTTPService2_i'
+      block 1: multiname #2862 '_MemberForgetPassword_HTTPService2_i'
   [HIGH]           suspicious_string  Added credential-related string: '___MemberChangePassword_CustomText8_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4034 '___MemberChangePassword_CustomText8_click'; block 1: method anonymous_5280() -> Object @pushstring string#3737
       evidence: '___MemberChangePassword_CustomText8_click'
+      block 1: multiname #4034 '___MemberChangePassword_CustomText8_click'
+      block 1: method anonymous_5280() -> Object @pushstring string#3737
   [HIGH]           suspicious_string  Added credential-related string: '___MemberChangePassword_CustomText9_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4035 '___MemberChangePassword_CustomText9_click'; block 1: method anonymous_5280() -> Object @pushstring string#3738
       evidence: '___MemberChangePassword_CustomText9_click'
+      block 1: multiname #4035 '___MemberChangePassword_CustomText9_click'
+      block 1: method anonymous_5280() -> Object @pushstring string#3738
   [HIGH]           suspicious_string  Added credential-related string: '___MemberChangePassword_GlassButton1_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4032 '___MemberChangePassword_GlassButton1_click'; block 1: method anonymous_5234() -> Object @pushstring string#3735
       evidence: '___MemberChangePassword_GlassButton1_click'
+      block 1: multiname #4032 '___MemberChangePassword_GlassButton1_click'
+      block 1: method anonymous_5234() -> Object @pushstring string#3735
   [HIGH]           suspicious_string  Added credential-related string: '___MemberChangePassword_GlassButton2_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4033 '___MemberChangePassword_GlassButton2_click'; block 1: method anonymous_5274() -> Object @pushstring string#3736
       evidence: '___MemberChangePassword_GlassButton2_click'
+      block 1: multiname #4033 '___MemberChangePassword_GlassButton2_click'
+      block 1: method anonymous_5274() -> Object @pushstring string#3736
   [HIGH]           suspicious_string  Added credential-related string: '___MemberChangePassword_PageWeb1_creationComplete'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4031 '___MemberChangePassword_PageWeb1_creationComplete'; block 1: method anonymous_5287() -> * @pushstring string#3734
       evidence: '___MemberChangePassword_PageWeb1_creationComplete'
+      block 1: multiname #4031 '___MemberChangePassword_PageWeb1_creationComplete'
+      block 1: method anonymous_5287() -> * @pushstring string#3734
   [HIGH]           suspicious_string  Added credential-related string: '___MemberForgetPassword_CustomText7_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2874 '___MemberForgetPassword_CustomText7_click'; block 1: method anonymous_3296() -> Object @pushstring string#2802
       evidence: '___MemberForgetPassword_CustomText7_click'
+      block 1: multiname #2874 '___MemberForgetPassword_CustomText7_click'
+      block 1: method anonymous_3296() -> Object @pushstring string#2802
   [HIGH]           suspicious_string  Added credential-related string: '___MemberForgetPassword_CustomText8_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2875 '___MemberForgetPassword_CustomText8_click'; block 1: method anonymous_3296() -> Object @pushstring string#2803
       evidence: '___MemberForgetPassword_CustomText8_click'
+      block 1: multiname #2875 '___MemberForgetPassword_CustomText8_click'
+      block 1: method anonymous_3296() -> Object @pushstring string#2803
   [HIGH]           suspicious_string  Added credential-related string: '___MemberForgetPassword_GlassButton1_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2869 '___MemberForgetPassword_GlassButton1_click'; block 1: method anonymous_3266() -> Object @pushstring string#2797
       evidence: '___MemberForgetPassword_GlassButton1_click'
+      block 1: multiname #2869 '___MemberForgetPassword_GlassButton1_click'
+      block 1: method anonymous_3266() -> Object @pushstring string#2797
   [HIGH]           suspicious_string  Added credential-related string: '___MemberForgetPassword_GlassButton2_click'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2873 '___MemberForgetPassword_GlassButton2_click'; block 1: method anonymous_3290() -> Object @pushstring string#2801
       evidence: '___MemberForgetPassword_GlassButton2_click'
+      block 1: multiname #2873 '___MemberForgetPassword_GlassButton2_click'
+      block 1: method anonymous_3290() -> Object @pushstring string#2801
   [HIGH]           suspicious_string  Added credential-related string: '___MemberForgetPassword_PageWeb1_creationComplete'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2865 '___MemberForgetPassword_PageWeb1_creationComplete'; block 1: method anonymous_3303() -> * @pushstring string#2793
       evidence: '___MemberForgetPassword_PageWeb1_creationComplete'
+      block 1: multiname #2865 '___MemberForgetPassword_PageWeb1_creationComplete'
+      block 1: method anonymous_3303() -> * @pushstring string#2793
   [HIGH]           suspicious_string  Added credential-related string: '_displayAsPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #8948 '_displayAsPassword'
       evidence: '_displayAsPassword'
+      block 1: multiname #8948 '_displayAsPassword'
   [HIGH]           suspicious_string  Added persistence-related string: '_embeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #11481 '_embeddedFontRegistry'; block 1: multiname #11726 '_embeddedFontRegistry'; block 1: multiname #12881 '_embeddedFontRegistry'; block 1: multiname #13349 '_embeddedFontRegistry'; block 1: multiname #13576 '_embeddedFontRegistry'
       evidence: '_embeddedFontRegistry'
+      block 1: multiname #11481 '_embeddedFontRegistry'
+      block 1: multiname #11726 '_embeddedFontRegistry'
+      block 1: multiname #12881 '_embeddedFontRegistry'
+      block 1: multiname #13349 '_embeddedFontRegistry'
+      block 1: multiname #13576 '_embeddedFontRegistry'
   [HIGH]           suspicious_string  Added credential-related string: 'askingPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #3821 'askingPassword'
       evidence: 'askingPassword'
+      block 1: multiname #3821 'askingPassword'
   [HIGH]           suspicious_string  Added credential-related string: 'displayAsPassword'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #1852 'mx.core:IUITextField::displayAsPassword'; block 1: multiname #8948 '_displayAsPassword'; block 1: multiname #8949 'displayAsPasswordChanged'; block 1: multiname #8950 'displayAsPassword'; block 1: metadata #96 value; block 1: method anonymous_5092() -> Object @pushstring string#1873 (+6 more)
       evidence: 'displayAsPassword'
+      block 1: multiname #1852 'mx.core:IUITextField::displayAsPassword'
+      block 1: multiname #8948 '_displayAsPassword'
+      block 1: multiname #8949 'displayAsPasswordChanged'
+      block 1: multiname #8950 'displayAsPassword'
+      block 1: metadata #96 value
+      block 1: method anonymous_5092() -> Object @pushstring string#1873
   [HIGH]           suspicious_string  Added credential-related string: 'displayAsPasswordChanged'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #8949 'displayAsPasswordChanged'; block 1: metadata #96 value; block 1: method anonymous_11441(Boolean) -> void @pushstring string#474
       evidence: 'displayAsPasswordChanged'
+      block 1: multiname #8949 'displayAsPasswordChanged'
+      block 1: metadata #96 value
+      block 1: method anonymous_11441(Boolean) -> void @pushstring string#474
   [HIGH]           suspicious_string  Added persistence-related string: 'embeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #11481 '_embeddedFontRegistry'; block 1: multiname #11482 'http://www.adobe.com/2006/flex/mx/internal::embeddedFontRegistry'; block 1: multiname #11726 '_embeddedFontRegistry'; block 1: multiname #11727 'embeddedFontRegistry'; block 1: multiname #12881 '_embeddedFontRegistry'; block 1: multiname #12882 'embeddedFontRegistry' (+4 more)
       evidence: 'embeddedFontRegistry'
+      block 1: multiname #11481 '_embeddedFontRegistry'
+      block 1: multiname #11482 'http://www.adobe.com/2006/flex/mx/internal::embeddedFontRegistry'
+      block 1: multiname #11726 '_embeddedFontRegistry'
+      block 1: multiname #11727 'embeddedFontRegistry'
+      block 1: multiname #12881 '_embeddedFontRegistry'
+      block 1: multiname #12882 'embeddedFontRegistry'
   [HIGH]           suspicious_string  Added persistence-related string: 'fontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #17496 'mx.core::fontRegistry'
       evidence: 'fontRegistry'
+      block 1: multiname #17496 'mx.core::fontRegistry'
   [HIGH]           suspicious_string  Added URL string: 'http://lf2.net/download.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13121
       evidence: 'http://lf2.net/download.html'
+      block 1: method anonymous_977() -> void @pushstring string#13121
   [HIGH]           suspicious_string  Added URL string: 'http://www.dollring.com/game/angelina-jolie-celebrity-makeover.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13150
       evidence: 'http://www.dollring.com/game/angelina-jolie-celebrity-makeover.html'
+      block 1: method anonymous_977() -> void @pushstring string#13150
   [HIGH]           suspicious_string  Added URL string: 'http://www.dollring.com/game/keira-knightley-celebrity-makeover.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13151
       evidence: 'http://www.dollring.com/game/keira-knightley-celebrity-makeover.html'
+      block 1: method anonymous_977() -> void @pushstring string#13151
   [HIGH]           suspicious_string  Added URL string: 'http://www.dollring.com/game/papa-s-burgeria.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13152
       evidence: 'http://www.dollring.com/game/papa-s-burgeria.html'
+      block 1: method anonymous_977() -> void @pushstring string#13152
   [HIGH]           suspicious_string  Added URL string: 'http://www.freefightworldcup.com'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13120; block 1: method anonymous_1006(int, int) -> Boolean @pushstring string#13192
       evidence: 'http://www.freefightworldcup.com'
+      block 1: method anonymous_977() -> void @pushstring string#13120
+      block 1: method anonymous_1006(int, int) -> Boolean @pushstring string#13192
   [HIGH]           suspicious_string  Added URL string: 'http://www.freefightworldcup.com/?utm_source=hf_swf&utm_medium=game&utm_campaign=hf_swf'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_1006(int, int) -> Boolean @pushstring string#13192
       evidence: 'http://www.freefightworldcup.com/?utm_source=hf_swf&utm_medium=game&utm_campaign=hf_swf'
+      block 1: method anonymous_1006(int, int) -> Boolean @pushstring string#13192
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_3733(flash.events::MouseEvent) -> void @pushstring string#14068
       evidence: 'http://www.gametug.com/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
+      block 1: method anonymous_3733(flash.events::MouseEvent) -> void @pushstring string#14068
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/angry-birds.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13132
       evidence: 'http://www.gametug.com/preview/angry-birds.html'
+      block 1: method anonymous_977() -> void @pushstring string#13132
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/around-the-world-in-80-days.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13133
       evidence: 'http://www.gametug.com/preview/around-the-world-in-80-days.html'
+      block 1: method anonymous_977() -> void @pushstring string#13133
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/ben-10-savage-pursuit.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13146
       evidence: 'http://www.gametug.com/preview/ben-10-savage-pursuit.html'
+      block 1: method anonymous_977() -> void @pushstring string#13146
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/goalkeeper-challenge-.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13141
       evidence: 'http://www.gametug.com/preview/goalkeeper-challenge-.html'
+      block 1: method anonymous_977() -> void @pushstring string#13141
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/happy-wheels.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13137
       evidence: 'http://www.gametug.com/preview/happy-wheels.html'
+      block 1: method anonymous_977() -> void @pushstring string#13137
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/king-of-defenders.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13135
       evidence: 'http://www.gametug.com/preview/king-of-defenders.html'
+      block 1: method anonymous_977() -> void @pushstring string#13135
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/kung-fu-panda.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13138
       evidence: 'http://www.gametug.com/preview/kung-fu-panda.html'
+      block 1: method anonymous_977() -> void @pushstring string#13138
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/mega-man-project-x.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13161
       evidence: 'http://www.gametug.com/preview/mega-man-project-x.html'
+      block 1: method anonymous_977() -> void @pushstring string#13161
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/micro-sports.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13148
       evidence: 'http://www.gametug.com/preview/micro-sports.html'
+      block 1: method anonymous_977() -> void @pushstring string#13148
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/roadster.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13160
       evidence: 'http://www.gametug.com/preview/roadster.html'
+      block 1: method anonymous_977() -> void @pushstring string#13160
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/street-fighter-ii.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13134
       evidence: 'http://www.gametug.com/preview/street-fighter-ii.html'
+      block 1: method anonymous_977() -> void @pushstring string#13134
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/super-mario-flash.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13149
       evidence: 'http://www.gametug.com/preview/super-mario-flash.html'
+      block 1: method anonymous_977() -> void @pushstring string#13149
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/the-incredibles---save-the-day.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13139
       evidence: 'http://www.gametug.com/preview/the-incredibles---save-the-day.html'
+      block 1: method anonymous_977() -> void @pushstring string#13139
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/toy-story-3.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13136
       evidence: 'http://www.gametug.com/preview/toy-story-3.html'
+      block 1: method anonymous_977() -> void @pushstring string#13136
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/ultimate-flash-sonic.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13162
       evidence: 'http://www.gametug.com/preview/ultimate-flash-sonic.html'
+      block 1: method anonymous_977() -> void @pushstring string#13162
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/wolverine-m-r-d--escape.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13130
       evidence: 'http://www.gametug.com/preview/wolverine-m-r-d--escape.html'
+      block 1: method anonymous_977() -> void @pushstring string#13130
   [HIGH]           suspicious_string  Added URL string: 'http://www.gametug.com/preview/zombie-hospital.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13140
       evidence: 'http://www.gametug.com/preview/zombie-hospital.html'
+      block 1: method anonymous_977() -> void @pushstring string#13140
   [HIGH]           suspicious_string  Added URL string: 'http://www.littlefighter.com/download.html?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_3724(flash.events::MouseEvent) -> void @pushstring string#14065
       evidence: 'http://www.littlefighter.com/download.html?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
+      block 1: method anonymous_3724(flash.events::MouseEvent) -> void @pushstring string#14065
   [HIGH]           suspicious_string  Added URL string: 'http://www.martiwong.com'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_10608(flash.events::MouseEvent) -> void @pushstring string#16405
       evidence: 'http://www.martiwong.com'
+      block 1: method anonymous_10608(flash.events::MouseEvent) -> void @pushstring string#16405
   [HIGH]           suspicious_string  Added URL string: 'http://www.mochiads.com/static/lib/services/'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_12164() -> * @pushstring string#12257
       evidence: 'http://www.mochiads.com/static/lib/services/'
+      block 1: method anonymous_12164() -> * @pushstring string#12257
   [HIGH]           suspicious_string  Added URL string: 'http://www.myfootball.co/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_3730(flash.events::MouseEvent) -> void @pushstring string#14067
       evidence: 'http://www.myfootball.co/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
+      block 1: method anonymous_3730(flash.events::MouseEvent) -> void @pushstring string#14067
   [HIGH]           suspicious_string  Added URL string: 'http://www.myfootball.co/Champions-Field.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13147
       evidence: 'http://www.myfootball.co/Champions-Field.html'
+      block 1: method anonymous_977() -> void @pushstring string#13147
   [HIGH]           suspicious_string  Added URL string: 'http://www.myfootball.co/Free-Kick-Duel.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13142
       evidence: 'http://www.myfootball.co/Free-Kick-Duel.html'
+      block 1: method anonymous_977() -> void @pushstring string#13142
   [HIGH]           suspicious_string  Added URL string: 'http://www.myfootball.co/Goalkeeper.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13145
       evidence: 'http://www.myfootball.co/Goalkeeper.html'
+      block 1: method anonymous_977() -> void @pushstring string#13145
   [HIGH]           suspicious_string  Added URL string: 'http://www.myfootball.co/Smart-Soccer.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13144
       evidence: 'http://www.myfootball.co/Smart-Soccer.html'
+      block 1: method anonymous_977() -> void @pushstring string#13144
   [HIGH]           suspicious_string  Added URL string: 'http://www.myfootball.co/Striker-Run.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13143
       evidence: 'http://www.myfootball.co/Striker-Run.html'
+      block 1: method anonymous_977() -> void @pushstring string#13143
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_3736(flash.events::MouseEvent) -> void @pushstring string#14069
       evidence: 'http://www.phygame.com/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
+      block 1: method anonymous_3736(flash.events::MouseEvent) -> void @pushstring string#14069
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/3d-buggy-racing.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13157
       evidence: 'http://www.phygame.com/game/3d-buggy-racing.html'
+      block 1: method anonymous_977() -> void @pushstring string#13157
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/99-bricks--legend-of-garry.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13125
       evidence: 'http://www.phygame.com/game/99-bricks--legend-of-garry.html'
+      block 1: method anonymous_977() -> void @pushstring string#13125
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/desert-rider.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13124
       evidence: 'http://www.phygame.com/game/desert-rider.html'
+      block 1: method anonymous_977() -> void @pushstring string#13124
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/grand-prix-go.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13129
       evidence: 'http://www.phygame.com/game/grand-prix-go.html'
+      block 1: method anonymous_977() -> void @pushstring string#13129
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/imperfect-balance.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13153
       evidence: 'http://www.phygame.com/game/imperfect-balance.html'
+      block 1: method anonymous_977() -> void @pushstring string#13153
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/isoball-2.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13131
       evidence: 'http://www.phygame.com/game/isoball-2.html'
+      block 1: method anonymous_977() -> void @pushstring string#13131
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/monster-atv.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13122
       evidence: 'http://www.phygame.com/game/monster-atv.html'
+      block 1: method anonymous_977() -> void @pushstring string#13122
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/monster-truck-destroyer.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13156
       evidence: 'http://www.phygame.com/game/monster-truck-destroyer.html'
+      block 1: method anonymous_977() -> void @pushstring string#13156
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/perfect-balance-2.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13154
       evidence: 'http://www.phygame.com/game/perfect-balance-2.html'
+      block 1: method anonymous_977() -> void @pushstring string#13154
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/retro-rally.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13158
       evidence: 'http://www.phygame.com/game/retro-rally.html'
+      block 1: method anonymous_977() -> void @pushstring string#13158
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/shanghai-racing.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13126
       evidence: 'http://www.phygame.com/game/shanghai-racing.html'
+      block 1: method anonymous_977() -> void @pushstring string#13126
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/siege-master.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13127
       evidence: 'http://www.phygame.com/game/siege-master.html'
+      block 1: method anonymous_977() -> void @pushstring string#13127
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/stackle.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13128
       evidence: 'http://www.phygame.com/game/stackle.html'
+      block 1: method anonymous_977() -> void @pushstring string#13128
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/street-challenger.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13123
       evidence: 'http://www.phygame.com/game/street-challenger.html'
+      block 1: method anonymous_977() -> void @pushstring string#13123
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/tractor-mania.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13155
       evidence: 'http://www.phygame.com/game/tractor-mania.html'
+      block 1: method anonymous_977() -> void @pushstring string#13155
   [HIGH]           suspicious_string  Added URL string: 'http://www.phygame.com/game/war-machine.html'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_977() -> void @pushstring string#13159
       evidence: 'http://www.phygame.com/game/war-machine.html'
+      block 1: method anonymous_977() -> void @pushstring string#13159
   [HIGH]           suspicious_string  Added URL string: 'http://x.mochiads.com/linkping.swf'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_12201(String, String, flash.display::DisplayObjectContainer, Function) -> void @pushstring string#17361
       evidence: 'http://x.mochiads.com/linkping.swf'
+      block 1: method anonymous_12201(String, String, flash.display::DisplayObjectContainer, Function) -> void @pushstring string#17361
   [HIGH]           suspicious_string  Added URL string: 'http://x.mochiads.com/srv/1/'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_6195(Object) -> flash.display::MovieClip @pushstring string#14522
       evidence: 'http://x.mochiads.com/srv/1/'
+      block 1: method anonymous_6195(Object) -> flash.display::MovieClip @pushstring string#14522
   [HIGH]           suspicious_string  Added persistence-related string: 'mx.core::EmbeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: method anonymous_208() -> void @pushstring string#745
       evidence: 'mx.core::EmbeddedFontRegistry'
+      block 0: method anonymous_208() -> void @pushstring string#745
   [HIGH]           suspicious_string  Added persistence-related string: 'mx.core::IEmbeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: method anonymous_208() -> void @pushstring string#744; block 1: method anonymous_195() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739; block 1: method anonymous_1521() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739; block 1: method anonymous_8808() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739; block 1: method anonymous_11220() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739; block 1: method anonymous_13324() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739 (+1 more)
       evidence: 'mx.core::IEmbeddedFontRegistry'
+      block 0: method anonymous_208() -> void @pushstring string#744
+      block 1: method anonymous_195() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739
+      block 1: method anonymous_1521() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739
+      block 1: method anonymous_8808() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739
+      block 1: method anonymous_11220() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739
+      block 1: method anonymous_13324() -> mx.core::IEmbeddedFontRegistry @pushstring string#12739
   [HIGH]           suspicious_string  Added persistence-related string: 'mx.core:EmbeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #1275 'mx.core:EmbeddedFontRegistry'; block 1: namespace #2087 'mx.core:EmbeddedFontRegistry'
       evidence: 'mx.core:EmbeddedFontRegistry'
+      block 1: namespace #1275 'mx.core:EmbeddedFontRegistry'
+      block 1: namespace #2087 'mx.core:EmbeddedFontRegistry'
   [HIGH]           suspicious_string  Added persistence-related string: 'mx.core:IEmbeddedFontRegistry'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #153 'mx.core:IEmbeddedFontRegistry'
       evidence: 'mx.core:IEmbeddedFontRegistry'
+      block 1: namespace #153 'mx.core:IEmbeddedFontRegistry'
   [HIGH]           suspicious_string  Added credential-related string: 'passwordFormat'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #2846 'passwordFormat'
       evidence: 'passwordFormat'
+      block 1: multiname #2846 'passwordFormat'
   [HIGH]           api_increase       API reference count increased for ExternalInterface: 0 → 7
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Console.InitGame/0: 020a: getlex flash.external::ExternalInterface
@@ -887,188 +1044,299 @@ RISK FINDINGS (heuristic — manual review required)
       
   [MEDIUM]         removed_class      579 class(es) removed: Data::G, Data::G_Assets, Data::G_Assets__ava_azrael, Data::G_Assets__ava_azrael__3, Data::G_Assets__ava_drew, Data::G_Assets__ava_drew__3, Data::G_Assets__ava_eason, Data::G_Assets__ava_eason0, Data::G_Assets__ava_eason0__3, Data::G_Assets__ava_eason__3, Data::G_Assets__ava_giggs, Data::G_Assets__ava_giggs__3, Data::G_Assets__ava_gordon, Data::G_Assets__ava_gordon__3, Data::G_Assets__ava_heater, Data::G_Assets__ava_heater__3, Data::G_Assets__ava_horse__1, Data::G_Assets__ava_horse_monster__1, Data::G_Assets__ava_horse_triceratops__1, Data::G_Assets__ava_iczzy
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: "' (class is not an IEventDispatcher)"
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_15139(Object) -> void @pushstring string#18391
       evidence: "' (class is not an IEventDispatcher)"
+      block 1: method anonymous_15139(Object) -> void @pushstring string#18391
   [MEDIUM]         ip_address         IP-like literal: 999.999.999.999
       detail: added constant pool string
       evidence: 999.999.999.999
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'DISPATCH_DRAG_EVENT'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #13892 'DISPATCH_DRAG_EVENT'
       evidence: 'DISPATCH_DRAG_EVENT'
+      block 1: multiname #13892 'DISPATCH_DRAG_EVENT'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #772 'flash.events::EventDispatcher'; block 1: multiname #1621 'flash.events::EventDispatcher'
       evidence: 'EventDispatcher'
+      block 0: multiname #772 'flash.events::EventDispatcher'
+      block 1: multiname #1621 'flash.events::EventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'IEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #37 'flash.events::IEventDispatcher'; block 0: multiname #67 'flash.events::IEventDispatcher'; block 0: namespace #84 'flash.events:IEventDispatcher'; block 1: multiname #74 'flash.events::IEventDispatcher'; block 1: multiname #318 'flash.events::IEventDispatcher'; block 1: namespace #1577 'flash.events:IEventDispatcher' (+1 more)
       evidence: 'IEventDispatcher'
+      block 0: multiname #37 'flash.events::IEventDispatcher'
+      block 0: multiname #67 'flash.events::IEventDispatcher'
+      block 0: namespace #84 'flash.events:IEventDispatcher'
+      block 1: multiname #74 'flash.events::IEventDispatcher'
+      block 1: multiname #318 'flash.events::IEventDispatcher'
+      block 1: namespace #1577 'flash.events:IEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'MochiEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #11443 'mochi.as3::MochiEventDispatcher'; block 1: multiname #17979 'mochi.as3::MochiEventDispatcher'; block 1: namespace #1499 'mochi.as3:MochiEventDispatcher'; block 1: namespace #2215 'mochi.as3:MochiEventDispatcher'
       evidence: 'MochiEventDispatcher'
+      block 1: multiname #11443 'mochi.as3::MochiEventDispatcher'
+      block 1: multiname #17979 'mochi.as3::MochiEventDispatcher'
+      block 1: namespace #1499 'mochi.as3:MochiEventDispatcher'
+      block 1: namespace #2215 'mochi.as3:MochiEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'OnDemandEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10095 'mx.utils::OnDemandEventDispatcher'; block 1: multiname #17320 'mx.utils::OnDemandEventDispatcher'; block 1: namespace #1184 'mx.utils:OnDemandEventDispatcher'; block 1: namespace #2038 'mx.utils:OnDemandEventDispatcher'
       evidence: 'OnDemandEventDispatcher'
+      block 1: multiname #10095 'mx.utils::OnDemandEventDispatcher'
+      block 1: multiname #17320 'mx.utils::OnDemandEventDispatcher'
+      block 1: namespace #1184 'mx.utils:OnDemandEventDispatcher'
+      block 1: namespace #2038 'mx.utils:OnDemandEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'ResourceManagerImpl.as$804:ResourceEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #636 'ResourceManagerImpl.as$804:ResourceEventDispatcher'
       evidence: 'ResourceManagerImpl.as$804:ResourceEventDispatcher'
+      block 1: namespace #636 'ResourceManagerImpl.as$804:ResourceEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'StyleManagerImpl.as$812:StyleEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #484 'StyleManagerImpl.as$812:StyleEventDispatcher'
       evidence: 'StyleManagerImpl.as$812:StyleEventDispatcher'
+      block 1: namespace #484 'StyleManagerImpl.as$812:StyleEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'The message store could not store the message and the producer is not connected. The FaultEvent dispatched by the message store provides additional information.'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: method anonymous_14815() -> Object @pushstring string#18223
       evidence: 'The message store could not store the message and the producer is not connected. The FaultEvent dispatched by the message store provides additional information.'
+      block 1: method anonymous_14815() -> Object @pushstring string#18223
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: '_bindingEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #4698 '_bindingEventDispatcher'; block 1: multiname #8078 '_bindingEventDispatcher'; block 1: multiname #9664 '_bindingEventDispatcher'; block 1: multiname #9715 '_bindingEventDispatcher'
       evidence: '_bindingEventDispatcher'
+      block 1: multiname #4698 '_bindingEventDispatcher'
+      block 1: multiname #8078 '_bindingEventDispatcher'
+      block 1: multiname #9664 '_bindingEventDispatcher'
+      block 1: multiname #9715 '_bindingEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: '_dispatchDragEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #11348 '_dispatchDragEvent'
       evidence: '_dispatchDragEvent'
+      block 1: multiname #11348 '_dispatchDragEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: '_dispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10096 '_dispatcher'; block 1: multiname #13826 '_dispatcher'; block 1: multiname #13851 '_dispatcher'
       evidence: '_dispatcher'
+      block 1: multiname #10096 '_dispatcher'
+      block 1: multiname #13826 '_dispatcher'
+      block 1: multiname #13851 '_dispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: '_staticBindingEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #12518 '_staticBindingEventDispatcher'; block 1: multiname #13068 '_staticBindingEventDispatcher'; block 1: multiname #13495 '_staticBindingEventDispatcher'; block 1: multiname #13499 '_staticBindingEventDispatcher'
       evidence: '_staticBindingEventDispatcher'
+      block 1: multiname #12518 '_staticBindingEventDispatcher'
+      block 1: multiname #13068 '_staticBindingEventDispatcher'
+      block 1: multiname #13495 '_staticBindingEventDispatcher'
+      block 1: multiname #13499 '_staticBindingEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'callLaterDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #816 'callLaterDispatcher'; block 1: multiname #817 'callLaterDispatcher2'; block 1: multiname #11774 'http://www.adobe.com/2006/flex/mx/internal::callLaterDispatcherCount'
       evidence: 'callLaterDispatcher'
+      block 1: multiname #816 'callLaterDispatcher'
+      block 1: multiname #817 'callLaterDispatcher2'
+      block 1: multiname #11774 'http://www.adobe.com/2006/flex/mx/internal::callLaterDispatcherCount'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'callLaterDispatcher2'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #817 'callLaterDispatcher2'
       evidence: 'callLaterDispatcher2'
+      block 1: multiname #817 'callLaterDispatcher2'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'callLaterDispatcherCount'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #11774 'http://www.adobe.com/2006/flex/mx/internal::callLaterDispatcherCount'
       evidence: 'callLaterDispatcherCount'
+      block 1: multiname #11774 'http://www.adobe.com/2006/flex/mx/internal::callLaterDispatcherCount'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchActivatedWindowEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10845 'mx.managers:IMarshalSystemManager::dispatchActivatedWindowEvent'
       evidence: 'dispatchActivatedWindowEvent'
+      block 1: multiname #10845 'mx.managers:IMarshalSystemManager::dispatchActivatedWindowEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchAppEndEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #365 'dispatchAppEndEvent'
       evidence: 'dispatchAppEndEvent'
+      block 0: multiname #365 'dispatchAppEndEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchDragEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #11347 'dispatchDragEvent'; block 1: multiname #11348 '_dispatchDragEvent'; block 1: method anonymous_15372() -> * @pushstring string#10220
       evidence: 'dispatchDragEvent'
+      block 1: multiname #11347 'dispatchDragEvent'
+      block 1: multiname #11348 '_dispatchDragEvent'
+      block 1: method anonymous_15372() -> * @pushstring string#10220
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchEnterState'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #1816 'http://www.adobe.com/2006/flex/mx/internal::dispatchEnterState'
       evidence: 'dispatchEnterState'
+      block 1: multiname #1816 'http://www.adobe.com/2006/flex/mx/internal::dispatchEnterState'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchEntryChangedEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10377 'dispatchEntryChangedEvent'
       evidence: 'dispatchEntryChangedEvent'
+      block 1: multiname #10377 'dispatchEntryChangedEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #677 'dispatchEvent'; block 0: multiname #723 'flash.events:IEventDispatcher::dispatchEvent'; block 0: multiname #725 '|http://www.adobe.com/2006/flex/mx/internal|mx.managers|::dispatchEvent'; block 1: multiname #854 'dispatchEvent'; block 1: multiname #14057 'flash.events:IEventDispatcher::dispatchEvent'; block 1: multiname #15202 '||http://www.adobe.com/2006/flex/mx/internal|::dispatchEvent' (+3 more)
       evidence: 'dispatchEvent'
+      block 0: multiname #677 'dispatchEvent'
+      block 0: multiname #723 'flash.events:IEventDispatcher::dispatchEvent'
+      block 0: multiname #725 '|http://www.adobe.com/2006/flex/mx/internal|mx.managers|::dispatchEvent'
+      block 1: multiname #854 'dispatchEvent'
+      block 1: multiname #14057 'flash.events:IEventDispatcher::dispatchEvent'
+      block 1: multiname #15202 '||http://www.adobe.com/2006/flex/mx/internal|::dispatchEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchEventFromSWFBridges'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10840 'mx.managers:IMarshalSystemManager::dispatchEventFromSWFBridges'
       evidence: 'dispatchEventFromSWFBridges'
+      block 1: multiname #10840 'mx.managers:IMarshalSystemManager::dispatchEventFromSWFBridges'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchEventHook'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #11486 'http://www.adobe.com/2006/flex/mx/internal::dispatchEventHook'
       evidence: 'dispatchEventHook'
+      block 1: multiname #11486 'http://www.adobe.com/2006/flex/mx/internal::dispatchEventHook'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchExitState'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #1817 'http://www.adobe.com/2006/flex/mx/internal::dispatchExitState'
       evidence: 'dispatchExitState'
+      block 1: multiname #1817 'http://www.adobe.com/2006/flex/mx/internal::dispatchExitState'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchFillChangedEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10311 'dispatchFillChangedEvent'
       evidence: 'dispatchFillChangedEvent'
+      block 1: multiname #10311 'dispatchFillChangedEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchGradientChangedEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10396 'http://www.adobe.com/2006/flex/mx/internal::dispatchGradientChangedEvent'
       evidence: 'dispatchGradientChangedEvent'
+      block 1: multiname #10396 'http://www.adobe.com/2006/flex/mx/internal::dispatchGradientChangedEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchInvalidateRequest'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #7764 'dispatchInvalidateRequest'
       evidence: 'dispatchInvalidateRequest'
+      block 1: multiname #7764 'dispatchInvalidateRequest'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchMouseDownOutsideEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #13764 'dispatchMouseDownOutsideEvent'
       evidence: 'dispatchMouseDownOutsideEvent'
+      block 1: multiname #13764 'dispatchMouseDownOutsideEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchMouseWheelOutsideEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #13763 'dispatchMouseWheelOutsideEvent'
       evidence: 'dispatchMouseWheelOutsideEvent'
+      block 1: multiname #13763 'dispatchMouseWheelOutsideEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchMoveEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #758 'dispatchMoveEvent'
       evidence: 'dispatchMoveEvent'
+      block 1: multiname #758 'dispatchMoveEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchPropertyChangeEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #757 'mx.core:UIComponent::dispatchPropertyChangeEvent'; block 1: multiname #10249 'http://www.adobe.com/2006/flex/mx/internal::dispatchPropertyChangeEvent'
       evidence: 'dispatchPropertyChangeEvent'
+      block 1: multiname #757 'mx.core:UIComponent::dispatchPropertyChangeEvent'
+      block 1: multiname #10249 'http://www.adobe.com/2006/flex/mx/internal::dispatchPropertyChangeEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchResizeEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #759 'dispatchResizeEvent'
       evidence: 'dispatchResizeEvent'
+      block 1: multiname #759 'dispatchResizeEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchScrollEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #1100 'dispatchScrollEvent'; block 1: multiname #2074 'http://www.adobe.com/2006/flex/mx/internal::dispatchScrollEvent'
       evidence: 'dispatchScrollEvent'
+      block 1: multiname #1100 'dispatchScrollEvent'
+      block 1: multiname #2074 'http://www.adobe.com/2006/flex/mx/internal::dispatchScrollEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchStrokeChangedEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10353 'dispatchStrokeChangedEvent'
       evidence: 'dispatchStrokeChangedEvent'
+      block 1: multiname #10353 'dispatchStrokeChangedEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchUpdateComplete'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #10258 'dispatchUpdateComplete'
       evidence: 'dispatchUpdateComplete'
+      block 1: multiname #10258 'dispatchUpdateComplete'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'dispatchingEventToOtherSystemManagers'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #563 'dispatchingEventToOtherSystemManagers'
       evidence: 'dispatchingEventToOtherSystemManagers'
+      block 0: multiname #563 'dispatchingEventToOtherSystemManagers'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'flash.events:EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: namespace #81 'flash.events:EventDispatcher'; block 1: namespace #1574 'flash.events:EventDispatcher'
       evidence: 'flash.events:EventDispatcher'
+      block 0: namespace #81 'flash.events:EventDispatcher'
+      block 1: namespace #1574 'flash.events:EventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'flash.events:IEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: namespace #84 'flash.events:IEventDispatcher'; block 1: namespace #1577 'flash.events:IEventDispatcher'
       evidence: 'flash.events:IEventDispatcher'
+      block 0: namespace #84 'flash.events:IEventDispatcher'
+      block 1: namespace #1577 'flash.events:IEventDispatcher'
   [MEDIUM]         suspicious_string  Added dynamic evaluation / reflection reference: 'getDefinitionByName'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #83 'mx.managers:ISystemManager::getDefinitionByName'; block 0: multiname #241 'getDefinitionByName'; block 0: multiname #857 'flash.utils::getDefinitionByName'; block 1: multiname #14090 'flash.utils::getDefinitionByName'; block 1: multiname #14597 '|http://www.adobe.com/2006/flex/mx/internal||::getDefinitionByName'; block 1: multiname #16331 'mx.managers:ISystemManager::getDefinitionByName'
       evidence: 'getDefinitionByName'
+      block 0: multiname #83 'mx.managers:ISystemManager::getDefinitionByName'
+      block 0: multiname #241 'getDefinitionByName'
+      block 0: multiname #857 'flash.utils::getDefinitionByName'
+      block 1: multiname #14090 'flash.utils::getDefinitionByName'
+      block 1: multiname #14597 '|http://www.adobe.com/2006/flex/mx/internal||::getDefinitionByName'
+      block 1: multiname #16331 'mx.managers:ISystemManager::getDefinitionByName'
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1567 'http://adobe.com/AS3/2006/builtin'
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #1567 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         suspicious_string  Added URL string: 'http://herofighter.com'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_4711() -> String @pushstring string#14286; block 1: method anonymous_11350() -> Object @pushstring string#16989; block 1: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
       evidence: 'http://herofighter.com'
+      block 1: method anonymous_4711() -> String @pushstring string#14286
+      block 1: method anonymous_11350() -> Object @pushstring string#16989
+      block 1: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
   [MEDIUM]         suspicious_string  Added URL string: 'http://herofighter.com/hf/rlg.php?ver='
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_4711() -> String @pushstring string#14286
       evidence: 'http://herofighter.com/hf/rlg.php?ver='
+      block 1: method anonymous_4711() -> String @pushstring string#14286
   [MEDIUM]         suspicious_string  Added URL string: 'http://herofighter.com/translate/'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
       evidence: 'http://herofighter.com/translate/'
+      block 1: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.adobe.com/2006/flex/mx/internal'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #21 'http://www.adobe.com/2006/flex/mx/internal'; block 1: namespace #89 'http://www.adobe.com/2006/flex/mx/internal'
       evidence: 'http://www.adobe.com/2006/flex/mx/internal'
+      block 0: namespace #21 'http://www.adobe.com/2006/flex/mx/internal'
+      block 1: namespace #89 'http://www.adobe.com/2006/flex/mx/internal'
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.herofighter.com'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_980(mx.rpc.events::ResultEvent) -> void @pushstring string#10968; block 1: method anonymous_1030() -> mx.rpc.http.mxml::HTTPService @pushstring string#13213; block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14063; block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14064; block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14275; block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14276 (+5 more)
       evidence: 'http://www.herofighter.com'
+      block 1: method anonymous_980(mx.rpc.events::ResultEvent) -> void @pushstring string#10968
+      block 1: method anonymous_1030() -> mx.rpc.http.mxml::HTTPService @pushstring string#13213
+      block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14063
+      block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14064
+      block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14275
+      block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14276
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.herofighter.com/download/flash.html?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14064
       evidence: 'http://www.herofighter.com/download/flash.html?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
+      block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14064
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.herofighter.com/download/flash_b5.html?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14063
       evidence: 'http://www.herofighter.com/download/flash_b5.html?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
+      block 1: method anonymous_3721(flash.events::MouseEvent) -> void @pushstring string#14063
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.herofighter.com/networkHelp.html'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14276; block 1: method anonymous_4736(flash.events::MouseEvent) -> void @pushstring string#14276
       evidence: 'http://www.herofighter.com/networkHelp.html'
+      block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14276
+      block 1: method anonymous_4736(flash.events::MouseEvent) -> void @pushstring string#14276
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.herofighter.com/networkHelp_b5.html'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14275; block 1: method anonymous_4736(flash.events::MouseEvent) -> void @pushstring string#14275
       evidence: 'http://www.herofighter.com/networkHelp_b5.html'
+      block 1: method anonymous_4627(flash.events::MouseEvent) -> void @pushstring string#14275
+      block 1: method anonymous_4736(flash.events::MouseEvent) -> void @pushstring string#14275
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.herofighter.com/ver.txt'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_1030() -> mx.rpc.http.mxml::HTTPService @pushstring string#13213
       evidence: 'http://www.herofighter.com/ver.txt'
+      block 1: method anonymous_1030() -> mx.rpc.http.mxml::HTTPService @pushstring string#13213
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.ztage.com'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3727(flash.events::MouseEvent) -> void @pushstring string#14066; block 1: method anonymous_7345(flash.events::MouseEvent) -> void @pushstring string#15859
       evidence: 'http://www.ztage.com'
+      block 1: method anonymous_3727(flash.events::MouseEvent) -> void @pushstring string#14066
+      block 1: method anonymous_7345(flash.events::MouseEvent) -> void @pushstring string#15859
   [MEDIUM]         suspicious_string  Added URL string: 'http://www.ztage.com/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3727(flash.events::MouseEvent) -> void @pushstring string#14066
       evidence: 'http://www.ztage.com/?utm_source=hf_swf2&utm_medium=game&utm_campaign=hf_swf2'
+      block 1: method anonymous_3727(flash.events::MouseEvent) -> void @pushstring string#14066
   [MEDIUM]         suspicious_string  Added URL string: 'http://ztage.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://ztage.com/forum'
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3039() -> void @pushstring string#18462
       evidence: 'https://hf-empire.com/forum'
+      block 1: method anonymous_3039() -> void @pushstring string#18462
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'isDispatchingResizeEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #134 'isDispatchingResizeEvent'
       evidence: 'isDispatchingResizeEvent'
+      block 0: multiname #134 'isDispatchingResizeEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'mochi.as3:MochiEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #1499 'mochi.as3:MochiEventDispatcher'; block 1: namespace #2215 'mochi.as3:MochiEventDispatcher'
       evidence: 'mochi.as3:MochiEventDispatcher'
+      block 1: namespace #1499 'mochi.as3:MochiEventDispatcher'
+      block 1: namespace #2215 'mochi.as3:MochiEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'mx.utils:OnDemandEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: namespace #1184 'mx.utils:OnDemandEventDispatcher'; block 1: namespace #2038 'mx.utils:OnDemandEventDispatcher'
       evidence: 'mx.utils:OnDemandEventDispatcher'
+      block 1: namespace #1184 'mx.utils:OnDemandEventDispatcher'
+      block 1: namespace #2038 'mx.utils:OnDemandEventDispatcher'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'redispatchLayoutEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #5661 'redispatchLayoutEvent'
       evidence: 'redispatchLayoutEvent'
+      block 1: multiname #5661 'redispatchLayoutEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'staticEventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 1: multiname #12519 'staticEventDispatcher'
       evidence: 'staticEventDispatcher'
+      block 1: multiname #12519 'staticEventDispatcher'
   [MEDIUM]         string_flood       10850 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [MEDIUM]         api_increase       API reference count increased for ApplicationDomain: 32 → 59
@@ -2078,6 +2346,10 @@ RISK FINDINGS (heuristic — manual review required)
   [LOW]            api_increase       API reference count increased for getQualifiedClassName: 22 → 54
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: mx.binding::PropertyWatcher.updateParent/1: 00ca: findpropstrict flash.utils::getQualifiedClassName
+  [INFO]           container          container kinds differ: baseline=zip, candidate=pe
+  [INFO]           projector_identity Candidate input is a Flash Player 30.0.0.113 projector — packaging evidence only
+      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
+      evidence: Flash Player 30.0.0.113 (StringFileInfo ProductVersion); image sha256=a3c1d476f7d374174fdaaa2787167780cb043206d8890f5b36c247a05344ccb9; runtime sha256=fab8131c70a09552c2ad32da97f26a5e4511b27b9a97c5f1fd5fece55485244f; swf CWS@15426048
   [INFO]           api_decrease       API reference removed: FileMode (6 → 0)
   [INFO]           api_decrease       API reference removed: FileStream (19 → 0)
   [INFO]           api_decrease       API reference removed: System (9 → 0)
@@ -70778,6 +71050,7 @@ REMOVED CONSTANT STRINGS (showing 20 of 5734)
 NOTES / INCOMPLETE ANALYSIS
   * baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97
   * baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+  * container: container kinds differ: baseline=zip, candidate=pe
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

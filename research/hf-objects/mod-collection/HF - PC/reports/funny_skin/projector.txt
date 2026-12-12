@@ -1,0 +1,23 @@
+path              : files/funny skin.exe
+file sha256       : cccd87157e17567d3a8604b93337b30961f5f19b182739f81f3abd299ddf3331
+file bytes        : 36936475
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2012-09-16 23:15:58 UTC (0x50565dae)
+flash projector   : yes — embedded CWS SWF at offset 8840624
+projector sha256  : e45b5abaa697f090a7f780b498c280ca711a5d9f61b351b9ebf48fa81f2922af
+runtime sha256    : b7ba18393f1550383a7da7080be875d74aeb06c40764b5e8838990611b49a4c4
+fingerprint basis : PE headers + section raw data (in-section SWF masked at 0x86e5b0-0x874c00)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 11.4.402.278
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 11,4,402,278
+FileVersion      : 11,4,402,278
+ProductVersion   : 11,4,402,278
+FixedFileVersion : 11.4.402.278
+FixedProductVersion: 11.4.402.278
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 11.4 r402
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

@@ -57,7 +57,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <body>
 <header>
   <h1>SWF / ActionScript Bytecode Diff</h1>
-  <p class="meta">Generated 2026-12-07 21:26:04 UTC ·
+  <p class="meta">Generated 2026-12-12 17:35:35 UTC ·
   heuristic risk indicators — not a security verdict · analysis <span class='badge sev-low'>complete</span></p>
 </header>
 
@@ -66,21 +66,21 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   <p><strong>Status:</strong> complete · <strong>Category:</strong> <code>changes_detected</code></p>
   <p>Differences from baseline detected (562 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a &#x27;verified safe&#x27; result.</p>
   <p class="meta"><strong>IMPORTANT: &quot;no suspicious changes detected&quot; is NOT the same as &quot;verified safe&quot;. This tool performs static comparison only and never certifies a file as safe.</strong></p>
-  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.</li></ul></details>
+  <details><summary>Limitations (4)</summary><ul><li>Static analysis only — no execution, sandboxing, or behavioural monitoring.</li><li>Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.</li><li>This tool does not evaluate the trustworthiness of the baseline itself.</li><li>DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.</li></ul></details>
 </section>
 
 <section class="grid">
   <div class="card">
     <h3>Baseline (before)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf</div>
+    <div class="meta">files/HFv0.7_unencrypted.swf</div>
     <div class="hash">25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
   <div class="card">
     <h3>Candidate (after)</h3>
     <div class="value">v10 FWS</div>
-    <div class="meta">/home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HFE v0.65 (BD Skin).exe</div>
+    <div class="meta">files/HFE v0.65 (BD Skin).exe</div>
     <div class="hash">4904cc1ff3f4c95967aca4a8003aff63490d3b6ebc482ddb4af0d942ca8e427b</div>
     <div class="meta">DoABC tags: 2</div>
   </div>
@@ -101,8 +101,17 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <h2>Risk findings</h2>
 <table>
 <thead><tr><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
-<tbody><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>4 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+46/-23); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+212/-2)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+46/-23); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+212/-2)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional</div><pre class="evidence">&#x27;https://hf-empire.com/forum&#x27;</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>133 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>97 non-ABC tag payload(s) changed (codes: [14, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr></tbody>
+<tbody><tr><td><span class='badge sev-medium'>medium</span></td><td>modified_logic</td><td>4 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+46/-23); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+212/-2)<div class="meta">Review each unified diff; gameplay mods legitimately touch some methods.</div><pre class="evidence">Console.receiveData/1 (+11/-0); Data::Global.&lt;cinit&gt;/0 (+46/-23); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.&lt;init&gt;/0 (+212/-2)</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>suspicious_string</td><td>Added URL string: &#x27;https://hf-empire.com/forum&#x27;<div class="meta">added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3039() -&gt; void @pushstring string#18462</div><pre class="evidence">&#x27;https://hf-empire.com/forum&#x27;
+block 1: method anonymous_3039() -&gt; void @pushstring string#18462</pre></td></tr><tr><td><span class='badge sev-medium'>medium</span></td><td>string_flood</td><td>133 new constant-pool strings<div class="meta">Large string additions often accompany injected networking or UI.</div></td></tr><tr><td><span class='badge sev-low'>low</span></td><td>tag_change</td><td>97 non-ABC tag payload(s) changed (codes: [14, 36, 87])<div class="meta">Asset/timeline changes are common in gameplay mods; review if unexpected.</div></td></tr><tr><td><span class='badge sev-info'>info</span></td><td>container</td><td>container kinds differ: baseline=raw, candidate=pe</td></tr><tr><td><span class='badge sev-info'>info</span></td><td>projector_identity</td><td>Candidate input is a Flash Player 11.4.402.278 projector — packaging evidence only<div class="meta">The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.</div><pre class="evidence">Flash Player 11.4.402.278 (StringFileInfo ProductVersion); image sha256=07097610fe18a7d5136bad69b77d5af8b83ed26ad00e992c71c1292680957a60; runtime sha256=70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169; swf FWS@8888752</pre></td></tr></tbody>
 </table>
+
+
+<h2>Container diff (mismatch)</h2>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody><tr><td colspan='2'>container kinds differ: baseline=raw, candidate=pe</td></tr><tr><td>candidate projector</td><td><strong>Flash Player 11.4.402.278</strong> <span class='meta'>(StringFileInfo ProductVersion)</span><br><span class='hash'>sha256 07097610fe18a7d5136bad69b77d5af8b83ed26ad00e992c71c1292680957a60</span><br><span class='hash'>runtime 70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169</span><br><span class='meta'>Shockwave Flash · Adobe Systems, Inc. · swf FWS@8888752 · PE headers + section raw data (game SWF appended in overlay, excluded)</span></td></tr></tbody>
+</table>
+
 
 <h2>SWF tag census delta</h2>
 <table>
@@ -1179,7 +1188,7 @@ Shift+Q: Quit
 Shift+M: Auto Zoom On/Off
 Shift+H: Resolution High/Low</code></li><li><code>Clan War (Yaga + Saws + Azrael)</code></li><li><code>Clan War (Yaga + Saws + Azreal)</code></li><li><code>Clan War (Yaga + Saws)</code></li><li><code>Desert</code></li><li><code>Desert at Sunset</code></li><li><code>Dry Trees</code></li><li><code>Dry Trees at Night</code></li><li><code>Forest at Night</code></li><li><code>Giggs&#x27; Camp</code></li><li><code>Grass Forest</code></li><li><code>Grass Hill</code></li><li><code>HFE v0.1.5</code></li><li><code>HFE v0.1.6</code></li><li><code>HFE v0.1.7</code></li><li><code>HFE v0.1.8</code></li><li><code>HFE v0.2</code></li><li><code>HFE v0.2.1</code></li><li><code>HFE v0.2.2</code></li><li><code>HFE v0.2.3</code></li><li><code>HFE v0.2.4</code></li><li><code>HFE v0.2.5</code></li><li><code>HFE v0.2.6</code></li><li><code>HFE v0.3</code></li><li><code>HFE v0.5</code></li><li><code>HFE v0.6</code></li><li><code>HFE v0.65</code></li><li><code>Hell</code></li><li><code>Hero Base</code></li><li><code>Hero Base at Night</code></li><li><code>Hero Fighter Equilibrium</code></li><li><code>Hero Fighter Equilibrium v0.1.6</code></li><li><code>Hero Fighter Equilibrium v0.1.7</code></li><li><code>Hero Fighter Equilibrium v0.1.8</code></li><li><code>Hero Fighter Equilibrium v0.2</code></li><li><code>Hero Fighter Equilibrium v0.2.1</code></li><li><code>Hero Fighter Equilibrium v0.2.2</code></li><li><code>Hero Fighter Equilibrium v0.2.3</code></li><li><code>Hero Fighter Equilibrium v0.2.4</code></li><li><code>Hero Fighter Equilibrium v0.2.5</code></li><li><code>Hero Fighter Equilibrium v0.2.6</code></li><li><code>Hero Fighter Equilibrium v0.3</code></li><li><code>Last Update 2019.08.22</code></li><li><code>Last Update 2019.08.24</code></li><li><code>Last Update 2019.08.25</code></li><li class='meta'>… 83 more</li></ul>
 
-<h2>Notes</h2><ul><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
+<h2>Notes</h2><ul><li>container: container kinds differ: baseline=raw, candidate=pe</li><li>incomplete disassembly in &lt;orphan&gt;.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)</li><li>incomplete disassembly in &lt;orphan&gt;.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)</li></ul>
 
 
 <footer>

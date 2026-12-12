@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:29:30
+Generated (UTC): 2026-12-12 17:34:26
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HFZ(2).exe
+  path     : files/HFZ(2).exe
   sha256   : 77f3c818afcad8454bed29b6968040a541a9396c20f923405dfe3695e3136aec
   signature: ZWS  SWF version 13
 
@@ -19,7 +19,7 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 0 / 0 / 19 / 0 / 15960
   Strings  + / −        : 64 / 0
   Tag content changes   : 13
-  Risk findings         : 6
+  Risk findings         : 8
   Analysis complete     : yes
 
 ANALYSIS VERDICT
@@ -30,8 +30,13 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=pe
+  candidate: Flash Player 11.4.402.278 (StringFileInfo ProductVersion) | fp f5037d53f13145a5… | rt c1c0b8b55e3b14db… | swf ZWS@3566512
+            Shockwave Flash · Adobe Systems, Inc.
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   (no tag count changes)
@@ -69,18 +74,29 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/0 (+23/-0); Game::ObjH.Run/0 (+0/-14); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.<init>/0 (+212/-2); Page::MainMenu.___MainMenu_CustomText1_click/1 (+2/-8); Page::MemberLogin.___MemberLogin_CustomText1_click/1 (+2/-8); Page::TitleScreen.___TitleScreen_CustomText23_click/1 (+2/-8)
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3039() -> void @pushstring string#18462; block 1: method anonymous_3222(flash.events::MouseEvent) -> void @pushstring string#18524; block 1: method anonymous_5453(flash.events::MouseEvent) -> void @pushstring string#18524; block 1: method anonymous_7354(flash.events::MouseEvent) -> void @pushstring string#18524
       evidence: 'https://hf-empire.com/forum'
+      block 1: method anonymous_3039() -> void @pushstring string#18462
+      block 1: method anonymous_3222(flash.events::MouseEvent) -> void @pushstring string#18524
+      block 1: method anonymous_5453(flash.events::MouseEvent) -> void @pushstring string#18524
+      block 1: method anonymous_7354(flash.events::MouseEvent) -> void @pushstring string#18524
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum/showthread.php?tid=315'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.com/forum/showthread.php?tid=315'
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum/showthread.php?tid=316'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3222(flash.events::MouseEvent) -> void @pushstring string#18524; block 1: method anonymous_5453(flash.events::MouseEvent) -> void @pushstring string#18524; block 1: method anonymous_7354(flash.events::MouseEvent) -> void @pushstring string#18524
       evidence: 'https://hf-empire.com/forum/showthread.php?tid=316'
+      block 1: method anonymous_3222(flash.events::MouseEvent) -> void @pushstring string#18524
+      block 1: method anonymous_5453(flash.events::MouseEvent) -> void @pushstring string#18524
+      block 1: method anonymous_7354(flash.events::MouseEvent) -> void @pushstring string#18524
   [MEDIUM]         string_flood       64 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [LOW]            tag_change         12 non-ABC tag payload(s) changed (codes: [87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           container          container kinds differ: baseline=raw, candidate=pe
+  [INFO]           projector_identity Candidate input is a Flash Player 11.4.402.278 projector — packaging evidence only
+      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
+      evidence: Flash Player 11.4.402.278 (StringFileInfo ProductVersion); image sha256=f5037d53f13145a598525073f270afc64dea7f929c7181d72a7bceaa067dc6f9; runtime sha256=c1c0b8b55e3b14dba287097d28c3db6ae149de4a153ce9512b4831ff74a8e339; swf ZWS@3566512
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'  [identical]
@@ -807,6 +823,9 @@ ADDED CONSTANT STRINGS (showing 40 of 64)
   + 'https://hf-empire.com/forum/showthread.php?tid=316'
   + 'prison2'
   ... 24 more
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: container kinds differ: baseline=raw, candidate=pe
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

@@ -1,0 +1,22 @@
+path              : files/HFv0.7+ Epic Mode 3.9.exe
+file sha256       : 925662dd3dd8d4ca161255450a5c50d837add735afd4dff0043c20728a6900f8
+file bytes        : 47976238
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2011-11-04 00:03:58 UTC (0x4eb32bee)
+flash projector   : yes — embedded FWS SWF at offset 2630656
+projector sha256  : 3b3fe97d92f6de2db8044f1ee5b36b0992864d890d8a23aae9d4dedaee98c5fa
+runtime sha256    : dcf33c533aaddbe4aa28db22ec0a254b131710e6a8259439953a807a4d1496a8
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 10.3.183.11
+version source    : VS_FIXEDFILEINFO ProductVersion
+FileVersion      : 0,7,1
+ProductVersion   : 0,7,1
+FixedFileVersion : 10.3.183.11
+FixedProductVersion: 10.3.183.11
+ProductName      : Hero Fighter
+FileDescription  : Hero Fighter v0.7+
+CompanyName      : Martial Studio
+OriginalFilename : HeroFighter.exe
+LegalCopyright   : Copyright © Martial Studio Limited. All rights reserved.

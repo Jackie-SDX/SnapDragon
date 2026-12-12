@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/BD_SKIN_0.7.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/BD_SKIN_0.7.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/BD_SKIN_0.7.exe/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 7 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/.
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 7 method(s) with substantial bytecode changes: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/.

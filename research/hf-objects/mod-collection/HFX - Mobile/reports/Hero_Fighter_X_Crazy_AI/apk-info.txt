@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero_Fighter_X_Crazy_AI.apk
+path          : /tmp/opencode/hf-batch/files/Hero_Fighter_X_Crazy_AI.apk
 size          : 67501947
 sha256        : da582706d4124ebaed2c27be9d69ca116c8657c3ee4b607b992fad5c3f7264e2
 package       : air.com.martialstudio.herofighterx1crazyai
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign (issuer C = HK, O = Martial Studio Limited, OU = HK, CN = SelfSign)
+signer        : C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign (issuer C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign)
 signer sha256 : 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777
 sig files     : META-INF/AIR.RSA
 swf entries   : 13

@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/Hero_Fighter_X_P_air.com.martialstudio.hfx_V_v官方版.apk
+path          : /tmp/opencode/hf-batch/files/Hero_Fighter_X_P_air.com.martialstudio.hfx_V_v官方版.apk
 size          : 45458243
 sha256        : 723b5f8e4dc5c6a08ef30e84c75dc43510637a3a371dda7db7cbdac902273c20
 package       : air.com.martialstudio.hfx
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer        : C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com (issuer C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com)
 signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
 sig files     : META-INF/谢积星.RSA
 swf entries   : 13

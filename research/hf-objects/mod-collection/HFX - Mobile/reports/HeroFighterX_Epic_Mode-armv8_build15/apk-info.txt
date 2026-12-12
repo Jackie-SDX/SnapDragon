@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HeroFighterX_Epic_Mode-armv8_build15.apk
+path          : /tmp/opencode/hf-batch/files/HeroFighterX_Epic_Mode-armv8_build15.apk
 size          : 72782537
 sha256        : 690cd2a6b5f9f11514f8698935421a01c2c87d7d4bd2fd7b37e8c612ef6872d5
 package       : air.com.martialstudio.herofighterx1
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : CN = HFX Epic Mode personal build (issuer CN = HFX Epic Mode personal build)
+signer        : CN=HFX Epic Mode personal build (issuer CN=HFX Epic Mode personal build)
 signer sha256 : 3aae76b0bfa79964791b96e3ea9e1052b750edd91bfeda491e4561770d8fd81b
 sig files     : META-INF/CERT.RSA
 swf entries   : 27

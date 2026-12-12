@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:25:05
+Generated (UTC): 2026-12-12 17:26:26
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HF 球王争霸 V1.2.0.exe
+  path     : files/HF 球王争霸 V1.2.0.exe
   sha256   : 7ad26e54a161606453823998842944415664c7bc4c7926bf1236bb3d8f3f0d13
   signature: CWS  SWF version 10
 
@@ -19,7 +19,7 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 4 / 0 / 379 / 0 / 15600
   Strings  + / −        : 420 / 0
   Tag content changes   : 68
-  Risk findings         : 17
+  Risk findings         : 19
   Analysis complete     : yes
 
 ANALYSIS VERDICT
@@ -30,8 +30,13 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=pe
+  candidate: Flash Player 11.4.402.278 (StringFileInfo ProductVersion) | fp ce29dad1c1be5357… | rt 70d969aacabd9f23… | swf CWS@8853936
+            Shockwave Flash · Adobe Systems, Inc.
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DoABC                    (# 82)       2 →      3   Δ +1
@@ -169,43 +174,59 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Console.readComputerListMsg/1 (+42/-0); Console.receiveData/1 (+37/-0); Data::Global.<cinit>/0 (+271/-152); Data::Global.KeysChanged/0 (+13/-3); Data::Global.LoadAllData/1 (+47/-2); Data::Global.LoginStatusMessage/1 (+4/-4); Game::ObjH.A_Custom/0 (+36/-0); Game::ObjH.CheckAttack/0 (+6/-8); Game::ObjH.CheckSomerSault/0 (+1/-9); Game::ObjH.GenNameBitmap/0 (+121/-9); Game::ObjH.PosItem/0 (+37/-0); Game::ObjH.Run/0 (+368/-2); Game::ObjH.SetSpt/1 (+17/-0); Game::ObjI.A_bla_sky/0 (+41/-9); Game::ObjI.Physics/0 (+44/-21)
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top/forum'
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum/'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top/forum/'
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top:8081'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top:8081'
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top:8081/'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'http://hf-empire.top:8081/'
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 2: method anonymous_3039() -> void @pushstring string#18675; block 2: method anonymous_6934() -> * @pushstring string#18674; block 2: method anonymous_11350() -> Object @pushstring string#18675; block 2: method anonymous_11358(flash.events::MouseEvent) -> void @pushstring string#18675; block 2: method anonymous_11359(flash.events::MouseEvent) -> void @pushstring string#18675
       evidence: 'https://hf-empire.top'
+      block 2: method anonymous_3039() -> void @pushstring string#18675
+      block 2: method anonymous_6934() -> * @pushstring string#18674
+      block 2: method anonymous_11350() -> Object @pushstring string#18675
+      block 2: method anonymous_11358(flash.events::MouseEvent) -> void @pushstring string#18675
+      block 2: method anonymous_11359(flash.events::MouseEvent) -> void @pushstring string#18675
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top/'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 2: method anonymous_6934() -> * @pushstring string#18674
       evidence: 'https://hf-empire.top/'
+      block 2: method anonymous_6934() -> * @pushstring string#18674
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.top/forum'
   [MEDIUM]         structure          DoABC tag count changed: 2 → 3
   [MEDIUM]         tag_change         1 DefineBinaryData tag(s) added
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
       evidence: #488 size=260122
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1567 'http://adobe.com/AS3/2006/builtin'
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 2: namespace #1567 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         suspicious_string  Added URL string: 'http://herofighter.com/'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 2: method anonymous_980(mx.rpc.events::ResultEvent) -> void @pushstring string#18640; block 2: method anonymous_4711() -> String @pushstring string#14286; block 2: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
       evidence: 'http://herofighter.com/'
+      block 2: method anonymous_980(mx.rpc.events::ResultEvent) -> void @pushstring string#18640
+      block 2: method anonymous_4711() -> String @pushstring string#14286
+      block 2: method anonymous_12294(flash.events::MouseEvent) -> void @pushstring string#17375
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.com/forum'
   [MEDIUM]         string_flood       420 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [LOW]            tag_change         64 non-ABC tag payload(s) changed (codes: [14, 36, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           container          container kinds differ: baseline=raw, candidate=pe
+  [INFO]           projector_identity Candidate input is a Flash Player 11.4.402.278 projector — packaging evidence only
+      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
+      evidence: Flash Player 11.4.402.278 (StringFileInfo ProductVersion); image sha256=ce29dad1c1be5357927dd2e74eab1040215b5f4386f5613a11a1ccdbb385a5fb; runtime sha256=70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169; swf CWS@8853936
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'
@@ -6787,6 +6808,9 @@ ADDED CONSTANT STRINGS (showing 40 of 420)
   + '/me [HF 打球版]'
   + '/me [HF 球王争霸 V1.1.8]'
   ... 380 more
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: container kinds differ: baseline=raw, candidate=pe
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

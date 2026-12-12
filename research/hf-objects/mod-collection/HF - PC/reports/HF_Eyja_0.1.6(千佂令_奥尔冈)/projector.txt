@@ -1,0 +1,23 @@
+path              : files/HF Eyja 0.1.6(千佂令 奥尔冈).exe
+file sha256       : 19ef33ea3cedc7c1d092b5e9b565b1371293428a604177a2e4cd33f1c59fb846
+file bytes        : 159372851
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2012-09-16 23:15:58 UTC (0x50565dae)
+flash projector   : yes — embedded FWS SWF at offset 8925104
+projector sha256  : a808fc4f579031a0d074524ab53371d83e2dd3830f64ded108d8f1bedb9de65c
+runtime sha256    : 70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 11.4.402.278
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 11,4,402,278
+FileVersion      : 11,4,402,278
+ProductVersion   : 11,4,402,278
+FixedFileVersion : 11.4.402.278
+FixedProductVersion: 11.4.402.278
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 11.4 r402
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

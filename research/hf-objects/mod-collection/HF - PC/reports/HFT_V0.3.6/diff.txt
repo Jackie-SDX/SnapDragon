@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:29:35
+Generated (UTC): 2026-12-12 17:24:00
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/HFT V0.3.6.zip
+  path     : files/HFT V0.3.6.zip
   sha256   : 45b0b2eeb7b42d365e86c5a750cc7a529fc644a152e42ac11b54c3e80810d015
   signature: CWS  SWF version 10
 
@@ -20,7 +20,7 @@ SUMMARY
     (? = ambiguous: unreferenced methods with no reliable cross-file correspondence — NOT counted as confirmed changes)
   Strings  + / −        : 1262 / 0
   Tag content changes   : 180
-  Risk findings         : 17
+  Risk findings         : 18
   Analysis complete     : NO — partial
 
 ANALYSIS VERDICT
@@ -31,9 +31,12 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 2 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=zip
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineSound              (# 14)     100 →    101   Δ +1
@@ -141,32 +144,45 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Console.InitSfx/0 (+16/-28); Console.readManListMsg/1 (+44/-0); Console.receiveData/1 (+11/-0); Data::Global.<cinit>/0 (+1460/-320); Data::Global.CalcPow/1 (+45/-0); Data::Global.LoadAllData/1 (+446/-99); Data::Global.LoginStatusMessage/1 (+145/-67); Data::Global.PlayMusic/1 (+6/-7); Data::Spt.<cinit>/0 (+9/-107); Data::Spt.<init>/0 (+31/-47); Data::Spt.AddLmiFile/1 (+20/-78); Data::Spt.CalculatePoses/3 (+826/-2367); Data::Spt.CheckCopyRef/1 (+14/-12); Data::Spt.CheckCopyRefPt/1 (+7/-6); Data::Spt.ClearBitmapCache/0 (+7/-36)
   [HIGH]           suspicious_string  Added URL string: 'http://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 31: method anonymous_3039() -> void @pushstring string#18603
       evidence: 'http://hf-empire.top/forum'
+      block 31: method anonymous_3039() -> void @pushstring string#18603
   [HIGH]           suspicious_string  Added URL string: 'https://gitee.com/jeatles/YoungMan/raw/master/HFTver.txt'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 31: method anonymous_1030() -> mx.rpc.http.mxml::HTTPService @pushstring string#19403
       evidence: 'https://gitee.com/jeatles/YoungMan/raw/master/HFTver.txt'
+      block 31: method anonymous_1030() -> mx.rpc.http.mxml::HTTPService @pushstring string#19403
   [HIGH]           suspicious_string  Added URL string: 'https://hf-empire.top/forum'
-      detail: added constant pool string
+      detail: added constant pool string; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.top/forum'
   [MEDIUM]         structure          DoABC tag count changed: 2 → 32
   [MEDIUM]         tag_change         29 DefineBinaryData tag(s) added
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
       evidence: #520 size=865610; #521 size=450856; #522 size=135135; #523 size=497926; #524 size=311280
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'Data:Spt:dispatchEvent'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 31: method_info #15374 name='Data:Spt:dispatchEvent'
       evidence: 'Data:Spt:dispatchEvent'
+      block 31: method_info #15374 name='Data:Spt:dispatchEvent'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'Data:Spt:staticEventDispatcher/get'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 31: method_info #15409 name='Data:Spt:staticEventDispatcher/get'
       evidence: 'Data:Spt:staticEventDispatcher/get'
+      block 31: method_info #15409 name='Data:Spt:staticEventDispatcher/get'
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #772 'flash.events::EventDispatcher'; block 25: multiname #4 'flash.events::EventDispatcher'; block 31: multiname #1621 'flash.events::EventDispatcher'
       evidence: 'EventDispatcher'
+      block 0: multiname #772 'flash.events::EventDispatcher'
+      block 25: multiname #4 'flash.events::EventDispatcher'
+      block 31: multiname #1621 'flash.events::EventDispatcher'
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 5: namespace #1 'http://adobe.com/AS3/2006/builtin' (+6 more)
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #73 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 5: namespace #1 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; constant-pool-only: present in the candidate DoABC string pool but no pushstring / multiname / namespace / method-name reference found in any scanned method body
       evidence: 'https://hf-empire.com/forum'
   [MEDIUM]         string_flood       1262 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
@@ -176,6 +192,7 @@ RISK FINDINGS (heuristic — manual review required)
   [LOW]            tag_change         115 non-ABC tag payload(s) changed (codes: [14, 32, 36, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
   [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 313 in changed methods
+  [INFO]           container          container kinds differ: baseline=raw, candidate=zip
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'
@@ -21711,6 +21728,7 @@ ADDED CONSTANT STRINGS (showing 40 of 1262)
 
 NOTES / INCOMPLETE ANALYSIS
   * candidate: info: container=zip entry='HFT V0.3.6/HFT.swf' entry_bytes=80611591 entry_sha256=cee1edbfa992ce67bdf340b5ce5f7ccaf2a9c323d6b360c552cab4daf6976b2c
+  * container: container kinds differ: baseline=raw, candidate=zip
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

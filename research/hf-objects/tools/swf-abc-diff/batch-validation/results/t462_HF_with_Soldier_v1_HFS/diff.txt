@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 00:18:38
+Generated (UTC): 2026-12-12 18:04:21
 
 BASELINE (before)
-  path     : /tmp/opencode/baseline/vanilla.swf
+  path     : vanilla.swf
   sha256   : 42aec5e683bdcabd5caf6181be5fe74618afe536ec62030734d9536fab1852a8
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4081-1/research/hf-objects/tools/swf-abc-diff/batch-validation/results/t462_HF_with_Soldier_v1_HFS/extracted.swf
+  path     : extracted.swf
   sha256   : 28d517aadc326b91a916f781e46286b0434a598f0b0c56df60e31c3f9399ac72
   signature: FWS  SWF version 10
 
@@ -31,7 +31,7 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
     - 2261 unreferenced method correspondence(s) unresolved (ambiguous) — reported separately and excluded from confirmed change counts.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
 
@@ -58,8 +58,9 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
       evidence: #484 size=116346
   [MEDIUM]         suspicious_string  Added URL string: 'http://ztage.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3039() -> void @pushstring string#13934
       evidence: 'http://ztage.com/forum'
+      block 1: method anonymous_3039() -> void @pushstring string#13934
   [MEDIUM]         string_flood       111 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [LOW]            tag_change         1 non-ABC tag payload(s) changed (codes: [76])
@@ -46067,6 +46068,9 @@ REMOVED CONSTANT STRINGS (showing 20 of 108)
   - "Giggs' Camp"
   - "Giggs' Camp v2"
   - 'Grass Forest'
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: both inputs are raw SWF/projector payloads — no ZIP/PE container layer
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_Boss_Challenge_Edition_v1.1.apk/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_Boss_Challenge_Edition_v1.1.apk/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_Boss_Challenge_Edition_v1.1.apk/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 4 high/critical heuristic finding(s) requiring manual review: API reference count increased for FileStream: 12 → 14; 23 DoABC tag(s) added/removed at container lev
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 7 high/critical heuristic finding(s) requiring manual review: API reference count increased for FileStream: 12 → 14; APK package name changed: 'air.com.martialstud

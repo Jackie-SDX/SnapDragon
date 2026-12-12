@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HeroFighterX_Epic_Mode-armv8_build15.apk/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HeroFighterX_Epic_Mode-armv8_build15.apk/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HeroFighterX_Epic_Mode-armv8_build15.apk/diff.json
-verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Ga.
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'CN=HFX Epic Mode persona'; APK signer_sha25

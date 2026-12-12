@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 20:58:40
+Generated (UTC): 2026-12-12 17:42:51
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HeroFighterX_FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HFX_Boss_Challenge_Edition_v1.1.apk
+  path     : files/HFX_Boss_Challenge_Edition_v1.1.apk
   sha256   : a54b329173411b2b655da7767f958d044bbd488b0089e0fe6e174dc5daaa69c6
   signature: CWS  SWF version 28
 
@@ -19,19 +19,62 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 166 / 63 / 153 / 0 / 5354
   Strings  + / −        : 716 / 2
   Tag content changes   : 65
-  Risk findings         : 11
+  Risk findings         : 24
   Analysis complete     : yes
 
 ANALYSIS VERDICT
   status   : complete
   category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
-  summary  : Changes relative to baseline include 4 high/critical heuristic finding(s) requiring manual review: API reference count increased for FileStream: 12 → 14; 23 DoABC tag(s) added/removed at container level; 46 class(es) added: <orphan>, Data::Global_hellSpt, <orphan>, Data::Global_hellLmi, <orphan>, Data::. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  summary  : Changes relative to baseline include 7 high/critical heuristic finding(s) requiring manual review: API reference count increased for FileStream: 12 → 14; APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighter; APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'C=86, ST=shichuan, L=dey'. This is NOT a malware verdict — inspect the evidence before trusting the mod.
   limitations:
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (zip)
+  members + / − / ~ : 564 / 298 / 15
+  manifest deltas:
+    package          'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterxBR'
+    min_sdk          '21' → '14'
+    target_sdk       '36' → '30'
+    signer_subject   'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=86, ST=shichuan, L=deyang, O=google, OU=microsoft, CN=zhaohai'
+    signer_issuer    'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=86, ST=shichuan, L=deyang, O=google, OU=microsoft, CN=zhaohai'
+    signer_sha256    '29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777' → '03421c068c524331a5b353b7f161a4ca6c62b49db775642b52e40e8ec5c8787c'
+    activities+      '' → '.AppEntry'
+    activities-      'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''
+    abis+            '' → 'armeabi-v7a'
+    abis-            'arm64-v8a' → ''
+    native_libs+     '' → 'lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libc++_shared.so, lib/armeabi-v7a/libysshared.so'
+    native_libs-     'lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so' → ''
+  file changes (sample):
+    ~ AndroidManifest.xml  9556 → 8160  sha 6ebe43f6c446… → 4581f8069271…
+    ~ META-INF/CERT.RSA  1314 → 1352  sha 5abefc3c9f29… → 9e40e72902ee…
+    ~ META-INF/CERT.SF  29474 → 90299  sha cba0fa80c501… → 511c1e336cc6…
+    ~ META-INF/MANIFEST.MF  29400 → 91878  sha 9f81c21c73f9… → 51d87de5ec66…
+    ~ assets/HeroFighterX_FullVer.swf  35001258 → 61933605  sha e02c8ae77ccb… → 34494acd886a…
+    ~ assets/META-INF/AIR/application.xml  6744 → 6187  sha 1621ee4d4c47… → 427ac8d626a4…
+    a assets/META-INF/AIR/extensions/com.adobe.ane.social/catalog.xml  size=2088
+    a assets/META-INF/AIR/extensions/com.adobe.ane.social/library.swf  size=2233
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/catalog.xml  size=8347
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/color/common_signin_btn_text_dark.xml  size=710
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/color/common_signin_btn_text_light.xml  size=715
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_disabled_dark.9.png  size=1811
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_disabled_focus_dark.9.png  size=1846
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_disabled_focus_light.9.png  size=1846
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_disabled_light.9.png  size=1811
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_focus_dark.9.png  size=2100
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_focus_light.9.png  size=2075
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_normal_dark.9.png  size=2050
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_normal_light.9.png  size=2049
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_pressed_dark.9.png  size=2224
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_icon_pressed_light.9.png  size=2331
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_text_disabled_dark.9.png  size=1927
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_text_disabled_focus_dark.9.png  size=1957
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_text_disabled_focus_light.9.png  size=1957
+    a assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/google-play-services-res/drawable-hdpi/common_signin_btn_text_disabled_light.9.png  size=1927
+    … 852 more member(s) (see JSON)
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineShape              (#  2)     174 →    176   Δ +2
@@ -117,6 +160,15 @@ RISK FINDINGS (heuristic — manual review required)
   [CRITICAL]       api_increase       API reference count increased for FileStream: 12 → 14
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Data::LimbInfoFile.LoadFromFile/1: 008c: findpropstrict flash.filesystem::FileStream
+  [HIGH]           manifest_change    APK package name changed: 'air.com.martialstudio.herofighterx1' → 'air.com.martialstudio.herofighterxBR'
+      detail: field=package
+      evidence: package: air.com.martialstudio.herofighterx1 → air.com.martialstudio.herofighterxBR
+  [HIGH]           manifest_change    APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'C=86, ST=shichuan, L=dey'
+      detail: field=signer_subject
+      evidence: signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=86, ST=shichuan, L=deyang, O=google, OU=microsoft, CN=zhaohai
+  [HIGH]           manifest_change    APK signer_sha256 changed: '29f02b52ec1619399509c887' → '03421c068c524331a5b353b7'
+      detail: field=signer_sha256
+      evidence: signer_sha256: 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777 → 03421c068c524331a5b353b7f161a4ca6c62b49db775642b52e40e8ec5c8787c
   [HIGH]           tag_change         23 DoABC tag(s) added/removed at container level
       evidence: added DoABC idx_b=None idx_a=1262; added DoABC idx_b=None idx_a=1264; added DoABC idx_b=None idx_a=1265; added DoABC idx_b=None idx_a=1267; added DoABC idx_b=None idx_a=1268; added DoABC idx_b=None idx_a=1271
   [HIGH]           new_class          46 class(es) added: <orphan>, Data::Global_hellSpt, <orphan>, Data::Global_hellLmi, <orphan>, Data::Global_newHandLmi, <orphan>, Data::Global_lincolnSpt, <orphan>, Data::Global_lincolnLmi, <orphan>, Data::G_Assets__ava_lincoln, <orphan>, Data::G_Assets__ava_lincoln__3, <orphan>, Data::Global_x_zousLmi, <orphan>, Data::Global_x_zousSpt, <orphan>, Data::Global_x_slucasSpt (+26 more)
@@ -125,21 +177,63 @@ RISK FINDINGS (heuristic — manual review required)
   [HIGH]           modified_logic     104 method(s) with substantial bytecode changes: Data::G.<cinit>/0 (+32/-0); Data::GamePlay.Init/3 (+20/-1); Data::GamePlay.Init_BattleMode/0 (+26/-16); Data::Global.<cinit>/0 (+823/-329); Data::Global.CalcObjLevel/3 (+35/-27); Data::Global.ClearRuleParameters/0 (+39/-0); Data::Global.GetACard/1 (+12/-0); Data::Global.SetRuleParameters/3 (+119/-6); Data::Global.SetStrDef/1 (+58/-0); Data::LimbInfoFile.AddPicturePath/1 (+7/-6); Data::LimbInfoFile.AddPicturePathWontDup/1 (+9/-8); Data::LimbInfoFile.CopyJointsIfRef/1 (+8/-6); Data::LimbInfoFile.LoadFromCompressedBytes/2 (+10/-7); Data::LimbInfoFile.LoadFromFile/1 (+26/-19); Data::LimbInfoFile.LoadFromURL1/1 (+5/-4)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Data::G.<cinit>/0 (+32/-0); Data::GamePlay.Init/3 (+20/-1); Data::GamePlay.Init_BattleMode/0 (+26/-16); Data::Global.<cinit>/0 (+823/-329); Data::Global.CalcObjLevel/3 (+35/-27); Data::Global.ClearRuleParameters/0 (+39/-0); Data::Global.GetACard/1 (+12/-0); Data::Global.SetRuleParameters/3 (+119/-6); Data::Global.SetStrDef/1 (+58/-0); Data::LimbInfoFile.AddPicturePath/1 (+7/-6); Data::LimbInfoFile.AddPicturePathWontDup/1 (+9/-8); Data::LimbInfoFile.CopyJointsIfRef/1 (+8/-6); Data::LimbInfoFile.LoadFromCompressedBytes/2 (+10/-7); Data::LimbInfoFile.LoadFromFile/1 (+26/-19); Data::LimbInfoFile.LoadFromURL1/1 (+5/-4)
+  [MEDIUM]         manifest_change    activities added: .AppEntry
+      detail: field=activities+
+      evidence: activities+:  → .AppEntry
+  [MEDIUM]         manifest_change    abis added: armeabi-v7a
+      detail: field=abis+
+      evidence: abis+:  → armeabi-v7a
+  [MEDIUM]         manifest_change    native_libs added: lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libc++_shared.so, lib/armeabi-v7a/libysshared.so
+      detail: field=native_libs+
+      evidence: native_libs+:  → lib/armeabi-v7a/libCore.so, lib/armeabi-v7a/libc++_shared.so, lib/armeabi-v7a/libysshared.so
   [MEDIUM]         structure          DoABC tag count changed: 1 → 24
   [MEDIUM]         tag_change         16 DefineBinaryData tag(s) added
       detail: Embedded binary blobs can carry payloads; inspect extracted data.
       evidence: #1261 size=17; #1263 size=17; #1266 size=68939; #1269 size=582795; #1270 size=2592218
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'EventDispatcher'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: multiname #2396 'flash.events::EventDispatcher'; block 6: multiname #8 'flash.events::EventDispatcher'; block 7: multiname #8 'flash.events::EventDispatcher'; block 19: multiname #8 'flash.events::EventDispatcher'; block 22: multiname #8 'flash.events::EventDispatcher'; block 23: multiname #8 'flash.events::EventDispatcher'
       evidence: 'EventDispatcher'
+      block 0: multiname #2396 'flash.events::EventDispatcher'
+      block 6: multiname #8 'flash.events::EventDispatcher'
+      block 7: multiname #8 'flash.events::EventDispatcher'
+      block 19: multiname #8 'flash.events::EventDispatcher'
+      block 22: multiname #8 'flash.events::EventDispatcher'
+      block 23: multiname #8 'flash.events::EventDispatcher'
   [MEDIUM]         suspicious_string  Added URL string: 'http://adobe.com/AS3/2006/builtin'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'; block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'; block 5: namespace #1 'http://adobe.com/AS3/2006/builtin' (+6 more)
       evidence: 'http://adobe.com/AS3/2006/builtin'
+      block 0: namespace #1094 'http://adobe.com/AS3/2006/builtin'
+      block 1: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 2: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 3: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 4: namespace #1 'http://adobe.com/AS3/2006/builtin'
+      block 5: namespace #1 'http://adobe.com/AS3/2006/builtin'
   [MEDIUM]         string_flood       716 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
+  [LOW]            container_files    APK file inventory changed: +564 / −298 / ~15
+      detail: Compare the file list (and hashes for changed members) before trusting the package.
+      evidence: changed AndroidManifest.xml; changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; removed META-INF/com/android/build/gradle/app-metadata.properties; removed META-INF/version-control-info.textproto; removed androidsupportmultidexversion.txt; changed assets/HeroFighterX_FullVer.swf
+  [LOW]            manifest_change    Manifest field min_sdk: '21' → '14'
+      detail: field=min_sdk
+      evidence: min_sdk: 21 → 14
+  [LOW]            manifest_change    Manifest field target_sdk: '36' → '30'
+      detail: field=target_sdk
+      evidence: target_sdk: 36 → 30
   [LOW]            tag_change         8 non-ABC tag payload(s) changed (codes: [2, 36, 76, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
   [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 406 in changed methods
+  [INFO]           manifest_change    Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'C=86, ST=shichuan, L=deyang, O=google, OU=microsoft, CN=zhaohai'
+      detail: field=signer_issuer
+      evidence: signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → C=86, ST=shichuan, L=deyang, O=google, OU=microsoft, CN=zhaohai
+  [INFO]           manifest_change    Manifest field activities-: 'air.com.martialstudio.herofighterx1.AIRAppEntry' → ''
+      detail: field=activities-
+      evidence: activities-: air.com.martialstudio.herofighterx1.AIRAppEntry → 
+  [INFO]           manifest_change    Manifest field abis-: 'arm64-v8a' → ''
+      detail: field=abis-
+      evidence: abis-: arm64-v8a → 
+  [INFO]           manifest_change    Manifest field native_libs-: 'lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so' → ''
+      detail: field=native_libs-
+      evidence: native_libs-: lib/arm64-v8a/libCore.so, lib/arm64-v8a/libysshared.so → 
 
 CLASS / METHOD CHANGES
   DoABC block #0

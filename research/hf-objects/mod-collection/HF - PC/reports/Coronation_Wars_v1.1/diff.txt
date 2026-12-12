@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:24:25
+Generated (UTC): 2026-12-12 17:25:33
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HFv0.7_unencrypted.swf
+  path     : files/HFv0.7_unencrypted.swf
   sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
   signature: FWS  SWF version 10
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hf-pc/Coronation Wars v1.1.zip
+  path     : files/Coronation Wars v1.1.zip
   sha256   : f4cd077ced5fc451c03ecaf8d29a7bdc9fa2ba4dd8b439981395b2da84797cce
   signature: CWS  SWF version 10
 
@@ -19,7 +19,7 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 0 / 0 / 312 / 0 / 15667
   Strings  + / −        : 371 / 0
   Tag content changes   : 212
-  Risk findings         : 4
+  Risk findings         : 5
   Analysis complete     : yes
 
 ANALYSIS VERDICT
@@ -30,8 +30,11 @@ ANALYSIS VERDICT
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=zip
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   DefineBitsLossless2      (# 36)     181 →    184   Δ +3
@@ -161,12 +164,14 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Console.receiveData/1 (+11/-0); Data::Global.<cinit>/0 (+544/-284); Data::Global.LoginStatusMessage/1 (+18/-0); Game::ObjH.GenNameBitmap/0 (+121/-9); Game::World.ImplementAttack/1 (+77/-36); Page::ConfirmBoxWithSummary.RenewSummaryGadget/0 (+42/-0); Page::GameSettingMenu.<init>/0 (+212/-2); Web_misc::SelectCharPanel.<cinit>/0 (+97/-20)
   [MEDIUM]         suspicious_string  Added URL string: 'https://hf-empire.com/forum'
-      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional
+      detail: added constant pool string — host matches a well-known HF/Adobe/community domain; still confirm it is intentional; used at: block 1: method anonymous_3039() -> void @pushstring string#18462
       evidence: 'https://hf-empire.com/forum'
+      block 1: method anonymous_3039() -> void @pushstring string#18462
   [MEDIUM]         string_flood       371 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [LOW]            tag_change         207 non-ABC tag payload(s) changed (codes: [14, 32, 36, 87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [INFO]           container          container kinds differ: baseline=raw, candidate=zip
 
 CLASS / METHOD CHANGES
   DoABC block #0 name='frame1'
@@ -2957,6 +2962,7 @@ ADDED CONSTANT STRINGS (showing 40 of 371)
 
 NOTES / INCOMPLETE ANALYSIS
   * candidate: info: container=zip entry='Coronation Wars v1.1/cw1.1.swf' entry_bytes=284891611 entry_sha256=450c83c9c9f1373511c6d461c3f376c64574045ae66b6eac7190bf4bca11cc65
+  * container: container kinds differ: baseline=raw, candidate=zip
 
 ==============================================================================
 End of report. Findings are heuristic indicators, not a verdict.

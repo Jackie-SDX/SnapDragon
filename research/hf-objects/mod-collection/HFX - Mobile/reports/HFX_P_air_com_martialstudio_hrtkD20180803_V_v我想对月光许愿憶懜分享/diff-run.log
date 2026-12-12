@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_P_air_com_martialstudio_hrtkD20180803_V_v_.apk/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_P_air_com_martialstudio_hrtkD20180803_V_v_.apk/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/hfx-batch/HFX_P_air_com_martialstudio_hrtkD20180803_V_v_.apk/diff.json
-verdict: [partial/suspicious_changes_detected] Matching incomplete: 46 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 11 high/
+error: verdict: [partial/suspicious_changes_detected] Matching incomplete: 46 unreferenced method correspondence(s) could not be resolved and are reported as ambiguous (excluded from confirmed change counts). Changes relative to baseline include 14 high/

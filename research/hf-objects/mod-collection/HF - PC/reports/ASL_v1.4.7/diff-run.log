@@ -1,4 +1,1 @@
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/ASL_v1.4.7.exe/diff.txt
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/ASL_v1.4.7.exe/diff.html
-wrote /home/runner/work/_temp/opencode-agent-4161-1/work/pc-batch-v07/ASL_v1.4.7.exe/diff.json
-verdict: [complete/changes_detected] Differences from baseline detected (483 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+error: verdict: [complete/changes_detected] Differences from baseline detected (483 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.

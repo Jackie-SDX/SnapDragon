@@ -1,15 +1,15 @@
 ==============================================================================
 SWF / ActionScript Bytecode (DoABC) DIFF REPORT
 ==============================================================================
-Generated (UTC): 2026-12-07 21:02:14
+Generated (UTC): 2026-12-12 17:48:58
 
 BASELINE (before)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/baselines/HeroFighterX_FullVer-armv8.apk
+  path     : files/HeroFighterX_FullVer-armv8.apk
   sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
   signature: FWS  SWF version 28
 
 CANDIDATE (after)
-  path     : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HeroFighterX_Epic_Mode-armv8_build15.apk
+  path     : files/HeroFighterX_Epic_Mode-armv8_build15.apk
   sha256   : 690cd2a6b5f9f11514f8698935421a01c2c87d7d4bd2fd7b37e8c612ef6872d5
   signature: FWS  SWF version 28
 
@@ -19,19 +19,32 @@ SUMMARY
   Methods  + / − / ~ / ? / =: 220 / 0 / 6 / 0 / 5564
   Strings  + / −        : 728 / 0
   Tag content changes   : 3
-  Risk findings         : 27
+  Risk findings         : 31
   Analysis complete     : yes
 
 ANALYSIS VERDICT
   status   : complete
   category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
-  summary  : Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: 37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Ga. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  summary  : Changes relative to baseline include 3 high/critical heuristic finding(s) requiring manual review: APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'CN=HFX Epic Mode persona'; APK signer_sha256 changed: '29f02b52ec1619399509c887' → '3aae76b0bfa79964791b96e3'; 37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Ga. This is NOT a malware verdict — inspect the evidence before trusting the mod.
   limitations:
     - Static analysis only — no execution, sandboxing, or behavioural monitoring.
     - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
     - This tool does not evaluate the trustworthiness of the baseline itself.
-    - Only SWF/DoABC content was compared; PE/loader behaviour, resources outside the SWF, and runtime data files are out of scope.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
   note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (zip)
+  members + / − / ~ : 0 / 0 / 5
+  manifest deltas:
+    signer_subject   'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'CN=HFX Epic Mode personal build'
+    signer_issuer    'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'CN=HFX Epic Mode personal build'
+    signer_sha256    '29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777' → '3aae76b0bfa79964791b96e3ea9e1052b750edd91bfeda491e4561770d8fd81b'
+  file changes (sample):
+    ~ META-INF/CERT.RSA  1314 → 1269  sha 5abefc3c9f29… → cf5d2e00cc54…
+    ~ META-INF/CERT.SF  29474 → 29480  sha cba0fa80c501… → 6ef4c537dc16…
+    ~ META-INF/MANIFEST.MF  29400 → 29383  sha 9f81c21c73f9… → be2f8305df78…
+    ~ assets/HeroFighterX_FullVer.swf  35001258 → 49867055  sha e02c8ae77ccb… → 111e0e421c66…
+    ~ assets/META-INF/AIR/license.txt  792 → 888  sha 1908f28bbfae… → 03f2d57788db…
 
 SWF TAG CENSUS DELTA (non-zero count changes only)
   (no tag count changes)
@@ -45,6 +58,12 @@ SWF TAG CONTENT CHANGES (3 tag(s))
              sha d005cbee1f14f8f6… → 3adef3a52aba26f4…
 
 RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           manifest_change    APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'CN=HFX Epic Mode persona'
+      detail: field=signer_subject
+      evidence: signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → CN=HFX Epic Mode personal build
+  [HIGH]           manifest_change    APK signer_sha256 changed: '29f02b52ec1619399509c887' → '3aae76b0bfa79964791b96e3'
+      detail: field=signer_sha256
+      evidence: signer_sha256: 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777 → 3aae76b0bfa79964791b96e3ea9e1052b750edd91bfeda491e4561770d8fd81b
   [HIGH]           new_class          37 class(es) added: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Game::HFA29, Game::HFA30, Game::HFA31, Game::HFA32, Game::HFA33, Game::HFA34, Game::HFA35, Game::HFMod, Game::HFS0, Game::HFS1, Game::HFS10, Game::HFS11, Game::HFS12, Game::HFS13 (+17 more)
       detail: New classes are the primary vehicle for injected logic in mods.
       evidence: Game::HFA19, Game::HFA21, Game::HFA23, Game::HFA25, Game::HFA27, Game::HFA28, Game::HFA29, Game::HFA30, Game::HFA31, Game::HFA32, Game::HFA33, Game::HFA34, Game::HFA35, Game::HFMod, Game::HFS0, Game::HFS1, Game::HFS10, Game::HFS11, Game::HFS12, Game::HFS13
@@ -64,8 +83,9 @@ RISK FINDINGS (heuristic — manual review required)
       detail: Review each unified diff; gameplay mods legitimately touch some methods.
       evidence: Game::ObjH.Run/0 (+17/-0); Game::World.KeySynched/0 (+9/-0)
   [MEDIUM]         suspicious_string  Added security-sensitive keyword: '<story>\n\t<storyid>epic10</storyid>\n\t<storylevel>16</storylevel>\n\t<bar>\n\t\t<bgm>09.mp3</bgm>\n\t\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>40000<'
-      detail: added constant pool string
+      detail: added constant pool string; used at: block 0: method anonymous_5681() -> * @pushstring string#14846
       evidence: '<story>\n\t<storyid>epic10</storyid>\n\t<storylevel>16</storylevel>\n\t<bar>\n\t\t<bgm>09.mp3</bgm>\n\t\t<bg><bgid>story07d</bgid><x>0</x><z>800</z><y>0</y><facing>0</facing></bg>\n\t\t<left>0</left>\n\t\t<right>40000</right>\n\t\t<effect>showTitle</effect>\n\t\t<drama><state>start</state><o><s>lucas</s><id>lucas</id><f>0<'
+      block 0: method anonymous_5681() -> * @pushstring string#14846
   [MEDIUM]         string_flood       728 new constant-pool strings
       detail: Large string additions often accompany injected networking or UI.
   [MEDIUM]         api_increase       API reference count increased for SharedObject: 0 → 1
@@ -74,6 +94,9 @@ RISK FINDINGS (heuristic — manual review required)
   [MEDIUM]         api_increase       API reference count increased for getDefinitionByName: 0 → 10
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Game::HFMod.Game:HFMod::fanGet/1: 00a6: findpropstrict flash.utils::getDefinitionByName
+  [LOW]            container_files    APK file inventory changed: +0 / −0 / ~5
+      detail: Compare the file list (and hashes for changed members) before trusting the package.
+      evidence: changed META-INF/CERT.RSA; changed META-INF/CERT.SF; changed META-INF/MANIFEST.MF; changed assets/HeroFighterX_FullVer.swf; changed assets/META-INF/AIR/license.txt
   [LOW]            tag_change         2 non-ABC tag payload(s) changed (codes: [87])
       detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
   [LOW]            api_reference      added code references getTimer: Game::HFMod.toggle/0
@@ -135,6 +158,9 @@ RISK FINDINGS (heuristic — manual review required)
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Game::HFMod.Game:HFMod::fanGet/1: 00bd: findpropstrict XML
   [LOW]            debug_opcodes      Debug opcode mentions rose 0 → 561 in changed methods
+  [INFO]           manifest_change    Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'CN=HFX Epic Mode personal build'
+      detail: field=signer_issuer
+      evidence: signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → CN=HFX Epic Mode personal build
   [INFO]           api_increase       API reference count increased for getTimer: 6 → 32
       detail: New occurrences appear in changed/added method bodies relative to baseline.
       evidence: Game::HFMod.toggle/0: 0024: findpropstrict flash.utils::getTimer

@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HFX-亂世之光 V1.3.1.APK
+path          : /tmp/opencode/hf-batch/files/HFX-亂世之光 V1.3.1.APK
 size          : 81244472
 sha256        : 39cd6dc68f6b2c57e827f432531e8810e24efb630e6119d5b3354c63d9d51648
 package       : air.com.martialstudio.herofighterxhope
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = 86, ST = GuangDong, L = GuangZhou, O = HFX, OU = HFX, CN = sign.keystore (issuer C = 86, ST = GuangDong, L = GuangZhou, O = HFX, OU = HFX, CN = sign.keystore)
+signer        : C=86, ST=GuangDong, L=GuangZhou, O=HFX, OU=HFX, CN=sign.keystore (issuer C=86, ST=GuangDong, L=GuangZhou, O=HFX, OU=HFX, CN=sign.keystore)
 signer sha256 : 01e745a487615c03cbed96d26518ae3e7aa08fc72d4020d0639aab154e8a990e
 sig files     : META-INF/JEATLES.RSA
 swf entries   : 13

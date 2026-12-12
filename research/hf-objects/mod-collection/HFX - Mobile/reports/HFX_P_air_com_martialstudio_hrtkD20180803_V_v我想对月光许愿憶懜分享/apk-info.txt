@@ -1,4 +1,4 @@
-path          : /home/runner/work/_temp/opencode-agent-4161-1/work/downloads/hfx-mods/HFX_P_air_com_martialstudio_hrtkD20180803_V_v我想对月光许愿憶懜分享.apk
+path          : /tmp/opencode/hf-batch/files/HFX_P_air_com_martialstudio_hrtkD20180803_V_v我想对月光许愿憶懜分享.apk
 size          : 80692945
 sha256        : 0a49f3b824c189822a9e8889052859d723f65c128dfa6761ab0a7bcd06e47f7a
 package       : air.com.martialstudio.hrtkD20180803
@@ -15,7 +15,7 @@ permissions   : 7
   - android.permission.WAKE_LOCK
   - android.permission.WRITE_EXTERNAL_STORAGE
   - com.android.vending.BILLING
-signer        : C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com (issuer C = US, ST = California, L = Mountain View, O = Android, OU = Android, CN = Android, emailAddress = android@android.com)
+signer        : C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com (issuer C=US, ST=California, L=Mountain View, O=Android, OU=Android, CN=Android, emailAddress=android@android.com)
 signer sha256 : a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc
 sig files     : META-INF/CERT.RSA
 swf entries   : 13
