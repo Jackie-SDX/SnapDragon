@@ -69,10 +69,11 @@ _PUSH1 = (
     "newfunction", "newactivation", "newcatch",
 )
 _POP1 = (
-    "pop", "popscope", "pushscope", "setlocal", "setlocal_0", "setlocal_1",
+    "pop", "setlocal", "setlocal_0", "setlocal_1",
     "setlocal_2", "setlocal_3", "setglobalslot", "deleteproperty",
-    "returnvoid", "kill", "dxns", "dxnslate", "pushwith",
+    "kill", "dxns", "dxnslate", "pushwith",
 )
+_POP2 = ("setproperty", "setslot", "setsuper", "initproperty")
 _UNARY = (
     "coerce", "coerce_a", "coerce_b", "coerce_d", "coerce_i", "coerce_o",
     "coerce_s", "coerce_u", "convert_b", "convert_d", "convert_f",
@@ -80,20 +81,20 @@ _UNARY = (
     "negate", "negate_i", "not", "bitnot", "typeof", "unplus",
     "increment", "decrement", "increment_i", "decrement_i",
     "getproperty", "getsuper", "getslot", "getdescendants", "hasnext",
-    "esc_xattr", "esc_xelem", "checkfilter", "istype", "sxi1", "sxi16",
-    "sxi8", "lf32", "lf64", "li8", "li16", "li32", "lf32x4",
+    "esc_xattr", "esc_xelem", "checkfilter", "istype", "astype", "sxi1",
+    "sxi16", "sxi8", "lf32", "lf64", "li8", "li16", "li32", "lf32x4",
 )
 _BINARY = (
     "add", "add_i", "subtract", "subtract_i", "multiply", "multiply_i",
     "divide", "modulo", "bitand", "bitor", "bitxor", "lshift", "rshift",
     "urshift", "equals", "strictequals", "lessthan", "lessequals",
     "greaterthan", "greaterequals", "instanceof", "nextname", "nextvalue",
-    "hasnext2",
+    "astypelate", "istypelate",
 )
 _ZERO = (
     "nop", "bkpt", "bkptline", "debug", "debugline", "debugfile", "label",
     "timestamp", "inclocal", "inclocal_i", "declocal", "declocal_i",
-    "jump",
+    "jump", "popscope", "returnvoid",
 )
 # argc-dependent: name -> (extra pops beyond argc, pushes)
 _CALLS: Dict[str, Tuple[int, int]] = {
@@ -110,7 +111,6 @@ _CALLS: Dict[str, Tuple[int, int]] = {
     "constructprop": (1, 1),
     "applytype": (1, 1),
     "newarray": (0, 1),
-    "newobject": (2, 1),         # argc key/value pairs
     "newclass": (1, 1),          # base class
 }
 
@@ -121,8 +121,11 @@ _IFS = (
 )
 _TERMINAL = ("returnvoid", "returnvalue", "throw")
 
-# Exception-handler entry: operand stack is cleared by the runtime.
-HANDLER_ENTRY_DEPTH = 0
+# Exception-handler entry: the runtime clears the scope stack and pushes
+# the in-flight exception object onto the operand stack (verified against
+# the game's own catch prologues: `newcatch; dup; setlocal; dup;
+# pushscope; swap; setslot` consumes exactly one stack entry).
+HANDLER_ENTRY_DEPTH = 1
 
 
 def effect(name: str, operands: Tuple[int, ...]) -> Optional[Tuple[int, int]]:
@@ -131,6 +134,15 @@ def effect(name: str, operands: Tuple[int, ...]) -> Optional[Tuple[int, int]]:
         return (0, 1)
     if name in _POP1:
         return (1, 0)
+    if name in _POP2:
+        return (2, 0)
+    if name == "pushscope":
+        return (1, 0)  # value stack -> scope stack
+    if name == "hasnext2":
+        return (2, 2)
+    if name == "newobject":
+        argc = operands[-1] if operands else 0
+        return (2 * argc, 1)
     if name in _UNARY:
         return (1, 1)
     if name in _BINARY:
