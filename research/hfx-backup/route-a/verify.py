@@ -504,21 +504,22 @@ def verify_structure(abc: Abc) -> List[str]:
 def verify_hook(game: Abc, patched: Abc) -> List[str]:
     problems: List[str] = []
 
-    # 1. counts: +19 methods (18 class methods + script init), +1 class,
-    #    +1 script, +19 bodies, instance +1
+    # 1. counts: +24 methods (22 class methods + 2 script inits), +2
+    #    classes (HFXBackup + HFXFormat), +2 scripts, +24 bodies,
+    #    instances +2
     dm = len(patched.methods) - len(game.methods)
-    if dm != 19:
-        problems.append(f"method count grew by {dm}, expected 19")
-    if len(patched.instances) != len(game.instances) + 1:
-        problems.append("instance count did not grow by 1")
-    if len(patched.classes) != len(game.classes) + 1:
-        problems.append("class count did not grow by 1")
-    if len(patched.scripts) != len(game.scripts) + 1:
-        problems.append("script count did not grow by 1")
-    if len(patched.bodies) != len(game.bodies) + 19:
+    if dm != 24:
+        problems.append(f"method count grew by {dm}, expected 24")
+    if len(patched.instances) != len(game.instances) + 2:
+        problems.append("instance count did not grow by 2")
+    if len(patched.classes) != len(game.classes) + 2:
+        problems.append("class count did not grow by 2")
+    if len(patched.scripts) != len(game.scripts) + 2:
+        problems.append("script count did not grow by 2")
+    if len(patched.bodies) != len(game.bodies) + 24:
         problems.append(
             f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
-            "expected 19"
+            "expected 24"
         )
 
     # 2. every pre-existing body's code byte-identical
@@ -702,19 +703,30 @@ def main() -> int:
     print(f"  game ABC: {len(game.bodies)} bodies, {len(gp)} problem(s)")
     for p in gp[:20]:
         print(f"    - {p}")
+    # Baseline problems are pre-existing quirks of the original compiler
+    # output (dead-code jumps into non-instruction offsets). They are
+    # tolerated here, but the patched ABC must not ADD any: everything
+    # below checks the patched problem set against this baseline.
+    baseline = set(gp)
     if gp:
-        rc = 1
+        print(
+            f"  NOTE: {len(gp)} pre-existing baseline quirk(s) tolerated "
+            "(present in the original game ABC)"
+        )
 
     print("[3/4] body verification (patched ABC) ...")
     pp = verify_bodies(patched, "patched", n_base=len(game.bodies))
+    new_problems = [p for p in pp if p not in baseline]
     print(
         f"  patched ABC: {len(patched.bodies)} bodies, "
-        f"{len(pp)} problem(s)"
+        f"{len(pp)} problem(s), {len(new_problems)} new vs baseline"
     )
-    for p in pp[:20]:
+    for p in new_problems[:20]:
         print(f"    - {p}")
-    if pp:
+    if new_problems:
         rc = 1
+    else:
+        print("  PASS no new body problems vs baseline")
 
     print("[4/4] structure + hook contract ...")
     sp = verify_structure(patched)
