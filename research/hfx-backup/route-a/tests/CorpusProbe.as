@@ -6,13 +6,13 @@ package {
 
     public class CorpusProbe extends Sprite {
         public function CorpusProbe() {
-            var a:Object = SharedObject.getLocal("heroFighterX");
-            trace("PROBE: default-path keys=" + count(a));
-            var b:Object = SharedObject.getLocal("heroFighterX", "/");
-            trace("PROBE: slash-path keys=" + count(b));
-            var c:Object = SharedObject.getLocal("heroFighterX", ".");
-            trace("PROBE: dot-path keys=" + count(c));
-            var d:Object = a;
+            var a:SharedObject = SharedObject.getLocal("heroFighterX");
+            trace("PROBE: default-path keys=" + count(a == null ? null : a.data));
+            var b:SharedObject = SharedObject.getLocal("heroFighterX", "/");
+            trace("PROBE: slash-path keys=" + count(b == null ? null : b.data));
+            var c:SharedObject = SharedObject.getLocal("heroFighterX", ".");
+            trace("PROBE: dot-path keys=" + count(c == null ? null : c.data));
+            var d:Object = (a == null ? null : a.data);
             if (count(d) > 0) {
                 var ba:ByteArray = HFXFormat.exportPayload(d);
                 trace("PROBE: exportLen=" + ba.length);
