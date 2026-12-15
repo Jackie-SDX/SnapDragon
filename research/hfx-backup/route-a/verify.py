@@ -46,6 +46,12 @@ sys.path.insert(
 from abcpack import (  # noqa: E402
     Abc,
     AbcError,
+    CONSTANT_MULTINAME_LA,
+    CONSTANT_MULTINAME_L,
+    CONSTANT_RTQNAME,
+    CONSTANT_RTQNAME_A,
+    CONSTANT_RTQNAME_LA,
+    CONSTANT_RTQNAME_L,
     _decode_insns,
     parse_abc,
     serialize,
@@ -114,11 +120,15 @@ _CALLS: Dict[str, Tuple[int, int]] = {
     "newclass": (1, 1),          # base class
 }
 
-_IFS = (
-    "ifeq", "ifne", "iflt", "ifle", "ifgt", "ifge", "ifnge", "ifnle",
-    "ifngt", "ifnge", "ifnlt", "iftrue", "iffalse", "ifstricteq",
-    "ifstrictne",
+# iftrue/iffalse consume a single boolean; every other conditional branch is
+# a comparison that consumes BOTH operands.
+_IF1 = ("iftrue", "iffalse")
+_IF2 = (
+    "ifeq", "ifne", "iflt", "ifle", "ifgt", "ifge",
+    "ifnge", "ifnle", "ifngt", "ifnlt",
+    "ifstricteq", "ifstrictne",
 )
+_IFS = _IF1 + _IF2
 _TERMINAL = ("returnvoid", "returnvalue", "throw")
 
 # Exception-handler entry: the runtime clears the scope stack and pushes
@@ -128,46 +138,99 @@ _TERMINAL = ("returnvoid", "returnvalue", "throw")
 HANDLER_ENTRY_DEPTH = 1
 
 
-def effect(name: str, operands: Tuple[int, ...]) -> Optional[Tuple[int, int]]:
+def runtime_name_pops(abc: Abc) -> Dict[int, int]:
+    """multiname index -> extra operand-stack entries consumed.
+
+    Multinames whose namespace and/or name are supplied at runtime make the
+    consuming instruction pop those values first:
+
+    * RTQName / RTQNameA / MultinameL / MultinameLA -> 1 (the name, or the
+      namespace for RTQName)
+    * RTQNameL / RTQNameLA                          -> 2 (namespace + name)
+
+    Confirmed against the game's own code: body 5's
+    ``setproperty <MultinameL 7630>`` consumes value+object+runtime name.
+    """
+    out: Dict[int, int] = {}
+    for i, m in enumerate(abc.multinames):
+        v = m.v
+        if v is None:
+            continue
+        if v.kind in (
+            CONSTANT_RTQNAME,
+            CONSTANT_RTQNAME_A,
+            CONSTANT_MULTINAME_L,
+            CONSTANT_MULTINAME_LA,
+        ):
+            out[i] = 1
+        elif v.kind in (
+            CONSTANT_RTQNAME_L,
+            CONSTANT_RTQNAME_LA,
+        ):
+            out[i] = 2
+    return out
+
+
+def effect(
+    name: str,
+    operands: Tuple[int, ...],
+    kinds: Tuple[str, ...] = (),
+    runtime: Optional[Dict[int, int]] = None,
+) -> Optional[Tuple[int, int]]:
     """(pops, pushes) for an instruction, or None to skip."""
     if name in _PUSH1:
-        return (0, 1)
-    if name in _POP1:
-        return (1, 0)
-    if name in _POP2:
-        return (2, 0)
-    if name == "pushscope":
-        return (1, 0)  # value stack -> scope stack
-    if name == "hasnext2":
-        return (2, 2)
-    if name == "newobject":
+        base = (0, 1)
+    elif name in _POP1:
+        base = (1, 0)
+    elif name in _POP2:
+        base = (2, 0)
+    elif name == "pushscope":
+        base = (1, 0)  # value stack -> scope stack
+    elif name == "hasnext2":
+        # register-based: operands are (vobject, vindex) local slots, the
+        # boolean result is the only stack effect (derived from the game's
+        # own for-in loops, where the loop check block is entered with an
+        # empty operand stack).
+        base = (0, 1)
+    elif name == "newobject":
         argc = operands[-1] if operands else 0
-        return (2 * argc, 1)
-    if name in _UNARY:
-        return (1, 1)
-    if name in _BINARY:
-        return (2, 1)
-    if name in _ZERO:
-        return (0, 0)
-    if name in _CALLS:
+        base = (2 * argc, 1)
+    elif name in _UNARY:
+        base = (1, 1)
+    elif name in _BINARY:
+        base = (2, 1)
+    elif name in _ZERO:
+        base = (0, 0)
+    elif name in _CALLS:
         extra, pushes = _CALLS[name]
         argc = operands[-1] if operands else 0
-        return (argc + extra, pushes)
-    if name in _IFS:
-        return (1, 0)
-    if name == "lookupswitch":
-        return (1, 0)
-    if name == "returnvalue":
-        return (1, 0)
-    if name == "throw":
-        return (1, 0)
-    if name in ("sf32", "sf64", "si8", "si16", "si32", "sf32x4"):
-        return (2, 0)
-    if name in ("dup",):
-        return (1, 2)
-    if name == "swap":
-        return (2, 2)
-    return None  # unknown — reported separately
+        base = (argc + extra, pushes)
+    elif name in _IFS:
+        base = (1, 0)
+    elif name == "lookupswitch":
+        base = (1, 0)
+    elif name == "returnvalue":
+        base = (1, 0)
+    elif name == "throw":
+        base = (1, 0)
+    elif name in ("sf32", "sf64", "si8", "si16", "si32", "sf32x4"):
+        base = (2, 0)
+    elif name == "dup":
+        base = (1, 2)
+    elif name == "swap":
+        base = (2, 2)
+    else:
+        return None  # unknown — reported separately
+
+    # runtime multinames consume their name/namespace inputs first
+    extra_pops = 0
+    if runtime:
+        for kind, val in zip(kinds, operands):
+            if kind == "multiname":
+                extra_pops += runtime.get(val, 0)
+    if extra_pops:
+        base = (base[0] + extra_pops, base[1])
+    return base
 
 
 # ---------------------------------------------------------------------------
@@ -175,7 +238,13 @@ def effect(name: str, operands: Tuple[int, ...]) -> Optional[Tuple[int, int]]:
 # ---------------------------------------------------------------------------
 
 
-def verify_body(abc: Abc, body, problems: List[str], strict_dead: bool) -> None:
+def verify_body(
+    abc: Abc,
+    body,
+    problems: List[str],
+    strict_dead: bool,
+    runtime: Dict[int, int],
+) -> None:
     mid = body.v.method
     tag = f"method {mid}"
     code = body.v.code
@@ -282,7 +351,7 @@ def verify_body(abc: Abc, body, problems: List[str], strict_dead: bool) -> None:
                     f"{tag}: local l{val} >= local_count {local_count} "
                     f"at 0x{i.offset:x} ({name})"
                 )
-        if effect(name, i.operands) is None:
+        if effect(name, i.operands, i.kinds, runtime) is None:
             unknown_ops.append(name)
 
     if unknown_ops:
@@ -317,7 +386,7 @@ def verify_body(abc: Abc, body, problems: List[str], strict_dead: bool) -> None:
         d = depth[idx]
         ins = insns[idx]
         name = ins.info.name
-        pops, pushes = effect(name, ins.operands)
+        pops, pushes = effect(name, ins.operands, ins.kinds, runtime)
         if d < pops:
             problems.append(
                 f"{tag}: stack underflow at 0x{ins.offset:x} ({name}): "
@@ -355,6 +424,7 @@ def verify_body(abc: Abc, body, problems: List[str], strict_dead: bool) -> None:
 
 def verify_bodies(abc: Abc, label: str, n_base: int) -> List[str]:
     problems: List[str] = []
+    runtime = runtime_name_pops(abc)
     seen_mid: Dict[int, int] = {}
     for bi, body in enumerate(abc.bodies):
         mid = body.v.method
@@ -367,7 +437,9 @@ def verify_bodies(abc: Abc, label: str, n_base: int) -> List[str]:
         if mid >= len(abc.methods):
             problems.append(f"body {bi}: method {mid} out of range")
             continue
-        verify_body(abc, body, problems, strict_dead=(bi >= n_base))
+        verify_body(
+            abc, body, problems, strict_dead=(bi >= n_base), runtime=runtime
+        )
     return problems
 
 
