@@ -7,6 +7,7 @@ package {
     import com.milkmangames.nativeextensions.GoViral;
     import com.milkmangames.nativeextensions.CoreMobile;
     import com.jirbo.airadc.AirAdColony;
+    import com.milkmangames.nativeextensions.android.AndroidIAB;
     import flash.media.AudioPlaybackMode;
 
     /**
@@ -19,7 +20,7 @@ package {
     public class StubRoot extends Sprite {
         public var refs:Array = [
             Chartboost, ChartboostEvent, CBLocation, GoViral, CoreMobile,
-            AirAdColony, AudioPlaybackMode
+            AirAdColony, AudioPlaybackMode, AndroidIAB
         ];
 
         public function StubRoot() {
