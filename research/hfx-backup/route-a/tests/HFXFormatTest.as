@@ -99,6 +99,58 @@ package {
                 trace("HFXFMT: SKIP sharedobject (" + e.message + ")");
             }
 
+            // --- fuzz: garbage bytes must be rejected, never throw ------
+            // Deterministic xorshift32 byte stream (no Math.random, so the
+            // run is reproducible).
+            var seed:uint = 0x2545F491;
+            var fuzzThrows:int = 0;
+            var fuzzAccepted:int = 0;
+            for (var fi:int = 0; fi < 512; fi++) {
+                var len:int = fi % 40;
+                var gb:ByteArray = new ByteArray();
+                for (var bi:int = 0; bi < len; bi++) {
+                    seed ^= seed << 13;
+                    seed ^= seed >>> 17;
+                    seed ^= seed << 5;
+                    gb.writeByte(seed & 0x7F);
+                }
+                gb.position = 0;
+                try {
+                    if (HFXFormat.importPayload(gb) != null) {
+                        fuzzAccepted++;
+                    }
+                } catch (e2:Error) {
+                    fuzzThrows++;
+                }
+            }
+            check(fuzzThrows == 0,
+                  "fuzz random bytes never throw (" + fuzzThrows + ")");
+            check(fuzzAccepted == 0,
+                  "fuzz random bytes never accepted (" + fuzzAccepted + ")");
+
+            // magic-correct + garbage tail: readObject may fail (contained
+            // -> null) or decode something; it must never throw out.
+            var tailThrows:int = 0;
+            for (var ti:int = 0; ti < 256; ti++) {
+                var tb:ByteArray = new ByteArray();
+                tb.writeUTFBytes(HFXFormat.MAGIC);
+                var tlen:int = ti % 24;
+                for (var tj:int = 0; tj < tlen; tj++) {
+                    seed ^= seed << 13;
+                    seed ^= seed >>> 17;
+                    seed ^= seed << 5;
+                    tb.writeByte(seed & 0x7F);
+                }
+                tb.position = 0;
+                try {
+                    HFXFormat.importPayload(tb);
+                } catch (e3:Error) {
+                    tailThrows++;
+                }
+            }
+            check(tailThrows == 0,
+                  "fuzz magic+garbage never throws (" + tailThrows + ")");
+
             trace(fails == 0
                 ? "HFXFMT: ALL PASS"
                 : "HFXFMT: " + fails + " FAILURES");

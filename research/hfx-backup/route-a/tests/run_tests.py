@@ -12,8 +12,11 @@ Tests:
      Emits ``HOOKT: PASS|FAIL <name>`` per check.
   3. Game regression (optional) — the real grafted game must produce the
      same *set* of runtime errors as the unhooked control build.
+  4. Verifier mutation test — re-introduce the original VerifyError #1107
+     defect (one method reachable from two classes) on an in-memory copy
+     of the patched ABC and prove the one-owner-per-method guard flags it.
 
-Both ActionScript tests run headlessly: they execute their checks in the
+All ActionScript tests run headlessly: they execute their checks in the
 document-class constructor and report through trace(), which Ruffle writes
 to stdout/stderr as ``avm_trace`` log lines.
 
@@ -195,6 +198,73 @@ def game_regression(ruffle: str) -> Tuple[bool, List[str]]:
 
 
 # ---------------------------------------------------------------------------
+# verifier mutation test: the one-owner guard must catch bug #2
+# ---------------------------------------------------------------------------
+
+
+def verifier_mutation_test() -> Tuple[bool, List[str]]:
+    """Re-introduce VerifyError bug #2 and prove the guard flags it.
+
+    Bug #2: ``MainTimeline.onEnterFrame`` pointed straight at
+    ``HFXBackup.tick``, so one method was reachable from two classes and
+    the second ``newclass`` failed with VerifyError #1107. The patch now
+    clones the entry point (``clone_method``) and ``verify.py`` asserts no
+    method has two owners. This test mutates the *in-memory* copy of the
+    patched ABC back to the buggy wiring and asserts ``method_owners()``
+    reports the shared method — i.e. the guard is not vacuous.
+    """
+    abc_path = os.path.join(_BUILD, "HeroFighterX_patched.abc")
+    manifest_path = os.path.join(_BUILD, "manifest.json")
+    if not (os.path.exists(abc_path) and os.path.exists(manifest_path)):
+        return True, ["SKIP (run build.py first)"]
+
+    sys.path.insert(0, _ROUTE_A)
+    import json
+
+    import abcpack
+
+    with open(abc_path, "rb") as f:
+        abc = abcpack.parse_abc(f.read())
+    with open(manifest_path) as f:
+        hook = json.load(f)["hook"]
+    tick = hook["feature_entry_method"]
+
+    def shared(a) -> Dict[int, List[str]]:
+        return {
+            m: sorted(set(o))
+            for m, o in abcpack.method_owners(a).items()
+            if len(set(o)) > 1
+        }
+
+    notes = [f"feature entry method {tick}"]
+    clean = shared(abc)
+    if clean:
+        return False, notes + [
+            f"FAIL patched ABC already shares methods: {clean}"
+        ]
+
+    # Re-create the bug: onEnterFrame -> HFXBackup.tick (two owners).
+    mutated = False
+    for inst in abc.instances:
+        if abc.multiname_str(inst.v.name_index) != hook["hooked_class"]:
+            continue
+        for t in inst.v.traits:
+            if abc.multiname_str(t.v.name_index) == hook["hooked_trait"]:
+                t.v.method_index = tick
+                mutated = True
+    if not mutated:
+        return False, notes + ["FAIL could not locate hook trait to mutate"]
+
+    bad = shared(abc)
+    if tick not in bad:
+        return False, notes + [
+            f"FAIL guard did not flag shared method {tick}: {bad}"
+        ]
+    notes.append(f"PASS guard flags re-introduced shared method: {bad}")
+    return True, notes
+
+
+# ---------------------------------------------------------------------------
 
 
 def main() -> int:
@@ -208,7 +278,7 @@ def main() -> int:
         raise SystemExit(f"missing ruffle binary: {args.ruffle} (set RUFFLE)")
 
     rc = 0
-    print("[1/3] HFXFormatTest (save format)")
+    print("[1/4] HFXFormatTest (save format)")
     swf = build_format_test()
     ok, checks = check_trace_report(
         run_ruffle(swf, args.ruffle, 12), "HFXFMT"
@@ -218,7 +288,7 @@ def main() -> int:
     print(f"      -> {'PASS' if ok else 'FAIL'}")
     rc |= 0 if ok else 1
 
-    print("[2/3] HookTest (hook + overlay contract)")
+    print("[2/4] HookTest (hook + overlay contract)")
     swf = build_hook_test()
     ok, checks = check_trace_report(
         run_ruffle(swf, args.ruffle, 12), "HOOKT"
@@ -228,7 +298,7 @@ def main() -> int:
     print(f"      -> {'PASS' if ok else 'FAIL'}")
     rc |= 0 if ok else 1
 
-    print("[3/3] game regression (control vs treatment)")
+    print("[3/4] game regression (control vs treatment)")
     if args.skip_game:
         print("      SKIP (--skip-game)")
     else:
@@ -237,6 +307,13 @@ def main() -> int:
             print("      " + n)
         print(f"      -> {'PASS' if ok else 'FAIL'}")
         rc |= 0 if ok else 1
+
+    print("[4/4] verifier mutation test (one-owner guard)")
+    ok, notes = verifier_mutation_test()
+    for n in notes:
+        print("      " + n)
+    print(f"      -> {'PASS' if ok else 'FAIL'}")
+    rc |= 0 if ok else 1
 
     print("TESTS:", "PASS" if rc == 0 else "FAIL")
     return rc

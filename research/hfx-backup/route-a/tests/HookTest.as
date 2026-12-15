@@ -139,6 +139,21 @@ package {
 
             var importBtn:Sprite = findButton(layer, "IMPORT");
             check(importBtn != null, "import button exists");
+            if (importBtn != null) {
+                var istatusBefore:String = statusText(layer);
+                var importThrew:Boolean = false;
+                try {
+                    importBtn.dispatchEvent(
+                        new MouseEvent(MouseEvent.CLICK));
+                } catch (e4:Error) {
+                    importThrew = true;
+                }
+                check(!importThrew, "import click contained");
+                var istatusAfter:String = statusText(layer);
+                check(istatusAfter != istatusBefore,
+                    "import click reported in status (" +
+                    istatusAfter + ")");
+            }
 
             // 8. game-side exception: overlay still updates, error rethrows
             tl.throwOnOrig = true;
