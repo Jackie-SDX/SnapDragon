@@ -10,9 +10,20 @@ Tests:
   2. HookTest      — ENTER_FRAME hook + overlay contract against the stub
      MainTimeline (same public members as the game's root class).
      Emits ``HOOKT: PASS|FAIL <name>`` per check.
-  3. Game regression (optional) — the real grafted game must produce the
+  3. Save fixture round-trip (Bug #4) — seed Ruffle's SharedObject store
+     with the real 3594-byte ``heroFighterX.sol`` fixture and prove that
+     ``HFXBackup.openSave()`` reads the game's actual save (52 keys, the
+     default-localPath fix) and that ``applyImport`` restores it
+     byte-identically.  Run twice: run A against the seeded fixture,
+     run B against the file run A flushed back — the exported payload
+     stash must be byte-identical across runs (disk fidelity).
+     Emits ``HFXFIX: PASS|FAIL <name>`` per check.
+  4. Game regression (optional) — the real grafted game must produce the
      same *set* of runtime errors as the unhooked control build.
-  4. Verifier mutation test — re-introduce the original VerifyError #1107
+  5. Marked boot (optional) — the test-only marker-instrumented treatment
+     must positively show tick -> onEnterFrame_orig -> HFXEntry.frame ->
+     update executing inside the real game ABC, with no VerifyError #1107.
+  6. Verifier mutation test — re-introduce the original VerifyError #1107
      defect (one method reachable from two classes) on an in-memory copy
      of the patched ABC and prove the one-owner-per-method guard flags it.
 
