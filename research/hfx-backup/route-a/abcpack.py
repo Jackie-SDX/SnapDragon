@@ -1089,7 +1089,13 @@ def remap_code(
             m = maps.get(kind)
             if m is None:
                 return val
-            if val == 0:
+            # Constant-pool references (multiname/string/…) use index 0 as the
+            # "none" sentinel, so 0 must stay 0. Method and class indices are
+            # real element references where 0 is the FIRST element (never
+            # "none"), so they are always remapped — otherwise a feature whose
+            # first class is referenced (e.g. `newclass 0`) would keep index 0
+            # and resolve to the game's class 0 after grafting.
+            if val == 0 and kind not in ("method", "class"):
                 return 0
             try:
                 return m[val]
@@ -1189,10 +1195,16 @@ def _remap_trait(t: TraitV, maps: Dict[str, Dict[int, int]]) -> TraitV:
         return maps["multiname"].get(i, i) if i else i
 
     def meth(i: int) -> int:
-        return maps["method"].get(i, i) if i else i
+        # method_index is a real element reference (0 = first method), never a
+        # "none" sentinel, so it is always remapped.
+        return maps["method"].get(i, i)
 
     def cls(i: int) -> int:
-        return maps["class"].get(i, i) if i else i
+        # class_index is a real element reference (0 = first class), never a
+        # "none" sentinel, so it is always remapped. Only TRAIT_CLASS traits
+        # serialize class_index; for every other trait kind the field is
+        # unused, so remapping it here is a harmless no-op.
+        return maps["class"].get(i, i)
 
     def meta(i: int) -> int:
         return maps["metadata"].get(i, i) if i else i
