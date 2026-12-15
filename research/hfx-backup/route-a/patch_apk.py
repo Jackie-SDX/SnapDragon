@@ -55,7 +55,14 @@ def rebuild_zip(src_apk: str, member: str, new_content: bytes, out_apk: str) -> 
 
 
 def _run(cmd, **kw) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw)
+    try:
+        return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw)
+    except subprocess.CalledProcessError as e:
+        tail = (e.stderr or e.stdout or "").strip().splitlines()[-6:]
+        raise SystemExit(
+            f"command failed ({e.returncode}): {' '.join(cmd[:3])} …\n"
+            + "\n".join(tail)
+        )
 
 
 def ensure_keystore(path: str) -> None:
@@ -97,7 +104,7 @@ def align_and_sign(
                 "apksigner", "sign",
                 "--ks", keystore,
                 "--ks-pass", f"pass:{storepass}",
-                "--key-pass", f"keypass:{keypass}",
+                "--key-pass", f"pass:{keypass}",
                 "--ks-key-alias", alias,
                 "--out", out_apk,
                 aligned,
