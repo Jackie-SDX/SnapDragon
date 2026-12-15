@@ -50,6 +50,7 @@ MARK_CTOR = "HFXBACKUP_CTOR"
 MARK_BUILD = "HFXBACKUP_BUILD"
 MARK_MAKEBTN = "HFXBACKUP_MAKEBTN"
 MARK_RELAYOUT = "HFXBACKUP_RELAYOUT"
+MARK_SHOW = "HFXBACKUP_SHOW"
 
 
 def build_marked_feature() -> bytes:
@@ -119,6 +120,11 @@ def build_marked_feature() -> bytes:
             f'            trace("{MARK_UPDATE}");\n',
         ),
         (
+            "            var show:Boolean = (tl.page == tl.c_options);\n",
+            "            var show:Boolean = (tl.page == tl.c_options);\n"
+            f'            trace("{MARK_SHOW} " + show);\n',
+        ),
+        (
             "                    HFXEntry.frame(tl);\n"
             "                }\n"
             "            } catch (err:Error) {\n"
@@ -184,7 +190,7 @@ def build_marked_feature() -> bytes:
     pool = " ".join(e.v for e in chk.strings if isinstance(e.v, str))
     for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL,
               MARK_UPDATE, MARK_UPDATE_ERR, MARK_RETHROW,
-              MARK_CTOR, MARK_BUILD, MARK_MAKEBTN, MARK_RELAYOUT):
+              MARK_CTOR, MARK_BUILD, MARK_MAKEBTN, MARK_RELAYOUT, MARK_SHOW):
         if m not in pool:
             raise SystemExit(f"marker missing from compiled abc: {m}")
     if not (abcpack.serialize(chk) == abc and abcpack.serialize(chk, reencode=True) == abc):
