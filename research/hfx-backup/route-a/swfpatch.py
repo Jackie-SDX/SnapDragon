@@ -89,7 +89,7 @@ def replace_doabc(data: bytes, new_abc: bytes) -> bytes:
     pos = header_len
     n = len(body)
     while pos + 2 <= n:
-        start = pos
+        hdr_start = pos
         hdr = struct.unpack("<H", body[pos : pos + 2])[0]
         code = hdr >> 6
         length = hdr & 0x3F
@@ -98,6 +98,7 @@ def replace_doabc(data: bytes, new_abc: bytes) -> bytes:
         if long_form:
             length = struct.unpack("<I", body[pos : pos + 4])[0]
             pos += 4
+        hdr_bytes = bytes(body[hdr_start:pos])  # original header, as written
         content = bytes(body[pos : pos + length])
         pos += length
 
@@ -110,15 +111,21 @@ def replace_doabc(data: bytes, new_abc: bytes) -> bytes:
             )
             content = new_content
             replaced = True
-
-        new_len = len(content)
-        if new_len < 0x3F:
-            out += struct.pack("<H", (code << 6) | new_len)
+            # Re-encode ONLY this tag's header (its length changed). The
+            # original game SWF writes long-form headers even for tiny tags
+            # (1254 of 1262); re-encoding untouched tags to minimal form
+            # made Adobe AIR reject the file at launch (reproduced under
+            # redroid Android 15: control build with byte-identical tag
+            # payloads but minimal headers dies instantly, original lives).
+            new_len = len(content)
+            if new_len < 0x3F and not long_form:
+                out += struct.pack("<H", (code << 6) | new_len)
+            else:
+                out += struct.pack("<H", (code << 6) | 0x3F)
+                out += struct.pack("<I", new_len)
         else:
-            out += struct.pack("<H", (code << 6) | 0x3F)
-            out += struct.pack("<I", new_len)
+            out += hdr_bytes  # untouched tag: keep original header bytes
         out += content
-        del start  # unused
     if not replaced:
         raise SwfError("DoABC tag not found during rebuild")
 
