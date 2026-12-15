@@ -52,6 +52,7 @@ MARK_MAKEBTN = "HFXBACKUP_MAKEBTN"
 MARK_RELAYOUT = "HFXBACKUP_RELAYOUT"
 MARK_SHOW = "HFXBACKUP_SHOW"
 MARK_ENTRY = "HFXBACKUP_ENTRY"
+MARK_PROBE = "HFXBACKUP_PROBE"
 
 
 def build_marked_feature() -> bytes:
@@ -81,6 +82,8 @@ def build_marked_feature() -> bytes:
             sib_src = sib_src.replace(
                 old,
                 f'            trace("{MARK_ENTRY}PRE");\n'
+                "            HFXBackup.probe();\n"
+                f'            trace("{MARK_ENTRY}PROBE");\n'
                 + old
                 + f'            trace("{MARK_ENTRY}POST");\n',
             )
@@ -127,6 +130,13 @@ def build_marked_feature() -> bytes:
             f'                trace("{MARK_RETHROW}");\n'
             "                throw origError;\n"
             "            }",
+        ),
+        (
+            "        public static function update(tl:MainTimeline):void {\n",
+            "        public static function probe():void {\n"
+            f'            trace("{MARK_PROBE}");\n'
+            "        }\n\n"
+            "        public static function update(tl:MainTimeline):void {\n",
         ),
         (
             "        public static function update(tl:MainTimeline):void {\n",
@@ -211,7 +221,7 @@ def build_marked_feature() -> bytes:
     for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL,
               MARK_UPDATE, MARK_UPDATE_ERR, MARK_RETHROW,
               MARK_CTOR, MARK_BUILD, MARK_MAKEBTN, MARK_RELAYOUT, MARK_SHOW,
-              MARK_ENTRY):
+              MARK_ENTRY, MARK_PROBE):
         if m not in pool:
             raise SystemExit(f"marker missing from compiled abc: {m}")
     if not (abcpack.serialize(chk) == abc and abcpack.serialize(chk, reencode=True) == abc):
