@@ -117,6 +117,66 @@ package {
             return a == b;
         }
 
+        /**
+         * Order-insensitive content fingerprint of a decoded save graph.
+         *
+         * Used to compare the save across two *processes*: the player does
+         * not preserve key order when re-encoding a ``.sol`` (measured: two
+         * runs differ in thousands of bytes while holding the same 52 keys),
+         * so byte equality is the wrong assertion for cross-run fidelity.
+         * Keys are sorted and values are stringified with type tags, then
+         * hashed with a 32-bit rolling polynomial hash.
+         */
+        private static function canon(o:Object, out:Array):void {
+            if (o == null) {
+                out.push("null;");
+                return;
+            }
+            var t:String = typeof o;
+            if (t == "object") {
+                var arr:Array = o as Array;
+                if (arr != null) {
+                    out.push("[");
+                    for each (var e:Object in arr) {
+                        canon(e, out);
+                    }
+                    out.push("]");
+                    return;
+                }
+                var keys:Array = [];
+                for (var k:String in o) {
+                    keys.push(k);
+                }
+                keys.sort();
+                out.push("{");
+                for each (var key:String in keys) {
+                    out.push(key, "=");
+                    canon(o[key], out);
+                    out.push(",");
+                }
+                out.push("}");
+                return;
+            }
+            out.push(t, ":", String(o), ";");
+        }
+
+        private static function fingerprint(o:Object):String {
+            var parts:Array = [];
+            canon(o, parts);
+            var s:String = parts.join("");
+            // Rolling polynomial hash (base 33), kept inside the exact
+            // integer range of AS3 Numbers (h*33 < 2^37 < 2^53).
+            var h:Number = 5381;
+            for (var i:int = 0; i < s.length; i++) {
+                h = (h * 33 + (s.charCodeAt(i) & 0xFFFF)) % 4294967296;
+            }
+            var hex:String = h.toString(16);
+            while (hex.length < 8) {
+                hex = "0" + hex;
+            }
+            return hex;
+        }
+
         public function SaveFixture() {
             try {
                 // --- 1. the game's save must be readable (Bug #4) --------
@@ -130,6 +190,10 @@ package {
                 var slash:SharedObject = SharedObject.getLocal("heroFighterX", "/");
                 trace("HFXFIX: INFO defaultKeys=" + keys
                     + " slashKeys=" + countKeys(slash != null ? slash.data : null));
+                // Content fingerprint of the save as loaded: the runner
+                // compares it with the next run's, i.e. across the disk
+                // round trip (the .sol bytes themselves are not canonical).
+                trace("HFXFIX: INFO fingerprint=" + fingerprint(opened.data));
 
                 // --- 2. payload format -----------------------------------
                 var payload:ByteArray = HFXFormat.exportPayload(opened.data);
@@ -147,24 +211,53 @@ package {
                     + " p2Len=" + (p2 != null ? p2.length : -1));
 
                 // --- 3. export -> import -> applyImport round trip --------
+                //
+                // Deliberately NOT a no-op round trip: the payload is mutated
+                // with a sentinel key first, so the test proves applyImport
+                // actually rewrites the save (53 keys), then proves the
+                // original save is restored exactly (52 keys, no sentinel,
+                // deep value equality against a pre-import snapshot).
                 payload.position = 0;
-                var err:String = HFXBackup.applyImport(HFXFormat.importPayload(payload));
-                var again:SharedObject = HFXBackup.openSave();
-                trace("HFXFIX: " + (err == null && countKeys(again.data) == 52
-                    && deepEquals(opened.data, again.data) ? "PASS" : "FAIL")
+                var snap:Object = HFXFormat.importPayload(payload);
+                var mutated:Object = HFXFormat.importPayload(payload);
+                mutated.__HFX_TEST__ = "sentinel";
+
+                var writeErr:String = HFXBackup.applyImport(mutated);
+                var written:SharedObject = HFXBackup.openSave();
+                trace("HFXFIX: " + (writeErr == null
+                    && countKeys(written.data) == 53
+                    && written.data.__HFX_TEST__ == "sentinel"
+                    ? "PASS" : "FAIL")
+                    + " applyImport rewrites save (keys="
+                    + countKeys(written.data) + " expect=53)");
+
+                var restoreErr:String = HFXBackup.applyImport(snap);
+                var restored:SharedObject = HFXBackup.openSave();
+                trace("HFXFIX: " + (restoreErr == null
+                    && countKeys(restored.data) == 52
+                    && !("__HFX_TEST__" in restored.data)
+                    && deepEquals(snap, restored.data)
+                    ? "PASS" : "FAIL")
                     + " export/import round trip restores save");
 
                 // --- 4. malformed payload rejected, save untouched --------
                 // Both sides are encoded from the SAME in-memory graph, so a
                 // byte comparison here is exact (no codec canonicality needed).
-                var beforeBad:ByteArray = HFXFormat.exportPayload(again.data);
+                var beforeBad:ByteArray = HFXFormat.exportPayload(restored.data);
                 var garbage:ByteArray = new ByteArray();
                 garbage.writeUTFBytes("NOTAHFXS");
                 var badErr:String = HFXBackup.applyImport(HFXFormat.importPayload(garbage));
+                var junk:ByteArray = new ByteArray();
+                junk.writeUTFBytes(HFXFormat.MAGIC);
+                junk.writeByte(0xFF); junk.writeByte(0xFF); junk.writeByte(0xFF);
+                var junkErr:String = HFXBackup.applyImport(HFXFormat.importPayload(junk));
                 var afterBad:ByteArray =
                     HFXFormat.exportPayload(HFXBackup.openSave().data);
-                trace("HFXFIX: " + (badErr != null && bytesEq(beforeBad, afterBad)
-                    ? "PASS" : "FAIL") + " malformed import rejected, save untouched");
+                trace("HFXFIX: " + (badErr != null && junkErr != null
+                    && bytesEq(beforeBad, afterBad)
+                    ? "PASS" : "FAIL")
+                    + " malformed import rejected, save untouched"
+                    + " (badErr=" + badErr + " junkErr=" + junkErr + ")");
 
                 // --- 5. applyImport's flush must persist the save ---------
                 // (the runner diffs the resulting .sol across two runs)
