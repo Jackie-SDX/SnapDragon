@@ -109,21 +109,17 @@ def build_marked_feature() -> bytes:
             "            }",
         ),
         (
-            "        private static function update(tl:MainTimeline):void {\n",
-            "        private static function update(tl:MainTimeline):void {\n"
+            "        public static function update(tl:MainTimeline):void {\n",
+            "        public static function update(tl:MainTimeline):void {\n"
             f'            trace("{MARK_UPDATE}");\n',
         ),
         (
-            "            try {\n"
-            "                if (tl != null) {\n"
-            "                    update(tl);\n"
+            "                    HFXBackup.update(tl);\n"
             "                }\n"
             "            } catch (err:Error) {\n"
             "                // The overlay must never break the game loop.\n"
             "            }",
-            "            try {\n"
-            "                if (tl != null) {\n"
-            "                    update(tl);\n"
+            "                    HFXBackup.update(tl);\n"
             "                }\n"
             "            } catch (err:Error) {\n"
             f'                trace("{MARK_UPDATE_ERR} " + err);\n'

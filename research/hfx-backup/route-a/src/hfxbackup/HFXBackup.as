@@ -55,7 +55,14 @@ package hfxbackup {
             }
             try {
                 if (tl != null) {
-                    update(tl);
+                    // Qualified call on purpose: tick executes with the
+                    // GAME's scope chain (the game dispatches us as its
+                    // own onEnterFrame), so an unqualified update() would
+                    // resolve against MainTimeline's scope and fail with
+                    // #1065. Going through the class object puts
+                    // HFXBackup's class scope on the chain, where the
+                    // private statics live.
+                    HFXBackup.update(tl);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
@@ -67,7 +74,7 @@ package hfxbackup {
 
         private static var _layer:HFXBackup = null;
 
-        private static function update(tl:MainTimeline):void {
+        public static function update(tl:MainTimeline):void {
             var show:Boolean = (tl.page == tl.c_options);
             if (_layer == null) {
                 if (!show) {
