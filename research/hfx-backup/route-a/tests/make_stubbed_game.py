@@ -122,7 +122,12 @@ def build_marked_feature() -> bytes:
         ),
         (
             "            var show:Boolean = (tl.page == tl.c_options);\n",
-            "            var show:Boolean = (tl.page == tl.c_options);\n"
+            f'            trace("{MARK_SHOW}PRE TLNULL=" + (tl == null));\n'
+            "            var pg:* = tl.page;\n"
+            f'            trace("{MARK_SHOW} PAGE=" + pg);\n'
+            "            var co:* = tl.c_options;\n"
+            f'            trace("{MARK_SHOW} COPT=" + co);\n'
+            "            var show:Boolean = (pg == co);\n"
             f'            trace("{MARK_SHOW} " + show);\n',
         ),
         (
