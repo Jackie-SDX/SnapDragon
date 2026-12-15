@@ -53,6 +53,7 @@ from abcpack import (  # noqa: E402
     CONSTANT_RTQNAME_LA,
     CONSTANT_RTQNAME_L,
     _decode_insns,
+    method_owners,
     parse_abc,
     serialize,
 )
@@ -504,22 +505,47 @@ def verify_structure(abc: Abc) -> List[str]:
 def verify_hook(game: Abc, patched: Abc) -> List[str]:
     problems: List[str] = []
 
-    # 1. counts: +28 methods (25 class methods + 3 script inits), +3
-    #    classes (HFXBackup + HFXFormat + HFXEntry trampoline), +3
-    #    scripts, +28 bodies, instances +3
+    # 1. counts: +29 methods (28 feature methods = 25 class methods +
+    #    3 script inits, plus 1 private copy of the entry point for the
+    #    game's onEnterFrame — AVM2 forbids one method owned by two
+    #    classes), +3 classes (HFXBackup + HFXFormat + HFXEntry trampoline),
+    #    +3 scripts, +29 bodies, instances +3
     dm = len(patched.methods) - len(game.methods)
-    if dm != 28:
-        problems.append(f"method count grew by {dm}, expected 28")
+    if dm != 29:
+        problems.append(f"method count grew by {dm}, expected 29")
     if len(patched.instances) != len(game.instances) + 3:
         problems.append("instance count did not grow by 3")
     if len(patched.classes) != len(game.classes) + 3:
         problems.append("class count did not grow by 3")
     if len(patched.scripts) != len(game.scripts) + 3:
         problems.append("script count did not grow by 3")
-    if len(patched.bodies) != len(game.bodies) + 28:
+    if len(patched.bodies) != len(game.bodies) + 29:
         problems.append(
             f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
-            "expected 28"
+            "expected 29"
+        )
+
+    # 1b. one owner per method: a method reachable from two classes makes
+    #     the second class's `newclass` throw VerifyError #1107 at runtime
+    #     (Ruffle/AVM2 bind each method to a single bound_class). The game
+    #     baseline must already satisfy this, so any hit is patch-induced.
+    def shared(abc: Abc) -> Dict[int, List[str]]:
+        return {
+            m: sorted(set(o))
+            for m, o in method_owners(abc).items()
+            if len(set(o)) > 1
+        }
+
+    base_shared = shared(game)
+    if base_shared:
+        problems.append(
+            f"game baseline already shares methods: {base_shared}"
+        )
+    newly_shared = shared(patched)
+    if newly_shared:
+        problems.append(
+            f"methods reachable from more than one class/script: "
+            f"{newly_shared}"
         )
 
     # 2. every pre-existing body's code byte-identical

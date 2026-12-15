@@ -134,29 +134,37 @@ def step_graft(game_abc: bytes, feature_abc: bytes) -> Tuple[abcpack.Abc, Dict]:
     if tick_idx is None:
         raise SystemExit(f"static trait missing: {FEATURE_TRAIT}")
 
+    # AVM2 binds a method to a single class: pointing the game's
+    # onEnterFrame straight at HFXBackup.tick would make the method
+    # reachable from two classes, and the second `newclass` then fails with
+    # VerifyError #1107. Give the game its own copy of the entry point and
+    # hook that instead; HFXBackup keeps its own trait untouched.
+    hook_idx = abcpack.clone_method(out, tick_idx)
+
     # Swap the game's onEnterFrame trait; keep the original under an alias.
     original, alias_pos = abcpack.apply_method_hook(
-        out, GAME_CLASS, HOOK_METHOD, ALIAS_METHOD, tick_idx
+        out, GAME_CLASS, HOOK_METHOD, ALIAS_METHOD, hook_idx
     )
 
     # The hook method runs in the game class's scope context: align its
     # declared scope depths with the original method's context while
     # preserving the body's own push budget.
     orig_body = out.method_body_for(original)
-    tick_body = out.method_body_for(tick_idx)
-    if orig_body is None or tick_body is None:
+    hook_body = out.method_body_for(hook_idx)
+    if orig_body is None or hook_body is None:
         raise SystemExit("missing method bodies for scope alignment")
-    ob, tb = orig_body.v, tick_body.v
+    ob, tb = orig_body.v, hook_body.v
     tb.init_scope = ob.init_scope
     tb.max_scope = ob.init_scope + (tb.max_scope - tb.init_scope)
-    tick_body.raw = None
+    hook_body.raw = None
 
     info = {
         "hooked_class": GAME_CLASS,
         "hooked_trait": HOOK_METHOD,
         "alias_trait": ALIAS_METHOD,
         "original_method": original,
-        "replacement_method": tick_idx,
+        "replacement_method": hook_idx,
+        "feature_entry_method": tick_idx,
         "alias_trait_position": alias_pos,
         "declared_scope": [tb.init_scope, tb.max_scope],
         "original_scope": [ob.init_scope, ob.max_scope],

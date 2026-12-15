@@ -1484,6 +1484,91 @@ def graft(game: Abc, mine: Abc) -> Abc:
 # ---------------------------------------------------------------------------
 
 
+def clone_method(abc: Abc, method_index: int) -> int:
+    """Duplicate ``method_index`` (method_info + method body), return the copy.
+
+    AVM2 binds a method to exactly one class: when the same method is
+    reachable from two classes' traits, the second class's ``newclass``
+    fails with VerifyError #1107 ("The ABC data is corrupt, attempt to read
+    out of bounds") because the method is already associated with another
+    ``bound_class``. The ENTER_FRAME hook therefore gets its own copy of the
+    feature's entry point instead of sharing ``HFXBackup.tick`` with
+    ``MainTimeline``.
+    """
+    if not (0 <= method_index < len(abc.methods)):
+        raise AbcError(f"method index out of range: {method_index}")
+    src = abc.methods[method_index].v  # type: ignore[assignment]
+    if not isinstance(src, MethodInfoV):
+        raise AbcError(f"method {method_index} is not a method_info")
+    abc.methods.append(
+        Entry(
+            MethodInfoV(
+                param_count=src.param_count,
+                return_type=src.return_type,
+                param_types=list(src.param_types),
+                name_index=src.name_index,
+                flags=src.flags,
+                options=list(src.options),
+                param_names=list(src.param_names),
+            ),
+            None,
+        )
+    )
+    new_index = len(abc.methods) - 1
+
+    body = abc.method_body_for(method_index)
+    if body is None:
+        raise AbcError(f"method {method_index} has no body to clone")
+    bv: BodyV = body.v  # type: ignore[assignment]
+    abc.bodies.append(
+        Entry(
+            BodyV(
+                method=new_index,
+                max_stack=bv.max_stack,
+                local_count=bv.local_count,
+                init_scope=bv.init_scope,
+                max_scope=bv.max_scope,
+                code=bv.code,
+                exceptions=list(bv.exceptions),
+                traits=list(bv.traits),
+            ),
+            None,
+        )
+    )
+    return new_index
+
+
+def method_owners(abc: Abc) -> Dict[int, List[str]]:
+    """Map every method index to the classes/scripts whose traits reach it.
+
+    AVM2 allows at most one owner per method (see :func:`clone_method`).
+    """
+    owners: Dict[int, List[str]] = {}
+
+    def add(method_index: int, owner: str) -> None:
+        owners.setdefault(method_index, []).append(owner)
+
+    for i, e in enumerate(abc.instances):
+        for t in e.v.traits:  # type: ignore[union-attr]
+            tv: TraitV = t.v  # type: ignore[assignment]
+            if tv.kind in (TRAIT_METHOD, TRAIT_GETTER, TRAIT_SETTER,
+                           TRAIT_FUNCTION):
+                add(tv.method_index, f"{i}:{abc.multiname_str(e.v.name_index)}")  # type: ignore[union-attr]
+    for i, e in enumerate(abc.classes):
+        for t in e.v.traits:  # type: ignore[union-attr]
+            tv = t.v  # type: ignore[assignment]
+            if tv.kind in (TRAIT_METHOD, TRAIT_GETTER, TRAIT_SETTER,
+                           TRAIT_FUNCTION):
+                add(tv.method_index, f"class{i}")
+    for i, e in enumerate(abc.scripts):
+        for t in e.v.traits:  # type: ignore[union-attr]
+            tv = t.v  # type: ignore[assignment]
+            if tv.kind in (TRAIT_METHOD, TRAIT_GETTER, TRAIT_SETTER,
+                           TRAIT_FUNCTION):
+                add(tv.method_index, f"script{i}")
+    return owners
+
+
 def apply_method_hook(
     abc: Abc,
     class_name: str,
