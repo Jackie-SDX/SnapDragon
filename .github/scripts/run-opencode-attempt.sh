@@ -150,7 +150,23 @@ restore_native_session() {
   # A completed batch should start a fresh model turn. Its durable branch and
   # issue history already carry continuity; importing the finished native
   # transcript is redundant and can take several minutes on a fresh runner.
-  if ! oc_should_restore_native_session "${OC_SESSION_PHASE:-}" "${OC_SESSION_STATUS:-}"; then
+  # Preparation advances durable state to resuming/active. Prefer it over
+  # inherited environment values that may still describe the previous run.
+  restore_phase="${OC_SESSION_PHASE:-}"
+  restore_status="${OC_SESSION_STATUS:-}"
+  restore_state_source="environment"
+  session_state_file="${OC_SESSION_STATE_FILE:-}"
+  if [[ -n "$session_state_file" && -s "$session_state_file" ]]; then
+    state_phase="$(jq -r .phase "$session_state_file" 2>/dev/null || true)"
+    state_status="$(jq -r .status "$session_state_file" 2>/dev/null || true)"
+    [[ -n "$state_phase" ]] && restore_phase="$state_phase"
+    [[ -n "$state_status" ]] && restore_status="$state_status"
+    restore_state_source="durable-state"
+  fi
+  echo "[OC] native session eligibility: phase=${restore_phase:-unknown} status=${restore_status:-unknown} source=$restore_state_source"
+
+  # Prepared continuations should import the same native OpenCode session.
+  if ! oc_should_restore_native_session "$restore_phase" "$restore_status"; then
     echo "[OC] previous task is complete; skipping native import and using durable branch + issue context"
     native_session_id=""
     native_restore_file=""
