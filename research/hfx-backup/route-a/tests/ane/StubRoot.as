@@ -7,6 +7,7 @@ package {
     import com.milkmangames.nativeextensions.GoViral;
     import com.milkmangames.nativeextensions.CoreMobile;
     import com.jirbo.airadc.AirAdColony;
+    import flash.media.AudioPlaybackMode;
 
     /**
      * Test-only root for the ANE stub SWF. Referencing every stub class from
@@ -18,7 +19,7 @@ package {
     public class StubRoot extends Sprite {
         public var refs:Array = [
             Chartboost, ChartboostEvent, CBLocation, GoViral, CoreMobile,
-            AirAdColony
+            AirAdColony, AudioPlaybackMode
         ];
 
         public function StubRoot() {
