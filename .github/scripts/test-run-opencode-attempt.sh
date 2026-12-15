@@ -73,6 +73,10 @@ exit 1
 EOF
 chmod +x "$tmp/bin/opencode" "$tmp/bin/npm"
 printf '{"sessionID":"ses_mock_session"}\n' > "$tmp/native-session.json"
+cat > "$tmp/session-state.json" <<'EOF'
+{"phase":"resuming","status":"active"}
+EOF
+export OC_SESSION_STATE_FILE="$tmp/session-state.json"
 : > "$tmp/isolation.log"
 long_reasoning="$(printf '%0255d' 0 | tr '0' 'R')"
 long_command="$(printf '%0230d' 0 | tr '0' 'C')"
@@ -94,8 +98,8 @@ MODEL=mock/provider-model \
 VARIANT=mock-variant \
 OC_NATIVE_SESSION_ID=ses_mock_session \
 OC_NATIVE_SESSION_EXPORT_FILE="$tmp/native-session.json" \
-OC_SESSION_PHASE=working \
-OC_SESSION_STATUS=active \
+OC_SESSION_PHASE=completed \
+OC_SESSION_STATUS=complete \
 GITHUB_RUN_ID=mock-run-id \
 INITIAL_SHA="$initial_sha" \
 OC_INITIAL_SHA="$initial_sha" \
@@ -135,6 +139,8 @@ if grep -R -Fq 'master-secret-must-not-leak' "$runner_temp/oc-generated" "$runne
 fi
 test -s "$runner_temp/oc-generated/controller/opencode-final-response-1.md"
 grep -Fxq -- "run" "$tmp/opencode-args"
+grep -Fxq -- "--session" "$tmp/opencode-args"
+grep -Fxq -- "ses_mock_session" "$tmp/opencode-args"
 grep -Fxq -- "--format" "$tmp/opencode-args"
 grep -Fxq -- "json" "$tmp/opencode-args"
 grep -Fxq -- "--model" "$tmp/opencode-args"
