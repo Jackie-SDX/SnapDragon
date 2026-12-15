@@ -177,6 +177,10 @@ def step_write_swf(game_swf: bytes, patched_abc: abcpack.Abc, out_path: str) -> 
     # structural self-check: reparse what we just wrote
     re = abcpack.parse_abc(abc_bytes)
     assert abcpack.serialize(re) == abc_bytes, "patched ABC reparse failed"
+    # persist the patched ABC for verify.py
+    abc_path = os.path.splitext(out_path)[0] + ".abc"
+    with open(abc_path, "wb") as f:
+        f.write(abc_bytes)
     new_swf = swfpatch.replace_doabc(game_swf, abc_bytes)
     # verify the SWF still parses and carries our ABC
     check_abc, _f, _n = swfpatch.extract_doabc(new_swf)

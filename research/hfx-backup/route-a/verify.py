@@ -37,11 +37,11 @@ from typing import Dict, List, Optional, Tuple
 
 _HERE = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
 sys.path.insert(0, _HERE)
-sys.path.insert(
-    0,
-    "/home/runner/work/_temp/opencode-agent-2533-1/research/hf-objects/"
-    "tools/swf-abc-diff",
+_ABCDIFF = __import__("os").path.normpath(
+    __import__("os").path.join(_HERE, "..", "..", "hf-objects", "tools",
+                               "swf-abc-diff")
 )
+sys.path.insert(0, _ABCDIFF)
 
 from abcpack import (  # noqa: E402
     Abc,
@@ -76,7 +76,7 @@ _PUSH1 = (
 )
 _POP1 = (
     "pop", "setlocal", "setlocal_0", "setlocal_1",
-    "setlocal_2", "setlocal_3", "setglobalslot", "deleteproperty",
+    "setlocal_2", "setlocal_3", "setglobalslot",
     "dxns", "dxnslate", "pushwith",
 )
 _POP2 = ("setproperty", "setslot", "setsuper", "initproperty")
@@ -89,13 +89,17 @@ _UNARY = (
     "getproperty", "getsuper", "getslot", "getdescendants", "hasnext",
     "esc_xattr", "esc_xelem", "checkfilter", "istype", "astype", "sxi1",
     "sxi16", "sxi8", "lf32", "lf64", "li8", "li16", "li32", "lf32x4",
+    # deleteproperty pops the object (+ runtime name/ns inputs) and
+    # pushes the resulting Boolean (confirmed by `deleteproperty; pop`
+    # patterns in compiler output).
+    "deleteproperty",
 )
 _BINARY = (
     "add", "add_i", "subtract", "subtract_i", "multiply", "multiply_i",
     "divide", "modulo", "bitand", "bitor", "bitxor", "lshift", "rshift",
     "urshift", "equals", "strictequals", "lessthan", "lessequals",
     "greaterthan", "greaterequals", "instanceof", "nextname", "nextvalue",
-    "astypelate", "istypelate",
+    "astypelate", "istypelate", "in",
 )
 _ZERO = (
     "nop", "bkpt", "bkptline", "debug", "debugline", "debugfile", "label",
@@ -117,7 +121,6 @@ _CALLS: Dict[str, Tuple[int, int]] = {
     "constructprop": (1, 1),
     "applytype": (1, 1),
     "newarray": (0, 1),
-    "newclass": (1, 1),          # base class
 }
 
 # iftrue/iffalse consume a single boolean; every other conditional branch is
@@ -195,6 +198,10 @@ def effect(
     elif name == "newobject":
         argc = operands[-1] if operands else 0
         base = (2 * argc, 1)
+    elif name == "newclass":
+        # operand is a class-pool index (not argc): pops the base class
+        # value, pushes the new class object
+        base = (1, 1)
     elif name in _UNARY:
         base = (1, 1)
     elif name in _BINARY:
@@ -205,8 +212,10 @@ def effect(
         extra, pushes = _CALLS[name]
         argc = operands[-1] if operands else 0
         base = (argc + extra, pushes)
-    elif name in _IFS:
+    elif name in _IF1:
         base = (1, 0)
+    elif name in _IF2:
+        base = (2, 0)
     elif name == "lookupswitch":
         base = (1, 0)
     elif name == "returnvalue":
