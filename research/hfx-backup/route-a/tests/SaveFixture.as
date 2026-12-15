@@ -21,22 +21,35 @@ package {
      *      keys on the identical store.  That discriminating control is
      *      traced as INFO (the runner asserts it is 0).
      *   2. ``exportPayload`` emits the documented ``HFXSAVE1`` magic.
-     *   3. export -> import -> ``applyImport`` round trip: accepted, still
-     *      52 keys, and the restored save is *semantically* identical to the
-     *      original (deep value comparison).
-     *   4. ``applyImport`` of a malformed payload is rejected with an error
-     *      and leaves the save byte-identical (both sides encoded from the
-     *      same in-memory graph, so the comparison is exact).
+     *   3. ``applyImport`` actually rewrites the save: a mutated payload
+     *      (sentinel key) must land as 53 keys, and importing the snapshot
+     *      back must restore exactly 52 keys with deep value equality.
+     *   4. ``applyImport`` of malformed payloads (bad magic, junk body) is
+     *      rejected with an error and leaves the save byte-identical (both
+     *      sides are encoded from the same in-memory graph, so the byte
+     *      comparison is exact).
      *   5. the flush behind ``applyImport`` persists the save -- the runner
-     *      diffs the resulting ``.sol`` across two runs (disk fidelity).
+     *      runs the movie twice (run B seeded with run A's flushed ``.sol``)
+     *      and asserts the content fingerprint matches across processes.
      *
-     * AMF3 is not byte-canonical in this player (encode(decode(x)) != x by a
-     * few bytes), so semantic comparison is used for cross-graph checks and
-     * the byte differences are traced as INFO rather than asserted.
+     * AMF3 is not byte-canonical in this player (encode(decode(x)) != x) and
+     * ``.sol`` key order is not preserved across re-encodes, so cross-graph
+     * and cross-run checks compare content, not bytes; the byte-level
+     * diagnostics are traced as INFO.
      *
-     * Emits ``HFXFIX: PASS|FAIL|INFO <name>`` per check.
+     * Emits ``HFXFIX: PASS|FAIL <name>`` per check, ``HFXFIX: INFO ...``
+     * for diagnostics, and ``HFXFIX: ALL PASS|ALL FAIL`` as the summary.
      */
     public class SaveFixture extends Sprite {
+        private var _fails:int = 0;
+
+        private function report(cond:Boolean, name:String):void {
+            trace("HFXFIX: " + (cond ? "PASS" : "FAIL") + " " + name);
+            if (!cond) {
+                _fails++;
+            }
+        }
+
         private static function countKeys(o:Object):int {
             var n:int = 0;
             if (o != null) {
@@ -182,8 +195,7 @@ package {
                 // --- 1. the game's save must be readable (Bug #4) --------
                 var opened:SharedObject = HFXBackup.openSave();
                 var keys:int = countKeys(opened != null ? opened.data : null);
-                trace("HFXFIX: " + (keys == 52 ? "PASS" : "FAIL")
-                    + " openSave keys=" + keys + " expect=52");
+                report(keys == 52, "openSave keys=" + keys + " expect=52");
 
                 // Discriminating control: the pre-fix localPath must see
                 // nothing, otherwise the check above proves nothing.
@@ -199,8 +211,7 @@ package {
                 var payload:ByteArray = HFXFormat.exportPayload(opened.data);
                 var magic:String = payload != null && payload.length >= 8
                     ? payload.readUTFBytes(8) : "";
-                trace("HFXFIX: " + (magic == HFXFormat.MAGIC ? "PASS" : "FAIL")
-                    + " payload magic=" + magic);
+                report(magic == HFXFormat.MAGIC, "payload magic=" + magic);
 
                 // Diagnostic: AMF3 byte stability of this player's codec.
                 payload.position = 0;
@@ -224,21 +235,19 @@ package {
 
                 var writeErr:String = HFXBackup.applyImport(mutated);
                 var written:SharedObject = HFXBackup.openSave();
-                trace("HFXFIX: " + (writeErr == null
+                report(writeErr == null
                     && countKeys(written.data) == 53
-                    && written.data.__HFX_TEST__ == "sentinel"
-                    ? "PASS" : "FAIL")
-                    + " applyImport rewrites save (keys="
+                    && written.data.__HFX_TEST__ == "sentinel",
+                    "applyImport rewrites save (keys="
                     + countKeys(written.data) + " expect=53)");
 
                 var restoreErr:String = HFXBackup.applyImport(snap);
                 var restored:SharedObject = HFXBackup.openSave();
-                trace("HFXFIX: " + (restoreErr == null
+                report(restoreErr == null
                     && countKeys(restored.data) == 52
                     && !("__HFX_TEST__" in restored.data)
-                    && deepEquals(snap, restored.data)
-                    ? "PASS" : "FAIL")
-                    + " export/import round trip restores save");
+                    && deepEquals(snap, restored.data),
+                    "export/import round trip restores save");
 
                 // --- 4. malformed payload rejected, save untouched --------
                 // Both sides are encoded from the SAME in-memory graph, so a
@@ -253,21 +262,21 @@ package {
                 var junkErr:String = HFXBackup.applyImport(HFXFormat.importPayload(junk));
                 var afterBad:ByteArray =
                     HFXFormat.exportPayload(HFXBackup.openSave().data);
-                trace("HFXFIX: " + (badErr != null && junkErr != null
-                    && bytesEq(beforeBad, afterBad)
-                    ? "PASS" : "FAIL")
-                    + " malformed import rejected, save untouched"
+                report(badErr != null && junkErr != null && bytesEq(beforeBad, afterBad),
+                    "malformed import rejected, save untouched"
                     + " (badErr=" + badErr + " junkErr=" + junkErr + ")");
 
                 // --- 5. applyImport's flush must persist the save ---------
-                // (the runner diffs the resulting .sol across two runs)
+                // (the runner re-runs this movie against the flushed .sol
+                //  and asserts the fingerprint matches across processes)
                 payload.position = 0;
-                trace("HFXFIX: " + (HFXBackup.applyImport(HFXFormat.importPayload(payload)) == null
-                    ? "PASS" : "FAIL") + " applyImport flushes save to disk");
+                report(HFXBackup.applyImport(HFXFormat.importPayload(payload)) == null,
+                    "applyImport flushes save to disk");
 
-                trace("HFXFIX: DONE");
+                trace("HFXFIX: " + (_fails == 0 ? "ALL PASS" : "ALL FAIL"));
             } catch (e:Error) {
                 trace("HFXFIX: FAIL exception " + e.message);
+                trace("HFXFIX: ALL FAIL");
             }
         }
     }

@@ -13,19 +13,21 @@ Tests:
   3. Save fixture round-trip (Bug #4) — seed Ruffle's SharedObject store
      with the real 3594-byte ``heroFighterX.sol`` fixture and prove that
      ``HFXBackup.openSave()`` reads the game's actual save (52 keys, the
-     default-localPath fix) and that ``applyImport`` restores it
-     byte-identically.  Run twice: run A against the seeded fixture,
-     run B against the file run A flushed back — the exported payload
-     stash must be byte-identical across runs (disk fidelity).
+     default-localPath fix — the pre-fix ``localPath="/"`` sees 0) and that
+     ``applyImport`` rewrites and restores it losslessly.  Run twice: run A
+     against the seeded fixture, run B against the ``.sol`` run A flushed
+     back — the content fingerprint must match across processes (the ``.sol``
+     bytes themselves are not canonical: key order changes on re-encode).
      Emits ``HFXFIX: PASS|FAIL <name>`` per check.
   4. Game regression (optional) — the real grafted game must produce the
      same *set* of runtime errors as the unhooked control build.
-  5. Marked boot (optional) — the test-only marker-instrumented treatment
-     must positively show tick -> onEnterFrame_orig -> HFXEntry.frame ->
-     update executing inside the real game ABC, with no VerifyError #1107.
-  6. Verifier mutation test — re-introduce the original VerifyError #1107
+  5. Verifier mutation test — re-introduce the original VerifyError #1107
      defect (one method reachable from two classes) on an in-memory copy
      of the patched ABC and prove the one-owner-per-method guard flags it.
+
+The test-only marker-instrumented build (``HFXBACKUP_*`` traces proving
+tick -> onEnterFrame_orig -> HFXEntry.frame -> update run inside the real
+game ABC) is produced by ``tests/make_stubbed_game.py``.
 
 All ActionScript tests run headlessly: they execute their checks in the
 document-class constructor and report through trace(), which Ruffle writes
@@ -91,6 +93,20 @@ def build_hook_test() -> str:
     out = os.path.join(_BUILD, "hook_test.swf")
     mxmlc(
         [os.path.join(_HERE, "HookTest.as")],
+        out,
+        [
+            os.path.join(_ROUTE_A, "src"),
+            os.path.join(_ROUTE_A, "stubs"),
+            _HERE,
+        ],
+    )
+    return out
+
+
+def build_save_fixture_test() -> str:
+    out = os.path.join(_BUILD, "save_fixture_test.swf")
+    mxmlc(
+        [os.path.join(_HERE, "SaveFixture.as")],
         out,
         [
             os.path.join(_ROUTE_A, "src"),
@@ -209,6 +225,121 @@ def game_regression(ruffle: str) -> Tuple[bool, List[str]]:
 
 
 # ---------------------------------------------------------------------------
+# bug #4: the real save must be readable and round-trip
+# ---------------------------------------------------------------------------
+
+
+def sharedobject_dir(swf: str) -> str:
+    """Where Ruffle stores ``swf``'s SharedObjects (mirrors the player).
+
+    Measured with strace: ``SharedObject.getLocal(name)`` resolves to
+    ``$XDG_DATA_HOME/ruffle/SharedObjects/localhost/<swf path>/<name>.sol``
+    -- the leading ``/`` of the absolute SWF path is dropped and the rest is
+    appended to ``localhost``.
+    """
+    data_home = os.environ.get("XDG_DATA_HOME") or os.path.expanduser(
+        "~/.local/share"
+    )
+    return os.path.join(
+        data_home, "ruffle", "SharedObjects", "localhost" + os.path.abspath(swf)
+    )
+
+
+def _seed_save(so_dir: str, sol_bytes: bytes) -> None:
+    os.makedirs(so_dir, exist_ok=True)
+    with open(os.path.join(so_dir, "heroFighterX.sol"), "wb") as fh:
+        fh.write(sol_bytes)
+
+
+def _read_sol(so_dir: str) -> bytes:
+    path = os.path.join(so_dir, "heroFighterX.sol")
+    with open(path, "rb") as fh:
+        return fh.read()
+
+
+def _hfxfix_info(lines: List[str]) -> Dict[str, str]:
+    info: Dict[str, str] = {}
+    for t in traces(lines):
+        if not t.startswith("HFXFIX: INFO "):
+            continue
+        for kv in t[len("HFXFIX: INFO "):].split():
+            if "=" in kv:
+                k, v = kv.split("=", 1)
+                info[k] = v
+    return info
+
+
+def save_fixture_roundtrip(ruffle: str) -> Tuple[bool, List[str]]:
+    """Bug #4: ``openSave()``/``applyImport()`` against the real game save.
+
+    Run A starts from the committed 3594-byte fixture (52 keys) and must
+    prove the save is readable through the *fixed* localPath, that a mutated
+    import really rewrites it, that the original is restored exactly, and
+    that malformed imports are rejected without touching the save.  Run B
+    then starts from the ``.sol`` run A flushed back: the content
+    fingerprint must be identical, i.e. the whole export -> import -> flush
+    cycle is lossless across processes.
+    """
+    notes: List[str] = []
+    fixture = os.path.join(_HERE, "fixtures", "heroFighterX.sol")
+    if not os.path.exists(fixture):
+        return False, [f"missing fixture: {fixture}"]
+    with open(fixture, "rb") as fh:
+        seed = fh.read()
+    notes.append(f"fixture: {len(seed)} bytes, seeded as heroFighterX.sol")
+
+    swf = build_save_fixture_test()
+    so_dir = sharedobject_dir(swf)
+
+    # --- run A: seeded with the committed fixture -------------------------
+    _seed_save(so_dir, seed)
+    lines_a = run_ruffle(swf, ruffle, 10)
+    ok_a, checks_a = check_trace_report(lines_a, "HFXFIX")
+    info_a = _hfxfix_info(lines_a)
+    notes.append("run A: " + " | ".join(checks_a))
+    notes.append(
+        "run A: defaultKeys="
+        + info_a.get("defaultKeys", "?")
+        + " slashKeys="
+        + info_a.get("slashKeys", "?")
+        + " (Bug #4 control: '/' must see 0)"
+    )
+
+    # --- run B: seeded with run A's flushed save -------------------------
+    try:
+        flushed = _read_sol(so_dir)
+    except OSError as exc:
+        return False, notes + [f"FAIL run A did not flush a save: {exc}"]
+    notes.append(f"run A flushed {len(flushed)} bytes")
+    _seed_save(so_dir, flushed)
+    lines_b = run_ruffle(swf, ruffle, 10)
+    ok_b, checks_b = check_trace_report(lines_b, "HFXFIX")
+    info_b = _hfxfix_info(lines_b)
+    notes.append("run B: " + " | ".join(checks_b))
+
+    ok = ok_a and ok_b
+    if info_a.get("slashKeys") != "0":
+        ok = False
+        notes.append(
+            "FAIL discriminating control: localPath='/' saw "
+            + str(info_a.get("slashKeys")) + " keys, expected 0"
+        )
+    if info_a.get("defaultKeys") != "52":
+        ok = False
+        notes.append(
+            "FAIL openSave() saw " + str(info_a.get("defaultKeys"))
+            + " keys, expected 52"
+        )
+    fp_a, fp_b = info_a.get("fingerprint"), info_b.get("fingerprint")
+    if not fp_a or fp_a != fp_b:
+        ok = False
+        notes.append(f"FAIL fingerprint mismatch across runs: {fp_a} != {fp_b}")
+    else:
+        notes.append(f"PASS content fingerprint stable across runs: {fp_a}")
+    return ok, notes
+
+
+# ---------------------------------------------------------------------------
 # verifier mutation test: the one-owner guard must catch bug #2
 # ---------------------------------------------------------------------------
 
@@ -289,7 +420,7 @@ def main() -> int:
         raise SystemExit(f"missing ruffle binary: {args.ruffle} (set RUFFLE)")
 
     rc = 0
-    print("[1/4] HFXFormatTest (save format)")
+    print("[1/5] HFXFormatTest (save format)")
     swf = build_format_test()
     ok, checks = check_trace_report(
         run_ruffle(swf, args.ruffle, 12), "HFXFMT"
@@ -299,7 +430,7 @@ def main() -> int:
     print(f"      -> {'PASS' if ok else 'FAIL'}")
     rc |= 0 if ok else 1
 
-    print("[2/4] HookTest (hook + overlay contract)")
+    print("[2/5] HookTest (hook + overlay contract)")
     swf = build_hook_test()
     ok, checks = check_trace_report(
         run_ruffle(swf, args.ruffle, 12), "HOOKT"
@@ -309,7 +440,14 @@ def main() -> int:
     print(f"      -> {'PASS' if ok else 'FAIL'}")
     rc |= 0 if ok else 1
 
-    print("[3/4] game regression (control vs treatment)")
+    print("[3/5] SaveFixture (Bug #4: real save open + import round trip)")
+    ok, notes = save_fixture_roundtrip(args.ruffle)
+    for n in notes:
+        print("      " + n)
+    print(f"      -> {'PASS' if ok else 'FAIL'}")
+    rc |= 0 if ok else 1
+
+    print("[4/5] game regression (control vs treatment)")
     if args.skip_game:
         print("      SKIP (--skip-game)")
     else:
@@ -319,7 +457,7 @@ def main() -> int:
         print(f"      -> {'PASS' if ok else 'FAIL'}")
         rc |= 0 if ok else 1
 
-    print("[4/4] verifier mutation test (one-owner guard)")
+    print("[5/5] verifier mutation test (one-owner guard)")
     ok, notes = verifier_mutation_test()
     for n in notes:
         print("      " + n)
