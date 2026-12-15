@@ -44,6 +44,7 @@ MARK_ORIG_OK = "HFXBACKUP_ORIG_OK"
 MARK_ORIG_ERR = "HFXBACKUP_ORIG_ERR"
 MARK_NO_TL = "HFXBACKUP_NO_TL"
 MARK_UPDATE = "HFXBACKUP_UPDATE"
+MARK_UPDATE_ERR = "HFXBACKUP_UPDATE_ERR"
 MARK_RETHROW = "HFXBACKUP_RETHROW"
 
 
@@ -159,7 +160,7 @@ def build_marked_feature() -> bytes:
     chk = abcpack.parse_abc(abc)
     pool = " ".join(e.v for e in chk.strings if isinstance(e.v, str))
     for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL,
-              MARK_UPDATE, MARK_RETHROW):
+              MARK_UPDATE, MARK_UPDATE_ERR, MARK_RETHROW):
         if m not in pool:
             raise SystemExit(f"marker missing from compiled abc: {m}")
     if not (abcpack.serialize(chk) == abc and abcpack.serialize(chk, reencode=True) == abc):
