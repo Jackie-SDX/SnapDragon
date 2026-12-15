@@ -117,7 +117,8 @@ def build_marked_feature() -> bytes:
         (
             "        public static function update(tl:MainTimeline):void {\n",
             "        public static function update(tl:MainTimeline):void {\n"
-            f'            trace("{MARK_UPDATE}");\n',
+            f'            trace("{MARK_UPDATE}");\n'
+            f'            trace("{MARK_UPDATE} TLNULL=" + (tl == null));\n',
         ),
         (
             "            var show:Boolean = (tl.page == tl.c_options);\n",
