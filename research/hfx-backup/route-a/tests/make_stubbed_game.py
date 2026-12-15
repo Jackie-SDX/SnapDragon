@@ -20,6 +20,7 @@ These SWFs are test artifacts only; they are never packaged into an APK.
 from __future__ import annotations
 
 import os
+import subprocess
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +33,105 @@ import build as pipeline  # noqa: E402
 import swfpatch  # noqa: E402
 
 BUILD = os.path.join(_ROUTE_A, "build")
+
+FLEX_HOME = os.environ.get("FLEX_HOME", "/tmp/opencode/hfx/sdk/flex")
+HFX_CONF = os.environ.get("HFX_CONF", "/tmp/opencode/hfx/sdk/minconf.xml")
+
+# Marker strings injected into the test-only feature copy. Each occurrence in
+# a Ruffle avm_trace log pins a specific step of the hook chain at runtime.
+MARK_TICK = "HFXBACKUP_TICK"
+MARK_ORIG_OK = "HFXBACKUP_ORIG_OK"
+MARK_ORIG_ERR = "HFXBACKUP_ORIG_ERR"
+MARK_NO_TL = "HFXBACKUP_NO_TL"
+MARK_UPDATE = "HFXBACKUP_UPDATE"
+
+
+def build_marked_feature() -> bytes:
+    """Compile a test-only copy of the feature with trace() markers.
+
+    Identical source except for marker traces around the hook chain:
+    tick entry, the onEnterFrame_orig call (ok/err, err rethrown so the
+    exception behaviour is unchanged), and update() entry. Used only to
+    positively prove chain execution under Ruffle; the shipped feature
+    (src/hfxbackup) is never modified.
+    """
+    src_root = os.path.join(_ROUTE_A, "src")
+    marked_root = os.path.join(BUILD, "marked_src")
+    marked_file = os.path.join(marked_root, "hfxbackup", "HFXBackup.as")
+    os.makedirs(os.path.dirname(marked_file), exist_ok=True)
+    # Sibling class (unmodified) so the marked copy compiles standalone.
+    with open(os.path.join(src_root, "hfxbackup", "HFXFormat.as")) as f:
+        fmt_src = f.read()
+    with open(os.path.join(marked_root, "hfxbackup", "HFXFormat.as"), "w") as f:
+        f.write(fmt_src)
+    with open(os.path.join(src_root, "hfxbackup", "HFXBackup.as")) as f:
+        src = f.read()
+
+    subs = [
+        (
+            "        public static function tick(e:Event):void {\n"
+            "            var tl:MainTimeline = null;",
+            "        public static function tick(e:Event):void {\n"
+            f'            trace("{MARK_TICK}");\n'
+            "            var tl:MainTimeline = null;",
+        ),
+        (
+            "            if (tl != null) {\n"
+            "                tl.onEnterFrame_orig(e);\n"
+            "            }",
+            "            if (tl != null) {\n"
+            "                try {\n"
+            "                    tl.onEnterFrame_orig(e);\n"
+            f'                    trace("{MARK_ORIG_OK}");\n'
+            "                } catch (markerErr:Error) {\n"
+            f'                    trace("{MARK_ORIG_ERR} " + markerErr.errorID);\n'
+            "                    throw markerErr;\n"
+            "                }\n"
+            "            } else {\n"
+            f'                trace("{MARK_NO_TL}");\n'
+            "            }",
+        ),
+        (
+            "        private static function update(tl:MainTimeline):void {\n",
+            "        private static function update(tl:MainTimeline):void {\n"
+            f'            trace("{MARK_UPDATE}");\n',
+        ),
+    ]
+    for old, new in subs:
+        if src.count(old) != 1:
+            raise SystemExit(
+                f"marker anchor not unique (count={src.count(old)}): {old[:60]!r}"
+            )
+        src = src.replace(old, new)
+    with open(marked_file, "w") as f:
+        f.write(src)
+
+    marked_swf = os.path.join(BUILD, "hfxbackup_marked.swf")
+    subprocess.run(
+        [
+            os.path.join(FLEX_HOME, "bin", "mxmlc"),
+            f"-load-config={HFX_CONF}",
+            f"-source-path={marked_root}",
+            f"-external-library-path+={os.path.join(BUILD, 'stub.swc')}",
+            marked_file,
+            "-o", marked_swf,
+            "-debug=false", "-optimize=true",
+            # Keep the marker trace() calls (default omits them).
+            "-compiler.omit-trace-statements=false",
+        ],
+        check=True, capture_output=True, text=True,
+    )
+    abc, _flags, _name = swfpatch.extract_doabc(open(marked_swf, "rb").read())
+    # Every marker must have survived compilation (ORIG_ERR is a
+    # concatenation prefix, so match by substring).
+    chk = abcpack.parse_abc(abc)
+    pool = " ".join(e.v for e in chk.strings if isinstance(e.v, str))
+    for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL, MARK_UPDATE):
+        if m not in pool:
+            raise SystemExit(f"marker missing from compiled abc: {m}")
+    if not (abcpack.serialize(chk) == abc and abcpack.serialize(chk, reencode=True) == abc):
+        raise SystemExit("marked feature abc round-trip failed")
+    return abc
 
 
 def load(name: str) -> bytes:
@@ -75,11 +175,24 @@ def main() -> int:
         game_swf, patched, os.path.join(BUILD, "HeroFighterX_stubbed.swf")
     )
 
+    # Marked treatment: identical to treatment but the feature carries
+    # runtime trace() markers (test-only source copy) so a Ruffle log can
+    # positively show tick / onEnterFrame_orig / update executing.
+    marked_abc = build_marked_feature()
+    marked, minfo = pipeline.step_graft(ctrl_abc, marked_abc)
+    pipeline.step_write_swf(
+        game_swf, marked, os.path.join(BUILD, "HeroFighterX_stubbed_marked.swf")
+    )
+
     print("control ABC:", len(ctrl_abc), "bytes")
     print("treatment  :", info["counts"])
     print(
         f"hook: {info['hooked_class']}.{info['hooked_trait']} -> method "
         f"{info['replacement_method']} (original {info['original_method']})"
+    )
+    print(
+        f"marked: replacement method {minfo['replacement_method']} "
+        f"(original {minfo['original_method']})"
     )
     return 0
 
