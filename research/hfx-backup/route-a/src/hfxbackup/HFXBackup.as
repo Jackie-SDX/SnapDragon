@@ -41,10 +41,17 @@ package hfxbackup {
             } catch (err:Error) {
                 tl = null;
             }
-            // Run the game's original handler first (identical behaviour,
-            // identical exceptions), then maintain our overlay.
+            // Run the game's original handler first. If it throws, keep
+            // the error, still maintain our overlay, then rethrow: the game
+            // sees exactly the exception it would without the hook, while a
+            // game-side error can never freeze the overlay.
+            var origError:Error = null;
             if (tl != null) {
-                tl.onEnterFrame_orig(e);
+                try {
+                    tl.onEnterFrame_orig(e);
+                } catch (origErr:Error) {
+                    origError = origErr;
+                }
             }
             try {
                 if (tl != null) {
@@ -52,6 +59,9 @@ package hfxbackup {
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
+            }
+            if (origError != null) {
+                throw origError;
             }
         }
 

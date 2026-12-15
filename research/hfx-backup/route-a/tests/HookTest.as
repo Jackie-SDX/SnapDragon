@@ -12,7 +12,8 @@ package {
      * against the *stub* MainTimeline (same public members as the game's).
      *
      * Contract under test (the ABC patch wires the game's onEnterFrame
-     * trait to HFXBackup.tick, which calls update() then the original):
+     * trait to HFXBackup.tick, which runs the original handler, then
+     * maintains the overlay, then rethrows any game-side error unchanged):
      *   1. lazy install on the first frame where page == c_options
      *   2. exactly one overlay instance across frames
      *   3. visibility tracks page == c_options
@@ -138,6 +139,23 @@ package {
 
             var importBtn:Sprite = findButton(layer, "IMPORT");
             check(importBtn != null, "import button exists");
+
+            // 8. game-side exception: overlay still updates, error rethrows
+            tl.throwOnOrig = true;
+            tl.page = 1;              // off options page -> update hides
+            layer.visible = true;     // only update() can clear it now
+            var rethrew:Boolean = false;
+            try {
+                frame(tl);
+            } catch (e:Error) {
+                rethrew = true;
+            }
+            check(rethrew, "game-side error rethrown unchanged");
+            check(!layer.visible, "update() still runs when orig throws");
+            tl.throwOnOrig = false;
+            tl.page = 3;
+            frame(tl);
+            check(layer.visible, "overlay recovers after game-side error");
 
             trace(fails == 0
                 ? "HOOKT: ALL PASS"

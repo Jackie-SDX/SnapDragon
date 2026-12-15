@@ -44,6 +44,7 @@ MARK_ORIG_OK = "HFXBACKUP_ORIG_OK"
 MARK_ORIG_ERR = "HFXBACKUP_ORIG_ERR"
 MARK_NO_TL = "HFXBACKUP_NO_TL"
 MARK_UPDATE = "HFXBACKUP_UPDATE"
+MARK_RETHROW = "HFXBACKUP_RETHROW"
 
 
 def build_marked_feature() -> bytes:
@@ -76,19 +77,34 @@ def build_marked_feature() -> bytes:
             "            var tl:MainTimeline = null;",
         ),
         (
+            "            var origError:Error = null;\n"
             "            if (tl != null) {\n"
-            "                tl.onEnterFrame_orig(e);\n"
+            "                try {\n"
+            "                    tl.onEnterFrame_orig(e);\n"
+            "                } catch (origErr:Error) {\n"
+            "                    origError = origErr;\n"
+            "                }\n"
             "            }",
+            "            var origError:Error = null;\n"
             "            if (tl != null) {\n"
             "                try {\n"
             "                    tl.onEnterFrame_orig(e);\n"
             f'                    trace("{MARK_ORIG_OK}");\n'
-            "                } catch (markerErr:Error) {\n"
-            f'                    trace("{MARK_ORIG_ERR} " + markerErr.errorID);\n'
-            "                    throw markerErr;\n"
+            "                } catch (origErr:Error) {\n"
+            f'                    trace("{MARK_ORIG_ERR} " + origErr.errorID);\n'
+            "                    origError = origErr;\n"
             "                }\n"
             "            } else {\n"
             f'                trace("{MARK_NO_TL}");\n'
+            "            }",
+        ),
+        (
+            "            if (origError != null) {\n"
+            "                throw origError;\n"
+            "            }",
+            "            if (origError != null) {\n"
+            f'                trace("{MARK_RETHROW}");\n'
+            "                throw origError;\n"
             "            }",
         ),
         (
@@ -126,7 +142,8 @@ def build_marked_feature() -> bytes:
     # concatenation prefix, so match by substring).
     chk = abcpack.parse_abc(abc)
     pool = " ".join(e.v for e in chk.strings if isinstance(e.v, str))
-    for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL, MARK_UPDATE):
+    for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL,
+              MARK_UPDATE, MARK_RETHROW):
         if m not in pool:
             raise SystemExit(f"marker missing from compiled abc: {m}")
     if not (abcpack.serialize(chk) == abc and abcpack.serialize(chk, reencode=True) == abc):

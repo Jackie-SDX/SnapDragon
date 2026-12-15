@@ -18,12 +18,17 @@ package HeroFighterX_fla {
         public var c_options:int;
         public var stageW:Number;
         public var stageH:Number;
+        /** Test-only: make onEnterFrame_orig throw (contract check 8). */
+        public var throwOnOrig:Boolean = false;
 
         public function MainTimeline() {
             super();
         }
 
         public function onEnterFrame_orig(e:Event):void {
+            if (throwOnOrig) {
+                throw new Error("orig failure");
+            }
         }
     }
 }
