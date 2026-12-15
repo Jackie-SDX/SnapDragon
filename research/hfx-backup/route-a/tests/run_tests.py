@@ -364,15 +364,24 @@ def marked_boot(ruffle: str) -> Tuple[bool, List[str]]:
 
     lines = run_ruffle(swf, ruffle, GAME_SECONDS)
     raw = "\n".join(lines)
+    # Markers that appear as a whole line, and markers whose line carries a
+    # dynamic suffix (``<marker> <value>``).  ``HFXBACKUP_UPDATE`` is matched
+    # exactly because the instrumented source also emits
+    # ``HFXBACKUP_UPDATE TLNULL=...``.
+    exact = (
+        "HFXBACKUP_TICK", "HFXBACKUP_ORIG_OK", "HFXBACKUP_RETHROW",
+        "HFXBACKUP_NO_TL", "HFXBACKUP_UPDATE", "HFXBACKUP_ENTRYPRE",
+        "HFXBACKUP_ENTRYPOST",
+    )
+    suffixed = ("HFXBACKUP_ORIG_ERR", "HFXBACKUP_UPDATE_ERR")
     counts: Dict[str, int] = {}
     for t in traces(lines):
-        for m in (
-            "HFXBACKUP_TICK", "HFXBACKUP_ORIG_OK", "HFXBACKUP_ORIG_ERR",
-            "HFXBACKUP_RETHROW", "HFXBACKUP_NO_TL", "HFXBACKUP_UPDATE_ERR",
-            "HFXBACKUP_UPDATE", "HFXBACKUP_ENTRYPRE", "HFXBACKUP_ENTRYPOST",
-        ):
-            if t.startswith(m):
-                counts[m] = counts.get(m, 0) + 1
+        if t in exact:
+            counts[t] = counts.get(t, 0) + 1
+        else:
+            for m in suffixed:
+                if t.startswith(m + " "):
+                    counts[m] = counts.get(m, 0) + 1
     notes.append("markers: " + json.dumps(counts, sort_keys=True))
 
     ok = True
