@@ -51,6 +51,7 @@ MARK_BUILD = "HFXBACKUP_BUILD"
 MARK_MAKEBTN = "HFXBACKUP_MAKEBTN"
 MARK_RELAYOUT = "HFXBACKUP_RELAYOUT"
 MARK_SHOW = "HFXBACKUP_SHOW"
+MARK_ENTRY = "HFXBACKUP_ENTRY"
 
 
 def build_marked_feature() -> bytes:
@@ -66,10 +67,23 @@ def build_marked_feature() -> bytes:
     marked_root = os.path.join(BUILD, "marked_src")
     marked_file = os.path.join(marked_root, "hfxbackup", "HFXBackup.as")
     os.makedirs(os.path.dirname(marked_file), exist_ok=True)
-    # Sibling classes (unmodified) so the marked copy compiles standalone.
+    # Sibling classes so the marked copy compiles standalone. HFXEntry is
+    # instrumented too: it is the cross-script trampoline, so pre/post
+    # markers there tell us whether a failure happens before update() is
+    # even entered (script init / getlex) or inside update() itself.
     for sibling in ("HFXFormat.as", "HFXEntry.as"):
         with open(os.path.join(src_root, "hfxbackup", sibling)) as f:
             sib_src = f.read()
+        if sibling == "HFXEntry.as":
+            old = "            HFXBackup.update(tl);\n"
+            if sib_src.count(old) != 1:
+                raise SystemExit("HFXEntry update anchor not unique")
+            sib_src = sib_src.replace(
+                old,
+                f'            trace("{MARK_ENTRY}PRE");\n'
+                + old
+                + f'            trace("{MARK_ENTRY}POST");\n',
+            )
         with open(os.path.join(marked_root, "hfxbackup", sibling), "w") as f:
             f.write(sib_src)
     with open(os.path.join(src_root, "hfxbackup", "HFXBackup.as")) as f:
@@ -196,7 +210,8 @@ def build_marked_feature() -> bytes:
     pool = " ".join(e.v for e in chk.strings if isinstance(e.v, str))
     for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL,
               MARK_UPDATE, MARK_UPDATE_ERR, MARK_RETHROW,
-              MARK_CTOR, MARK_BUILD, MARK_MAKEBTN, MARK_RELAYOUT, MARK_SHOW):
+              MARK_CTOR, MARK_BUILD, MARK_MAKEBTN, MARK_RELAYOUT, MARK_SHOW,
+              MARK_ENTRY):
         if m not in pool:
             raise SystemExit(f"marker missing from compiled abc: {m}")
     if not (abcpack.serialize(chk) == abc and abcpack.serialize(chk, reencode=True) == abc):
