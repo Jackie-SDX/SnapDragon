@@ -61,11 +61,12 @@ def build_marked_feature() -> bytes:
     marked_root = os.path.join(BUILD, "marked_src")
     marked_file = os.path.join(marked_root, "hfxbackup", "HFXBackup.as")
     os.makedirs(os.path.dirname(marked_file), exist_ok=True)
-    # Sibling class (unmodified) so the marked copy compiles standalone.
-    with open(os.path.join(src_root, "hfxbackup", "HFXFormat.as")) as f:
-        fmt_src = f.read()
-    with open(os.path.join(marked_root, "hfxbackup", "HFXFormat.as"), "w") as f:
-        f.write(fmt_src)
+    # Sibling classes (unmodified) so the marked copy compiles standalone.
+    for sibling in ("HFXFormat.as", "HFXEntry.as"):
+        with open(os.path.join(src_root, "hfxbackup", sibling)) as f:
+            sib_src = f.read()
+        with open(os.path.join(marked_root, "hfxbackup", sibling), "w") as f:
+            f.write(sib_src)
     with open(os.path.join(src_root, "hfxbackup", "HFXBackup.as")) as f:
         src = f.read()
 
@@ -114,12 +115,12 @@ def build_marked_feature() -> bytes:
             f'            trace("{MARK_UPDATE}");\n',
         ),
         (
-            "                    HFXBackup.update(tl);\n"
+            "                    HFXEntry.frame(tl);\n"
             "                }\n"
             "            } catch (err:Error) {\n"
             "                // The overlay must never break the game loop.\n"
             "            }",
-            "                    HFXBackup.update(tl);\n"
+            "                    HFXEntry.frame(tl);\n"
             "                }\n"
             "            } catch (err:Error) {\n"
             f'                trace("{MARK_UPDATE_ERR} " + err);\n'

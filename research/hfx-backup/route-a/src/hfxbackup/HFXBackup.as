@@ -55,14 +55,14 @@ package hfxbackup {
             }
             try {
                 if (tl != null) {
-                    // Qualified call on purpose: tick executes with the
-                    // GAME's scope chain (the game dispatches us as its
-                    // own onEnterFrame), so an unqualified update() would
-                    // resolve against MainTimeline's scope and fail with
-                    // #1065. Going through the class object puts
-                    // HFXBackup's class scope on the chain, where the
-                    // private statics live.
-                    HFXBackup.update(tl);
+                    // Cross-script trampoline on purpose: tick executes
+                    // with the GAME's scope chain (the game dispatches us
+                    // as its own onEnterFrame), so a same-script reference
+                    // to update() compiles to a raw slot read that fails
+                    // once grafted (see HFXEntry). The cross-script call
+                    // compiles to a chain-walking getlex, which also
+                    // triggers the feature's lazy script initialisation.
+                    HFXEntry.frame(tl);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.

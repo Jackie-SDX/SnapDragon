@@ -504,22 +504,22 @@ def verify_structure(abc: Abc) -> List[str]:
 def verify_hook(game: Abc, patched: Abc) -> List[str]:
     problems: List[str] = []
 
-    # 1. counts: +24 methods (22 class methods + 2 script inits), +2
-    #    classes (HFXBackup + HFXFormat), +2 scripts, +24 bodies,
-    #    instances +2
+    # 1. counts: +28 methods (25 class methods + 3 script inits), +3
+    #    classes (HFXBackup + HFXFormat + HFXEntry trampoline), +3
+    #    scripts, +28 bodies, instances +3
     dm = len(patched.methods) - len(game.methods)
-    if dm != 24:
-        problems.append(f"method count grew by {dm}, expected 24")
-    if len(patched.instances) != len(game.instances) + 2:
-        problems.append("instance count did not grow by 2")
-    if len(patched.classes) != len(game.classes) + 2:
-        problems.append("class count did not grow by 2")
-    if len(patched.scripts) != len(game.scripts) + 2:
-        problems.append("script count did not grow by 2")
-    if len(patched.bodies) != len(game.bodies) + 24:
+    if dm != 28:
+        problems.append(f"method count grew by {dm}, expected 28")
+    if len(patched.instances) != len(game.instances) + 3:
+        problems.append("instance count did not grow by 3")
+    if len(patched.classes) != len(game.classes) + 3:
+        problems.append("class count did not grow by 3")
+    if len(patched.scripts) != len(game.scripts) + 3:
+        problems.append("script count did not grow by 3")
+    if len(patched.bodies) != len(game.bodies) + 28:
         problems.append(
             f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
-            "expected 24"
+            "expected 28"
         )
 
     # 2. every pre-existing body's code byte-identical
