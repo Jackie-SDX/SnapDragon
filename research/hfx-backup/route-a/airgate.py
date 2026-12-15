@@ -52,8 +52,10 @@ _NLF_EXPECTED = bytes.fromhex("12020000")   # iffalse, s24 = 2
 _NLF_PATCHED = bytes.fromhex("12000000")    # iffalse, s24 = 0
 
 # --- Patch 2: validateLaunch checkLicenseFile result gate (body 412) ---
-# tail of the call sequence; `not`(0x96) + `iffalse`(0x12) + s24(36)
-_G2_CONTEXT = bytes.fromhex("96122400005d")   # not; iffalse +36; pop?
+# 10-byte context ending in the gate: ...; not(0x96); iffalse(0x12)+s24(36)
+# `not; iffalse +36` -> `pop; jump +36` (same length, same stack effect)
+_G2_CONTEXT = bytes.fromhex("1a46d007039612240000")
+_G2_GATE_OFF = 5                     # offset of `96 12 24 00 00` in context
 _G2_EXPECTED = bytes.fromhex("9612240000")
 _G2_PATCHED = bytes.fromhex("2910240000")     # pop; jump +36
 
@@ -82,10 +84,13 @@ def patch_libcore(so: bytes) -> bytes:
     out[disp:disp + 4] = _NLF_PATCHED
 
     # Patch 2: not; iffalse -> pop; jump (identical encoding length).
-    j = _find_unique(bytes(out), _G2_EXPECTED, "checkLicenseFile result gate")
-    if bytes(out[j:j + 5]) != _G2_EXPECTED:
-        raise SystemExit("airgate: result gate mismatch")
-    out[j:j + 5] = _G2_PATCHED
+    j = _find_unique(bytes(out), _G2_CONTEXT, "checkLicenseFile result gate")
+    g = j + _G2_GATE_OFF
+    if bytes(out[g:g + 5]) != _G2_EXPECTED:
+        raise SystemExit(
+            "airgate: result gate mismatch: " + bytes(out[g:g + 5]).hex()
+        )
+    out[g:g + 5] = _G2_PATCHED
 
     if len(out) != len(so):
         raise SystemExit("airgate: length changed")

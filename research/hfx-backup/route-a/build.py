@@ -30,6 +30,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 
 import abcpack
+import airgate
 import patch_apk
 import swfpatch
 
@@ -39,6 +40,7 @@ ALIAS_METHOD = "onEnterFrame_orig"
 FEATURE_CLASS = "hfxbackup::HFXBackup"
 FEATURE_TRAIT = "tick"
 SWF_MEMBER = "assets/HeroFighterX_FullVer.swf"
+LIBCORE_MEMBER = "lib/arm64-v8a/libCore.so"
 
 FLEX_HOME = os.environ.get("FLEX_HOME", "/tmp/opencode/hfx/sdk/flex")
 HFX_CONF = os.environ.get("HFX_CONF", "/tmp/opencode/hfx/sdk/minconf.xml")
@@ -206,7 +208,17 @@ def step_build_apk(
     try:
         with open(patched_swf, "rb") as f:
             swf_bytes = f.read()
-        patch_apk.rebuild_zip(src_apk, SWF_MEMBER, swf_bytes, raw_apk)
+        # AIR validates the packaged SWF against META-INF/AIR/license.txt
+        # and self-finishes on any content change; disable that gate in the
+        # captive runtime (see airgate.py).
+        with zipfile.ZipFile(src_apk, "r") as z:
+            libcore = airgate.patch_libcore(z.read(LIBCORE_MEMBER))
+        patch_apk.rebuild_zip(
+            src_apk,
+            {SWF_MEMBER: swf_bytes, LIBCORE_MEMBER: libcore},
+            b"",
+            raw_apk,
+        )
         evidence = patch_apk.align_and_sign(raw_apk, out_apk, keystore)
     finally:
         if os.path.exists(raw_apk):
@@ -260,6 +272,13 @@ def main() -> int:
         "patched_swf_sha256": sha256_file(patched_swf_path),
         "patched_apk": os.path.basename(out_apk),
         "patched_apk_sha256": sha256_file(out_apk),
+        "air_license_gate": {
+            "member": LIBCORE_MEMBER,
+            "patched": True,
+            "note": "needsLicenseFile forced false + checkLicenseFile "
+                    "result ignored (airgate.py); AIR otherwise "
+                    "self-finishes on any SWF content change",
+        },
         "hook": info,
         "apksigner_verify": evidence.strip().splitlines()[:12],
     }

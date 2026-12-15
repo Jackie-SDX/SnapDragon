@@ -30,18 +30,32 @@ def _is_stale_signature(name: str) -> bool:
     return any(base.endswith(s) for s in _SIG_SUFFIXES)
 
 
-def rebuild_zip(src_apk: str, member: str, new_content: bytes, out_apk: str) -> None:
-    """Copy src_apk to out_apk with ``member``'s content replaced."""
-    replaced = False
+def rebuild_zip(
+    src_apk: str,
+    member: "str | dict[str, bytes]",
+    new_content: bytes,
+    out_apk: str,
+) -> None:
+    """Copy src_apk to out_apk with ``member``'s content replaced.
+
+    ``member`` may be a mapping to replace several entries at once
+    (``new_content`` is then ignored).
+    """
+    replacements: dict[str, bytes] = (
+        dict(member) if isinstance(member, dict) else {member: new_content}
+    )
+    replaced: "set[str]" = set()
     with zipfile.ZipFile(src_apk, "r") as zin, zipfile.ZipFile(
         out_apk, "w", zipfile.ZIP_DEFLATED
     ) as zout:
         for info in zin.infolist():
             if _is_stale_signature(info.filename):
                 continue
-            data = new_content if info.filename == member else zin.read(info.filename)
-            if info.filename == member:
-                replaced = True
+            if info.filename in replacements:
+                data = replacements[info.filename]
+                replaced.add(info.filename)
+            else:
+                data = zin.read(info.filename)
             # preserve per-member metadata
             zi = zipfile.ZipInfo(info.filename, date_time=info.date_time)
             zi.compress_type = info.compress_type
@@ -50,8 +64,9 @@ def rebuild_zip(src_apk: str, member: str, new_content: bytes, out_apk: str) -> 
             zi.create_system = info.create_system
             zi.comment = info.comment
             zout.writestr(zi, data)
-    if not replaced:
-        raise SystemExit(f"APK member not found: {member}")
+    missing = set(replacements) - replaced
+    if missing:
+        raise SystemExit(f"APK member not found: {', '.join(sorted(missing))}")
 
 
 def _run(cmd, **kw) -> subprocess.CompletedProcess:
