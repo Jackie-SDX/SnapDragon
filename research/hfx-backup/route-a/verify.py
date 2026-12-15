@@ -71,7 +71,7 @@ _PUSH1 = (
 _POP1 = (
     "pop", "setlocal", "setlocal_0", "setlocal_1",
     "setlocal_2", "setlocal_3", "setglobalslot", "deleteproperty",
-    "kill", "dxns", "dxnslate", "pushwith",
+    "dxns", "dxnslate", "pushwith",
 )
 _POP2 = ("setproperty", "setslot", "setsuper", "initproperty")
 _UNARY = (
@@ -94,7 +94,7 @@ _BINARY = (
 _ZERO = (
     "nop", "bkpt", "bkptline", "debug", "debugline", "debugfile", "label",
     "timestamp", "inclocal", "inclocal_i", "declocal", "declocal_i",
-    "jump", "popscope", "returnvoid",
+    "jump", "popscope", "returnvoid", "kill",
 )
 # argc-dependent: name -> (extra pops beyond argc, pushes)
 _CALLS: Dict[str, Tuple[int, int]] = {
