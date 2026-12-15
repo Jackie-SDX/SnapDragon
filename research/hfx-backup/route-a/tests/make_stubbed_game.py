@@ -46,6 +46,10 @@ MARK_NO_TL = "HFXBACKUP_NO_TL"
 MARK_UPDATE = "HFXBACKUP_UPDATE"
 MARK_UPDATE_ERR = "HFXBACKUP_UPDATE_ERR"
 MARK_RETHROW = "HFXBACKUP_RETHROW"
+MARK_CTOR = "HFXBACKUP_CTOR"
+MARK_BUILD = "HFXBACKUP_BUILD"
+MARK_MAKEBTN = "HFXBACKUP_MAKEBTN"
+MARK_RELAYOUT = "HFXBACKUP_RELAYOUT"
 
 
 def build_marked_feature() -> bytes:
@@ -126,6 +130,28 @@ def build_marked_feature() -> bytes:
             f'                trace("{MARK_UPDATE_ERR} " + err);\n'
             "            }",
         ),
+        (
+            "        public function HFXBackup(tl:MainTimeline) {\n"
+            "            _tl = tl;",
+            "        public function HFXBackup(tl:MainTimeline) {\n"
+            f'            trace("{MARK_CTOR}");\n'
+            "            _tl = tl;",
+        ),
+        (
+            "        private function build():void {\n",
+            "        private function build():void {\n"
+            f'            trace("{MARK_BUILD}");\n',
+        ),
+        (
+            "        private function makeButton(color:uint, label:String, handler:Function):Sprite {\n",
+            "        private function makeButton(color:uint, label:String, handler:Function):Sprite {\n"
+            f'            trace("{MARK_MAKEBTN}");\n',
+        ),
+        (
+            "        public function relayout():void {\n",
+            "        public function relayout():void {\n"
+            f'            trace("{MARK_RELAYOUT}");\n',
+        ),
     ]
     for old, new in subs:
         if src.count(old) != 1:
@@ -157,7 +183,8 @@ def build_marked_feature() -> bytes:
     chk = abcpack.parse_abc(abc)
     pool = " ".join(e.v for e in chk.strings if isinstance(e.v, str))
     for m in (MARK_TICK, MARK_ORIG_OK, MARK_ORIG_ERR, MARK_NO_TL,
-              MARK_UPDATE, MARK_UPDATE_ERR, MARK_RETHROW):
+              MARK_UPDATE, MARK_UPDATE_ERR, MARK_RETHROW,
+              MARK_CTOR, MARK_BUILD, MARK_MAKEBTN, MARK_RELAYOUT):
         if m not in pool:
             raise SystemExit(f"marker missing from compiled abc: {m}")
     if not (abcpack.serialize(chk) == abc and abcpack.serialize(chk, reencode=True) == abc):
