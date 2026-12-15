@@ -8,7 +8,7 @@ package hfxbackup {
      * Ruffle) and reused by HFXBackup's export/import handlers.
      *
      * Format:  "HFXSAVE1" (8 bytes) + AMF3-encoded object graph
-     * (normally SharedObject.getLocal("heroFighterX","/").data).
+     * (normally SharedObject.getLocal("heroFighterX").data).
      *
      * Import runs a structural AMF3 pre-validation (wellFormed) before
      * ByteArray.readObject. Rationale: readObject's decoder failures

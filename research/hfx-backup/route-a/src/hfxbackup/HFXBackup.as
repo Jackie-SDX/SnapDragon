@@ -23,13 +23,61 @@ package hfxbackup {
      * per frame as the game's own ENTER_FRAME handler.
      *
      * Save format:  "HFXSAVE1" magic + AMF3-encoded SharedObject data
-     * (SharedObject.getLocal("heroFighterX", "/").data), written via the
+     * (SharedObject.getLocal("heroFighterX").data), written via the
      * AIR File.browseForSave / FileStream API.
      */
     public class HFXBackup extends Sprite {
         private static const SO_NAME:String = "heroFighterX";
-        private static const SO_PATH:String = "/";
         private static const EXPORT_NAME:String = "HeroFighterX_save.hfxsave";
+
+        // ------------------------------------------------------------------
+        // Save object access
+        //
+        // Deliberately called WITHOUT a localPath argument, exactly like the
+        // game's own SharedObject.getLocal("heroFighterX"): the default
+        // localPath is the SWF's directory, which is where the game's save
+        // lives. Passing "/" instead resolves to a *different* object rooted
+        // at the localPath root — export would then serialise an empty save
+        // and import would write a file the game never reads. Measured under
+        // Ruffle against a real 3594-byte save: default localPath loads all
+        // 52 keys, "/" loads 0.
+        // ------------------------------------------------------------------
+
+        /** The game's own save object (same key/localPath as the game). */
+        public static function openSave():SharedObject {
+            return SharedObject.getLocal(SO_NAME);
+        }
+
+        /**
+         * Replace the save's entire contents with ``data`` and flush it to
+         * disk. Returns null on success, or a user-facing error message.
+         *
+         * Split out of onPicked() so the write path can be tested without
+         * the AIR file browser.
+         */
+        public static function applyImport(data:Object):String {
+            if (data == null) {
+                return "Not a valid HFX save file";
+            }
+            var so:SharedObject = openSave();
+            if (so == null || so.data == null) {
+                return "Save storage unavailable";
+            }
+            // Full replace: drop current keys, copy imported keys, flush.
+            var keys:Array = [];
+            var k:String;
+            for (k in so.data) {
+                keys.push(k);
+            }
+            for each (k in keys) {
+                delete so.data[k];
+            }
+            for (k in data) {
+                so.data[k] = data[k];
+            }
+            so.flush();
+            return null;
+        }
 
         // ------------------------------------------------------------------
         // Hook entry — invoked by the game as its onEnterFrame(e:Event).
@@ -244,7 +292,7 @@ package hfxbackup {
         // ------------------------------------------------------------------
         private function onExport(e:MouseEvent):void {
             try {
-                var so:SharedObject = SharedObject.getLocal(SO_NAME, SO_PATH);
+                var so:SharedObject = openSave();
                 if (so == null || so.data == null) {
                     setStatus("No save data found");
                     return;
@@ -315,29 +363,11 @@ package hfxbackup {
                 fs.close();
 
                 var data:Object = HFXFormat.importPayload(ba);
-                if (data == null) {
-                    setStatus("Not a valid HFX save file");
+                var err:String = applyImport(data);
+                if (err != null) {
+                    setStatus(err);
                     return;
                 }
-
-                var so:SharedObject = SharedObject.getLocal(SO_NAME, SO_PATH);
-                if (so == null || so.data == null) {
-                    setStatus("Save storage unavailable");
-                    return;
-                }
-                // Full replace: drop current keys, copy imported keys, flush.
-                var keys:Array = [];
-                var k:String;
-                for (k in so.data) {
-                    keys.push(k);
-                }
-                for each (k in keys) {
-                    delete so.data[k];
-                }
-                for (k in data) {
-                    so.data[k] = data[k];
-                }
-                so.flush();
                 setStatus("Imported! Restart the game.");
             } catch (err:Error) {
                 setStatus(failMsg("Import", err));
