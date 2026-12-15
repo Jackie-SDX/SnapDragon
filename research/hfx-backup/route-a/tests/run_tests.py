@@ -21,17 +21,22 @@ Tests:
      Emits ``HFXFIX: PASS|FAIL <name>`` per check.
   4. Game regression (optional) — the real grafted game must produce the
      same *set* of runtime errors as the unhooked control build.
-  5. Verifier mutation test — re-introduce the original VerifyError #1107
+  5. Marked boot — the marker-instrumented treatment must positively show
+     HFXBACKUP_TICK -> onEnterFrame_orig -> HFXEntry.frame -> update
+     executing once per frame inside the real game ABC, with the original
+     handler's exceptions rethrown unchanged and no VerifyError.
+     Emits a PASS|FAIL line per property.
+  6. Verifier mutation test — re-introduce the original VerifyError #1107
      defect (one method reachable from two classes) on an in-memory copy
      of the patched ABC and prove the one-owner-per-method guard flags it.
 
-The test-only marker-instrumented build (``HFXBACKUP_*`` traces proving
-tick -> onEnterFrame_orig -> HFXEntry.frame -> update run inside the real
-game ABC) is produced by ``tests/make_stubbed_game.py``.
+The marker-instrumented SWF used by stage 5 is produced by
+``tests/make_stubbed_game.py`` (stage 5 skips when it is missing).
 
-All ActionScript tests run headlessly: they execute their checks in the
-document-class constructor and report through trace(), which Ruffle writes
-to stdout/stderr as ``avm_trace`` log lines.
+Stages 1-3 run their checks in the document class constructor and report
+through trace(), which Ruffle writes to stdout/stderr as ``avm_trace`` log
+lines; stage 5 asserts on the markers the instrumented game itself traces
+while it plays.
 
 Exit status is 0 only when every test passes.
 """
@@ -39,6 +44,7 @@ Exit status is 0 only when every test passes.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -339,6 +345,68 @@ def save_fixture_roundtrip(ruffle: str) -> Tuple[bool, List[str]]:
     return ok, notes
 
 
+def marked_boot(ruffle: str) -> Tuple[bool, List[str]]:
+    """Positive proof that the hook chain executes in the real game ABC.
+
+    Runs the marker-instrumented treatment (``tests/make_stubbed_game.py``)
+    and requires, per frame, the sequence
+
+        HFXBACKUP_TICK -> onEnterFrame_orig -> HFXEntry.frame -> update
+
+    with the original handler's exceptions rethrown unchanged
+    (``RETHROW`` count == ``ORIG_ERR`` count), the overlay never breaking
+    the loop (``NO_TL``/``UPDATE_ERR`` == 0) and no ``VerifyError``.
+    """
+    notes: List[str] = []
+    swf = os.path.join(_BUILD, "HeroFighterX_stubbed_marked.swf")
+    if not os.path.exists(swf):
+        return True, ["SKIP (python3 tests/make_stubbed_game.py)"]
+
+    lines = run_ruffle(swf, ruffle, GAME_SECONDS)
+    raw = "\n".join(lines)
+    counts: Dict[str, int] = {}
+    for t in traces(lines):
+        for m in (
+            "HFXBACKUP_TICK", "HFXBACKUP_ORIG_OK", "HFXBACKUP_ORIG_ERR",
+            "HFXBACKUP_RETHROW", "HFXBACKUP_NO_TL", "HFXBACKUP_UPDATE_ERR",
+            "HFXBACKUP_UPDATE", "HFXBACKUP_ENTRYPRE", "HFXBACKUP_ENTRYPOST",
+        ):
+            if t.startswith(m):
+                counts[m] = counts.get(m, 0) + 1
+    notes.append("markers: " + json.dumps(counts, sort_keys=True))
+
+    ok = True
+
+    def need(cond: bool, msg: str) -> None:
+        nonlocal ok
+        notes.append(("PASS " if cond else "FAIL ") + msg)
+        if not cond:
+            ok = False
+
+    tick = counts.get("HFXBACKUP_TICK", 0)
+    need(tick > 0, f"tick entered ({tick} frames)")
+    need(
+        counts.get("HFXBACKUP_ENTRYPRE", 0) == tick
+        and counts.get("HFXBACKUP_ENTRYPOST", 0) == tick,
+        "HFXEntry.frame ran for every tick",
+    )
+    need(counts.get("HFXBACKUP_UPDATE", 0) == tick, "update() ran for every tick")
+    orig = counts.get("HFXBACKUP_ORIG_OK", 0) + counts.get("HFXBACKUP_ORIG_ERR", 0)
+    need(orig == tick, f"original onEnterFrame ran for every tick ({orig}/{tick})")
+    need(
+        counts.get("HFXBACKUP_RETHROW", 0) == counts.get("HFXBACKUP_ORIG_ERR", 0),
+        "game-side errors rethrown unchanged",
+    )
+    need(
+        counts.get("HFXBACKUP_NO_TL", 0) == 0
+        and counts.get("HFXBACKUP_UPDATE_ERR", 0) == 0,
+        "overlay never broke the game loop",
+    )
+    need("VerifyError" not in raw, "no VerifyError in the marked run")
+    notes.append("error signatures: " + json.dumps(error_signatures(lines), sort_keys=True))
+    return ok, notes
+
+
 # ---------------------------------------------------------------------------
 # verifier mutation test: the one-owner guard must catch bug #2
 # ---------------------------------------------------------------------------
@@ -420,7 +488,7 @@ def main() -> int:
         raise SystemExit(f"missing ruffle binary: {args.ruffle} (set RUFFLE)")
 
     rc = 0
-    print("[1/5] HFXFormatTest (save format)")
+    print("[1/6] HFXFormatTest (save format)")
     swf = build_format_test()
     ok, checks = check_trace_report(
         run_ruffle(swf, args.ruffle, 12), "HFXFMT"
@@ -430,7 +498,7 @@ def main() -> int:
     print(f"      -> {'PASS' if ok else 'FAIL'}")
     rc |= 0 if ok else 1
 
-    print("[2/5] HookTest (hook + overlay contract)")
+    print("[2/6] HookTest (hook + overlay contract)")
     swf = build_hook_test()
     ok, checks = check_trace_report(
         run_ruffle(swf, args.ruffle, 12), "HOOKT"
@@ -440,14 +508,14 @@ def main() -> int:
     print(f"      -> {'PASS' if ok else 'FAIL'}")
     rc |= 0 if ok else 1
 
-    print("[3/5] SaveFixture (Bug #4: real save open + import round trip)")
+    print("[3/6] SaveFixture (Bug #4: real save open + import round trip)")
     ok, notes = save_fixture_roundtrip(args.ruffle)
     for n in notes:
         print("      " + n)
     print(f"      -> {'PASS' if ok else 'FAIL'}")
     rc |= 0 if ok else 1
 
-    print("[4/5] game regression (control vs treatment)")
+    print("[4/6] game regression (control vs treatment)")
     if args.skip_game:
         print("      SKIP (--skip-game)")
     else:
@@ -457,7 +525,14 @@ def main() -> int:
         print(f"      -> {'PASS' if ok else 'FAIL'}")
         rc |= 0 if ok else 1
 
-    print("[5/5] verifier mutation test (one-owner guard)")
+    print("[5/6] marked boot (hook chain in the real game ABC)")
+    ok, notes = marked_boot(args.ruffle)
+    for n in notes:
+        print("      " + n)
+    print(f"      -> {'PASS' if ok else 'FAIL'}")
+    rc |= 0 if ok else 1
+
+    print("[6/6] verifier mutation test (one-owner guard)")
     ok, notes = verifier_mutation_test()
     for n in notes:
         print("      " + n)
