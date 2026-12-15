@@ -229,6 +229,48 @@ def build_marked_feature() -> bytes:
     return abc
 
 
+def build_anes_abc() -> bytes:
+    """Compile the test-only ANE stubs (``tests/ane``) into ``build/anes.abc``.
+
+    The stub ABC is a test input for :func:`main` (grafted into the game so
+    Ruffle can boot it past the native-extension calls); ``build.py`` does
+    not produce it, so it is rebuilt here whenever the sources are newer
+    than the artifact.  Rebuilt artifacts are skipped to keep re-runs fast.
+    """
+    swf_out = os.path.join(BUILD, "anes.swf")
+    abc_out = os.path.join(BUILD, "anes.abc")
+    src_root = os.path.join(_HERE, "ane")
+    sources = [
+        os.path.join(dp, fn)
+        for dp, _dirs, files in os.walk(src_root)
+        for fn in files
+        if fn.endswith(".as")
+    ]
+    newest_src = max(os.path.getmtime(s) for s in sources)
+    if not (
+        os.path.exists(abc_out)
+        and os.path.exists(swf_out)
+        and os.path.getmtime(abc_out) >= newest_src
+        and os.path.getmtime(swf_out) >= newest_src
+    ):
+        subprocess.run(
+            [
+                os.path.join(FLEX_HOME, "bin", "mxmlc"),
+                f"-load-config={HFX_CONF}",
+                f"-source-path={src_root}",
+                os.path.join(src_root, "StubRoot.as"),
+                "-o", swf_out,
+                "-debug=false", "-optimize=true",
+            ],
+            check=True, capture_output=True, text=True,
+        )
+        abc, _flags, _name = swfpatch.extract_doabc(open(swf_out, "rb").read())
+        with open(abc_out, "wb") as f:
+            f.write(abc)
+    with open(abc_out, "rb") as f:
+        return f.read()
+
+
 def load(name: str) -> bytes:
     with open(os.path.join(BUILD, name), "rb") as f:
         return f.read()
@@ -241,7 +283,7 @@ def save(name: str, data: bytes) -> None:
 
 def main() -> int:
     game_abc = load("game.abc")
-    anes_abc = load("anes.abc")
+    anes_abc = build_anes_abc()
     feature_abc = load("hfxbackup.abc")
     game_swf = load("game.swf")
 
