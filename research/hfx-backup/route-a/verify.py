@@ -1,0 +1,639 @@
+#!/usr/bin/env python3
+"""Static verification of the Route A patched ABC.
+
+Three layers:
+
+1. ``verify_bodies``   — exact structural checks over every method body:
+                         full decode, instruction-boundary branch targets,
+                         constant-pool / local / method / class operand
+                         ranges, exception range validity, plus an
+                         abstract-interpretation stack-depth dataflow
+                         (join consistency, no underflow, declared
+                         max_stack respected).
+
+2. ``verify_structure``— whole-ABC index sanity: every trait/script/class
+                         method reference in range, one body per method.
+
+3. ``verify_hook``     — the hook contract: counts grew exactly as
+                         planned, only MainTimeline's instance trait table
+                         changed, onEnterFrame now points at HFXBackup.tick,
+                         the original method 4669 survives untouched under
+                         onEnterFrame_orig, tick arity/scope match the
+                         original's dispatch context, and every pre-existing
+                         body/instance raw is byte-identical.
+
+The stack-effect table is calibrated by running layer 1 against the
+ORIGINAL game ABC first: any table error shows up as a dataflow error on
+known-good compiler output.
+
+Usage:
+    python3 verify.py --game-abc build/game.abc --patched-abc build/patched.abc
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from typing import Dict, List, Optional, Tuple
+
+_HERE = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
+sys.path.insert(0, _HERE)
+sys.path.insert(
+    0,
+    "/home/runner/work/_temp/opencode-agent-2533-1/research/hf-objects/"
+    "tools/swf-abc-diff",
+)
+
+from abcpack import (  # noqa: E402
+    Abc,
+    AbcError,
+    _decode_insns,
+    parse_abc,
+    serialize,
+)
+
+GAME_CLASS = "HeroFighterX_fla::MainTimeline"
+FEATURE_CLASS = "hfxbackup::HFXBackup"
+ORIGINAL_METHOD = 4669  # game's onEnterFrame body
+
+# ---------------------------------------------------------------------------
+# Stack effects (value stack: pops, pushes)
+# ---------------------------------------------------------------------------
+
+_PUSH1 = (
+    "pushnull", "pushundefined", "pushbyte", "pushshort", "pushstring",
+    "pushnamespace", "pushtrue", "pushfalse", "pushnan", "pushint",
+    "pushuint", "pushdouble", "pushfloat", "pushfloat4",
+    "getlocal", "getlocal_0", "getlocal_1", "getlocal_2", "getlocal_3",
+    "getglobalscope", "getscopeobject", "getouterscope", "getglobalslot",
+    "getlex", "findproperty", "findpropstrict", "finddef",
+    "newfunction", "newactivation", "newcatch",
+)
+_POP1 = (
+    "pop", "popscope", "pushscope", "setlocal", "setlocal_0", "setlocal_1",
+    "setlocal_2", "setlocal_3", "setglobalslot", "deleteproperty",
+    "returnvoid", "kill", "dxns", "dxnslate", "pushwith",
+)
+_UNARY = (
+    "coerce", "coerce_a", "coerce_b", "coerce_d", "coerce_i", "coerce_o",
+    "coerce_s", "coerce_u", "convert_b", "convert_d", "convert_f",
+    "convert_f4", "convert_i", "convert_o", "convert_s", "convert_u",
+    "negate", "negate_i", "not", "bitnot", "typeof", "unplus",
+    "increment", "decrement", "increment_i", "decrement_i",
+    "getproperty", "getsuper", "getslot", "getdescendants", "hasnext",
+    "esc_xattr", "esc_xelem", "checkfilter", "istype", "sxi1", "sxi16",
+    "sxi8", "lf32", "lf64", "li8", "li16", "li32", "lf32x4",
+)
+_BINARY = (
+    "add", "add_i", "subtract", "subtract_i", "multiply", "multiply_i",
+    "divide", "modulo", "bitand", "bitor", "bitxor", "lshift", "rshift",
+    "urshift", "equals", "strictequals", "lessthan", "lessequals",
+    "greaterthan", "greaterequals", "instanceof", "nextname", "nextvalue",
+    "hasnext2",
+)
+_ZERO = (
+    "nop", "bkpt", "bkptline", "debug", "debugline", "debugfile", "label",
+    "timestamp", "inclocal", "inclocal_i", "declocal", "declocal_i",
+    "jump",
+)
+# argc-dependent: name -> (extra pops beyond argc, pushes)
+_CALLS: Dict[str, Tuple[int, int]] = {
+    "call": (2, 1),              # func + this + args
+    "callmethod": (1, 1),        # this + args (method by index)
+    "callproperty": (1, 1),
+    "callproplex": (1, 1),
+    "callpropvoid": (1, 0),
+    "callsuper": (1, 1),
+    "callsupervoid": (1, 0),
+    "callstatic": (0, 1),
+    "construct": (1, 1),
+    "constructsuper": (1, 0),
+    "constructprop": (1, 1),
+    "applytype": (1, 1),
+    "newarray": (0, 1),
+    "newobject": (2, 1),         # argc key/value pairs
+    "newclass": (1, 1),          # base class
+}
+
+_IFS = (
+    "ifeq", "ifne", "iflt", "ifle", "ifgt", "ifge", "ifnge", "ifnle",
+    "ifngt", "ifnge", "ifnlt", "iftrue", "iffalse", "ifstricteq",
+    "ifstrictne",
+)
+_TERMINAL = ("returnvoid", "returnvalue", "throw")
+
+# Exception-handler entry: operand stack is cleared by the runtime.
+HANDLER_ENTRY_DEPTH = 0
+
+
+def effect(name: str, operands: Tuple[int, ...]) -> Optional[Tuple[int, int]]:
+    """(pops, pushes) for an instruction, or None to skip."""
+    if name in _PUSH1:
+        return (0, 1)
+    if name in _POP1:
+        return (1, 0)
+    if name in _UNARY:
+        return (1, 1)
+    if name in _BINARY:
+        return (2, 1)
+    if name in _ZERO:
+        return (0, 0)
+    if name in _CALLS:
+        extra, pushes = _CALLS[name]
+        argc = operands[-1] if operands else 0
+        return (argc + extra, pushes)
+    if name in _IFS:
+        return (1, 0)
+    if name == "lookupswitch":
+        return (1, 0)
+    if name == "returnvalue":
+        return (1, 0)
+    if name == "throw":
+        return (1, 0)
+    if name in ("sf32", "sf64", "si8", "si16", "si32", "sf32x4"):
+        return (2, 0)
+    if name in ("dup",):
+        return (1, 2)
+    if name == "swap":
+        return (2, 2)
+    return None  # unknown — reported separately
+
+
+# ---------------------------------------------------------------------------
+# Layer 1: body verification
+# ---------------------------------------------------------------------------
+
+
+def verify_body(abc: Abc, body, problems: List[str]) -> None:
+    mid = body.v.method
+    tag = f"method {mid}"
+    code = body.v.code
+    mi = abc.methods[mid].v if mid < len(abc.methods) else None
+    local_count = body.v.local_count
+
+    if not code:
+        problems.append(f"{tag}: empty code")
+        return
+
+    try:
+        insns = _decode_insns(code)
+    except AbcError as e:
+        problems.append(f"{tag}: decode failed: {e}")
+        return
+
+    starts = {i.offset for i in insns}
+    end = len(code)
+    # linear map offset -> index
+    by_off = {i.offset: n for n, i in enumerate(insns)}
+    n = len(insns)
+
+    # --- operand ranges + effect availability --------------------------
+    unknown_ops: List[str] = []
+    for i in insns:
+        name = i.info.name
+        if name == "lookupswitch":
+            # operands: default_off, case_count, case0..caseN  (all relative
+            # to the SWITCH instruction start)
+            default_off, _cnt = i.operands[0], i.operands[1]
+            for off in [default_off] + list(i.operands[2:]):
+                tgt = i.offset + off
+                if tgt not in starts:
+                    problems.append(
+                        f"{tag}: lookupswitch target 0x{tgt:x} "
+                        f"not an instruction start"
+                    )
+            continue
+        for kind, val in zip(i.kinds, i.operands):
+            if kind == "s24":
+                tgt = i.offset + i.size + val
+                if tgt not in starts:
+                    problems.append(
+                        f"{tag}: branch at 0x{i.offset:x} -> 0x{tgt:x} "
+                        "not an instruction start"
+                    )
+            elif kind == "multiname" and val >= len(abc.multinames):
+                problems.append(f"{tag}: multiname {val} out of range")
+            elif kind == "string" and val >= len(abc.strings):
+                problems.append(f"{tag}: string {val} out of range")
+            elif kind == "namespace" and val >= len(abc.namespaces):
+                problems.append(f"{tag}: namespace {val} out of range")
+            elif kind == "method" and val >= len(abc.methods):
+                problems.append(f"{tag}: method {val} out of range")
+            elif kind == "class" and val >= len(abc.instances):
+                problems.append(f"{tag}: class {val} out of range")
+            elif kind == "int" and val >= len(abc.ints):
+                problems.append(f"{tag}: int {val} out of range")
+            elif kind == "uint" and val >= len(abc.uints):
+                problems.append(f"{tag}: uint {val} out of range")
+            elif kind == "double" and val >= len(abc.doubles):
+                problems.append(f"{tag}: double {val} out of range")
+            elif kind == "local" and val >= local_count:
+                problems.append(
+                    f"{tag}: local l{val} >= local_count {local_count} "
+                    f"at 0x{i.offset:x} ({name})"
+                )
+        if effect(name, i.operands) is None:
+            unknown_ops.append(name)
+
+    if unknown_ops:
+        problems.append(
+            f"{tag}: no stack effect for opcodes: "
+            + ",".join(sorted(set(unknown_ops)))
+        )
+        return  # cannot dataflow without complete effects
+
+    # --- exception ranges ---------------------------------------------
+    for e in body.v.exceptions:
+        st, en, tg = e.v.start, e.v.end, e.v.target
+        if not (0 <= st < en <= end):
+            problems.append(f"{tag}: exception range {st}..{en} invalid")
+        if tg not in starts:
+            problems.append(f"{tag}: exception target 0x{tg:x} not a start")
+        if st not in starts:
+            problems.append(f"{tag}: exception start 0x{st:x} not a start")
+        if en != end and en not in starts:
+            problems.append(f"{tag}: exception end 0x{en:x} not a start")
+
+    # --- stack dataflow -------------------------------------------------
+    succ: List[List[int]] = [[] for _ in range(n)]
+    for idx, i in enumerate(insns):
+        name = i.info.name
+        if name in _TERMINAL:
+            succ[idx] = []
+        elif name == "lookupswitch":
+            tgts = []
+            for off in i.operands[2:]:
+                tgts.append(by_off[i.offset + off])
+            succ[idx] = tgts
+        elif name == "jump":
+            succ[idx] = [by_off[i.offset + i.size + i.operands[0]]]
+        elif name in _IFS:
+            succ[idx] = [
+                by_off[i.offset + i.size + i.operands[0]],
+                idx + 1,
+            ]
+        else:
+            succ[idx] = [idx + 1] if idx + 1 < n else []
+
+    handler_targets = {by_off[e.v.target] for e in body.v.exceptions
+                       if e.v.target in by_off}
+
+    depth: Dict[int, int] = {0: 0}
+    for t in handler_targets:
+        depth[t] = HANDLER_ENTRY_DEPTH
+    work = list(depth)
+    max_depth = 0
+    seen = set()
+    while work:
+        idx = work.pop()
+        if idx in seen and False:
+            pass
+        d = depth[idx]
+        ins = insns[idx]
+        name = ins.info.name
+        pops, pushes = effect(name, ins.operands)
+        if d < pops:
+            problems.append(
+                f"{tag}: stack underflow at 0x{ins.offset:x} ({name}): "
+                f"{d} < {pops}"
+            )
+            out = 0
+        else:
+            out = d - pops + pushes
+        max_depth = max(max_depth, d, out)
+        for s in succ[idx]:
+            if s in depth:
+                if depth[s] != out and s not in handler_targets:
+                    problems.append(
+                        f"{tag}: stack depth mismatch at 0x"
+                        f"{insns[s].offset:x}: {depth[s]} != {out} "
+                        f"(from 0x{ins.offset:x})"
+                    )
+                elif s in handler_targets and depth[s] != out:
+                    # exception edge dominates; a normal edge with a
+                    # different depth into a handler entry is suspicious
+                    problems.append(
+                        f"{tag}: non-exception edge into handler entry "
+                        f"0x{insns[s].offset:x} with depth {out} "
+                        f"(handler assumes {HANDLER_ENTRY_DEPTH})"
+                    )
+            else:
+                depth[s] = out
+                work.append(s)
+
+    if max_depth > body.v.max_stack:
+        problems.append(
+            f"{tag}: computed max stack {max_depth} > declared "
+            f"{body.v.max_stack}"
+        )
+    if body.v.init_scope > body.v.max_scope:
+        problems.append(
+            f"{tag}: init_scope {body.v.init_scope} > max_scope "
+            f"{body.v.max_scope}"
+        )
+    if mi is not None and body.v.local_count < 1:
+        problems.append(f"{tag}: local_count {body.v.local_count} < 1")
+
+
+def verify_bodies(abc: Abc, label: str) -> List[str]:
+    problems: List[str] = []
+    seen_mid: Dict[int, int] = {}
+    for bi, body in enumerate(abc.bodies):
+        mid = body.v.method
+        if mid in seen_mid:
+            problems.append(
+                f"duplicate body for method {mid} (bodies {seen_mid[mid]} "
+                f"and {bi})"
+            )
+        seen_mid[mid] = bi
+        if mid >= len(abc.methods):
+            problems.append(f"body {bi}: method {mid} out of range")
+            continue
+        verify_body(abc, body, problems)
+    return problems
+
+
+# ---------------------------------------------------------------------------
+# Layer 2: whole-ABC structure
+# ---------------------------------------------------------------------------
+
+
+def verify_structure(abc: Abc) -> List[str]:
+    problems: List[str] = []
+    nm, ni, ns = len(abc.methods), len(abc.instances), len(abc.scripts)
+
+    def chk_method(idx: int, where: str) -> None:
+        if not (0 <= idx < nm):
+            problems.append(f"{where}: method {idx} out of range 0..{nm}")
+
+    for i, inst in enumerate(abc.instances):
+        v = inst.v
+        chk_method(v.iinit, f"instance {i} iinit")
+        for t in v.traits:
+            tv = t.v
+            if tv.kind in (0x01, 0x02, 0x03) and tv.method_index:
+                chk_method(tv.method_index,
+                           f"instance {i} trait "
+                           f"{abc.multiname_str(tv.name_index)}")
+    for i, cls in enumerate(abc.classes):
+        v = cls.v
+        chk_method(v.cinit, f"class {i} cinit")
+        for t in v.traits:
+            tv = t.v
+            if tv.kind in (0x01, 0x02, 0x03) and tv.method_index:
+                chk_method(tv.method_index,
+                           f"class {i} trait "
+                           f"{abc.multiname_str(tv.name_index)}")
+    for i, s in enumerate(abc.scripts):
+        chk_method(s.v.init, f"script {i} init")
+        for t in s.v.traits:
+            tv = t.v
+            if tv.kind in (0x01, 0x02, 0x03) and tv.method_index:
+                chk_method(tv.method_index,
+                           f"script {i} trait "
+                           f"{abc.multiname_str(tv.name_index)}")
+    if len(abc.instances) != len(abc.classes):
+        problems.append("instances/classes length mismatch")
+    return problems
+
+
+# ---------------------------------------------------------------------------
+# Layer 3: hook contract
+# ---------------------------------------------------------------------------
+
+
+def verify_hook(game: Abc, patched: Abc) -> List[str]:
+    problems: List[str] = []
+
+    # 1. counts: +19 methods (18 class methods + script init), +1 class,
+    #    +1 script, +19 bodies, instance +1
+    dm = len(patched.methods) - len(game.methods)
+    if dm != 19:
+        problems.append(f"method count grew by {dm}, expected 19")
+    if len(patched.instances) != len(game.instances) + 1:
+        problems.append("instance count did not grow by 1")
+    if len(patched.classes) != len(game.classes) + 1:
+        problems.append("class count did not grow by 1")
+    if len(patched.scripts) != len(game.scripts) + 1:
+        problems.append("script count did not grow by 1")
+    if len(patched.bodies) != len(game.bodies) + 19:
+        problems.append(
+            f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
+            "expected 19"
+        )
+
+    # 2. every pre-existing body's code byte-identical
+    for i, gb in enumerate(game.bodies):
+        pb = patched.bodies[i]
+        if pb.v.code != gb.v.code:
+            problems.append(
+                f"pre-existing body {i} (method {gb.v.method}) code changed"
+            )
+        if pb.v.method != gb.v.method:
+            problems.append(f"body {i} method index changed")
+        if [ (e.v.start, e.v.end, e.v.target) for e in pb.v.exceptions ] != \
+           [ (e.v.start, e.v.end, e.v.target) for e in gb.v.exceptions ]:
+            problems.append(f"body {i} exceptions changed")
+
+    # 3. only MainTimeline's instance entry may differ among game classes
+    gmi = game.find_instance(GAME_CLASS)
+    pmi = patched.find_instance(GAME_CLASS)
+    if gmi is None or pmi is None or gmi != pmi:
+        problems.append("MainTimeline instance missing or moved")
+        return problems
+    for i in range(len(game.instances)):
+        if i == gmi:
+            continue
+        g_raw = game.instances[i].raw
+        p_raw = patched.instances[i].raw
+        if g_raw is None or p_raw is None:
+            # re-encoded: compare semantic content instead
+            if repr(game.instances[i].v.__dict__) != \
+               repr(patched.instances[i].v.__dict__):
+                problems.append(f"instance {i} semantic change")
+        elif g_raw != p_raw:
+            problems.append(f"instance {i} raw bytes changed")
+
+    # 4. MainTimeline trait table: exactly the hook change + alias
+    gv = game.instances[gmi].v
+    pv = patched.instances[pmi].v
+
+    def tmap(v) -> Dict[str, object]:
+        out: Dict[str, object] = {}
+        for t in v.traits:
+            tv = t.v
+            key = patched.multiname_str(tv.name_index)
+            out[key] = (tv.kind, tv.method_index, tv.disp_id, tv.slot_id)
+        return out
+
+    gt, pt = tmap(gv), tmap(pv)
+    # original trait must exist with same kind/disp, method -> tick
+    if "onEnterFrame" not in gt:
+        problems.append("game has no onEnterFrame trait")
+    if "onEnterFrame" not in pt:
+        problems.append("patched has no onEnterFrame trait")
+    else:
+        gk, gm, gd, gs = gt["onEnterFrame"]  # type: ignore[misc]
+        pk, pm, pd, ps = pt["onEnterFrame"]  # type: ignore[misc]
+        if (pk, pd, ps) != (gk, gd, gs):
+            problems.append(
+                f"onEnterFrame kind/disp/slot changed: {(gk, gd, gs)} -> "
+                f"{(pk, pd, ps)}"
+            )
+        if pm == gm:
+            problems.append("onEnterFrame still points at the original")
+        # pm is the replacement; validated below
+    if "onEnterFrame_orig" not in pt:
+        problems.append("alias trait onEnterFrame_orig missing")
+    else:
+        ak, am, ad, _as = pt["onEnterFrame_orig"]  # type: ignore[misc]
+        if am != ORIGINAL_METHOD:
+            problems.append(
+                f"alias points at method {am}, expected {ORIGINAL_METHOD}"
+            )
+        if ak != 0x01:
+            problems.append(f"alias kind {ak}, expected method (1)")
+        if ad != gt.get("onEnterFrame", (0, 0, 0, 0))[2]:  # type: ignore[index]
+            problems.append("alias disp_id differs from original trait")
+
+    # no other trait of MainTimeline changed
+    for name, gval in gt.items():
+        if name == "onEnterFrame":
+            continue
+        if name not in pt:
+            problems.append(f"MainTimeline trait {name} removed")
+        elif pt[name] != gval:
+            problems.append(
+                f"MainTimeline trait {name} changed: {gval} -> {pt[name]}"
+            )
+    for name in pt:
+        if name not in gt and name != "onEnterFrame_orig":
+            problems.append(f"unexpected new MainTimeline trait {name}")
+
+    # 5. tick: arity 1, param flash.events::Event, void, has a body
+    tick_idx = pt.get("onEnterFrame", (0, 0, 0, 0))[1]  # type: ignore[index]
+    if not (0 <= tick_idx < len(patched.methods)):
+        problems.append(f"tick method {tick_idx} out of range")
+        return problems
+    tmi = patched.methods[tick_idx].v
+    if tmi.param_count != 1:
+        problems.append(f"tick param_count {tmi.param_count}, expected 1")
+    ptypes = [patched.multiname_str(p) for p in tmi.param_types]
+    if ptypes != ["flash.events::Event"]:
+        problems.append(f"tick param types {ptypes}")
+    if patched.multiname_str(tmi.return_type) != "void":
+        problems.append(
+            f"tick return type {patched.multiname_str(tmi.return_type)}"
+        )
+    tbody = patched.method_body_for(tick_idx)
+    if tbody is None:
+        problems.append("tick has no body")
+    else:
+        obody = patched.method_body_for(ORIGINAL_METHOD)
+        if obody is None:
+            problems.append("original onEnterFrame body missing")
+        else:
+            if tbody.v.init_scope != obody.v.init_scope:
+                problems.append(
+                    f"tick init_scope {tbody.v.init_scope} != original "
+                    f"{obody.v.init_scope}"
+                )
+
+    # 6. feature class present, exactly one, script appended
+    feat = patched.find_instance(FEATURE_CLASS)
+    if feat is None:
+        problems.append("feature class missing")
+    else:
+        count = sum(
+            1
+            for i in patched.instances
+            if patched.multiname_str(i.v.name_index) == FEATURE_CLASS
+        )
+        if count != 1:
+            problems.append(f"feature class appears {count} times")
+    mt_count = sum(
+        1 for i in patched.instances
+        if patched.multiname_str(i.v.name_index) == GAME_CLASS
+    )
+    if mt_count != 1:
+        problems.append(f"MainTimeline appears {mt_count} times (must be 1)")
+
+    # 7. save magic string present exactly once
+    magic = sum(1 for s in patched.strings if s.v == "HFXSAVE1")
+    if magic != 1:
+        problems.append(f"HFXSAVE1 string count {magic}, expected 1")
+
+    return problems
+
+
+# ---------------------------------------------------------------------------
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game-abc", required=True)
+    ap.add_argument("--patched-abc", required=True)
+    args = ap.parse_args()
+
+    game_bytes = open(args.game_abc, "rb").read()
+    patched_bytes = open(args.patched_abc, "rb").read()
+    game = parse_abc(game_bytes)
+    patched = parse_abc(patched_bytes)
+
+    rc = 0
+
+    print("[1/4] raw + reencode round-trips ...")
+    for label, abc, data in (
+        ("game", game, game_bytes),
+        ("patched", patched, patched_bytes),
+    ):
+        if serialize(abc) != data:
+            print(f"  FAIL {label} raw round-trip")
+            rc = 1
+        else:
+            print(f"  PASS {label} raw round-trip")
+        if serialize(abc, reencode=True) != data:
+            print(f"  FAIL {label} reencode round-trip")
+            rc = 1
+        else:
+            print(f"  PASS {label} reencode round-trip")
+
+    print("[2/4] body verification (baseline: original game ABC) ...")
+    gp = verify_bodies(game, "game")
+    print(f"  game ABC: {len(game.bodies)} bodies, {len(gp)} problem(s)")
+    for p in gp[:20]:
+        print(f"    - {p}")
+    if gp:
+        rc = 1
+
+    print("[3/4] body verification (patched ABC) ...")
+    pp = verify_bodies(patched, "patched")
+    print(
+        f"  patched ABC: {len(patched.bodies)} bodies, "
+        f"{len(pp)} problem(s)"
+    )
+    for p in pp[:20]:
+        print(f"    - {p}")
+    if pp:
+        rc = 1
+
+    print("[4/4] structure + hook contract ...")
+    sp = verify_structure(patched)
+    hp = verify_hook(game, patched)
+    for p in sp + hp:
+        print(f"    - {p}")
+    if sp or hp:
+        rc = 1
+    else:
+        print(
+            f"  PASS structure (methods={len(patched.methods)}, "
+            f"instances={len(patched.instances)}, "
+            f"scripts={len(patched.scripts)})"
+        )
+        print("  PASS hook contract")
+
+    print("VERIFY:", "PASS" if rc == 0 else "FAIL")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
