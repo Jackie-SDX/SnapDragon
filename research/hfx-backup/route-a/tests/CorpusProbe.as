@@ -3,34 +3,37 @@ package {
     import flash.net.SharedObject;
     import flash.utils.ByteArray;
     import hfxbackup.HFXFormat;
-    import flash.utils.Endian;
 
     public class CorpusProbe extends Sprite {
         public function CorpusProbe() {
-            var so:SharedObject = SharedObject.getLocal("heroFighterX", "/");
-            if (so == null) {
-                trace("PROBE: so=null");
-                return;
+            var a:Object = SharedObject.getLocal("heroFighterX");
+            trace("PROBE: default-path keys=" + count(a));
+            var b:Object = SharedObject.getLocal("heroFighterX", "/");
+            trace("PROBE: slash-path keys=" + count(b));
+            var c:Object = SharedObject.getLocal("heroFighterX", ".");
+            trace("PROBE: dot-path keys=" + count(c));
+            var d:Object = a;
+            if (count(d) > 0) {
+                var ba:ByteArray = HFXFormat.exportPayload(d);
+                trace("PROBE: exportLen=" + ba.length);
+                var hex:String = "";
+                for (var i:int = 0; i < ba.length; i++) {
+                    var v:int = ba[i];
+                    hex += (v < 16 ? "0" : "") + v.toString(16);
+                }
+                trace("PROBE: hex=" + hex);
+                var back:Object = HFXFormat.importPayload(ba);
+                trace("PROBE: reimport=" + (back != null) +
+                      " energy=" + (back != null ? back.energy : "?") +
+                      " player_id=" + (back != null ? back.player_id : "?"));
             }
-            var d:Object = so.data;
+        }
+
+        private function count(o:Object):int {
+            if (o == null) return -1;
             var n:int = 0;
-            var hasEnergy:Boolean = false;
-            for (var k:String in d) {
-                n++;
-                if (k == "energy") hasEnergy = true;
-            }
-            trace("PROBE: keys=" + n + " energy=" + hasEnergy);
-            if (n == 0) return;
-            var ba:ByteArray = HFXFormat.exportPayload(d);
-            trace("PROBE: exportLen=" + ba.length);
-            var hex:String = "";
-            for (var i:int = 0; i < ba.length; i++) {
-                var b:int = ba[i];
-                hex += (b < 16 ? "0" : "") + b.toString(16);
-            }
-            trace("PROBE: hex=" + hex);
-            var back:Object = HFXFormat.importPayload(ba);
-            trace("PROBE: reimport=" + (back != null));
+            for (var k:String in o) n++;
+            return n;
         }
     }
 }
