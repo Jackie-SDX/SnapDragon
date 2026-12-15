@@ -104,17 +104,8 @@ package hfxbackup {
 
         /** U29 exactly as flash-lso read_int (max 4 bytes); -1 at EOF. */
         private static function readU29(ba:ByteArray):int {
-            if (ba.bytesAvailable < 1) {
-                return -1;
-            }
-            var acc:int = ba.readUnsignedByte() & 0x7F;
+            var acc:int = 0;
             var v:int;
-            if ((acc & 0x80) == 0 && true) {
-                // first byte had no continuation bit: value is 7 bits
-            }
-            // (re-derived below with explicit continuation handling)
-            ba.position -= 1;
-            acc = 0;
             for (var step:int = 0; step < 3; step++) {
                 if (ba.bytesAvailable < 1) {
                     return -1;
@@ -128,8 +119,10 @@ package hfxbackup {
             if (ba.bytesAvailable < 1) {
                 return -1;
             }
+            // 4th byte contributes all 8 bits; 3*7+8 = 29 bits total, so
+            // the result always fits a signed 32-bit int.
             v = ba.readUnsignedByte();
-            return ((acc << 8) | v) & 0x1FFFFFFF;
+            return (acc << 8) | v;
         }
 
         /**
@@ -479,7 +472,7 @@ package hfxbackup {
                     // for ByteArray.readObject, so this always errors
                     return false;
                 }
-                def = { sealed: sealed, dynamic: (enc & 2) != 0 };
+                def = { sc: sealed, dyn: (enc & 2) != 0 };
                 for (s = 0; s < sealed; s++) {
                     if (!walkStr(ba, st)) { // sealed member names
                         return false;
@@ -490,7 +483,7 @@ package hfxbackup {
             }
             var i:int;
             var ok:Boolean;
-            for (i = 0; i < def.sealed; i++) {
+            for (i = 0; i < def.sc; i++) {
                 st.depth++;
                 ok = walkValue(ba, st);
                 st.depth--;
@@ -498,7 +491,7 @@ package hfxbackup {
                     return false;
                 }
             }
-            if (def.dynamic) {
+            if (def.dyn) {
                 for (;;) {
                     var nr:int = readLen(ba, st, 0); // dynamic member name
                     if (nr == LEN_ERR) {
