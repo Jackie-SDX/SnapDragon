@@ -142,6 +142,17 @@ package {
 
             // 8. game-side exception: overlay still updates, error rethrows
             tl.throwOnOrig = true;
+
+            // 8a. the stub really throws on demand (direct call)
+            var stubThrew:Boolean = false;
+            try {
+                tl.onEnterFrame_orig(new Event(Event.ENTER_FRAME));
+            } catch (e:Error) {
+                stubThrew = true;
+            }
+            check(stubThrew, "stub orig throws on demand");
+
+            // 8b. via dispatch: update() must still run
             tl.page = 1;              // off options page -> update hides
             layer.visible = true;     // only update() can clear it now
             var rethrew:Boolean = false;
@@ -150,8 +161,26 @@ package {
             } catch (e:Error) {
                 rethrew = true;
             }
-            check(rethrew, "game-side error rethrown unchanged");
             check(!layer.visible, "update() still runs when orig throws");
+
+            // 8c. tick rethrows the game-side error (direct call with a
+            // currentTarget valid inside a dispatch)
+            var directThrew:Boolean = false;
+            var capFn:Function = function(ev:Event):void {
+                try {
+                    HFXBackup.tick(ev);
+                } catch (err:Error) {
+                    directThrew = true;
+                }
+            };
+            tl.addEventListener("hfxCap", capFn);
+            tl.dispatchEvent(new Event("hfxCap"));
+            tl.removeEventListener("hfxCap", capFn);
+            check(directThrew, "game-side error rethrown by tick");
+            // Informational: whether dispatchEvent itself surfaces listener
+            // errors is player behaviour, not the tick contract.
+            trace("HOOKT: INFO dispatch surfaced rethrow = " + rethrew);
+
             tl.throwOnOrig = false;
             tl.page = 3;
             frame(tl);
