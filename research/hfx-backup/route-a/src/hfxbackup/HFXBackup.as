@@ -6,7 +6,6 @@ package hfxbackup {
     import flash.filesystem.File;
     import flash.filesystem.FileMode;
     import flash.filesystem.FileStream;
-    import flash.net.ObjectEncoding;
     import flash.net.SharedObject;
     import flash.text.TextField;
     import flash.text.TextFieldAutoSize;
@@ -28,7 +27,6 @@ package hfxbackup {
      * AIR File.browseForSave / FileStream API.
      */
     public class HFXBackup extends Sprite {
-        private static const MAGIC:String = "HFXSAVE1";
         private static const SO_NAME:String = "heroFighterX";
         private static const SO_PATH:String = "/";
         private static const EXPORT_NAME:String = "HeroFighterX_save.hfxsave";
@@ -234,10 +232,7 @@ package hfxbackup {
                     setStatus("No save data found");
                     return;
                 }
-                var ba:ByteArray = new ByteArray();
-                ba.objectEncoding = ObjectEncoding.AMF3;
-                ba.writeUTFBytes(MAGIC);
-                ba.writeObject(so.data);
+                var ba:ByteArray = HFXFormat.exportPayload(so.data);
                 _pending = ba;
 
                 cleanupBrowse();
@@ -302,14 +297,8 @@ package hfxbackup {
                 fs.readBytes(ba);
                 fs.close();
 
-                if (ba.length < 8 || ba.readUTFBytes(8) != MAGIC) {
-                    setStatus("Not a valid HFX save file");
-                    return;
-                }
-                var data:* = ba.readObject();
-                if (data == null || data is Array || data is String ||
-                    data is Number || data is int || data is uint ||
-                    data is Boolean) {
+                var data:Object = HFXFormat.importPayload(ba);
+                if (data == null) {
                     setStatus("Not a valid HFX save file");
                     return;
                 }
