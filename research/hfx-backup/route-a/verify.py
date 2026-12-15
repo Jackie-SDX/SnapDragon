@@ -505,24 +505,25 @@ def verify_structure(abc: Abc) -> List[str]:
 def verify_hook(game: Abc, patched: Abc) -> List[str]:
     problems: List[str] = []
 
-    # 1. counts: +29 methods (28 feature methods = 25 class methods +
-    #    3 script inits, plus 1 private copy of the entry point for the
+    # 1. counts: +41 methods (40 feature methods = 32 declared functions
+    #    + 2 generated constructors + 3 class initialisers + 3 script
+    #    initialisers, plus 1 private copy of the entry point for the
     #    game's onEnterFrame — AVM2 forbids one method owned by two
     #    classes), +3 classes (HFXBackup + HFXFormat + HFXEntry trampoline),
-    #    +3 scripts, +29 bodies, instances +3
+    #    +3 scripts, +41 bodies, instances +3
     dm = len(patched.methods) - len(game.methods)
-    if dm != 29:
-        problems.append(f"method count grew by {dm}, expected 29")
+    if dm != 41:
+        problems.append(f"method count grew by {dm}, expected 41")
     if len(patched.instances) != len(game.instances) + 3:
         problems.append("instance count did not grow by 3")
     if len(patched.classes) != len(game.classes) + 3:
         problems.append("class count did not grow by 3")
     if len(patched.scripts) != len(game.scripts) + 3:
         problems.append("script count did not grow by 3")
-    if len(patched.bodies) != len(game.bodies) + 29:
+    if len(patched.bodies) != len(game.bodies) + 41:
         problems.append(
             f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
-            "expected 29"
+            "expected 41"
         )
 
     # 1b. one owner per method: a method reachable from two classes makes

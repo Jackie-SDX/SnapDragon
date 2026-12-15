@@ -1159,9 +1159,19 @@ def remap_code(
                     w.u8(val)
                 elif kind == "s24":
                     t_old = ins.offset + ins.size + val
-                    try:
+                    if t_old in offmap:
                         t_new = offmap[t_old]
-                    except KeyError:
+                    elif t_old > len(code):
+                        # The compiler emits *unreachable* jumps that target
+                        # one past the end of the body (ASC: dead code after
+                        # a `return` in a switch's default arm). Nothing
+                        # branches to them, but a target outside the body is
+                        # still rejected when a new body is verified
+                        # strictly, so retarget the jump to fall through
+                        # (displacement 0). The instruction keeps its size,
+                        # so no other offset in the body shifts.
+                        t_new = new_offset + nsz
+                    else:
                         raise AbcError(
                             f"branch target 0x{t_old:x} not an instruction boundary"
                         ) from None
