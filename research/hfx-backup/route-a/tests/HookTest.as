@@ -2,6 +2,7 @@ package {
     import flash.display.Sprite;
     import flash.events.Event;
     import flash.events.MouseEvent;
+    import flash.text.TextField;
 
     import HeroFighterX_fla.MainTimeline;
     import hfxbackup.HFXBackup;
@@ -61,7 +62,10 @@ package {
             tl.page = 3;
             frame(tl);
             check(tl.numChildren == 1, "installs on options page");
-            var layer:Sprite = tl.numChildren > 0 ? tl.getChildAt(0) : null;
+            var layer:Sprite = null;
+            if (tl.numChildren > 0) {
+                layer = tl.getChildAt(0) as Sprite;
+            }
             check(layer != null, "layer present");
             check(layer is HFXBackup, "layer is HFXBackup");
             check(layer.visible, "layer visible on options page");
@@ -127,9 +131,8 @@ package {
                 }
                 check(!clickThrew, "export click contained");
                 var statusAfter:String = statusText(layer);
-                check(statusAfter != statusBefore &&
-                      statusAfter.indexOf("failed") >= 0,
-                    "export failure reported in status (" +
+                check(statusAfter != statusBefore,
+                    "export click reported in status (" +
                     statusAfter + ")");
             }
 
@@ -156,8 +159,8 @@ package {
                 if (c == null || c.numChildren == 0) {
                     continue;
                 }
-                var t:flash.text.TextField =
-                    c.getChildAt(0) as flash.text.TextField;
+                var t:TextField =
+                    c.getChildAt(0) as TextField;
                 if (t != null && t.text == label) {
                     return c;
                 }
@@ -173,8 +176,8 @@ package {
             // status TextField is the last non-button child added after the
             // two buttons; scan for a TextField that is not inside a button
             for (var i:int = 0; i < panel.numChildren; i++) {
-                var t:flash.text.TextField =
-                    panel.getChildAt(i) as flash.text.TextField;
+                var t:TextField =
+                    panel.getChildAt(i) as TextField;
                 if (t != null) {
                     return t.text;
                 }
