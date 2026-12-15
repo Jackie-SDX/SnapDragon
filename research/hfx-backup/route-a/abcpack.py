@@ -363,6 +363,15 @@ class Abc:
 
     # -- convenience lookups ------------------------------------------------
 
+    @property
+    def constant_pool(self) -> "_CpView":
+        """Adapter exposing the swf-abc-diff ConstantPool interface, so the
+        shared disassembler (disasm.py) can resolve operands against this
+        parser's structures."""
+        if getattr(self, "_cpview", None) is None:
+            self._cpview = _CpView(self)  # type: ignore[attr-defined]
+        return self._cpview
+
     def string(self, idx: int) -> str:
         if idx == 0:
             return ""
@@ -499,6 +508,47 @@ class Abc:
             if isinstance(v, Ns) and self.string(v.name_index) == "":
                 return i
         raise AbcError("public namespace not found in constant pool")
+
+
+# ---------------------------------------------------------------------------
+# Constant-pool view (swf-abc-diff compatibility)
+# ---------------------------------------------------------------------------
+
+
+class _CpView:
+    """Read-only view over Abc pools with the swf-abc-diff API."""
+
+    __slots__ = ("_a",)
+
+    def __init__(self, abc: Abc) -> None:
+        self._a = abc
+
+    def string(self, idx: int) -> str:
+        return self._a.string(idx)
+
+    def namespace(self, idx: int):
+        return self._a.namespace(idx)
+
+    def multiname_str(self, idx: int, depth: int = 0) -> str:
+        return self._a.multiname_str(idx, depth)
+
+    @property
+    def ints(self) -> List[int]:
+        return [e.v if isinstance(e.v, int) else 0 for e in self._a.ints]
+
+    @property
+    def uints(self) -> List[int]:
+        return [e.v if isinstance(e.v, int) else 0 for e in self._a.uints]
+
+    @property
+    def doubles(self) -> List[float]:
+        out = []
+        for e in self._a.doubles:
+            if isinstance(e.v, (bytes, bytearray)) and len(e.v) == 8:
+                out.append(struct.unpack("<d", e.v)[0])
+            else:
+                out.append(0.0)
+        return out
 
 
 # ---------------------------------------------------------------------------
