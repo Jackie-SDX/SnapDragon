@@ -12,6 +12,7 @@ package hfxbackup {
     import flash.text.TextFieldAutoSize;
     import flash.text.TextFormat;
     import flash.utils.ByteArray;
+    import flash.utils.getQualifiedClassName;
     import flash.utils.getTimer;
 
     import HeroFighterX_fla.MainTimeline;
@@ -85,6 +86,34 @@ package hfxbackup {
                     // unreadable now; leave it out of the snapshot
                 }
             }
+            // PROBE: which operation on so.data throws?
+            var pr:String = "nk";
+            var nk:int = 0;
+            for (k in so.data) {
+                nk++;
+            }
+            pr += nk + " " + getQualifiedClassName(so.data).substr(0, 8);
+            try {
+                var q1:* = so.data["update_u"];
+                pr += " g";
+            } catch (ep1:Error) {
+                pr += " g" + ep1.errorID;
+            }
+            try {
+                var q2:* = so.data["update_u"];
+                so.data["update_u"] = q2;
+                pr += " e";
+            } catch (ep2:Error) {
+                pr += " e" + ep2.errorID;
+            }
+            try {
+                so.data["__oc_probe"] = 1;
+                delete so.data["__oc_probe"];
+                pr += " n";
+            } catch (ep3:Error) {
+                pr += " n" + ep3.errorID;
+            }
+            return pr;
             // Full replace: drop current keys, copy imported keys, and
             // fall back to the snapshot for any key the runtime refuses
             // to read, then flush.
