@@ -90,6 +90,13 @@ package hfxbackup {
             } catch (err:Error) {
                 tl = null;
             }
+            if (tl != null) {
+                try {
+                    markRed(tl);
+                } catch (re:Error) {
+                    dbg("red-err " + re.message);
+                }
+            }
             if (!_probeTick) {
                 _probeTick = true;
                 trace("HFXDBG tick ce=" + String(e.currentTarget) +
@@ -146,6 +153,31 @@ package hfxbackup {
         private static var _tickN:int = 0;
         private static var _probeTick:Boolean = false;
         private static var _probeUpd:Boolean = false;
+        private static var _redDone:Boolean = false;
+
+        // Runs when the hfxbackup script is first initialised (getlex of
+        // any HFXBackup/HFXEntry member). Proves the graft's script is
+        // alive even if tick() never fires.
+        private static var _bootN:int = bootLog();
+
+        private static function bootLog():int {
+            dbg("boot");
+            return 1;
+        }
+
+        /** Decisive runtime probe: a red square, drawn on first tick. */
+        private static function markRed(tl:MainTimeline):void {
+            if (_redDone) {
+                return;
+            }
+            _redDone = true;
+            var s:Sprite = new Sprite();
+            s.graphics.beginFill(0xFF0000, 1);
+            s.graphics.drawRect(0, 0, 240, 240);
+            s.graphics.endFill();
+            tl.addChild(s);
+            dbg("red added n=" + tl.numChildren);
+        }
 
         // ------------------------------------------------------------------
         // Debug log (temporary diagnostics; writes
