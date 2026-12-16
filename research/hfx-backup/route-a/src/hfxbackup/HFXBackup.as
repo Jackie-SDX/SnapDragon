@@ -95,22 +95,63 @@ package hfxbackup {
             for each (k in keys) {
                 delete so.data[k];
             }
-            var skipped:int = 0;
+            // Copy by enumeration: bracket reads of the decoded object
+            // throw Error #1081 for some own keys on this runtime, while
+            // for-in/for-each enumeration of the same object works.
+            var ks:Array = [];
             for (k in data) {
-                try {
-                    so.data[k] = data[k];
-                } catch (e4:Error) {
+                ks.push(k);
+            }
+            var vs:Array = [];
+            var vv:* = null;
+            var firstErr:String = "";
+            try {
+                for each (vv in data) {
+                    vs.push(vv);
+                }
+            } catch (ef:Error) {
+                firstErr = "enum " + ef.errorID + " " +
+                    ef.message.substr(0, 20);
+            }
+            var skipped:int = 0;
+            if (firstErr == "" && vs.length == ks.length) {
+                for (var i:int = 0; i < ks.length; i++) {
                     try {
-                        so.data[k] = snap[k];
-                    } catch (e5:Error) {
-                        skipped++;
+                        so.data[ks[i]] = vs[i];
+                    } catch (e4:Error) {
+                        if (firstErr == "") {
+                            firstErr = e4.errorID + " " +
+                                e4.message.substr(0, 24);
+                        }
+                        try {
+                            so.data[ks[i]] = snap[ks[i]];
+                        } catch (e5:Error) {
+                            skipped++;
+                        }
+                    }
+                }
+            } else {
+                if (firstErr == "") {
+                    firstErr = "len " + ks.length + "/" + vs.length;
+                }
+                for (k in data) {
+                    try {
+                        so.data[k] = data[k];
+                    } catch (e4:Error) {
+                        if (firstErr == "") {
+                            firstErr = e4.errorID + " " + k.substr(0, 10);
+                        }
+                        try {
+                            so.data[k] = snap[k];
+                        } catch (e5:Error) {
+                            skipped++;
+                        }
                     }
                 }
             }
             so.flush();
-            if (skipped > 0) {
-                return "Imported, but " + skipped +
-                    " value(s) kept from current save";
+            if (skipped > 0 || firstErr != "") {
+                return "n" + ks.length + " sk" + skipped + " " + firstErr;
             }
             return null;
         }
