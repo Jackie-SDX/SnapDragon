@@ -101,19 +101,6 @@ package hfxbackup {
                 _probeTick = true;
                 dbg("tick ce=" + String(e.currentTarget) +
                     " tl=" + (tl == null ? "null" : "ok"));
-                try {
-                    var pso:SharedObject = openSave();
-                    var nk:int = 0;
-                    for (var kk:String in pso.data) {
-                        nk++;
-                    }
-                    pso.data.__hfx_tick = tl == null ? "null" : "ok";
-                    var fr:String = String(pso.flush());
-                    dbg("so keys=" + nk + " flush=" + fr +
-                        " url=" + File.applicationStorageDirectory.url);
-                } catch (pe:Error) {
-                    dbg("so-err " + pe.message);
-                }
             }
             if (tl == null) {
                 dbg("tl-null ce=" + String(e.currentTarget) +
@@ -233,16 +220,6 @@ package hfxbackup {
                 }
                 _dbgLast = msg;
                 var line:String = (++_dbgN) + " " + msg;
-                try {
-                    var f:File =
-                        File.applicationStorageDirectory.resolvePath("hfx_debug.txt");
-                    var s:FileStream = new FileStream();
-                    s.open(f, FileMode.APPEND);
-                    s.writeUTFBytes(line + "\n");
-                    s.close();
-                } catch (fe:Error) {
-                    line = line + " [file-err: " + fe.message + "]";
-                }
                 if (_tf != null) {
                     _tf.appendText(line + "\n");
                     _tf.scrollV = _tf.maxScrollV;
