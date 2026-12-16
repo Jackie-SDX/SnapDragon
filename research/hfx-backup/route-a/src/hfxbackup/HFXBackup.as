@@ -117,10 +117,31 @@ package hfxbackup {
             } catch (ed:Error) {
                 pr += " dset" + ed.errorID;
             }
+            var t:Object = {};
+            try {
+                t["lit"] = 1;
+                pr += " pL";
+            } catch (ea:Error) {
+                pr += " pL" + ea.errorID;
+            }
+            var kk:String = "var";
+            try {
+                t[kk] = 2;
+                pr += " pV";
+            } catch (eb:Error) {
+                pr += " pV" + eb.errorID;
+            }
+            try {
+                var gl:* = t["lit"];
+                pr += " gL";
+            } catch (eg:Error) {
+                pr += " gL" + eg.errorID;
+            }
             var ks:Array = [];
             for (k in data) {
                 ks.push(k);
             }
+            pr += " k0=" + ks[0];
             var vs:Array = [];
             for each (vv in data) {
                 vs.push(vv);
@@ -138,7 +159,8 @@ package hfxbackup {
                 try {
                     nd[ks[i]] = vs[i];
                 } catch (e6:Error) {
-                    werr = "nd" + e6.errorID;
+                    werr = "nd" + e6.errorID + ":" +
+                        ks[i].substr(0, 8);
                 }
             }
             var how:String = "";
