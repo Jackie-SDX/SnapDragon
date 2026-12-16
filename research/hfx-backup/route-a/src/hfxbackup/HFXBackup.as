@@ -113,68 +113,51 @@ package hfxbackup {
                 HFXEntry.frame(tl);
             } catch (fe:Error) {
                 frameErr = fe.errorID + ":" + fe.message;
-                _lastErr = "frame:" + frameErr;
             }
+            // DIAG: static-free debug field — found/created by NAME, never
+            // touches a same-script static, so it renders even if the
+            // feature script's statics do not resolve in this runtime.
+            var f:TextField = null;
             try {
                 if (tl != null) {
-                    // DIAG: guaranteed-visible debug line, built directly
-                    // from tick() so it does not depend on update()/layer.
-                    _tickN++;
-                    if (_dbgField == null) {
-                        try {
-                            _dbgField = new TextField();
-                            _dbgField.multiline = true;
-                            _dbgField.wordWrap = true;
-                            _dbgField.background = true;
-                            _dbgField.backgroundColor = 0x000000;
-                            _dbgField.alpha = 0.88;
-                            _dbgField.selectable = false;
-                            _dbgField.mouseEnabled = false;
-                            _dbgField.width = 1272;
-                            _dbgField.height = 100;
-                            _dbgField.defaultTextFormat = new TextFormat(
-                                null, 14, 0x33FF77, true);
-                            _dbgField.textColor = 0x33FF77;
-                        } catch (ce:Error) {
-                            _lastErr = "mkDbg:" + ce.errorID;
-                        }
+                    f = tl.getChildByName("hfxdbg") as TextField;
+                    if (f == null) {
+                        f = new TextField();
+                        f.name = "hfxdbg";
+                        f.multiline = true;
+                        f.wordWrap = true;
+                        f.background = true;
+                        f.backgroundColor = 0x000000;
+                        f.alpha = 0.9;
+                        f.selectable = false;
+                        f.mouseEnabled = false;
+                        f.width = 1272;
+                        f.height = 110;
+                        f.defaultTextFormat = new TextFormat(
+                            null, 14, 0x33FF77, true);
+                        f.textColor = 0x33FF77;
+                        tl.addChild(f);
                     }
-                    if (_dbgField != null && _dbgField.parent != tl) {
-                        try {
-                            tl.addChild(_dbgField);
-                        } catch (ae:Error) {
-                            _lastErr = "addDbg:" + ae.errorID;
-                        }
+                    f.x = 4;
+                    f.y = 4;
+                    if (tl.numChildren > 1) {
+                        tl.setChildIndex(f, tl.numChildren - 1);
                     }
-                    try {
-                        if (_dbgField != null && _dbgField.parent == tl) {
-                            _dbgField.x = 4;
-                            _dbgField.y = 4;
-                            if (tl.numChildren > 1) {
-                                tl.setChildIndex(_dbgField, tl.numChildren - 1);
-                            }
-                            _dbgField.text =
-                                "t=" + _tickN +
-                                " u=" + _updN +
-                                " c=" + _ctorN +
-                                " page=" + gs(function():* { return tl.page; }) +
-                                " opt=" + gs(function():* { return tl.c_options; }) +
-                                " sw=" + gs(function():* { return tl.stageW; }) +
-                                " sh=" + gs(function():* { return tl.stageH; }) +
-                                " n=" + gs(function():* { return tl.numChildren; }) +
-                                " idx=" + ((_layer != null && _layer.parent == tl)
-                                    ? gs(function():* { return tl.getChildIndex(_layer); })
-                                    : "-") +
-                                " vis=" + (_layer == null ? "-" : String(_layer.visible)) +
-                                "\nferr=" + frameErr + " err=" + _lastErr;
-                        }
-                    } catch (te:Error) {
-                        _lastErr = "txt:" + te.errorID;
-                    }
+                    f.text =
+                        "HFX ferr=" + frameErr +
+                        " page=" + String(tl.page) +
+                        " opt=" + String(tl.c_options) +
+                        " n=" + String(tl.numChildren) +
+                        " idx=" + String(tl.getChildIndex(f)) +
+                        " sw=" + String(tl.stageW) +
+                        " sh=" + String(tl.stageH);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
-                _lastErr = "tick:" + err.errorID + ":" + err.message;
+                if (f != null) {
+                    f.text = "HFX ERR " + err.errorID + ":" + err.message +
+                        " ferr=" + frameErr;
+                }
             }
             if (origError != null) {
                 throw origError;
