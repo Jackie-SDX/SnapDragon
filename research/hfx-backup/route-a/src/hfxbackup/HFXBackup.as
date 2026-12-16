@@ -1,5 +1,4 @@
 package hfxbackup {
-    import flash.display.BitmapData;
     import flash.display.Sprite;
     import flash.events.Event;
     import flash.events.MouseEvent;
@@ -7,8 +6,6 @@ package hfxbackup {
     import flash.filesystem.File;
     import flash.filesystem.FileMode;
     import flash.filesystem.FileStream;
-    import flash.geom.Matrix;
-    import flash.geom.Rectangle;
     import flash.net.SharedObject;
     import flash.text.TextField;
     import flash.text.TextFieldAutoSize;
@@ -187,10 +184,8 @@ package hfxbackup {
         // Overlay visibility gate: the game paints the Options page a beat
         // AFTER ``page`` flips to c_options, so showing the layer the same
         // frame pops it over a black screen (the "flash of black" from the
-        // bug report). ``menuDrawn`` samples the stage for the real menu;
-        // only then does the layer fade in.
+        // bug report). Wait out that transition, then fade in.
         private static var _readyAt:int = 0;
-        private static var _nextCheck:int = 0;
         private static var _menuReady:Boolean = false;
         private static var _fadeN:int = 0;
 
@@ -215,51 +210,6 @@ package hfxbackup {
 
         public static function dbg(msg:String):void {
             _dbgN++;
-        }
-
-        /**
-         * True once the game's own Options page (parchment background) is
-         * actually on screen. Samples a wide strip of the stage and looks
-         * for any warm/parchment pixel: during the black transition the
-         * sample is all zeroes (the ad banner lives outside the stage, so
-         * it is never mistaken for the menu). Any failure to sample
-         * degrades to "drawn" so the overlay can never be lost.
-         */
-        private static function menuDrawn(tl:MainTimeline):Boolean {
-            var ok:Boolean = true;
-            try {
-                var par:* = tl.stage != null ? tl.stage : tl;
-                var sw:Number = tl.stageW > 0 ? tl.stageW : par.stageWidth;
-                var sh:Number = tl.stageH > 0 ? tl.stageH : par.stageHeight;
-                if (sw > 0 && sh > 0) {
-                    var bw:int = 48;
-                    var bh:int = 6;
-                    var sx:Number = bw / (sw * 0.90);
-                    var sy:Number = bh / (sh * 0.22);
-                    var m:Matrix = new Matrix();
-                    m.scale(sx, sy);
-                    m.translate(-sw * 0.05 * sx, -sh * 0.52 * sy);
-                    var bd:BitmapData = new BitmapData(bw, bh, false, 0x000000);
-                    bd.draw(par, m, null, null, new Rectangle(0, 0, bw, bh));
-                    var found:Boolean = false;
-                    for (var yy:int = 0; yy < bh && !found; yy++) {
-                        for (var xx:int = 0; xx < bw; xx++) {
-                            var c:uint = bd.getPixel(xx, yy);
-                            var r:int = (c >> 16) & 0xFF;
-                            var g:int = (c >> 8) & 0xFF;
-                            var b:int = c & 0xFF;
-                            if (r > 120 && g > 90 && b > 60 && r >= b) {
-                                found = true;
-                            }
-                        }
-                    }
-                    bd.dispose();
-                    ok = found;
-                }
-            } catch (e:Error) {
-                ok = true;
-            }
-            return ok;
         }
 
         public static function update(tl:MainTimeline):void {
@@ -294,15 +244,16 @@ package hfxbackup {
                 } else {
                     if (_readyAt == 0) {
                         _readyAt = now;
-                        _nextCheck = now + 200;
                     }
-                    if (!_menuReady && now >= _nextCheck) {
-                        _nextCheck = now + 120;
-                        // Sampled menu, or a hard 1.5 s fallback so the
-                        // overlay can never be lost on an odd device.
-                        if (menuDrawn(tl) || now - _readyAt > 1500) {
-                            _menuReady = true;
-                        }
+                    // Measured paint delay for the Options page is
+                    // ~300-700 ms after the page flip; wait 500 ms, then
+                    // fade in over 8 frames. Sampling the stage with
+                    // BitmapData.draw() instead was tried and rejected: a
+                    // synchronous full-stage raster inside ENTER_FRAME
+                    // stalls the AIR renderer after an activity resume
+                    // (frozen screen, overlay never repainted).
+                    if (!_menuReady && now - _readyAt > 500) {
+                        _menuReady = true;
                     }
                     if (_menuReady && _fadeN < 8) {
                         _fadeN++;
