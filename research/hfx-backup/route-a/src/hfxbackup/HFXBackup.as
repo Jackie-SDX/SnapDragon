@@ -103,22 +103,78 @@ package hfxbackup {
             }
             try {
                 if (tl != null) {
-                    // Cross-script trampoline on purpose: tick executes
-                    // with the GAME's scope chain (the game dispatches us
-                    // as its own onEnterFrame), so a same-script reference
-                    // to update() compiles to a raw slot read that fails
-                    // once grafted (see HFXEntry). The cross-script call
-                    // compiles to a chain-walking getlex, which also
-                    // triggers the feature's lazy script initialisation.
+                    // DIAG: guaranteed-visible debug line, built directly
+                    // from tick() so it does not depend on update()/layer.
                     _tickN++;
-                    if ((_tickN % 60) == 1) {
-                        dbg("tick f=" + _tickN + " page=" + String(tl.page));
+                    if (_dbgField == null) {
+                        try {
+                            _dbgField = new TextField();
+                            _dbgField.multiline = true;
+                            _dbgField.wordWrap = true;
+                            _dbgField.background = true;
+                            _dbgField.backgroundColor = 0x000000;
+                            _dbgField.alpha = 0.88;
+                            _dbgField.selectable = false;
+                            _dbgField.mouseEnabled = false;
+                            _dbgField.width = 1272;
+                            _dbgField.height = 100;
+                            _dbgField.defaultTextFormat = new TextFormat(
+                                null, 14, 0x33FF77, true);
+                            _dbgField.textColor = 0x33FF77;
+                        } catch (ce:Error) {
+                            _lastErr = "mkDbg:" + ce.errorID;
+                        }
                     }
-                    HFXEntry.frame(tl);
+                    if (_dbgField != null && _dbgField.parent != tl) {
+                        try {
+                            tl.addChild(_dbgField);
+                        } catch (ae:Error) {
+                            _lastErr = "addDbg:" + ae.errorID;
+                        }
+                    }
+                    var frameErr:String = "";
+                    try {
+                        // Cross-script trampoline on purpose: tick executes
+                        // with the GAME's scope chain (the game dispatches us
+                        // as its own onEnterFrame), so a same-script reference
+                        // to update() compiles to a raw slot read that fails
+                        // once grafted (see HFXEntry). The cross-script call
+                        // compiles to a chain-walking getlex, which also
+                        // triggers the feature's lazy script initialisation.
+                        HFXEntry.frame(tl);
+                    } catch (fe:Error) {
+                        frameErr = fe.errorID + ":" + fe.message;
+                        _lastErr = "frame:" + frameErr;
+                    }
+                    try {
+                        if (_dbgField != null && _dbgField.parent == tl) {
+                            _dbgField.x = 4;
+                            _dbgField.y = 4;
+                            if (tl.numChildren > 1) {
+                                tl.setChildIndex(_dbgField, tl.numChildren - 1);
+                            }
+                            _dbgField.text =
+                                "t=" + _tickN +
+                                " u=" + _updN +
+                                " c=" + _ctorN +
+                                " page=" + gs(function():* { return tl.page; }) +
+                                " opt=" + gs(function():* { return tl.c_options; }) +
+                                " sw=" + gs(function():* { return tl.stageW; }) +
+                                " sh=" + gs(function():* { return tl.stageH; }) +
+                                " n=" + gs(function():* { return tl.numChildren; }) +
+                                " idx=" + ((_layer != null && _layer.parent == tl)
+                                    ? gs(function():* { return tl.getChildIndex(_layer); })
+                                    : "-") +
+                                " vis=" + (_layer == null ? "-" : String(_layer.visible)) +
+                                "\nferr=" + frameErr + " err=" + _lastErr;
+                        }
+                    } catch (te:Error) {
+                        _lastErr = "txt:" + te.errorID;
+                    }
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
-                dbg("frame-err id=" + err.errorID + " msg=" + err.message);
+                _lastErr = "tick:" + err.errorID + ":" + err.message;
             }
             if (origError != null) {
                 throw origError;
@@ -127,6 +183,19 @@ package hfxbackup {
 
         private static var _layer:HFXBackup = null;
         private static var _tickN:int = 0;
+        private static var _dbgField:TextField = null;
+        private static var _updN:int = 0;
+        private static var _ctorN:int = 0;
+        private static var _lastErr:String = "";
+
+        /** Safe String() of a getter: returns "!<errorID>" instead of throwing. */
+        private static function gs(f:Function):String {
+            try {
+                return String(f());
+            } catch (e:Error) {
+                return "!" + e.errorID;
+            }
+        }
 
         // ------------------------------------------------------------------
         // Debug log (temporary diagnostics; writes
@@ -141,41 +210,36 @@ package hfxbackup {
         }
 
         public static function update(tl:MainTimeline):void {
-            var show:Boolean = (tl.page == tl.c_options);
+            _updN++;
             try {
-                dbg("upd page=" + String(tl.page) +
+                var show:Boolean = (tl.page == tl.c_options);
+                if (_layer == null) {
+                    _layer = new HFXBackup(tl);
+                    // DIAG: click-through so game navigation still works.
+                    _layer.mouseEnabled = false;
+                    _layer.mouseChildren = false;
+                    _ctorN++;
+                }
+                // The game may remove or re-order children while drawing pages;
+                // re-assert our layer when needed.
+                if (_layer.parent != tl) {
+                    tl.addChild(_layer);
+                }
+                if (tl.getChildIndex(_layer) != tl.numChildren - 1) {
+                    tl.setChildIndex(_layer, tl.numChildren - 1);
+                }
+                _layer.visible = true; // DIAG: always visible
+                _layer.relayout();
+                _layer.diag("page=" + String(tl.page) +
                     " opt=" + String(tl.c_options) +
                     " show=" + show +
-                    " layer=" + (_layer == null ? "null" : "ok") +
-                    " vis=" + (_layer == null ? "-" : String(_layer.visible)) +
-                    " idx=" + (_layer == null || _layer.parent == null ? "-" :
-                        String(tl.getChildIndex(_layer))) +
                     " n=" + tl.numChildren +
-                    " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH));
+                    " sw=" + String(tl.stageW) +
+                    " sh=" + String(tl.stageH) +
+                    " idx=" + tl.getChildIndex(_layer));
             } catch (e:Error) {
-                dbg("upd-log-err " + e.message);
+                _lastErr = "upd:" + e.errorID + ":" + e.message;
             }
-            if (_layer == null) {
-                _layer = new HFXBackup(tl);
-                tl.addChild(_layer);
-            }
-            _layer.diag("page=" + String(tl.page) +
-                " opt=" + String(tl.c_options) +
-                " show=" + show +
-                " n=" + tl.numChildren +
-                " sw=" + String(tl.stageW) +
-                " sh=" + String(tl.stageH) +
-                " idx=" + tl.getChildIndex(_layer));
-            // The game may remove or re-order children while drawing pages;
-            // re-assert our layer when needed.
-            if (_layer.parent != tl) {
-                tl.addChild(_layer);
-            }
-            if (show && tl.getChildIndex(_layer) != tl.numChildren - 1) {
-                tl.setChildIndex(_layer, tl.numChildren - 1);
-            }
-            _layer.visible = true; // DIAG: always visible
-            _layer.relayout();
         }
 
         // ------------------------------------------------------------------
