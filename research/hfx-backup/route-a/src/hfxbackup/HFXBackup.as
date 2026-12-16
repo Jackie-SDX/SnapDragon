@@ -400,11 +400,13 @@ package hfxbackup {
         private var _permFile:File = null;
 
         private function fsPermStatus():String {
+            var st:String = "n/a";
             try {
-                return String(File.permissionStatus);
+                st = String(File.permissionStatus);
             } catch (e:Error) {
-                return "n/a";
+                st = "n/a";
             }
+            return st;
         }
 
         /**
