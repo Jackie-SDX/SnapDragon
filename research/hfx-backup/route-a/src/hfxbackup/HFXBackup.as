@@ -99,14 +99,20 @@ package hfxbackup {
             }
             if (!_probeTick) {
                 _probeTick = true;
-                trace("HFXDBG tick ce=" + String(e.currentTarget) +
-                      " tl=" + (tl == null ? "null" : "ok"));
+                dbg("tick ce=" + String(e.currentTarget) +
+                    " tl=" + (tl == null ? "null" : "ok"));
                 try {
                     var pso:SharedObject = openSave();
+                    var nk:int = 0;
+                    for (var kk:String in pso.data) {
+                        nk++;
+                    }
                     pso.data.__hfx_tick = tl == null ? "null" : "ok";
-                    pso.flush();
+                    var fr:String = String(pso.flush());
+                    dbg("so keys=" + nk + " flush=" + fr +
+                        " url=" + File.applicationStorageDirectory.url);
                 } catch (pe:Error) {
-                    trace("HFXDBG tick-probe-err " + pe.message);
+                    dbg("so-err " + pe.message);
                 }
             }
             if (tl == null) {
@@ -139,6 +145,17 @@ package hfxbackup {
                         dbg("tick f=" + _tickN + " page=" + String(tl.page));
                     }
                     HFXEntry.frame(tl);
+                    var li:String = "f=" + _tickN +
+                        " page=" + String(tl.page) +
+                        " opt=" + String(tl.c_options) +
+                        " n=" + tl.numChildren;
+                    if (_layer != null && _layer.parent == tl) {
+                        li += " idx=" + tl.getChildIndex(_layer) +
+                            " vis=" + _layer.visible;
+                    } else {
+                        li += " layer=-";
+                    }
+                    live(li);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
@@ -154,6 +171,7 @@ package hfxbackup {
         private static var _probeTick:Boolean = false;
         private static var _probeUpd:Boolean = false;
         private static var _redDone:Boolean = false;
+        private static var _live:TextField = null;
 
         // Runs when the hfxbackup script is first initialised (getlex of
         // any HFXBackup/HFXEntry member). Proves the graft's script is
@@ -165,18 +183,39 @@ package hfxbackup {
             return 1;
         }
 
-        /** Decisive runtime probe: a red square, drawn on first tick. */
+        /** On-screen debug sink: text we can read straight off a screenshot. */
+        private static var _tf:TextField = null;
+
+        /** Decisive runtime probe: a marker square + a text log, on stage. */
         private static function markRed(tl:MainTimeline):void {
             if (_redDone) {
                 return;
             }
             _redDone = true;
             var s:Sprite = new Sprite();
-            s.graphics.beginFill(0xFF0000, 1);
-            s.graphics.drawRect(0, 0, 240, 240);
+            s.graphics.beginFill(0x00FF00, 1);
+            s.graphics.drawRect(0, 0, 60, 60);
             s.graphics.endFill();
             tl.addChild(s);
-            dbg("red added n=" + tl.numChildren);
+            _tf = new TextField();
+            _tf.defaultTextFormat =
+                new TextFormat("_sans", 16, 0x00FF00, true);
+            _tf.textColor = 0x00FF00;
+            _tf.background = true;
+            _tf.backgroundColor = 0x000000;
+            _tf.border = true;
+            _tf.borderColor = 0x00FF00;
+            _tf.multiline = true;
+            _tf.wordWrap = true;
+            _tf.selectable = false;
+            _tf.mouseEnabled = false;
+            _tf.width = 900;
+            _tf.height = 300;
+            _tf.x = 70;
+            _tf.y = 0;
+            _tf.text = "HFX markRed n=" + tl.numChildren +
+                " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH);
+            tl.addChild(_tf);
         }
 
         // ------------------------------------------------------------------
@@ -189,17 +228,54 @@ package hfxbackup {
 
         public static function dbg(msg:String):void {
             try {
-                var line:String = (++_dbgN) + " " + msg + "\n";
                 if (msg == _dbgLast) {
                     return;
                 }
                 _dbgLast = msg;
-                var f:File =
-                    File.applicationStorageDirectory.resolvePath("hfx_debug.txt");
-                var s:FileStream = new FileStream();
-                s.open(f, FileMode.APPEND);
-                s.writeUTFBytes(line);
-                s.close();
+                var line:String = (++_dbgN) + " " + msg;
+                try {
+                    var f:File =
+                        File.applicationStorageDirectory.resolvePath("hfx_debug.txt");
+                    var s:FileStream = new FileStream();
+                    s.open(f, FileMode.APPEND);
+                    s.writeUTFBytes(line + "\n");
+                    s.close();
+                } catch (fe:Error) {
+                    line = line + " [file-err: " + fe.message + "]";
+                }
+                if (_tf != null) {
+                    _tf.appendText(line + "\n");
+                    _tf.scrollV = _tf.maxScrollV;
+                }
+            } catch (e:Error) {
+                // never break the game for logging
+            }
+        }
+
+        /** Live status line, rewritten every tick (screen-readable). */
+        public static function live(msg:String):void {
+            try {
+                if (_tf == null) {
+                    return;
+                }
+                if (_live == null) {
+                    _live = new TextField();
+                    _live.defaultTextFormat =
+                        new TextFormat("_sans", 16, 0xFFFF00, true);
+                    _live.textColor = 0xFFFF00;
+                    _live.background = true;
+                    _live.backgroundColor = 0x000000;
+                    _live.border = true;
+                    _live.borderColor = 0xFFFF00;
+                    _live.selectable = false;
+                    _live.mouseEnabled = false;
+                    _live.width = 900;
+                    _live.height = 26;
+                    _live.x = 70;
+                    _live.y = 306;
+                    _tf.parent.addChild(_live);
+                }
+                _live.text = msg;
             } catch (e:Error) {
                 // never break the game for logging
             }
@@ -222,18 +298,19 @@ package hfxbackup {
             }
             if (!_probeUpd) {
                 _probeUpd = true;
-                trace("HFXDBG upd page=" + String(tl.page) +
-                      " opt=" + String(tl.c_options) + " show=" + show +
-                      " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH) +
-                      " n=" + tl.numChildren);
+                dbg("upd page=" + String(tl.page) +
+                    " opt=" + String(tl.c_options) + " show=" + show +
+                    " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH) +
+                    " n=" + tl.numChildren);
                 try {
                     var uso:SharedObject = openSave();
                     uso.data.__hfx_upd = "page=" + String(tl.page) +
                         "|opt=" + String(tl.c_options) + "|show=" + show +
                         "|sw=" + String(tl.stageW) + "|sh=" + String(tl.stageH);
                     uso.flush();
+                    dbg("upd-so ok");
                 } catch (pe:Error) {
-                    trace("HFXDBG upd-probe-err " + pe.message);
+                    dbg("upd-so-err " + pe.message);
                 }
             }
             if (_layer == null) {
