@@ -226,40 +226,40 @@ package hfxbackup {
          * degrades to "drawn" so the overlay can never be lost.
          */
         private static function menuDrawn(tl:MainTimeline):Boolean {
+            var ok:Boolean = true;
             try {
                 var par:* = tl.stage != null ? tl.stage : tl;
                 var sw:Number = tl.stageW > 0 ? tl.stageW : par.stageWidth;
                 var sh:Number = tl.stageH > 0 ? tl.stageH : par.stageHeight;
-                if (!(sw > 0) || !(sh > 0)) {
-                    return true;
-                }
-                var bw:int = 48;
-                var bh:int = 6;
-                var sx:Number = bw / (sw * 0.90);
-                var sy:Number = bh / (sh * 0.22);
-                var m:Matrix = new Matrix();
-                m.scale(sx, sy);
-                m.translate(-sw * 0.05 * sx, -sh * 0.52 * sy);
-                var bd:BitmapData = new BitmapData(bw, bh, false, 0x000000);
-                bd.draw(par, m, null, null, new Rectangle(0, 0, bw, bh));
-                var found:Boolean = false;
-                for (var yy:int = 0; yy < bh && !found; yy++) {
-                    for (var xx:int = 0; xx < bw; xx++) {
-                        var c:uint = bd.getPixel(xx, yy);
-                        var r:int = (c >> 16) & 0xFF;
-                        var g:int = (c >> 8) & 0xFF;
-                        var b:int = c & 0xFF;
-                        if (r > 120 && g > 90 && b > 60 && r >= b) {
-                            found = true;
-                            break;
+                if (sw > 0 && sh > 0) {
+                    var bw:int = 48;
+                    var bh:int = 6;
+                    var sx:Number = bw / (sw * 0.90);
+                    var sy:Number = bh / (sh * 0.22);
+                    var m:Matrix = new Matrix();
+                    m.scale(sx, sy);
+                    m.translate(-sw * 0.05 * sx, -sh * 0.52 * sy);
+                    var bd:BitmapData = new BitmapData(bw, bh, false, 0x000000);
+                    bd.draw(par, m, null, null, new Rectangle(0, 0, bw, bh));
+                    var found:Boolean = false;
+                    for (var yy:int = 0; yy < bh && !found; yy++) {
+                        for (var xx:int = 0; xx < bw; xx++) {
+                            var c:uint = bd.getPixel(xx, yy);
+                            var r:int = (c >> 16) & 0xFF;
+                            var g:int = (c >> 8) & 0xFF;
+                            var b:int = c & 0xFF;
+                            if (r > 120 && g > 90 && b > 60 && r >= b) {
+                                found = true;
+                            }
                         }
                     }
+                    bd.dispose();
+                    ok = found;
                 }
-                bd.dispose();
-                return found;
             } catch (e:Error) {
-                return true;
+                ok = true;
             }
+            return ok;
         }
 
         public static function update(tl:MainTimeline):void {
