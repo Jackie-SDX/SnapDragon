@@ -202,6 +202,15 @@ package hfxbackup {
             _updN++;
             try {
                 var show:Boolean = (tl.page == tl.c_options);
+                // Parent the overlay to the STAGE, not the root timeline:
+                // the game re-orders/adds its own children inside the root
+                // AFTER our tick each frame, which permanently buries a
+                // timeline-level layer under full-screen page content. The
+                // stage's child list is never touched by the game.
+                var par:* = tl.stage;
+                if (par == null) {
+                    par = tl;
+                }
                 if (_layer == null) {
                     _layer = new HFXBackup(tl);
                     // DIAG: click-through so game navigation still works.
@@ -209,13 +218,11 @@ package hfxbackup {
                     _layer.mouseChildren = false;
                     _ctorN++;
                 }
-                // The game may remove or re-order children while drawing pages;
-                // re-assert our layer when needed.
-                if (_layer.parent != tl) {
-                    tl.addChild(_layer);
+                if (_layer.parent != par) {
+                    par.addChild(_layer);
                 }
-                if (tl.getChildIndex(_layer) != tl.numChildren - 1) {
-                    tl.setChildIndex(_layer, tl.numChildren - 1);
+                if (par.getChildIndex(_layer) != par.numChildren - 1) {
+                    par.setChildIndex(_layer, par.numChildren - 1);
                 }
                 _layer.visible = true; // DIAG: always visible
                 _layer.relayout();
@@ -225,7 +232,7 @@ package hfxbackup {
                     " n=" + tl.numChildren +
                     " sw=" + String(tl.stageW) +
                     " sh=" + String(tl.stageH) +
-                    " idx=" + tl.getChildIndex(_layer));
+                    " idx=" + par.getChildIndex(_layer));
             } catch (e:Error) {
                 _lastErr = "upd:" + e.errorID + ":" + e.message;
             }
