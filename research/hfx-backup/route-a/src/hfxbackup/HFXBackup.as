@@ -110,10 +110,15 @@ package hfxbackup {
                     // once grafted (see HFXEntry). The cross-script call
                     // compiles to a chain-walking getlex, which also
                     // triggers the feature's lazy script initialisation.
+                    _tickN++;
+                    if ((_tickN % 60) == 1) {
+                        dbg("tick f=" + _tickN + " page=" + String(tl.page));
+                    }
                     HFXEntry.frame(tl);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
+                dbg("frame-err id=" + err.errorID + " msg=" + err.message);
             }
             if (origError != null) {
                 throw origError;
@@ -121,15 +126,56 @@ package hfxbackup {
         }
 
         private static var _layer:HFXBackup = null;
+        private static var _tickN:int = 0;
+
+        // ------------------------------------------------------------------
+        // Debug log (temporary diagnostics; writes
+        // <appStorage>/hfx_debug.txt, readable via `adb root`).
+        // dbg() must never throw.
+        // ------------------------------------------------------------------
+        private static var _dbgN:int = 0;
+        private static var _dbgLast:String = "";
+
+        public static function dbg(msg:String):void {
+            try {
+                var line:String = (++_dbgN) + " " + msg + "\n";
+                if (msg == _dbgLast) {
+                    return;
+                }
+                _dbgLast = msg;
+                var f:File =
+                    File.applicationStorageDirectory.resolvePath("hfx_debug.txt");
+                var s:FileStream = new FileStream();
+                s.open(f, FileMode.APPEND);
+                s.writeUTFBytes(line);
+                s.close();
+            } catch (e:Error) {
+                // never break the game for logging
+            }
+        }
 
         public static function update(tl:MainTimeline):void {
             var show:Boolean = (tl.page == tl.c_options);
+            try {
+                dbg("upd page=" + String(tl.page) +
+                    " opt=" + String(tl.c_options) +
+                    " show=" + show +
+                    " layer=" + (_layer == null ? "null" : "ok") +
+                    " vis=" + (_layer == null ? "-" : String(_layer.visible)) +
+                    " idx=" + (_layer == null || _layer.parent == null ? "-" :
+                        String(tl.getChildIndex(_layer))) +
+                    " n=" + tl.numChildren +
+                    " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH));
+            } catch (e:Error) {
+                dbg("upd-log-err " + e.message);
+            }
             if (_layer == null) {
                 if (!show) {
                     return; // lazy install on first visit of the options page
                 }
                 _layer = new HFXBackup(tl);
                 tl.addChild(_layer);
+                dbg("layer installed n=" + tl.numChildren);
             }
             // The game may remove or re-order children while drawing pages;
             // re-assert our layer when needed.
