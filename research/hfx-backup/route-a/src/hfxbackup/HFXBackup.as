@@ -30,6 +30,9 @@ package hfxbackup {
     public class HFXBackup extends Sprite {
         private static const SO_NAME:String = "heroFighterX";
         private static const EXPORT_NAME:String = "HeroFighterX_save.hfxsave";
+        /** Public folder every file manager can see; the fast-path target. */
+        private static const DL_DIR:String =
+            "/storage/emulated/0/Download/";
 
         // ------------------------------------------------------------------
         // Save object access
@@ -309,6 +312,8 @@ package hfxbackup {
         private var _browse:File = null;
         /** Save-picker re-open attempts for the current EXPORT click. */
         private var _retryN:int = 0;
+        /** Error id of the last direct-to-Downloads write attempt. */
+        private var _directErr:int = 0;
 
         public function HFXBackup(tl:MainTimeline) {
             _tl = tl;
@@ -535,6 +540,22 @@ package hfxbackup {
                 var ba:ByteArray = HFXFormat.exportPayload(so.data);
                 _pending = ba;
 
+                // 1) Fast path: write straight to Downloads under our own
+                //    name. No dialog, no "what do I type / what extension"
+                //    guessing, no SAF quirks - and it always ends in a file
+                //    every file manager can see.
+                if (tryDirectSave()) {
+                    _pending = null;
+                    return;
+                }
+                if (_directErr == 3800 && !_permRetried) {
+                    // AIR v51 filesystem permission gate, same as the
+                    // dialog path: ask once, then onExport(null) retries.
+                    requestFsPermission("export");
+                    return;
+                }
+
+                // 2) Fallback: the system save dialog (custom location).
                 cleanupBrowse();
                 var start:File = exportStart();
                 _browse = start;
@@ -557,6 +578,59 @@ package hfxbackup {
                 }
                 setErr(failMsg("Export", err) + " [" + err.errorID + "]");
             }
+        }
+
+        /**
+         * Write the pending payload to Downloads/HeroFighterX_save.hfxsave
+         * directly. Scoped storage may refuse a raw path write (that is
+         * exactly Error #3001/#3800 territory), in which case the caller
+         * falls back to the system save dialog. Any half-written file is
+         * removed so the folder never keeps a 0-byte leftover.
+         */
+        private function tryDirectSave():Boolean {
+            _directErr = 0;
+            if (_pending == null) {
+                return false;
+            }
+            var t:File = null;
+            try {
+                t = new File(DL_DIR + EXPORT_NAME);
+            } catch (e0:Error) {
+                _directErr = e0.errorID;
+                return false;
+            }
+            var n:uint = 0;
+            try {
+                var fs:FileStream = new FileStream();
+                fs.open(t, FileMode.WRITE);
+                fs.writeBytes(_pending);
+                n = fs.position;
+                fs.close();
+            } catch (e:Error) {
+                _directErr = e.errorID;
+                try {
+                    if (t.exists) {
+                        t.deleteFile();
+                    }
+                } catch (e2:Error) {
+                    // best effort
+                }
+                return false;
+            }
+            var back:int = verifyRead(t);
+            if (back >= 0 && uint(back) != _pending.length) {
+                _directErr = -1;
+                try {
+                    if (t.exists) {
+                        t.deleteFile();
+                    }
+                } catch (e3:Error) {
+                    // best effort
+                }
+                return false;
+            }
+            setStatus("Saved " + n + "B to Downloads/" + EXPORT_NAME);
+            return true;
         }
 
         /**
