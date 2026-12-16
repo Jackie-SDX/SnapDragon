@@ -234,7 +234,8 @@ package hfxbackup {
                     " n=" + tl.numChildren +
                     " sw=" + String(tl.stageW) +
                     " sh=" + String(tl.stageH) +
-                    " idx=" + par.getChildIndex(_layer));
+                    " idx=" + par.getChildIndex(_layer) +
+                    " last=" + _lastErr);
             } catch (e:Error) {
                 _lastErr = "upd:" + e.errorID + ":" + e.message;
             }
@@ -396,6 +397,7 @@ package hfxbackup {
         // Export
         // ------------------------------------------------------------------
         private function onExport(e:MouseEvent):void {
+            _lastErr = "EXP click";
             try {
                 var so:SharedObject = openSave();
                 if (so == null || so.data == null) {
@@ -416,6 +418,8 @@ package hfxbackup {
                 setStatus("Choose save location...");
             } catch (err:Error) {
                 _pending = null;
+                _lastErr = "EXP id=" + err.errorID + " msg=" + err.message +
+                    " st=" + truncate(String(err.getStackTrace()), 200);
                 setStatus(failMsg("Export", err));
             }
         }
