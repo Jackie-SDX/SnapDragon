@@ -90,22 +90,6 @@ package hfxbackup {
             } catch (err:Error) {
                 tl = null;
             }
-            if (tl != null) {
-                try {
-                    markRed(tl);
-                } catch (re:Error) {
-                    dbg("red-err " + re.message);
-                }
-            }
-            if (!_probeTick) {
-                _probeTick = true;
-                dbg("tick ce=" + String(e.currentTarget) +
-                    " tl=" + (tl == null ? "null" : "ok"));
-            }
-            if (tl == null) {
-                dbg("tl-null ce=" + String(e.currentTarget) +
-                    " ct=" + String(e.currentTarget));
-            }
             // Run the game's original handler first. If it throws, keep
             // the error, still maintain our overlay, then rethrow: the game
             // sees exactly the exception it would without the hook, while a
@@ -132,17 +116,6 @@ package hfxbackup {
                         dbg("tick f=" + _tickN + " page=" + String(tl.page));
                     }
                     HFXEntry.frame(tl);
-                    var li:String = "f=" + _tickN +
-                        " page=" + String(tl.page) +
-                        " opt=" + String(tl.c_options) +
-                        " n=" + tl.numChildren;
-                    if (_layer != null && _layer.parent == tl) {
-                        li += " idx=" + tl.getChildIndex(_layer) +
-                            " vis=" + _layer.visible;
-                    } else {
-                        li += " layer=-";
-                    }
-                    // live(li);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
@@ -155,37 +128,6 @@ package hfxbackup {
 
         private static var _layer:HFXBackup = null;
         private static var _tickN:int = 0;
-        private static var _probeTick:Boolean = false;
-        private static var _probeUpd:Boolean = false;
-        private static var _redDone:Boolean = false;
-        private static var _live:TextField = null;
-
-        // Runs when the hfxbackup script is first initialised (getlex of
-        // any HFXBackup/HFXEntry member). Proves the graft's script is
-        // alive even if tick() never fires.
-        private static var _bootN:int = 0;
-
-        private static function bootLog():int {
-            dbg("boot");
-            return 1;
-        }
-
-        /** On-screen debug sink: text we can read straight off a screenshot. */
-        private static var _tf:TextField = null;
-
-        /** Decisive runtime probe: a marker square + a text log, on stage. */
-        private static function markRed(tl:MainTimeline):void {
-            if (_redDone) {
-                return;
-            }
-            _redDone = true;
-            var sp:Sprite = new Sprite();
-            sp.graphics.beginFill(0x00FF00, 1);
-            sp.graphics.drawRect(0, 0, 60, 60);
-            sp.graphics.endFill();
-            // addChild disabled for bisect
-            dbg("markRed(no-add) n=" + tl.numChildren);
-        }
 
         // ------------------------------------------------------------------
         // Debug log (temporary diagnostics; writes
@@ -197,44 +139,17 @@ package hfxbackup {
 
         public static function dbg(msg:String):void {
             try {
+                var line:String = (++_dbgN) + " " + msg + "\n";
                 if (msg == _dbgLast) {
                     return;
                 }
                 _dbgLast = msg;
-                var line:String = (++_dbgN) + " " + msg;
-                if (_tf != null) {
-                    _tf.appendText(line + "\n");
-                    _tf.scrollV = _tf.maxScrollV;
-                }
-            } catch (e:Error) {
-                // never break the game for logging
-            }
-        }
-
-        /** Live status line, rewritten every tick (screen-readable). */
-        public static function live(msg:String):void {
-            try {
-                if (_tf == null) {
-                    return;
-                }
-                if (_live == null) {
-                    _live = new TextField();
-                    _live.defaultTextFormat =
-                        new TextFormat("_sans", 16, 0xFFFF00, true);
-                    _live.textColor = 0xFFFF00;
-                    _live.background = true;
-                    _live.backgroundColor = 0x000000;
-                    _live.border = true;
-                    _live.borderColor = 0xFFFF00;
-                    _live.selectable = false;
-                    _live.mouseEnabled = false;
-                    _live.width = 900;
-                    _live.height = 26;
-                    _live.x = 70;
-                    _live.y = 306;
-                    _tf.parent.addChild(_live);
-                }
-                _live.text = msg;
+                var f:File =
+                    File.applicationStorageDirectory.resolvePath("hfx_debug.txt");
+                var s:FileStream = new FileStream();
+                s.open(f, FileMode.APPEND);
+                s.writeUTFBytes(line);
+                s.close();
             } catch (e:Error) {
                 // never break the game for logging
             }
@@ -254,13 +169,6 @@ package hfxbackup {
                     " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH));
             } catch (e:Error) {
                 dbg("upd-log-err " + e.message);
-            }
-            if (!_probeUpd) {
-                _probeUpd = true;
-                dbg("upd page=" + String(tl.page) +
-                    " opt=" + String(tl.c_options) + " show=" + show +
-                    " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH) +
-                    " n=" + tl.numChildren);
             }
             if (_layer == null) {
                 if (!show) {
