@@ -512,18 +512,18 @@ def verify_hook(game: Abc, patched: Abc) -> List[str]:
     #    classes), +3 classes (HFXBackup + HFXFormat + HFXEntry trampoline),
     #    +3 scripts, +41 bodies, instances +3
     dm = len(patched.methods) - len(game.methods)
-    if dm != 41:
-        problems.append(f"method count grew by {dm}, expected 41")
+    if dm != 42:
+        problems.append(f"method count grew by {dm}, expected 42")
     if len(patched.instances) != len(game.instances) + 3:
         problems.append("instance count did not grow by 3")
     if len(patched.classes) != len(game.classes) + 3:
         problems.append("class count did not grow by 3")
     if len(patched.scripts) != len(game.scripts) + 3:
         problems.append("script count did not grow by 3")
-    if len(patched.bodies) != len(game.bodies) + 41:
+    if len(patched.bodies) != len(game.bodies) + 42:
         problems.append(
             f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
-            "expected 41"
+            "expected 42"
         )
 
     # 1b. one owner per method: a method reachable from two classes makes

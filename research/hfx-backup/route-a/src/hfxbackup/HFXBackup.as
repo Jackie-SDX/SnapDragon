@@ -83,11 +83,28 @@ package hfxbackup {
         // Hook entry — invoked by the game as its onEnterFrame(e:Event).
         // ------------------------------------------------------------------
         public static function tick(e:Event):void {
+            dbg("tick");
             var tl:MainTimeline = null;
             try {
                 tl = e.currentTarget as MainTimeline;
             } catch (err:Error) {
                 tl = null;
+            }
+            if (!_probeTick) {
+                _probeTick = true;
+                trace("HFXDBG tick ce=" + String(e.currentTarget) +
+                      " tl=" + (tl == null ? "null" : "ok"));
+                try {
+                    var pso:SharedObject = openSave();
+                    pso.data.__hfx_tick = tl == null ? "null" : "ok";
+                    pso.flush();
+                } catch (pe:Error) {
+                    trace("HFXDBG tick-probe-err " + pe.message);
+                }
+            }
+            if (tl == null) {
+                dbg("tl-null ce=" + String(e.currentTarget) +
+                    " ct=" + String(e.currentTarget));
             }
             // Run the game's original handler first. If it throws, keep
             // the error, still maintain our overlay, then rethrow: the game
@@ -127,6 +144,8 @@ package hfxbackup {
 
         private static var _layer:HFXBackup = null;
         private static var _tickN:int = 0;
+        private static var _probeTick:Boolean = false;
+        private static var _probeUpd:Boolean = false;
 
         // ------------------------------------------------------------------
         // Debug log (temporary diagnostics; writes
@@ -168,6 +187,22 @@ package hfxbackup {
                     " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH));
             } catch (e:Error) {
                 dbg("upd-log-err " + e.message);
+            }
+            if (!_probeUpd) {
+                _probeUpd = true;
+                trace("HFXDBG upd page=" + String(tl.page) +
+                      " opt=" + String(tl.c_options) + " show=" + show +
+                      " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH) +
+                      " n=" + tl.numChildren);
+                try {
+                    var uso:SharedObject = openSave();
+                    uso.data.__hfx_upd = "page=" + String(tl.page) +
+                        "|opt=" + String(tl.c_options) + "|show=" + show +
+                        "|sw=" + String(tl.stageW) + "|sh=" + String(tl.stageH);
+                    uso.flush();
+                } catch (pe:Error) {
+                    trace("HFXDBG upd-probe-err " + pe.message);
+                }
             }
             if (_layer == null) {
                 if (!show) {
