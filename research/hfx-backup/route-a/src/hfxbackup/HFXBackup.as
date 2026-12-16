@@ -83,7 +83,6 @@ package hfxbackup {
         // Hook entry — invoked by the game as its onEnterFrame(e:Event).
         // ------------------------------------------------------------------
         public static function tick(e:Event):void {
-            dbg("tick");
             var tl:MainTimeline = null;
             try {
                 tl = e.currentTarget as MainTimeline;
@@ -138,21 +137,7 @@ package hfxbackup {
         private static var _dbgLast:String = "";
 
         public static function dbg(msg:String):void {
-            try {
-                var line:String = (++_dbgN) + " " + msg + "\n";
-                if (msg == _dbgLast) {
-                    return;
-                }
-                _dbgLast = msg;
-                var f:File =
-                    File.applicationStorageDirectory.resolvePath("hfx_debug.txt");
-                var s:FileStream = new FileStream();
-                s.open(f, FileMode.APPEND);
-                s.writeUTFBytes(line);
-                s.close();
-            } catch (e:Error) {
-                // never break the game for logging
-            }
+            _dbgN++;
         }
 
         public static function update(tl:MainTimeline):void {
@@ -171,13 +156,16 @@ package hfxbackup {
                 dbg("upd-log-err " + e.message);
             }
             if (_layer == null) {
-                if (!show) {
-                    return; // lazy install on first visit of the options page
-                }
                 _layer = new HFXBackup(tl);
                 tl.addChild(_layer);
-                dbg("layer installed n=" + tl.numChildren);
             }
+            _layer.diag("page=" + String(tl.page) +
+                " opt=" + String(tl.c_options) +
+                " show=" + show +
+                " n=" + tl.numChildren +
+                " sw=" + String(tl.stageW) +
+                " sh=" + String(tl.stageH) +
+                " idx=" + tl.getChildIndex(_layer));
             // The game may remove or re-order children while drawing pages;
             // re-assert our layer when needed.
             if (_layer.parent != tl) {
@@ -186,9 +174,7 @@ package hfxbackup {
             if (show && tl.getChildIndex(_layer) != tl.numChildren - 1) {
                 tl.setChildIndex(_layer, tl.numChildren - 1);
             }
-            if (_layer.visible != show) {
-                _layer.visible = show;
-            }
+            _layer.visible = true; // DIAG: always visible
             _layer.relayout();
         }
 
@@ -229,6 +215,8 @@ package hfxbackup {
             _status.textColor = 0xFDE68A;
             _status.mouseEnabled = false;
             _status.selectable = false;
+            _status.multiline = true;
+            _status.wordWrap = true;
             _status.text = "Backup: export / import your save";
             _panel.addChild(_status);
         }
@@ -272,7 +260,7 @@ package hfxbackup {
             var pw:Number = Math.min(sw * 0.94, fs * 24);
             var bh:Number = fs * 2.1;
             var gap:Number = pad;
-            var ph:Number = pad + bh + gap + fs * 1.6 + pad;
+            var ph:Number = pad + bh + gap + fs * 3.6 + pad;
 
             _panel.x = (sw - pw) / 2;
             _panel.y = sh - ph - sh * 0.012;
@@ -291,6 +279,7 @@ package hfxbackup {
             _status.width = pw - pad * 2;
             _status.x = pad;
             _status.y = pad + bh + gap;
+            _status.height = fs * 3.4;
         }
 
         private function layoutButton(
@@ -313,6 +302,13 @@ package hfxbackup {
         // ------------------------------------------------------------------
         // Status
         // ------------------------------------------------------------------
+        public function diag(s:String):void {
+            if (_status != null) {
+                _status.text = s;
+                _status.width = _sw > 0 ? _sw - 40 : 1200;
+            }
+        }
+
         private function setStatus(s:String):void {
             if (_status != null) {
                 _status.text = truncate(s, 52);
