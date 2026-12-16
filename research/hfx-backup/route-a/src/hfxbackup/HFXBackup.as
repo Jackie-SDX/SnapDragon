@@ -31,9 +31,13 @@ package hfxbackup {
     public class HFXBackup extends Sprite {
         private static const SO_NAME:String = "heroFighterX";
         private static const EXPORT_NAME:String = "HeroFighterX_save.hfxsave";
-        /** Public folder every file manager can see; the fast-path target. */
-        private static const DL_DIR:String =
-            "/storage/emulated/0/Download/";
+        /**
+         * Shown the moment a save dialog opens. The dialog can NOT be
+         * prefilled (AIR does not pass EXTRA_TITLE and the system dialog
+         * opens with its placeholder text), so say exactly what to do.
+         */
+        private static const GUIDANCE:String =
+            "Type a file name, then SAVE (e.g. mysave.hfxsave)";
 
         // ------------------------------------------------------------------
         // Save object access
@@ -315,8 +319,6 @@ package hfxbackup {
         private var _fr:FileReference = null;
         /** Save-picker re-open attempts for the current EXPORT click. */
         private var _retryN:int = 0;
-        /** Error id of the last direct-to-Downloads write attempt. */
-        private var _directErr:int = 0;
 
         public function HFXBackup(tl:MainTimeline) {
             _tl = tl;
@@ -543,22 +545,7 @@ package hfxbackup {
                 var ba:ByteArray = HFXFormat.exportPayload(so.data);
                 _pending = ba;
 
-                // 1) Fast path: write straight to Downloads under our own
-                //    name. No dialog, no "what do I type / what extension"
-                //    guessing, no SAF quirks - and it always ends in a file
-                //    every file manager can see.
-                if (tryDirectSave()) {
-                    _pending = null;
-                    return;
-                }
-                if (_directErr == 3800 && !_permRetried) {
-                    // AIR v51 filesystem permission gate, same as the
-                    // dialog path: ask once, then onExport(null) retries.
-                    requestFsPermission("export");
-                    return;
-                }
-
-                // 2) Primary dialog path: FileReference.save(data, name)
+                // 1) Primary dialog path: FileReference.save(data, name)
                 //    PREFILLS the file name in the system save dialog and
                 //    the runtime writes the bytes itself - no
                 //    FileStream.open() against a picked URI, which is the
@@ -569,7 +556,7 @@ package hfxbackup {
                     return;
                 }
 
-                // 3) Fallback: File.browseForSave (older runtimes).
+                // 2) Fallback: File.browseForSave (older runtimes).
                 startBrowseExport();
             } catch (err:Error) {
                 _pending = null;
@@ -596,10 +583,7 @@ package hfxbackup {
             start.addEventListener(Event.CANCEL, onCancelled);
             start.addEventListener(IOErrorEvent.IO_ERROR, onIOError);
             start.browseForSave("Export save");
-            // "(raw e<n>)" is the direct-write error id: it tells us why
-            // the no-dialog path was refused (3800 = permission gate).
-            setStatus("Name it " + EXPORT_NAME + " (raw e" +
-                _directErr + ")");
+            setStatus(GUIDANCE);
         }
 
         // ------------------------------------------------------------------
@@ -622,8 +606,7 @@ package hfxbackup {
                 _fr.addEventListener(Event.CANCEL, onFRCancel);
                 _fr.addEventListener(IOErrorEvent.IO_ERROR, onFRIOError);
                 _fr.save(_pending, EXPORT_NAME);
-                setStatus("Name is filled in - tap SAVE (raw e" +
-                    _directErr + ")");
+                setStatus(GUIDANCE);
                 ok = true;
             } catch (e:Error) {
                 cleanupFR();
@@ -632,7 +615,19 @@ package hfxbackup {
             return ok;
         }
 
-        /** The runtime wrote the file itself; report the chosen name. */
+        /**
+         * A picked document's reported name on Android is often the
+         * provider's row id ("1", "2"), not the file name - only trust it
+         * when it could plausibly be one.
+         */
+        private function plausible(nm:String):Boolean {
+            if (nm == null || nm.length < 5) {
+                return false;
+            }
+            return nm.indexOf(".") > 0;
+        }
+
+        /** The runtime wrote the file itself; report what we know. */
         private function onFRSelect(e:Event):void {
             var nm:String = "";
             try {
@@ -640,13 +635,17 @@ package hfxbackup {
             } catch (err:Error) {
                 nm = "";
             }
+            var len:uint = 0;
+            if (_pending != null) {
+                len = _pending.length;
+            }
             cleanupFR();
             _pending = null;
-            if (!usableName(nm)) {
-                setErr("Saved, but the file name was empty");
-                return;
+            if (plausible(nm)) {
+                setStatus("Saved " + len + "B: " + truncate(nm, 26));
+            } else {
+                setStatus("Saved " + len + "B (name you typed)");
             }
-            setStatus("Saved: " + truncate(nm, 34));
         }
 
         /** Player closed the dialog without saving. */
@@ -678,59 +677,6 @@ package hfxbackup {
                 // best effort
             }
             _fr = null;
-        }
-
-        /**
-         * Write the pending payload to Downloads/HeroFighterX_save.hfxsave
-         * directly. Scoped storage may refuse a raw path write (that is
-         * exactly Error #3001/#3800 territory), in which case the caller
-         * falls back to the system save dialog. Any half-written file is
-         * removed so the folder never keeps a 0-byte leftover.
-         */
-        private function tryDirectSave():Boolean {
-            _directErr = 0;
-            if (_pending == null) {
-                return false;
-            }
-            var t:File = null;
-            try {
-                t = new File(DL_DIR + EXPORT_NAME);
-            } catch (e0:Error) {
-                _directErr = e0.errorID;
-                return false;
-            }
-            var n:uint = 0;
-            try {
-                var fs:FileStream = new FileStream();
-                fs.open(t, FileMode.WRITE);
-                fs.writeBytes(_pending);
-                n = fs.position;
-                fs.close();
-            } catch (e:Error) {
-                _directErr = e.errorID;
-                try {
-                    if (t.exists) {
-                        t.deleteFile();
-                    }
-                } catch (e2:Error) {
-                    // best effort
-                }
-                return false;
-            }
-            var back:int = verifyRead(t);
-            if (back >= 0 && uint(back) != _pending.length) {
-                _directErr = -1;
-                try {
-                    if (t.exists) {
-                        t.deleteFile();
-                    }
-                } catch (e3:Error) {
-                    // best effort
-                }
-                return false;
-            }
-            setStatus("Saved " + n + "B to Downloads/" + EXPORT_NAME);
-            return true;
         }
 
         /**
@@ -875,7 +821,11 @@ package hfxbackup {
                         " - try Downloads");
                     return;
                 }
-                setStatus("Saved " + n + "B: " + truncate(nm, 30));
+                if (plausible(nm)) {
+                    setStatus("Saved " + n + "B: " + truncate(nm, 26));
+                } else {
+                    setStatus("Saved " + n + "B (name you typed)");
+                }
             } catch (err:Error) {
                 _pending = null;
                 if (err.errorID == 3003 || err.errorID == 3001 ||
