@@ -115,12 +115,16 @@ package hfxbackup {
                 frameErr = fe.errorID + ":" + fe.message;
             }
             // DIAG: static-free debug field — found/created by NAME, never
-            // touches a same-script static, so it renders even if the
-            // feature script's statics do not resolve in this runtime.
+            // touches a same-script static. Parented to the STAGE (above
+            // everything the game re-orders inside the root timeline).
             var f:TextField = null;
             try {
                 if (tl != null) {
-                    f = tl.getChildByName("hfxdbg") as TextField;
+                    var par:* = tl.stage;
+                    if (par == null) {
+                        par = tl;
+                    }
+                    f = par.getChildByName("hfxdbg") as TextField;
                     if (f == null) {
                         f = new TextField();
                         f.name = "hfxdbg";
@@ -136,19 +140,19 @@ package hfxbackup {
                         f.defaultTextFormat = new TextFormat(
                             null, 14, 0x33FF77, true);
                         f.textColor = 0x33FF77;
-                        tl.addChild(f);
+                        par.addChild(f);
                     }
                     f.x = 4;
                     f.y = 4;
-                    if (tl.numChildren > 1) {
-                        tl.setChildIndex(f, tl.numChildren - 1);
+                    if (par.numChildren > 1) {
+                        par.setChildIndex(f, par.numChildren - 1);
                     }
                     f.text =
                         "HFX ferr=" + frameErr +
                         " page=" + String(tl.page) +
                         " opt=" + String(tl.c_options) +
                         " n=" + String(tl.numChildren) +
-                        " idx=" + String(tl.getChildIndex(f)) +
+                        " idx=" + String(par.getChildIndex(f)) +
                         " sw=" + String(tl.stageW) +
                         " sh=" + String(tl.stageH);
                 }
