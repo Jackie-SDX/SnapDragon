@@ -1,4 +1,5 @@
 package hfxbackup {
+    import flash.display.BitmapData;
     import flash.display.Sprite;
     import flash.events.Event;
     import flash.events.MouseEvent;
@@ -6,11 +7,14 @@ package hfxbackup {
     import flash.filesystem.File;
     import flash.filesystem.FileMode;
     import flash.filesystem.FileStream;
+    import flash.geom.Matrix;
+    import flash.geom.Rectangle;
     import flash.net.SharedObject;
     import flash.text.TextField;
     import flash.text.TextFieldAutoSize;
     import flash.text.TextFormat;
     import flash.utils.ByteArray;
+    import flash.utils.getTimer;
 
     import HeroFighterX_fla.MainTimeline;
 
@@ -128,17 +132,14 @@ package hfxbackup {
                     if (f == null) {
                         f = new TextField();
                         f.name = "hfxdbg";
-                        f.multiline = true;
-                        f.wordWrap = true;
+                        f.autoSize = TextFieldAutoSize.LEFT;
                         f.background = true;
                         f.backgroundColor = 0x000000;
-                        f.alpha = 0.9;
+                        f.alpha = 0.75;
                         f.selectable = false;
                         f.mouseEnabled = false;
-                        f.width = 1272;
-                        f.height = 110;
                         f.defaultTextFormat = new TextFormat(
-                            null, 14, 0x33FF77, true);
+                            null, 12, 0x33FF77, true);
                         f.textColor = 0x33FF77;
                         par.addChild(f);
                     }
@@ -147,14 +148,12 @@ package hfxbackup {
                     if (par.numChildren > 1) {
                         par.setChildIndex(f, par.numChildren - 1);
                     }
-                    f.text =
-                        "HFX ferr=" + frameErr +
-                        " page=" + String(tl.page) +
-                        " opt=" + String(tl.c_options) +
-                        " n=" + String(tl.numChildren) +
-                        " idx=" + String(par.getChildIndex(f)) +
-                        " sw=" + String(tl.stageW) +
-                        " sh=" + String(tl.stageH);
+                    // Compact: enough to identify the build and surface a
+                    // frame error in a user screenshot, small enough not to
+                    // intrude on the game UI.
+                    f.text = "HFX r3 f=" +
+                        (frameErr == "" ? "ok" : frameErr) +
+                        " p=" + String(tl.page);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
@@ -174,6 +173,26 @@ package hfxbackup {
         private static var _updN:int = 0;
         private static var _ctorN:int = 0;
         private static var _lastErr:String = "";
+        private static var _errT:int = -100000;
+
+        /**
+         * Record a diagnostic error and show it in the status line for a
+         * few seconds (``update`` expires it).
+         */
+        private static function setErr(msg:String):void {
+            _lastErr = msg;
+            _errT = getTimer();
+        }
+
+        // Overlay visibility gate: the game paints the Options page a beat
+        // AFTER ``page`` flips to c_options, so showing the layer the same
+        // frame pops it over a black screen (the "flash of black" from the
+        // bug report). ``menuDrawn`` samples the stage for the real menu;
+        // only then does the layer fade in.
+        private static var _readyAt:int = 0;
+        private static var _nextCheck:int = 0;
+        private static var _menuReady:Boolean = false;
+        private static var _fadeN:int = 0;
 
         /** Safe String() of a getter: returns "!<errorID>" instead of throwing. */
         private static function gs(f:Function):String {
@@ -198,6 +217,51 @@ package hfxbackup {
             _dbgN++;
         }
 
+        /**
+         * True once the game's own Options page (parchment background) is
+         * actually on screen. Samples a wide strip of the stage and looks
+         * for any warm/parchment pixel: during the black transition the
+         * sample is all zeroes (the ad banner lives outside the stage, so
+         * it is never mistaken for the menu). Any failure to sample
+         * degrades to "drawn" so the overlay can never be lost.
+         */
+        private static function menuDrawn(tl:MainTimeline):Boolean {
+            try {
+                var par:* = tl.stage != null ? tl.stage : tl;
+                var sw:Number = tl.stageW > 0 ? tl.stageW : par.stageWidth;
+                var sh:Number = tl.stageH > 0 ? tl.stageH : par.stageHeight;
+                if (!(sw > 0) || !(sh > 0)) {
+                    return true;
+                }
+                var bw:int = 48;
+                var bh:int = 6;
+                var sx:Number = bw / (sw * 0.90);
+                var sy:Number = bh / (sh * 0.22);
+                var m:Matrix = new Matrix();
+                m.scale(sx, sy);
+                m.translate(-sw * 0.05 * sx, -sh * 0.52 * sy);
+                var bd:BitmapData = new BitmapData(bw, bh, false, 0x000000);
+                bd.draw(par, m, null, null, new Rectangle(0, 0, bw, bh));
+                var found:Boolean = false;
+                for (var yy:int = 0; yy < bh && !found; yy++) {
+                    for (var xx:int = 0; xx < bw; xx++) {
+                        var c:uint = bd.getPixel(xx, yy);
+                        var r:int = (c >> 16) & 0xFF;
+                        var g:int = (c >> 8) & 0xFF;
+                        var b:int = c & 0xFF;
+                        if (r > 120 && g > 90 && b > 60 && r >= b) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                bd.dispose();
+                return found;
+            } catch (e:Error) {
+                return true;
+            }
+        }
+
         public static function update(tl:MainTimeline):void {
             _updN++;
             try {
@@ -213,9 +277,6 @@ package hfxbackup {
                 }
                 if (_layer == null) {
                     _layer = new HFXBackup(tl);
-                    // DIAG: buttons clickable so EXPORT/IMPORT can be tested.
-                    _layer.mouseEnabled = true;
-                    _layer.mouseChildren = true;
                     _ctorN++;
                 }
                 if (_layer.parent != par) {
@@ -224,20 +285,41 @@ package hfxbackup {
                 if (par.getChildIndex(_layer) != par.numChildren - 1) {
                     par.setChildIndex(_layer, par.numChildren - 1);
                 }
-                _layer.visible = show; // DIAG: gated by show so nav works
-                _layer.mouseEnabled = show;
-                _layer.mouseChildren = show;
+
+                var now:int = getTimer();
+                if (!show) {
+                    _readyAt = 0;
+                    _menuReady = false;
+                    _fadeN = 0;
+                } else {
+                    if (_readyAt == 0) {
+                        _readyAt = now;
+                        _nextCheck = now + 200;
+                    }
+                    if (!_menuReady && now >= _nextCheck) {
+                        _nextCheck = now + 120;
+                        // Sampled menu, or a hard 1.5 s fallback so the
+                        // overlay can never be lost on an odd device.
+                        if (menuDrawn(tl) || now - _readyAt > 1500) {
+                            _menuReady = true;
+                        }
+                    }
+                    if (_menuReady && _fadeN < 8) {
+                        _fadeN++;
+                    }
+                }
+
+                var vis:Boolean = show && _menuReady;
+                _layer.visible = vis;
+                _layer.alpha = vis ? Number(_fadeN) / 8 : 0;
+                _layer.mouseEnabled = vis;
+                _layer.mouseChildren = vis;
                 _layer.relayout();
-                _layer.diag("page=" + String(tl.page) +
-                    " opt=" + String(tl.c_options) +
-                    " show=" + show +
-                    " n=" + tl.numChildren +
-                    " sw=" + String(tl.stageW) +
-                    " sh=" + String(tl.stageH) +
-                    " idx=" + par.getChildIndex(_layer) +
-                    " last=" + _lastErr);
+                if (_lastErr != "" && now - _errT < 5000) {
+                    _layer.diag(_lastErr);
+                }
             } catch (e:Error) {
-                _lastErr = "upd:" + e.errorID + ":" + e.message;
+                setErr("upd:" + e.errorID + ":" + e.message);
             }
         }
 
@@ -274,14 +356,14 @@ package hfxbackup {
             _importLabel = _importBtn.getChildAt(0) as TextField;
 
             _status = new TextField();
-            _status.defaultTextFormat = new TextFormat("Arial", 18, 0xFDE68A, false);
-            _status.textColor = 0xFDE68A;
+            _status.defaultTextFormat = new TextFormat("Arial", 18, 0x4A2F10, false);
+            _status.textColor = 0x4A2F10;
             _status.mouseEnabled = false;
             _status.selectable = false;
             _status.multiline = true;
             _status.wordWrap = true;
             _status.text = "Backup: export / import your save";
-            _panel.addChild(_status);
+            addChild(_status);
         }
 
         private function makeButton(color:uint, label:String, handler:Function):Sprite {
@@ -302,7 +384,16 @@ package hfxbackup {
             return b;
         }
 
-        /** Size the overlay for the game's current design dimensions. */
+        /**
+         * Size the overlay for the game's current design dimensions.
+         *
+         * Layout measured against the real Options page (parchment
+         * 0.13..0.96 sh, header 0..0.12 sh, rows 0.21..0.77 sh, footer
+         * buttons 0.84..0.92 sh, ad banner outside the stage): all of the
+         * game's own content is centred, leaving BOTH side columns empty.
+         * Dock the backup controls in the empty LEFT column so nothing in
+         * the real menu is ever covered.
+         */
         public function relayout():void {
             var sw:Number = _tl.stageW;
             var sh:Number = _tl.stageH;
@@ -318,31 +409,27 @@ package hfxbackup {
             _sw = sw;
             _sh = sh;
 
-            var fs:int = int(Math.max(16, Math.min(40, sw * 0.036)));
-            var pad:Number = Math.max(8, sw * 0.018);
-            var pw:Number = Math.min(sw * 0.94, fs * 24);
-            var bh:Number = fs * 2.1;
-            var gap:Number = pad;
-            var ph:Number = pad + bh + gap + fs * 3.6 + pad;
+            var fs:int = int(Math.max(14, Math.min(30, sh * 0.034)));
+            var pad:Number = sh * 0.014;
+            var x0:Number = sw * 0.030;
+            var pw:Number = sw * 0.250;
+            var bh:Number = sh * 0.085;
+            var gap:Number = sh * 0.030;
 
-            _panel.x = (sw - pw) / 2;
-            _panel.y = sh - ph - sh * 0.012;
-
+            _panel.x = x0;
+            _panel.y = sh * 0.210;
             _panel.graphics.clear();
-            _panel.graphics.beginFill(0x101828, 0.92);
-            _panel.graphics.drawRoundRect(0, 0, pw, ph, 14, 14);
-            _panel.graphics.endFill();
 
-            var bw:Number = (pw - pad * 3) / 2;
-            layoutButton(_exportBtn, _exportLabel, pad, pad, bw, bh, fs);
-            layoutButton(_importBtn, _importLabel, pad * 2 + bw, pad, bw, bh, fs);
+            layoutButton(_exportBtn, _exportLabel, 0, 0, pw, bh, fs);
+            layoutButton(_importBtn, _importLabel, 0, bh + gap, pw, bh, fs);
 
             _status.defaultTextFormat = new TextFormat(
-                "Arial", int(fs * 0.78), 0xFDE68A, false);
-            _status.width = pw - pad * 2;
-            _status.x = pad;
-            _status.y = pad + bh + gap;
-            _status.height = fs * 3.4;
+                "Arial", int(fs * 0.82), 0x4A2F10, false);
+            _status.textColor = 0x4A2F10;
+            _status.width = pw;
+            _status.x = x0;
+            _status.y = sh * 0.210 + bh * 2 + gap + sh * 0.028;
+            _status.height = sh * 0.20;
         }
 
         private function layoutButton(
@@ -358,6 +445,7 @@ package hfxbackup {
             label.defaultTextFormat = new TextFormat(
                 "Arial", int(fs * 0.95), 0xFFFFFF, true);
             label.textColor = 0xFFFFFF;
+            label.text = label.text; // reflow with the new format
             label.x = (w - label.width) / 2;
             label.y = (h - label.height) / 2;
         }
@@ -368,7 +456,6 @@ package hfxbackup {
         public function diag(s:String):void {
             if (_status != null) {
                 _status.text = s;
-                _status.width = _sw > 0 ? _sw - 40 : 1200;
             }
         }
 
@@ -426,12 +513,10 @@ package hfxbackup {
                         "permissionStatus", onFsPermission);
                 }
                 _permFile.requestPermission();
-                _lastErr = "PERM req act=" + action +
-                    " ps=" + fsPermStatus();
                 setStatus("Allow storage access, then retry...");
             } catch (err:Error) {
                 _permAction = null;
-                _lastErr = "PERM err=" + err.errorID + ":" + err.message;
+                setErr("PERM err=" + err.errorID + ":" + err.message);
                 setStatus("Permission error: " + err.message);
             }
         }
@@ -445,7 +530,9 @@ package hfxbackup {
             }
             var act:String = _permAction;
             _permAction = null;
-            _lastErr = "PERM ev st=" + st + " act=" + act;
+            if (st != "granted" && st != "onlyWhenInUse") {
+                setErr("PERM ev st=" + st + " act=" + act);
+            }
             if (st == "granted" || st == "onlyWhenInUse") {
                 if (act == "export") {
                     onExport(null);
@@ -461,7 +548,6 @@ package hfxbackup {
         // Export
         // ------------------------------------------------------------------
         private function onExport(e:MouseEvent):void {
-            _lastErr = "EXP click ps=" + fsPermStatus();
             try {
                 var so:SharedObject = openSave();
                 if (so == null || so.data == null) {
@@ -482,7 +568,7 @@ package hfxbackup {
                 setStatus("Choose save location...");
             } catch (err:Error) {
                 _pending = null;
-                _lastErr = "EXP id=" + err.errorID + " msg=" + err.message;
+                setErr("EXP id=" + err.errorID + " msg=" + err.message);
                 if (err.errorID == 3800) {
                     // PermissionError: AIR v51 filesystem permission gate.
                     requestFsPermission("export");
@@ -515,7 +601,6 @@ package hfxbackup {
         // Import
         // ------------------------------------------------------------------
         private function onImport(e:MouseEvent):void {
-            _lastErr = "IMP click ps=" + fsPermStatus();
             try {
                 cleanupBrowse();
                 var start:File = File.applicationStorageDirectory;
@@ -526,7 +611,7 @@ package hfxbackup {
                 start.browseForOpen("Import save");
                 setStatus("Choose a save file...");
             } catch (err:Error) {
-                _lastErr = "IMP id=" + err.errorID + " msg=" + err.message;
+                setErr("IMP id=" + err.errorID + " msg=" + err.message);
                 if (err.errorID == 3800) {
                     requestFsPermission("import");
                     return;
