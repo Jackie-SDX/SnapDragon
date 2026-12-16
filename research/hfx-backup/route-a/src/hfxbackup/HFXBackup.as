@@ -190,11 +190,13 @@ package hfxbackup {
 
         /** Safe String() of a getter: returns "!<errorID>" instead of throwing. */
         private static function gs(f:Function):String {
+            var r:String = "?";
             try {
-                return String(f());
+                r = String(f());
             } catch (e:Error) {
-                return "!" + e.errorID;
+                r = "!" + e.errorID;
             }
+            return r;
         }
 
         // ------------------------------------------------------------------
