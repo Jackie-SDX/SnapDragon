@@ -101,6 +101,20 @@ package hfxbackup {
                     origError = origErr;
                 }
             }
+            // Cross-script trampoline on purpose: tick executes with the
+            // GAME's scope chain (the game dispatches us as its own
+            // onEnterFrame), so every same-script reference below compiles
+            // to a raw slot read that fails until the feature's script is
+            // initialised (see HFXEntry). This call therefore runs FIRST —
+            // before any same-script reference — and its chain-walking
+            // getlex triggers the feature's lazy script initialisation.
+            var frameErr:String = "";
+            try {
+                HFXEntry.frame(tl);
+            } catch (fe:Error) {
+                frameErr = fe.errorID + ":" + fe.message;
+                _lastErr = "frame:" + frameErr;
+            }
             try {
                 if (tl != null) {
                     // DIAG: guaranteed-visible debug line, built directly
@@ -131,20 +145,6 @@ package hfxbackup {
                         } catch (ae:Error) {
                             _lastErr = "addDbg:" + ae.errorID;
                         }
-                    }
-                    var frameErr:String = "";
-                    try {
-                        // Cross-script trampoline on purpose: tick executes
-                        // with the GAME's scope chain (the game dispatches us
-                        // as its own onEnterFrame), so a same-script reference
-                        // to update() compiles to a raw slot read that fails
-                        // once grafted (see HFXEntry). The cross-script call
-                        // compiles to a chain-walking getlex, which also
-                        // triggers the feature's lazy script initialisation.
-                        HFXEntry.frame(tl);
-                    } catch (fe:Error) {
-                        frameErr = fe.errorID + ":" + fe.message;
-                        _lastErr = "frame:" + frameErr;
                     }
                     try {
                         if (_dbgField != null && _dbgField.parent == tl) {
