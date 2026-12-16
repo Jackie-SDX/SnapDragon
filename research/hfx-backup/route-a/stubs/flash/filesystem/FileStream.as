@@ -22,6 +22,9 @@ package flash.filesystem {
         public function writeBytes(bytes:ByteArray, offset:uint = 0, length:uint = 0):void {
         }
 
+        public function writeUTFBytes(value:String):void {
+        }
+
         public function readUTFBytes(length:uint):String {
             return null;
         }
