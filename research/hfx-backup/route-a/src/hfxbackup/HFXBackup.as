@@ -179,12 +179,22 @@ package hfxbackup {
         private static function setErr(msg:String):void {
             _lastErr = msg;
             _errT = getTimer();
+            if (_layer != null) {
+                _layer.diag(msg);
+            }
         }
 
         // Overlay visibility gate: the game paints the Options page a beat
         // AFTER ``page`` flips to c_options, so showing the layer the same
         // frame pops it over a black screen (the "flash of black" from the
         // bug report). Wait out that transition, then fade in.
+        /**
+         * Visibility gate in ms after the Options page appears: the game
+         * paints its menu a beat after ``page`` flips (measured 300-700 ms),
+         * and showing our layer earlier pops it over a black screen. Tests
+         * set this to 0 to assert visibility synchronously.
+         */
+        public static var gateMs:int = 500;
         private static var _readyAt:int = 0;
         private static var _menuReady:Boolean = false;
         private static var _fadeN:int = 0;
@@ -225,6 +235,20 @@ package hfxbackup {
                 if (par == null) {
                     par = tl;
                 }
+                if (!show) {
+                    // Lazy install: nothing is added to the stage until the
+                    // Options page is actually reached; once built, the
+                    // instance is kept (hidden) across pages.
+                    if (_layer != null) {
+                        _layer.visible = false;
+                        _layer.mouseEnabled = false;
+                        _layer.mouseChildren = false;
+                        _readyAt = 0;
+                        _menuReady = false;
+                        _fadeN = 0;
+                    }
+                    return;
+                }
                 if (_layer == null) {
                     _layer = new HFXBackup(tl);
                     _ctorN++;
@@ -237,30 +261,23 @@ package hfxbackup {
                 }
 
                 var now:int = getTimer();
-                if (!show) {
-                    _readyAt = 0;
-                    _menuReady = false;
-                    _fadeN = 0;
-                } else {
-                    if (_readyAt == 0) {
-                        _readyAt = now;
-                    }
-                    // Measured paint delay for the Options page is
-                    // ~300-700 ms after the page flip; wait 500 ms, then
-                    // fade in over 8 frames. Sampling the stage with
-                    // BitmapData.draw() instead was tried and rejected: a
-                    // synchronous full-stage raster inside ENTER_FRAME
-                    // stalls the AIR renderer after an activity resume
-                    // (frozen screen, overlay never repainted).
-                    if (!_menuReady && now - _readyAt > 500) {
-                        _menuReady = true;
-                    }
-                    if (_menuReady && _fadeN < 8) {
-                        _fadeN++;
-                    }
+                if (_readyAt == 0) {
+                    _readyAt = now;
+                }
+                // Wait out the game's paint delay, then fade in over
+                // 8 frames. Sampling the stage with BitmapData.draw()
+                // instead was tried and rejected: a synchronous full-stage
+                // raster inside ENTER_FRAME stalls the AIR renderer after
+                // an activity resume (frozen screen, overlay never
+                // repainted).
+                if (!_menuReady && now - _readyAt >= gateMs) {
+                    _menuReady = true;
+                }
+                if (_menuReady && _fadeN < 8) {
+                    _fadeN++;
                 }
 
-                var vis:Boolean = show && _menuReady;
+                var vis:Boolean = _menuReady;
                 _layer.visible = vis;
                 _layer.alpha = vis ? Number(_fadeN) / 8 : 0;
                 _layer.mouseEnabled = vis;
@@ -411,6 +428,7 @@ package hfxbackup {
         }
 
         private function setStatus(s:String):void {
+            _lastErr = ""; // a fresh user-facing message supersedes
             if (_status != null) {
                 _status.text = truncate(s, 52);
             }

@@ -55,49 +55,61 @@ package {
             // tick wired as the timeline's ENTER_FRAME listener
             tl.addEventListener(Event.ENTER_FRAME, HFXBackup.tick);
 
+            // test seam: skip the post-paint visibility delay
+            HFXBackup.gateMs = 0;
+
+            // The overlay parents to the STAGE: the game re-orders the
+            // root timeline's children every frame, which would bury a
+            // timeline-level layer under full-screen page content.
+            var stagePar:* = tl.stage != null ? tl.stage : tl;
+
             // 1. no install before the options page is reached
             frame(tl);
-            check(tl.numChildren == 0, "no install off options page");
+            check(findLayer(tl) == null, "no install off options page");
 
             // 2. install exactly once on options page
             tl.page = 3;
             frame(tl);
-            check(tl.numChildren == 1, "installs on options page");
-            var layer:Sprite = null;
-            if (tl.numChildren > 0) {
-                layer = tl.getChildAt(0) as Sprite;
-            }
-            check(layer != null, "layer present");
-            check(layer is HFXBackup, "layer is HFXBackup");
-            check(layer.visible, "layer visible on options page");
+            var layer:Sprite = findLayer(tl);
+            check(layer != null, "installs on options page");
+            check(layer != null && layer is HFXBackup, "layer is HFXBackup");
+            check(layer != null && layer.visible,
+                "layer visible on options page");
 
             frame(tl);
             frame(tl);
-            check(tl.numChildren == 1, "single instance across frames");
+            check(countLayers(tl) == 1, "single instance across frames");
 
             // 3. visibility tracks page
             tl.page = 1;
             frame(tl);
-            check(tl.numChildren == 1, "layer kept while hidden");
+            check(layer.parent != null, "layer kept while hidden");
             check(!layer.visible, "layer hidden off options page");
             tl.page = 3;
             frame(tl);
             check(layer.visible, "layer visible again");
 
             // 4. re-added if the game clears it
-            tl.removeChild(layer);
-            check(tl.numChildren == 0, "game removed layer");
+            stagePar.removeChild(layer);
+            check(findLayer(tl) == null, "game removed layer");
             frame(tl);
-            check(layer.parent == tl, "layer re-added after removal");
+            check(layer.parent == stagePar, "layer re-added after removal");
 
             // 5. kept on top when the game pushes a new child
             var gameChild:Sprite = new Sprite();
-            tl.addChild(gameChild);
-            check(tl.getChildIndex(gameChild) == tl.numChildren - 1,
-                "game child on top before frame");
+            stagePar.addChild(gameChild);
+            check(stagePar.getChildIndex(gameChild) ==
+                stagePar.numChildren - 1, "game child on top before frame");
             frame(tl);
-            check(tl.getChildIndex(layer) == tl.numChildren - 1,
-                "layer back on top after frame");
+            trace("HOOKT: DIAG par=" + (stagePar == tl ? "tl" : "stage") +
+                " n=" + stagePar.numChildren +
+                " layerIdx=" + stagePar.getChildIndex(layer) +
+                " gameIdx=" + stagePar.getChildIndex(gameChild) +
+                " layerParent=" + (layer.parent == stagePar ? "par" :
+                    (layer.parent == tl ? "tl" : "other")) +
+                " vis=" + layer.visible + " alpha=" + layer.alpha);
+            check(stagePar.getChildIndex(layer) ==
+                stagePar.numChildren - 1, "layer back on top after frame");
 
             // stage resize path must not throw
             tl.stageW = 800;
@@ -231,20 +243,38 @@ package {
         }
 
         private function statusText(layer:Sprite):String {
-            var panel:Sprite = layer.getChildAt(0) as Sprite;
-            if (panel == null) {
-                return "";
-            }
-            // status TextField is the last non-button child added after the
-            // two buttons; scan for a TextField that is not inside a button
-            for (var i:int = 0; i < panel.numChildren; i++) {
-                var t:TextField =
-                    panel.getChildAt(i) as TextField;
+            // the status TextField is a direct child of the layer
+            // (the panel child holds only the two buttons)
+            for (var i:int = 0; i < layer.numChildren; i++) {
+                var t:TextField = layer.getChildAt(i) as TextField;
                 if (t != null) {
                     return t.text;
                 }
             }
             return "";
+        }
+
+        /** The overlay instance wherever update() parented it. */
+        private function findLayer(tl:MainTimeline):Sprite {
+            var par:* = tl.stage != null ? tl.stage : tl;
+            for (var i:int = 0; i < par.numChildren; i++) {
+                var c:Sprite = par.getChildAt(i) as Sprite;
+                if (c is HFXBackup) {
+                    return c;
+                }
+            }
+            return null;
+        }
+
+        private function countLayers(tl:MainTimeline):int {
+            var n:int = 0;
+            var par:* = tl.stage != null ? tl.stage : tl;
+            for (var i:int = 0; i < par.numChildren; i++) {
+                if (par.getChildAt(i) is HFXBackup) {
+                    n++;
+                }
+            }
+            return n;
         }
     }
 }
