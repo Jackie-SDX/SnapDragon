@@ -110,6 +110,13 @@ package hfxbackup {
             } catch (e5:Error) {
                 pr += " gP" + e5.errorID;
             }
+            try {
+                var dz:* = so.data.update_u;
+                so.data.update_u = dz;
+                pr += " dset";
+            } catch (ed:Error) {
+                pr += " dset" + ed.errorID;
+            }
             var ks:Array = [];
             for (k in data) {
                 ks.push(k);
@@ -136,23 +143,18 @@ package hfxbackup {
             }
             var how:String = "";
             if (werr == "") {
+                how = "clr";
                 try {
-                    so.data = nd;
-                    how = "set";
-                } catch (e7:Error) {
-                    how = "clr";
+                    so.clear();
+                } catch (e8:Error) {
+                    how = "clr" + e8.errorID;
+                }
+                for (var j:int = 0; werr == "" && j < ks.length; j++) {
                     try {
-                        so.clear();
-                    } catch (e8:Error) {
-                        how = "clr" + e8.errorID;
-                    }
-                    for (var j:int = 0; werr == "" && j < ks.length; j++) {
-                        try {
-                            so.data[ks[j]] = vs[j];
-                        } catch (e9:Error) {
-                            werr = "rep" + e9.errorID + " " +
-                                ks[j].substr(0, 6);
-                        }
+                        so.data[ks[j]] = vs[j];
+                    } catch (e9:Error) {
+                        werr = "rep" + e9.errorID + " " +
+                            ks[j].substr(0, 6);
                     }
                 }
             }
