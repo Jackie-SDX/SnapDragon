@@ -307,6 +307,8 @@ package hfxbackup {
 
         private var _pending:ByteArray = null;
         private var _browse:File = null;
+        /** Save-picker re-open attempts for the current EXPORT click. */
+        private var _retryN:int = 0;
 
         public function HFXBackup(tl:MainTimeline) {
             _tl = tl;
@@ -522,6 +524,7 @@ package hfxbackup {
                 // A fresh click gets one permission request; retries that
                 // follow the permission event pass null and must not.
                 _permRetried = false;
+                _retryN = 0;
             }
             try {
                 var so:SharedObject = openSave();
@@ -533,14 +536,13 @@ package hfxbackup {
                 _pending = ba;
 
                 cleanupBrowse();
-                var start:File =
-                    File.applicationStorageDirectory.resolvePath(EXPORT_NAME);
+                var start:File = exportStart();
                 _browse = start;
                 start.addEventListener(Event.SELECT, onSaved);
                 start.addEventListener(Event.CANCEL, onCancelled);
                 start.addEventListener(IOErrorEvent.IO_ERROR, onIOError);
                 start.browseForSave("Export save");
-                setStatus("Choose save location...");
+                setStatus("Name it " + EXPORT_NAME + ", then SAVE");
             } catch (err:Error) {
                 _pending = null;
                 if (err.errorID == 3800 && !_permRetried) {
@@ -557,23 +559,174 @@ package hfxbackup {
             }
         }
 
+        /**
+         * Where the save dialog opens. A start path inside a public root the
+         * system picker can map (Download) makes it PREFILL the file name;
+         * starting from the app-private storage leaves the field empty, the
+         * player sees only the hint "Please enter the filename", and saving
+         * that way produced files literally named after the hint (and on
+         * some devices Error #3003, because the picker hands back a URI for
+         * a document it never created).
+         */
+        private function exportStart():File {
+            try {
+                return new File(
+                    "/storage/emulated/0/Download/" + EXPORT_NAME);
+            } catch (e1:Error) {
+                // fall through
+            }
+            try {
+                return File.userDirectory.resolvePath(
+                    "Download/" + EXPORT_NAME);
+            } catch (e2:Error) {
+                // fall through
+            }
+            return File.applicationStorageDirectory.resolvePath(EXPORT_NAME);
+        }
+
+        /**
+         * File name as the picker reported it. AIR's File.name is derived
+         * from a URI mapping that is wrong for several Android providers
+         * (it returned "1" for a file called "Please enter the filename"),
+         * so decode the document URL first and fall back to File.name.
+         */
+        private function displayName(f:File):String {
+            var s:String = "";
+            try {
+                var u:String = f.url;
+                if (u != null && u.length > 0) {
+                    s = decodeURI(u);
+                    var i:int = Math.max(s.lastIndexOf("/"),
+                        s.lastIndexOf(":"));
+                    if (i >= 0) {
+                        s = s.substring(i + 1);
+                    }
+                }
+            } catch (e:Error) {
+                s = "";
+            }
+            if (s == null || s.length == 0) {
+                try {
+                    s = f.name;
+                } catch (e2:Error) {
+                    s = "";
+                }
+            }
+            return s == null ? "" : s;
+        }
+
+        /** Empty / whitespace / the dialog's own hint are not file names. */
+        private function usableName(nm:String):Boolean {
+            if (nm == null) {
+                return false;
+            }
+            var t:String = nm.replace(/^\s+|\s+$/g, "");
+            if (t.length == 0) {
+                return false;
+            }
+            return t.toLowerCase().indexOf("please enter") != 0;
+        }
+
+        /** Best effort: some failures are just a missing parent folder. */
+        private function ensureParent(f:File):void {
+            try {
+                var p:File = f.parent;
+                if (p != null && !p.exists) {
+                    p.createDirectory();
+                }
+            } catch (e:Error) {
+                // the write below reports the real failure if this matters
+            }
+        }
+
+        /** Bytes read back after writing; -1 when the file can't be read. */
+        private function verifyRead(f:File):int {
+            // Single trailing return: mxmlc rejects value-returning
+            // functions that return from both try and catch.
+            var n:int = -1;
+            try {
+                var fs:FileStream = new FileStream();
+                fs.open(f, FileMode.READ);
+                var ba:ByteArray = new ByteArray();
+                fs.readBytes(ba);
+                fs.close();
+                n = int(ba.length);
+            } catch (e:Error) {
+                n = -1;
+            }
+            return n;
+        }
+
+        /** Show the problem and give the player one guided second chance. */
+        private function retryExport(msg:String):void {
+            setErr(msg);
+            if (_retryN >= 1 || _pending == null) {
+                return;
+            }
+            _retryN++;
+            onExport(null);
+        }
+
         private function onSaved(e:Event):void {
             var f:File = e.target as File;
             cleanupBrowse();
+            if (_pending == null || f == null) {
+                setStatus("Export cancelled");
+                return;
+            }
+            var nm:String = displayName(f);
+            if (!usableName(nm)) {
+                // Blank/placeholder name: writing under it is useless, and
+                // on some devices the write fails with Error #3003 ("File
+                // or directory does not exist") because no such document
+                // was ever created.
+                retryExport("Type a name, e.g. " + EXPORT_NAME);
+                return;
+            }
             try {
-                if (_pending == null || f == null) {
-                    setStatus("Export cancelled");
-                    return;
-                }
+                ensureParent(f);
+                var want:uint = _pending.length;
                 var fs:FileStream = new FileStream();
                 fs.open(f, FileMode.WRITE);
                 fs.writeBytes(_pending);
+                var n:uint = fs.position;
                 fs.close();
                 _pending = null;
-                setStatus("Saved: " + truncate(f.name, 34));
+                var back:int = verifyRead(f);
+                if (back >= 0 && uint(back) != want) {
+                    // A 0-byte result is what the "unknown file type (0b)"
+                    // report looks like on disk: never call that saved.
+                    setErr("Verify failed: wanted " + want +
+                        " bytes, file has " + back +
+                        " - try Downloads");
+                    return;
+                }
+                setStatus("Saved " + n + "B: " + truncate(nm, 30));
             } catch (err:Error) {
-                setStatus(failMsg("Save", err));
+                _pending = null;
+                if (err.errorID == 3003 || err.errorID == 3001 ||
+                    err.errorID == 3006 || err.errorID == 3008) {
+                    // "File or directory does not exist" and friends mean
+                    // the chosen location isn't writable from here.
+                    setErr("Can't write there (" + err.errorID +
+                        ") - pick Downloads, then SAVE");
+                    if (_retryN < 1) {
+                        _retryN++;
+                        onExport(null);
+                    }
+                    return;
+                }
+                setErr(failMsg("Save", err) + " [" + err.errorID + "]");
             }
+        }
+
+        private function importStart():File {
+            try {
+                return new File("/storage/emulated/0/Download");
+            } catch (e1:Error) {
+                // fall through
+            }
+            return File.applicationStorageDirectory;
         }
 
         // ------------------------------------------------------------------
@@ -585,7 +738,7 @@ package hfxbackup {
             }
             try {
                 cleanupBrowse();
-                var start:File = File.applicationStorageDirectory;
+                var start:File = importStart();
                 _browse = start;
                 start.addEventListener(Event.SELECT, onPicked);
                 start.addEventListener(Event.CANCEL, onCancelled);

@@ -35,5 +35,12 @@ package flash.filesystem {
         public function get bytesAvailable():uint {
             return 0;
         }
+
+        public function get position():uint {
+            return 0;
+        }
+
+        public function set position(value:uint):void {
+        }
     }
 }

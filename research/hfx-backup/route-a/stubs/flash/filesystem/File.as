@@ -16,6 +16,17 @@ package flash.filesystem {
             return null;
         }
 
+        public static function get userDirectory():File {
+            return null;
+        }
+
+        public function get parent():File {
+            return null;
+        }
+
+        public function createDirectory():void {
+        }
+
         public function resolvePath(path:String):File {
             return null;
         }
