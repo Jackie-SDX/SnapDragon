@@ -85,8 +85,39 @@ package hfxbackup {
                 delete so.data[k];
             }
             aStage = "-copy";
-            for (k in data) {
-                so.data[k] = data[k];
+            var res:String = null;
+            var keys2:Array = [];
+            try {
+                for (k in data) {
+                    keys2.push(k);
+                }
+            } catch (e3:Error) {
+                res = "copyKeys #" + e3.errorID;
+            }
+            if (res == null) {
+                for each (k in keys2) {
+                    var v:* = null;
+                    try {
+                        v = data[k];
+                    } catch (e4:Error) {
+                        res = "copyRead #" + e4.errorID + " " +
+                            k.substr(0, 14);
+                    }
+                    if (res == null) {
+                        try {
+                            so.data[k] = v;
+                        } catch (e5:Error) {
+                            res = "copySet #" + e5.errorID + " " +
+                                k.substr(0, 14);
+                        }
+                    }
+                    if (res != null) {
+                        break;
+                    }
+                }
+            }
+            if (res != null) {
+                return "Import " + res;
             }
             aStage = "-flush";
             so.flush();
