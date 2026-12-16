@@ -73,138 +73,80 @@ package hfxbackup {
             if (so == null || so.data == null) {
                 return "Save storage unavailable";
             }
-            // On this runtime the save object enumerates fine but
-            // rejects bracket access: reads of own keys throw Error
-            // #1081, new-key writes throw Error #1056 — values can
-            // never be copied in place. Copy OUT by enumeration, build
-            // a plain replacement, then install it wholesale.
+            // Copy the payload out by enumeration first: the live save is
+            // only touched once the whole replacement has been validated.
+            // (for each needs a pre-declared variable: mxmlc rejects a
+            // declaration inside the for-each head.)
             var k:String;
             var vv:* = null;
-            var pr:String = "";
-            try {
-                var z:* = so.data.update_u;
-                pr = "dot-ok";
-            } catch (e1:Error) {
-                pr = "dot" + e1.errorID;
-            }
-            try {
-                pr += " in" + (("update_u" in so.data) ? "T" : "F");
-            } catch (e2:Error) {
-                pr += " in" + e2.errorID;
-            }
-            try {
-                pr += " ho" +
-                    (so.data.hasOwnProperty("update_u") ? "T" : "F");
-            } catch (e3:Error) {
-                pr += " ho" + e3.errorID;
-            }
-            try {
-                var g1:* = so.data["update_u"];
-                pr += " gU";
-            } catch (e4:Error) {
-                pr += " gU" + e4.errorID;
-            }
-            try {
-                var g2:* = so.data["pow_c"];
-                pr += " gP";
-            } catch (e5:Error) {
-                pr += " gP" + e5.errorID;
-            }
-            try {
-                var dz:* = so.data.update_u;
-                so.data.update_u = dz;
-                pr += " dset";
-            } catch (ed:Error) {
-                pr += " dset" + ed.errorID;
-            }
-            var t:Object = {};
-            try {
-                t["lit"] = 1;
-                pr += " pL";
-            } catch (ea:Error) {
-                pr += " pL" + ea.errorID;
-            }
-            var kk:String = "var";
-            try {
-                t[kk] = 2;
-                pr += " pV";
-            } catch (eb:Error) {
-                pr += " pV" + eb.errorID;
-            }
-            try {
-                var gl:* = t["lit"];
-                pr += " gL";
-            } catch (eg:Error) {
-                pr += " gL" + eg.errorID;
-            }
-            var st2:String = "ks";
             var ks:Array = [];
-            var werr:String = "";
+            var vs:Array = [];
+            var err:String = "";
+            var i:int;
             try {
                 for (k in data) {
                     ks.push(k);
                 }
-                st2 = "k0";
-                pr += " k0=" + ks[0];
-                st2 = "vs";
-                var vs:Array = [];
                 for each (vv in data) {
                     vs.push(vv);
                 }
             } catch (exs:Error) {
-                return "X" + st2 + " " + exs.errorID;
+                err = "Read failed [" + exs.errorID + "]";
             }
-            if (ks.length == 0) {
-                werr = "empty";
-            } else if (vs.length != ks.length) {
-                werr = "len" + ks.length + "/" + vs.length;
+            if (err == "" && ks.length == 0) {
+                err = "Save file has no data";
+            } else if (err == "" && vs.length != ks.length) {
+                err = "Save mismatch (" + ks.length + "/" + vs.length + ")";
             }
-            // Plain replacement: bracket access is legal there, and so
-            // is every access pattern the game may use.
-            st2 = "nd";
-            var nd:Object = {};
-            for (var i:int = 0; werr == "" && i < ks.length; i++) {
+            // Write every value into the live save BEFORE removing
+            // anything: a failure mid-way leaves the old values in place.
+            // Never so.clear() first -- that is the one order that can
+            // lose the save if a later write fails.
+            if (err == "") {
                 try {
-                    nd[ks[i]] = vs[i];
-                } catch (e6:Error) {
-                    werr = "nd" + e6.errorID + ":" +
-                        ks[i].substr(0, 8);
-                }
-            }
-            st2 = "clr";
-            var how:String = "";
-            if (werr == "") {
-                how = "clr";
-                try {
-                    so.clear();
-                } catch (e8:Error) {
-                    how = "clr" + e8.errorID;
-                }
-                for (var j:int = 0; werr == "" && j < ks.length; j++) {
-                    try {
-                        so.data[ks[j]] = vs[j];
-                    } catch (e9:Error) {
-                        werr = "rep" + e9.errorID + " " +
-                            ks[j].substr(0, 6);
+                    for (i = 0; i < ks.length; i++) {
+                        so.data[ks[i]] = vs[i];
                     }
+                } catch (ew:Error) {
+                    err = "Write failed [" + ew.errorID + "]";
                 }
             }
-            st2 = "vfy";
-            if (werr == "") {
+            // True replace: drop keys the payload does not carry.
+            if (err == "") {
+                var stale:Array = [];
                 try {
-                    var chk:* = so.data[ks[0]];
-                    so.flush();
-                } catch (ev:Error) {
-                    werr = "vfy" + ev.errorID;
+                    for (k in so.data) {
+                        if (ks.indexOf(k) < 0) {
+                            stale.push(k);
+                        }
+                    }
+                    for (i = 0; i < stale.length; i++) {
+                        delete so.data[stale[i]];
+                    }
+                } catch (ed:Error) {
+                    err = "Clean failed [" + ed.errorID + "]";
                 }
             }
-            try {
-                return pr + " " + how + " " +
-                    (werr == "" ? "OK" : werr);
-            } catch (exr:Error) {
-                return "Xret " + exr.errorID;
+            // Verify what landed, then persist.
+            if (err == "") {
+                try {
+                    var n:int = 0;
+                    for (k in so.data) {
+                        n++;
+                    }
+                    var chk:* = so.data[ks[0]];
+                    if (n != ks.length) {
+                        err = "Verify failed (" + n + "/" + ks.length + ")";
+                    } else if (String(chk) != String(vs[0])) {
+                        err = "Verify value failed";
+                    } else if (!so.flush()) {
+                        err = "Save write failed";
+                    }
+                } catch (ev:Error) {
+                    err = "Verify failed [" + ev.errorID + "]";
+                }
             }
-            return null;
+            return err == "" ? null : err;
         }
 
         // ------------------------------------------------------------------
@@ -275,7 +217,7 @@ package hfxbackup {
                     // Compact: enough to identify the build and surface a
                     // frame error in a user screenshot, small enough not to
                     // intrude on the game UI.
-                    f.text = "HFX r3 f=" +
+                    f.text = "HFX r4 f=" +
                         (frameErr == "" ? "ok" : frameErr) +
                         " p=" + String(tl.page);
                 }
