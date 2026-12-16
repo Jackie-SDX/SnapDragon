@@ -1325,12 +1325,23 @@ def graft(game: Abc, mine: Abc) -> Abc:
                             maps["string"].get(m.a, m.a),
                             maps["ns_set"].get(m.b, m.b),
                         )
+                    elif m.kind in (CONSTANT_RTQNAME, CONSTANT_RTQNAME_A):
+                        # RTQName carries one operand: a string (name) index.
+                        nm = Mn(m.kind, maps["string"].get(m.a, m.a), m.b)
                     elif m.kind in (
-                        CONSTANT_RTQNAME, CONSTANT_RTQNAME_A,
                         CONSTANT_RTQNAME_L, CONSTANT_RTQNAME_LA,
+                    ):
+                        # Runtime name comes from the stack; nothing to remap.
+                        nm = Mn(m.kind, m.a, m.b)
+                    elif m.kind in (
                         CONSTANT_MULTINAME_L, CONSTANT_MULTINAME_LA,
                     ):
-                        nm = Mn(m.kind, m.a, m.b)
+                        # MultinameL's single operand is a namespace-set index.
+                        # Copying it raw leaves it pointing into the GAME's
+                        # ns_set table after the merge, so every bracket access
+                        # (obj[key]) resolves against the wrong namespaces and
+                        # the AIR runtime throws Error #1081 on device.
+                        nm = Mn(m.kind, maps["ns_set"].get(m.a, m.a), m.b)
                     elif m.kind == CONSTANT_TYPE_NAME:
                         nm = Mn(
                             m.kind,
