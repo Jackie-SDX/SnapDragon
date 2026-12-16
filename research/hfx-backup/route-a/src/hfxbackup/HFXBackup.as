@@ -73,115 +73,98 @@ package hfxbackup {
             if (so == null || so.data == null) {
                 return "Save storage unavailable";
             }
-            // Snapshot the current values first: a few decoded keys are
-            // unreadable on this runtime (bracket access throws Error
-            // #1081 even for an own key of the decoded object), and the
-            // game must never end up without them.
+            // On this runtime the save object enumerates fine but
+            // rejects bracket access: reads of own keys throw Error
+            // #1081, new-key writes throw Error #1056 — values can
+            // never be copied in place. Copy OUT by enumeration, build
+            // a plain replacement, then install it wholesale.
             var k:String;
-            var snap:Object = {};
-            for (k in so.data) {
-                try {
-                    snap[k] = so.data[k];
-                } catch (e0:Error) {
-                    // unreadable now; leave it out of the snapshot
-                }
-            }
-            // PROBE: which operation on so.data throws?
-            var pr:String = "nk";
-            var nk:int = 0;
-            for (k in so.data) {
-                nk++;
-            }
-            pr += nk + " " + getQualifiedClassName(so.data).substr(0, 8);
+            var vv:* = null;
+            var pr:String = "";
             try {
-                var q1:* = so.data["update_u"];
-                pr += " g";
-            } catch (ep1:Error) {
-                pr += " g" + ep1.errorID;
+                var z:* = so.data.update_u;
+                pr = "dot-ok";
+            } catch (e1:Error) {
+                pr = "dot" + e1.errorID;
             }
             try {
-                var q2:* = so.data["update_u"];
-                so.data["update_u"] = q2;
-                pr += " e";
-            } catch (ep2:Error) {
-                pr += " e" + ep2.errorID;
+                pr += " in" + (("update_u" in so.data) ? "T" : "F");
+            } catch (e2:Error) {
+                pr += " in" + e2.errorID;
             }
             try {
-                so.data["__oc_probe"] = 1;
-                delete so.data["__oc_probe"];
-                pr += " n";
-            } catch (ep3:Error) {
-                pr += " n" + ep3.errorID;
+                pr += " ho" +
+                    (so.data.hasOwnProperty("update_u") ? "T" : "F");
+            } catch (e3:Error) {
+                pr += " ho" + e3.errorID;
             }
-            return pr;
-            // Full replace: drop current keys, copy imported keys, and
-            // fall back to the snapshot for any key the runtime refuses
-            // to read, then flush.
-            var keys:Array = [];
-            for (k in so.data) {
-                keys.push(k);
+            try {
+                var g1:* = so.data["update_u"];
+                pr += " gU";
+            } catch (e4:Error) {
+                pr += " gU" + e4.errorID;
             }
-            for each (k in keys) {
-                delete so.data[k];
+            try {
+                var g2:* = so.data["pow_c"];
+                pr += " gP";
+            } catch (e5:Error) {
+                pr += " gP" + e5.errorID;
             }
-            // Copy by enumeration: bracket reads of the decoded object
-            // throw Error #1081 for some own keys on this runtime, while
-            // for-in/for-each enumeration of the same object works.
             var ks:Array = [];
             for (k in data) {
                 ks.push(k);
             }
             var vs:Array = [];
-            var vv:* = null;
-            var firstErr:String = "";
-            try {
-                for each (vv in data) {
-                    vs.push(vv);
-                }
-            } catch (ef:Error) {
-                firstErr = "enum " + ef.errorID + " " +
-                    ef.message.substr(0, 20);
+            for each (vv in data) {
+                vs.push(vv);
             }
-            var skipped:int = 0;
-            if (firstErr == "" && vs.length == ks.length) {
-                for (var i:int = 0; i < ks.length; i++) {
+            var werr:String = "";
+            if (ks.length == 0) {
+                werr = "empty";
+            } else if (vs.length != ks.length) {
+                werr = "len" + ks.length + "/" + vs.length;
+            }
+            // Plain replacement: bracket access is legal there, and so
+            // is every access pattern the game may use.
+            var nd:Object = {};
+            for (var i:int = 0; werr == "" && i < ks.length; i++) {
+                try {
+                    nd[ks[i]] = vs[i];
+                } catch (e6:Error) {
+                    werr = "nd" + e6.errorID;
+                }
+            }
+            var how:String = "";
+            if (werr == "") {
+                try {
+                    so.data = nd;
+                    how = "set";
+                } catch (e7:Error) {
+                    how = "clr";
                     try {
-                        so.data[ks[i]] = vs[i];
-                    } catch (e4:Error) {
-                        if (firstErr == "") {
-                            firstErr = e4.errorID + " " +
-                                e4.message.substr(0, 24);
-                        }
-                        try {
-                            so.data[ks[i]] = snap[ks[i]];
-                        } catch (e5:Error) {
-                            skipped++;
-                        }
+                        so.clear();
+                    } catch (e8:Error) {
+                        how = "clr" + e8.errorID;
                     }
-                }
-            } else {
-                if (firstErr == "") {
-                    firstErr = "len " + ks.length + "/" + vs.length;
-                }
-                for (k in data) {
-                    try {
-                        so.data[k] = data[k];
-                    } catch (e4:Error) {
-                        if (firstErr == "") {
-                            firstErr = e4.errorID + " " + k.substr(0, 10);
-                        }
+                    for (var j:int = 0; werr == "" && j < ks.length; j++) {
                         try {
-                            so.data[k] = snap[k];
-                        } catch (e5:Error) {
-                            skipped++;
+                            so.data[ks[j]] = vs[j];
+                        } catch (e9:Error) {
+                            werr = "rep" + e9.errorID + " " +
+                                ks[j].substr(0, 6);
                         }
                     }
                 }
             }
-            so.flush();
-            if (skipped > 0 || firstErr != "") {
-                return "n" + ks.length + " sk" + skipped + " " + firstErr;
+            if (werr == "") {
+                try {
+                    var chk:* = so.data[ks[0]];
+                    so.flush();
+                } catch (ev:Error) {
+                    werr = "vfy" + ev.errorID;
+                }
             }
+            return pr + " " + how + " " + (werr == "" ? "OK" : werr);
             return null;
         }
 
