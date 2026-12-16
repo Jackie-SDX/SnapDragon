@@ -213,9 +213,9 @@ package hfxbackup {
                 }
                 if (_layer == null) {
                     _layer = new HFXBackup(tl);
-                    // DIAG: click-through so game navigation still works.
-                    _layer.mouseEnabled = false;
-                    _layer.mouseChildren = false;
+                    // DIAG: buttons clickable so EXPORT/IMPORT can be tested.
+                    _layer.mouseEnabled = true;
+                    _layer.mouseChildren = true;
                     _ctorN++;
                 }
                 if (_layer.parent != par) {
