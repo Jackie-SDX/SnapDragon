@@ -224,7 +224,9 @@ package hfxbackup {
                 if (par.getChildIndex(_layer) != par.numChildren - 1) {
                     par.setChildIndex(_layer, par.numChildren - 1);
                 }
-                _layer.visible = true; // DIAG: always visible
+                _layer.visible = show; // DIAG: gated by show so nav works
+                _layer.mouseEnabled = show;
+                _layer.mouseChildren = show;
                 _layer.relayout();
                 _layer.diag("page=" + String(tl.page) +
                     " opt=" + String(tl.c_options) +
