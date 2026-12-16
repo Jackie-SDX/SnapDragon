@@ -6,6 +6,7 @@ package hfxbackup {
     import flash.filesystem.File;
     import flash.filesystem.FileMode;
     import flash.filesystem.FileStream;
+    import flash.net.FileReference;
     import flash.net.SharedObject;
     import flash.text.TextField;
     import flash.text.TextFieldAutoSize;
@@ -310,6 +311,8 @@ package hfxbackup {
 
         private var _pending:ByteArray = null;
         private var _browse:File = null;
+        /** Active FileReference.save() operation (export primary path). */
+        private var _fr:FileReference = null;
         /** Save-picker re-open attempts for the current EXPORT click. */
         private var _retryN:int = 0;
         /** Error id of the last direct-to-Downloads write attempt. */
@@ -555,15 +558,19 @@ package hfxbackup {
                     return;
                 }
 
-                // 2) Fallback: the system save dialog (custom location).
-                cleanupBrowse();
-                var start:File = exportStart();
-                _browse = start;
-                start.addEventListener(Event.SELECT, onSaved);
-                start.addEventListener(Event.CANCEL, onCancelled);
-                start.addEventListener(IOErrorEvent.IO_ERROR, onIOError);
-                start.browseForSave("Export save");
-                setStatus("Name it " + EXPORT_NAME + ", then SAVE");
+                // 2) Primary dialog path: FileReference.save(data, name)
+                //    PREFILLS the file name in the system save dialog and
+                //    the runtime writes the bytes itself - no
+                //    FileStream.open() against a picked URI, which is the
+                //    call that failed with Error #3003 on the player's
+                //    device. Unsupported runtimes throw / raise IO_ERROR,
+                //    which drops us through to startBrowseExport().
+                if (tryFRSave()) {
+                    return;
+                }
+
+                // 3) Fallback: File.browseForSave (older runtimes).
+                startBrowseExport();
             } catch (err:Error) {
                 _pending = null;
                 if (err.errorID == 3800 && !_permRetried) {
@@ -578,6 +585,99 @@ package hfxbackup {
                 }
                 setErr(failMsg("Export", err) + " [" + err.errorID + "]");
             }
+        }
+
+        /** The original system-save-dialog export path (fallback). */
+        private function startBrowseExport():void {
+            cleanupBrowse();
+            var start:File = exportStart();
+            _browse = start;
+            start.addEventListener(Event.SELECT, onSaved);
+            start.addEventListener(Event.CANCEL, onCancelled);
+            start.addEventListener(IOErrorEvent.IO_ERROR, onIOError);
+            start.browseForSave("Export save");
+            // "(raw e<n>)" is the direct-write error id: it tells us why
+            // the no-dialog path was refused (3800 = permission gate).
+            setStatus("Name it " + EXPORT_NAME + " (raw e" +
+                _directErr + ")");
+        }
+
+        // ------------------------------------------------------------------
+        // FileReference.save() export
+        // ------------------------------------------------------------------
+
+        /**
+         * Start a FileReference.save() with EXPORT_NAME as the default
+         * file name. Returns false when the runtime does not support save()
+         * here (throws synchronously), so the caller can fall back.
+         */
+        private function tryFRSave():Boolean {
+            // Single trailing return: mxmlc rejects value-returning
+            // functions that return from both try and catch.
+            var ok:Boolean = false;
+            try {
+                cleanupFR();
+                _fr = new FileReference();
+                _fr.addEventListener(Event.SELECT, onFRSelect);
+                _fr.addEventListener(Event.CANCEL, onFRCancel);
+                _fr.addEventListener(IOErrorEvent.IO_ERROR, onFRIOError);
+                _fr.save(_pending, EXPORT_NAME);
+                setStatus("Name is filled in - tap SAVE (raw e" +
+                    _directErr + ")");
+                ok = true;
+            } catch (e:Error) {
+                cleanupFR();
+                ok = false;
+            }
+            return ok;
+        }
+
+        /** The runtime wrote the file itself; report the chosen name. */
+        private function onFRSelect(e:Event):void {
+            var nm:String = "";
+            try {
+                nm = _fr.name;
+            } catch (err:Error) {
+                nm = "";
+            }
+            cleanupFR();
+            _pending = null;
+            if (!usableName(nm)) {
+                setErr("Saved, but the file name was empty");
+                return;
+            }
+            setStatus("Saved: " + truncate(nm, 34));
+        }
+
+        /** Player closed the dialog without saving. */
+        private function onFRCancel(e:Event):void {
+            cleanupFR();
+            _pending = null;
+            setStatus("Export cancelled");
+        }
+
+        /** save() failed or is unsupported: drop to File.browseForSave. */
+        private function onFRIOError(e:IOErrorEvent):void {
+            var why:String = e.text;
+            cleanupFR();
+            setStatus("Save dialog failed (" + truncate(why, 22) +
+                ") - retrying");
+            startBrowseExport();
+        }
+
+        private function cleanupFR():void {
+            if (_fr == null) {
+                return;
+            }
+            try {
+                _fr.removeEventListener(Event.SELECT, onFRSelect);
+                _fr.removeEventListener(Event.CANCEL, onFRCancel);
+                _fr.removeEventListener(IOErrorEvent.IO_ERROR,
+                    onFRIOError);
+            } catch (e:Error) {
+                // best effort
+            }
+            _fr = null;
         }
 
         /**
