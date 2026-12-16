@@ -484,6 +484,8 @@ package hfxbackup {
         // Filesystem permission (AIR v51 PermissionError #3800)
         // ------------------------------------------------------------------
         private static var _permAction:String = null;
+        private static var _permRetried:Boolean = false;
+        private static var _permSt:String = "?";
         private var _permFile:File = null;
 
         private function fsPermStatus():String {
@@ -522,25 +524,24 @@ package hfxbackup {
         }
 
         private function onFsPermission(e:Event):void {
-            var st:String = "";
+            var st:String = "?";
             try {
                 st = String(e["status"]);
             } catch (err:Error) {
-                st = "?";
+                st = "?" + err.errorID;
             }
+            _permSt = st;
             var act:String = _permAction;
             _permAction = null;
-            if (st != "granted" && st != "onlyWhenInUse") {
-                setErr("PERM ev st=" + st + " act=" + act);
-            }
-            if (st == "granted" || st == "onlyWhenInUse") {
-                if (act == "export") {
-                    onExport(null);
-                } else if (act == "import") {
-                    onImport(null);
-                }
-            } else {
-                setStatus("Storage permission denied");
+            // Retry unconditionally: when the user grants, the browse now
+            // succeeds; when they deny, the browse throws #3800 again and
+            // the retry guard below turns that into a clear error instead
+            // of looping the request dialog.
+            _permRetried = true;
+            if (act == "export") {
+                onExport(null);
+            } else if (act == "import") {
+                onImport(null);
             }
         }
 
@@ -548,6 +549,11 @@ package hfxbackup {
         // Export
         // ------------------------------------------------------------------
         private function onExport(e:MouseEvent):void {
+            if (e != null) {
+                // A fresh click gets one permission request; retries that
+                // follow the permission event pass null and must not.
+                _permRetried = false;
+            }
             try {
                 var so:SharedObject = openSave();
                 if (so == null || so.data == null) {
@@ -568,13 +574,17 @@ package hfxbackup {
                 setStatus("Choose save location...");
             } catch (err:Error) {
                 _pending = null;
-                setErr("EXP id=" + err.errorID + " msg=" + err.message);
-                if (err.errorID == 3800) {
+                if (err.errorID == 3800 && !_permRetried) {
                     // PermissionError: AIR v51 filesystem permission gate.
                     requestFsPermission("export");
                     return;
                 }
-                setStatus(failMsg("Export", err));
+                if (err.errorID == 3800) {
+                    setErr("Export: storage permission denied (3800 st=" +
+                        _permSt + ") - allow it in Android Settings");
+                    return;
+                }
+                setErr(failMsg("Export", err) + " [" + err.errorID + "]");
             }
         }
 
@@ -601,6 +611,9 @@ package hfxbackup {
         // Import
         // ------------------------------------------------------------------
         private function onImport(e:MouseEvent):void {
+            if (e != null) {
+                _permRetried = false;
+            }
             try {
                 cleanupBrowse();
                 var start:File = File.applicationStorageDirectory;
@@ -611,12 +624,16 @@ package hfxbackup {
                 start.browseForOpen("Import save");
                 setStatus("Choose a save file...");
             } catch (err:Error) {
-                setErr("IMP id=" + err.errorID + " msg=" + err.message);
-                if (err.errorID == 3800) {
+                if (err.errorID == 3800 && !_permRetried) {
                     requestFsPermission("import");
                     return;
                 }
-                setStatus(failMsg("Import", err));
+                if (err.errorID == 3800) {
+                    setErr("Import: storage permission denied (3800 st=" +
+                        _permSt + ") - allow it in Android Settings");
+                    return;
+                }
+                setErr(failMsg("Import", err) + " [" + err.errorID + "]");
             }
         }
 
