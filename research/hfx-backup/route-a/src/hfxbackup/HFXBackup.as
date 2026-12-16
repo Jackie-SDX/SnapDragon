@@ -137,16 +137,23 @@ package hfxbackup {
             } catch (eg:Error) {
                 pr += " gL" + eg.errorID;
             }
+            var st2:String = "ks";
             var ks:Array = [];
-            for (k in data) {
-                ks.push(k);
-            }
-            pr += " k0=" + ks[0];
-            var vs:Array = [];
-            for each (vv in data) {
-                vs.push(vv);
-            }
             var werr:String = "";
+            try {
+                for (k in data) {
+                    ks.push(k);
+                }
+                st2 = "k0";
+                pr += " k0=" + ks[0];
+                st2 = "vs";
+                var vs:Array = [];
+                for each (vv in data) {
+                    vs.push(vv);
+                }
+            } catch (exs:Error) {
+                return "X" + st2 + " " + exs.errorID;
+            }
             if (ks.length == 0) {
                 werr = "empty";
             } else if (vs.length != ks.length) {
@@ -154,6 +161,7 @@ package hfxbackup {
             }
             // Plain replacement: bracket access is legal there, and so
             // is every access pattern the game may use.
+            st2 = "nd";
             var nd:Object = {};
             for (var i:int = 0; werr == "" && i < ks.length; i++) {
                 try {
@@ -163,6 +171,7 @@ package hfxbackup {
                         ks[i].substr(0, 8);
                 }
             }
+            st2 = "clr";
             var how:String = "";
             if (werr == "") {
                 how = "clr";
@@ -180,6 +189,7 @@ package hfxbackup {
                     }
                 }
             }
+            st2 = "vfy";
             if (werr == "") {
                 try {
                     var chk:* = so.data[ks[0]];
@@ -188,7 +198,12 @@ package hfxbackup {
                     werr = "vfy" + ev.errorID;
                 }
             }
-            return pr + " " + how + " " + (werr == "" ? "OK" : werr);
+            try {
+                return pr + " " + how + " " +
+                    (werr == "" ? "OK" : werr);
+            } catch (exr:Error) {
+                return "Xret " + exr.errorID;
+            }
             return null;
         }
 
