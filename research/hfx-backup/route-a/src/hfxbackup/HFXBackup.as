@@ -142,7 +142,7 @@ package hfxbackup {
                     } else {
                         li += " layer=-";
                     }
-                    live(li);
+                    // live(li);
                 }
             } catch (err:Error) {
                 // The overlay must never break the game loop.
@@ -163,7 +163,7 @@ package hfxbackup {
         // Runs when the hfxbackup script is first initialised (getlex of
         // any HFXBackup/HFXEntry member). Proves the graft's script is
         // alive even if tick() never fires.
-        private static var _bootN:int = bootLog();
+        private static var _bootN:int = 0;
 
         private static function bootLog():int {
             dbg("boot");
@@ -179,30 +179,12 @@ package hfxbackup {
                 return;
             }
             _redDone = true;
-            var s:Sprite = new Sprite();
-            s.graphics.beginFill(0x00FF00, 1);
-            s.graphics.drawRect(0, 0, 60, 60);
-            s.graphics.endFill();
-            tl.addChild(s);
-            _tf = new TextField();
-            _tf.defaultTextFormat =
-                new TextFormat("_sans", 16, 0x00FF00, true);
-            _tf.textColor = 0x00FF00;
-            _tf.background = true;
-            _tf.backgroundColor = 0x000000;
-            _tf.border = true;
-            _tf.borderColor = 0x00FF00;
-            _tf.multiline = true;
-            _tf.wordWrap = true;
-            _tf.selectable = false;
-            _tf.mouseEnabled = false;
-            _tf.width = 900;
-            _tf.height = 300;
-            _tf.x = 70;
-            _tf.y = 0;
-            _tf.text = "HFX markRed n=" + tl.numChildren +
-                " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH);
-            tl.addChild(_tf);
+            var sp:Sprite = new Sprite();
+            sp.graphics.beginFill(0x00FF00, 1);
+            sp.graphics.drawRect(0, 0, 60, 60);
+            sp.graphics.endFill();
+            // addChild disabled for bisect
+            dbg("markRed(no-add) n=" + tl.numChildren);
         }
 
         // ------------------------------------------------------------------
@@ -279,16 +261,6 @@ package hfxbackup {
                     " opt=" + String(tl.c_options) + " show=" + show +
                     " sw=" + String(tl.stageW) + " sh=" + String(tl.stageH) +
                     " n=" + tl.numChildren);
-                try {
-                    var uso:SharedObject = openSave();
-                    uso.data.__hfx_upd = "page=" + String(tl.page) +
-                        "|opt=" + String(tl.c_options) + "|show=" + show +
-                        "|sw=" + String(tl.stageW) + "|sh=" + String(tl.stageH);
-                    uso.flush();
-                    dbg("upd-so ok");
-                } catch (pe:Error) {
-                    dbg("upd-so-err " + pe.message);
-                }
             }
             if (_layer == null) {
                 if (!show) {
