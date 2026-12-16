@@ -394,10 +394,72 @@ package hfxbackup {
         }
 
         // ------------------------------------------------------------------
+        // Filesystem permission (AIR v51 PermissionError #3800)
+        // ------------------------------------------------------------------
+        private static var _permAction:String = null;
+        private var _permFile:File = null;
+
+        private function fsPermStatus():String {
+            try {
+                return String(File.permissionStatus);
+            } catch (e:Error) {
+                return "n/a";
+            }
+        }
+
+        /**
+         * AIR v51 throws PermissionError #3800 ("This call requires ...")
+         * from browseForSave/browseForOpen until the runtime filesystem
+         * permission is granted. Ask for it, then re-run ``action`` on the
+         * permissionStatus event.
+         */
+        private function requestFsPermission(action:String):void {
+            _permAction = action;
+            try {
+                if (_permFile == null) {
+                    _permFile = new File();
+                    // PermissionEvent.PERMISSION_STATUS == "permissionStatus";
+                    // status property read dynamically (AIR-only class).
+                    _permFile.addEventListener(
+                        "permissionStatus", onFsPermission);
+                }
+                _permFile.requestPermission();
+                _lastErr = "PERM req act=" + action +
+                    " ps=" + fsPermStatus();
+                setStatus("Allow storage access, then retry...");
+            } catch (err:Error) {
+                _permAction = null;
+                _lastErr = "PERM err=" + err.errorID + ":" + err.message;
+                setStatus("Permission error: " + err.message);
+            }
+        }
+
+        private function onFsPermission(e:Event):void {
+            var st:String = "";
+            try {
+                st = String(e["status"]);
+            } catch (err:Error) {
+                st = "?";
+            }
+            var act:String = _permAction;
+            _permAction = null;
+            _lastErr = "PERM ev st=" + st + " act=" + act;
+            if (st == "granted" || st == "onlyWhenInUse") {
+                if (act == "export") {
+                    onExport(null);
+                } else if (act == "import") {
+                    onImport(null);
+                }
+            } else {
+                setStatus("Storage permission denied");
+            }
+        }
+
+        // ------------------------------------------------------------------
         // Export
         // ------------------------------------------------------------------
         private function onExport(e:MouseEvent):void {
-            _lastErr = "EXP click";
+            _lastErr = "EXP click ps=" + fsPermStatus();
             try {
                 var so:SharedObject = openSave();
                 if (so == null || so.data == null) {
@@ -418,8 +480,12 @@ package hfxbackup {
                 setStatus("Choose save location...");
             } catch (err:Error) {
                 _pending = null;
-                _lastErr = "EXP id=" + err.errorID + " msg=" + err.message +
-                    " st=" + truncate(String(err.getStackTrace()), 200);
+                _lastErr = "EXP id=" + err.errorID + " msg=" + err.message;
+                if (err.errorID == 3800) {
+                    // PermissionError: AIR v51 filesystem permission gate.
+                    requestFsPermission("export");
+                    return;
+                }
                 setStatus(failMsg("Export", err));
             }
         }
@@ -447,6 +513,7 @@ package hfxbackup {
         // Import
         // ------------------------------------------------------------------
         private function onImport(e:MouseEvent):void {
+            _lastErr = "IMP click ps=" + fsPermStatus();
             try {
                 cleanupBrowse();
                 var start:File = File.applicationStorageDirectory;
@@ -457,6 +524,11 @@ package hfxbackup {
                 start.browseForOpen("Import save");
                 setStatus("Choose a save file...");
             } catch (err:Error) {
+                _lastErr = "IMP id=" + err.errorID + " msg=" + err.message;
+                if (err.errorID == 3800) {
+                    requestFsPermission("import");
+                    return;
+                }
                 setStatus(failMsg("Import", err));
             }
         }

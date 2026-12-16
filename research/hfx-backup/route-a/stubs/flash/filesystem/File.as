@@ -26,6 +26,13 @@ package flash.filesystem {
         public function browseForOpen(title:String, typeFilter:Array = null):void {
         }
 
+        public static function get permissionStatus():String {
+            return null;
+        }
+
+        public function requestPermission():void {
+        }
+
         public function get exists():Boolean {
             return false;
         }
