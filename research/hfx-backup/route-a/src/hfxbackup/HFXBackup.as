@@ -12,6 +12,7 @@ package hfxbackup {
     import flash.text.TextFieldAutoSize;
     import flash.text.TextFormat;
     import flash.utils.ByteArray;
+    import flash.utils.getQualifiedClassName;
     import flash.utils.getTimer;
 
     import HeroFighterX_fla.MainTimeline;
@@ -68,6 +69,7 @@ package hfxbackup {
             if (data == null) {
                 return "Not a valid HFX save file";
             }
+            aStage = "-open";
             var so:SharedObject = openSave();
             if (so == null || so.data == null) {
                 return "Save storage unavailable";
@@ -75,16 +77,20 @@ package hfxbackup {
             // Full replace: drop current keys, copy imported keys, flush.
             var keys:Array = [];
             var k:String;
+            aStage = "-clear";
             for (k in so.data) {
                 keys.push(k);
             }
             for each (k in keys) {
                 delete so.data[k];
             }
+            aStage = "-copy";
             for (k in data) {
                 so.data[k] = data[k];
             }
+            aStage = "-flush";
             so.flush();
+            aStage = "";
             return null;
         }
 
@@ -317,6 +323,8 @@ package hfxbackup {
         private var _browse:File = null;
         /** Active FileReference.save() operation (export primary path). */
         private var _fr:FileReference = null;
+        /** Sub-stage inside applyImport, for the import error status. */
+        public static var aStage:String = "";
         /** Save-picker re-open attempts for the current EXPORT click. */
         private var _retryN:int = 0;
 
@@ -886,22 +894,29 @@ package hfxbackup {
         private function onPicked(e:Event):void {
             var f:File = e.target as File;
             cleanupBrowse();
+            // Stage tag: which step failed is shown in the status line.
+            var stg:String = "open";
+            var data:Object = null;
             try {
                 var fs:FileStream = new FileStream();
                 fs.open(f, FileMode.READ);
+                stg = "read";
                 var ba:ByteArray = new ByteArray();
                 fs.readBytes(ba);
                 fs.close();
 
-                var data:Object = HFXFormat.importPayload(ba);
+                stg = "parse";
+                data = HFXFormat.importPayload(ba);
+                stg = "apply";
                 var err:String = applyImport(data);
                 if (err != null) {
                     setStatus(err);
                     return;
                 }
                 setStatus("Imported! Restart the game.");
-            } catch (err:Error) {
-                setStatus(failMsg("Import", err));
+            } catch (e2:Error) {
+                setStatus("Import " + stg + HFXBackup.aStage + " #" +
+                    e2.errorID + " " + getQualifiedClassName(data));
             }
         }
 
