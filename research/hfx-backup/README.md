@@ -1175,3 +1175,35 @@ Updated obsolete assertions to the verified behavior, preserving unrelated
 checks. Final sandbox battery 456 pass / 0 fail, including 316 individual
 closure/idempotence tests, no regressions of established codec/format
 behavior, invalid-target checks and explicit no-inference mode.
+
+
+#### Phase 12 independent CI result and runtime follow-up
+
+Commit 9c123ba7903d0a00af7a82e698de27cd1feabe39, workflow run
+[50159510182](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50159510182),
+job 154678289919 completed successfully: **456/456**, r8 hash verified,
+`R8 STAGE TABLE: 316 rounds; exact editor match: True`.
+[Evidence 17166260542](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50159510182/artifacts/17166260542)
+(378,337 bytes, SHA256
+`37d9e421a601330abd38a68b7ce110f336ee4cd6bf4cc9a5ea399c41f293af22`).
+Ruffle prerequisites absent in that run. Separate committed proof
+`proof/Act5_Battle3_phase12.hfxsave` (3,524 bytes, SHA256
+`9710e7ad3059e29bc7f1acdf1ec97697b77be3fd3ffde3e62c04f8bee9424194`)
+is the fixture advanced through Act 5 Battle 3 and Azrael level 50;
+verified format, structure, byte-identical re-encode and no consistency
+notes; NOT a genuine device export. Preserve your current save before
+importing any proof.
+
+The same lab workflow is extended with a bounded runtime attempt. The
+provisioning script uses Ruffle 0.8.0 x86_64 and the SHA256 from release
+metadata, official Apache Flex 4.16.1 archive and SHA512 sidecar, and
+the previously used playerglobal 11.1 LFS mirror pinned to commit
+c8be0ad99763291781e65a4d279d45d0ec59c77b with verified pointer SHA256
+and length. Only compiler and runtime dependencies, no APK rebuild.
+The generated AS3 harness passes the editor's actual HFXSAVE1 bytes
+through HFXFormat.importPayload and HFXBackup.applyImport, checks
+progress/hero data, missing optional metadata and mixed arrays,
+re-exports and reads the flushed SOL independently in Python. Runtime
+gate is distinct from real Android AIR: it compiles the existing
+backup source with the existing AIR stubs. Failure or unavailable
+toolchain is not a pass. No gameplay emulator session.

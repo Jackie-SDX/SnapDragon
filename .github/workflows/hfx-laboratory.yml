@@ -6,6 +6,10 @@ on:
     paths:
       - .github/workflows/hfx-laboratory.yml
       - research/hfx-backup/tools/hfx_lab.py
+      - research/hfx-backup/tools/hfx_runtime_lab.py
+      - research/hfx-backup/tools/provision_runtime.sh
+      - research/hfx-backup/hfxsave.py
+      - research/hfx-backup/test_hfxsave.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,19 +57,14 @@ jobs:
         run: |
           set -o pipefail
           python3 research/hfx-backup/tools/hfx_lab.py             "$RUNNER_TEMP/hfx-input/HeroFighterX_RouteA-test-r8.apk"             "$RUNNER_TEMP/hfx-evidence" | tee "$RUNNER_TEMP/hfx-evidence/analysis.log"
-      - name: Ruffle runtime prerequisite gate
-        if: always()
+      - name: Provision verified Ruffle and Flex toolchain
         run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/hfx-evidence"
-          if [[ -n "${RUFFLE:-}" && -x "$RUFFLE" && -n "${FLEX_HOME:-}" && -x "$FLEX_HOME/bin/mxmlc" && -n "${HFX_CONF:-}" && -f "$HFX_CONF" ]] && command -v xvfb-run >/dev/null; then
-            python3 research/hfx-backup/test_hfxsave.py --ruffle | tee "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"
-            if grep -q 'SKIP' "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"; then
-              echo "Runtime not validated: harness reported skip" | tee -a "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"
-            fi
-          else
-            echo "SKIPPED: compatible Ruffle, Flex SDK, config and Xvfb not provisioned. Not a runtime pass." | tee "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"
-          fi
+          set -o pipefail
+          bash research/hfx-backup/tools/provision_runtime.sh 2>&1 | tee "$RUNNER_TEMP/hfx-evidence/runtime-provision.log"
+      - name: Direct Python HFXSAVE1 import runtime test
+        run: |
+          set -o pipefail
+          python3 research/hfx-backup/tools/hfx_runtime_lab.py 2>&1 | tee "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"
       - name: Upload evidence (not APK or SWF)
         if: always()
         uses: actions/upload-artifact@v4
