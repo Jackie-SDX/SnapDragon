@@ -208,6 +208,16 @@ else
   jq -cn '{"$schema":"https://opencode.ai/config.json","mcp":{}}' > "$opencode_config_file"
 fi
 chmod 600 "$opencode_config_file"
+if [[ "$model_name" == nvidia/* ]]; then
+  if [[ -z "${NVIDIA_API_KEY:-}" ]]; then
+    echo "::error::NVIDIA_API_KEY is missing"
+    exit 1
+  fi
+  jq '.provider.nvidia = {npm:"@ai-sdk/openai-compatible",name:"NVIDIA NIM",options:{baseURL:"https://integrate.api.nvidia.com/v1",apiKey:"{env:NVIDIA_API_KEY}"},models:{"moonshotai/kimi-k3":{name:"Kimi K3"}}}' "$opencode_config_file" > "$opencode_config_file.tmp"
+  cat "$opencode_config_file.tmp" > "$opencode_config_file"
+  rm -f "$opencode_config_file.tmp"
+fi
+
 
 # Import after the per-run config exists, so the private server sees the same
 # Composio MCP settings as the later agent run.
@@ -215,7 +225,7 @@ restore_native_session
 
 sanitize_line() {
   local line="$1" secret
-  for secret in "${COMPOSIO_API_KEY:-}" "${COMPOSIO_MCP_URL:-}" "${COMPOSIO_MCP_HEADERS_JSON:-}" "${OPENCODE_API_KEY:-}" "${GITHUB_TOKEN:-}" "${GH_TOKEN:-}" "${UNIVERSAL_TOKEN:-}"; do
+  for secret in "${COMPOSIO_API_KEY:-}" "${COMPOSIO_MCP_URL:-}" "${COMPOSIO_MCP_HEADERS_JSON:-}" "${OPENCODE_API_KEY:-}" "${NVIDIA_API_KEY:-}" "${GITHUB_TOKEN:-}" "${GH_TOKEN:-}" "${UNIVERSAL_TOKEN:-}"; do
     [[ -n "$secret" ]] && line="${line//$secret/[REDACTED]}"
   done
   printf '%s' "$line" |

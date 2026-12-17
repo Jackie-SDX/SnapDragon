@@ -192,12 +192,13 @@ jobs:
         continue-on-error: true
         env:
           ATTEMPT: '1'
-          MODEL: opencode/deepseek-v4.1-flash-free
+          MODEL: nvidia/moonshotai/kimi-k3
           TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
           INITIAL_SHA: ${{ steps.initial_state.outputs.sha }}
           GH_TOKEN: ${{ github.token }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           COMPOSIO_MCP_URL: ${{ steps.composio_session.outputs.mcp_url }}
           COMPOSIO_MCP_HEADERS_JSON: ${{ steps.composio_session.outputs.mcp_headers_json }}
           OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
