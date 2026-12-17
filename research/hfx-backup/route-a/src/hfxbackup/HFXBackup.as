@@ -26,8 +26,10 @@ package hfxbackup {
      * per frame as the game's own ENTER_FRAME handler.
      *
      * Save format:  "HFXSAVE1" magic + AMF3-encoded SharedObject data
-     * (SharedObject.getLocal("heroFighterX").data), written via the
-     * AIR File.browseForSave / FileStream API.
+     * (SharedObject.getLocal("heroFighterX").data). Export prefers a
+     * dialog-free write to Download/HeroFighterX_save.hfxsave (fixed
+     * name + extension, read-back verified) and falls back to
+     * FileReference.save / File.browseForSave dialogs.
      */
     public class HFXBackup extends Sprite {
         private static const SO_NAME:String = "heroFighterX";
@@ -38,7 +40,7 @@ package hfxbackup {
          * opens with its placeholder text), so say exactly what to do.
          */
         private static const GUIDANCE:String =
-            "Type a file name, then SAVE (e.g. mysave.hfxsave)";
+            "Type a name WITH .hfxsave, then SAVE (e.g. mysave.hfxsave)";
         /**
          * Fixed export target for the dialog-free path: a public folder
          * every file manager shows, with the full name (extension
@@ -615,18 +617,33 @@ package hfxbackup {
                 var ba:ByteArray = HFXFormat.exportPayload(so.data);
                 _pending = ba;
 
-                // 1) Primary dialog path: FileReference.save(data, name)
-                //    PREFILLS the file name in the system save dialog and
-                //    the runtime writes the bytes itself - no
-                //    FileStream.open() against a picked URI, which is the
-                //    call that failed with Error #3003 on the player's
-                //    device. Unsupported runtimes throw / raise IO_ERROR,
-                //    which drops us through to startBrowseExport().
+                // 1) Dialog-free primary: write straight to
+                //    Download/EXPORT_NAME. The name and its .hfxsave
+                //    extension are decided by us - the save dialog can not
+                //    be prefilled reliably, which left players guessing
+                //    the extension - and the file is read back before we
+                //    claim success, so a 0-byte write can never be
+                //    reported as saved. Scoped storage may refuse a raw
+                //    path (Error #3001/#3800); that falls through to 2).
+                var direct:int = tryDirectWrite();
+                if (direct > 0) {
+                    _pending = null;
+                    setStatus("Saved " + direct + "B: Download/" +
+                        EXPORT_NAME);
+                    return;
+                }
+
+                // 2) FileReference.save(data, name): the runtime writes
+                //    the bytes itself after the system dialog - no
+                //    FileStream.open() against a picked URI (the call
+                //    that failed with Error #3003 on the player's
+                //    device). Unsupported runtimes throw / raise
+                //    IO_ERROR, which drops us through to 3).
                 if (tryFRSave()) {
                     return;
                 }
 
-                // 2) Fallback: File.browseForSave (older runtimes).
+                // 3) Fallback: File.browseForSave (older runtimes).
                 startBrowseExport();
             } catch (err:Error) {
                 _pending = null;
@@ -644,6 +661,19 @@ package hfxbackup {
             }
         }
 
+        /**
+         * Guidance line for the dialog fallbacks, annotated with why the
+         * dialog-free path was refused (``_directErr``) so a device-side
+         * failure is diagnosable from a screenshot of the status line.
+         */
+        private function guideStatus():void {
+            if (_directErr != 0) {
+                setStatus(GUIDANCE + " [direct e" + _directErr + "]");
+            } else {
+                setStatus(GUIDANCE);
+            }
+        }
+
         /** The original system-save-dialog export path (fallback). */
         private function startBrowseExport():void {
             cleanupBrowse();
@@ -653,7 +683,7 @@ package hfxbackup {
             start.addEventListener(Event.CANCEL, onCancelled);
             start.addEventListener(IOErrorEvent.IO_ERROR, onIOError);
             start.browseForSave("Export save");
-            setStatus(GUIDANCE);
+            guideStatus();
         }
 
         // ------------------------------------------------------------------
@@ -676,7 +706,7 @@ package hfxbackup {
                 _fr.addEventListener(Event.CANCEL, onFRCancel);
                 _fr.addEventListener(IOErrorEvent.IO_ERROR, onFRIOError);
                 _fr.save(_pending, EXPORT_NAME);
-                setStatus(GUIDANCE);
+                guideStatus();
                 ok = true;
             } catch (e:Error) {
                 cleanupFR();
@@ -697,7 +727,11 @@ package hfxbackup {
             return nm.indexOf(".") > 0;
         }
 
-        /** The runtime wrote the file itself; report what we know. */
+        /**
+         * The dialog flow finished. Verify the bytes on disk before
+         * claiming a size: quoting ``_pending.length`` here is what made
+         * a 0-byte export report "Saved".
+         */
         private function onFRSelect(e:Event):void {
             var nm:String = "";
             try {
@@ -705,16 +739,20 @@ package hfxbackup {
             } catch (err:Error) {
                 nm = "";
             }
-            var len:uint = 0;
-            if (_pending != null) {
-                len = _pending.length;
-            }
+            var back:int = verifyDownload();
             cleanupFR();
             _pending = null;
+            if (back > 0) {
+                setStatus("Saved " + back + "B: Download/" + EXPORT_NAME);
+                return;
+            }
+            // Saved somewhere we can not re-read: say exactly that
+            // instead of reporting RAM bytes as if they were on disk.
             if (plausible(nm)) {
-                setStatus("Saved " + len + "B: " + truncate(nm, 26));
+                setStatus("Dialog saved: " + truncate(nm, 26) +
+                    " - check Files");
             } else {
-                setStatus("Saved " + len + "B (name you typed)");
+                setStatus("Dialog saved - check your Files app");
             }
         }
 
@@ -847,6 +885,92 @@ package hfxbackup {
             return n;
         }
 
+        /**
+         * Byte length of Download/EXPORT_NAME when that file exists, has
+         * the size we exported and starts with the HFXSAVE1 magic;
+         * -1 otherwise. Every "Saved" claim about that path goes through
+         * this: a 0-byte file must never be reported as success.
+         */
+        private function verifyDownload():int {
+            var n:int = -1;
+            try {
+                var t:File = new File(DL_DIR + EXPORT_NAME);
+                if (t.exists && _pending != null) {
+                    var size:int = verifyRead(t);
+                    if (size > 0 && size == int(_pending.length)) {
+                        var head:ByteArray = new ByteArray();
+                        var fs:FileStream = new FileStream();
+                        fs.open(t, FileMode.READ);
+                        fs.readBytes(head, 0, 8);
+                        fs.close();
+                        head.position = 0;
+                        if (head.length == 8 &&
+                            head.readUTFBytes(8) == HFXFormat.MAGIC) {
+                            n = size;
+                        }
+                    }
+                }
+            } catch (e:Error) {
+                n = -1;
+            }
+            return n;
+        }
+
+        /** Best effort removal so no half-written file stays behind. */
+        private function deleteQuietly(f:File):void {
+            try {
+                if (f != null && f.exists) {
+                    f.deleteFile();
+                }
+            } catch (e:Error) {
+                // best effort - the verify below reports what matters
+            }
+        }
+
+        /**
+         * Write _pending to Download/EXPORT_NAME (fixed name, fixed
+         * .hfxsave extension, no dialog) and read it back. Returns the
+         * verified byte count, or 0 when the device refuses the raw path
+         * or the read-back does not match - in which case any bad file is
+         * deleted so the folder never keeps a 0-byte leftover.
+         */
+        private function tryDirectWrite():int {
+            // Single trailing return: mxmlc rejects value-returning
+            // functions that return from both try and catch.
+            var got:int = 0;
+            if (_pending != null) {
+                var t:File = null;
+                var ok:Boolean = true;
+                try {
+                    t = new File(DL_DIR + EXPORT_NAME);
+                } catch (e0:Error) {
+                    _directErr = e0.errorID;
+                    ok = false;
+                }
+                if (ok) {
+                    try {
+                        ensureParent(t);
+                        var fs:FileStream = new FileStream();
+                        fs.open(t, FileMode.WRITE);
+                        fs.writeBytes(_pending);
+                        fs.close();
+                    } catch (e:Error) {
+                        _directErr = e.errorID;
+                        deleteQuietly(t);
+                        ok = false;
+                    }
+                }
+                if (ok) {
+                    got = verifyDownload();
+                    if (got <= 0) {
+                        deleteQuietly(t);
+                        got = 0;
+                    }
+                }
+            }
+            return got;
+        }
+
         /** Show the problem and give the player one guided second chance. */
         private function retryExport(msg:String):void {
             setErr(msg);
@@ -883,7 +1007,13 @@ package hfxbackup {
                 fs.close();
                 _pending = null;
                 var back:int = verifyRead(f);
-                if (back >= 0 && uint(back) != want) {
+                if (back < 0) {
+                    // The written file can not be re-read: do not claim a
+                    // verified save we do not have.
+                    setStatus("Wrote " + n + "B (unverified) - check Files");
+                    return;
+                }
+                if (uint(back) != want) {
                     // A 0-byte result is what the "unknown file type (0b)"
                     // report looks like on disk: never call that saved.
                     setErr("Verify failed: wanted " + want +
