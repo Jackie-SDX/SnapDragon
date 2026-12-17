@@ -603,6 +603,94 @@ HEROES = [
     "raye", "vivian", "livermore", "eason0", "saws", "azrael",
 ]
 
+# Hero index -> minimum act_reached for its story unlock, taken from the
+# game's own hint strings (method#178 langWords "<hero>_unlock" = "you have
+# to finish stage N ..."; the zh text says 「第N話」= story act N).  "stage N"
+# is 1-based and act_reached counts cleared acts, so the threshold is N.
+# Indices verified against the pow config's i= field (method#178: lucas
+# i=1 ... azrael i=22; pow_c index = i-1 = position in HEROES).
+HERO_UNLOCK_ACT = {
+    3: 2,                 # jenny   -- finish stage 2
+    10: 3,                # gordon  -- finish stage 3
+    9: 4,                 # jason   -- finish stage 4
+    4: 5,                 # taylor  -- finish stage 5
+    11: 6, 12: 6, 13: 6,  # giggs/titto/sinan -- finish stage 6 (together)
+    6: 7, 17: 7,          # legge/vivian -- finish stage 7 on HARD difficulty
+}
+# Premium-only heroes unlock through 'Premium Account' only and are NEVER
+# derived from progress: leo(5) eason(7) iczzy(14) heater(15) raye(16)
+# livermore(18) eason0(19) saws(20) azrael(21).  yaga(8) is special
+# (method#307) and is never touched.  lucas(0) ships unlocked; drew(1) and
+# shawn(2) are granted when the tutorial completes (method#4705 calls
+# GetHeroWithId right after SetTutorial_done(10)).
+TUTORIAL_DONE_FULL = 10
+
+# Structure the game's loader depends on (method#280 defaults and the
+# method#178 config literals).
+HERO_SLOTS = 22     # pow_c/pow_lc indices 0..21 map to real heroes
+STAGE_ACTS = 40     # stages: 40 rows of 16 cells (method#178 literal)
+STAGE_COLS = 16
+CARD_TYPES = 20     # cards_num length in the fixture / game default
+MAX_LEVEL = 50      # SavePow_C_All50 sets pow_c = 50000 for every hero
+
+# Schema of a game save: the 52 keys a load (method#280) and a flush write,
+# with their AMF3 types as decoded from the real fixture.  Used to reject
+# missing keys / wrong types before anything is encoded.
+EXPECTED_TYPES = {
+    "pow_c": "list",
+    "energy": "int",
+    "command_x": "int",
+    "full_version": "bool",
+    "stages": "list",
+    "next_ad_date": "date",
+    "buttons_x": "int",
+    "training_date": "date",
+    "last_lv": "int",
+    "total_training": "int",
+    "iha": "list",
+    "act_reached": "int",
+    "last_play_date": "date",
+    "dir_s": "int",
+    "dir_y": "int",
+    "name_changed": "bool",
+    "player_id": "str",
+    "mode_to_choose": "int",
+    "stage_to_choose": "int",
+    "all_referral_u": "bool",
+    "tutorial_done": "int",
+    "gained_3_star_by_entercode": "bool",
+    "intro_done": "bool",
+    "need_hard_beat": "int",
+    "referral_num": "int",
+    "op_key": "int",
+    "stage_lv": "list",
+    "total_lose": "int",
+    "total_win": "int",
+    "cards_num": "list",
+    "isAdmin": "bool",
+    "crazy": "bool",
+    "invite_code": "str",
+    "lv_adjust": "int",
+    "get_card_sequence": "list",
+    "by_code": "str",
+    "total_min": "int",
+    "referrals": "list",
+    "dir_x": "int",
+    "buttons_s": "int",
+    "energy_date": "date",
+    "ann": "list",
+    "lv_last_adjust": "int",
+    "pow_lc": "list",
+    "saved_hold": "bool",
+    "ham": "int",
+    "update_u": "int",
+    "buttons_y": "int",
+    "command_y": "int",
+    "player_name": "str",
+    "gem": "int",
+    "total_day": "int",
+}
+
 MODES = [
     "tutorial", "duel", "mission", "story", "battle", "tournament", "vs",
     "training",
@@ -616,6 +704,14 @@ KEY_NOTES = {
         "value/1000 (method#280); e.g. 50000 = level 50.  Only indices 0..21",
         "are real heroes (22 total); the rest are spare slots.  Raise pow_lc",
         "together with this when levelling up (see pow_lc).",
+        "Story-unlock coherence (auto-fixed by encode): jenny needs",
+        "act_reached>=2, gordon>=3, jason>=4, taylor>=5, giggs/titto/sinan",
+        ">=6, legge/vivian>=7 -- if act_reached says so and the hero is",
+        "locked, encode unlocks it at level 1 and prints 'fixed:'.  Values",
+        "are clamped to 0..50000 (the game's own ceiling, SavePow_C_All50)",
+        "and rounded down to whole levels.  Premium-only heroes (leo, eason,",
+        "iczzy, heater, raye, livermore, eason0, saws, azrael) are never",
+        "derived from progress.",
     ],
     "pow_lc": [
         "hero level caps -- applied on load as hero.lc = pow_lc[i] (method#280).",
@@ -624,7 +720,8 @@ KEY_NOTES = {
         "255 = uncapped (RemoveLevelCapFor writes 255).  When full_version is",
         "false the game also clamps pow_c[i] to lc*1000 on load; with",
         "full_version=true that clamp is skipped.  Safe edit: set to the new",
-        "level, or 255 = uncapped.",
+        "level, or 255 = uncapped.  encode raises any cap below the hero's",
+        "current level up to that level (printed as 'fixed:').",
     ],
     "stages": [
         "40 x 16 progress matrix [act][mode].  Rows = act (the game's active",
@@ -637,6 +734,8 @@ KEY_NOTES = {
         "The game rebuilds the stage_lv/last_lv caches from this on load, so",
         "it is safe to edit; mirror the game's own pattern by setting all 16",
         "cells of a cleared act to 17.",
+        "encode pads a short matrix out to the game's 40 rows and fills the",
+        "rows below act_reached with 17 automatically.",
     ],
     "act_reached": [
         "highest story act reached (0-based index).  Acts with index <",
@@ -644,6 +743,8 @@ KEY_NOTES = {
         "stages rows with 17 on load).",
         "To unlock story: raise this AND set the stages rows below it to 17.",
         "Fixture: 0 (fresh save: no act reached; its stages rows are all 0).",
+        "encode clamps this to 0..40 and fills the stages rows below it, so",
+        "the two keys always agree (printed as 'fixed:').",
     ],
     "stage_lv": [
         "per-stage level cache [act][mode] -> list of levels; empty in the",
@@ -672,6 +773,7 @@ KEY_NOTES = {
         "To set gems to G you MUST also fix ham:  G even -> ham = G + 9777,",
         "G odd -> ham = 4*G.  (That pair is the game's own save formula,",
         "method#314.  Fixture check: gem 300 <-> ham 10077.)",
+        "encode repairs ham from gem automatically (printed as 'fixed:').",
     ],
     "ham": [
         "authoritative gem store (obfuscated partner of gem -- see the gem",
@@ -721,6 +823,9 @@ KEY_NOTES = {
     "tutorial_done": [
         "tutorial completion flag (fixture: int 0).  Set to 1 to mark it",
         "done/skipped; the game syncs this into a global on load (method#280).",
+        "The game grants drew and shawn when it finishes the tutorial with",
+        "SetTutorial_done(10) (method#4705); verify warns if 10+ but either",
+        "of pow_c[1]/pow_c[2] is 0.",
     ],
     "mode_to_choose": [
         "menu cursor: selected game mode; -1 or 255 = nothing selected",
