@@ -155,15 +155,18 @@ def build_marked_feature() -> bytes:
             f'            trace("{MARK_SHOW} " + show);\n',
         ),
         (
-            "                    HFXEntry.frame(tl);\n"
-            "                }\n"
-            "            } catch (err:Error) {\n"
-            "                // The overlay must never break the game loop.\n"
+            "            var frameErr:String = \"\";\n"
+            "            try {\n"
+            "                HFXEntry.frame(tl);\n"
+            "            } catch (fe:Error) {\n"
+            "                frameErr = fe.errorID + \":\" + fe.message;\n"
             "            }",
-            "                    HFXEntry.frame(tl);\n"
-            "                }\n"
-            "            } catch (err:Error) {\n"
-            f'                trace("{MARK_UPDATE_ERR} " + err);\n'
+            "            var frameErr:String = \"\";\n"
+            "            try {\n"
+            "                HFXEntry.frame(tl);\n"
+            "            } catch (fe:Error) {\n"
+            f'                trace("{MARK_UPDATE_ERR} " + fe);\n'
+            "                frameErr = fe.errorID + \":\" + fe.message;\n"
             "            }",
         ),
         (
