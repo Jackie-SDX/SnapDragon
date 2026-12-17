@@ -112,12 +112,16 @@ recommended for this request.
 4. Play-store install of HFX: rely on Auto Backup + set up the new phone with the same Google
    account (§2.3).
 
-### Route E — "all heroes unlocked" (the fan's alternative) — different task
-That is a **save-file edit**, not a backup: it would require decoding the AMF structure inside
-`heroFighterX.sol` and crafting one. Technically plausible research (we already know exactly
-where the file and format live), but it's out of scope for #217 and cannot substitute for a
-backup system. Also note the session-198 mod audit found HFX has no legitimate mod
-loading path — a crafted save would need its own validation pass.
+### Route E — "all heroes unlocked" (the fan's alternative) — ✅ delivered as a tool
+That is a **save-file edit**, not a backup: it requires decoding the AMF structure inside
+`heroFighterX.sol` and crafting one. Originally out of scope for #217, then requested by the
+admin — and now implemented as **`hfxsave.py`** (same directory): decodes `.sol` / `.hfxsave`
+into commented, hand-editable text and encodes game-importable saves back, with self-validated
+round-trips and consistency warnings (gem/ham coupling, level caps, act/stages). Tested by
+`test_hfxsave.py` (47 checks incl. Ruffle import-compat against the real `HFXFormat` path).
+Still not a substitute for a backup system (Route A), and note the session-198 mod audit found
+HFX has no legitimate mod loading path — Route A's own import validates every save through
+`HFXFormat.as`, so malformed edits are rejected at import rather than crashing the game.
 
 ## 4. Recommendation
 
