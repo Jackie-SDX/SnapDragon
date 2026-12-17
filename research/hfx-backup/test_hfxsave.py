@@ -11,8 +11,13 @@ Covers, against the real 3594-byte heroFighterX.sol fixture:
      (the 3-byte U29 branch is NOT exercised by the fixture; it is here)
   5. edit simulation: gem/ham pair, hero unlock (pow_c/pow_lc),
      stages/act_reached, tutorial flag -- re-encode, re-decode, values hold
-  6. consistency warnings (bad gem/ham pair, demo clamp, non-1000 pow_c)
-  7. optional: --ruffle, seeds an hfxsave.py-produced save through the
+  6. auto-fix gates (bad gem/ham pair, demo level-cap clamp, act/stages
+     mismatch get repaired + reported), warn-only cases (unknown key,
+     wrong row length, all-17 rows above act), --strict escape hatch
+  7. adversarial break-file battery: structural errors (missing key,
+     wrong types, short arrays) refuse to write a file, cross-field
+     mismatches auto-repair, verify reports a structure gate
+  8. optional: --ruffle, seeds an hfxsave.py-produced save through the
      Route A SaveFixture harness (skipped when the toolchain is absent)
 
 Exit code 0 = all pass.
@@ -283,14 +288,22 @@ def main() -> int:
           open(edited_sol, "rb").read() == open(p3, "rb").read())
 
     # ---------------------------------------------------------------- 6
-    print("[6] consistency warnings")
+    print("[6] auto-fix gates (encode repairs, verify reports)")
+    # 6a: bad gem/ham pair is repaired on encode (game formula, method#314)
     bad = re.sub(r'"ham": 1009777,', '"ham": 5,', d, count=1)
     p = os.path.join(tmp, "badpair.txt")
     open(p, "w", encoding="utf-8").write(bad)
-    r = tool("encode", p, "-o", os.path.join(tmp, "badpair.sol"))
-    check("bad gem/ham pair warned",
-          "gem/ham inconsistent" in r.stderr, r.stderr.strip()[:100])
-    # demo clamp warning: full_version=false + pow_c > lc*1000
+    pair_sol = os.path.join(tmp, "badpair.sol")
+    r = tool("encode", p, "-o", pair_sol)
+    check("bad gem/ham pair auto-fixed",
+          r.returncode == 0 and "fixed:" in r.stdout
+          and "gem/ham" in r.stdout,
+          r.stderr.strip()[:80] if r.returncode else "")
+    r = tool("verify", pair_sol)
+    check("repaired gem/ham verifies clean",
+          "consistency notes: none" in r.stdout,
+          r.stdout.splitlines()[-1][:70])
+    # 6b: demo level-cap clamp is repaired (full_version=false)
     bad = re.sub(r'"full_version": true,',
                  '"full_version": false,', d, count=1)
     # pow_lc renders one entry per line: force the first two caps to 1
@@ -300,10 +313,17 @@ def main() -> int:
         bad = bad[:m.start(1)] + "    1,\n    1,\n" + bad[m.end(1):]
     p = os.path.join(tmp, "clamp.txt")
     open(p, "w", encoding="utf-8").write(bad)
-    r = tool("encode", p, "-o", os.path.join(tmp, "clamp.sol"))
-    check("demo level-cap clamp warned",
-          "full_version=false clamps" in r.stderr, r.stderr.strip()[:100])
-    # act_reached vs stages mismatch note: act_reached=3 but row 0 not 17
+    clamp_sol = os.path.join(tmp, "clamp.sol")
+    r = tool("encode", p, "-o", clamp_sol)
+    check("demo level-cap clamp auto-fixed",
+          r.returncode == 0 and "fixed:" in r.stdout
+          and "pow_lc" in r.stdout,
+          r.stderr.strip()[:80] if r.returncode else "")
+    r = tool("verify", clamp_sol)
+    check("raised caps verify clean", "consistency notes: none" in r.stdout,
+          r.stdout.splitlines()[-1][:70])
+    # 6c: act_reached/stages mismatch is repaired on encode; rows that are
+    # all 17 ABOVE act_reached stay a warning (act not reached, game agrees)
     bad = re.sub(r'"act_reached": 6,', '"act_reached": 3,', d, count=1)
     zero_row = "    [" + ", ".join(["0"] * 16) + "],"
     m = re.search(r"    \[17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, "
@@ -313,13 +333,194 @@ def main() -> int:
         bad = bad[:m.start()] + zero_row + bad[m.end():]
     p = os.path.join(tmp, "actmis.txt")
     open(p, "w", encoding="utf-8").write(bad)
-    r = tool("encode", p, "-o", os.path.join(tmp, "actmis.sol"))
-    check("act_reached/stages mismatch noted",
-          "stages[0] is not all 17" in r.stderr, r.stderr.strip()[:100])
+    actmis_sol = os.path.join(tmp, "actmis.sol")
+    r = tool("encode", p, "-o", actmis_sol)
+    check("act/stages mismatch auto-fixed",
+          r.returncode == 0 and "fixed:" in r.stdout
+          and "stages" in r.stdout,
+          r.stderr.strip()[:80] if r.returncode else "")
+    check("all-17 rows above act_reached still warned",
+          "all 17 but act_reached=3" in r.stderr, r.stderr.strip()[:90])
+    # 6d: unknown key warns but does not block
+    bad = d.replace('"gem": 1000000,',
+                    '"gem": 1000000,\n  "zz_extra": 5,', 1)
+    p = os.path.join(tmp, "extra.txt")
+    open(p, "w", encoding="utf-8").write(bad)
+    extra_sol = os.path.join(tmp, "extra.sol")
+    r = tool("encode", p, "-o", extra_sol)
+    check("unknown key warned",
+          r.returncode == 0 and "unknown key" in r.stderr
+          and "zz_extra" in r.stderr, r.stderr.strip()[:90])
+    # 6e: wrong-length stages row warns (but does not block)
+    bad = re.sub(r"    \[17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, "
+                 r"17, 17, 17, 17\],", "    [17, 17, 17, 17, 17],",
+                 d, count=1)
+    p = os.path.join(tmp, "shortrow.txt")
+    open(p, "w", encoding="utf-8").write(bad)
+    r = tool("encode", p, "-o", os.path.join(tmp, "shortrow.sol"))
+    check("wrong-length stages row warned",
+          r.returncode == 0 and "stages[0] has 5 cells" in r.stderr,
+          r.stderr.strip()[:90])
+    # 6f: --strict refuses a save that needs fixing (and writes nothing)
+    strict_sol = os.path.join(tmp, "strict.sol")
+    r = tool("encode", os.path.join(tmp, "badpair.txt"),
+             "-o", strict_sol, "--strict")
+    check("--strict refuses fix-needed save",
+          r.returncode != 0 and "--strict" in r.stderr
+          and not os.path.exists(strict_sol), r.stderr.strip()[:90])
+    # 6g: --strict accepts a save that is already consistent
+    clean_sol = os.path.join(tmp, "clean_strict.sol")
+    r = tool("encode", txt, "-o", clean_sol, "--strict")
+    check("--strict accepts clean save",
+          r.returncode == 0 and os.path.exists(clean_sol),
+          r.stderr.strip()[:80])
 
     # ---------------------------------------------------------------- 7
+    print("[7] adversarial break-file battery (error vs auto-fix)")
+
+    def build(name, mutate):
+        """Render a deliberately broken .txt from the clean fixture text."""
+        r0 = H.parse_text(open(txt, encoding="utf-8").read())
+        mutate(r0)
+        pth = os.path.join(tmp, name + ".txt")
+        open(pth, "w", encoding="utf-8").write(
+            H.render_text(r0, source=pth, fmt="sol", name="heroFighterX"))
+        return pth
+
+    def run(name, mutate, strict=False):
+        pth = build(name, mutate)
+        outp = os.path.join(tmp, name + ".sol")
+        args = ["encode", pth, "-o", outp] + (["--strict"] if strict else [])
+        return tool(*args), outp
+
+    def decoded(outp):
+        return H.decode(open(outp, "rb").read(), "sol")[1]
+
+    # -- auto-fix: repaired, file written, values now consistent --------
+    r, outp = run("a_swap", lambda s: (s.__setitem__("gem", 10077),
+                                       s.__setitem__("ham", 300)))
+    check("gem/ham swap repaired",
+          r.returncode == 0 and "gem/ham" in r.stdout
+          and decoded(outp)["ham"] == 40308
+          and decoded(outp)["gem"] == 10077)
+    r, outp = run("a_act99", lambda s: s.__setitem__("act_reached", 99))
+    g = decoded(outp)
+    check("act 99 clamped to 40 + all rows cleared",
+          r.returncode == 0 and g["act_reached"] == 40
+          and len(g["stages"]) == 40
+          and all(all(c == 17 for c in row) for row in g["stages"]))
+    r, outp = run("a_actneg", lambda s: s.__setitem__("act_reached", -5))
+    g = decoded(outp)
+    check("act -5 clamped to 0 (rows untouched)",
+          r.returncode == 0 and g["act_reached"] == 0
+          and all(c == 0 for c in g["stages"][0]))
+    r, outp = run("a_act2", lambda s: s.__setitem__("act_reached", 2))
+    g = decoded(outp)
+    check("rows below act_reached filled with 17",
+          r.returncode == 0
+          and all(c == 17 for c in g["stages"][0])
+          and all(c == 17 for c in g["stages"][1])
+          and all(c == 0 for c in g["stages"][2]))
+    r, outp = run("a_act40", lambda s: s.__setitem__("act_reached", 40))
+    g = decoded(outp)
+    check("story heroes unlocked, premium untouched",
+          r.returncode == 0 and "jenny" in r.stdout
+          and g["pow_c"][3] == 1000        # jenny: act 2 implies unlock
+          and g["pow_c"][21] == 0          # azrael: premium only
+          and g["pow_c"][8] == 0           # yaga: special, never derived
+          and g["pow_c"][5] == 0)          # leo: premium only
+    r, outp = run("a_rev", lambda s: (s.__setitem__("act_reached", 1),
+                                      s["pow_c"].__setitem__(4, 50000)))
+    g = decoded(outp)
+    check("reverse coherence: premium-path hero kept, no unlock note",
+          r.returncode == 0 and "unlocked" not in r.stdout
+          and g["pow_c"][4] == 50000 and g["pow_c"][3] == 0)
+    r, outp = run("a_clamp", lambda s: (s["pow_c"].__setitem__(0, 50500),
+                                        s["pow_c"].__setitem__(1, -1000),
+                                        s["pow_c"].__setitem__(2, 999999)))
+    g = decoded(outp)
+    check("pow_c clamped into 0..50000 on whole levels",
+          r.returncode == 0 and g["pow_c"][0] == 50000
+          and g["pow_c"][1] == 0 and g["pow_c"][2] == 50000)
+    r, outp = run("a_demo", lambda s: (s.__setitem__("full_version", False),
+                                       s["pow_lc"].__setitem__(0, 1),
+                                       s["pow_c"].__setitem__(0, 50000)))
+    g = decoded(outp)
+    check("demo cap raised to hero level",
+          r.returncode == 0 and "pow_lc" in r.stdout
+          and g["pow_lc"][0] == 50 and g["pow_c"][0] == 50000)
+    r, outp = run("a_intfloat", lambda s: s.__setitem__("gem", 300.0))
+    g = decoded(outp)
+    check("integral double coerced to int",
+          r.returncode == 0 and "coerced" in r.stdout
+          and g["gem"] == 300 and isinstance(g["gem"], int))
+    r, outp = run("a_shortstages",
+                  lambda s: s.__setitem__("stages", s["stages"][:30]))
+    g = decoded(outp)
+    check("short stages padded back to 40 rows",
+          r.returncode == 0 and "padded" in r.stdout
+          and len(g["stages"]) == 40 and g["stages"][35] == [0] * 16)
+
+    # -- schema errors: refused, nothing written ------------------------
+    r, outp = run("e_nogem", lambda s: s.pop("gem"))
+    check("missing key rejected",
+          r.returncode != 0 and "missing key 'gem'" in r.stderr
+          and not os.path.exists(outp), r.stderr.strip()[:80])
+    for idx, (label, key, val, needle) in enumerate((
+            ("str at int field", "gem", "100", "expected int"),
+            ("int at str field", "player_name", 123, "expected str"),
+            ("bool at int field", "energy", True, "expected int"),
+            ("int at bool field", "full_version", 1, "expected bool"),
+            ("fractional double at int field", "gem", 1.5,
+             "not a whole number"))):
+        r, outp = run(f"e_type{idx}",
+                      lambda s, k=key, v=val: s.__setitem__(k, v))
+        check(f"reject {label}",
+              r.returncode != 0 and needle in r.stderr
+              and not os.path.exists(outp), r.stderr.strip()[:80])
+    r, outp = run("e_shortpow",
+                  lambda s: s.__setitem__("pow_c", s["pow_c"][:5]))
+    check("short pow_c rejected",
+          r.returncode != 0 and "pow_c has 5 entries" in r.stderr
+          and not os.path.exists(outp), r.stderr.strip()[:80])
+    r, outp = run("e_shortcards",
+                  lambda s: s.__setitem__("cards_num", s["cards_num"][:10]))
+    check("short cards_num rejected",
+          r.returncode != 0 and "cards_num" in r.stderr
+          and not os.path.exists(outp), r.stderr.strip()[:80])
+    r, outp = run("e_shortstages",
+                  lambda s: s.__setitem__("stages", [["x"]]))
+    check("bad stages cell rejected",
+          r.returncode != 0 and "stages[0]" in r.stderr
+          and not os.path.exists(outp), r.stderr.strip()[:80])
+
+    # -- warn-only: file written, verify still reports -------------------
+    r, outp = run("w_extra", lambda s: s.__setitem__("zz_extra", 5))
+    check("extra key: written + warned",
+          r.returncode == 0 and os.path.exists(outp)
+          and "zz_extra" in r.stderr, r.stderr.strip()[:80])
+    r, outp = run("w_rowlen", lambda s: s["stages"].__setitem__(5, [0] * 5))
+    check("wrong row length: written + warned",
+          r.returncode == 0 and os.path.exists(outp)
+          and "stages[5] has 5 cells" in r.stderr, r.stderr.strip()[:80])
+
+    # -- verify: structure gate -----------------------------------------
+    r = tool("verify", FIXTURE)
+    check("verify: structure OK on fixture", "structure : OK" in r.stdout)
+    r0 = H.parse_text(open(txt, encoding="utf-8").read())
+    r0["gem"] = "oops"                     # structurally bad save on disk
+    badstruct = os.path.join(tmp, "badstruct.sol")
+    open(badstruct, "wb").write(H.encode(r0, "sol", "heroFighterX"))
+    r = tool("verify", badstruct)
+    check("verify: flags structure errors, exit 1",
+          r.returncode != 0 and "structure : 1 error(s)" in r.stdout
+          and "expected int" in r.stdout,
+          r.stdout.splitlines()[3][:70] if len(r.stdout.splitlines()) > 3
+          else "")
+
+    # ---------------------------------------------------------------- 8
     if "--ruffle" in sys.argv:
-        print("[7] Ruffle import-compat (hfxsave output -> SaveFixture)")
+        print("[8] Ruffle import-compat (hfxsave output -> SaveFixture)")
         ok, notes = ruffle_import_check(tmp, edited_sol, fixture_bytes)
         for n in notes:
             print("      " + n)
