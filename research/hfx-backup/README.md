@@ -1282,3 +1282,25 @@ Next gate: diagnose the single associative-array disk discrepancy with
 type-aware nested diff and a fresh-process readback; retain prior
 fixtures and all existing tests. No APK or editor changes in this
 documentation-only checkpoint.
+
+
+#### T10 — OpenCode handover and separate damage-overflow candidate
+
+User requested all updates on oc/session-217 for OpenCode issue #217.
+Phases 9–12, editor, tests, proof saves, workflows and T0–T9 remain
+in branch history. New user-supplied HFX_r8_damage_fix.zip is preserved
+verbatim under damage-fix/ alongside both extracted files. Archive
+SHA256 4c8e53be76deb1f296e508ca997a4e5cd1ffd2fd999771d7faad053cf5b7fef9.
+The supplied report identifies signed int narrowing in Game::World.hpDeducted
+(methods 445/451), proposes Number slot and explicit Number zero, and
+reports all 5165 method bodies unchanged and reversible SWF reconstruction.
+This handover independently checked archive integrity, Python compilation
+and arithmetic self-test only; no new binary patch execution or Android
+gameplay test. Candidate SWF is not included in the supplied archive.
+The fix is separate from the save editor; no APK rebuild, release, main
+merge, workflow deletion or OpenCode credit consumption. Preserve r8.
+Next: diagnose phase12_assoc disk discrepancy, then independently reproduce
+damage candidate from verified r8 and run low/high-level combat acceptance
+including intentional healing and save export/import. Dynamic Acts 8+
+and random rewards remain outstanding. See damage-fix/HFX_r8_damage_overflow.md
+for exact offsets, hashes, commands and acceptance criteria.
