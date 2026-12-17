@@ -293,7 +293,7 @@ def main() -> int:
     bad = re.sub(r'"full_version": true,',
                  '"full_version": false,', d, count=1)
     # pow_lc renders one entry per line: force the first two caps to 1
-    m = re.search(r'"pow_lc": \[\n((?:\s+-?\d+,\n){2})', bad)
+    m = re.search(r'"pow_lc": \[\n((?:\s+-?\d+,\s*\n){2})', bad)
     check("setup: pow_lc head found", m is not None)
     if m:
         bad = bad[:m.start(1)] + "    1,\n    1,\n" + bad[m.end(1):]
