@@ -505,25 +505,26 @@ def verify_structure(abc: Abc) -> List[str]:
 def verify_hook(game: Abc, patched: Abc) -> List[str]:
     problems: List[str] = []
 
-    # 1. counts: +41 methods (40 feature methods = 32 declared functions
-    #    + 2 generated constructors + 3 class initialisers + 3 script
-    #    initialisers, plus 1 private copy of the entry point for the
-    #    game's onEnterFrame — AVM2 forbids one method owned by two
-    #    classes), +3 classes (HFXBackup + HFXFormat + HFXEntry trampoline),
-    #    +3 scripts, +62 bodies, instances +3
+    # 1. counts: +66 methods (the feature's declared functions + generated
+    #    constructors + class/script initialisers, plus 1 private copy of
+    #    the entry point for the game's onEnterFrame — AVM2 forbids one
+    #    method owned by two classes), +3 classes (HFXBackup + HFXFormat +
+    #    HFXEntry trampoline), +3 scripts, +66 bodies, instances +3.
+    #    62 was the count before the verified direct-export path added
+    #    guideStatus/verifyDownload/deleteQuietly/tryDirectWrite (+4).
     dm = len(patched.methods) - len(game.methods)
-    if dm != 62:
-        problems.append(f"method count grew by {dm}, expected 62")
+    if dm != 66:
+        problems.append(f"method count grew by {dm}, expected 66")
     if len(patched.instances) != len(game.instances) + 3:
         problems.append("instance count did not grow by 3")
     if len(patched.classes) != len(game.classes) + 3:
         problems.append("class count did not grow by 3")
     if len(patched.scripts) != len(game.scripts) + 3:
         problems.append("script count did not grow by 3")
-    if len(patched.bodies) != len(game.bodies) + 62:
+    if len(patched.bodies) != len(game.bodies) + 66:
         problems.append(
             f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
-            "expected 62"
+            "expected 66"
         )
 
     # 1b. one owner per method: a method reachable from two classes makes
