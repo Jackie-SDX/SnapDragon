@@ -204,7 +204,8 @@ def main() -> int:
     edited = edited.replace('"gem": 300,', '"gem": 1000000,', 1)
     m = re.search(r'"ham": (\d+),', edited)
     edited = edited.replace(f'"ham": {m.group(1)},', '"ham": 1009777,', 1)
-    # 22 heroes -> level 99 (99000: exercises 3-byte U29), cap -> 255
+    # 22 heroes -> level 50 (50000 = the game's own ceiling, SavePow_C_All50;
+    # still a 3-byte U29), cap -> 255
     out, state, idx = [], None, 0
     for line in edited.splitlines():
         s = line.strip()
@@ -214,7 +215,7 @@ def main() -> int:
             state, idx = "l", 0
         elif state == "c" and re.match(r"\d+,", s):
             if idx < 22:
-                line = re.sub(r"\d+,", "99000,", line, count=1)
+                line = re.sub(r"\d+,", "50000,", line, count=1)
             idx += 1
         elif state == "l" and re.match(r"-?\d+,", s):
             if idx < 22:
@@ -260,8 +261,8 @@ def main() -> int:
               f"got {scalar(key)}")
     m = re.search(r'"pow_c": \[(.*?)\]', d, re.S)
     nums = [int(x) for x in re.findall(r"-?\d+", m.group(1))]
-    check("pow_c[0:22]=99000, rest 0",
-          len(nums) == 100 and all(x == 99000 for x in nums[:22])
+    check("pow_c[0:22]=50000, rest 0",
+          len(nums) == 100 and all(x == 50000 for x in nums[:22])
           and all(x == 0 for x in nums[22:]), f"n={len(nums)}")
     m = re.search(r'"pow_lc": \[(.*?)\]', d, re.S)
     nums = [int(x) for x in re.findall(r"-?\d+", m.group(1))]

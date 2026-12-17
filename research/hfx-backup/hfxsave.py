@@ -1060,6 +1060,11 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out.append("# Types: 123=int  1.5=double  \"str\"  true/false  null")
     out.append("#        undefined  date(<epoch ms>)  bytes(\"<base64>\")")
     out.append("# '#' comments and trailing commas are ignored by encode.")
+    out.append("# Encode is self-validating: missing keys / wrong types")
+    out.append("# abort with an error (no file written), and cross-field")
+    out.append("# mismatches (gem/ham, act vs stages, hero unlocks) are")
+    out.append("# auto-repaired first with a 'fixed:' note -- use --strict")
+    out.append("# to be told instead of repaired.")
     if fmt == "sol":
         out.append(f"# Re-encode with:")
         out.append(f"#   python3 hfxsave.py encode <this file> -o out.sol")
@@ -1292,6 +1297,10 @@ def parse_text(text: str) -> dict:
 
 def consistency_warnings(root) -> list:
     w = []
+    for k in root:
+        if k not in EXPECTED_TYPES:
+            w.append(f"unknown key {k!r}: the game never reads it and drops "
+                     "it on the next in-game save")
     gem, ham = root.get("gem"), root.get("ham")
     if isinstance(gem, int) and isinstance(ham, int):
         derived = ham - 9777 if ham % 2 else ham // 4
@@ -1323,13 +1332,275 @@ def consistency_warnings(root) -> list:
     act = root.get("act_reached")
     stages = root.get("stages")
     if isinstance(act, int) and isinstance(stages, list):
+        for a, row in enumerate(stages):
+            if isinstance(row, list) and len(row) != STAGE_COLS:
+                w.append(f"stages[{a}] has {len(row)} cells, expected "
+                         f"{STAGE_COLS}")
         for a in range(min(act, len(stages))):
             row = stages[a]
-            if isinstance(row, list) and row and not all(
-                    x == 17 for x in row):
+            if (isinstance(row, list) and len(row) == STAGE_COLS and row
+                    and not all(x == 17 for x in row)):
                 w.append(f"act_reached={act} but stages[{a}] is not all 17 "
-                         "(the game fills it with 17 on load anyway)")
+                         "(encode fills it with 17 automatically)")
+        for a in range(max(act, 0), len(stages)):
+            row = stages[a]
+            if (isinstance(row, list) and len(row) == STAGE_COLS and row
+                    and all(x == 17 for x in row)):
+                w.append(f"stages[{a}] is all 17 but act_reached={act} "
+                         "(the game still treats that act as not reached)")
     return w
+
+
+# ---------------------------------------------------------------------------
+# Structure validation + cross-field auto-fix (encode-time safety net)
+# ---------------------------------------------------------------------------
+
+def _type_name(v) -> str:
+    if v is UNDEFINED:
+        return "undefined"
+    if isinstance(v, bool):
+        return "bool"
+    if isinstance(v, int):
+        return "int"
+    if isinstance(v, float):
+        return "float"
+    if isinstance(v, str):
+        return "str"
+    if isinstance(v, bytes):
+        return "bytes"
+    if isinstance(v, AmfDate):
+        return "date"
+    if isinstance(v, list):
+        return "list"
+    if isinstance(v, dict):
+        return "object"
+    if v is None:
+        return "null"
+    return "?"
+
+
+def _int_problem(v, where: str = "") -> str:
+    """None when v is acceptable at an AMF3 int field, else the reason."""
+    prefix = f"{where}: " if where else ""
+    if isinstance(v, bool):
+        return f"{prefix}type bool, expected int"
+    if isinstance(v, int):
+        return None
+    if isinstance(v, float):
+        if not v.is_integer():
+            return f"{prefix}{v!r} is not a whole number (expected int)"
+        if not (INT_MIN <= int(v) <= INT_MAX):
+            return f"{prefix}{v!r} outside AMF3 int range"
+        return None
+    return f"{prefix}type {_type_name(v)}, expected int"
+
+
+def validate_schema(root) -> list:
+    """Structural problems the game's load/save would choke on.
+
+    Returns a list of human-readable errors; an empty list means the save
+    has all the keys a game save has (EXPECTED_TYPES, 52) with the right
+    AMF3 types and the arrays the loader indexes positionally are long
+    enough.  Encode refuses to write a file when this is not empty.
+    """
+    errors = []
+    for key, want in EXPECTED_TYPES.items():
+        if key not in root:
+            errors.append(f"missing key {key!r} (a game save carries all "
+                          f"{len(EXPECTED_TYPES)} keys)")
+            continue
+        v = root[key]
+        if want == "int":
+            p = _int_problem(v, key)
+            if p:
+                errors.append(p)
+        elif want == "list":
+            if not isinstance(v, list):
+                errors.append(f"{key}: type {_type_name(v)}, expected list")
+        elif want == "date":
+            if not isinstance(v, AmfDate):
+                errors.append(f"{key}: type {_type_name(v)}, expected date")
+        elif _type_name(v) != want:
+            errors.append(f"{key}: type {_type_name(v)}, expected {want}")
+    # arrays the loader indexes positionally (method#280)
+    for key, need in (("pow_c", HERO_SLOTS), ("pow_lc", HERO_SLOTS),
+                      ("cards_num", CARD_TYPES)):
+        v = root.get(key)
+        if isinstance(v, list):
+            if len(v) < need:
+                errors.append(f"{key} has {len(v)} entries, need at least "
+                              f"{need}")
+            for i, x in enumerate(v):
+                p = _int_problem(x, f"{key}[{i}]")
+                if p:
+                    errors.append(p)
+    stages = root.get("stages")
+    if isinstance(stages, list):
+        for a, row in enumerate(stages):
+            if not isinstance(row, list):
+                errors.append(f"stages[{a}]: type {_type_name(row)}, "
+                              "expected a row of 16 ints")
+                continue
+            for i, x in enumerate(row):
+                p = _int_problem(x, f"stages[{a}][{i}]")
+                if p:
+                    errors.append(p)
+    return errors
+
+
+def auto_fix(root) -> list:
+    """Repair cross-field inconsistencies in place; return note lines.
+
+    Everything the game would silently recompute, clamp or unlock on the
+    next load is applied here first, so the encoded file is already
+    self-consistent (the game's own formulas: gem/ham method#314, hero
+    load/unlock method#280, stage fill method#343/#344, level ceiling
+    SavePow_C_All50).  Called by encode; --strict turns every note into
+    an error instead.
+    """
+    notes = []
+
+    # 0) whole numbers typed as doubles -> ints (the fields are ints)
+    coerced = []
+    for key, want in EXPECTED_TYPES.items():
+        if (want == "int" and key in root and isinstance(root[key], float)
+                and root[key].is_integer()):
+            root[key] = int(root[key])
+            coerced.append(key)
+    for key in ("pow_c", "pow_lc", "cards_num"):
+        v = root.get(key)
+        if isinstance(v, list):
+            for i, x in enumerate(v):
+                if isinstance(x, float) and x.is_integer():
+                    v[i] = int(x)
+                    coerced.append(f"{key}[{i}]")
+    stages = root.get("stages")
+    if isinstance(stages, list):
+        for a, row in enumerate(stages):
+            if isinstance(row, list):
+                for i, x in enumerate(row):
+                    if isinstance(x, float) and x.is_integer():
+                        row[i] = int(x)
+                        coerced.append(f"stages[{a}][{i}]")
+    if coerced:
+        shown = ", ".join(coerced[:6]) + (", ..." if len(coerced) > 6 else "")
+        notes.append(f"whole-number doubles coerced to int: {shown}")
+
+    # 1) gem/ham pair -- the game's own save formula (method#314)
+    gem, ham = root.get("gem"), root.get("ham")
+    if (isinstance(gem, int) and not isinstance(gem, bool)
+            and isinstance(ham, int) and not isinstance(ham, bool)):
+        if (ham - 9777 if ham % 2 else ham // 4) != gem:
+            new = gem + 9777 if gem % 2 == 0 else gem * 4
+            root["ham"] = new
+            notes.append(f"gem/ham re-paired: ham = {new} for gem = {gem} "
+                         "(load would have recomputed gem from ham)")
+
+    # 2) act_reached -- the game only knows acts 0..40
+    act = root.get("act_reached")
+    if isinstance(act, int) and not isinstance(act, bool):
+        fixed = max(0, min(STAGE_ACTS, act))
+        if fixed != act:
+            root["act_reached"] = act = fixed
+            notes.append(f"act_reached clamped to {fixed} "
+                         f"(valid range 0..{STAGE_ACTS})")
+
+    # 3) stages: pad to the game's 40 rows, fill everything below
+    #    act_reached with 17 (the game does that fill itself on load,
+    #    methods #343/#344)
+    stages = root.get("stages")
+    if isinstance(stages, list) and isinstance(act, int):
+        n0 = len(stages)
+        if n0 < STAGE_ACTS:
+            for a in range(n0, STAGE_ACTS):
+                stages.append([17] * STAGE_COLS if a < act
+                              else [0] * STAGE_COLS)
+            notes.append(f"stages padded to {STAGE_ACTS} rows "
+                         f"({STAGE_ACTS - n0} added)")
+        filled = 0
+        for a in range(min(act, len(stages))):
+            row = stages[a]
+            if (isinstance(row, list) and len(row) == STAGE_COLS
+                    and any(x != 17 for x in row)):
+                stages[a] = [17] * STAGE_COLS
+                filled += 1
+        if filled:
+            notes.append(f"stages: {filled} row(s) below act_reached={act} "
+                         "filled with 17")
+
+    # 4) pow_c values: whole levels inside the game's own ceiling
+    #    (SavePow_C_All50 writes 50000 = level 50 for every hero)
+    pow_c = root.get("pow_c")
+    if isinstance(pow_c, list):
+        n = 0
+        for i, x in enumerate(pow_c):
+            if isinstance(x, bool) or not isinstance(x, int):
+                continue                # validate_schema rejected it already
+            y = max(0, min(MAX_LEVEL * 1000, x))
+            y -= y % 1000
+            if y != x:
+                pow_c[i] = y
+                n += 1
+        if n:
+            notes.append(f"pow_c: {n} value(s) clamped into 0.."
+                         f"{MAX_LEVEL * 1000} on whole levels")
+
+    # 5) hero/act coherence: an act that implies a story unlock must have
+    #    the hero unlocked (hint strings, method#178 "<hero>_unlock").
+    #    Premium-only heroes are never derived from progress.
+    if isinstance(pow_c, list) and isinstance(act, int):
+        unlocked = []
+        for i in sorted(HERO_UNLOCK_ACT):
+            if (act >= HERO_UNLOCK_ACT[i] and i < len(pow_c)
+                    and pow_c[i] == 0):
+                pow_c[i] = 1000
+                unlocked.append(HEROES[i])
+        if unlocked:
+            notes.append(f"pow_c: unlocked {', '.join(unlocked)} at level 1 "
+                         f"(act_reached={act} implies their story unlock)")
+        if pow_c and pow_c[0] == 0:
+            pow_c[0] = 1000
+            notes.append("pow_c: unlocked lucas (owned from the start)")
+        tut = root.get("tutorial_done")
+        if (isinstance(tut, int) and not isinstance(tut, bool)
+                and tut >= TUTORIAL_DONE_FULL):
+            grant = [nm for i, nm in ((1, "drew"), (2, "shawn"))
+                     if i < len(pow_c) and pow_c[i] == 0]
+            for i in (1, 2):
+                if i < len(pow_c) and pow_c[i] == 0:
+                    pow_c[i] = 1000
+            if grant:
+                notes.append("pow_c: unlocked " + ", ".join(grant)
+                             + " (tutorial_done >= 10 grants them)")
+
+    # 6) demo mode: full_version=false caps every level at pow_lc
+    pow_lc = root.get("pow_lc")
+    if (root.get("full_version") is False and isinstance(pow_lc, list)
+            and isinstance(pow_c, list)):
+        raised = 0
+        for i in range(min(len(pow_c), len(pow_lc))):
+            c, lc = pow_c[i], pow_lc[i]
+            if (isinstance(c, int) and isinstance(lc, int)
+                    and 0 <= lc < 255 and c // 1000 > lc):
+                pow_lc[i] = c // 1000
+                raised += 1
+        if raised:
+            notes.append(f"pow_lc: raised {raised} cap(s) to the hero's "
+                         "level (full_version=false would clamp them on "
+                         "load)")
+
+    # 7) card counts cannot go negative
+    cards = root.get("cards_num")
+    if isinstance(cards, list):
+        n = 0
+        for i, x in enumerate(cards):
+            if isinstance(x, int) and not isinstance(x, bool) and x < 0:
+                cards[i] = 0
+                n += 1
+        if n:
+            notes.append(f"cards_num: {n} negative count(s) clamped to 0")
+
+    return notes
 
 
 # ---------------------------------------------------------------------------
@@ -1365,6 +1636,17 @@ def cmd_encode(args) -> int:
         raise SaveError(f"cannot read {args.input}: {e}") from None
     root = parse_text(text)
     check_acyclic(root)
+    errors = validate_schema(root)
+    if errors:
+        raise SaveError("structural problems, nothing written:\n  - "
+                        + "\n  - ".join(errors))
+    fixes = auto_fix(root)
+    if fixes and getattr(args, "strict", False):
+        raise SaveError("--strict: these would be auto-fixed before "
+                        "encoding (nothing written):\n  - "
+                        + "\n  - ".join(fixes))
+    for f in fixes:
+        print(f"fixed: {f}")
     fmt = args.format
     name = args.name or _guess_name(text) or DEFAULT_LSO_NAME
     out = encode(root, fmt, name)
@@ -1394,6 +1676,7 @@ def cmd_verify(args) -> int:
     data, fmt = load(args.input)
     name, root = decode(data, fmt)
     check_acyclic(root)
+    errors = validate_schema(root)
     out = encode(root, fmt, name)
     name2, root2 = decode(out, fmt)
     ok = deep_equal(root, root2)
@@ -1401,6 +1684,9 @@ def cmd_verify(args) -> int:
     print(f"file    : {args.input}")
     print(f"format  : {fmt}" + (f" (LSO name '{name}')" if name else ""))
     print(f"size    : {len(data)} bytes, {len(root)} keys")
+    print(f"structure : {'OK' if not errors else str(len(errors)) + ' error(s)'}")
+    for e in errors:
+        print(f"  - {e}")
     print(f"round-trip decode->encode->decode : "
           f"{'OK' if ok else 'FAILED'}")
     print(f"byte-identical re-encode          : "
@@ -1415,7 +1701,7 @@ def cmd_verify(args) -> int:
             print(f"  - {w}")
     else:
         print("consistency notes: none")
-    return 0 if ok else 1
+    return 0 if (ok and not errors) else 1
 
 
 def cmd_info(args) -> int:
@@ -1491,6 +1777,10 @@ def main(argv=None) -> int:
     p.add_argument("--name",
                    help="LSO name for --format sol (default: read from the "
                         f"text header, else '{DEFAULT_LSO_NAME}')")
+    p.add_argument("--strict", action="store_true",
+                   help="refuse saves that need auto-fixing instead of "
+                        "repairing them (default: repair + print 'fixed:' "
+                        "notes)")
     p.set_defaults(fn=cmd_encode)
 
     p = sub.add_parser("verify",
