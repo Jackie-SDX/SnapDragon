@@ -1234,3 +1234,51 @@ ZIP was extracted into a fresh directory and reran 456/456; its earlier
 snapshot was uploaded for download. Runtime scripts need the complete
 repository and compiler prerequisites; the standalone editor itself
 needs only Python. The original r8 and previous proofs are untouched.
+
+
+#### T9 — Story completion clarification and completed runtime result
+
+User confirmed the intended rule: clearing Story 5 means Acts 1–5
+are completed and Act 6 becomes accessible. Phase 12 implements this
+with `--complete-through-stage 5:story:1`: all required competitive
+rounds of Act 5 and prior acts are completed, act_reached becomes at
+least 5, earlier rows follow the 17-fill convention, and higher
+progress is preserved. This is covered by the named regression
+"story completion advances act and leaves later rows alone" plus
+the per-round closure tests. Training/tutorial availability is
+distinct from competitive story prerequisites; the previous-row
+17-fill is a storage convention, not proof of individual normal
+gameplay wins. No random hero/currency reward or actual hard-mode
+victory is simulated. The next act is reachable, not marked cleared.
+Android visual confirmation remains outstanding.
+
+Runtime workflow 50160974079 (job 154683502893, commit 5fb33e0)
+has now COMPLETED with overall FAILURE. This supersedes the preceding
+in-progress checkpoint. Static regression 456/456 and exact match of
+all 316 r8 rounds passed again. Ruffle SHA256, Flex PGP signature and
+published MD5, and pinned playerglobal SHA256 all passed; Flex observed
+SHA256 17fda7ac8d3e476cad3127f345455ef316acfb87c6f4322e5897bd8d9b09388e.
+Toolchain successfully provisioned. Actual source-level Ruffle harness
+executed seven passing runtime checks:
+1. Python HFXSAVE1 proof parsed with expected stage/hero values.
+2. applyImport proof succeeds.
+3. Proof fields persisted in SharedObject.
+4. Missing optional fields and named/dense arrays parsed.
+5. applyImport mixed variant succeeds.
+6. Mixed arrays and absent metadata persisted in the in-process object.
+7. Runtime re-export/import retains proof and named array values.
+Final independent Python comparison of the flushed SOL FAILED:
+only changed top-level key reported was phase12_assoc, the synthetic
+nested associative-array test field. Cause remains unverified; inspect
+runtime serialization and Python comparison (including numeric types,
+ordering and nested named properties) before changing either codec.
+Do not report full runtime success or attribute this to Android AIR.
+The seven passes establish source-level runtime checks, not full
+disk round-trip fidelity or on-device gameplay.
+
+Evidence: https://github.com/Jackie-SDX/SnapDragon/actions/runs/50160974079/artifacts/17165973262
+380296 bytes, SHA256 f6b7d5e0c3c0e6773cf73c139fedc58c492dbc5fdaf8b2f00ecc7ab414fc4020.
+Next gate: diagnose the single associative-array disk discrepancy with
+type-aware nested diff and a fresh-process readback; retain prior
+fixtures and all existing tests. No APK or editor changes in this
+documentation-only checkpoint.
