@@ -1,0 +1,76 @@
+name: HFX laboratory (r8 evidence)
+on:
+  push:
+    branches:
+      - oc/session-217
+    paths:
+      - .github/workflows/hfx-laboratory.yml
+      - research/hfx-backup/tools/hfx_lab.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hfx-laboratory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run existing Python regressions
+        run: |
+          mkdir -p "$RUNNER_TEMP/hfx-evidence"
+          set -o pipefail
+          python3 research/hfx-backup/test_hfxsave.py | tee "$RUNNER_TEMP/hfx-evidence/python-tests.log"
+      - name: Download exact r8 release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hfx-input" "$RUNNER_TEMP/hfx-evidence"
+          cd "$RUNNER_TEMP/hfx-input"
+          name=HeroFighterX_RouteA-test-r8.apk
+          url="https://github.com/Jackie-SDX/SnapDragon/releases/download/route-a-test-build-2026-12-17-r8/$name"
+          if ! curl --fail --location --silent --show-error --retry 2 --max-time 120 -o "$name.part" "$url"; then
+            rm -f "$name.part"
+            gh release download route-a-test-build-2026-12-17-r8 --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir .
+          else
+            mv "$name.part" "$name"
+          fi
+          test "$(stat -c %s "$name")" = 58082001
+          echo "b299d6c0dded590f7873d6ffd4deaaf5f5bb1b32556cd7cbd2873e62691765ca  $name" | sha256sum -c -
+          sha256sum "$name" | tee "$RUNNER_TEMP/hfx-evidence/apk-sha256.txt"
+      - name: Extract SWF metadata and inspect game ABC
+        run: |
+          set -o pipefail
+          python3 research/hfx-backup/tools/hfx_lab.py             "$RUNNER_TEMP/hfx-input/HeroFighterX_RouteA-test-r8.apk"             "$RUNNER_TEMP/hfx-evidence" | tee "$RUNNER_TEMP/hfx-evidence/analysis.log"
+      - name: Ruffle runtime prerequisite gate
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hfx-evidence"
+          if [[ -n "${RUFFLE:-}" && -x "$RUFFLE" && -n "${FLEX_HOME:-}" && -x "$FLEX_HOME/bin/mxmlc" && -n "${HFX_CONF:-}" && -f "$HFX_CONF" ]] && command -v xvfb-run >/dev/null; then
+            python3 research/hfx-backup/test_hfxsave.py --ruffle | tee "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"
+            if grep -q 'SKIP' "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"; then
+              echo "Runtime not validated: harness reported skip" | tee -a "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"
+            fi
+          else
+            echo "SKIPPED: compatible Ruffle, Flex SDK, config and Xvfb not provisioned. Not a runtime pass." | tee "$RUNNER_TEMP/hfx-evidence/runtime-tests.log"
+          fi
+      - name: Upload evidence (not APK or SWF)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hfx-r8-lab-evidence
+          path: ${{ runner.temp }}/hfx-evidence/
+          retention-days: 14
+          if-no-files-found: warn
