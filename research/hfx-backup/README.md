@@ -717,3 +717,245 @@ round-trip validation; an existing file is retained if validation fails.
 - No automatic battle inference is enabled by default until real save
   pairs or independently inspected ABC establish the mapping. This is
   intentional to avoid corrupting legitimate alternate-mode progress.
+
+
+---
+
+## ChatGPT takeover ledger — full handoff and reproducibility record
+
+**Scope and authority:** issue [#217](https://github.com/Jackie-SDX/SnapDragon/issues/217),
+PR [#218](https://github.com/Jackie-SDX/SnapDragon/pull/218), existing branch
+`oc/session-217`. This section records the takeover through the decision to
+establish Phase 11 (17 December 2026). Earlier sections are retained
+verbatim, including historical statements subsequently superseded by this
+ledger. No merge to main, force-push, deletion, APK rebuild or OpenCode
+continuation has been authorized or performed as part of these passes.
+
+### T0 — read-only takeover and stop condition
+
+- The user's request was to recover the entirety of #217, including task,
+  comments, previous runs, progress and the two unfinished requests, then
+  present a plan before changing anything. Native GitHub and connected
+  Composio account were used; the issue, all 83 comments, PR #218 (117
+  commits at takeover), related foundational research #198, branch,
+  workflow jobs and preserved session-artifact metadata were retrieved.
+- The branch head was
+  `e4d7ecf6a22273d262b5325455907bf4e754af4a`. The functional APK was r8,
+  previously tested by the user on Redmi 15C (export, clear data, import).
+  The Python editor was at a reported 76-check baseline.
+- Runs [50124385075](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50124385075)
+  and [50134331765](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50134331765)
+  ended without completing their development request. Job logs
+  (154554722884 and 154589695934 respectively) explicitly report:
+  "Free usage limit reached. Connect a provider or subscribe to OpenCode
+  Go to keep going, or switch models." A successful controller job is
+  not a successful agent task. The last session export
+  [artifact 17153393267](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50134331765/artifacts/17153393267)
+  was located (~29.6 MB), not fully extracted. No claim that every
+  historic run log or native session record was independently audited.
+- The takeover plan was approved by the user before Phase 9 writes.
+  The standing instruction is to avoid spending hours playing through
+  an emulator; the user handles real-device gameplay checks. Automated
+  tests, bytecode analysis and bounded runtime smoke tests remain in scope.
+
+### T1 — the exact outstanding user reports
+
+| Report | Expected outcome |
+|---|---|
+| Genuine exported file rejects associative string-keyed array at byte 676 | Decode and re-encode without discarding either part of the array |
+| Encoding to my.hfxsave wrote 3594 bytes / 52 keys / SOL | Write actual HFXSAVE1, not a renamed SOL |
+| Re-encoding game export reports missing iha and ann | Allow their absence; retain required data |
+| Edited save import Error #3003 | Diagnose the actual open/read/parse/apply stage; do not assume it is solely format |
+| Unlock any named hero, independent of natural unlock point | Preserve chosen level and avoid unrelated story jumps; determine later reward behavior |
+| Mark Act 5 Battle 3 completed | Automatically complete prior acts and prior battles, without completing later battles |
+| Advanced proof initially prompts for mission one | Investigate runtime refresh and intro/tutorial flags |
+| Second export may require manually naming file | Improve UX only with evidence; r8 remains the working baseline |
+
+The exact failing Termux exports (`test.hfxsave` and
+`HeroFighterX_save.hfxsave`) were not supplied to ChatGPT. Synthetic
+reproductions are explicitly distinguished from these original files.
+
+### T2 — Phase 9 engineering record
+
+Commit [9337427](https://github.com/Jackie-SDX/SnapDragon/commit/9337427dce53240cc3dfaa5bf1e8ece49cdc20bf).
+Five changed paths: editor, test suite, this README, and new separate
+`proof/HeroFighterX_maxed_phase9.hfxsave/.txt`.
+
+1. Retrieved exact checkpoint editor (69,511 bytes), test suite
+   (28,824 bytes), README (37,759 bytes), HFXFormat.as (19,446 bytes),
+   HFXBackup.as (45,629 bytes), 3,594-byte real SOL fixture, and old
+   maxed proof assets. Ran untouched baseline: 76 passed / 0 failed
+   under Composio Remote Workbench Python 3.13.18.
+2. Identified Reader.array rejection of any associative section; added
+   AmfArray, separate dense/named representations, reader/writer
+   support, text parser/rendering, type-strict comparison and cycle
+   checks. Plain arrays retain the original list type. Anonymous
+   object trait references supported. String-reference and malformed
+   fixtures tested; aliases/sealed/externalizable/other unsupported
+   AMF3 types remain rejected. Noncyclic shared object identity is not
+   retained by text, an existing limitation. No blanket claim of
+   losslessness across arbitrary AMF3.
+3. Changed encoder selection precedence: explicit compatible format,
+   recognized output extension, decoded source header, then SOL
+   fallback. Conflicting explicit suffix/format fails; verify detects
+   mislabeled containers; input text cannot be overwritten by encode.
+   HFXSAVE1 magic checked separately from semantic round-trip.
+4. Marked ann/iha optional (announcement/ad metadata), retained required
+   schema/type checks, preserved unknown fields with an honest warning
+   rather than asserting the game always drops them. Revalidated
+   structural correctness after auto-fix. Existing hero/card/stage
+   consistency behavior retained. In-place row filling preserves named
+   properties.
+5. Inspected r8 source contract: HFXFormat.exportPayload writes magic
+   plus ByteArray AMF3 object; importPayload checks magic, wellFormed
+   then readObject. Walker accepts associative arrays and trait refs.
+   HFXBackup.onPicked distinguishes open, read, parse, apply and reports
+   "Imported! Restart the game." Error #3003 can occur at file I/O before
+   parsing. No live AIR run in this pass.
+6. Original maxed proof had act_reached=40, tutorial_done=0,
+   intro_done=false. Added --finish-tutorial and --complete-through-act;
+   warn about advanced progress with unfinished flags. The new proof
+   changes only tutorial_done to 10 and intro_done to true; 3,602 bytes,
+   SHA-256
+   `c3ed298cd16f1f2a156758819ad1f7bcc412ddc54a75aa2d5f853e531c1eaace`.
+   Verify structure OK, semantic and byte-identical round-trip, no
+   consistency notes. Old proof retained byte-for-byte. New proof not
+   imported on device.
+7. Regression history: first test insertion had an unbound local H
+   import; corrected. Intermediate codec battery 99/99. New tutorial
+   warning caused three old assertions expecting zero warnings to
+   fail (100 passed, 3 failed); tests revised to require exactly the
+   expected warning, not suppress unrelated errors. Final 103/103.
+   Clean ZIP extraction independently reran 103/103.
+8. Package HFX-save-tool-phase9.zip: 77,004 bytes, SHA-256
+   `0bae2b404d9b3a330c35c46308bde91238cf78a55446989ad79487dfb91f3156`;
+   editor, suite, README, decoded example, 699-line diff, fixture,
+   original proof and separate new proof. Commit performed on the
+   existing session branch with no force and zero retries, after
+   checking baseline head. Final remote sandbox verification crashed;
+   branch head and commit diff were checked via native GitHub, and the
+   ZIP was recovered and uploaded. Historic release assets were not
+   replaced. Package link was delivered in chat; temporary service
+   URLs are not permanent repository releases.
+
+### T3 — clarification of user requirements after Phase 9
+
+User explicitly asked whether tests were executed, whether individual
+battle prerequisites were implemented, whether early hero unlocks work
+and what happens on the later normal reward, and whether r8/r9 had been
+inspected. Answer: actual sandbox Python tests; not Termux, Android,
+Ruffle or Dots. Battle-level prerequisite inference was not yet complete.
+Direct hero editing works at the save-data level; duplicate reward path
+not proven. Source files were inspected, not APK bytes. r8 is the APK,
+Phase 9 is editor development (not r9). User then granted full autonomy
+for substantial further work.
+
+### T4 — Phase 10 engineering record
+
+Commit [94d74c9](https://github.com/Jackie-SDX/SnapDragon/commit/94d74c969d02ebc72bd7cfb63dd30a036152eab9).
+Three changed paths (editor, suite, README). Baseline rerun: 103/103.
+
+- Read prior bytecode-investigation evidence. Methods reported: 178
+  configuration, 180 rule parameters, 280 load, 282 CheckHeroLeft_star,
+  306 GetHeroWithId, 307 GetHeroWithStar, 343 ReplaceGameProgress,
+  344 EarnGameProgress, 4681 clear/reward flow, 4705 tutorial finish.
+  Other reported star-grant call sites include 4669, 4691, 4794.
+  A stage rule can request a 3/4/5-star hero; 255 is reported default
+  no-award sentinel. These were old investigation findings, not new
+  disassembly. In particular, exact state filters, star tiers,
+  eligibility/selection, duplicate reward, all per-stage rule mappings
+  and mode/counter/difficulty meanings remain to be verified.
+- Removed misleading provisional column names from decoded row notes.
+  Retained earlier story hint-derived forward hero repairs (including
+  unresolved hard-difficulty condition for Legge/Vivian); no reverse
+  hero-to-act assumption. Do not confuse 40 storage rows and 16 cells
+  with the actual number of playable acts or battles.
+- Named --set-hero NAME=LEVEL supports 22 canonical names, case
+  insensitive, Hester alias for heater, 0..50, repeated distinct
+  targets. Raises finite caps if necessary, preserves unrelated fields.
+  Rejects duplicate names/aliases and invalid inputs. Zero-level edits
+  may be reversed by existing tutorial/story coherence rules.
+- --complete-through-battle A:B --battle-column C and
+  --infer-battle-progress --battle-column C implement an **opt-in
+  hypothetical sequential counter policy**, not a verified HFX layout.
+  Acts 1..A-1 filled via existing repairs, selected counter increased
+  to at least B, unrelated current-row cells and later rows unchanged.
+  Existing greater progress not lowered. Explicit target completes
+  tutorial; inference alone preserves flags. Column must be supplied;
+  invalid rows/counter values/parameters rejected. Default encode
+  does not use this policy. Test column 4 is synthetic, not a fact.
+- --infer-completed-acts handles whole 16-cell rows of 17 without any
+  column guess; a single 17 is not a fully cleared row.
+- progress-diff compares two decoded real save snapshots, reports raw
+  stage coordinates, hero/card values, relevant flags/counters and
+  cache change, omits player identifiers. Compare consecutive clear
+  events before choosing a counter policy; single comparison may be
+  ambiguous. --dry-run validates without writing. Atomic output uses
+  temporary file, flush/fsync and replace after validation.
+- A connection dropped during patch execution; recovered working copy
+  and confirmed no duplicate patch. 103 original checks still passed,
+  new progression/hero tests reached 130/130, full-row checks brought
+  final 132/132. Clean ZIP extraction reran 132/132.
+- Package HFX-save-tool-phase10.zip: 74,158 bytes, SHA-256
+  `695a9a23b3e65b18ed4c0d37fd48b05a32ba1b13ca8342589c0b65cb6a13d1ff`,
+  551-line unified diff, editor, tests, README, example, original
+  fixture and two previous proof saves. Branch head verified after
+  commit. Package uploaded; no release replacement, APK rebuild, merge,
+  or OpenCode run. Original working proof preserved.
+
+### T5 — APK acquisition attempts and decision to change laboratory
+
+The r8 release is asset 895059960 (58,082,001 bytes), published digest
+`b299d6c0dded590f7873d6ffd4deaaf5f5bb1b32556cd7cbd2873e62691765ca`.
+The metadata is verified; the following attempts did **not** establish a
+local APK with independently verified hash.
+
+| Attempt | Observed result |
+|---|---|
+| GitHub native release metadata / Composio asset metadata | Success; metadata only |
+| Composio GitHub proxy GET with Accept: application/octet-stream | 403, ToolRouterV2_ProxyExecutionDisabled (toolkit allow/deny list) |
+| Composio Remote Bash curl -fL with output in /mnt/files | HTTP 200, 58,082,001 reported bytes; next command found no APK |
+| Remote Workbench subprocess curl -fL to same location | Exit 23, HTTP 200 and expected bytes reported; Path.exists false |
+| Remote Bash retry with /tmp | Composio MCP returned HTTP 403 before successful verification |
+| Standalone E2B / Dots | No separately connected E2B tool; no Dot run invoked |
+
+The curl result indicates a reachable endpoint but not a persisted,
+valid file. The exact reason for the write failure is unverified.
+Do not treat metadata or byte counters as disassembly. No secret
+extraction, permission circumvention or public redistribution was
+attempted. The user suggested curl after the API failed; OpenCode had
+previously run inside GitHub Actions. The chosen next architecture is a
+dedicated conventional GitHub Actions workflow, ChatGPT directing via
+GitHub/Composio, without OpenCode AI credits. GitHub permissions,
+Actions minutes and toolchain availability still apply. User approved
+proceeding, explicitly requiring this README update first.
+
+### T6 — Phase 11 acceptance gates and continuity handoff
+
+1. Preserve branch and r8. Separate documentation commit first; then
+   narrowly scoped laboratory workflow/script, no unrelated workflows
+   modified. Prefer branch-scoped trigger, read-only token, bounded job,
+   no release publishing or APK changes.
+2. Fetch exact r8 release asset with authorized GitHub credentials if
+   needed; verify byte count and independently compute the published
+   SHA-256 before extraction. Record SWF names and hashes.
+3. Reuse committed ABC parser/disassembler; emit real method evidence
+   and call sites for reward, progress, stage rule and tutorial logic.
+   Distinguish method names/indices and byte offsets from interpretation;
+   don't infer a complete map from string hints alone.
+4. Re-run the full editor suite, collect logs and compact research
+   artifacts. Runtime/Ruffle test is a separate gate: run only when
+   actual compatible tooling is available, and report skips as skips,
+   not passes. No lengthy emulator gameplay.
+5. Determine exact battle counter/difficulty encoding, natural rewards
+   and duplicate-owned hero handling before enabling any unverified
+   defaults. Test actual saves and import on Redmi 15C separately.
+6. Still outstanding: Android Error #3003 stage, real failing files,
+   automatic repeated-export naming, complete star/hero/stage mapping,
+   earlier battle completion semantics, hard-difficulty gate, genuine
+   runtime refresh and import checks. Python 3.14/Termux not yet
+   directly tested. The 132-check suite proves tested editor behavior,
+   not complete game compatibility.
+7. This repository ledger is the durable takeover record. Do not
+   assume transient assistant memory or remote sandbox state persists.
+
