@@ -117,8 +117,13 @@ markers, no projector strings, no recoverable zlib streams).
 - `LIMITATIONS.md` — every gap/limitation of this run
 - `mod-batch-results.csv` — one row per analyzed entry (hashes, counts, risks, URLs)
 - `mod-batch-results.json` — full structured results incl. per-mod risk details
-- `results/` — committed per-mod `diff.txt` / `diff.html` / `diff.json.gz`
-  reports (+ `results/README.md` on the gzip format and how to regenerate)
+- `results/` — per-mod `diff.txt` / `diff.html` / `diff.json.gz` reports
+  (+ `results/README.md` on the gzip format and how to regenerate).
+  **Pruned from the working tree on 2026-12-17** (205 generated mod-diff
+  directories, ~346 MB, authorized branch cleanup): the `t*` directories
+  remain in git history, and `results/README.md` documents regeneration.
+  The retained `results/000_vanilla_self_diff/` control and the CSV/JSON
+  summaries above carry the actual results.
 
 ## Verdict for the employer
 
