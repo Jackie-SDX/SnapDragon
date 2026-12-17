@@ -213,7 +213,7 @@ if [[ "$model_name" == nvidia/* ]]; then
     echo "::error::NVIDIA_API_KEY is missing"
     exit 1
   fi
-  jq '.provider.nvidia = {npm:"@ai-sdk/openai-compatible",name:"NVIDIA NIM",options:{baseURL:"https://integrate.api.nvidia.com/v1",apiKey:"{env:NVIDIA_API_KEY}"},models:{"moonshotai/kimi-k3":{name:"Kimi K3"}}}' "$opencode_config_file" > "$opencode_config_file.tmp"
+  jq '.provider.nvidia = {npm:"@ai-sdk/openai-compatible",name:"NVIDIA NIM",options:{baseURL:"https://integrate.api.nvidia.com/v1",apiKey:"{env:NVIDIA_API_KEY}"},models:{"moonshotai/kimi-k3.1-pro":{name:"Kimi K3.1 Pro"}}}' "$opencode_config_file" > "$opencode_config_file.tmp"
   cat "$opencode_config_file.tmp" > "$opencode_config_file"
   rm -f "$opencode_config_file.tmp"
 fi
