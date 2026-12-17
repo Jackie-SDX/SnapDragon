@@ -959,3 +959,139 @@ proceeding, explicitly requiring this README update first.
 7. This repository ledger is the durable takeover record. Do not
    assume transient assistant memory or remote sandbox state persists.
 
+
+
+### T7 — Phase 11 laboratory implementation and first successful real r8 analysis
+
+Laboratory commit [8dd1ffd](https://github.com/Jackie-SDX/SnapDragon/commit/8dd1ffde7edecc589470790cb081ec2b1b076460)
+added `.github/workflows/hfx-laboratory.yml` and
+`research/hfx-backup/tools/hfx_lab.py`. The previous documentation-only
+commit [57c2e5e](https://github.com/Jackie-SDX/SnapDragon/commit/57c2e5e5aa10052d2d71262d54e574cb087821bf)
+was made first as requested; README grew 47,447 -> 62,336 bytes,
+242 appended lines, with the original bytes intact.
+
+The new workflow is narrowly scoped to pushes of its two files on
+oc/session-217, with a manual dispatch declaration (GitHub may require
+the workflow on the default branch for manual dispatch; no main change
+made). Read-only contents permission, checkout credentials not persisted,
+15-minute timeout, direct curl with authenticated gh release fallback,
+size/hash checks, Python 3.13 regression run, targeted disassembly and
+evidence-only artifact retained 14 days. It does not use OpenCode,
+modify APK or release assets, or upload whole APK/SWF binaries.
+The script uses the repository's existing SWF/ABC parser and resolves
+method owner traits, bytecode offsets, instruction matches and context,
+preserving hashes and completeness status. Relevant named methods and
+prior method-index candidates are dumped in full; other matching methods
+have contextual excerpts. No claim that all game code was interpreted.
+
+Local synthetic laboratory validation: script compiled and YAML parsed.
+Synthetic ZIP/SWF/ABC with four anchors and one matched instruction
+rejected under the real r8 hash gate, then extracted successfully with
+test-only expected hash and size. Initial isolated-parser test lacked
+container.py; loaded its actual repository dependencies and refreshed
+import caches, then the synthetic end-to-end test passed. The test-only
+hash override was not committed.
+
+**First laboratory run:**
+[50155028957](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50155028957),
+job 154662511536, push event, laboratory commit above. Job completed
+successfully on 17 Dec 2026 UTC. Observed results:
+
+| Gate | Result |
+|---|---|
+| Checkout and Python setup | PASS |
+| Existing regression battery | 132 passed / 0 failed |
+| Download / exact size / SHA-256 | PASS, 58,082,001 bytes; digest matches r8 |
+| SWF/ABC parsing | PASS, 27 SWF entries, 0 parse errors |
+| Game ABC identification | swf5-abc0, all four required anchors found |
+| Targeted disassembly | 78 relevant methods, 1,387 matching instructions; all 78 complete |
+| Ruffle runtime gate | SKIPPED, compatible Ruffle/Flex/config/Xvfb not provisioned |
+| Evidence artifact | Uploaded and separately retrieved/verified in ChatGPT container |
+
+The main game SWF is assets/HeroFighterX_FullVer.swf, FWS v28,
+35,021,797 bytes, SHA-256
+`f066ae625826d2976d5d378e069f9c268a6e86ac9cabfa97927a7304562e9713`.
+Its ABC is 1,384,044 bytes, SHA-256
+`80087e89dc59d3bc97f21b714bcb257d30a84873f208fffe85da04fd8c7bf152`,
+5,636 methods, 5,165 method bodies, 896 classes. This is independently
+extracted evidence from the actual r8 release bytes, not metadata alone.
+
+Evidence archive:
+[17163121944](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50155028957/artifacts/17163121944),
+376,266 bytes, SHA-256
+`d793eb4ff447bba5b8ef3ce9b4c3e6b3f86e76285e9cb70d63cf8a7c5c6fae85`.
+Download through native GitHub connector succeeded; local archive hash
+matches GitHub. Contains manifest, method index, instruction references,
+selected full method disassemblies, Python test log, runtime-skip log
+and APK hash record. Artifact expires 31 Dec 2026; workflow can regenerate
+it. Node 20 action deprecation warning observed (runner used Node 24);
+not a test failure. Runtime gate's successful step status only means
+the skip-reporting step ran, not that AIR/Ruffle passed.
+
+#### Verified reward behavior — supersedes prior uncertainty
+
+Direct review of downloaded evidence, swf5-abc0:
+
+- #282 CheckHeroLeft_star at 001b–0039: candidate state != 'a'
+  AND candidate stars == requested tier; returns true on match, false
+  after exhaustion. Already available heroes do not satisfy this check.
+- #306 GetHeroWithId at 000f–001c branches to 00d8 returnvoid if
+  target state == 'a'. Otherwise writes c=level*1000, lv, lc from
+  GetLevelCap, state='a', persists pow_c/pow_lc, flushes. Thus direct
+  grant does not overwrite an already available hero.
+- #307 GetHeroWithStar: minimum grant level 2 (0021–002b);
+  five-star branch explicitly checks Yaga (0034–0043), Iczzy/Raye/Heater
+  (0113–0152), and Livermore (01c4–0217). It shuffles candidate
+  arrays, then checks state != 'a' and matching stars at 0353–0381
+  before grant. Other tiers use normal/referral sequences and the same
+  state/star test at 04d3–0501. If no candidate, returns 'lucas'
+  (0488/0612) without executing the grant branch. Existing owned
+  heroes are not reset by these verified grant paths.
+- #178 cinit contains normal and referral hero sequences at
+  04b1–0500; five-star pool and three-hero subset at 0503–052b.
+  Special five-star choices are not simply one fixed hero per act.
+- #180 SetRuleParameters at 0319–035a actually handles 3, 4, 5
+  **and 6** star reward rules; 035d–0379 checks remaining candidates
+  and sets 255 when none are eligible. Earlier descriptions omitted
+  the six-star rule. #4681 GamePlayRun 3e6c–3eb0 checks
+  add_hero_when_clear and CheckHeroLeft_star before GetHeroWithStar.
+- Conclusion for early unlock: a later normal reward can go to another
+  eligible hero rather than resetting the already available hero, or
+  be skipped when no candidates remain. This is static evidence for
+  these functions, not a real gameplay test of every reward path.
+
+#### Verified progress encoding — critical correction to Phase 10
+
+- #376 Game::C cinit at 00a5–00c7 initializes tutorial=0, duel=1,
+  mission=2, story=3, battle=4. #178 creates stages 40x16 at 08f7–08fb.
+- #4681 GamePlayRun 3b3d–3b86 compares stages[playing_act][playing_mode]
+  against playing_round+2 and increases the cell to that value if
+  lower. 3ce1–3d03 compares the zero-based round against the
+  stage_setting[act][mode].length-1. This is a highest-unlocked-round
+  encoding: 0 locked, 1 first round available, 2 first round cleared,
+  3 second cleared, 4 third cleared. For Act 5 Battle 3, actual
+  zero-based cell stages[4][4] must reach **4**, not 3.
+- #4681 4176–43b9 walks stage_setting[act][mode][round] and checks
+  prerequisite mode and round in entries [2] and [3]; it can unlock
+  another mode by setting a previously zero cell to 1. 3fad–40be
+  also checks non-story prerequisites before opening story.
+  4444–4514 advances act_reached in story completion flow and saves.
+  need_hard_beat is updated in the nearby training/story branches;
+  full difficulty semantics still require analysis.
+- **Do not use the hypothetical Phase 10 battle-counter commands on
+  real saves yet.** They used B directly, not B+1, and did not model
+  cross-mode stage_setting prerequisites. The verified mode number
+  and encoding must replace that policy; reconstruct stage_setting
+  (initialized in #178 through 40ab) and actual round bounds first.
+  Default Phase 10 encode does not activate that hypothetical policy.
+  Full-row inference and named hero edits remain separate.
+
+Next engineering gate: extract the stage_setting literal, model actual
+cross-mode dependency closure and reward rules (including variable
+round counts and tier 6), repair the editor's off-by-one experimental
+policy, add real bytecode-derived tests and run both regression and
+runtime gates. Do not declare the overall project complete merely
+because the static laboratory run passed. No r9 APK built, no main
+merge, no OpenCode credit used. The user still needs genuine
+device-save and import acceptance.
+
