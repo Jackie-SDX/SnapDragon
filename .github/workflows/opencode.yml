@@ -192,7 +192,7 @@ jobs:
         continue-on-error: true
         env:
           ATTEMPT: '1'
-          MODEL: ${{ vars.OPENCODE_MODEL || 'opencode/mimo-v2.6-flash-free' }}
+          MODEL: opencode/deepseek-v4.1-flash-free
           TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
           INITIAL_SHA: ${{ steps.initial_state.outputs.sha }}
