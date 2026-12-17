@@ -262,6 +262,36 @@ aapt dump xmltree hfx6.apk AndroidManifest.xml | grep -i debuggable # 0xffffffff
 
 Install (fresh-key rule): `pm uninstall air.com.martialstudio.herofighterx1` first when the signing key changed, then `pm install …`.
 
+### 6b. armv7 (32-bit) variant build — 2026-12-17 (added for the friend's older phone)
+
+Same recipe, three deltas — no ffdec/transform re-run needed because **the official armv7 stock's inner SWF is byte-identical to the armv8 stock's** (`e02c8ae7…`), so r6's already-transformed SWF applies as-is:
+
+```bash
+# 1. stock: HF Empire's official 32-bit APK
+#    https://www.mediafire.com/file/tzlxwfckd5ep9l4/HeroFighterX_FullVer-armv7.apk/file
+#    51,554,303 B, sha256 45d1b125a132f3a8ca79166eba0f728f5e9feb4ed560b28c23e166a7fdf8edd2
+#    (verify: unzip -p … assets/HeroFighterX_FullVer.swf | sha256sum == armv8 stock's)
+
+# 2. decode + drop r6's patched SWF in place (identical bytes, no transform)
+java -jar dl/apktool.jar d dl/HeroFighterX_FullVer-armv7.apk -o tree7 -f
+cp patched/HeroFighterX_FullVer.swf tree7/assets/ # r6's 435313e7… SWF
+
+# 3. airgate license patch — patterns are ABI-portable (same AIR 51.2.2.6 ABC);
+#    patched the 32-bit lib/armeabi-v7a/libCore.so cleanly → 2510a862bbb2be77…
+#    (repo airgate.py hardcodes lib/arm64-v8a/ — used a driver script instead)
+python3 airgate_driver7.py tree7/assets/lib/armeabi-v7a/libCore.so
+
+# 4. build + align + sign  (same flags as §6; NEW keystore: DN CN=HFX Save Export Build ARM7)
+java -jar dl/apktool.jar b tree7 -o hfx7.apk
+dl/android-16/zipalign -f -P 16 4 hfx7.apk hfx7-aligned.apk
+java -jar dl/android-16/lib/apksigner.jar sign --ks hfx.jks … # v1/v2/v3 = true
+
+# 5. artifact: 51,604,766 B, sha256 6c417e8178a37c53b8b43adfccead7d15f6bbf21eb764d003a74b14eeaef54ba
+#    shipped as hfx6-armv7.apk on the r6 release (alongside hfx6.apk)
+```
+
+**Verification (redroid Android 15, 32-bit profile `armeabi-v7a,armeabi`):** install → boot (6/6 AdobeAIR extensions "Loading … on Android-ARM", zero AS3 errors) → cover → music-cheat → map (mean RGB 169,145,118 = known map class) → Options (194,176,119) → EXPORT alert (130,112,83) → IMPORT → **app scheduled its exit to the launcher** (pid gone, focus = QuickstepLauncher) → relaunch → straight to the map with progress (no fresh-install onboarding battle = imported `stages` present). Emulator quirks hit en route: a one-time Android **`DeprecatedAbiDialog`** ("built for an older version…") over 32-bit apps — dismiss with Back; and redroid's `vulkan.pastel.so` present-queue hang froze frames once (main thread stuck in `eglSwapBuffers → vkQueueWaitIdle`) — force-stop + relaunch recovered; both are emulator artifacts, not APK defects.
+
 ## 7. Toolchain & environment
 
 | Tool | Version / detail |
@@ -270,8 +300,8 @@ Install (fresh-key rule): `pm uninstall air.com.martialstudio.herofighterx1` fir
 | JPEXS FFDec | 26.6.0 (`ffdec-cli.jar`) |
 | Android build-tools | r36 (`dl/android-16/`: `zipalign`, `lib/apksigner.jar`, `aapt`) — x86_64 binaries run on the aarch64 host via **qemu-user binfmt + `libc6:amd64`** |
 | JDK / python3 | host defaults (apksigner prints benign "restricted method" native-access warnings — verification still true) |
-| Emulator | `redroid/redroid:15.0.0-latest` container (Android 15, arm64), binderfs mounted, `wm size` 720×1280 physical / landscape 1280×720, **no adb** — all control via `sudo docker exec … /system/bin/sh -c 'input tap …; screencap …'` + `docker cp` |
-| Keystore | `hfx.jks` + `hfx.jks.pass` regenerated each wipe cycle; DN `CN=HFX Save Export Build, OU=Research, O=SnapDragon`; passphrase never printed |
+| Emulator | `redroid/redroid:15.0.0-latest` container (Android 15, arm64 host), binderfs mounted (`sudo modprobe binder_linux` + `mount -t binder binder /dev/binderfs` — host kernel lacks binder by default), `wm size` 720×1280 physical / landscape 1280×720; adb works after registering qemu-x86_64 binfmt (`:qemu-x86_64:…:/usr/bin/qemu-x86_64:PF` in `/proc/sys/fs/binfmt_misc/register` + `libc6:amd64`) — earlier cycles fell back to `docker exec … input tap/screencap` + `docker cp` |
+| Keystore | `hfx.jks` + `hfx.jks.pass` regenerated each wipe cycle; DN `CN=HFX Save Export Build, OU=Research, O=SnapDragon` (armv8 line) / **`CN=HFX Save Export Build ARM7`** (armv7 build — fresh key ⇒ switching versions needs uninstall-first); passphrase never printed |
 | Source APK | stock.apk re-downloaded per cycle (MediaFire fresh links; Composio sandboxes reset) and sha256-verified before use |
 
 ## 8. Release history r1 → r7
@@ -398,6 +428,8 @@ force-stop → start → wait 16–17 s → tap (135,670) ×13 → tap (640,60) 
 | 13 | **User device tests (r5)** | export → clear data → import; clipboard text deleted → import; uninstall+reinstall → import | ✅ all restored to the exact stopping point — prompted the Q1 clipboard-mechanics answer ([feedback](https://github.com/Jackie-SDX/SnapDragon/issues/156#issuecomment-7795871439), [answer](https://github.com/Jackie-SDX/SnapDragon/issues/156#issuecomment-7798951492)) |
 | 14 | UI regression (r6) | export **and** import exercised at repositioned buttons | ✅ both handlers fire at the new coordinates |
 | 15 | Release hygiene | asset upload → download-back hash | ✅ sizes/hashes recorded in §8 and release notes |
+| 16 | **armv7 build integrity** | stock SWF hash vs armv8 stock; zipalign/apksigner/metadata; inner SWF + libCore hashes | ✅ stock SWFs byte-identical (`e02c8ae7…`); hfx7.apk `6c417e81…` v1/v2/v3 true, minSdk 21/target 36, only `lib/armeabi-v7a/`; SWF `435313e7…` (= r6), libCore `2510a862…` |
+| 17 | **armv7 end-to-end (redroid 32-bit profile)** | install → boot → cheat → map → Options → EXPORT alert → IMPORT → exit → relaunch | ✅ 6/6 ANE extensions on `Android-ARM`, 0 AS3 errors; import scheduled exit to launcher; relaunch went straight to the map with progress (imported `stages` present) |
 
 ## 12. What was NOT tested (honest scope)
 
@@ -500,6 +532,38 @@ The game reads the SharedObjects once at boot (`frame1` → `Global.so`). Applyi
 | Codes hand-edited | ❌ | `ham` integrity field travels verbatim; structure checks will reject mangled codes — never edit, only copy whole |
 | Older code into a *future* build that added new save keys | ⚠️ caveat | import replaces the whole key set; keys the old code never had would be left unset (the game re-initializes them, but progress in *new* systems wouldn't be in an old code) — keep codes from the build line you actually play |
 
+### Device compatibility — why one phone refused to install (and the fix)
+
+Two facts govern installability:
+
+| | `hfx6.apk` (arm64) | `hfx6-armv7.apk` (armv7) |
+|---|---|---|
+| CPU required | **64-bit ARM** (arm64-v8a) | **32-bit ARM** (armeabi-v7a) — also runs on 64-bit phones |
+| Android required | 5.0+ (minSdk 21) | 5.0+ (minSdk 21) |
+| Stock base | HF Empire `…armv8.apk` (`2c77513f…`) | HF Empire `…armv7.apk` (`45d1b125…`) |
+
+The stock APK itself ships in these two official variants ([HF Empire thread tid 380](https://hf-empire.com/forum/showthread.php?tid=380): *"64-bit (armv8) – Recommended for most users (Android 7.0+, 2017+)"* / *"32-bit (armv7) – Use only if the above doesn't install or crashes"*). Our first builds only patched the armv8 variant, so a phone with a **32-bit-only CPU** (common on older/budget devices) failed with `INSTALL_FAILED_NO_MATCHING_ABIS` / "App not installed" — that's almost certainly what happened on the friend's other phone. The armv7 build solves it: same game, same `HFXSAVE1:` feature (byte-identical inner SWF), 32-bit runtime.
+
+Two install caveats still to check on any refusing phone:
+1. **A stock HFX install already present** → signature mismatch → "App not installed". Fix: uninstall stock first (export/progress note: stock progress can't cross over — import a save code instead).
+2. On the armv7 build Android shows a one-time **"DeprecatedAbiDialog"** ("app was built for an older version…") — that's the OS nagging about 32-bit apps; dismiss with Back/OK. It is not an error.
+
+Since every build in this line is signed with a fresh key, **switching versions = uninstall first, then install** — export your save code before switching, import after.
+
+### Field FAQ (plain English)
+
+**Q — What happens if I hand-edit a save code and import it?**
+Most edits get caught and nothing happens: the code is Base64(zlib(data)), so flipping a random character usually either breaks Base64, trips zlib's checksum, or leaves a plain object that fails the `player_id`/`act_reached` sanity gate → you get *"Save code is corrupted."* or *"Clipboard data is not a valid HFX save."* and **your current save is untouched** (the snapshot + gates run before anything is applied). To actually load an edited save you'd have to re-encode a valid zlib/Base64 payload with consistent fields — possible in principle, but then the game's own `ham` integrity field (derived from `gem`) travels mismatched, and what the game does with that is untested (worst case: weird gem/energy behaviour, not a crash — the data is inert text, it cannot harm the phone). Net: casual edits = safe rejection; deliberate forgeries = loaded, but the game may notice. Don't edit codes; treat them like a save file you copy whole.
+
+**Q — Does it read the normal clip stored in my Gboard clipboard?**
+Yes — same clipboard. The game asks Android for "the current clipboard text", which is exactly the primary clip Gboard shows and the one its clipboard-history entries become when you tap them. Gboard's *history* is Gboard's own private diary of past copies; the game doesn't read Gboard directly — it reads the OS clipboard. So: copy the code (from history or anywhere) → it's the current clip → import works. Deleting text you pasted elsewhere doesn't change the current clip; copying other text over it does.
+
+**Q — Where does RESTORE LAST restore from?**
+Not the clipboard — from a private snapshot file inside the game's own storage (`heroFighterXSnap` SharedObject). The game automatically snapshots itself every time it goes to the background and right before every import; RESTORE LAST applies the newest of up to 5 stored snapshots. It's device-local: uninstalling or clearing data wipes it (export before wiping). Codes you receive from friends never touch it.
+
+**Q — (Ethics, no action needed) People could share an "all stages cleared" code and skip the whole game — thoughts?**
+Nothing to worry about, and nothing we should bolt on. Save sharing is as old as gaming (Game Genie, save files, save editors) and this is a single-player, offline experience: a shared code only affects the person who imports it — it can't touch anyone else's game, there's no leaderboard or competitive surface being polluted, and the code is inert text (sanity-gated, snapshot-before-apply) so it carries no risk to devices. Some players want the journey; some want to try the endgame or recover from a broken save — a shared code serves the second group without harming the first. Adding checks or friction to prevent it would only punish legitimate backup/transfer use (the very thing the feature exists for) and would be trivially bypassable anyway (the format is documented right here). If HFX ever gains online rankings, THAT would be the moment to care about save authenticity — until then, sharing clear-codes is just friends trading save files.
+
 ### Alternative: file-level backup (ADB)
 
 The debuggable build also allows copying the raw `.sol` files between devices with adb (Appendix A). The clipboard code is the primary, PC-free path; the tar method is the power-user fallback.
@@ -521,6 +585,7 @@ The debuggable build also allows copying the raw `.sol` files between devices wi
 - r5 release evidence: [#7790332517](https://github.com/Jackie-SDX/SnapDragon/issues/156#issuecomment-7790332517)
 - User on-device test feedback + the two questions: [#7795871439](https://github.com/Jackie-SDX/SnapDragon/issues/156#issuecomment-7795871439)
 - r6 release + Q1/Q2 answers: [#7798951492](https://github.com/Jackie-SDX/SnapDragon/issues/156#issuecomment-7798951492)
+- **armv7 (32-bit) build + Q1–Q4 plain-English answers (both APK links)**: [#7803219842](https://github.com/Jackie-SDX/SnapDragon/issues/156#issuecomment-7803219842)
 
 **Releases:** [r1](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-15) · [r2](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-15-r2) · [r3](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-16-r3) · [r4](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-16-r4) · [r5](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-17-r5) · [r6](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-17-r6) · [r7 (parallel #217 line)](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-17-r7)
 
