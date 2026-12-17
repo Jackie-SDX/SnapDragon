@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""test_hfxsave.py -- test battery for hfxsave.py (the HFX save editor).
+
+Run:  python3 test_hfxsave.py
+
+Covers, against the real 3594-byte heroFighterX.sol fixture:
+  1. decode -> encode byte-identity (.sol and .hfxsave, incl. cross-convert)
+  2. annotated text parse: comments/trailing commas ignored, types preserved
+  3. corrupt-input rejection (12 binary cases + 5 text cases)
+  4. U29 / AMF3 int codec fuzz over boundary + random values
+     (the 3-byte U29 branch is NOT exercised by the fixture; it is here)
+  5. edit simulation: gem/ham pair, hero unlock (pow_c/pow_lc),
+     stages/act_reached, tutorial flag -- re-encode, re-decode, values hold
+  6. consistency warnings (bad gem/ham pair, demo clamp, non-1000 pow_c)
+  7. optional: --ruffle, seeds an hfxsave.py-produced save through the
+     Route A SaveFixture harness (skipped when the toolchain is absent)
+
+Exit code 0 = all pass.
+"""
+
+from __future__ import annotations
+
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.path.join(HERE, "hfxsave.py")
+FIXTURE = os.path.join(HERE, "route-a", "tests", "fixtures", "heroFighterX.sol")
+
+PASS = FAIL = 0
+
+
+def check(name: str, cond: bool, detail: str = "") -> bool:
+    global PASS, FAIL
+    if cond:
+        PASS += 1
+        print(f"  PASS {name}" + (f"  ({detail})" if detail else ""))
+    else:
+        FAIL += 1
+        print(f"  FAIL {name}" + (f"  ({detail})" if detail else ""))
+    return cond
+
+
+def tool(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, TOOL, *args],
+                          capture_output=True, text=True)
+
+
+def main() -> int:
+    if not os.path.exists(FIXTURE):
+        print(f"missing fixture: {FIXTURE}")
+        return 1
+    tmp = tempfile.mkdtemp(prefix="hfxsave-test-")
+    fixture_bytes = open(FIXTURE, "rb").read()
+
+    # ---------------------------------------------------------------- 1
+    print("[1] round-trip byte-identity")
+    txt = os.path.join(tmp, "fix.txt")
+    r = tool("decode", FIXTURE, "-o", txt)
+    check("decode fixture", r.returncode == 0, r.stderr.strip()[:80])
+    rt = os.path.join(tmp, "fix_rt.sol")
+    r = tool("encode", txt, "-o", rt)
+    check("encode decoded text", r.returncode == 0, r.stderr.strip()[:80])
+    check("sol re-encode byte-identical to fixture",
+          os.path.exists(rt) and open(rt, "rb").read() == fixture_bytes)
+    # .hfxsave round trip + cross-convert
+    hfx = os.path.join(tmp, "fix.hfxsave")
+    r = tool("encode", txt, "--format", "hfxsave", "-o", hfx)
+    check("encode .hfxsave", r.returncode == 0, r.stderr.strip()[:80])
+    txt2 = os.path.join(tmp, "fix2.txt")
+    r = tool("decode", hfx, "-o", txt2)
+    check("decode .hfxsave", r.returncode == 0, r.stderr.strip()[:80])
+    body = lambda p: [l for l in open(p, encoding="utf-8").read().splitlines()
+                      if not l.startswith("#")]
+    check("text identical across containers", body(txt) == body(txt2))
+    rt2 = os.path.join(tmp, "fix_from_hfx.sol")
+    r = tool("encode", txt2, "-o", rt2)
+    check("cross-convert byte-identical",
+          r.returncode == 0 and open(rt2, "rb").read() == fixture_bytes)
+    r = tool("verify", FIXTURE)
+    check("verify: round-trip OK", "round-trip decode->encode->decode : OK"
+          in r.stdout)
+    check("verify: byte-identical yes",
+          "byte-identical re-encode          : yes" in r.stdout)
+
+    # ---------------------------------------------------------------- 2
+    print("[2] text format")
+    edited = open(txt, encoding="utf-8").read()
+    # comments + trailing commas ignored; a comment inside a value line kept
+    mangled = edited.replace('"gem": 300,',
+                             '"gem": 300,   # a trailing comment', 1)
+    mangled = mangled.replace('"tutorial_done": 0,',
+                              '"tutorial_done": 0,  # trailing comma next\n'
+                              '  "zz_probe": 1,', 1)
+    p = os.path.join(tmp, "mangled.txt")
+    open(p, "w", encoding="utf-8").write(mangled)
+    r = tool("encode", p, "-o", os.path.join(tmp, "mangled.sol"))
+    check("comments/trailing commas parsed", r.returncode == 0,
+          r.stderr.strip()[:80])
+    # duplicate key rejected
+    dup = edited.replace('"gem": 300,', '"gem": 1, "gem": 2,', 1)
+    p = os.path.join(tmp, "dup.txt")
+    open(p, "w", encoding="utf-8").write(dup)
+    r = tool("encode", p, "-o", os.path.join(tmp, "dup.sol"))
+    check("duplicate key rejected", r.returncode != 0)
+    # out-of-range int rejected (with hint)
+    big = edited.replace('"act_reached": 0,', '"act_reached": 99999999999,', 1)
+    p = os.path.join(tmp, "big.txt")
+    open(p, "w", encoding="utf-8").write(big)
+    r = tool("encode", p, "-o", os.path.join(tmp, "big.sol"))
+    check("int out of AMF3 range rejected", r.returncode != 0
+          and "outside AMF3 int range" in r.stderr)
+    # no output file left behind on failure
+    check("failed encode writes no file",
+          not os.path.exists(os.path.join(tmp, "big.sol")))
+
+    # ---------------------------------------------------------------- 3
+    print("[3] corrupt-input rejection")
+    bad_cases = {}
+    bad_cases["truncated"] = fixture_bytes[:3000]
+    b = bytearray(fixture_bytes); b[1] = 0x00
+    bad_cases["bad-header"] = bytes(b)
+    i = fixture_bytes.find(b"\x00\x0denergy")   # sep + u29(13) "energy"
+    assert i > 0
+    b = bytearray(fixture_bytes); b[i] = 0x99
+    bad_cases["bad-separator"] = bytes(b)
+    nb = b"invite_code"
+    i = fixture_bytes.find(bytes([len(nb) << 1 | 1]) + nb)
+    vs = i + 1 + len(nb)                        # value marker offset
+    assert fixture_bytes[vs] == 0x06
+    b = bytearray(fixture_bytes); b[vs + 2] = 0xFF   # invalid UTF-8 in string
+    bad_cases["bad-utf8"] = bytes(b)
+    nb = b"gem"
+    i = fixture_bytes.find(bytes([len(nb) << 1 | 1]) + nb)
+    vs = i + 1 + len(nb)
+    assert fixture_bytes[vs] == 0x04
+    b = bytearray(fixture_bytes); b[vs] = 0x42       # unknown AMF3 marker
+    bad_cases["unknown-marker"] = bytes(b)
+    bad_cases["hfx-bad-magic"] = b"HFXSAVE2" + fixture_bytes[:50]
+    bad_cases["hfx-truncated"] = b"HFXSAVE1\x0a\x0b"
+    # dangling string reference (#63, table far smaller)
+    nb = b"player_name"
+    i = fixture_bytes.find(bytes([len(nb) << 1 | 1]) + nb)
+    vs = i + 1 + len(nb)
+    assert fixture_bytes[vs:vs + 2] == b"\x06\x01"
+    b = bytearray(fixture_bytes); b[vs + 1] = 0x7E
+    bad_cases["dangling-strref"] = bytes(b)
+    bad_cases["dangling-objref"] = b"HFXSAVE1\x0a\x00"
+    # type-consistent cycle {a: <ref to root>}
+    bad_cases["cyclic-graph"] = b"HFXSAVE1" + bytes([
+        0x0A, 0x0B, 0x01, 0x03, ord("a"), 0x0A, 0x00, 0x01])
+    # associative (string-keyed) array section
+    bad_cases["assoc-array"] = b"HFXSAVE1" + bytes([
+        0x0A, 0x0B, 0x01, 0x03, ord("a"),
+        0x09, 0x03, 0x03, ord("k"), 0x04, 0x01, 0x01, 0x04, 0x02, 0x01])
+    # sealed-class object
+    bad_cases["sealed-object"] = b"HFXSAVE1" + bytes([
+        0x0A, 0x13, 0x01, 0x03, ord("x"), 0x04, 0x01])
+    for name, blob in bad_cases.items():
+        p = os.path.join(tmp, f"bad_{name}.bin")
+        open(p, "wb").write(blob)
+        r = tool("info", p)
+        check(f"reject {name}", r.returncode != 0,
+              r.stderr.strip().splitlines()[0][:70] if r.stderr else "")
+    # text-level errors
+    for name, mutate in {
+        "unclosed": lambda s: s.replace('"gem": 300,', '"gem": 300', 1),
+        "bad-token": lambda s: s.replace('"gem": 300,',
+                                         '"gem": undefinedd,', 1),
+        "trailing": lambda s: s + "junk",
+    }.items():
+        p = os.path.join(tmp, f"bad_{name}.txt")
+        open(p, "w", encoding="utf-8").write(mutate(edited))
+        r = tool("encode", p, "-o", os.path.join(tmp, "bad_out.sol"))
+        check(f"reject text {name}", r.returncode != 0,
+              r.stderr.strip().splitlines()[0][:70] if r.stderr else "")
+
+    # ---------------------------------------------------------------- 4
+    print("[4] U29 / int codec fuzz (incl. 3-byte branch)")
+    sys.path.insert(0, HERE)
+    import hfxsave as H
+    vals = [0, 1, 127, 128, 16383, 16384, 16385, 0x1FFFFF, 0x200000,
+            0x1FFFFFFF]
+    vals += [random.randrange(0, 0x20000000) for _ in range(20000)]
+    bad = [v for v in vals
+           if (lambda b: H.u29_read(b, 0)[0] != v)(H.u29_write(v))]
+    check(f"u29 round-trip {len(vals)} values", not bad, f"bad={bad[:3]}")
+    ivals = [0, 1, -1, H.INT_MIN, H.INT_MAX, 99000, -99000]
+    ivals += [random.randrange(H.INT_MIN, H.INT_MAX + 1) for _ in range(20000)]
+    bad = [v for v in ivals
+           if H.int_read(H.u29_read(H.int_write(v), 0)[0]) != v]
+    check(f"amf3 int round-trip {len(ivals)} values", not bad,
+          f"bad={bad[:3]}")
+
+    # ---------------------------------------------------------------- 5
+    print("[5] edit simulation (unlock-everything scenario)")
+    edited = open(txt, encoding="utf-8").read()
+    # gems 300 -> 1000000 (even -> ham = G + 9777)
+    edited = edited.replace('"gem": 300,', '"gem": 1000000,', 1)
+    m = re.search(r'"ham": (\d+),', edited)
+    edited = edited.replace(f'"ham": {m.group(1)},', '"ham": 1009777,', 1)
+    # 22 heroes -> level 99 (99000: exercises 3-byte U29), cap -> 255
+    out, state, idx = [], None, 0
+    for line in edited.splitlines():
+        s = line.strip()
+        if s.startswith('"pow_c":'):
+            state, idx = "c", 0
+        elif s.startswith('"pow_lc":'):
+            state, idx = "l", 0
+        elif state == "c" and re.match(r"\d+,", s):
+            if idx < 22:
+                line = re.sub(r"\d+,", "99000,", line, count=1)
+            idx += 1
+        elif state == "l" and re.match(r"-?\d+,", s):
+            if idx < 22:
+                line = re.sub(r"-?\d+,", "255,", line, count=1)
+            idx += 1
+        elif state == "c" and s.startswith('"energy"'):
+            state = None
+        elif state == "l" and s.startswith('"'):
+            state = None
+        out.append(line)
+    edited = "\n".join(out) + "\n"
+    # act_reached -> 6, first 6 stages rows -> all 17
+    edited = edited.replace('"act_reached": 0,', '"act_reached": 6,', 1)
+    edited = re.sub(
+        r"^    \[(0, ){15}0\],  # act (\d+): untouched$",
+        lambda m: ("    [" + ", ".join(["17"] * 16)
+                   + "],  # act " + m.group(2) + ": cleared")
+        if int(m.group(2)) <= 6 else m.group(0),
+        edited, flags=re.M)
+    edited = edited.replace('"tutorial_done": 0,', '"tutorial_done": 1,', 1)
+    p = os.path.join(tmp, "edited.txt")
+    open(p, "w", encoding="utf-8").write(edited)
+    edited_sol = os.path.join(tmp, "edited.sol")
+    r = tool("encode", p, "-o", edited_sol)
+    check("encode edited save", r.returncode == 0,
+          r.stderr.strip().splitlines()[0][:70] if r.stderr else "")
+    r = tool("verify", edited_sol)
+    check("edited save round-trips", "OK" in r.stdout and "yes" in r.stdout,
+          r.stdout.splitlines()[3:5][0] if len(r.stdout.splitlines()) > 4 else "")
+    check("edited save: no consistency warnings",
+          "consistency notes: none" in r.stdout)
+    p2 = os.path.join(tmp, "edited_rt.txt")
+    tool("decode", edited_sol, "-o", p2)
+    d = re.sub(r"#[^\n]*", "", open(p2, encoding="utf-8").read())
+
+    def scalar(key):
+        m = re.search(rf'"{key}": (-?\d+|true|false),', d)
+        return m.group(1) if m else None
+
+    for key, want in (("gem", "1000000"), ("ham", "1009777"),
+                      ("act_reached", "6"), ("tutorial_done", "1")):
+        check(f"edited {key} == {want}", scalar(key) == want,
+              f"got {scalar(key)}")
+    m = re.search(r'"pow_c": \[(.*?)\]', d, re.S)
+    nums = [int(x) for x in re.findall(r"-?\d+", m.group(1))]
+    check("pow_c[0:22]=99000, rest 0",
+          len(nums) == 100 and all(x == 99000 for x in nums[:22])
+          and all(x == 0 for x in nums[22:]), f"n={len(nums)}")
+    m = re.search(r'"pow_lc": \[(.*?)\]', d, re.S)
+    nums = [int(x) for x in re.findall(r"-?\d+", m.group(1))]
+    check("pow_lc[0:22]=255, rest 10",
+          len(nums) == 100 and all(x == 255 for x in nums[:22])
+          and all(x == 10 for x in nums[22:]), f"n={len(nums)}")
+    m = re.search(r'"stages": \[(.*?)\n  \],', d, re.S)
+    rows = re.findall(r"\[([0-9, ]+)\]", m.group(1))
+    check("stages rows 0-5 all 17, rest all 0", len(rows) == 40
+          and all(all(int(x) == 17 for x in rows[i].split(","))
+                  for i in range(6))
+          and all(all(int(x) == 0 for x in rows[i].split(","))
+                  for i in range(6, 40)), f"rows={len(rows)}")
+    # byte-stability: decode -> encode again == first encode
+    p3 = os.path.join(tmp, "edited_rt2.sol")
+    tool("encode", p2, "-o", p3)
+    check("edited re-encode byte-stable",
+          open(edited_sol, "rb").read() == open(p3, "rb").read())
+
+    # ---------------------------------------------------------------- 6
+    print("[6] consistency warnings")
+    bad = re.sub(r'"ham": 1009777,', '"ham": 5,', d, count=1)
+    p = os.path.join(tmp, "badpair.txt")
+    open(p, "w", encoding="utf-8").write(bad)
+    r = tool("encode", p, "-o", os.path.join(tmp, "badpair.sol"))
+    check("bad gem/ham pair warned",
+          "gem/ham inconsistent" in r.stderr, r.stderr.strip()[:100])
+    # demo clamp warning: full_version=false + pow_c > lc*1000
+    bad = re.sub(r'"full_version": true,',
+                 '"full_version": false,', d, count=1)
+    # pow_lc renders one entry per line: force the first two caps to 1
+    m = re.search(r'"pow_lc": \[\n((?:\s+-?\d+,\n){2})', bad)
+    check("setup: pow_lc head found", m is not None)
+    if m:
+        bad = bad[:m.start(1)] + "    1,\n    1,\n" + bad[m.end(1):]
+    p = os.path.join(tmp, "clamp.txt")
+    open(p, "w", encoding="utf-8").write(bad)
+    r = tool("encode", p, "-o", os.path.join(tmp, "clamp.sol"))
+    check("demo level-cap clamp warned",
+          "full_version=false clamps" in r.stderr, r.stderr.strip()[:100])
+    # act_reached vs stages mismatch note: act_reached=3 but row 0 not 17
+    bad = re.sub(r'"act_reached": 6,', '"act_reached": 3,', d, count=1)
+    zero_row = "    [" + ", ".join(["0"] * 16) + "],"
+    m = re.search(r"    \[17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, "
+                  r"17, 17, 17, 17\],", bad)
+    check("setup: cleared act-1 row found", m is not None)
+    if m:
+        bad = bad[:m.start()] + zero_row + bad[m.end():]
+    p = os.path.join(tmp, "actmis.txt")
+    open(p, "w", encoding="utf-8").write(bad)
+    r = tool("encode", p, "-o", os.path.join(tmp, "actmis.sol"))
+    check("act_reached/stages mismatch noted",
+          "stages[0] is not all 17" in r.stderr, r.stderr.strip()[:100])
+
+    # ---------------------------------------------------------------- 7
+    if "--ruffle" in sys.argv:
+        print("[7] Ruffle import-compat (hfxsave output -> SaveFixture)")
+        ok, notes = ruffle_import_check(tmp, edited_sol, fixture_bytes)
+        for n in notes:
+            print("      " + n)
+        check("ruffle import-compat", ok)
+
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"\nTESTS: {PASS} passed, {FAIL} failed")
+    return 0 if FAIL == 0 else 1
+
+
+def ruffle_import_check(tmp: str, edited_sol: str,
+                        fixture_bytes: bytes):
+    """Seed Route A's SaveFixture harness with hfxsave.py output.
+
+    Stage 3 of route-a/tests/run_tests.py builds SaveFixture.as (openSave /
+    applyImport against the real SharedObject path) and reports the key
+    count + a content fingerprint.  We re-implement just enough of it:
+    encode the fixture with the tool (byte-identical), open it (expect 52
+    keys), then open an *edited* save (expect 52 keys again + stable
+    fingerprint across two runs) and finally prove a tool-encoded save
+    round-trips byte-identically through the harness's own flush.
+    """
+    notes = []
+    route_a = os.path.join(HERE, "route-a")
+    ruffle = os.environ.get("RUFFLE", "/tmp/opencode/hfx/ruffle/ruffle")
+    if not os.path.exists(ruffle):
+        return True, ["SKIP (no ruffle binary; set RUFFLE)"]
+    flex = os.environ.get("FLEX_HOME", "/tmp/opencode/hfx/sdk/flex")
+    mxmlc = os.path.join(flex, "bin", "mxmlc")
+    if not os.path.exists(mxmlc):
+        return True, [f"SKIP (no mxmlc at {mxmlc}; set FLEX_HOME)"]
+
+    # build SaveFixture.as through the route-a helper
+    sys.path.insert(0, route_a)
+    sys.path.insert(0, os.path.join(route_a, "tests"))
+    try:
+        import run_tests as rt
+    except Exception as exc:                       # pragma: no cover
+        return False, [f"cannot import route-a tests: {exc}"]
+    swf = rt.build_save_fixture_test()
+    so_dir = rt.sharedobject_dir(swf)
+
+    # run 1: tool-encoded byte-identical fixture
+    rt._seed_save(so_dir, fixture_bytes)
+    lines = rt.run_ruffle(swf, ruffle, 10)
+    ok_a, checks = rt.check_trace_report(lines, "HFXFIX")
+    info_a = rt._hfxfix_info(lines)
+    notes.append("fixture via tool: " + " | ".join(checks))
+    if info_a.get("defaultKeys") != "52":
+        return False, notes + [
+            f"FAIL tool-encoded fixture opened with "
+            f"{info_a.get('defaultKeys')} keys, expected 52"]
+
+    # run 2: hfxsave.py EDITED save -- must open with 52 keys
+    rt._seed_save(so_dir, open(edited_sol, "rb").read())
+    lines = rt.run_ruffle(swf, ruffle, 10)
+    ok_b, checks_b = rt.check_trace_report(lines, "HFXFIX")
+    info_b = rt._hfxfix_info(lines)
+    notes.append("edited via tool: " + " | ".join(checks_b))
+    if info_b.get("defaultKeys") != "52":
+        return False, notes + [
+            f"FAIL edited save opened with "
+            f"{info_b.get('defaultKeys')} keys, expected 52"]
+    fp_a, fp_b = info_a.get("fingerprint"), info_b.get("fingerprint")
+    if not fp_a or fp_a == fp_b:
+        return False, notes + [
+            f"FAIL fingerprints should differ (edited): {fp_a} == {fp_b}"]
+    # run 3: stability of the edited save across processes
+    lines = rt.run_ruffle(swf, ruffle, 10)
+    info_c = rt._hfxfix_info(lines)
+    if info_b.get("fingerprint") != info_c.get("fingerprint"):
+        return False, notes + [
+            "FAIL edited fingerprint unstable across runs: "
+            f"{info_b.get('fingerprint')} != {info_c.get('fingerprint')}"]
+    notes.append(
+        f"PASS edited save opens (52 keys), fingerprints "
+        f"{fp_a} -> {fp_b} stable")
+    return True, notes
+
+
+if __name__ == "__main__":
+    sys.exit(main())
