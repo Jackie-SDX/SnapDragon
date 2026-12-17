@@ -15,6 +15,9 @@ system?" question). Two deliverables:
   https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-17-r8
 - **Save editor (this tool):**
   https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfxsave-tool-2026-12-17
+- **Proof-of-work maxed save** (cards 500 · all heroes lv 50 · all stages
+  cleared; import it via the r8 APK):
+  https://github.com/Jackie-SDX/SnapDragon/releases/download/route-a-test-build-2026-12-17-r8/HeroFighterX_maxed.hfxsave
 - Full usage + editability reference:
   [issue #217 comment](https://github.com/Jackie-SDX/SnapDragon/issues/217#issuecomment-7808929577)
 
@@ -276,6 +279,30 @@ it. Branch: `oc/session-217` (fork point `f5bd993`, PR #218).
   links posted:
   [comment #7809933182](https://github.com/Jackie-SDX/SnapDragon/issues/217#issuecomment-7809933182).
 
+## Phase 7 — proof-of-work maxed save (Dec 17 15:38 → 15:55)
+
+The user asked for a demonstration run of the editor: *"edit all cards to
+500, all levels to 50, all heroes unlocked and all stages unlocked"*.
+
+- Recipe (`hfxsave.py decode` → field edits → `encode`, script kept at
+  `proof/max_edit.py`): `cards_num` 20×**500**; `pow_c[0:21]` = **50000**
+  (level 50; `>0` = unlocked on load) with `pow_lc[0:21]` = **255** (the cap
+  must allow 50, otherwise growth would clamp); `stages` 40×16 = **17**
+  (every mode cleared) + `act_reached` = **40** (consistent — the game fills
+  rows `< act_reached` with 17 on load); `gem`/`ham`/`tutorial`/`intro`
+  untouched. Exactly **210 changed lines**, all inside those five fields.
+- Output: `proof/HeroFighterX_maxed.hfxsave` (3,602 B, `HFXSAVE1`) + `.sol`
+  (3,676 B) + decoded `.txt` — also attached to the r8 release
+  (sha256 `663283aa2e5bbbde…`).
+- Evidence: `verify` → round-trip OK, byte-identical re-encode,
+  **consistency notes: none** (both formats); battery **46/46**, `--ruffle`
+  **47/47** on a freshly re-provisioned toolchain; `proof/maxed_ruffle.py`
+  seeds the real `HFXBackup`/`HFXFormat` harness under Ruffle 0.8.0 → the
+  maxed save opens with **52 keys**, fingerprint `c171f66c → 47912fb2`,
+  full HFXFIX suite green (HFXSAVE1 export, import round trip, malformed
+  rejection, flush to disk).
+- In-game verification remains the user's, per their instruction.
+
 ## Bug & failure ledger — everything that broke, and the fix
 
 | # | Where/when | Symptom | Root cause | Fix |
@@ -293,6 +320,7 @@ it. Branch: `oc/session-217` (fork point `f5bd993`, PR #218).
 | 11 | Dec 17 | edited saves (e.g. level 99000) failed to round-trip | 3-byte U29 written with a UTF-8 `0xC0` prefix; the reader expects 7-bit continuations | 3-byte U29 writer corrected in `hfxsave.py` |
 | 12 | Dec 17 | `test_hfxsave --ruffle`: "HFXFIX: MISSING SUMMARY" | Ruffle panicked *"No compatible graphics backends"* — `libegl1` loader missing on the fresh VM | installed `libegl1 libgles2 mesa-utils` → llvmpipe under xvfb → stage green |
 | 13 | Dec 17 (was open since Dec 15) | `build.py` step 5 "missing required tool: zipalign" → no `manifest.json` → gate stage 6 always skipped | Google's build-tools are x86_64; the runner is aarch64 (earlier workaround: x86 zipalign under qemu) | Ubuntu universe ships native arm64 `zipalign` + `apksigner` → full build, stage 6 runs for real |
+| 14 | Dec 17 (proof run) | `playerglobal11_1.swc` download came back as a 38 KB HTML page | Adobe EOL'd `fpdownload.macromedia.com` — every URL now serves the Flash Player end-of-life notice; the Wayback copy was HTML too | a real 11.1 SWC (337,288 B, zip + `catalog.xml` verified) vendored in a GitHub LFS repo |
 
 Design-level, not bugs: **VerifyError #1107** (two owners for one method) is
 *prevented* by the entry-point clone and *guarded* by stage 6's mutation test;
@@ -312,6 +340,11 @@ instead of silent data loss.
   contains the installer token `{playerglobalHome}` → reconstructed a
   self-contained `minconf.xml` (target-player 32.0, swf-version 38, absolute
   `playerglobal` path).
+- **4th wipe (Dec 17 proof run):** toolchain re-provisioned again end to
+  end; Ruffle is now a proper GitHub release (`v0.8.0-linux-aarch64`), and
+  Adobe's playerglobal URLs are EOL-poisoned (ledger #14) → GitHub LFS
+  mirror for `playerglobal11_1.swc` + a `minconf.xml` variant with
+  `target-player 11.1`. Compile + 47/47 verified after the rebuild.
 - **Ruffle GL stack:** missing `libxkbcommon-x11-0` → missing Mesa GL →
   missing `libegl1` (ledger #12). Now green via llvmpipe under `xvfb-run`.
 - **zipalign/apksigner:** x86-only from Google (qemu + cross-glibc workaround
@@ -376,6 +409,7 @@ imported code.)
 | stage 4 — game regression | patched game introduces **no new** runtime error signatures vs control | PASS |
 | stage 5 — marked boot | hook chain runs every frame inside the real game ABC (frame counts vary with capture length: 313–650 seen) | PASS |
 | stage 6 — mutation guard | the verifier actually catches a re-introduced two-owner method (runs for real since `manifest.json` exists) | PASS |
+| `proof/maxed_ruffle.py` | the proof-of-work maxed save loads through real game code (`HFXBackup.openSave`): 52 keys, fingerprint `c171f66c → 47912fb2`, full HFXFIX suite (export/import/reject/flush) | **PASS** |
 | `verify.py` | ABC bodies vs baseline + structure + hook contract | **VERIFY: PASS** (0 new vs 4 baseline quirks) |
 | `build.py` | full pipeline incl. align + sign | PASS — APK v1+v2+v3 verified (r8 `b299d6c0…`; latest local rebuild `4e14f931…`) |
 | Emulator launch gate | install → launch → start screen, hook tag, 6/6 ANEs, 0 fatal logcat | PASS (r7; launch-only per user agreement) |
@@ -389,7 +423,7 @@ imported code.)
 | `route-a-test-build-2026-12-15-r2` | 12-15 23:03 | launch fixed; `#3800` remains |
 | `route-a-test-build-2026-12-16-r3` | 12-16 05:11 | `#3800` fixed + overlay fitted; export prompt/0b reported afterwards |
 | `route-a-test-build-2026-12-17-r7` | 12-17 08:12 | #1081 fix + start-screen proof (+`start-screen-r7.png`) |
-| `route-a-test-build-2026-12-17-r8` | 12-17 09:33 | **current APK**: 0-byte export fix, automatic `.hfxsave`, read-back verification |
+| `route-a-test-build-2026-12-17-r8` | 12-17 09:33 | **current APK**: 0-byte export fix, automatic `.hfxsave`, read-back verification · proof-save assets added 12-17 15:41 (`HeroFighterX_maxed.hfxsave/.sol/.txt`, `max_edit.py`) |
 | `hfxsave-tool-2026-12-17` | 12-17 14:54 | the save editor: `hfxsave.py` + tests + README + example |
 
 *(r4–r6 = the parallel #156 session: HFXSAVE1 clipboard, compact save UI,
