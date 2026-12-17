@@ -122,16 +122,8 @@ btn_block = '''         this.i = 160;
                stage.quality = StageQuality.HIGH;
                (this.buttons_bmp[this.i] as BitmapData).draw(this.temptext,this.matrix);
                (this.buttons_on_bmp[this.i] as BitmapData).draw(this.temptext,this.matrix);
-               this.buttons_x[this.i] = this.i == 160 ? this.stageW * 0.2 : (this.i == 161 ? this.stageW * 0.5 : this.stageW * 0.8);
-               if(this.ui_texts[121] != null)
-               {
-                  this.tempi = (this.ui_texts[121] as TextField).y + (this.ui_texts[121] as TextField).height + this.stageH * 0.022 + this.TopTitleH() * 0.3;
-               }
-               else
-               {
-                  this.tempi = this.stageH * 0.80;
-               }
-               this.buttons_y[this.i] = this.tempi;
+               this.buttons_x[this.i] = this.stageW * 0.88;
+               this.buttons_y[this.i] = this.stageH * (0.26 + (this.i - 160) * 0.10);
             }
             else
             {
