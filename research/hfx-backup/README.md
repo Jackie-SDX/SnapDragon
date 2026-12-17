@@ -1217,3 +1217,20 @@ https://archive.apache.org/dist/flex/4.16.1/binaries/ confirms the
 historical release publishes .asc and .md5, not .sha512. Corrected
 provisioner to verify Apache's PGP signature against official KEYS
 and published MD5; record computed SHA256. No integrity bypass.
+
+
+#### Current Phase 12 checkpoint
+
+The second runtime workflow [50160974079](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50160974079)
+at commit 5fb33e0684dad682aa0054761fcacda2e6779b66, job 154683502893,
+has completed the Python regression, APK acquisition/checksum and
+static stage-table gates successfully. At the last observed status the
+runtime provisioning step was in progress; direct runtime import was
+not yet executed. Do not interpret this as a runtime pass. The earlier
+successful static run remains the verified release checkpoint.
+The static evidence ZIP was independently downloaded into the ChatGPT
+container and its SHA256 matched the GitHub digest. The Phase 12 editor
+ZIP was extracted into a fresh directory and reran 456/456; its earlier
+snapshot was uploaded for download. Runtime scripts need the complete
+repository and compiler prerequisites; the standalone editor itself
+needs only Python. The original r8 and previous proofs are untouched.
