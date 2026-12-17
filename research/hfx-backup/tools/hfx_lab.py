@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -66,6 +67,91 @@ def owners_for(abc):
         add(scr.init, f"script[{i}]::<init>")
         traits(scr.traits, f"script[{i}]")
     return result
+
+
+def extract_r8_stage_spec(disassembly):
+    """Evaluate only the literal stage_setting stack expression; no AVM execution."""
+    lines = disassembly.splitlines()
+    start = next(i for i,x in enumerate(lines) if x.endswith("findproperty stage_setting"))
+    end = next(i for i,x in enumerate(lines[start+1:],start+1)
+               if x.endswith("setproperty stage_setting"))
+    stack = []
+    for line in lines[start+1:end]:
+        _, op, *args = line.split(" ", 2)
+        arg = args[0] if args else ""
+        if op == "pushbyte":
+            stack.append(int(arg))
+        elif op == "pushstring":
+            stack.append(ast.literal_eval(arg))
+        elif op == "getlex":
+            stack.append(("sym",arg))
+        elif op == "dup":
+            stack.append(stack[-1])
+        elif op == "add":
+            b,a=stack.pop(),stack.pop()
+            stack.append(("add",a,b))
+        elif op == "newarray":
+            n=int(arg)
+            if not 0 <= n <= len(stack):
+                raise ValueError("stage literal stack underflow")
+            arr=stack[-n:] if n else []
+            if n:
+                del stack[-n:]
+            stack.append(arr)
+        else:
+            raise ValueError(f"unhandled stage literal instruction: {line}")
+    if len(stack)!=1 or len(stack[0])!=9:
+        raise ValueError("unexpected stage literal shape")
+    modes=("tutorial","duel","mission","story","battle","tournament","vs","training")
+    result=[]
+    for act in stack[0][:7]:
+        if len(act)!=8:
+            raise ValueError("unexpected mode count")
+        row=[]
+        for rounds in act:
+            tokens=[]
+            for stage in rounds:
+                p,r=stage[2:4]
+                if isinstance(p,tuple):
+                    if p[0]!="sym" or not p[1].startswith("s_"):
+                        raise ValueError("unresolved prerequisite mode")
+                    p=modes.index(p[1][2:])
+                if (p,r)==(255,255):
+                    token="-"
+                elif (p,r)==(254,254):
+                    token="*"
+                elif isinstance(p,int) and 0<=p<8 and isinstance(r,int):
+                    token=f"{p}.{r}"
+                else:
+                    raise ValueError("unknown prerequisite encoding")
+                tiers=re.findall(r"r_add_([3456])star_hero_when_clear",repr(stage[4]))
+                if len(tiers)>1:
+                    raise ValueError("multiple reward tier rules")
+                if tiers:
+                    token+="+"+tiers[0]
+                tokens.append(token)
+            row.append(" ".join(tokens))
+        result.append("|".join(row))
+    return tuple(result)
+
+
+def verify_stage_table(out, index):
+    candidates=[m for m in index if m["method"]==178 and
+                any("Data::Global::<cinit>" in n for n in m["owners"])]
+    if len(candidates)!=1 or not candidates[0]["complete"]:
+        raise ValueError("verified cinit stage table not located")
+    spec=extract_r8_stage_spec((out/candidates[0]["disassembly"]).read_text())
+    sys.path.insert(0,str(HFX))
+    import hfxsave
+    report={"source":candidates[0]["disassembly"],"static_acts":len(spec),
+            "round_count":sum(len(m.split()) for a in spec for m in a.split("|")),
+            "dynamic_templates_excluded":2,"spec":spec,
+            "matches_editor":spec==hfxsave.R8_STAGE_SPEC}
+    write_json(out/"stage-table-verification.json",report)
+    print("R8 STAGE TABLE:",report["round_count"],"rounds; exact editor match:",
+          report["matches_editor"])
+    if not report["matches_editor"]:
+        raise ValueError("editor stage table differs from real r8 bytecode")
 
 
 def inspect(apk: Path, out: Path):
@@ -200,6 +286,7 @@ def inspect(apk: Path, out: Path):
     # A partial candidate decode is a visible limitation, not a verified method.
     if manifest["errors"]:
         raise ValueError("one or more SWF/ABC parses failed; inspect manifest")
+    verify_stage_table(out,index)
     return manifest
 
 

@@ -1095,3 +1095,83 @@ because the static laboratory run passed. No r9 APK built, no main
 merge, no OpenCode credit used. The user still needs genuine
 device-save and import acceptance.
 
+
+
+### T8 — Phase 12: r8-derived intelligent progression editor
+
+Supersedes the hypothetical counter model in T4/Phase 10. Analysis uses
+the checksum-verified Phase 11 evidence archive 17163121944; the exact
+stage_setting literal from Data::Global cinit #178, 0cf6..40ab, was
+evaluated as a constrained stack expression (pushbyte, pushstring,
+getlex, dup, add, newarray). No game code execution was needed to extract
+this literal. Symbols s_tutorial through s_training resolve to 0..7
+at 097d..09ba. Result: nine configurations; seven static acts with 316
+rounds, two dynamic templates excluded. Counts by mode in order
+tutorial, duel, mission, story, battle, tournament, VS, training:
+
+| Act | Counts |
+|---|---|
+| 1 | 6,3,3,1,3,0,0,1 |
+| 2 | 0,6,4,1,4,1,6,1 |
+| 3 | 0,12,6,1,6,1,12,1 |
+| 4 | 0,16,12,1,8,1,16,1 |
+| 5 | 0,16,12,1,9,1,16,1 |
+| 6 | 0,16,12,1,12,1,16,1 |
+| 7 | 0,16,16,1,16,1,16,1 |
+
+The standalone editor embeds a compact r8 table (prerequisite mode.round,
+255/255 = no explicit prerequisite, 254/254 = story's all competitive
+modes gate; +3/+4/+5/+6 = star-tier reward opportunity). The lab now
+independently extracts that literal from the actual APK and compares every
+token against the embedded table; mismatch fails the workflow.
+Previous rounds in a mode plus cross-mode prerequisite closure are
+completed monotonically. Story requires all non-tutorial/non-training
+competitive modes in the act (GamePlayRun 3fad..4161); completing story
+advances act_reached. The game writes round index+2 on victory
+(3b3d..3b86). Prior act rows follow the existing sync convention of
+16 values of 17 (ReplaceGameProgress #343, 02b4..031d; EarnGameProgress
+#344, 0133..018b). These are sync conventions, not proof that normal
+load itself writes them. A newly available mode gets raw 1, not a
+fake clear. Existing higher valid progress is not lowered.
+
+Examples (Termux or PC, no external table file needed):
+
+```sh
+python3 hfxsave.py stage-plan 5:battle:3
+python3 hfxsave.py encode save.txt --complete-through-battle 5:3 -o edited.hfxsave
+python3 hfxsave.py encode save.txt --complete-through-stage 5:mission:3 -o edited.hfxsave
+python3 hfxsave.py encode save.txt --complete-through-battle 5:3 --set-hero Azrael=50 --dry-run -o edited.hfxsave
+```
+
+Act 5 Battle 3 from fresh data: act_reached=4; first four rows all 17;
+Act 5 row [0,6,4,0,4,0,6,1,0,0,0,0,0,0,0,0]. This marks duel 1..5,
+mission 1..3, battle 1..3 and VS 1..5 completed, and training available.
+Story and tournament remain locked; later acts untouched. Battle 4 is
+not cleared, and additional cross-mode gating may still lock it.
+Intro/tutorial complete; need_hard_beat reaches 2 on inferred prior story
+completion (the flag is not proof of a difficulty win). Specific named
+hero edits survive. Default encode now infers verified completed raw
+counters in static acts; --no-progress-inference opts out of the new
+inference (older structural repairs still apply). --infer-battle-progress
+enables strict validation; legacy --battle-column 4 accepted, other
+columns rejected. The full-row legacy inference option remains explicit.
+Invalid/out-of-model rows are preserved by ordinary encoding rather than
+guessed, and explicit targets on those rows fail. Dynamic act 8+ targets
+are rejected, while old high-act proof files remain compatible.
+The old complete-through-act option continues to accept 0..40 storage
+rows for compatibility; prefer the verified stage commands.
+
+Removed hint-derived fixed hero-to-act grants (Jenny etc.) as not
+supported by actual star-tier selection. Only known starting Lucas and
+tutorial Drew/Shawn grants remain. Random/star-sequence choices, currency
+rewards and adaptive stage_lv/difficulty caches are **not** simulated;
+reported reward opportunities do not grant a specific hero. Actual
+gameplay and user save testing still outstanding. No APK or old proof
+changed, no main merge. The first patch attempt stopped on a mismatched
+source-string indentation anchor; corrected and completed the patch.
+Initial old suite result 113 pass / 19 fail (obsolete counter and
+fixed-hero expectations, and a cascading file-overwrite assumption).
+Updated obsolete assertions to the verified behavior, preserving unrelated
+checks. Final sandbox battery 456 pass / 0 fail, including 316 individual
+closure/idempotence tests, no regressions of established codec/format
+behavior, invalid-target checks and explicit no-inference mode.

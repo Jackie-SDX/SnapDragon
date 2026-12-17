@@ -634,20 +634,6 @@ HEROES = [
     "raye", "vivian", "livermore", "eason0", "saws", "azrael",
 ]
 
-# Hero index -> minimum act_reached for its story unlock, taken from the
-# game's own hint strings (method#178 langWords "<hero>_unlock" = "you have
-# to finish stage N ..."; the zh text says 「第N話」= story act N).  "stage N"
-# is 1-based and act_reached counts cleared acts, so the threshold is N.
-# Indices verified against the pow config's i= field (method#178: lucas
-# i=1 ... azrael i=22; pow_c index = i-1 = position in HEROES).
-HERO_UNLOCK_ACT = {
-    3: 2,                 # jenny   -- finish stage 2
-    10: 3,                # gordon  -- finish stage 3
-    9: 4,                 # jason   -- finish stage 4
-    4: 5,                 # taylor  -- finish stage 5
-    11: 6, 12: 6, 13: 6,  # giggs/titto/sinan -- finish stage 6 (together)
-    6: 7, 17: 7,          # legge/vivian -- finish stage 7 on HARD difficulty
-}
 # Legacy strings label these heroes premium, but the full-version repack
 # allows additional unlock paths. No verified per-hero reverse mapping yet:
 # leo(5), eason(7), iczzy(14), heater(15), raye(16), livermore(18),
@@ -727,6 +713,22 @@ MODES = [
     "training",
 ]
 
+# r8 Data::Global cinit #178, offsets 0cf6..40ab.
+# Each token is prerequisite mode.round (one-based round), "-" for 255/255,
+# "*" for story's all-competitive-modes gate 254/254; +N is reward tier.
+# Acts 8/9 are dynamic templates, intentionally excluded.
+R8_STAGE_SPEC = (
+    '- - - - - -|-+3 - -+3|1.3 - -|*|2.3 - -|||2.3',
+    '|-+3 6.1 4.1 5.1 6.4+4 4.3|1.1 1.3 1.4 1.6|*|6.2 6.3 6.5 6.6|4.2+4|2.1+4 1.2 2.2 2.3 1.5 2.4+4|-',
+    '|-+3 6.1 4.1 6.3 4.2 6.5 5.1 6.7 4.4+3 6.9 4.5 6.11|1.1 1.3 1.5 1.7 1.9 1.11|*|6.2 6.4 6.6 6.8 6.10 6.12|4.3+4|2.1 1.2 2.2 1.4 2.3 1.6 2.4 1.8 2.5 1.10 2.6 1.12|-',
+    '|-+3 4.1 6.2 4.2 6.4 4.3 6.6 4.4 5.1 4.5+3 6.10 4.6 6.12 4.7 6.14 4.8|1.2 1.3 1.4 1.6 1.7 1.8 1.10 1.11 1.12 1.14 1.15 1.16|*|6.1 6.3 6.5 6.7 6.9 6.11 6.13 6.15|6.8+5|1.1 2.1 2.2 2.3 1.5 2.4 2.5 2.6 1.9 2.7 2.8 2.9 1.13 2.10 2.11 2.12|-',
+    '|- 4.1 6.2 4.2 6.4 4.3 6.6 4.4 6.8 4.5 6.10 4.6 5.1 4.7 6.14 4.8|1.2 1.3 1.4 1.6 1.7 1.8 1.10 1.11 1.12 1.14 1.15 1.16|*|6.1 6.3 6.5 6.7+4 6.9 6.11 6.13 6.15 6.16|6.12+5|1.1 2.1 2.2 2.3 1.5 2.4 2.5 2.6 1.9 2.7 2.8 2.9 1.13 2.10 2.11 2.12|-',
+    '|- 4.1 6.2 4.2 4.3 4.4 6.6 4.5 4.6 4.7 6.10 4.8 5.1 4.10 6.14 4.11|1.2 1.3 1.4 1.6 1.7 1.8 1.10 1.11 1.12 1.14 1.15 1.16|*|6.1 6.3+3 6.4 6.5 6.7 6.8 6.9 6.11 6.12 6.13 6.15 6.16|4.9+5|1.1 2.1 2.2 2.3 1.5 2.4 2.5 2.6 1.9 2.7 2.8 2.9 1.13 2.10 2.11 2.12|-',
+    '|-+5 4.1 4.2 4.3 4.4 4.5 4.6 4.7 5.1 4.9 4.10 4.11 4.12 4.13 4.14 4.15|1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9+5 1.10 1.11 1.12 1.13 1.14 1.15 1.16|*+6|6.1 6.2 6.3 6.4 6.5 6.6 6.7 6.8 6.9 6.10 6.11 6.12 6.13 6.14 6.15 6.16|4.8+5|2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 2.10 2.11 2.12 2.13 2.14 2.15 2.16|-',
+)
+R8_STAGES = tuple(tuple(tuple(mode.split()) for mode in act.split("|"))
+                  for act in R8_STAGE_SPEC)
+
 # key -> comment lines rendered above the key
 KEY_NOTES = {
     "pow_c": [
@@ -735,10 +737,10 @@ KEY_NOTES = {
         "value/1000 (method#280); e.g. 50000 = level 50.  Only indices 0..21",
         "are real heroes (22 total); the rest are spare slots.  Raise pow_lc",
         "together with this when levelling up (see pow_lc).",
-        "Story-unlock coherence (auto-fixed by encode): jenny needs",
-        "act_reached>=2, gordon>=3, jason>=4, taylor>=5, giggs/titto/sinan",
-        ">=6, legge/vivian>=7 -- if act_reached says so and the hero is",
-        "locked, encode unlocks it at level 1 and prints 'fixed:'.  Values",
+        "Normal stage rewards choose eligible heroes by star tier. Existing",
+        "owners are skipped (r8 methods 282/306/307); no fixed story hero",
+        "is fabricated from act progress. Lucas and tutorial Drew/Shawn",
+        "remain known grants. Values",
         "are clamped to 0..50000 (the game's own ceiling, SavePow_C_All50)",
         "and rounded down to whole levels. The legacy premium labels do",
         "not establish the repack's unlock rules. Explicit hero edits are",
@@ -758,26 +760,26 @@ KEY_NOTES = {
     ],
     "stages": [
         "40 x 16 progress matrix. Rows are act storage slots, not 40 playable",
-        "acts. The earlier mode-column labels are provisional; the actual",
-        "per-battle counter and column need a before/after gameplay comparison.",
-        "Use progress-diff on two real backups to identify changed raw cells.",
-        "Cell values: 0 = untouched, 17 = act fully cleared (exactly what the",
-        "game writes into every act below act_reached -- methods #343/#344),",
-        "other = progress inside that act/mode.",
+        "acts. r8 verified columns 0 tutorial, 1 duel, 2 mission, 3 story,",
+        "4 battle, 5 tournament, 6 vs, 7 training. 0 locked, 1 available,",
+        "N+1 = round N cleared. 17 across a previous row is the sync convention",
+        "(methods 343/344); a lone 17 is not a universal completion marker.",
+        "For static acts 1..7, encode repairs prerequisites for valid completed",
+        "round counters. Use --no-progress-inference to preserve raw edits.",
         "The game rebuilds the stage_lv/last_lv caches from this on load, so",
         "it is safe to edit; mirror the game's own pattern by setting all 16",
         "cells of a cleared act to 17.",
         "encode pads a short matrix out to the game's 40 rows and fills the",
         "rows below act_reached with 17 automatically.",
         "Use --infer-completed-acts for a fully marked row (all 16 = 17).",
-        "Opt in to --infer-battle-progress --battle-column C only after",
-        "confirming that column C is a sequential battle counter.",
-        "Or explicitly use --complete-through-battle A:B --battle-column C.",
+        "Use --complete-through-battle A:B, e.g. 5:3 (writes raw 4).",
+        "Use --complete-through-stage A:MODE:R for other modes; actual round",
+        "bounds and cross-mode prerequisites come from the r8 stage table.",
     ],
     "act_reached": [
         "highest story act reached (0-based index).  Acts with index <",
-        "act_reached are treated as fully cleared by the game (it fills their",
-        "stages rows with 17 on load).",
+        "act_reached are treated as fully cleared by the editor and sync paths (methods 343/344",
+        "fill earlier rows with 17).",
         "To unlock story: raise this AND set the stages rows below it to 17.",
         "Fixture: 0 (fresh save: no act reached; its stages rows are all 0).",
         "encode clamps this to 0..40 and fills the stages rows below it, so",
@@ -1132,7 +1134,8 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out.append("#   * --set-hero NAME=LEVEL edits a specific hero without advancing acts.")
     out.append("#   * progress-diff BEFORE AFTER identifies raw changed progress cells.")
     out.append("#   * --infer-completed-acts fills prerequisites from a fully cleared row.")
-    out.append("#   * Battle inference requires a confirmed counter column; see README.")
+    out.append("#   * r8 battle column 4: clear battle N by setting N+1.")
+    out.append("#   * Static-act prerequisites auto-fill on encode; see README.")
     out.append("{")
     for k, v in root.items():
         if notes:
@@ -1620,19 +1623,8 @@ def auto_fix(root) -> list:
             notes.append(f"pow_c: {n} value(s) clamped into 0.."
                          f"{MAX_LEVEL * 1000} on whole levels")
 
-    # 5) hero/act coherence: an act that implies a story unlock must have
-    #    the hero unlocked (hint strings, method#178 "<hero>_unlock").
-    #    Legacy premium hints are not proof of repack progression rules.
+    # 5) Verified fixed grants only. Star-tier rewards cannot be inferred as specific heroes.
     if isinstance(pow_c, list) and isinstance(act, int):
-        unlocked = []
-        for i in sorted(HERO_UNLOCK_ACT):
-            if (act >= HERO_UNLOCK_ACT[i] and i < len(pow_c)
-                    and pow_c[i] == 0):
-                pow_c[i] = 1000
-                unlocked.append(HEROES[i])
-        if unlocked:
-            notes.append(f"pow_c: unlocked {', '.join(unlocked)} at level 1 "
-                         f"(act_reached={act} implies their story unlock)")
         if pow_c and pow_c[0] == 0:
             pow_c[0] = 1000
             notes.append("pow_c: unlocked lucas (owned from the start)")
@@ -1703,14 +1695,152 @@ def _guess_name(text: str):
     return m.group(1) if m else None
 
 
-def _battle_target(value):
-    match = re.fullmatch(r"([0-9]+):([0-9]+)", value)
-    if not match:
-        raise SaveError("battle target must be ACT:BATTLE (1-based, e.g. 5:3)")
-    act, battle = map(int, match.groups())
-    if not 1 <= act <= STAGE_ACTS or not 1 <= battle <= 16:
-        raise SaveError("battle target outside stored rows 1..40 / counter 1..16")
-    return act, battle
+def _stage_target(value, battle=False):
+    fields = value.split(":")
+    if battle:
+        if len(fields) != 2:
+            raise SaveError("battle target must be ACT:BATTLE (e.g. 5:3)")
+        fields.insert(1, "battle")
+    if len(fields) != 3 or fields[1].lower() not in MODES:
+        raise SaveError("stage target must be ACT:MODE:ROUND (e.g. 5:battle:3)")
+    try:
+        act, rnd = int(fields[0]), int(fields[2])
+    except ValueError:
+        raise SaveError("act and round must be integers") from None
+    mode = MODES.index(fields[1].lower())
+    if not 1 <= act <= len(R8_STAGES):
+        raise SaveError("verified static acts are 1..7; acts 8+ are dynamic")
+    count = len(R8_STAGES[act-1][mode])
+    if not 1 <= rnd <= count:
+        raise SaveError(f"Act {act} {MODES[mode]} has {count} rounds; cannot clear {rnd}")
+    return act-1, mode, rnd
+
+
+def r8_dependencies(act, mode, rnd):
+    token = R8_STAGES[act][mode][rnd-1].split("+")[0]
+    if token == "*":
+        return [(m, len(rounds)) for m, rounds in enumerate(R8_STAGES[act])
+                if rounds and m not in (0, 3, 7)]
+    if token == "-":
+        return []
+    m, r = map(int, token.split("."))
+    return [(m, r)]
+
+
+def r8_closure(act, targets):
+    done = set()
+    visiting = set()
+    def visit(mode, rnd):
+        if not 1 <= rnd <= len(R8_STAGES[act][mode]):
+            raise SaveError("invalid stage table reference")
+        node = mode, rnd
+        if node in done:
+            return
+        if node in visiting:
+            raise SaveError("cyclic stage dependency")
+        visiting.add(node)
+        if rnd > 1:
+            visit(mode, rnd-1)
+        for m, r in r8_dependencies(act, mode, rnd):
+            visit(m, r)
+        visiting.remove(node)
+        done.add(node)
+    for mode, rnd in targets:
+        visit(mode, rnd)
+    return done
+
+
+def r8_progress(root, explicit=(), infer=True, strict_layout=False):
+    """Monotonic closure for completed rounds; never guesses dynamic acts."""
+    stages = root["stages"]
+    old_act = int(root["act_reached"])
+    furthest = old_act
+    changes = []
+    rewards = []
+    by_act = {}
+    for a, m, r in explicit:
+        by_act.setdefault(a, set()).add((m, r))
+    if infer:
+        for a, row in enumerate(stages[:len(R8_STAGES)]):
+            if a < old_act:
+                continue
+            if len(row) != STAGE_COLS:
+                if strict_layout:
+                    raise SaveError(f"stages[{a}] must have 16 cells")
+                continue
+            if all(x == 17 for x in row):
+                if strict_layout:
+                    furthest = max(furthest, a+1)
+                continue  # legacy whole-row marker: separate opt-in
+            invalid = any(rounds and not 0 <= row[m] <= len(rounds)+1
+                          for m, rounds in enumerate(R8_STAGES[a]))
+            if invalid:
+                if strict_layout:
+                    raise SaveError(f"stages[{a}] counter outside r8 round bounds")
+                continue
+            for m, rounds in enumerate(R8_STAGES[a]):
+                x = row[m]
+                if not isinstance(x, (int, float)) or x != int(x):
+                    continue
+                if rounds and 2 <= x <= len(rounds)+1:
+                    by_act.setdefault(a, set()).add((m, int(x)-1))
+                elif strict_layout and rounds and not 0 <= x <= len(rounds)+1:
+                    raise SaveError(f"stages[{a}][{m}] outside r8 round bounds")
+    active_targets = []
+    for a in sorted(by_act):
+        if a < furthest:
+            continue  # already-cleared act, preserve current higher progress
+        while len(stages) <= a:
+            stages.append([0]*STAGE_COLS)
+        row = stages[a]
+        if len(row) != STAGE_COLS:
+            raise SaveError(f"stages[{a}] must have 16 cells")
+        if any(rounds and not 0 <= row[m] <= len(rounds)+1
+               for m, rounds in enumerate(R8_STAGES[a])):
+            raise SaveError(f"Act {a+1} has counter outside r8 round bounds; "
+                            "inspect raw fields or use --no-progress-inference")
+        targets = by_act[a]
+        # Include existing valid completions in the target act even if inference disabled.
+        for m, rounds in enumerate(R8_STAGES[a]):
+            x = row[m]
+            if rounds and 2 <= x <= len(rounds)+1 and x == int(x):
+                targets.add((m, int(x)-1))
+        closure = r8_closure(a, targets)
+        active_targets.extend((a,m,r) for m,r in closure)
+        before = list(row)
+        for m, r in sorted(closure):
+            row[m] = max(row[m], r+1)
+            token = R8_STAGES[a][m][r-1]
+            if "+" in token and before[m] < r+1:
+                rewards.append(f"Act {a+1} {MODES[m]} {r}: {token.split('+')[1]}-star reward opportunity")
+        # Match the game's first-round unlock and story-all-modes gate:
+        # only open modes, never claim a further victory.
+        for m, rounds in enumerate(R8_STAGES[a]):
+            if rounds and row[m] == 0:
+                deps = r8_dependencies(a, m, 1)
+                # No-prerequisite modes start unlocked in an active act.
+                if all(row[pm] >= pr+1 for pm, pr in deps):
+                    row[m] = 1
+        for m in range(STAGE_COLS):
+            if row[m] != before[m]:
+                changes.append(f"Act {a+1} {MODES[m] if m < len(MODES) else m}: raw {before[m]} -> {row[m]}")
+        furthest = max(furthest, a + int((3, 1) in closure))
+    if furthest > old_act:
+        root["act_reached"] = furthest
+        changes.append(f"act_reached: {old_act} -> {furthest} (r8 prerequisites)")
+    if active_targets and (furthest > 0 or any(m != 0 for a,m,r in active_targets)):
+        # Intro/tutorial is a prerequisite for normal play, not a random reward.
+        for key, value in (("tutorial_done", TUTORIAL_DONE_FULL), ("intro_done", True)):
+            if root[key] < value:
+                root[key] = value
+                changes.append(f"{key} -> {value}")
+    if furthest > old_act and root["need_hard_beat"] < 2:
+        root["need_hard_beat"] = 2
+        changes.append("need_hard_beat -> 2 (story completion)")
+    elif any(m == 7 for a,m,r in active_targets) and root["need_hard_beat"] < 1:
+        root["need_hard_beat"] = 1
+        changes.append("need_hard_beat -> 1 (training completion)")
+    return changes, rewards
 
 
 def infer_completed_acts(root):
@@ -1724,49 +1854,6 @@ def infer_completed_acts(root):
         root["act_reached"] = furthest
         return [f"act_reached: {old} -> {furthest} (fully marked act row)"]
     return []
-
-
-def apply_battle_progress(root, column, targets=(), infer=False):
-    """Opt-in sequential-counter policy; never guesses the game's column.
-
-    Earlier rows are cleared by auto_fix after act_reached advances.
-    A positive counter in row A means the player reached A, not cleared A.
-    Only a complete 16-cell row establishes that A itself was cleared.
-    """
-    if column is None or not 0 <= column < STAGE_COLS:
-        raise SaveError("battle progression requires --battle-column 0..15 "
-                        "(confirm counter layout using progress-diff first)")
-    stages = root["stages"]
-    for a, row in enumerate(stages):
-        if len(row) != STAGE_COLS:
-            raise SaveError(f"battle inference: stages[{a}] must have 16 cells")
-        x = row[column]
-        if not 0 <= x <= 17:
-            raise SaveError(f"battle inference: stages[{a}][{column}]={x} "
-                            "is outside the selected counter policy 0..17")
-    parsed = [_battle_target(v) for v in targets]
-    furthest = max(0, min(STAGE_ACTS, int(root["act_reached"])))
-    changes = []
-    if infer:
-        for a, row in enumerate(stages[:STAGE_ACTS]):
-            if row[column] > 0:
-                furthest = max(furthest, a + (1 if all(x == 17 for x in row) else 0))
-    for act, battle in parsed:
-        if act <= furthest:
-            continue  # already cleared in the selected model
-        while len(stages) < act:
-            stages.append([0] * STAGE_COLS)
-        row = stages[act - 1]
-        if row[column] < battle:
-            old = row[column]
-            row[column] = battle
-            changes.append(f"stages[{act-1}][{column}]: {old} -> {battle}")
-        furthest = max(furthest, act - 1)
-    if furthest > root["act_reached"]:
-        old = root["act_reached"]
-        root["act_reached"] = furthest
-        changes.append(f"act_reached: {old} -> {furthest} (battle prerequisites)")
-    return changes
 
 
 def apply_named_heroes(root, specs):
@@ -1831,6 +1918,18 @@ def progress_changes(before, after):
     return changes
 
 
+def cmd_stage_plan(args):
+    a, m, r = _stage_target(args.target)
+    closure = r8_closure(a, [(m,r)])
+    print(f"r8 Act {a+1}, {MODES[m]} {r}: prior acts 1..{a} treated as cleared.")
+    for mode, rnd in sorted(closure):
+        token = R8_STAGES[a][mode][rnd-1]
+        tier = " (reward tier " + token.split("+")[1] + ")" if "+" in token else ""
+        print(f"  {MODES[mode]} {rnd}{tier}")
+    print("No reward selection simulated; stage counters are highest-unlocked-round values.")
+    return 0
+
+
 def cmd_progress_diff(args):
     roots = []
     for path in (args.before, args.after):
@@ -1887,16 +1986,23 @@ def cmd_encode(args) -> int:
     for edit in hero_edits:
         print(f"edited: {edit}")
     battle_targets = getattr(args, "complete_through_battle", [])
+    stage_targets = getattr(args, "complete_through_stage", [])
     infer_battle = getattr(args, "infer_battle_progress", False)
     battle_column = getattr(args, "battle_column", None)
-    if battle_targets or infer_battle:
-        for edit in apply_battle_progress(root, battle_column, battle_targets, infer_battle):
-            if infer_battle:
-                fixes.append(edit)
-            else:
-                print(f"edited: {edit}")
-    elif battle_column is not None:
-        raise SaveError("--battle-column requires a battle progression option")
+    if battle_column is not None and (battle_column != 4 or not (battle_targets or infer_battle)):
+        raise SaveError("r8 battle column is 4; use a battle command or omit --battle-column")
+    explicit = [_stage_target(v, battle=True) for v in battle_targets]
+    explicit.extend(_stage_target(v) for v in stage_targets)
+    if explicit or not args.no_progress_inference or infer_battle:
+        notes, rewards = r8_progress(root, explicit, not args.no_progress_inference or infer_battle,
+                                    strict_layout=infer_battle)
+        if explicit:
+            for note in notes:
+                print(f"edited: {note}")
+        else:
+            fixes.extend(notes)
+        for reward in rewards:
+            print("reward opportunity (not simulated): " + reward)
     complete = getattr(args, "complete_through_act", None)
     if complete is not None:
         if not 0 <= complete <= STAGE_ACTS:
@@ -2078,13 +2184,18 @@ def main(argv=None) -> int:
                    help="set a named hero level (0..50); repeat as needed")
     p.add_argument("--complete-through-battle", action="append", default=[],
                    metavar="ACT:BATTLE",
-                   help="advance a confirmed sequential counter and preceding acts")
+                   help="complete r8 battle and actual prerequisites (Acts 1..7)")
+    p.add_argument("--complete-through-stage", action="append", default=[],
+                   metavar="ACT:MODE:ROUND",
+                   help="complete any verified static round and prerequisites")
     p.add_argument("--infer-completed-acts", action="store_true",
                    help="fill preceding acts from a full 16-cell row of 17s")
     p.add_argument("--infer-battle-progress", action="store_true",
-                   help="infer preceding cleared acts from a confirmed counter column")
+                   help="strictly validate and infer r8 static progress (normally automatic)")
+    p.add_argument("--no-progress-inference", action="store_true",
+                   help="preserve raw progress unless explicit stage targets requested")
     p.add_argument("--battle-column", type=int, metavar="C",
-                   help="explicit zero-based raw counter column, 0..15; no guessed default")
+                   help="legacy argument; only verified r8 battle column 4 accepted")
     p.add_argument("--dry-run", action="store_true",
                    help="validate and report proposed edits without writing a save")
     p.set_defaults(fn=cmd_encode)
@@ -2102,6 +2213,10 @@ def main(argv=None) -> int:
     p.add_argument("before")
     p.add_argument("after")
     p.set_defaults(fn=cmd_progress_diff)
+
+    p = sub.add_parser("stage-plan", help="show verified r8 prerequisite closure")
+    p.add_argument("target", help="ACT:MODE:ROUND")
+    p.set_defaults(fn=cmd_stage_plan)
 
     args = ap.parse_args(argv)
     try:

@@ -438,12 +438,8 @@ def main() -> int:
           and all(c == 0 for c in g["stages"][2]))
     r, outp = run("a_act40", lambda s: s.__setitem__("act_reached", 40))
     g = decoded(outp)
-    check("known story heroes unlocked, unproven mappings unchanged",
-          r.returncode == 0 and "jenny" in r.stdout
-          and g["pow_c"][3] == 1000        # jenny: act 2 implies unlock
-          and g["pow_c"][21] == 0          # azrael: premium only
-          and g["pow_c"][8] == 0           # yaga: special, never derived
-          and g["pow_c"][5] == 0)          # leo: premium only
+    check("story act alone does not fabricate star-tier hero rewards",
+          r.returncode == 0 and g["pow_c"][1:22] == [0]*21)
     r, outp = run("a_rev", lambda s: (s.__setitem__("act_reached", 1),
                                       s["pow_c"].__setitem__(4, 50000)))
     g = decoded(outp)
@@ -628,7 +624,7 @@ def main() -> int:
           r.returncode == 0 and g["act_reached"] == 7
           and all(row == [17]*16 for row in g["stages"][:7])
           and g["tutorial_done"] == 10 and g["intro_done"] is True
-          and g["pow_c"][1:3] == [1000,1000] and g["pow_c"][4] == 1000)
+          and g["pow_c"][1:3] == [1000,1000] and g["pow_c"][4] == 0)
     dst = p9 / "phase9-tutorial.hfxsave"
     r = tool("encode", src, "--finish-tutorial", "-o", str(dst))
     g = H.decode_hfxsave(dst.read_bytes()) if dst.exists() else {}
@@ -655,23 +651,22 @@ def main() -> int:
         print("  SKIP proof file absent (standalone distribution)")
 
     # ---------------------------------------------------------------- 10
-    print("[10] Phase 10 named heroes and opt-in battle counter policy")
+    print("[10/12] Named heroes and verified r8 stage policy")
     src = phase9_text("phase10-source", base)
     dst = p9 / "phase10-battle.hfxsave"
-    # Column 4 is a synthetic test policy, not verified HFX gameplay evidence.
+    # Column 4 and N+1 encoding independently verified in Phase 11.
     r = tool("encode", src, "--complete-through-battle", "5:3",
              "--battle-column", "4", "-o", str(dst))
     g = H.decode_hfxsave(dst.read_bytes()) if dst.exists() else {}
     check("battle 5:3 completes earlier acts and selected counter",
           r.returncode == 0 and g["act_reached"] == 4
           and g["stages"][:4] == [[17]*16]*4
-          and g["stages"][4][4] == 3 and g["stages"][4][:4] == [0]*4
-          and g["stages"][4][5:] == [0]*11
+          and g["stages"][4] == [0,6,4,0,4,0,6,1]+[0]*8
           and g["stages"][5:] == [[0]*16]*35)
     check("battle completion applies known hero and tutorial consistency",
-          g["pow_c"][3] == 1000 and g["pow_c"][10] == 1000
-          and g["pow_c"][9] == 1000 and g["pow_c"][4] == 0
-          and g["tutorial_done"] == 10 and g["intro_done"] is True)
+          g["pow_c"][1:3] == [1000,1000] and g["pow_c"][3:22] == [0]*19
+          and g["tutorial_done"] == 10 and g["intro_done"] is True
+          and g["need_hard_beat"] == 2)
     check("battle output verifies", tool("verify", str(dst)).returncode == 0)
     source2 = phase9_text("phase10-raw", g, "hfxsave")
     dest2 = p9 / "phase10-lower.hfxsave"
@@ -680,9 +675,9 @@ def main() -> int:
              "-o", str(dest2))
     check("earlier or lower targets cannot regress existing progress",
           r.returncode == 0 and dest2.read_bytes() == dst.read_bytes())
-    # Manual edit of a selected raw counter is auto-filled only by opt-in.
+    # Manual edit of a verified counter is auto-filled by default.
     changed = copy.deepcopy(base)
-    changed["stages"][4][4] = 3
+    changed["stages"][4][4] = 4
     changed["stages"][4][6] = 2
     source3 = phase9_text("phase10-manual", changed)
     dest3 = p9 / "phase10-inferred.hfxsave"
@@ -691,12 +686,15 @@ def main() -> int:
     h = H.decode_hfxsave(dest3.read_bytes()) if dest3.exists() else {}
     check("manual later counter infers four prerequisite acts",
           r.returncode == 0 and h["act_reached"] == 4 and
-          h["stages"][:4] == [[17]*16]*4 and h["stages"][4][4] == 3)
-    check("inference preserves unrelated cells and tutorial flags",
-          h["stages"][4][6] == 2 and h["tutorial_done"] == base["tutorial_done"])
+          h["stages"][:4] == [[17]*16]*4 and h["stages"][4][4] == 4)
+    check("inference fills cross-mode prerequisites and tutorial flags",
+          h["stages"][4] == [0,6,4,0,4,0,6,1]+[0]*8 and h["tutorial_done"] == 10)
     dest4 = p9 / "phase10-default.hfxsave"
     r = tool("encode", source3, "-o", str(dest4))
-    check("default encode does not infer unverified layout",
+    check("default encode infers verified layout",
+          r.returncode == 0 and H.decode_hfxsave(dest4.read_bytes())["act_reached"] == 4)
+    r = tool("encode", source3, "--no-progress-inference", "-o", str(dest4))
+    check("raw opt-out preserves manual cells without act inference",
           r.returncode == 0 and H.decode_hfxsave(dest4.read_bytes())["act_reached"] == 0)
     strict_dest = p9 / "phase10-strict.hfxsave"
     r = tool("encode", source3, "--infer-battle-progress", "--battle-column", "4",
@@ -725,10 +723,10 @@ def main() -> int:
           r.returncode == 0 and h["act_reached"] == 0 and h["stages"][4][4] == 17)
     before = dest3.read_bytes()
     for label, flags in (
-        ("no counter column", ["--complete-through-battle","5:3"]),
+        ("dynamic act", ["--complete-through-battle","8:1"]),
         ("column too high", ["--complete-through-battle","5:3","--battle-column","16"]),
         ("zero act", ["--complete-through-battle","0:3","--battle-column","4"]),
-        ("invalid battle", ["--complete-through-battle","5:17","--battle-column","4"]),
+        ("invalid battle", ["--complete-through-battle","5:10","--battle-column","4"]),
         ("malformed target", ["--complete-through-battle","five:3","--battle-column","4"]),
         ("column without command", ["--battle-column","4"]),
         ("unknown hero", ["--set-hero","unknown=1"]),
@@ -743,7 +741,7 @@ def main() -> int:
     r = tool("encode", phase9_text("phase10-invalid-counter", weird),
              "--infer-battle-progress", "--battle-column", "4", "-o", str(dest3))
     check("reject counter outside explicit policy", r.returncode != 0
-          and "counter policy" in r.stderr and dest3.read_bytes() == before)
+          and "r8 round bounds" in r.stderr and dest3.read_bytes() == before)
     short = copy.deepcopy(base)
     short["stages"][4] = [0]*5
     r = tool("encode", phase9_text("phase10-short-row", short),
@@ -768,7 +766,7 @@ def main() -> int:
     r = tool("progress-diff", FIXTURE, str(dst))
     check("progress-diff reports exact raw cell and act changes",
           r.returncode == 0 and "act_reached: 0 -> 4" in r.stdout
-          and "stages[4][4] (act slot 5, raw column 4): 0 -> 3" in r.stdout)
+          and "stages[4][4] (act slot 5, raw column 4): 0 -> 4" in r.stdout)
     r = tool("progress-diff", FIXTURE, str(heroes_out))
     check("progress-diff names changed heroes",
           r.returncode == 0 and "pow_c[21] (azrael): 0 -> 50000" in r.stdout)
@@ -777,6 +775,61 @@ def main() -> int:
           r.returncode == 0 and r.stdout.strip().endswith("none"))
     r = tool("progress-diff", FIXTURE, str(p9 / "does-not-exist.hfxsave"))
     check("progress-diff rejects unreadable save", r.returncode != 0)
+
+    print("[12] Verified r8 stage graph")
+    counts = [[6,3,3,1,3,0,0,1],[0,6,4,1,4,1,6,1],
+              [0,12,6,1,6,1,12,1],[0,16,12,1,8,1,16,1],
+              [0,16,12,1,9,1,16,1],[0,16,12,1,12,1,16,1],
+              [0,16,16,1,16,1,16,1]]
+    check("316 actual rounds across seven static acts",
+          [[len(m) for m in a] for a in H.R8_STAGES] == counts
+          and sum(map(sum, counts)) == 316)
+    for a, modes in enumerate(H.R8_STAGES):
+        for m, rounds in enumerate(modes):
+            for rn in range(1,len(rounds)+1):
+                try:
+                    cl = H.r8_closure(a, [(m,rn)])
+                    ok = (m,rn) in cl and all(
+                        (rm,rr) in cl for pm,pr in cl
+                        for rm,rr in H.r8_dependencies(a,pm,pr))
+                    ok = ok and all((pm,pr-1) in cl for pm,pr in cl if pr>1)
+                    v=copy.deepcopy(base)
+                    H.r8_progress(v, [(a,m,rn)])
+                    H.auto_fix(v)
+                    orig_v=copy.deepcopy(v)
+                    H.r8_progress(v)
+                    H.auto_fix(v)
+                    ok=ok and H.deep_equal(v,orig_v)
+                    ok=ok and all(v["stages"][a][pm]>=pr+1 for pm,pr in cl)
+                    ok=ok and v["stages"][a+1:]==[[0]*16]*(39-a)
+                except (H.SaveError, AssertionError, IndexError):
+                    ok=False
+                check(f"r8 Act {a+1} {H.MODES[m]} {rn} closure/idempotence",ok)
+    r=tool("stage-plan","5:battle:3")
+    check("stage plan exposes duel 5 mission 3 vs 5",
+          r.returncode==0 and all(x in r.stdout for x in ("duel 5","mission 3","vs 5","battle 3"))
+          and "battle 4" not in r.stdout)
+    r=tool("stage-plan","7:story:1")
+    check("story gate includes all competitive modes and tier 6 reward",
+          r.returncode==0 and all(x in r.stdout for x in
+             ("duel 16","mission 16","battle 16","tournament 1","vs 16","story 1 (reward tier 6)")))
+    r=tool("encode",src,"--complete-through-stage","5:story:1","-o",str(dest4))
+    h=H.decode_hfxsave(dest4.read_bytes())
+    check("story completion advances act and leaves later rows alone",
+          r.returncode==0 and h["act_reached"]==5 and h["stages"][:5]==[[17]*16]*5
+          and h["stages"][5:]==[[0]*16]*35)
+    r=tool("encode",src,"--complete-through-stage","5:battle:9","-o",str(dest4))
+    h=H.decode_hfxsave(dest4.read_bytes())
+    check("final battle does not itself clear story act",
+          r.returncode==0 and h["act_reached"]==4 and h["stages"][4][4]==10
+          and h["stages"][4][3]<=1)
+    r=tool("encode",src,"--complete-through-stage","5:battle:10","-o",str(dest4))
+    check("bounds reflect actual nine battles",r.returncode!=0)
+    r=tool("encode",src,"--complete-through-battle","5:3","--set-hero","Azrael=50",
+           "-o",str(dest4))
+    h=H.decode_hfxsave(dest4.read_bytes())
+    check("independent hero selection survives prerequisite completion",
+          r.returncode==0 and h["pow_c"][21]==50000 and h["act_reached"]==4)
 
     # ---------------------------------------------------------------- 8
     if "--ruffle" in sys.argv:
