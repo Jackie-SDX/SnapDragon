@@ -639,15 +639,17 @@ KEY_NOTES = {
         "act_reached are treated as fully cleared by the game (it fills their",
         "stages rows with 17 on load).",
         "To unlock story: raise this AND set the stages rows below it to 17.",
-        "Fixture: 1 (first act cleared).",
+        "Fixture: 0 (fresh save: no act reached; its stages rows are all 0).",
     ],
     "stage_lv": [
-        "per-act/per-mode level cache [act][mode] -> list of levels;",
-        "recomputed by the game from stages on load (methods #338/#341/#280).",
-        "Leave unchanged unless you know the mapping.",
+        "per-stage level cache [act][mode] -> list of levels; empty in the",
+        "fixture.  The game (re)builds rows from stages as needed (methods",
+        "#280/#343/#344) -- leave unchanged.",
     ],
     "last_lv": [
-        "power-score cache rebuilt alongside stage_lv on load.  Leave unchanged.",
+        "scalar cache written by the game's rebuild pass (fixture: 1000,",
+        "same level*1000-style units as pow_c).  Recomputed on load",
+        "(methods #280/#343) -- leave unchanged.",
     ],
     "cards_num": [
         "card ownership counts -- the game reads cards_num[card_id] (20",
@@ -712,12 +714,17 @@ KEY_NOTES = {
     ],
     "name_changed": ["how many times the display name was changed."],
     "intro_done": ["true = intro cinematic already shown (set true to skip)."],
-    "tutorial_done": ["true = tutorial already completed (set true to skip)."],
+    "tutorial_done": [
+        "tutorial completion flag (fixture: int 0).  Set to 1 to mark it",
+        "done/skipped; the game syncs this into a global on load (method#280).",
+    ],
     "mode_to_choose": [
-        "menu cursor: selected game mode (255 = nothing selected).",
+        "menu cursor: selected game mode; -1 or 255 = nothing selected",
+        "(fixture: -1).",
     ],
     "stage_to_choose": [
-        "menu cursor: selected stage (255 = nothing selected).",
+        "menu cursor: selected stage; -1 or 255 = nothing selected",
+        "(fixture: -1).",
     ],
     "total_win": ["lifetime wins (stat)."],
     "total_lose": ["lifetime losses (stat)."],
@@ -739,7 +746,11 @@ KEY_NOTES = {
     "update_u": ["server update flag (exact role unverified); leave unchanged."],
     "op_key": ["server operation key (sync-related); leave unchanged."],
     "crazy": ["game flag (exact role unverified); leave unchanged."],
-    "ann": ["server announcement text shown at startup (string)."],
+    "ann": [
+        "server announcement shown at startup: [shown flag, version",
+        "YYYYMMDD, text...].  Fixture: [0, 20150108, '<announcement text>'];",
+        "methods #368/#369 display index 2+ and reset index 1 when seen.",
+    ],
     "iha": [
         "ad config: [shown flag, version YYYYMMDD, (banner URL, landing URL)*].",
         "Fixture [0, 20150104] = no ad URLs configured.  Not gameplay.",
@@ -1115,6 +1126,8 @@ class Parser:
             self.fail(f"expected ',' or ']', found {c!r}")
 
     def string(self) -> str:
+        self.ws()
+        start = self.i                    # position of the opening quote
         self.expect('"')
         j = self.i
         while True:
@@ -1126,7 +1139,7 @@ class Parser:
             if self.s[j] == '"':
                 break
             j += 1
-        raw = self.s[self.i:j + 1]
+        raw = self.s[start:j + 1]
         try:
             s = json.loads(raw)
         except ValueError as e:
@@ -1208,3 +1221,188 @@ def consistency_warnings(root) -> list:
                 w.append(f"act_reached={act} but stages[{a}] is not all 17 "
                          "(the game fills it with 17 on load anyway)")
     return w
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+def cmd_decode(args) -> int:
+    data, fmt = load(args.input)
+    name, root = decode(data, fmt)
+    check_acyclic(root)
+    text = render_text(root, source=args.input, fmt=fmt, name=name,
+                       notes=not args.no_notes)
+    if args.output:
+        with open(args.output, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        print(f"decoded {args.input}: {fmt}, {len(root)} keys -> "
+              f"{args.output} ({len(text)} chars)", file=sys.stderr)
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+def _guess_name(text: str):
+    m = re.search(r"^# LSO name: '([^']*)'", text, re.M)
+    return m.group(1) if m else None
+
+
+def cmd_encode(args) -> int:
+    try:
+        with open(args.input, "r", encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError as e:
+        raise SaveError(f"cannot read {args.input}: {e}") from None
+    root = parse_text(text)
+    check_acyclic(root)
+    fmt = args.format
+    name = args.name or _guess_name(text) or DEFAULT_LSO_NAME
+    out = encode(root, fmt, name)
+    # self-check: decode our own bytes and compare type-strict
+    name2, root2 = decode(out, fmt)
+    if fmt == "sol" and name2 != name:
+        raise SaveError("internal round-trip check: LSO name mismatch")
+    if not deep_equal(root, root2):
+        raise SaveError("internal round-trip check failed: re-decoded "
+                        "output differs from parsed text")
+    dest = args.output
+    if not dest:
+        base = re.sub(r"\.[^.]*$", "", args.input)
+        dest = base + (".sol" if fmt == "sol" else ".hfxsave")
+    with open(dest, "wb") as fh:
+        fh.write(out)
+    warn = consistency_warnings(root)
+    ext = "sol (game SharedObject)" if fmt == "sol" else "hfxsave (Route A)"
+    print(f"wrote {dest}: {len(out)} bytes, {len(root)} keys, {ext}; "
+          "re-decode round-trip OK")
+    for w in warn:
+        print(f"warning: {w}", file=sys.stderr)
+    return 0
+
+
+def cmd_verify(args) -> int:
+    data, fmt = load(args.input)
+    name, root = decode(data, fmt)
+    check_acyclic(root)
+    out = encode(root, fmt, name)
+    name2, root2 = decode(out, fmt)
+    ok = deep_equal(root, root2)
+    identical = out == data
+    print(f"file    : {args.input}")
+    print(f"format  : {fmt}" + (f" (LSO name '{name}')" if name else ""))
+    print(f"size    : {len(data)} bytes, {len(root)} keys")
+    print(f"round-trip decode->encode->decode : "
+          f"{'OK' if ok else 'FAILED'}")
+    print(f"byte-identical re-encode          : "
+          f"{'yes' if identical else 'no'}")
+    if not identical and ok:
+        print("  (semantically equal; byte differences are limited to "
+              "AMF3 encoding choices)")
+    warn = consistency_warnings(root)
+    if warn:
+        print("consistency notes:")
+        for w in warn:
+            print(f"  - {w}")
+    else:
+        print("consistency notes: none")
+    return 0 if ok else 1
+
+
+def cmd_info(args) -> int:
+    data, fmt = load(args.input)
+    name, root = decode(data, fmt)
+    check_acyclic(root)
+    print(f"file   : {args.input}")
+    print(f"format : {fmt}" + (f" (LSO name '{name}')" if name else ""))
+    print(f"size   : {len(data)} bytes")
+    print(f"keys   : {len(root)}")
+    print()
+    width = max((len(k) for k in root), default=4)
+
+    def brief(v, limit=58):
+        if isinstance(v, list):
+            head = ", ".join(
+                fmt_scalar(x) if _is_scalar(x) else "..."
+                for x in v[:5])
+            s = f"[{head}{', ...' if len(v) > 5 else ''}] ({len(v)} items)"
+        elif isinstance(v, dict):
+            s = "{" + str(len(v)) + " keys}"
+        elif isinstance(v, AmfDate):
+            s = f"date({int(v.ms)}) = {v.iso()}"
+        elif isinstance(v, str):
+            s = json.dumps(v, ensure_ascii=False)
+        else:
+            s = fmt_scalar(v)
+        return s if len(s) <= limit else s[:limit - 3] + "..."
+
+    for k, v in root.items():
+        tname = ("bool" if isinstance(v, bool) else
+                 "int" if isinstance(v, int) else
+                 "double" if isinstance(v, float) else
+                 "string" if isinstance(v, str) else
+                 "date" if isinstance(v, AmfDate) else
+                 "bytes" if isinstance(v, bytes) else
+                 "array" if isinstance(v, list) else
+                 "object" if isinstance(v, dict) else
+                 "null" if v is None else "undefined")
+        print(f"  {k:<{width}}  {tname:<8}  {brief(v)}")
+        note = KEY_NOTES.get(k)
+        if note:
+            print(f"  {'':<{width}}  {'':<8}  # {note[0]}")
+    warn = consistency_warnings(root)
+    if warn:
+        print()
+        print("consistency notes:")
+        for w in warn:
+            print(f"  - {w}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        prog="hfxsave.py",
+        description="Decode/encode HeroFighterX saves (.sol / .hfxsave) as "
+                    "annotated, hand-editable text.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("decode", help="save file -> annotated text")
+    p.add_argument("input")
+    p.add_argument("-o", "--output", help="output path (default stdout)")
+    p.add_argument("--no-notes", action="store_true",
+                   help="omit the per-key annotation comments")
+    p.set_defaults(fn=cmd_decode)
+
+    p = sub.add_parser("encode", help="text -> save file (self-validated)")
+    p.add_argument("input")
+    p.add_argument("-o", "--output",
+                   help="output path (default: input with .sol/.hfxsave)")
+    p.add_argument("--format", choices=("sol", "hfxsave"), default="sol",
+                   help="container to write (default: sol)")
+    p.add_argument("--name",
+                   help="LSO name for --format sol (default: read from the "
+                        f"text header, else '{DEFAULT_LSO_NAME}')")
+    p.set_defaults(fn=cmd_encode)
+
+    p = sub.add_parser("verify",
+                       help="round-trip check: decode -> encode -> decode")
+    p.add_argument("input")
+    p.set_defaults(fn=cmd_verify)
+
+    p = sub.add_parser("info", help="summarize a save file")
+    p.add_argument("input")
+    p.set_defaults(fn=cmd_info)
+
+    args = ap.parse_args(argv)
+    try:
+        return args.fn(args)
+    except (SaveError, TextError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
