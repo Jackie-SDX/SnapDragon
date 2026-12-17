@@ -1207,3 +1207,13 @@ re-exports and reads the flushed SOL independently in Python. Runtime
 gate is distinct from real Android AIR: it compiles the existing
 backup source with the existing AIR stubs. Failure or unavailable
 toolchain is not a pass. No gameplay emulator session.
+
+
+Runtime provisioning attempt [50160579576](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50160579576)
+(job 154682097796, commit 5262d0e): 456/456 and bytecode table exact match
+again; Ruffle binary SHA verified; compiler provisioning failed with
+curl exit 22 / HTTP 404 before runtime. Official archive directory
+https://archive.apache.org/dist/flex/4.16.1/binaries/ confirms the
+historical release publishes .asc and .md5, not .sha512. Corrected
+provisioner to verify Apache's PGP signature against official KEYS
+and published MD5; record computed SHA256. No integrity bypass.

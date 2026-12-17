@@ -4,23 +4,26 @@ set -euo pipefail
 d="$RUNNER_TEMP/hfx-sdk"
 mkdir -p "$d/flex" "$d/ruffle"
 cd "$d"
-fetch() { curl --fail --location --silent --show-error --retry 1 --max-time 120 -o "$2" "$1"; }
+fetch() { echo "Fetching $1"; curl --fail --location --silent --show-error --retry 1 --max-time 120 -o "$2" "$1"; }
 fetch 'https://github.com/ruffle-rs/ruffle/releases/download/v0.8.0/ruffle-0.8.0-linux-x86_64.tar.gz' ruffle.tar.gz
 echo '3b11e856b7676fd95ec96175e252675b9a0dfdf9fe4de802f5a4196a399bfb79  ruffle.tar.gz' | sha256sum -c -
 tar -xzf ruffle.tar.gz -C ruffle
 flexurl='https://archive.apache.org/dist/flex/4.16.1/binaries/apache-flex-sdk-4.16.1-bin.tar.gz'
 fetch "$flexurl" flex.tar.gz
-fetch "$flexurl.sha512" flex.sha512
+# The 2017 archive publishes PGP and MD5, not SHA512.
+fetch "$flexurl.asc" flex.asc
+fetch "$flexurl.md5" flex.md5
+fetch 'https://archive.apache.org/dist/flex/KEYS' flex.KEYS
+mkdir -m 700 "$d/gnupg"
+gpg --batch --homedir "$d/gnupg" --import flex.KEYS
+gpg --batch --homedir "$d/gnupg" --verify flex.asc flex.tar.gz
 python3 - <<'PY'
-import re,hashlib,pathlib
-s=pathlib.Path("flex.sha512").read_text()
-m=re.search(r"(?i)\b[0-9a-f]{128}\b",s)
-if not m:
-    raise SystemExit("unrecognized official Flex SHA512")
-got=hashlib.sha512(pathlib.Path("flex.tar.gz").read_bytes()).hexdigest()
-if got!=m.group().lower():
-    raise SystemExit("Flex checksum mismatch")
-print("Flex checksum verified:",got)
+import hashlib,pathlib,re
+m=re.search(r"(?i)\b[0-9a-f]{32}\b",pathlib.Path("flex.md5").read_text())
+b=pathlib.Path("flex.tar.gz").read_bytes()
+if not m or hashlib.md5(b).hexdigest()!=m.group().lower():
+    raise SystemExit("Flex published MD5 mismatch")
+print("Flex PGP and published MD5 verified; observed SHA256:",hashlib.sha256(b).hexdigest())
 PY
 tar -xzf flex.tar.gz -C flex --strip-components=1
 fetch 'https://media.githubusercontent.com/media/Ghenghis/Svony-Studio/c8be0ad99763291781e65a4d279d45d0ec59c77b/resources/flashlib/playerglobal11_1.swc' playerglobal.swc
