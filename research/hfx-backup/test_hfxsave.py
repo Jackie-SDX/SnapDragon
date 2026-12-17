@@ -654,6 +654,130 @@ def main() -> int:
     else:
         print("  SKIP proof file absent (standalone distribution)")
 
+    # ---------------------------------------------------------------- 10
+    print("[10] Phase 10 named heroes and opt-in battle counter policy")
+    src = phase9_text("phase10-source", base)
+    dst = p9 / "phase10-battle.hfxsave"
+    # Column 4 is a synthetic test policy, not verified HFX gameplay evidence.
+    r = tool("encode", src, "--complete-through-battle", "5:3",
+             "--battle-column", "4", "-o", str(dst))
+    g = H.decode_hfxsave(dst.read_bytes()) if dst.exists() else {}
+    check("battle 5:3 completes earlier acts and selected counter",
+          r.returncode == 0 and g["act_reached"] == 4
+          and g["stages"][:4] == [[17]*16]*4
+          and g["stages"][4][4] == 3 and g["stages"][4][:4] == [0]*4
+          and g["stages"][4][5:] == [0]*11
+          and g["stages"][5:] == [[0]*16]*35)
+    check("battle completion applies known hero and tutorial consistency",
+          g["pow_c"][3] == 1000 and g["pow_c"][10] == 1000
+          and g["pow_c"][9] == 1000 and g["pow_c"][4] == 0
+          and g["tutorial_done"] == 10 and g["intro_done"] is True)
+    check("battle output verifies", tool("verify", str(dst)).returncode == 0)
+    source2 = phase9_text("phase10-raw", g, "hfxsave")
+    dest2 = p9 / "phase10-lower.hfxsave"
+    r = tool("encode", source2, "--complete-through-battle", "5:1",
+             "--complete-through-battle", "2:1", "--battle-column", "4",
+             "-o", str(dest2))
+    check("earlier or lower targets cannot regress existing progress",
+          r.returncode == 0 and dest2.read_bytes() == dst.read_bytes())
+    # Manual edit of a selected raw counter is auto-filled only by opt-in.
+    changed = copy.deepcopy(base)
+    changed["stages"][4][4] = 3
+    changed["stages"][4][6] = 2
+    source3 = phase9_text("phase10-manual", changed)
+    dest3 = p9 / "phase10-inferred.hfxsave"
+    r = tool("encode", source3, "--infer-battle-progress", "--battle-column", "4",
+             "-o", str(dest3))
+    h = H.decode_hfxsave(dest3.read_bytes()) if dest3.exists() else {}
+    check("manual later counter infers four prerequisite acts",
+          r.returncode == 0 and h["act_reached"] == 4 and
+          h["stages"][:4] == [[17]*16]*4 and h["stages"][4][4] == 3)
+    check("inference preserves unrelated cells and tutorial flags",
+          h["stages"][4][6] == 2 and h["tutorial_done"] == base["tutorial_done"])
+    dest4 = p9 / "phase10-default.hfxsave"
+    r = tool("encode", source3, "-o", str(dest4))
+    check("default encode does not infer unverified layout",
+          r.returncode == 0 and H.decode_hfxsave(dest4.read_bytes())["act_reached"] == 0)
+    strict_dest = p9 / "phase10-strict.hfxsave"
+    r = tool("encode", source3, "--infer-battle-progress", "--battle-column", "4",
+             "--strict", "-o", str(strict_dest))
+    check("strict mode refuses implicit prerequisite repair",
+          r.returncode != 0 and not strict_dest.exists() and "--strict" in r.stderr)
+    complete_row = copy.deepcopy(base)
+    complete_row["stages"][4] = [17]*16
+    r = tool("encode", phase9_text("phase10-full-row", complete_row),
+             "--infer-battle-progress", "--battle-column", "4", "-o", str(dest3))
+    h = H.decode_hfxsave(dest3.read_bytes())
+    check("full marked row advances cleared-act count through that row",
+          r.returncode == 0 and h["act_reached"] == 5 and h["stages"][:5] == [[17]*16]*5)
+    r = tool("encode", phase9_text("phase10-full-row-only", complete_row),
+             "--infer-completed-acts", "-o", str(dest3))
+    h = H.decode_hfxsave(dest3.read_bytes())
+    check("completed-act inference works without any battle column",
+          r.returncode == 0 and h["act_reached"] == 5 and
+          h["stages"][:5] == [[17]*16]*5)
+    partial = copy.deepcopy(base)
+    partial["stages"][4][4] = 17
+    r = tool("encode", phase9_text("phase10-partial-row-only", partial),
+             "--infer-completed-acts", "-o", str(dest3))
+    h = H.decode_hfxsave(dest3.read_bytes())
+    check("one value of 17 does not imply complete act",
+          r.returncode == 0 and h["act_reached"] == 0 and h["stages"][4][4] == 17)
+    before = dest3.read_bytes()
+    for label, flags in (
+        ("no counter column", ["--complete-through-battle","5:3"]),
+        ("column too high", ["--complete-through-battle","5:3","--battle-column","16"]),
+        ("zero act", ["--complete-through-battle","0:3","--battle-column","4"]),
+        ("invalid battle", ["--complete-through-battle","5:17","--battle-column","4"]),
+        ("malformed target", ["--complete-through-battle","five:3","--battle-column","4"]),
+        ("column without command", ["--battle-column","4"]),
+        ("unknown hero", ["--set-hero","unknown=1"]),
+        ("out of range hero level", ["--set-hero","raye=51"]),
+        ("duplicate hero aliases", ["--set-hero","heater=1","--set-hero","hester=2"]),
+    ):
+        r = tool("encode", src, *flags, "-o", str(dest3))
+        check("reject " + label + " without replacing existing file",
+              r.returncode != 0 and dest3.read_bytes() == before)
+    weird = copy.deepcopy(base)
+    weird["stages"][4][4] = 99
+    r = tool("encode", phase9_text("phase10-invalid-counter", weird),
+             "--infer-battle-progress", "--battle-column", "4", "-o", str(dest3))
+    check("reject counter outside explicit policy", r.returncode != 0
+          and "counter policy" in r.stderr and dest3.read_bytes() == before)
+    short = copy.deepcopy(base)
+    short["stages"][4] = [0]*5
+    r = tool("encode", phase9_text("phase10-short-row", short),
+             "--complete-through-battle", "5:3", "--battle-column", "4", "-o", str(dest3))
+    check("reject ambiguous short row under counter policy",
+          r.returncode != 0 and dest3.read_bytes() == before)
+    heroes_out = p9 / "phase10-heroes.hfxsave"
+    r = tool("encode", src, "--set-hero", "Azrael=50", "--set-hero", "Raye=1",
+             "--set-hero", "Hester=12", "-o", str(heroes_out))
+    h = H.decode_hfxsave(heroes_out.read_bytes()) if heroes_out.exists() else {}
+    check("named heroes unlock independently with correct indices and caps",
+          r.returncode == 0 and h["act_reached"] == 0
+          and h["pow_c"][21] == 50000 and h["pow_c"][16] == 1000
+          and h["pow_c"][15] == 12000 and h["pow_lc"][21] == 50
+          and h["pow_lc"][15] == 12)
+    check("named edit preserves unrelated hero and card values",
+          h["pow_c"][0] == base["pow_c"][0] and h["cards_num"] == base["cards_num"])
+    r = tool("encode", src, "--set-hero", "azrael=50", "--dry-run",
+             "-o", str(dest3))
+    check("dry run validates but does not replace existing save",
+          r.returncode == 0 and "dry run" in r.stdout and dest3.read_bytes() == before)
+    r = tool("progress-diff", FIXTURE, str(dst))
+    check("progress-diff reports exact raw cell and act changes",
+          r.returncode == 0 and "act_reached: 0 -> 4" in r.stdout
+          and "stages[4][4] (act slot 5, raw column 4): 0 -> 3" in r.stdout)
+    r = tool("progress-diff", FIXTURE, str(heroes_out))
+    check("progress-diff names changed heroes",
+          r.returncode == 0 and "pow_c[21] (azrael): 0 -> 50000" in r.stdout)
+    r = tool("progress-diff", FIXTURE, FIXTURE)
+    check("progress-diff identical saves reports no changes",
+          r.returncode == 0 and r.stdout.strip().endswith("none"))
+    r = tool("progress-diff", FIXTURE, str(p9 / "does-not-exist.hfxsave"))
+    check("progress-diff rejects unreadable save", r.returncode != 0)
+
     # ---------------------------------------------------------------- 8
     if "--ruffle" in sys.argv:
         print("[8] Ruffle import-compat (hfxsave output -> SaveFixture)")

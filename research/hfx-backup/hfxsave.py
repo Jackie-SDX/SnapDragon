@@ -52,6 +52,8 @@ import base64
 import datetime
 import json
 import pathlib
+import os
+import tempfile
 import re
 import struct
 import sys
@@ -741,6 +743,7 @@ KEY_NOTES = {
         "and rounded down to whole levels. The legacy premium labels do",
         "not establish the repack's unlock rules. Explicit hero edits are",
         "kept; a hero alone does not prove which acts were cleared.",
+        "Use --set-hero NAME=LEVEL to edit by name, independent of acts.",
         "Use --complete-through-act N when you also want story progression.",
     ],
     "pow_lc": [
@@ -754,10 +757,10 @@ KEY_NOTES = {
         "current level up to that level (printed as 'fixed:').",
     ],
     "stages": [
-        "40 x 16 progress matrix [act][mode].  Rows = act (the game's active",
-        "map: act_max=6, gamemap_max_act_no=8; rows 7+ are unused padding).",
-        "Columns = mode: 0 tutorial, 1 duel, 2 mission, 3 story, 4 battle,",
-        "5 tournament, 6 vs, 7 training (8-15 unused).",
+        "40 x 16 progress matrix. Rows are act storage slots, not 40 playable",
+        "acts. The earlier mode-column labels are provisional; the actual",
+        "per-battle counter and column need a before/after gameplay comparison.",
+        "Use progress-diff on two real backups to identify changed raw cells.",
         "Cell values: 0 = untouched, 17 = act fully cleared (exactly what the",
         "game writes into every act below act_reached -- methods #343/#344),",
         "other = progress inside that act/mode.",
@@ -766,6 +769,10 @@ KEY_NOTES = {
         "cells of a cleared act to 17.",
         "encode pads a short matrix out to the game's 40 rows and fills the",
         "rows below act_reached with 17 automatically.",
+        "Use --infer-completed-acts for a fully marked row (all 16 = 17).",
+        "Opt in to --infer-battle-progress --battle-column C only after",
+        "confirming that column C is a sequential battle counter.",
+        "Or explicitly use --complete-through-battle A:B --battle-column C.",
     ],
     "act_reached": [
         "highest story act reached (0-based index).  Acts with index <",
@@ -943,8 +950,7 @@ def _note_stages(i, row):
     parts = []
     for m, x in enumerate(row):
         if x:
-            label = MODES[m] if m < len(MODES) else f"col{m}"
-            parts.append(f"{label}={x}")
+            parts.append(f"col{m}={x}")
     return f"act {i + 1}: " + (", ".join(parts) if parts else "empty row")
 
 
@@ -1123,6 +1129,10 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out.append("#   * After importing into r8, fully close and restart HFX.")
     out.append("#   * --complete-through-act N also completes the intro/tutorial;")
     out.append("#     --finish-tutorial does so without changing story progress.")
+    out.append("#   * --set-hero NAME=LEVEL edits a specific hero without advancing acts.")
+    out.append("#   * progress-diff BEFORE AFTER identifies raw changed progress cells.")
+    out.append("#   * --infer-completed-acts fills prerequisites from a fully cleared row.")
+    out.append("#   * Battle inference requires a confirmed counter column; see README.")
     out.append("{")
     for k, v in root.items():
         if notes:
@@ -1693,6 +1703,171 @@ def _guess_name(text: str):
     return m.group(1) if m else None
 
 
+def _battle_target(value):
+    match = re.fullmatch(r"([0-9]+):([0-9]+)", value)
+    if not match:
+        raise SaveError("battle target must be ACT:BATTLE (1-based, e.g. 5:3)")
+    act, battle = map(int, match.groups())
+    if not 1 <= act <= STAGE_ACTS or not 1 <= battle <= 16:
+        raise SaveError("battle target outside stored rows 1..40 / counter 1..16")
+    return act, battle
+
+
+def infer_completed_acts(root):
+    """Infer only from a whole 16-cell row marked 17, not from raw counters."""
+    old = root["act_reached"]
+    furthest = max(0, min(STAGE_ACTS, int(old)))
+    for a, row in enumerate(root["stages"][:STAGE_ACTS]):
+        if len(row) == STAGE_COLS and all(x == 17 for x in row):
+            furthest = max(furthest, a + 1)
+    if furthest > old:
+        root["act_reached"] = furthest
+        return [f"act_reached: {old} -> {furthest} (fully marked act row)"]
+    return []
+
+
+def apply_battle_progress(root, column, targets=(), infer=False):
+    """Opt-in sequential-counter policy; never guesses the game's column.
+
+    Earlier rows are cleared by auto_fix after act_reached advances.
+    A positive counter in row A means the player reached A, not cleared A.
+    Only a complete 16-cell row establishes that A itself was cleared.
+    """
+    if column is None or not 0 <= column < STAGE_COLS:
+        raise SaveError("battle progression requires --battle-column 0..15 "
+                        "(confirm counter layout using progress-diff first)")
+    stages = root["stages"]
+    for a, row in enumerate(stages):
+        if len(row) != STAGE_COLS:
+            raise SaveError(f"battle inference: stages[{a}] must have 16 cells")
+        x = row[column]
+        if not 0 <= x <= 17:
+            raise SaveError(f"battle inference: stages[{a}][{column}]={x} "
+                            "is outside the selected counter policy 0..17")
+    parsed = [_battle_target(v) for v in targets]
+    furthest = max(0, min(STAGE_ACTS, int(root["act_reached"])))
+    changes = []
+    if infer:
+        for a, row in enumerate(stages[:STAGE_ACTS]):
+            if row[column] > 0:
+                furthest = max(furthest, a + (1 if all(x == 17 for x in row) else 0))
+    for act, battle in parsed:
+        if act <= furthest:
+            continue  # already cleared in the selected model
+        while len(stages) < act:
+            stages.append([0] * STAGE_COLS)
+        row = stages[act - 1]
+        if row[column] < battle:
+            old = row[column]
+            row[column] = battle
+            changes.append(f"stages[{act-1}][{column}]: {old} -> {battle}")
+        furthest = max(furthest, act - 1)
+    if furthest > root["act_reached"]:
+        old = root["act_reached"]
+        root["act_reached"] = furthest
+        changes.append(f"act_reached: {old} -> {furthest} (battle prerequisites)")
+    return changes
+
+
+def apply_named_heroes(root, specs):
+    edits = []
+    seen = set()
+    for spec in specs:
+        name, sep, value = spec.partition("=")
+        name = name.strip().lower()
+        # User's spelling Hester; canonical save slot is heater.
+        name = {"hester": "heater"}.get(name, name)
+        if not sep or name not in HEROES or not re.fullmatch(r"[0-9]+", value):
+            raise SaveError(f"invalid hero edit {spec!r}; use NAME=LEVEL (0..50)")
+        level = int(value)
+        if not 0 <= level <= MAX_LEVEL:
+            raise SaveError(f"{name}: level must be 0..{MAX_LEVEL}")
+        if name in seen:
+            raise SaveError(f"duplicate hero edit for {name}")
+        seen.add(name)
+        i = HEROES.index(name)
+        old = root["pow_c"][i]
+        if old != level * 1000:
+            root["pow_c"][i] = level * 1000
+            edits.append(f"{name}: pow_c {old} -> {level * 1000}")
+        # The full game normally ignores demo caps. Keep any finite cap
+        # consistent with the requested level without lowering existing caps.
+        cap = root["pow_lc"][i]
+        if 0 <= cap < level:
+            root["pow_lc"][i] = level
+            edits.append(f"{name}: pow_lc {cap} -> {level}")
+    return edits
+
+
+def progress_changes(before, after):
+    """Raw evidence for two save snapshots; no player identifiers emitted."""
+    changes = []
+    for key in ("act_reached", "tutorial_done", "intro_done", "total_win",
+                "mode_to_choose", "stage_to_choose", "need_hard_beat", "last_lv"):
+        if not deep_equal(before.get(key, UNDEFINED), after.get(key, UNDEFINED)):
+            changes.append(f"{key}: {before.get(key, UNDEFINED)!r} -> "
+                           f"{after.get(key, UNDEFINED)!r}")
+    a, b = before.get("stages", []), after.get("stages", [])
+    for i in range(max(len(a), len(b))):
+        row1 = a[i] if i < len(a) and isinstance(a[i], list) else []
+        row2 = b[i] if i < len(b) and isinstance(b[i], list) else []
+        for j in range(max(len(row1), len(row2))):
+            x = row1[j] if j < len(row1) else UNDEFINED
+            y = row2[j] if j < len(row2) else UNDEFINED
+            if not deep_equal(x, y):
+                changes.append(f"stages[{i}][{j}] (act slot {i+1}, raw column {j}): {x!r} -> {y!r}")
+        if not deep_equal(getattr(row1, "assoc", {}), getattr(row2, "assoc", {})):
+            changes.append(f"stages[{i}] named properties changed")
+    for field in ("pow_c", "pow_lc", "cards_num"):
+        a, b = before.get(field, []), after.get(field, [])
+        for i in range(max(len(a), len(b))):
+            x = a[i] if i < len(a) else UNDEFINED
+            y = b[i] if i < len(b) else UNDEFINED
+            if not deep_equal(x, y):
+                label = HEROES[i] if field != "cards_num" and i < len(HEROES) else str(i)
+                changes.append(f"{field}[{i}] ({label}): {x!r} -> {y!r}")
+    if not deep_equal(before.get("stage_lv"), after.get("stage_lv")):
+        changes.append("stage_lv: changed (cache; not automatically inferred)")
+    return changes
+
+
+def cmd_progress_diff(args):
+    roots = []
+    for path in (args.before, args.after):
+        blob, fmt = load(path)
+        name, obj = decode(blob, fmt)
+        check_acyclic(obj)
+        errors = validate_schema(obj)
+        if errors:
+            raise SaveError(f"{path}: " + "; ".join(errors))
+        roots.append(obj)
+    changes = progress_changes(*roots)
+    print("Progress differences (raw save evidence; not inferred unlock rules):")
+    for change in changes:
+        print("  " + change)
+    if not changes:
+        print("  none")
+    return 0
+
+
+def atomic_write(path, payload):
+    """Replace only after a complete successful write; clean temporary files."""
+    target = pathlib.Path(path)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".hfxsave-",
+                                         delete=False) as fh:
+            tmp = fh.name
+            fh.write(payload)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, target)
+        tmp = None
+    finally:
+        if tmp is not None:
+            os.unlink(tmp)
+
+
 def cmd_encode(args) -> int:
     try:
         with open(args.input, "r", encoding="utf-8") as fh:
@@ -1706,6 +1881,22 @@ def cmd_encode(args) -> int:
         raise SaveError("structural problems, nothing written:\n  - "
                         + "\n  - ".join(errors))
     fixes = []
+    if getattr(args, "infer_completed_acts", False):
+        fixes.extend(infer_completed_acts(root))
+    hero_edits = apply_named_heroes(root, getattr(args, "set_hero", []))
+    for edit in hero_edits:
+        print(f"edited: {edit}")
+    battle_targets = getattr(args, "complete_through_battle", [])
+    infer_battle = getattr(args, "infer_battle_progress", False)
+    battle_column = getattr(args, "battle_column", None)
+    if battle_targets or infer_battle:
+        for edit in apply_battle_progress(root, battle_column, battle_targets, infer_battle):
+            if infer_battle:
+                fixes.append(edit)
+            else:
+                print(f"edited: {edit}")
+    elif battle_column is not None:
+        raise SaveError("--battle-column requires a battle progression option")
     complete = getattr(args, "complete_through_act", None)
     if complete is not None:
         if not 0 <= complete <= STAGE_ACTS:
@@ -1713,7 +1904,8 @@ def cmd_encode(args) -> int:
         if complete > root["act_reached"]:
             root["act_reached"] = complete
             print(f"edited: act_reached -> {complete}")
-    if getattr(args, "finish_tutorial", False) or (complete is not None and complete > 0):
+    if (getattr(args, "finish_tutorial", False) or (complete is not None and complete > 0)
+            or battle_targets):
         if root["tutorial_done"] < TUTORIAL_DONE_FULL:
             root["tutorial_done"] = TUTORIAL_DONE_FULL
             print("edited: tutorial_done -> 10")
@@ -1752,11 +1944,13 @@ def cmd_encode(args) -> int:
         dest = str(pathlib.Path(args.input).with_suffix("." + fmt))
     if pathlib.Path(dest).resolve() == pathlib.Path(args.input).resolve():
         raise SaveError("refusing to overwrite input text file")
-    with open(dest, "wb") as fh:
-        fh.write(out)
+    dry = getattr(args, "dry_run", False)
+    if not dry:
+        atomic_write(dest, out)
     warn = consistency_warnings(root)
     ext = "sol (game SharedObject)" if fmt == "sol" else "hfxsave (Route A)"
-    print(f"wrote {dest}: {len(out)} bytes, {len(root)} keys, {ext}; "
+    print(f"{'would write (dry run)' if dry else 'wrote'} {dest}: "
+          f"{len(out)} bytes, {len(root)} keys, {ext}; "
           "re-decode round-trip OK")
     for w in warn:
         print(f"warning: {w}", file=sys.stderr)
@@ -1880,6 +2074,19 @@ def main(argv=None) -> int:
                         "also finish intro/tutorial for N>0")
     p.add_argument("--finish-tutorial", action="store_true",
                    help="mark intro and tutorial finished without advancing story")
+    p.add_argument("--set-hero", action="append", default=[], metavar="NAME=LEVEL",
+                   help="set a named hero level (0..50); repeat as needed")
+    p.add_argument("--complete-through-battle", action="append", default=[],
+                   metavar="ACT:BATTLE",
+                   help="advance a confirmed sequential counter and preceding acts")
+    p.add_argument("--infer-completed-acts", action="store_true",
+                   help="fill preceding acts from a full 16-cell row of 17s")
+    p.add_argument("--infer-battle-progress", action="store_true",
+                   help="infer preceding cleared acts from a confirmed counter column")
+    p.add_argument("--battle-column", type=int, metavar="C",
+                   help="explicit zero-based raw counter column, 0..15; no guessed default")
+    p.add_argument("--dry-run", action="store_true",
+                   help="validate and report proposed edits without writing a save")
     p.set_defaults(fn=cmd_encode)
 
     p = sub.add_parser("verify",
@@ -1890,6 +2097,11 @@ def main(argv=None) -> int:
     p = sub.add_parser("info", help="summarize a save file")
     p.add_argument("input")
     p.set_defaults(fn=cmd_info)
+
+    p = sub.add_parser("progress-diff", help="compare raw progression and hero changes in two saves")
+    p.add_argument("before")
+    p.add_argument("after")
+    p.set_defaults(fn=cmd_progress_diff)
 
     args = ap.parse_args(argv)
     try:

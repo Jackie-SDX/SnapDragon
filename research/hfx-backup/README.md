@@ -625,3 +625,95 @@ that all 40 are playable acts.
   inferred from premium labels.
 - Historic release assets remain immutable here; use the Phase 9 bundle
   or branch sources rather than the older hfxsave-tool release.
+
+
+## Phase 10 — progression controls and reward investigation (2026-12-17)
+
+Baseline: Phase 9 commit `9337427dce53240cc3dfaa5bf1e8ece49cdc20bf`.
+The existing r8 APK, old proofs, and prior documentation remain unchanged.
+This is an editor update, not an r9 APK.
+
+### Evidence and scope
+
+- GitHub r8 release asset 895059960: 58,082,001 bytes, published digest
+  SHA-256 `b299d6c0dded590f7873d6ffd4deaaf5f5bb1b32556cd7cbd2873e62691765ca`.
+  Metadata was verified; independent binary download was blocked by the
+  connected GitHub service. That digest was not recomputed locally.
+- Prior OpenCode run 50124385075 reported from ABC: method 280 loads
+  positive pow_c as available; 306 grants by ID; 307 grants by star;
+  282 checks heroes remaining in a star tier; 180 applies stage reward
+  rules; 4681 checks the reward and calls the star-based grant. The old
+  run also reported act advancement when the last stage is cleared.
+  These are prior-run findings, not a fresh disassembly. They suggest
+  that already-owned heroes may be excluded from a star-tier reward
+  pool, but the exact selection and duplicate-award outcome are not
+  independently verified. No fixed Azrael-to-act mapping was invented.
+- The 40 x 16 matrix and whole-row value 17 convention are established
+  by the existing fixture/analysis. The previous text labels assigning
+  specific columns to modes were not independently proven. New text
+  shows raw column numbers rather than presenting those labels as fact.
+  The exact raw counter for an individual battle needs real evidence.
+
+### New operations
+
+```sh
+# Select heroes by name, no act jump. Canonical "heater"; Hester is an alias.
+python3 hfxsave.py encode save.txt --set-hero Azrael=50 --set-hero Raye=1 -o edited.hfxsave
+
+# If you manually set every one of Act 5's 16 cells to 17,
+# infer completion of Acts 1 through 5.
+python3 hfxsave.py encode save.txt --infer-completed-acts -o edited.hfxsave
+
+# Compare two real backups taken around exactly one battle clear.
+python3 hfxsave.py progress-diff before.hfxsave after.hfxsave
+```
+
+The comparison reports exact stage row and column changes, act progress,
+tutorial state, relevant counters, and named hero/card changes without
+printing player identifiers. Take a second before/after pair around the
+next battle in the same act: a stable column advancing 1 -> 2 -> 3
+supports the sequential-counter model. A single pair cannot establish
+the model, difficulty encoding, or stage prerequisites conclusively.
+
+**Conditional battle policy:** if those comparisons establish that
+column C is a sequential battle counter (0 = none, 1..16 = cleared
+count), the following commands are available. Replace C with the
+confirmed zero-based column, not a guessed value.
+
+```sh
+python3 hfxsave.py encode save.txt --complete-through-battle 5:3 --battle-column C --dry-run -o edited.hfxsave
+python3 hfxsave.py encode save.txt --complete-through-battle 5:3 --battle-column C -o edited.hfxsave
+# Or, after manually changing the counter inside the text:
+python3 hfxsave.py encode save.txt --infer-battle-progress --battle-column C -o edited.hfxsave
+```
+
+Under that policy, reaching Act 5 battle 3 clears earlier act rows,
+raises act_reached to at least 4, updates only the selected counter in
+Act 5, and leaves later acts unchanged. Existing higher progress is
+not reduced. Fully marked rows can advance the completed-act count;
+a single value of 17 does not itself establish a full act. Explicit
+battle completion also finishes intro/tutorial; inference alone keeps
+those flags unchanged and retains the prior warning. Known story
+hero repairs still apply; the editor does not predict unverified
+star-tier rewards or automatically advance acts for a named hero.
+Setting a hero to level zero may be reversed by existing tutorial or
+story coherence repairs. --strict rejects implicit repairs, and
+--dry-run does not write. The output is written atomically after
+round-trip validation; an existing file is retained if validation fails.
+
+### Tests
+
+- Phase 9 baseline: 103 passed. Phase 10: **132 passed, 0 failed**.
+  New tests include manual and explicit battle completion with a
+  synthetic column-4 counter, full-row inference, isolation of later
+  rows and unrelated cells, non-regression of progress, strict mode,
+  named heroes, malformed parameters, unchanged output on rejection,
+  dry-run, and progress-diff. Column 4 in the tests is an explicitly
+  hypothetical policy, not a claim about HFX.
+- Real fixture and previous maxed proof remain compatible. Tests
+  were run in the Composio Python sandbox, not in the AIR runtime,
+  Android or Termux. No emulator gameplay attempted; no fresh APK
+  built. The previous Phase 9 limitations remain open.
+- No automatic battle inference is enabled by default until real save
+  pairs or independently inspected ABC establish the mapping. This is
+  intentional to avoid corrupting legitimate alternate-mode progress.
