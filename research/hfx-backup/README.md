@@ -98,3 +98,319 @@ boot, verifier mutation guard).
 - `route-a/tests/fixtures/heroFighterX.sol` — ground-truth 52-key fixture save
   all round-trip tests compare against (sha of decoded body: fingerprint
   `c171f66c`).
+
+---
+
+# Project chronicle — everything, beginning to end
+
+*Issue #217, 2026-12-15 → 2026-12-17 (all times UTC). The sections above say
+**how to use** the deliverables; this is the complete build log — every phase,
+every code change, every patch, every test, every failure and workaround, the
+honest ones included. Nothing here duplicates the usage docs above.*
+
+**Prehistory:** grew out of OC session 198 (mod audit — established that HFX has
+**no legitimate mod-loading path**), which built `research/hf-objects/tools/
+swf-abc-diff` — a full ABC/SWF reader. Route A needed an ABC *writer* on top of
+it. Branch: `oc/session-217` (fork point `f5bd993`, PR #218).
+
+## Phase 1 — feasibility (Dec 15, 05:14–05:39)
+
+- **Trigger:** a fan's message ("is there any backup system? everything is
+  local, I'd lose 10 years of progress") + admin ("only rooted phones can have
+  it backed up… <@…> look into this with AI").
+- **Method:** scanned all **5,099** ABC method bodies of the release build with
+  the session-198 tooling → the save is exactly one file:
+  `SharedObject.getLocal('heroFighterX')` → AIR `.sol` under the app-private
+  `#SharedObjects/` dir. Zero `FileReference`/`browseForSave` anywhere → **no
+  export/import feature exists**. Dumped the binary AndroidManifest with a new
+  dependency-free AXML tool → no `android:allowBackup` → defaults **true**, no
+  `dataExtractionRules`. targetSdk 36 + non-debuggable → `adb backup` blocked
+  on Android 12+ (official docs); Google Auto Backup tied to Play-installed
+  apps (sideloaded = the fan's case = no guaranteed coverage); Shizuku tools
+  flagged user-reported-but-**unverified** (search engines CAPTCHA-blocked this
+  run — only direct official-doc fetches worked).
+- **Deliverables:** `feasibility-report.md`, `tools/axml_dump.py`,
+  `tools/find_save_api.py` — commit `0c90137`; posted as
+  [comment #7724854649](https://github.com/Jackie-SDX/SnapDragon/issues/217#issuecomment-7724854649).
+- **Verdict:** Routes A–E (A = in-game export/import, recommended; E = save
+  edit, "different task" at the time). Admin picked **Route A**: *"should be
+  professionally tested in all ways before shipping."*
+
+## Phase 2 — Route A built from scratch (Dec 15 06:04 → Dec 16 05:11)
+
+- **The tool came first:** `swf-abc-diff` could only *read* ABCs — building the
+  feature required a writer: commit `c621598` (Dec 15 07:52) added
+  `abcpack.py` (ABC parse/serialize/**graft**), `swfpatch.py` (SWF rewrite +
+  hook install), the feature sources, and the `build.py` pipeline.
+- **Hook design (VerifyError #1107 avoidance):** `MainTimeline.onEnterFrame`
+  is **cloned** to a brand-new method (one owner only — a method reachable from
+  two classes fails verification), the original body is kept as
+  `onEnterFrame_orig` and invoked through the trampoline. `VERIFY: PASS` with
+  the trampoline landed Dec 15 13:20; stage 6's mutation guard exists to prove
+  that one-owner assertion is not vacuous.
+- **Research note:** `deleteproperty` pushes a boolean result (confirmed from
+  `deleteproperty; pop` patterns in compiler output) — needed to write safe
+  injected code.
+- **Feature code:** `HFXBackup.as` (overlay UI + export/import flow),
+  `HFXFormat.as` (AMF3 codec, `HFXSAVE1`, `MAX_DEPTH=128` — the grammar
+  `hfxsave.py` later mirrors), `HFXEntry.as` (glue); stubs for `MainTimeline`
+  and `flash.filesystem` (`File`/`FileMode`/`FileStream`).
+- **Tests grown with the feature:** `HFXFormatTest` (round-trip + random-bytes
+  fuzz), `HookTest` (overlay/hook contract), stage-5 **marked boot** (marker
+  methods prove the hook chain executes inside the *real* game ABC — commit
+  `7797bbc`, Dec 15 19:05), `SaveFixture` (**Bug #4**: real 52-key save open +
+  import round-trip with testable seams — Dec 15 16:59), then
+  `make_stubbed_game.py` (control/treatment/marked SWFs) + `run_tests.py`
+  (6-stage gate) + `verify.py`.
+- **Releases:** **r1** (Dec 15 20:01) → launch crash · **r2** (Dec 15 23:03)
+  → `Error #3800` remains · **r3** (Dec 16 05:11) → permission flow fixed,
+  overlay fit measured against the real menu; test contract refined
+  (`cdca97c`: layer must sit above *game content* — the compact debug readout
+  is deliberately re-topped each frame, so the old assertion was wrong).
+
+## Phase 3 — device failures, Error #1081, the emulator (Dec 16 05:46 → Dec 17 08:13)
+
+- **User test of r3:** UI fits ✓ · export ✗ — filename prompt + `0b` file.
+- **Error #1081 hunt** (the big one): bracket access (`obj[key]` →
+  `MultinameL`) fails on device while dot access works. Root cause:
+  `abcpack.graft()` pass-2 copied `RTQName*`/`MultinameL*` constants **raw** —
+  operands were never remapped through `maps["string"]`/`maps["ns_set"]`, so
+  after the merge every bracket access pointed into the **game's** namespace-set
+  table → AIR throws #1081 the moment the export/import UI runs. Fixed in
+  commit `63bfb87`; additionally `applyImport` was rewritten to dot access with
+  the payload's fixed key names (this runtime rejects bracket access in
+  imported code outright). Verbatim fix: see “Notable patch” below.
+- **Infrastructure honesty:** six consecutive runs died instantly (Dec 16
+  18:06–23:06 — *"OpenCode did not complete successfully"*), plus repeated
+  4.5-hour controller caps and wiped VMs; ~5 of the user's ~10 frustrated hours
+  were pure infrastructure loss, accounted for in
+  [comment #7795974131](https://github.com/Jackie-SDX/SnapDragon/issues/217#issuecomment-7795974131).
+- **User directive (binding from here on):** no gameplay automation — the
+  emulator may only *launch to the start screen*; full play/device testing is
+  the user's.
+- **Emulator built anyway (redroid, Android 15, aarch64)** — three root-cause
+  fixes, all in the *test harness*, none in game code:
+  1. host kernel rejects `personality(PER_LINUX32)` → every 32-bit guest
+     binary died in the linker → **one-byte patch of the guest 32-bit linker**
+     (`movs r1,#8` → `#0`);
+  2. qemu-user doesn't pass binder ioctls → 32-bit audio HAL couldn't register
+     → **rebuilt qemu 10.2.1** with a generic ioctl passthrough (type `'b'`);
+  3. `bootCompleted()` demanded a 32-bit zygote that can't exist here →
+     **64-bit-only ABI list** (the APK is `arm64-v8a`) → `sys.boot_completed=1`.
+- **r7** (Dec 17 08:12): #1081 fix + launch proof — start screen rendered,
+  `HFX r4 f=ok p=12` hook tag visible, 6/6 ANEs loaded, 0 fatal logcat,
+  screenshot published (`start-screen-r7.png`). (Tags r4–r6 were taken by the
+  parallel #156 session.)
+
+## Phase 4 — r8: the 0-byte export and the extension (Dec 17 08:28 → 09:36)
+
+- **User report:** export wrote a **0-byte** file; extension had to be guessed.
+- **Root causes:** (1) the success message reported the **in-RAM** payload
+  size and never read the file back; (2) the dialog fallback treated "can't
+  re-open to verify" as success; (3) AIR cannot prefill the Android save
+  dialog → empty name field, nothing suggested `.hfxsave`.
+- **Fix in `HFXBackup.as`:** primary path = direct write to
+  `Download/HeroFighterX_save.hfxsave` (app picks folder + name + extension —
+  no dialog); **every "Saved" is read-back verified** (size must match *and*
+  first 8 bytes = `HFXSAVE1`; bad files deleted, never reported as saved);
+  honest dialog fallback with a `[direct e…]` diagnostic (`e3800` = storage
+  permission, `e3001` = scoped-storage refusal).
+- **Side-fix:** a stale anchor in `tests/make_stubbed_game.py` had been
+  **silently skipping stages 4/5** (pre-existing drift) — the game-level tests
+  now actually run, which is why later marked-boot numbers are real.
+- **r8** (Dec 17 09:33, sha256 `b299d6c0…`): build 5165 bodies (hook → method
+  5635, original 4669 kept), verify PASS, tests 6/6 (marked boot 313/313),
+  device testing skipped **on purpose** per user instruction.
+
+## Phase 5 — user closes the loop; the save editor (Dec 17 10:07 → 14:20)
+
+- **User device results:** r8 export ✓ non-zero file · second save prompted a
+  name (file already existed → scoped-storage rewrite refusal → designed
+  fallback; status carried `[direct e…]`) · **`gg.hfx saved` imported fine →
+  export → wipe → import cycle CLOSED** ✓. Two follow-ups offered, **not
+  built**: auto-pick `HeroFighterX_save-2.hfxsave` on refusal; auto
+  storage-permission request on `e3800`.
+- **New task:** text-editable save, decode/encode tool with comments,
+  unlock-everything editing, full diff, authorized cleanup, *"make sure
+  everything works well."*
+- **Format reverse-engineered** from the fixture hexdump + `HFXFormat.as`
+  grammar: `.sol` = `00 BF` + u32(len−6) + `TCSO` header + elements
+  (`U29((len<<1)|1)` name + AMF3 value + `0x00` separator after **every**
+  element); `.hfxsave` = `HFXSAVE1` + one AMF3 root object; U29 = ≤3 7-bit
+  continuation bytes + optional 4th full-8-bit byte; date = `08 01` + f64;
+  empty string `06 01`; arrays `09 U29((count<<1)|1) 01` dense.
+- **Bug caught in our own encoder:** 3-byte U29 was written UTF-8-style
+  (`0xC0|` prefix) — `HFXFormat` reads plain 7-bit continuations. The fixture
+  never reaches the 3-byte range, so only *edited* saves (e.g. level 99000)
+  exposed it. Fixed: `0x80|(v>>14), 0x80|((v>>7)&0x7F), v&0x7F`.
+- **Field semantics recovered from ABC disassembly** (why the annotations are
+  trustworthy): method #280 unlocks heroes on load (`pow_c[i] > 0` → level
+  `value/1000`); `GetLevelCap` applies `pow_lc` (lv<5 → +4, <15 → +3, else +2;
+  255/negative = uncapped; demo clamp only when `full_version=false`);
+  `stages[40][16]` writer at method #343/#344 (17 = mode cleared, below
+  `act_reached`); **gem is re-derived from ham on every load** (odd →
+  `ham−9777`, even → `ham/4`); 22 heroes (index = ID−1); energy 4 = full,
+  refill per 900 s; all 52 fixture keys annotated.
+- **Tool built:** `hfxsave.py` (~1,412 lines; decode/encode/verify/info;
+  JSON-superset text with `#` comments + trailing commas; encode re-decodes and
+  deep-compares its own output before writing; consistency warnings for
+  gem/ham, demo clamp, act/stages) + `test_hfxsave.py` (46 checks; 47 with
+  `--ruffle`).
+- **Full gate re-run on a rebuilt toolchain** (see infra ledger):
+  `test_hfxsave --ruffle` **47/47** (fingerprints `c171f66c → feace9d1`),
+  `run_tests` **6/6** (mutation guard for real, marked boot 650/650),
+  `verify.py` **PASS**, `build.py` full incl. signed APK `4e14f931…`
+  (v1+v2+v3).
+- **Cleanup** `a713682` (user-authorized): duplicate release tarball (1.07 MB)
+  + 205 generated mod-diff dirs (346 MB) deleted → `research/` 347 MB →
+  1.4 MB; recoverable from git history; personal files untouched.
+- **Diff:** 68 files, +41,847 vs fork `f5bd993` →
+  https://github.com/Jackie-SDX/SnapDragon/pull/218.diff · full report:
+  [comment #7808929577](https://github.com/Jackie-SDX/SnapDragon/issues/217#issuecomment-7808929577).
+
+## Phase 6 — packaging (Dec 17 14:50 → 15:00)
+
+- This `README.md` (commit `0d3ccff`), release
+  **`hfxsave-tool-2026-12-17`** (`hfxsave.py`, `test_hfxsave.py`,
+  `example-decoded.txt`, `README.md` — download re-verified and executed),
+  links posted:
+  [comment #7809933182](https://github.com/Jackie-SDX/SnapDragon/issues/217#issuecomment-7809933182).
+
+## Bug & failure ledger — everything that broke, and the fix
+
+| # | Where/when | Symptom | Root cause | Fix |
+|---|---|---|---|---|
+| 1 | r1, Dec 15 | APK launch crash | AIR validates the packaged SWF against `META-INF/AIR/license.txt` and self-finishes on any content change (captive runtime gate) | `airgate.py` patches `libcore` inside the APK |
+| 2 | r2, Dec 15 | `Error #3800` on export | raw file write without the runtime storage permission | permission-request flow before writing |
+| 3 | r3, Dec 16 | black flash when overlay opens | synchronous full-stage `BitmapData.draw` inside `ENTER_FRAME` | replaced with a 500 ms timed gate + 8-frame fade |
+| 4 | r3, Dec 16 | overlay doesn't fit the real menu | layout guessed vs actual menu geometry | compact layout measured/fitted to the real Options menu |
+| 5 | r3 tests, Dec 16 | "layer not on top" assertion failed | test artifact: the debug readout is *deliberately* re-topped each frame | assertion corrected to the real contract (layer above game content), `cdca97c` |
+| 6 | r3→r7, Dec 16 | `Error #1081` the moment export/import UI runs on device | `graft()` copied `RTQName*`/`MultinameL*` raw → operands never remapped → post-merge bracket access resolves against the **game's** ns-set table | multiname/string remap in `graft()` pass-2 (`63bfb87`) + `applyImport` rewritten to dot access |
+| 7 | r7→r8, Dec 17 | export says "Saved" but file is **0 bytes** | success path used the in-RAM size, never read the file back; "can't re-open" also counted as success | read-back verification (size + `HFXSAVE1` magic), bad files deleted, honest fallbacks |
+| 8 | r7→r8, Dec 17 | user must guess the filename/extension | AIR can't prefill the Android save dialog | direct write to `Download/HeroFighterX_save.hfxsave` — no dialog at all |
+| 9 | Dec 16 | game-level test stages silently skipped | stale anchor in `tests/make_stubbed_game.py` (drift) | anchor updated; stages 4/5 now run |
+| 10 | Dec 17 | build broke after checkpoint churn | checkpoint `224ff9b` removed `File.deleteFile()` from the stub while `HFXBackup.deleteQuietly()` needed it | `deleteFile()` restored in `stubs/flash/filesystem/File.as` |
+| 11 | Dec 17 | edited saves (e.g. level 99000) failed to round-trip | 3-byte U29 written with a UTF-8 `0xC0` prefix; the reader expects 7-bit continuations | 3-byte U29 writer corrected in `hfxsave.py` |
+| 12 | Dec 17 | `test_hfxsave --ruffle`: "HFXFIX: MISSING SUMMARY" | Ruffle panicked *"No compatible graphics backends"* — `libegl1` loader missing on the fresh VM | installed `libegl1 libgles2 mesa-utils` → llvmpipe under xvfb → stage green |
+| 13 | Dec 17 (was open since Dec 15) | `build.py` step 5 "missing required tool: zipalign" → no `manifest.json` → gate stage 6 always skipped | Google's build-tools are x86_64; the runner is aarch64 (earlier workaround: x86 zipalign under qemu) | Ubuntu universe ships native arm64 `zipalign` + `apksigner` → full build, stage 6 runs for real |
+
+Design-level, not bugs: **VerifyError #1107** (two owners for one method) is
+*prevented* by the entry-point clone and *guarded* by stage 6's mutation test;
+the demo level-cap clamp and gem/ham coupling are surfaced as editor **warnings**
+instead of silent data loss.
+
+## Environment & infrastructure workarounds (runner-side — none in game code)
+
+- **Ephemeral VMs:** every run starts wiped (workspace dirs churned
+  `3177 → 3087 → 3127 → 3207`; `/tmp` wiped repeatedly). The re-provision
+  recipe (Ruffle aarch64 nightly + Apache Flex 4.16.1 + `playerglobal32_0.swc`
+  + GL/X stack + phase-1 APK) was re-run from scratch ≥3×; the source APK was
+  recovered from the published phase-1 release tarball (sha256 `2c77513f…`
+  matches the feasibility report).
+- **Wrong-arch grabs:** first Ruffle download was x86_64 → `Exec format
+  error` → aarch64 nightly. The Flex binary dist's default config still
+  contains the installer token `{playerglobalHome}` → reconstructed a
+  self-contained `minconf.xml` (target-player 32.0, swf-version 38, absolute
+  `playerglobal` path).
+- **Ruffle GL stack:** missing `libxkbcommon-x11-0` → missing Mesa GL →
+  missing `libegl1` (ledger #12). Now green via llvmpipe under `xvfb-run`.
+- **zipalign/apksigner:** x86-only from Google (qemu + cross-glibc workaround
+  used in an earlier run) → native arm64 apt packages → `manifest.json` exists
+  → gate stage 6 no longer skips.
+- **Controller limits:** hard 4.5-h cap + 6 instantly-dead runs on Dec 16
+  evening; checkpoint commits kept every byte of work recoverable (the branch
+  never lost state across any of the wipes).
+- **Emulator:** three fixes in Phase 3; after the user's directive, gates are
+  launch/start-screen only — no gameplay automation ever again.
+- **Web research:** search engines CAPTCHA-blocked / HTTP 402 → official docs
+  fetched directly.
+
+## Code-change inventory (file by file)
+
+| File | What it is / what changed |
+|---|---|
+| `route-a/abcpack.py` | ABC reader/writer/**graft** — the core tool (`swf-abc-diff` could only read). Pass-2 multiname/string remap = the #1081 fix. |
+| `route-a/swfpatch.py` | SWF container rewrite; installs the hook (clone `onEnterFrame` → `HFXEntry`, original kept as `onEnterFrame_orig`). |
+| `route-a/airgate.py` | patches AIR `libcore` so the self-finish license gate accepts the modified SWF (r1 crash fix). |
+| `route-a/patch_apk.py` | `zipalign -p 4` + apksigner (v1/v2/v3) sign/verify + keystore handling. |
+| `route-a/build.py` | 6-step pipeline: compile feature → extract game ABC → graft + hook → rebuild SWF → sign APK → `manifest.json` (sha256 + apksigner evidence). |
+| `route-a/verify.py` | ABC body/structure verification vs baseline + hook contract; 4 pre-existing baseline quirks tolerated, **0 new** allowed; feeds stage 6. |
+| `route-a/src/hfxbackup/HFXBackup.as` | overlay UI + export/import flow; r8: direct `Download/` write, read-back verification, `[direct e…]` diagnostics. |
+| `route-a/src/hfxbackup/HFXFormat.as` | AMF3 codec + `HFXSAVE1` container — the authoritative grammar `hfxsave.py` mirrors. |
+| `route-a/src/hfxbackup/HFXEntry.as` | hook glue: tick → original → overlay relayout. |
+| `route-a/stubs/*` | `MainTimeline` hook seam; `flash.filesystem` `File`/`FileMode`/`FileStream` stubs (`deleteFile()` restored — ledger #10). |
+| `route-a/tests/*` | `HFXFormatTest` (round-trip + fuzz), `HookTest` (overlay/hook contract), `SaveFixture` (real 52-key save + import, `HFXFIX` fingerprint `c171f66c`), `make_stubbed_game.py` (control/treatment/marked), `run_tests.py` (6-stage gate), ANE stubs, fixture `.sol`. |
+| `hfxsave.py` | the save editor — decode/encode/verify/info, self-validating encode, consistency warnings, the corrected 3-byte U29 writer. |
+| `test_hfxsave.py` | 46-check battery + `--ruffle` import-compat stage (47). |
+| `tools/axml_dump.py`, `tools/find_save_api.py` | feasibility reproduction: dependency-free manifest dump; save-API scan of the game ABC. |
+| `feasibility-report.md`, `README.md`, `batch-validation/REPORT.md` | docs: original study (Routes A–E + Route E delivery note), this file, pruning note. |
+
+## Notable patch — the #1081 fix (verbatim from `abcpack.py:1336–1344`)
+
+```python
+elif m.kind in (
+    CONSTANT_MULTINAME_L, CONSTANT_MULTINAME_LA,
+):
+    # MultinameL's single operand is a namespace-set index.
+    # Copying it raw leaves it pointing into the GAME's
+    # ns_set table after the merge, so every bracket access
+    # (obj[key]) resolves against the wrong namespaces and
+    # the AIR runtime throws Error #1081 on device.
+    nm = Mn(m.kind, maps["ns_set"].get(m.a, m.a), m.b)
+```
+
+(Companion changes: `RTQName*` remaps its string operand, `RTQName_L*` has
+nothing to remap, and `applyImport` in `HFXBackup.as` was rewritten to dot
+access with fixed key names because this runtime rejects bracket access in
+imported code.)
+
+## Test & gate history — final state of every gate
+
+| Gate | What it proves | Final result |
+|---|---|---|
+| `test_hfxsave.py` | byte-identical round-trips (.sol/.hfxsave/cross), text format, 15 corrupt-input rejections, 20,010 U29 + 20,007 int fuzz values, edit simulation, consistency warnings | **46/46** |
+| `test_hfxsave.py --ruffle` | editor output opens through the real game-format path: fixture *and* edited save, 52 keys each, fingerprints `c171f66c → feace9d1` stable across runs | **47/47** |
+| `run_tests.py` stage 1 — HFXFormatTest | codec round-trip + random-bytes never throw/never accepted | PASS |
+| stage 2 — HookTest | overlay/hook contract (install/visibility/stacking/error-recovery) | PASS |
+| stage 3 — SaveFixture | real 52-key save open → import → flush round-trip ×2, malformed import rejected, `/`-key control | PASS (fp `c171f66c`) |
+| stage 4 — game regression | patched game introduces **no new** runtime error signatures vs control | PASS |
+| stage 5 — marked boot | hook chain runs every frame inside the real game ABC (frame counts vary with capture length: 313–650 seen) | PASS |
+| stage 6 — mutation guard | the verifier actually catches a re-introduced two-owner method (runs for real since `manifest.json` exists) | PASS |
+| `verify.py` | ABC bodies vs baseline + structure + hook contract | **VERIFY: PASS** (0 new vs 4 baseline quirks) |
+| `build.py` | full pipeline incl. align + sign | PASS — APK v1+v2+v3 verified (r8 `b299d6c0…`; latest local rebuild `4e14f931…`) |
+| Emulator launch gate | install → launch → start screen, hook tag, 6/6 ANEs, 0 fatal logcat | PASS (r7; launch-only per user agreement) |
+| Device (Redmi 15C) | export → wipe → import + visual pass | **user's** — r8 cycle closed ✓ (`gg.hfx saved`); overlay visual fit approved on r3 |
+
+## Releases
+
+| Tag | Date (UTC) | Contents |
+|---|---|---|
+| `route-a-test-build-2026-12-15` (r1) | 12-15 20:01 | first export/import APK → launch crash (ledger #1) |
+| `route-a-test-build-2026-12-15-r2` | 12-15 23:03 | launch fixed; `#3800` remains |
+| `route-a-test-build-2026-12-16-r3` | 12-16 05:11 | `#3800` fixed + overlay fitted; export prompt/0b reported afterwards |
+| `route-a-test-build-2026-12-17-r7` | 12-17 08:12 | #1081 fix + start-screen proof (+`start-screen-r7.png`) |
+| `route-a-test-build-2026-12-17-r8` | 12-17 09:33 | **current APK**: 0-byte export fix, automatic `.hfxsave`, read-back verification |
+| `hfxsave-tool-2026-12-17` | 12-17 14:54 | the save editor: `hfxsave.py` + tests + README + example |
+
+*(r4–r6 = the parallel #156 session: HFXSAVE1 clipboard, compact save UI,
+red-screen fix — same pipeline, different issue.)*
+
+## Cleanup & diff (authorized in #217)
+
+- `a713682`: removed the duplicate release tarball (1.07 MB) and 205 generated
+  mod-diff directories (346 MB) → `research/` 347 MB → 1.4 MB. Recoverable
+  from git history; `results/README.md` documents regeneration; personal files
+  untouched.
+- Full branch diff vs fork `f5bd993`: **68 files, +41,847** →
+  https://github.com/Jackie-SDX/SnapDragon/pull/218.diff (browse:
+  `/pull/218/files`).
+
+## Honest open items
+
+- Device/visual testings remain the user's (r8 export→wipe→import cycle
+  closed ✓; overlay visual pass approved on r3).
+- Offered, **not built**: auto-pick `HeroFighterX_save-2.hfxsave` when a direct
+  overwrite is refused; automatic storage-permission request on `e3800`.
+- Unverified by design: the Shizuku route (research blocked by CAPTCHA'd
+  search engines); Routes B/C were never implemented (A + E shipped).
+- No APK newer than r8 — the editor never touches game code, so none is needed.
