@@ -37,8 +37,27 @@ Verified so far:
 - transform.py output sizes match proven pipeline exactly
   (MainTimeline 1152189→1162209, G 44271→53684, IAP 12142→13801).
 
-## If r5 is still red
-Then the killer is inside transform's 5 edited files (mass recompile exonerated).
-Bisect order: (1) drop IAP+Limb+Bg edits (keep MainTimeline+G); (2) if still red,
-stock MainTimeline + G-only (diagnostic); MainTimeline constructor-time ANE reflection
-(`G.aneCls`) is the prime suspect.
+## r5 RESULT (2026-12-17 00:13): FIXED ✅
+- Screenshot at t+15s and t+60s: **full title screen** ("HERO FIGHTER X … Tap to start",
+  v1.09) — 1,670,190 B vs 5,338 B red-screen bytes; pid stable, 6/6 extensions, 0 errors.
+- Navigation verified: title → first-run tutorial ("How to Control", "Status Bars" pages)
+  renders and responds to taps. (Stopped before tutorial battle per no-gameplay scope;
+  Options-menu buttons verified at source level: labels wired in OptionsRun `i==160/161`.)
+- **Root cause confirmed**: r4's full-dir `ffdec -importScript` recompiled 36 untouched
+  scripts; keeping original Adobe ABC for all non-edited scripts fixes the boot.
+- r5 artifact: `hfx5.apk` sha256 8d3dbd7543bf2ac6c2ce25dcbf67d38612bf93b4b59ec6dcc0331d68552f8693,
+  58133786 B, inner SWF sha256 5d32948e30fa5ad0372825d0b00f0096d63243405c865508eece92028f84a1c9,
+  libCore sha256 f5a929c061962d1e… (airgate), v1/v2/v3 verify true, .so 4/16KB-aligned.
+
+## Build recipe (r5, reproducible)
+```
+cp -r <stock-export> swfsrc && cp -r swfsrc swfmod && python3 transform.py   # 5 files edited
+mkdir swfimp/{scripts/HeroFighterX_fla,scripts/Data,scripts/_Android}
+cp swfmod/scripts/{HeroFighterX_fla/MainTimeline.as,Data/G.as,Data/LimbInfoFile.as,Data/BgInfoFile.as,_Android/IAP.as} into matching swfimp paths
+java -jar ffdec-cli.jar -air -onerror ignore -importScript stockx/assets/HeroFighterX_FullVer.swf swf_w.swf swfimp
+cp swf_w.swf tree/assets/HeroFighterX_FullVer.swf
+python3 airgate.py stock.apk -o tree/lib/arm64-v8a/libCore.so
+java -jar apktool.jar b -d tree -o hfx5u.apk
+zipalign -f -P 16 4 hfx5u.apk hfx5.apk   # needs libc6:amd64 for x86_64 zipalign on aarch64
+java -jar apksigner.jar sign --ks hfx.jks --ks-pass file:hfx.jks.pass hfx5.apk
+```
