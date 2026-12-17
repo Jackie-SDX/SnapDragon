@@ -39,6 +39,13 @@ package hfxbackup {
          */
         private static const GUIDANCE:String =
             "Type a file name, then SAVE (e.g. mysave.hfxsave)";
+        /**
+         * Fixed export target for the dialog-free path: a public folder
+         * every file manager shows, with the full name (extension
+         * included) decided by us, not by a dialog that can not be
+         * prefilled on Android.
+         */
+        private static const DL_DIR:String = "/storage/emulated/0/Download/";
 
         // ------------------------------------------------------------------
         // Save object access
@@ -378,6 +385,8 @@ package hfxbackup {
         private var _browse:File = null;
         /** Active FileReference.save() operation (export primary path). */
         private var _fr:FileReference = null;
+        /** Error id of the last direct-to-Downloads write (0 = none). */
+        private var _directErr:int = 0;
         /** Save-picker re-open attempts for the current EXPORT click. */
         private var _retryN:int = 0;
 
