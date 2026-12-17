@@ -152,7 +152,11 @@ def u29_write(value: int) -> bytes:
     if value < 0x4000:
         return bytes([0x80 | (value >> 7), value & 0x7F])
     if value < 0x200000:
-        return bytes([0xC0 | (value >> 14),
+        # 3-byte form: every continuation byte carries 7 payload bits
+        # (HFXFormat.readU29: acc = (acc<<7)|(b&0x7F) until the last byte).
+        # The fixture only contains 1-, 2- and 4-byte values, so this branch
+        # is exercised only by edited saves (e.g. level 99 = 99000).
+        return bytes([0x80 | (value >> 14),
                       0x80 | ((value >> 7) & 0x7F), value & 0x7F])
     # 4-byte form verified against the fixture (iha int 20150104 =
     # 84 E6 F7 58, i.e. 0x80 | (v>>22) for the first byte).
