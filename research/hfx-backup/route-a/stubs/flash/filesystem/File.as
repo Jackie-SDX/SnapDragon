@@ -27,6 +27,8 @@ package flash.filesystem {
         public function createDirectory():void {
         }
 
+        public function deleteFile():void {
+        }
 
         public function resolvePath(path:String):File {
             return null;
