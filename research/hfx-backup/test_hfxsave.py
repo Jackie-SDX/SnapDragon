@@ -57,6 +57,7 @@ def tool(*args: str) -> subprocess.CompletedProcess:
 
 
 def main() -> int:
+    import hfxsave as H
     if not os.path.exists(FIXTURE):
         print(f"missing fixture: {FIXTURE}")
         return 1
@@ -160,9 +161,19 @@ def main() -> int:
     bad_cases["cyclic-graph"] = b"HFXSAVE1" + bytes([
         0x0A, 0x0B, 0x01, 0x03, ord("a"), 0x0A, 0x00, 0x01])
     # associative (string-keyed) array section
-    bad_cases["assoc-array"] = b"HFXSAVE1" + bytes([
+    assoc_sample = b"HFXSAVE1" + bytes([
         0x0A, 0x0B, 0x01, 0x03, ord("a"),
         0x09, 0x03, 0x03, ord("k"), 0x04, 0x01, 0x01, 0x04, 0x02, 0x01])
+    # Valid associative arrays must survive binary -> text -> binary.
+    sample = H.decode_hfxsave(assoc_sample)
+    check("associative array decoded", isinstance(sample["a"], H.AmfArray)
+          and sample["a"].assoc == {"k": 1} and list(sample["a"]) == [2])
+    text_sample = H.render_text(sample, "mixed.hfxsave", "hfxsave", None)
+    check("associative array text preserves both sections",
+          H.deep_equal(sample, H.parse_text(text_sample)))
+    check("associative array binary round-trip",
+          H.deep_equal(sample, H.decode_hfxsave(H.encode_hfxsave(sample))))
+    bad_cases["assoc-truncated"] = assoc_sample[:-2]
     # sealed-class object
     bad_cases["sealed-object"] = b"HFXSAVE1" + bytes([
         0x0A, 0x13, 0x01, 0x03, ord("x"), 0x04, 0x01])
@@ -250,8 +261,12 @@ def main() -> int:
     r = tool("verify", edited_sol)
     check("edited save round-trips", "OK" in r.stdout and "yes" in r.stdout,
           r.stdout.splitlines()[3:5][0] if len(r.stdout.splitlines()) > 4 else "")
-    check("edited save: no consistency warnings",
-          "consistency notes: none" in r.stdout)
+    def only_tutorial_warning(result):
+        notes = [line.strip() for line in result.stdout.splitlines()
+                 if line.startswith("  - ")]
+        return (result.returncode == 0 and len(notes) == 1 and
+                "advanced story progress with unfinished intro/tutorial flags" in notes[0])
+    check("edited save: only expected tutorial warning", only_tutorial_warning(r))
     p2 = os.path.join(tmp, "edited_rt.txt")
     tool("decode", edited_sol, "-o", p2)
     d = re.sub(r"#[^\n]*", "", open(p2, encoding="utf-8").read())
@@ -300,8 +315,8 @@ def main() -> int:
           and "gem/ham" in r.stdout,
           r.stderr.strip()[:80] if r.returncode else "")
     r = tool("verify", pair_sol)
-    check("repaired gem/ham verifies clean",
-          "consistency notes: none" in r.stdout,
+    check("repaired gem/ham verifies, only tutorial warning remains",
+          only_tutorial_warning(r),
           r.stdout.splitlines()[-1][:70])
     # 6b: demo level-cap clamp is repaired (full_version=false)
     bad = re.sub(r'"full_version": true,',
@@ -320,7 +335,7 @@ def main() -> int:
           and "pow_lc" in r.stdout,
           r.stderr.strip()[:80] if r.returncode else "")
     r = tool("verify", clamp_sol)
-    check("raised caps verify clean", "consistency notes: none" in r.stdout,
+    check("raised caps verify, only tutorial warning remains", only_tutorial_warning(r),
           r.stdout.splitlines()[-1][:70])
     # 6c: act_reached/stages mismatch is repaired on encode; rows that are
     # all 17 ABOVE act_reached stay a warning (act not reached, game agrees)
@@ -423,7 +438,7 @@ def main() -> int:
           and all(c == 0 for c in g["stages"][2]))
     r, outp = run("a_act40", lambda s: s.__setitem__("act_reached", 40))
     g = decoded(outp)
-    check("story heroes unlocked, premium untouched",
+    check("known story heroes unlocked, unproven mappings unchanged",
           r.returncode == 0 and "jenny" in r.stdout
           and g["pow_c"][3] == 1000        # jenny: act 2 implies unlock
           and g["pow_c"][21] == 0          # azrael: premium only
@@ -517,6 +532,127 @@ def main() -> int:
           and "expected int" in r.stdout,
           r.stdout.splitlines()[3][:70] if len(r.stdout.splitlines()) > 3
           else "")
+
+    # ---------------------------------------------------------------- 9
+    print("[9] Phase 9 compatibility regressions")
+    from pathlib import Path
+    import copy
+    base = H.decode(fixture_bytes, "sol")[1]
+    def phase9_text(label, obj, fmt="sol"):
+        path = Path(tmp) / (label + ".txt")
+        path.write_text(H.render_text(obj, label, fmt, "heroFighterX"),
+                        encoding="utf-8")
+        return str(path)
+    def check_blob(label, result, output, fmt, expected):
+        ok = result.returncode == 0 and output.exists()
+        if ok:
+            blob = output.read_bytes()
+            ok = H.detect_format(blob) == fmt and H.deep_equal(
+                H.decode(blob, fmt)[1], expected)
+        check(label, ok, result.stderr[:110])
+    p9 = Path(tmp)
+    edited = copy.deepcopy(base)
+    edited["pow_c"][16] = 1000  # Raye
+    edited["cards_num"][0] = 300
+    src = phase9_text("phase9-raye-card", edited)
+    dst = p9 / "phase9-raye-card.hfxsave"
+    r = tool("encode", src, "-o", str(dst))
+    check_blob("extension selects HFXSAVE1 (Raye/card edit)", r, dst,
+               "hfxsave", edited)
+    check("HFXSAVE1 magic independent of decoder", dst.read_bytes()[:8] == b"HFXSAVE1")
+    r = tool("verify", str(dst))
+    check("HFXSAVE1 verify succeeds", r.returncode == 0)
+    dst2 = p9 / "wrong-extension.hfxsave"
+    dst2.write_bytes(fixture_bytes)
+    r = tool("verify", str(dst2))
+    check("verify rejects mislabeled SOL", r.returncode != 0
+          and "disagrees with actual sol" in r.stdout)
+    dst3 = p9 / "conflict.hfxsave"
+    r = tool("encode", src, "--format", "sol", "-o", str(dst3))
+    check("explicit conflicting format rejected", r.returncode != 0 and not dst3.exists())
+    src2 = phase9_text("phase9-source-hfx", base, "hfxsave")
+    r = tool("encode", src2)
+    check_blob("default output follows decoded source format", r,
+               p9 / "phase9-source-hfx.hfxsave", "hfxsave", base)
+    for missing in (("ann",), ("iha",), ("ann", "iha")):
+        variant = copy.deepcopy(base)
+        for k in missing: variant.pop(k)
+        label = "without-" + "-".join(missing)
+        vin = p9 / (label + ".hfxsave")
+        vin.write_bytes(H.encode_hfxsave(variant))
+        vtxt = p9 / (label + ".txt")
+        r = tool("decode", str(vin), "-o", str(vtxt))
+        check("decode " + label, r.returncode == 0)
+        vout = p9 / (label + "-out.hfxsave")
+        r = tool("encode", str(vtxt), "--strict", "-o", str(vout))
+        check_blob("preserve absence " + label, r, vout, "hfxsave", variant)
+    mixed = copy.deepcopy(base)
+    mixed["referrals"] = H.AmfArray([1, H.UNDEFINED], {"friend": "x", "nested": H.AmfArray([3], {"name": True})})
+    mixed["new_field"] = {"a": [1, 2]}
+    src = phase9_text("phase9-mixed", mixed, "hfxsave")
+    dst = p9 / "phase9-mixed.hfxsave"
+    r = tool("encode", src, "--strict", "-o", str(dst))
+    check_blob("mixed arrays, unknown keys and undefined preserved", r, dst,
+               "hfxsave", mixed)
+    check("unknown field warning is honest", "game behavior unverified" in r.stderr)
+    # Hand-assembled AMF3 vectors: reused trait and reused string.
+    trait = bytes.fromhex("0a0b0103610a0b01036b04010103620a050204020101")
+    try:
+        v = H.decode_hfxsave(b"HFXSAVE1" + trait)
+        trait_ok = v == {"a": {"k": 1}, "b": {"k": 2}}
+    except H.SaveError:
+        trait_ok = False
+    check("anonymous object trait and string references decoded", trait_ok)
+    # Test a reference in the associative-name table directly.
+    raw = bytes.fromhex("0905036b04010109030004020104030404")
+    try:
+        v = H.Reader(raw).value()
+        refs_ok = v.assoc == {"k": 1} and isinstance(v[0], H.AmfArray) and v[0].assoc == {"k": 2} and list(v[0]) == [3] and v[1] == 4
+    except H.SaveError:
+        refs_ok = False
+    check("associative string reference decoded", refs_ok)
+    try:
+        v = H.decode_hfxsave(b"HFXSAVE1" + bytes.fromhex("0a0b0103610901036b09020101"))
+        H.check_acyclic(v)
+        cyclic = False
+    except H.SaveError:
+        cyclic = True
+    check("cycle in associative array rejected", cyclic)
+    # Advance deliberately rather than inferring story completion from a
+    # hero that might have been unlocked via another game path.
+    src = phase9_text("phase9-advanced", base)
+    dst = p9 / "phase9-advanced.hfxsave"
+    r = tool("encode", src, "--complete-through-act", "7", "-o", str(dst))
+    g = H.decode_hfxsave(dst.read_bytes()) if dst.exists() else {}
+    check("explicit completion updates act, stage rows and tutorial",
+          r.returncode == 0 and g["act_reached"] == 7
+          and all(row == [17]*16 for row in g["stages"][:7])
+          and g["tutorial_done"] == 10 and g["intro_done"] is True
+          and g["pow_c"][1:3] == [1000,1000] and g["pow_c"][4] == 1000)
+    dst = p9 / "phase9-tutorial.hfxsave"
+    r = tool("encode", src, "--finish-tutorial", "-o", str(dst))
+    g = H.decode_hfxsave(dst.read_bytes()) if dst.exists() else {}
+    check("finish tutorial without modifying act progress",
+          r.returncode == 0 and g["act_reached"] == 0
+          and g["tutorial_done"] == 10 and g["intro_done"] is True)
+    dst = p9 / "phase9-invalid-act.hfxsave"
+    r = tool("encode", src, "--complete-through-act", "41", "-o", str(dst))
+    check("invalid completion rejected", r.returncode != 0 and not dst.exists())
+    src = phase9_text("phase9-hero-choice", edited)
+    dst = p9 / "phase9-hero-choice.hfxsave"
+    r = tool("encode", src, "-o", str(dst))
+    g = H.decode_hfxsave(dst.read_bytes()) if dst.exists() else {}
+    check("explicit Raye unlock does not invent act progress",
+          r.returncode == 0 and g["act_reached"] == 0 and g["pow_c"][16] == 1000)
+    proof = Path(HERE) / "proof" / "HeroFighterX_maxed.hfxsave"
+    if proof.exists():
+        pb = proof.read_bytes()
+        pr = H.decode_hfxsave(pb)
+        check("existing maxed proof is byte-identical", H.encode_hfxsave(pr) == pb)
+        check("existing maxed proof needs no repairs", H.auto_fix(pr) == [])
+        check("existing proof verify succeeds", tool("verify", str(proof)).returncode == 0)
+    else:
+        print("  SKIP proof file absent (standalone distribution)")
 
     # ---------------------------------------------------------------- 8
     if "--ruffle" in sys.argv:

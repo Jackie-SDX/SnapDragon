@@ -558,3 +558,70 @@ red-screen fix — same pipeline, different issue.)*
 - Unverified by design: the Shizuku route (research blocked by CAPTCHA'd
   search engines); Routes B/C were never implemented (A + E shipped).
 - No APK newer than r8 — the editor never touches game code, so none is needed.
+
+
+## Phase 9 — ChatGPT takeover: real-save compatibility (2026-12-17)
+
+Baseline: `e4d7ecf6a22273d262b5325455907bf4e754af4a`; issue #217
+comments #7816185177 and #7817511240; both preceding OpenCode attempts
+ended at free-usage limit (runs 50124385075 and 50134331765). No r8 APK
+or previous proof artifacts were changed.
+
+### Changes and evidence
+
+| Reported problem | Change / verification |
+|---|---|
+| `encode my.txt -o my.hfxsave` emitted an LSO (`00 BF`) | Output suffix now selects container; an explicit conflicting `--format` errors. Without a recognized suffix, use explicit format, decoded-source header or SOL fallback. Verify flags suffix/content disagreement. HFXSAVE1 magic independently tested. |
+| Associative array at byte 676 | Reader handles mixed named/dense AMF3 arrays and references to string keys, and anonymous object trait references. Text form `array({"label": value}, [dense_values])` preserves the array type and both sections. Valid legacy fixture remains byte-identical; malformed, duplicate, cyclic and unsupported typed objects still fail. |
+| Missing `iha` / `ann` | These server/ad announcement metadata keys may be absent in the user's real export; their absence is preserved rather than fabricated. Other required fields still checked. Unknown keys preserved with an honest warning; game behavior unverified. |
+| Hero progression | Existing forward story coherence retained. Legacy premium labels are not proof of repack progression mechanics. Direct hero edits stay independent; no unverified Azrael-to-act-7 or reverse rule is imposed. Explicit `--complete-through-act N` advances to at least N and completes intro/tutorial; existing stage and known hero repairs then run. |
+| Mission-one prompt | Original proof has `act_reached=40`, `tutorial_done=0`, `intro_done=false`. Verify/encode warns; `--finish-tutorial` sets 10 and true (without advancing acts). r8 onPicked explicitly reports "Imported! Restart the game." New separate proof differs in just those flags. |
+
+### Termux / PC usage
+
+```sh
+python3 hfxsave.py decode HeroFighterX_save.hfxsave -o save.txt
+# Edit the values in save.txt, not the comments.
+python3 hfxsave.py encode save.txt -o edited.hfxsave
+python3 hfxsave.py verify edited.hfxsave
+# Optional: complete through act 7 and skip the intro/tutorial
+python3 hfxsave.py encode save.txt --complete-through-act 7 -o progressed.hfxsave
+# Optional: only mark intro/tutorial finished
+python3 hfxsave.py encode save.txt --finish-tutorial -o tutorial_fixed.hfxsave
+```
+
+For the APK, select the output ending in .hfxsave (HFXSAVE1); .sol is for
+the raw SharedObject. Use a distinct output filename and retain your
+original backup. On r8, fully exit and relaunch after a successful import.
+`--strict` still refuses implicit repairs. Explicit progression options
+are separate user instructions. The 40 rows are storage slots, not proof
+that all 40 are playable acts.
+
+### Test evidence and limitations
+
+- Baseline 76/76; phase 9 expanded battery 103/103, Python 3.13.18 in the
+  Composio sandbox. Test vectors cover mixed arrays, trait/string refs,
+  missing optional fields, filename/format agreement, Raye/card edit,
+  explicit progression and tutorial changes, and old proof byte identity.
+  Existing negative associative-array test corrected: its bytes were valid
+  AMF3. Three former "no warnings" assertions now require exactly the
+  expected tutorial warning, because their test save intentionally uses 1.
+- The new proof `proof/HeroFighterX_maxed_phase9.hfxsave` verifies clean,
+  byte-stable; it is NOT yet device-tested. Original proof remains unchanged.
+- r8 HFXFormat.importPayload checks HFXSAVE1 magic before decoding and
+  its own walker supports associative arrays and trait references. r8
+  HFXBackup.onPicked labels open/read/parse/apply failures. Error #3003
+  cannot be attributed solely to the wrong container: it may be a picker
+  or file I/O failure before parsing. If it persists, capture the full
+  on-screen stage and error, file name, location and size.
+- Actual failing Termux files were not available. Reproductions use
+  hand-assembled AMF3 vectors plus the committed fixture and proof.
+  Python 3.14/Android and live AIR import not run in this sandbox; no
+  emulator gameplay or new APK build undertaken. Shared object identity
+  is not retained by text (existing behavior); XML, Vector, Dictionary,
+  externalizable and sealed-class formats remain unsupported. Optional
+  field assumptions beyond ann/iha and exact repack hero reward schedule
+  require further real-save/ABC evidence. No arbitrary grant or act jump
+  inferred from premium labels.
+- Historic release assets remain immutable here; use the Phase 9 bundle
+  or branch sources rather than the older hfxsave-tool release.

@@ -30,13 +30,14 @@ markers 00-06, 08, 09, 0A, 0C = undefined / null / false / true / int /
 double / string / Date / Array / dynamic anonymous object / ByteArray.
 String, object and trait reference tables are resolved on read exactly like
 HFXFormat.as / flash-lso read.rs; the writer always emits inline values,
-which is always valid AMF3.  XML, Vector, Dictionary, externalizable and
-sealed-class objects never occur in an HFX save and are rejected.
+which preserves supported acyclic values (not object identity). XML, Vector, Dictionary, externalizable and
+sealed-class objects are not supported and are rejected.
 
 Text format (JSON superset, designed for hand editing)
 ------------------------------------------------------
 * '#' comments outside strings and trailing commas are ignored by encode
 * 123 -> AMF3 int,  1.5 / 1e3 -> AMF3 double,  "text" -> string
+* array({named keys}, [dense entries]) -> AMF3 associative array
 * true / false / null / undefined
 * date(<epoch-ms>) -> AMF3 Date,   bytes("<base64>") -> ByteArray
 * every key carries a comment explaining what the game does with it;
@@ -50,6 +51,7 @@ import argparse
 import base64
 import datetime
 import json
+import pathlib
 import re
 import struct
 import sys
@@ -182,6 +184,13 @@ def int_read(u: int) -> int:
 # AMF3 reader (tables mirror HFXFormat.as: strings / objects / traits)
 # ---------------------------------------------------------------------------
 
+class AmfArray(list):
+    """AMF3 array with both dense entries and named properties."""
+    def __init__(self, dense=(), assoc=None):
+        super().__init__(dense)
+        self.assoc = {} if assoc is None else assoc
+
+
 class Reader:
     def __init__(self, data: bytes, pos: int = 0):
         self.d = data
@@ -302,13 +311,19 @@ class Reader:
             return prev
         if count > len(self.d) - self.p:
             raise SaveError("array length exceeds file size", self.p)
-        arr = []
-        self.objects.append(arr)         # registered before contents
-        kkind, klen = self.length(len(self.strings), "array key")
-        if kkind == "ref" or klen > 0:
-            raise SaveError(
-                "associative (string-keyed) array section: never produced by "
-                "HeroFighterX, refusing to guess a text form", self.p)
+        arr = AmfArray()
+        slot = len(self.objects)
+        self.objects.append(arr)
+        while True:
+            key = self.string()
+            if not key:
+                break
+            if key in arr.assoc:
+                raise SaveError(f"duplicate associative array key {key!r}", self.p)
+            arr.assoc[key] = self.value(depth + 1)
+        if not arr.assoc:
+            arr = []
+            self.objects[slot] = arr
         for _ in range(count):
             arr.append(self.value(depth + 1))
         return arr
@@ -327,21 +342,24 @@ class Reader:
             return prev
         cls = h >> 1
         if not (cls & 1):
-            raise SaveError(
-                "class-trait-referenced object never occurs in "
-                "HeroFighterX saves", self.p)
+            idx = cls >> 1
+            if idx >= len(self.traits):
+                raise SaveError("class trait reference out of range", self.p)
+            enc = self.traits[idx]
+        else:
+            cbody = cls >> 1
+            alias = self.string()
+            sealed = cbody >> 2
+            enc = cbody & 3
+            if enc & 1:
+                raise SaveError("externalizable object not supported", self.p)
+            if alias or sealed:
+                raise SaveError(
+                    f"class-instance object (alias {alias!r}, {sealed} sealed "
+                    "members) is not supported", self.p)
+            self.traits.append(enc)
         d = {}
-        self.objects.append(d)           # registered before contents
-        cbody = cls >> 1
-        alias = self.string()
-        sealed = cbody >> 2
-        enc = cbody & 3
-        if enc & 1:
-            raise SaveError("externalizable object not supported", self.p)
-        if alias or sealed:
-            raise SaveError(
-                f"class-instance object (alias {alias!r}, {sealed} sealed "
-                "members) never occurs in HeroFighterX saves", self.p)
+        self.objects.append(d)
         if enc & 2:                      # dynamic members until empty name
             while True:
                 kkind, klen = self.length(len(self.strings), "member name")
@@ -399,7 +417,14 @@ def amf_write(v, depth: int = 0) -> bytes:
     if isinstance(v, bytes):
         return b"\x0c" + u29_write((len(v) << 1) | 1) + v
     if isinstance(v, list):
-        out = bytearray(b"\x09" + u29_write((len(v) << 1) | 1) + b"\x01")
+        out = bytearray(b"\x09" + u29_write((len(v) << 1) | 1))
+        for k, x in getattr(v, "assoc", {}).items():
+            if not isinstance(k, str) or not k:
+                raise SaveError("associative array keys must be nonempty strings")
+            kb = k.encode("utf-8")
+            out += u29_write((len(kb) << 1) | 1) + kb
+            out += amf_write(x, depth + 1)
+        out += b"\x01"
         for x in v:
             out += amf_write(x, depth + 1)
         return bytes(out)
@@ -408,8 +433,8 @@ def amf_write(v, depth: int = 0) -> bytes:
         # cbody = (sealed=0)<<2 | enc=2(dynamic)  ->  h = 0x0B, alias ""
         out = bytearray(b"\x0a\x0b\x01")
         for k, x in v.items():
-            if not isinstance(k, str):
-                raise SaveError(f"non-string object key: {k!r}")
+            if not isinstance(k, str) or not k:
+                raise SaveError(f"invalid object key: {k!r}")
             kb = k.encode("utf-8")
             out += u29_write((len(kb) << 1) | 1) + kb
             out += amf_write(x, depth + 1)
@@ -559,6 +584,8 @@ def check_acyclic(root) -> None:
             path.add(i)
             for x in (v.values() if isinstance(v, dict) else v):
                 walk(x)
+            if isinstance(v, AmfArray):
+                walk(v.assoc)
             path.discard(i)
 
     walk(root)
@@ -582,6 +609,8 @@ def deep_equal(a, b) -> bool:
         return a == b
     if a is None:
         return b is None
+    if isinstance(a, AmfArray) and not deep_equal(a.assoc, b.assoc):
+        return False
     if isinstance(a, list):
         return len(a) == len(b) and all(
             deep_equal(x, y) for x, y in zip(a, b))
@@ -617,12 +646,12 @@ HERO_UNLOCK_ACT = {
     11: 6, 12: 6, 13: 6,  # giggs/titto/sinan -- finish stage 6 (together)
     6: 7, 17: 7,          # legge/vivian -- finish stage 7 on HARD difficulty
 }
-# Premium-only heroes unlock through 'Premium Account' only and are NEVER
-# derived from progress: leo(5) eason(7) iczzy(14) heater(15) raye(16)
-# livermore(18) eason0(19) saws(20) azrael(21).  yaga(8) is special
-# (method#307) and is never touched.  lucas(0) ships unlocked; drew(1) and
-# shawn(2) are granted when the tutorial completes (method#4705 calls
-# GetHeroWithId right after SetTutorial_done(10)).
+# Legacy strings label these heroes premium, but the full-version repack
+# allows additional unlock paths. No verified per-hero reverse mapping yet:
+# leo(5), eason(7), iczzy(14), heater(15), raye(16), livermore(18),
+# eason0(19), saws(20), azrael(21), and special yaga(8).
+# Preserve explicitly edited levels. Lucas starts unlocked; tutorial
+# completion grants drew/shawn (method#4705 / SetTutorial_done(10)).
 TUTORIAL_DONE_FULL = 10
 
 # Structure the game's loader depends on (method#280 defaults and the
@@ -709,9 +738,10 @@ KEY_NOTES = {
         ">=6, legge/vivian>=7 -- if act_reached says so and the hero is",
         "locked, encode unlocks it at level 1 and prints 'fixed:'.  Values",
         "are clamped to 0..50000 (the game's own ceiling, SavePow_C_All50)",
-        "and rounded down to whole levels.  Premium-only heroes (leo, eason,",
-        "iczzy, heater, raye, livermore, eason0, saws, azrael) are never",
-        "derived from progress.",
+        "and rounded down to whole levels. The legacy premium labels do",
+        "not establish the repack's unlock rules. Explicit hero edits are",
+        "kept; a hero alone does not prove which acts were cleared.",
+        "Use --complete-through-act N when you also want story progression.",
     ],
     "pow_lc": [
         "hero level caps -- applied on load as hero.lc = pow_lc[i] (method#280).",
@@ -821,8 +851,9 @@ KEY_NOTES = {
     "name_changed": ["how many times the display name was changed."],
     "intro_done": ["true = intro cinematic already shown (set true to skip)."],
     "tutorial_done": [
-        "tutorial completion flag (fixture: int 0).  Set to 1 to mark it",
-        "done/skipped; the game syncs this into a global on load (method#280).",
+        "tutorial progress flag (fixture: int 0). The game syncs this into",
+        "a global on load (method#280). Use --finish-tutorial for 10 plus",
+        "intro_done=true; restart the game after import.",
         "The game grants drew and shawn when it finishes the tutorial with",
         "SetTutorial_done(10) (method#4705); verify warns if 10+ but either",
         "of pow_c[1]/pow_c[2] is 0.",
@@ -856,12 +887,12 @@ KEY_NOTES = {
     "op_key": ["server operation key (sync-related); leave unchanged."],
     "crazy": ["game flag (exact role unverified); leave unchanged."],
     "ann": [
-        "server announcement shown at startup: [shown flag, version",
+        "optional server announcement shown at startup: [shown flag, version",
         "YYYYMMDD, text...].  Fixture: [0, 20150108, '<announcement text>'];",
         "methods #368/#369 display index 2+ and reset index 1 when seen.",
     ],
     "iha": [
-        "ad config: [shown flag, version YYYYMMDD, (banner URL, landing URL)*].",
+        "optional ad config: [shown flag, version YYYYMMDD, (banner URL, landing URL)*].",
         "Fixture [0, 20150104] = no ad URLs configured.  Not gameplay.",
     ],
     "dir_x": ["control layout: d-pad horizontal position."],
@@ -976,6 +1007,14 @@ def render_val(v, indent: int, elem_fn=None) -> list:
     pad = "  " * indent
     if _is_scalar(v):
         return [fmt_scalar(v)]
+    if isinstance(v, AmfArray) and v.assoc:
+        named = render_val(v.assoc, indent)
+        dense = render_val(list(v), indent, elem_fn)
+        named[0] = "array(" + named[0]
+        named[-1] += ", " + dense[0]
+        named.extend(dense[1:])
+        named[-1] += ")"
+        return named
     if isinstance(v, dict):
         if not v:
             return ["{}"]
@@ -1059,8 +1098,9 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out.append("# every decode (re-run decode after encoding to refresh them).")
     out.append("# Types: 123=int  1.5=double  \"str\"  true/false  null")
     out.append("#        undefined  date(<epoch ms>)  bytes(\"<base64>\")")
+    out.append("#        array({named keys}, [dense entries]) = associative array")
     out.append("# '#' comments and trailing commas are ignored by encode.")
-    out.append("# Encode is self-validating: missing keys / wrong types")
+    out.append("# Encode is self-validating: missing required keys / wrong types")
     out.append("# abort with an error (no file written), and cross-field")
     out.append("# mismatches (gem/ham, act vs stages, hero unlocks) are")
     out.append("# auto-repaired first with a 'fixed:' note -- use --strict")
@@ -1079,6 +1119,10 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out.append("#     (see both notes below).")
     out.append("#   * pow_c/pow_lc unlock & level heroes; stages/act_reached")
     out.append("#     unlock story progress (see their notes).")
+    out.append("#   * Output extension chooses format automatically; the APK needs .hfxsave.")
+    out.append("#   * After importing into r8, fully close and restart HFX.")
+    out.append("#   * --complete-through-act N also completes the intro/tutorial;")
+    out.append("#     --finish-tutorial does so without changing story progress.")
     out.append("{")
     for k, v in root.items():
         if notes:
@@ -1179,6 +1223,17 @@ class Parser:
                 return val
         if self.literal("-inf"):
             return float("-inf")
+        if self.literal("array"):
+            self.expect("(")
+            named = self.value(depth + 1)
+            self.expect(",")
+            dense = self.value(depth + 1)
+            self.expect(")")
+            if not isinstance(named, dict) or type(dense) is not list:
+                self.fail("array(...) expects a named object and a dense list")
+            if any(not key for key in named):
+                self.fail("associative array keys must be nonempty")
+            return AmfArray(dense, named) if named else dense
         if self.s.startswith("date(", self.i):
             m = _DATE_RE.match(self.s, self.i)
             if not m:
@@ -1299,8 +1354,7 @@ def consistency_warnings(root) -> list:
     w = []
     for k in root:
         if k not in EXPECTED_TYPES:
-            w.append(f"unknown key {k!r}: the game never reads it and drops "
-                     "it on the next in-game save")
+            w.append(f"unknown key {k!r}: preserved by this tool; game behavior unverified")
     gem, ham = root.get("gem"), root.get("ham")
     if isinstance(gem, int) and isinstance(ham, int):
         derived = ham - 9777 if ham % 2 else ham // 4
@@ -1331,6 +1385,12 @@ def consistency_warnings(root) -> list:
                          "lowered on load")
     act = root.get("act_reached")
     stages = root.get("stages")
+    tutorial = root.get("tutorial_done")
+    if isinstance(act, int) and act > 0 and (
+            root.get("intro_done") is False or isinstance(tutorial, int)
+            and tutorial < TUTORIAL_DONE_FULL):
+        w.append("advanced story progress with unfinished intro/tutorial flags; "
+                 "if HFX prompts for mission one, use --finish-tutorial and restart")
     if isinstance(act, int) and isinstance(stages, list):
         for a, row in enumerate(stages):
             if isinstance(row, list) and len(row) != STAGE_COLS:
@@ -1395,19 +1455,24 @@ def _int_problem(v, where: str = "") -> str:
     return f"{prefix}type {_type_name(v)}, expected int"
 
 
+# These two server/UI metadata fields are absent in a user-reported
+# real r8 export. Preserve them if present; do not invent values.
+OPTIONAL_KEYS = frozenset(("ann", "iha"))
+
+
 def validate_schema(root) -> list:
     """Structural problems the game's load/save would choke on.
 
     Returns a list of human-readable errors; an empty list means the save
-    has all the keys a game save has (EXPECTED_TYPES, 52) with the right
+    has required known keys (optional ann/iha may be absent) with the right
     AMF3 types and the arrays the loader indexes positionally are long
     enough.  Encode refuses to write a file when this is not empty.
     """
     errors = []
     for key, want in EXPECTED_TYPES.items():
         if key not in root:
-            errors.append(f"missing key {key!r} (a game save carries all "
-                          f"{len(EXPECTED_TYPES)} keys)")
+            if key not in OPTIONAL_KEYS:
+                errors.append(f"missing key {key!r} (required save field)")
             continue
         v = root[key]
         if want == "int":
@@ -1522,7 +1587,7 @@ def auto_fix(root) -> list:
             row = stages[a]
             if (isinstance(row, list) and len(row) == STAGE_COLS
                     and any(x != 17 for x in row)):
-                stages[a] = [17] * STAGE_COLS
+                row[:] = [17] * STAGE_COLS
                 filled += 1
         if filled:
             notes.append(f"stages: {filled} row(s) below act_reached={act} "
@@ -1547,7 +1612,7 @@ def auto_fix(root) -> list:
 
     # 5) hero/act coherence: an act that implies a story unlock must have
     #    the hero unlocked (hint strings, method#178 "<hero>_unlock").
-    #    Premium-only heroes are never derived from progress.
+    #    Legacy premium hints are not proof of repack progression rules.
     if isinstance(pow_c, list) and isinstance(act, int):
         unlocked = []
         for i in sorted(HERO_UNLOCK_ACT):
@@ -1640,14 +1705,39 @@ def cmd_encode(args) -> int:
     if errors:
         raise SaveError("structural problems, nothing written:\n  - "
                         + "\n  - ".join(errors))
-    fixes = auto_fix(root)
+    fixes = []
+    complete = getattr(args, "complete_through_act", None)
+    if complete is not None:
+        if not 0 <= complete <= STAGE_ACTS:
+            raise SaveError(f"--complete-through-act must be 0..{STAGE_ACTS}")
+        if complete > root["act_reached"]:
+            root["act_reached"] = complete
+            print(f"edited: act_reached -> {complete}")
+    if getattr(args, "finish_tutorial", False) or (complete is not None and complete > 0):
+        if root["tutorial_done"] < TUTORIAL_DONE_FULL:
+            root["tutorial_done"] = TUTORIAL_DONE_FULL
+            print("edited: tutorial_done -> 10")
+        if root["intro_done"] is False:
+            root["intro_done"] = True
+            print("edited: intro_done -> true")
+    fixes.extend(auto_fix(root))
     if fixes and getattr(args, "strict", False):
         raise SaveError("--strict: these would be auto-fixed before "
                         "encoding (nothing written):\n  - "
                         + "\n  - ".join(fixes))
     for f in fixes:
         print(f"fixed: {f}")
-    fmt = args.format
+    errors = validate_schema(root)
+    if errors:
+        raise SaveError("structural problems after correction, nothing written:\n  - "
+                        + "\n  - ".join(errors))
+    suffix = pathlib.Path(args.output).suffix.lower() if args.output else ""
+    suffix_format = {".sol": "sol", ".hfxsave": "hfxsave"}.get(suffix)
+    if args.format and suffix_format and args.format != suffix_format:
+        raise SaveError("output extension conflicts with --format; choose matching container")
+    header_format = re.search(r"^# source: .* -- format \.(sol|hfxsave)\b", text, re.M)
+    fmt = args.format or suffix_format or (
+        header_format.group(1) if header_format else "sol")
     name = args.name or _guess_name(text) or DEFAULT_LSO_NAME
     out = encode(root, fmt, name)
     # self-check: decode our own bytes and compare type-strict
@@ -1659,8 +1749,9 @@ def cmd_encode(args) -> int:
                         "output differs from parsed text")
     dest = args.output
     if not dest:
-        base = re.sub(r"\.[^.]*$", "", args.input)
-        dest = base + (".sol" if fmt == "sol" else ".hfxsave")
+        dest = str(pathlib.Path(args.input).with_suffix("." + fmt))
+    if pathlib.Path(dest).resolve() == pathlib.Path(args.input).resolve():
+        raise SaveError("refusing to overwrite input text file")
     with open(dest, "wb") as fh:
         fh.write(out)
     warn = consistency_warnings(root)
@@ -1677,6 +1768,9 @@ def cmd_verify(args) -> int:
     name, root = decode(data, fmt)
     check_acyclic(root)
     errors = validate_schema(root)
+    suffix = pathlib.Path(args.input).suffix.lower()
+    if suffix in (".sol", ".hfxsave") and suffix != "." + fmt:
+        errors.append(f"filename extension {suffix} disagrees with actual {fmt} container")
     out = encode(root, fmt, name)
     name2, root2 = decode(out, fmt)
     ok = deep_equal(root, root2)
@@ -1772,8 +1866,8 @@ def main(argv=None) -> int:
     p.add_argument("input")
     p.add_argument("-o", "--output",
                    help="output path (default: input with .sol/.hfxsave)")
-    p.add_argument("--format", choices=("sol", "hfxsave"), default="sol",
-                   help="container to write (default: sol)")
+    p.add_argument("--format", choices=("sol", "hfxsave"),
+                   help="container (default: output extension, then source format, then sol)")
     p.add_argument("--name",
                    help="LSO name for --format sol (default: read from the "
                         f"text header, else '{DEFAULT_LSO_NAME}')")
@@ -1781,6 +1875,11 @@ def main(argv=None) -> int:
                    help="refuse saves that need auto-fixing instead of "
                         "repairing them (default: repair + print 'fixed:' "
                         "notes)")
+    p.add_argument("--complete-through-act", type=int, metavar="N",
+                   help="explicitly advance story to at least N (0..40 stored rows); "
+                        "also finish intro/tutorial for N>0")
+    p.add_argument("--finish-tutorial", action="store_true",
+                   help="mark intro and tutorial finished without advancing story")
     p.set_defaults(fn=cmd_encode)
 
     p = sub.add_parser("verify",
