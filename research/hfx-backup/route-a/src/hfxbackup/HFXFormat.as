@@ -70,6 +70,111 @@ package hfxbackup {
             return data;
         }
 
+        /**
+         * Decode a save in EITHER supported container: our "HFXSAVE1"
+         * wrapper or the game's raw SharedObject (.sol). Returns null when
+         * the bytes are not a valid HFX save in either form.
+         */
+        public static function importAny(ba:ByteArray):Object {
+            if (ba == null || ba.length < 2) {
+                return null;
+            }
+            ba.position = 0;
+            if (ba.length >= 8 && ba.readUTFBytes(8) == MAGIC) {
+                ba.position = 0;
+                return importPayload(ba);
+            }
+            ba.position = 0;
+            if (ba.readUnsignedByte() == 0x00 &&
+                ba.readUnsignedByte() == 0xBF) {
+                ba.position = 0;
+                return importSol(ba);
+            }
+            return null;
+        }
+
+        /**
+         * Decode a raw .sol (LSO) file into its element map.
+         *
+         * Layout (mirrors the editor's decode_sol, which round-trips real
+         * game saves byte-identically):
+         *   00 BF | uint32 body+6 length | "TCSO" | 00 04 | 4 reserved zero
+         *   bytes | uint16 name length | LSO name | 00 00 00 03
+         *   then per element: U29 (byteLength<<1|1) | name | one AMF3 value
+         *   | 0x00 separator.
+         *
+         * Every value is structurally pre-validated before readObject (same
+         * uncatchable-Ruffle-error rationale as importPayload), with ONE
+         * shared reference-table state across elements: a SOL is a single
+         * AMF stream, so later elements may reference strings/objects
+         * introduced by earlier ones. Returns null on any structural
+         * problem — a rejected file must never reach the live save.
+         */
+        public static function importSol(ba:ByteArray):Object {
+            if (ba == null || ba.length < 30) {
+                return null;
+            }
+            var out:Object = {};
+            try {
+                ba.objectEncoding = ObjectEncoding.AMF3;
+                ba.position = 0;
+                if (ba.readUnsignedByte() != 0x00 ||
+                    ba.readUnsignedByte() != 0xBF) {
+                    return null;
+                }
+                if (ba.readUnsignedInt() != ba.length - 6) {
+                    return null; // declared length must match the real file
+                }
+                if (ba.readUTFBytes(4) != "TCSO") {
+                    return null;
+                }
+                if (ba.readUnsignedShort() != 4) {
+                    return null; // 00 04: AMF3 container
+                }
+                if (ba.readUnsignedInt() != 0) {
+                    return null; // reserved bytes
+                }
+                var nlen:int = ba.readUnsignedShort();
+                if (ba.bytesAvailable < nlen + 4) {
+                    return null;
+                }
+                ba.readUTFBytes(nlen); // LSO name: informational only
+                if (ba.readUnsignedInt() != 3) {
+                    return null; // 00 00 00 03 introduces the AMF3 body
+                }
+                var st:Object = {
+                    nstr: 0, nobj: 0, ntrt: 0, depth: 0, ri: 0,
+                    traits: new Array()
+                };
+                while (ba.bytesAvailable > 0) {
+                    var nv:int = readU29(ba);
+                    if (nv <= 0 || (nv & 1) == 0) {
+                        return null; // inline, non-empty element name only
+                    }
+                    var nb:int = nv >> 1;
+                    if (ba.bytesAvailable < nb) {
+                        return null;
+                    }
+                    var key:String = ba.readUTFBytes(nb);
+                    var pos:int = ba.position;
+                    if (!walkValue(ba, st)) {
+                        return null;
+                    }
+                    ba.position = pos;
+                    out[key] = ba.readObject();
+                    if (ba.bytesAvailable == 0) {
+                        break; // tolerate a missing final separator
+                    }
+                    if (ba.readUnsignedByte() != 0x00) {
+                        return null;
+                    }
+                }
+            } catch (err:Error) {
+                return null;
+            }
+            return out;
+        }
+
         // ------------------------------------------------------------------
         // AMF3 structural validation
         //

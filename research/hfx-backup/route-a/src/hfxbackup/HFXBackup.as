@@ -193,49 +193,13 @@ package hfxbackup {
             } catch (fe:Error) {
                 frameErr = fe.errorID + ":" + fe.message;
             }
-            // DIAG: static-free debug field — found/created by NAME, never
-            // touches a same-script static. Parented to the STAGE (above
-            // everything the game re-orders inside the root timeline).
-            var f:TextField = null;
-            try {
-                if (tl != null) {
-                    var par:* = tl.stage;
-                    if (par == null) {
-                        par = tl;
-                    }
-                    f = par.getChildByName("hfxdbg") as TextField;
-                    if (f == null) {
-                        f = new TextField();
-                        f.name = "hfxdbg";
-                        f.autoSize = TextFieldAutoSize.LEFT;
-                        f.background = true;
-                        f.backgroundColor = 0x000000;
-                        f.alpha = 0.75;
-                        f.selectable = false;
-                        f.mouseEnabled = false;
-                        f.defaultTextFormat = new TextFormat(
-                            null, 12, 0x33FF77, true);
-                        f.textColor = 0x33FF77;
-                        par.addChild(f);
-                    }
-                    f.x = 4;
-                    f.y = 4;
-                    if (par.numChildren > 1) {
-                        par.setChildIndex(f, par.numChildren - 1);
-                    }
-                    // Compact: enough to identify the build and surface a
-                    // frame error in a user screenshot, small enough not to
-                    // intrude on the game UI.
-                    f.text = "HFX r4 f=" +
-                        (frameErr == "" ? "ok" : frameErr) +
-                        " p=" + String(tl.page);
-                }
-            } catch (err:Error) {
-                // The overlay must never break the game loop.
-                if (f != null) {
-                    f.text = "HFX ERR " + err.errorID + ":" + err.message +
-                        " ferr=" + frameErr;
-                }
+            // No permanent on-screen readout: the old top-left "HFX …
+            // f=ok p=…" debug field was development scaffolding and is gone
+            // for good. A frame error is still reported, but through the
+            // Options panel's own transient status line (setErr), so the
+            // game screen stays completely clean.
+            if (frameErr != "") {
+                setErr("frame " + frameErr);
             }
             if (origError != null) {
                 throw origError;
