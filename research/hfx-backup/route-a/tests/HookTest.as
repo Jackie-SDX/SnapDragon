@@ -176,6 +176,9 @@ package {
             //     FileStream is deliberately poisoned with #3003 throughout:
             //     success proves import never falls back to a raw path.
             try {
+                HFXBackup.importReferenceFactory = function():FileReference {
+                    return new TestFileReference();
+                };
                 var payload:ByteArray = HFXFormat.exportPayload(
                     { hfxprobe: 4242, act_reached: 0 });
                 File.testSelect = false;
@@ -241,6 +244,7 @@ package {
                 check(statusText(layer).indexOf("file picker unavailable") >= 0,
                     "picker refusal reported (" + statusText(layer) + ")");
             } finally {
+                HFXBackup.importReferenceFactory = null;
                 File.testSelect = false;
                 File.testOpenError = 0;
                 File.testPayload = null;
