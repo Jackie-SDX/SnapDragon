@@ -1068,14 +1068,22 @@ package hfxbackup {
             try {
                 cleanupBrowse();
                 cleanupPicked();
-                var start:File = importStart();
-                _browse = start;
+                var start:FileReference = importStart();
+                _picked = start;
                 start.addEventListener(Event.SELECT, onPicked);
                 start.addEventListener(Event.CANCEL, onCancelled);
-                start.addEventListener(IOErrorEvent.IO_ERROR, onIOError);
+                start.addEventListener(Event.COMPLETE, onPickedLoaded);
+                start.addEventListener(IOErrorEvent.IO_ERROR,
+                    onPickedLoadFailed);
+                start.addEventListener(SecurityErrorEvent.SECURITY_ERROR,
+                    onPickedLoadFailed);
                 setStatus("Choose a save file...");
-                start.browseForOpen("Import save");
+                if (!start.browse()) {
+                    cleanupPicked();
+                    setStatus("Import open failed - file picker unavailable");
+                }
             } catch (err:Error) {
+                cleanupPicked();
                 if (err.errorID == 3800 && !_permRetried) {
                     requestFsPermission("import");
                     return;
@@ -1090,59 +1098,29 @@ package hfxbackup {
         }
 
         private function onPicked(e:Event):void {
-            var f:File = e.target as File;
-            cleanupBrowse();
-            cleanupPicked();
-            if (f == null) {
-                setStatus("Import cancelled");
+            var selected:FileReference = e.target as FileReference;
+            if (selected == null || selected != _picked) {
+                cleanupPicked();
+                setStatus("Import selection failed - please retry");
                 return;
             }
-            // 1) Raw-path read — real files on shared storage.
-            var ba:ByteArray = null;
-            var openErr:Error = null;
-            var fs:FileStream = new FileStream();
+            // Keep the exact FileReference returned by browse() alive until
+            // COMPLETE. Converting it to a filesystem File and trying
+            // FileStream first was r9's device failure: a SAF document has
+            // no raw path. load() uses the picker-granted document access on
+            // Android and the ordinary selected-file path on desktop AIR.
             try {
-                fs.open(f, FileMode.READ);
-                ba = new ByteArray();
-                fs.readBytes(ba);
-                fs.close();
-            } catch (err:Error) {
-                openErr = err;
-                try {
-                    fs.close();
-                } catch (ec:Error) {
-                    // best effort
-                }
-            }
-            if (ba != null) {
-                importBytes(ba);
-                return;
-            }
-            // 2) Storage-Access-Framework document. FileStream only handles
-            // raw paths, so a content:// pick fails here with Error #3003
-            // ("File or directory does not exist") even though the document
-            // is fine. FileReference.load() (File extends FileReference)
-            // resolves the same document through Android's content
-            // resolver, so always fall through to it instead of failing.
-            try {
-                _picked = f;
-                _picked.addEventListener(Event.COMPLETE, onPickedLoaded);
-                _picked.addEventListener(IOErrorEvent.IO_ERROR,
-                    onPickedLoadFailed);
-                _picked.addEventListener(SecurityErrorEvent.SECURITY_ERROR,
-                    onPickedLoadFailed);
                 setStatus("Reading save...");
                 _loadStarted = getTimer();
-                _picked.load();
-            } catch (err2:Error) {
+                selected.load();
+            } catch (err:Error) {
                 cleanupPicked();
-                setStatus("Import open failed" +
-                    (openErr != null ? " [" + openErr.errorID + "]" : "") +
-                    " - move the file into Download/ and retry");
+                setStatus("Import open failed [" + err.errorID +
+                    "] - choose a readable save file");
             }
         }
 
-        /** The document-load fallback delivered the file's bytes. */
+        /** The selected FileReference delivered the document's bytes. */
         private function onPickedLoaded(e:Event):void {
             var ba:ByteArray = null;
             try {
@@ -1152,7 +1130,7 @@ package hfxbackup {
             }
             cleanupPicked();
             if (ba == null) {
-                setStatus("Import read failed - could not read that file");
+                setStatus("Import read failed - could not read selected file");
                 return;
             }
             importBytes(ba);
