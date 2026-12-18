@@ -58,6 +58,9 @@ if [[ -z "$request" && -f "$event_path" ]]; then
   request="$(jq -r '.comment.body // empty' "$event_path" 2>/dev/null | sed -E 's#^/(oc|opencode)[[:space:][:punct:]]*##')"
 fi
 [[ -n "$request" ]] || request="Execute the user's latest request."
+# An explicit restart uses the same durable context without importing an old native transcript.
+restart_native_session=false
+if [[ "$request" =~ ^(/(oc|opencode)[[:space:]]+)?restart([[:space:]]|$) ]]; then restart_native_session=true; fi
 
 context_file="$(printenv OC_ISSUE_CONTEXT_SEED_FILE 2>/dev/null || true)"
 context_block=""
@@ -146,6 +149,13 @@ agent_cmd=(opencode --standalone run --format json --model "$model_name" --agent
 restore_native_session() {
   [[ -n "$native_session_id" && -s "$native_restore_file" ]] || return 0
   [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]] || { native_session_id=""; return 0; }
+  if [[ "$restart_native_session" == true ]]; then
+    echo "[OC] operator requested a new native session; retaining durable branch, issue context and archived transcript"
+    native_session_id=""
+    native_restore_file=""
+    : > "$native_session_id_file"
+    return 0
+  fi
 
   # A completed batch should start a fresh model turn. Its durable branch and
   # issue history already carry continuity; importing the finished native
