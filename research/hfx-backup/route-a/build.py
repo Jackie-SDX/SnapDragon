@@ -31,6 +31,7 @@ sys.path.insert(0, _HERE)
 
 import abcpack
 import airgate
+import damagefix
 import patch_apk
 import swfpatch
 
@@ -111,8 +112,10 @@ def step_extract_game_abc(apk_path: str, out_dir: str) -> Tuple[bytes, bytes]:
     return swf, abc
 
 
-def step_graft(game_abc: bytes, feature_abc: bytes) -> Tuple[abcpack.Abc, Dict]:
-    """Graft + hook + scope alignment; returns (patched_abc, info)."""
+def step_graft(
+    game_abc: bytes, feature_abc: bytes, damage_overflow_fix: bool = False
+) -> Tuple[abcpack.Abc, Dict]:
+    """Optional damage-slot patch + graft + hook; returns (patched_abc, info)."""
     game = abcpack.parse_abc(game_abc)
     mine = abcpack.parse_abc(feature_abc)
 
@@ -125,6 +128,10 @@ def step_graft(game_abc: bytes, feature_abc: bytes) -> Tuple[abcpack.Abc, Dict]:
     assert abcpack.serialize(mine, reencode=True) == feature_abc, (
         "feature reencode round-trip failed"
     )
+
+    damage_info = None
+    if damage_overflow_fix:
+        damage_info = damagefix.apply_damage_overflow_fix(game, game_abc)
 
     out = abcpack.graft(game, mine)
 
