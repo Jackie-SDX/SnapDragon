@@ -43,6 +43,7 @@ _ABCDIFF = __import__("os").path.normpath(
 )
 sys.path.insert(0, _ABCDIFF)
 
+import damagefix  # noqa: E402
 from abcpack import (  # noqa: E402
     Abc,
     AbcError,
