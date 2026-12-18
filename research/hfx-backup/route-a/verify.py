@@ -775,7 +775,7 @@ def main() -> int:
 
     print("[4/4] structure + hook contract ...")
     sp = verify_structure(patched)
-    hp = verify_hook(game, patched)
+    hp = verify_hook(game, patched, args.damage_overflow_fix)
     for p in sp + hp:
         print(f"    - {p}")
     if sp or hp:
@@ -787,6 +787,8 @@ def main() -> int:
             f"scripts={len(patched.scripts)})"
         )
         print("  PASS hook contract")
+        if args.damage_overflow_fix:
+            print("  PASS damage candidate (only hpDeducted int -> Number)")
 
     print("VERIFY:", "PASS" if rc == 0 else "FAIL")
     return rc
