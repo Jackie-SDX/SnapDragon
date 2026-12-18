@@ -1624,3 +1624,189 @@ hits and intentional healing across combat paths, runtime safety at extreme
 levels, dynamic Acts 8+, randomized rewards, and exact adaptive enemy-level
 formula are not established by these editor tests. See Phase 14 for all prior
 outstanding items. Do not silently change those mechanics in future work.
+
+
+## Phase 16 — Route A r11 (2026-12-18): numbered verified exports and final import handoff
+
+This phase answers issue comment 7841626090 after the owner confirmed that
+r10 generally works, repeated export overwrites the same Download file, and
+some directories still cannot be imported. It resumes the final editor
+handoff at `1700dea`; the completed `hfxsave.py`, its documentation and its
+fixtures were not changed. Work was limited to the APK feature, its external
+test stubs and regressions. No Android emulator, physical device, desktop
+picker, gameplay or combat automation was used.
+
+### Repeat export implementation and exact guarantee
+
+The direct Download path no longer writes one fixed destination on every
+click. `tryDirectWrite()` chooses the first unused name, with the extension
+always included:
+
+```text
+HeroFighterX_save.hfxsave
+HeroFighterX_save-2.hfxsave
+HeroFighterX_save-3.hfxsave
+...
+```
+
+Up to 9,999 candidates are checked before falling back to a save dialog;
+there is no intentional truncation of an existing direct-export backup.
+The selected name is also passed to the dialog fallbacks, so they retain
+both numbering and `.hfxsave`. AIR exposes `FileMode.WRITE`, not an atomic
+portable create-new mode, so the implementation checks `exists` when
+selecting and again immediately before writing.
+
+`verifyRead()` was replaced by `verifyExport()`. It reads the entire file
+and compares **every byte** against `_pending`, restoring the pending byte
+position afterwards. Length-only and magic-only acceptance is gone. Empty
+payloads are refused before file creation. A direct zero-byte, short,
+unreadable or corrupt output is rejected and deleted where AIR permits;
+success is reported only after an exact positive-length read-back. The
+status line includes the actual numbered filename.
+
+The dialog paths were hardened too:
+
+- `FileReference.save()` receives the numbered name and no longer says
+  “Dialog saved” when the result cannot be read back. It reports that the
+  export is unverified instead.
+- `File.browseForSave()` now uses the same exact-byte verification and
+  rejects invalid output rather than reporting an unverified save.
+- A final safety review added `writeStarted`: if opening a dialog-selected
+  file itself fails, the code does **not** delete a pre-existing file the
+  user merely selected. Cleanup is attempted only after a write started.
+
+**Important provider boundary:** the complete non-zero/read-back/cleanup
+enforcement applies to the normal direct Download path and to any dialog
+file AIR lets us read and delete. `FileReference.save()` does not expose a
+portable handle to every third-party provider document. In that situation
+AS3 cannot prove that a zero-byte file was never created or guarantee its
+deletion. r11 never calls that unverified result saved, but an absolute
+physical “0 B can never remain anywhere” promise would be false. This is a
+documented known limitation, not a silent success claim.
+
+New permanent `HookTest` coverage performs consecutive exports and proves:
+
+1. the first output is non-zero and decodes as a valid complete payload;
+2. the second is `HeroFighterX_save-2.hfxsave` and the first byte object is
+   untouched;
+3. the reported name carries `-2.hfxsave`;
+4. a forced zero-byte third output is deleted and never reports `Saved`.
+
+The external `File`/`FileStream` stubs now model paths, existence, deletion,
+actual byte writes/reads, offsets and positions, plus a zero-write fault.
+They remain external test definitions and are not grafted into the APK.
+
+### Other-directory import: investigation and supported method
+
+Arbitrary-directory import is **not claimed as fixed**. r9 used
+`File.browseForOpen` + `FileStream` with a load fallback; r10 used
+`FileReference.browse()` + `load()`. Both had owner-reported failures
+outside Download. Repeating those rewrites without evidence would not be a
+senior or honest fix, so r11 preserves the owner-confirmed Download route.
+
+For this final review, r10's packaged `classes.dex` was inspected with
+JADX 1.5.7 and compared with the official AIR references:
+
+- `FileChooserStub` uses Android `OPEN_DOCUMENT` and takes persistable read
+  permission, but selection alone does not make every AIR read path accept
+  every provider URI.
+- `AIRFileUtils.OpenFile` performs provider/path handling, including a
+  parent `FileIsDir` check, before `ContentResolver.openFileDescriptor`.
+  Provider-specific document shapes can fail before the granted document
+  is opened, consistent with the observed directory dependence.
+- The official `URLRequest` application-sandbox schemes are `http`,
+  `https`, `file`, `app-storage` and `app`; `content` is not documented as
+  a generic `URLLoader` fallback.
+
+Relevant classes decompiled for inspection; the whole-DEX JADX run also
+reported five unrelated decompiler errors. **No DEX/native runtime change
+is shipped in r11.** The complete targeted analysis is included as
+`import-runtime-review.md` in the release evidence ZIP.
+
+The supported method is therefore explicit: use Android's Files app to
+**copy** the `.hfxsave` or `.sol` into `Download/`, choose that copy through
+IMPORT SAVE, then restart. Import open/read/timeout errors now say
+`copy save into Download/ and retry` instead of giving a vague failure or
+promising universal SAF support. A universal arbitrary-provider solution
+would need a separately designed, device-verified native document-reading
+path; it is not hidden in this build as an untested claim.
+
+### Damage candidate and editor boundary
+
+`Game::World.hpDeducted` remains `Number` with explicit `0.0`, exactly as in
+r10. No formula, combat branch, intentional-healing path or save field was
+changed in r11. The owner reports that a level-200 attack killed the enemy
+instead of healing it; this is recorded as owner-reported gameplay evidence,
+not an independently measured HP trace or proof of every level/combat path.
+The final editor remains the Phase-15 file and passed **517/517** Python and
+**518/518** Ruffle-inclusive checks in this batch without modification.
+
+### r11 build identity and publication
+
+- Release:
+  https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r11
+- Direct APK:
+  https://github.com/Jackie-SDX/SnapDragon/releases/download/route-a-test-build-2026-12-18-r11/HeroFighterX_RouteA-test-r11.apk
+- Release target / APK code checkpoint:
+  `b07cbcb948ed764e046f4b16ea8cd8b6ff2c43e0`.
+- APK: **58,098,385 bytes**, SHA-256
+  `c3457d390101b05269229f7416a03a1df10b54446692371a9b9d7b53f7d732b4`.
+- Pristine input APK SHA-256:
+  `2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a`.
+- Patched SWF SHA-256 (read from `manifest-r11.json`, not the build log's
+  abbreviated display):
+  `3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f`.
+- Packaged DoABC SHA-256:
+  `a25cafd232d9bdcba91064231cbe7f320f43a423d179d16f3a63fbfd8f17d666`.
+- Final ABC: 5,645 methods, 896 instances, 876 scripts and 5,174 bodies.
+- Test signer certificate SHA-256:
+  `c24561bdc8c9b15158bf154c10af5d10b318609bb448a4a24bd508e1c6dc0683`.
+- `manifest-r11.json` SHA-256:
+  `825c217bc1da77e898e7268395999c232113ec7ecfce1534eca64725719ee68b`.
+- `r11-automated-evidence.zip` SHA-256:
+  `56f04a5c7cde6d6c85d95b1be5735e183ed317b3af114b461e12bb6214025bd3`.
+- `SHA256SUMS.txt` SHA-256:
+  `87e004ffe94804ef43b06f72cd589b1125147a95c43f8ff4f268a022aa9c2701`.
+
+The final packaged APK was reopened: ZIP CRC and packaged-SWF identity
+passed, only the expected manifest/game-SWF/libCore common members differ
+from pristine (apart from expected signing-file replacement), and the
+packaged slot independently re-read as Number zero. `zipalign -c -p 4` and
+apksigner **v1+v2+v3** passed. All four release assets were downloaded back;
+all three payload checksums matched `SHA256SUMS.txt`, the evidence ZIP
+passed its CRC test, and the downloaded APK again passed zipalign and
+v1/v2/v3 verification.
+
+### Final automated gate table
+
+| Gate | Result on the final r11 code |
+|---|---|
+| Editor (untouched Phase-15 handoff) | **517 passed, 0 failed**; **518/518** with Ruffle |
+| `build.py --damage-overflow-fix` | PASS; 5,099 pristine bodies unchanged; reverse byte identity PASS |
+| `verify.py --damage-overflow-fix` | **VERIFY: PASS**; raw/re-encode round trips PASS; 5,174 bodies, four original quirks, **0 new problems** |
+| New consecutive-export and forced-zero tests | PASS, including first-file preservation, exact payload decoding, numbered status and no zero-byte success |
+| `tests/run_tests.py` | **PASS 6/6** |
+| SaveFixture | Two runs PASS; 52 keys, `/` control 0, fingerprint `c171f66c` stable |
+| Game regression | No new signature versus control; both retain known stub-only `#1069`/`#2007` signatures |
+| Marked boot | **511/511** ticks completed entry/update/original chain; 506 errors rethrown, five original-OK markers; no VerifyError |
+| `tools/hfx_r9_lab.py` | **6/6** saves import/apply/re-export/flush identically |
+| `tools/hfx_runtime_lab.py` | **8/8**, including independent flushed-SOL comparison |
+| APK and published-asset checks | PASS as detailed above |
+
+### Remaining owner checks and limitations
+
+1. **EXPORT SAVE before installing.** r11 has another disposable test key;
+   Android can reject an in-place update, and uninstalling may erase local
+   progress. Signing compatibility is not claimed.
+2. On device, click EXPORT SAVE repeatedly and confirm the Download files
+   advance to `-2`, `-3`, retain non-zero sizes, and older backups still
+   import. This device confirmation was not performed by the agent.
+3. For a save in another folder, copy it into `Download/` with the Files
+   app, import that copy and restart. Arbitrary-provider direct import
+   remains a known limitation, not a claimed r11 fix.
+4. Continue any desired low-level, guarded/lethal and intentional-healing
+   checks. Only the owner's level-200 outcome is reported here; the agent
+   did not run combat or measure HP.
+
+Earlier releases, the r10 evidence, final editor, proof saves and all
+session/checkpoint artifacts remain preserved. No main merge was made.
