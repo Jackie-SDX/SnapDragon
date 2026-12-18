@@ -4,6 +4,7 @@ package {
     import flash.events.MouseEvent;
     import flash.filesystem.File;
     import flash.net.FileReference;
+    import flash.net.TestFileReference;
     import flash.text.TextField;
     import flash.utils.ByteArray;
 
@@ -179,17 +180,17 @@ package {
                     { hfxprobe: 4242, act_reached: 0 });
                 File.testSelect = false;
                 File.testOpenError = 3003;
-                FileReference.testSelect = true;
-                FileReference.testPayload = payload;
-                FileReference.testLoadMode = "complete";
-                FileReference.testBrowseMode = "open";
+                TestFileReference.testSelect = true;
+                TestFileReference.testPayload = payload;
+                TestFileReference.testLoadMode = "complete";
+                TestFileReference.testBrowseMode = "open";
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(HFXBackup.openSave().data.hfxprobe == 4242,
                     "FileReference document import applied");
                 check(statusText(layer) == "Imported! Restart the game.",
                     "document import status (" + statusText(layer) + ")");
 
-                FileReference.testPayload = HFXFormat.exportPayload(
+                TestFileReference.testPayload = HFXFormat.exportPayload(
                     { hfxprobe: 777, act_reached: 4 });
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(HFXBackup.openSave().data.hfxprobe == 777,
@@ -200,7 +201,7 @@ package {
                     "document load status (" + statusText(layer) + ")");
 
                 // A raw .sol payload must import too (content sniffing).
-                FileReference.testPayload = SolMaker.make(
+                TestFileReference.testPayload = SolMaker.make(
                     { hfxprobe: 909, act_reached: 2 });
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(HFXBackup.openSave().data.hfxprobe == 909 &&
@@ -210,7 +211,7 @@ package {
                 // Invalid payload: rejected, current save left alone.
                 var junk:ByteArray = new ByteArray();
                 junk.writeUTFBytes("NOTAHFX!!");
-                FileReference.testPayload = junk;
+                TestFileReference.testPayload = junk;
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(HFXBackup.openSave().data.hfxprobe == 909,
                     "bad payload leaves the save alone");
@@ -218,14 +219,14 @@ package {
                     "bad payload reported (" + statusText(layer) + ")");
 
                 // Document load itself fails -> guidance, no exception.
-                FileReference.testLoadMode = "ioerror";
+                TestFileReference.testLoadMode = "ioerror";
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(statusText(layer).indexOf("Import read failed") == 0,
                     "load failure guided (" + statusText(layer) + ")");
 
                 // Document load never answers -> progress, then the same
                 // watchdog call update() makes after LOAD_TIMEOUT_MS.
-                FileReference.testLoadMode = "hang";
+                TestFileReference.testLoadMode = "hang";
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(statusText(layer) == "Reading save...",
                     "hung load shows progress");
@@ -234,8 +235,8 @@ package {
                     "watchdog timeout guided (" + statusText(layer) + ")");
 
                 // A picker that cannot open reports instead of hanging.
-                FileReference.testSelect = false;
-                FileReference.testBrowseMode = "false";
+                TestFileReference.testSelect = false;
+                TestFileReference.testBrowseMode = "false";
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(statusText(layer).indexOf("file picker unavailable") >= 0,
                     "picker refusal reported (" + statusText(layer) + ")");
@@ -244,10 +245,10 @@ package {
                 File.testOpenError = 0;
                 File.testPayload = null;
                 File.testLoadMode = "complete";
-                FileReference.testSelect = false;
-                FileReference.testPayload = null;
-                FileReference.testLoadMode = "complete";
-                FileReference.testBrowseMode = "open";
+                TestFileReference.testSelect = false;
+                TestFileReference.testPayload = null;
+                TestFileReference.testLoadMode = "complete";
+                TestFileReference.testBrowseMode = "open";
             }
 
             // 8. game-side exception: overlay still updates, error rethrows

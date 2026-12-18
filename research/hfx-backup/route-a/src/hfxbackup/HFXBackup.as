@@ -1057,6 +1057,13 @@ package hfxbackup {
             // desktop AIR. Unlike a hard-coded /storage/emulated/0 path,
             // its native picker is portable and its load() reads the picked
             // document directly (including an Android SAF content:// URI).
+            if (importReferenceFactory != null) {
+                var injected:FileReference =
+                    importReferenceFactory() as FileReference;
+                if (injected != null) {
+                    return injected;
+                }
+            }
             return new FileReference();
         }
 
