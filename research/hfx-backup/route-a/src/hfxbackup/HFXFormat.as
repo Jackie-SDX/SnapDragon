@@ -10,6 +10,11 @@ package hfxbackup {
      * Format:  "HFXSAVE1" (8 bytes) + AMF3-encoded object graph
      * (normally SharedObject.getLocal("heroFighterX").data).
      *
+     * Import also accepts the game's raw SharedObject (.sol) container —
+     * see importAny/importSol. The save editor can emit either container,
+     * and a file named ".hfxsave" is not proof of its contents, so the
+     * importer sniffs the bytes instead of trusting the name.
+     *
      * Import runs a structural AMF3 pre-validation (wellFormed) before
      * ByteArray.readObject. Rationale: readObject's decoder failures
      * surface as *uncatchable* VM errors in Ruffle (core/src/avm2/error.rs:
