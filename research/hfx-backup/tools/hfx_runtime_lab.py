@@ -88,6 +88,32 @@ package {
  }
 }
 """
+def unordered_equal(a, b):
+    """Type-strict deep equality that ignores AMF object member ORDER.
+
+    hfxsave.deep_equal compares dict key order on purpose (it proves
+    byte-identical re-encoding), but a runtime flush may re-order members:
+    AMF objects are unordered. Comparing the flushed SOL with deep_equal
+    therefore reported a phantom phase12_assoc "disk discrepancy" — the
+    values were identical, only member order differed. Same rule as the
+    r9 acceptance gate (tools/hfx_r9_lab.py).
+    """
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a.keys()) != set(b.keys()):
+            return False
+        return all(unordered_equal(a[k], b[k]) for k in a)
+    if isinstance(a, H.AmfArray) and isinstance(b, H.AmfArray):
+        if not unordered_equal(a.assoc, b.assoc):
+            return False
+        if len(a) != len(b):
+            return False
+        return all(unordered_equal(x, y) for x, y in zip(a, b))
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(
+            unordered_equal(x, y) for x, y in zip(a, b))
+    return H.deep_equal(a, b)
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="hfx-runtime12-") as td:
         d=Path(td)
@@ -109,10 +135,10 @@ def main():
         # Independently read the actually flushed SOL in Python.
         blob=rt._read_sol(rt.sharedobject_dir(str(swf)))
         _,actual=H.decode_sol(blob)
-        if not H.deep_equal(actual,variant):
+        if not unordered_equal(actual,variant):
             print("HFXP12: FAIL flushed SOL differs semantically from Python input")
             print("changed top-level keys", [k for k in set(actual)|set(variant)
-                   if not H.deep_equal(actual.get(k,H.UNDEFINED),variant.get(k,H.UNDEFINED))])
+                   if not unordered_equal(actual.get(k,H.UNDEFINED),variant.get(k,H.UNDEFINED))])
             return 1
         print("HFXP12: PASS flushed runtime SOL matches Python mixed input")
         print("HFXP12: 8 checks passed; source-level runtime harness, not Android AIR")
