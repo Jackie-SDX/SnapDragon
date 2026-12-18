@@ -1,0 +1,38 @@
+{
+  "schema": "hfx-damage-slot-verification-v1",
+  "baseline": {
+    "file": "HeroFighterX_HFE-original.apk",
+    "apk_sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "abc_sha256": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b"
+  },
+  "candidate": {
+    "file": "HeroFighterX_RouteA-r11a-document-import.apk",
+    "apk_sha256": "3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36",
+    "abc_sha256": "a25cafd232d9bdcba91064231cbe7f320f43a423d179d16f3a63fbfd8f17d666"
+  },
+  "class": "Game::World",
+  "world_instance_before": 17,
+  "world_instance_after": 17,
+  "slot": "hpDeducted",
+  "slot_id": 0,
+  "before": {
+    "type": "int",
+    "vkind": 3,
+    "default": 0
+  },
+  "after": {
+    "type": "Number",
+    "vkind": 6,
+    "double_index": 275,
+    "default": 0.0
+  },
+  "damage_contract_problems": [],
+  "preexisting_method_code_bytes_identical": 5099,
+  "build_manifest_original_method_bodies_unchanged": 5099,
+  "build_manifest_reverse_byte_identity": true,
+  "owner_report": "At level 200, a hit killed the enemy instead of healing it (owner-reported gameplay, not an independent HP trace).",
+  "differ_note": "R11a game SWF is byte-identical to r11; damage slot remains Number 0.0. The R11a folder-import change is native classes.dex only. swf-abc-diff does not expose trait slot type/default changes.",
+  "r11_game_swf_sha256": "3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f",
+  "r11a_game_swf_sha256": "3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f",
+  "game_swf_identical_to_r11": true
+}

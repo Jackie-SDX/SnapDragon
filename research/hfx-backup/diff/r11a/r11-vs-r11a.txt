@@ -1,0 +1,76 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-18 17:57:39
+
+BASELINE (before)
+  path     : /tmp/opencode/hfx-r11a/input/HeroFighterX_RouteA-test-r11.apk
+  sha256   : c3457d390101b05269229f7416a03a1df10b54446692371a9b9d7b53f7d732b4
+  signature: FWS  SWF version 28
+
+CANDIDATE (after)
+  path     : /tmp/opencode/hfx-r11a/input/HeroFighterX_RouteA-r11a-document-import.apk
+  sha256   : 3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36
+  signature: FWS  SWF version 28
+
+SUMMARY
+  DoABC blocks          : 1 → 1
+  Classes  + / − / ~    : 0 / 0 / 0
+  Methods  + / − / ~ / ? / =: 0 / 0 / 0 / 0 / 5645
+  Strings  + / −        : 0 / 0
+  Tag content changes   : 0
+  Risk findings         : 2
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 1 high/critical heuristic finding(s) requiring manual review: APK signer_sha256 changed: 'c24561bdc8c9b15158bf154c' → 'daa7c54c0ab5d976da64a40a'. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (zip)
+  members + / − / ~ : 0 / 0 / 4
+  manifest deltas:
+    signer_sha256    'c24561bdc8c9b15158bf154c10af5d10b318609bb448a4a24bd508e1c6dc0683' → 'daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876'
+  file changes (sample):
+    ~ META-INF/HFXROUTE.RSA  1267 → 1277  sha b5d897e5ca78… → b52a1cadf570…
+    ~ META-INF/HFXROUTE.SF  29470 → 29470  sha f039af1651e4… → 3ef21e54b3aa…
+    ~ META-INF/MANIFEST.MF  29343 → 29343  sha 9347b8c474a6… → 8ee38dc45b6e…
+    ~ classes.dex  3154520 → 3161772  sha c0b9684350db… → bd7302aa399f…
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (0 tag(s))
+  (no per-tag payload changes)
+
+RISK FINDINGS (heuristic — manual review required)
+  [HIGH]           manifest_change    APK signer_sha256 changed: 'c24561bdc8c9b15158bf154c' → 'daa7c54c0ab5d976da64a40a'
+      detail: field=signer_sha256
+      evidence: signer_sha256: c24561bdc8c9b15158bf154c10af5d10b318609bb448a4a24bd508e1c6dc0683 → daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876
+  [LOW]            container_files    APK file inventory changed: +0 / −0 / ~4
+      detail: Compare the file list (and hashes for changed members) before trusting the package.
+      evidence: changed META-INF/HFXROUTE.RSA; changed META-INF/HFXROUTE.SF; changed META-INF/MANIFEST.MF; changed classes.dex
+
+CLASS / METHOD CHANGES
+  (no class/method changes detected)
+
+UNIFIED BYTECODE DIFFS (0 changed method(s); showing up to 80 methods)
+  (none)
+
+NOTES / INCOMPLETE ANALYSIS
+  * baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35022570 entry_sha256=3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f
+  * baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+  * candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35022570 entry_sha256=3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f
+  * candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

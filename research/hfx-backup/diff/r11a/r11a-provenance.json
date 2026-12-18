@@ -1,0 +1,53 @@
+{
+  "schema": "hfx-r11a-provenance-v1",
+  "box": {
+    "shared_url": "https://app.box.com/s/t7yn8lqev12s95axlxilf8cvyj0peloj",
+    "file_id": "2663356400698",
+    "original_name": "HeroFighterX_RouteA-r11-document-import.apk",
+    "size": 58114769,
+    "sha1": "8d55b3f684f9af4cd620870bafd4694527a51a2b",
+    "sha256": "3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36"
+  },
+  "download": {
+    "method": "Box public shared-file endpoint",
+    "box_sha1_matched": true,
+    "composio_mcp": "401 API key required; no alternate service token used",
+    "chat": "Public ChatGPT backend-api share JSON retrieved; shared history ends at editor handoff and does not describe this newer native fix"
+  },
+  "r11": {
+    "apk_sha256": "c3457d390101b05269229f7416a03a1df10b54446692371a9b9d7b53f7d732b4",
+    "classes_dex_sha256": "c0b9684350db5b4633d09313b6c5bfeead61b7c318ba8737b11da2cc9be43437",
+    "game_swf_sha256": "3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f"
+  },
+  "r11a": {
+    "apk_sha256": "3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36",
+    "classes_dex_sha256": "bd7302aa399f65902480bc9333d1b867cda350e808be2e39901772984d15d72f",
+    "game_swf_sha256": "3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f",
+    "signer_certificate_sha256": "daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876"
+  },
+  "comparison": {
+    "game_swf_byte_identical": true,
+    "changed_common_members": [
+      "META-INF/HFXROUTE.RSA",
+      "META-INF/HFXROUTE.SF",
+      "META-INF/MANIFEST.MF",
+      "classes.dex"
+    ],
+    "added_members": [],
+    "removed_members": [],
+    "apk_crc": "PASS",
+    "apk_signatures": [
+      "v1=true",
+      "v2=true",
+      "v3=true"
+    ],
+    "zipalign": "PASS"
+  },
+  "native_fix": {
+    "class": "com.adobe.air.AIRFileUtils",
+    "method": "OpenFile",
+    "condition": "read mode + content:// URI + /document/ path",
+    "behavior": "Skip the parent FileIsDir precheck and open the granted document directly with ContentResolver.openFileDescriptor."
+  },
+  "owner_report": "Codex-provided R11a imports saves from any folder (owner-reported device result; not independently rerun by this agent)."
+}

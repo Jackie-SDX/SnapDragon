@@ -1,0 +1,483 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-18 18:02:07
+
+BASELINE (before)
+  path     : /tmp/opencode/hfx-r11a/input/HeroFighterX_HFE-original.apk
+  sha256   : 2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a
+  signature: FWS  SWF version 28
+
+CANDIDATE (after)
+  path     : /tmp/opencode/hfx-r11a/input/HeroFighterX_RouteA-r11a-document-import.apk
+  sha256   : 3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36
+  signature: FWS  SWF version 28
+
+SUMMARY
+  DoABC blocks          : 1 → 1
+  Classes  + / − / ~    : 3 / 0 / 2
+  Methods  + / − / ~ / ? / =: 75 / 0 / 1 / 0 / 5569
+  Strings  + / −        : 235 / 0
+  Tag content changes   : 1
+  Risk findings         : 45
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : suspicious_changes_detected  (SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED)
+  summary  : Changes relative to baseline include 26 high/critical heuristic finding(s) requiring manual review: added code references FileStream: hfxbackup::HFXBackup.verifyExport/1; added code references FileStream: hfxbackup::HFXBackup.tryDirectWrite/0; added code references FileStream: hfxbackup::HFXBackup.onSaved/1. This is NOT a malware verdict — inspect the evidence before trusting the mod.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (zip)
+  members + / − / ~ : 2 / 2 / 4
+  manifest deltas:
+    signer_subject   'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'O=SnapDragon, OU=Research, CN=HFX Route A Test Build'
+    signer_issuer    'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'O=SnapDragon, OU=Research, CN=HFX Route A Test Build'
+    signer_sha256    '29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777' → 'daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876'
+  file changes (sample):
+    a META-INF/HFXROUTE.RSA  size=1277
+    a META-INF/HFXROUTE.SF  size=29470
+    ~ META-INF/MANIFEST.MF  29400 → 29343  sha 9f81c21c73f9… → 8ee38dc45b6e…
+    ~ assets/HeroFighterX_FullVer.swf  35001258 → 35022570  sha e02c8ae77ccb… → 3fc5289daa6f…
+    ~ classes.dex  3154520 → 3161772  sha c0b9684350db… → bd7302aa399f…
+    ~ lib/arm64-v8a/libCore.so  21849904 → 21849904  sha 72cda855e2e8… → f5a929c06196…
+    … 2 more member(s) (see JSON)
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (1 tag(s))
+  [changed ] DoABC                    (# 82) b#1258 → a#1258  size 1363510 → 1384822
+             sha d005cbee1f14f8f6… → 66fd1b23ae441820…
+
+RISK FINDINGS (heuristic — manual review required)
+  [CRITICAL]       api_reference      added code references FileStream: hfxbackup::HFXBackup.verifyExport/1
+      detail: 0009: coerce flash.filesystem::FileStream
+      evidence: hfxbackup::HFXBackup.verifyExport/1
+      
+  [CRITICAL]       api_reference      added code references FileStream: hfxbackup::HFXBackup.tryDirectWrite/0
+      detail: 001c: coerce flash.filesystem::FileStream
+      evidence: hfxbackup::HFXBackup.tryDirectWrite/0
+      
+  [CRITICAL]       api_reference      added code references FileStream: hfxbackup::HFXBackup.onSaved/1
+      detail: 001d: coerce flash.filesystem::FileStream
+      evidence: hfxbackup::HFXBackup.onSaved/1
+      
+  [CRITICAL]       api_increase       API reference count increased for FileStream: 0 → 12
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: hfxbackup::HFXBackup.verifyExport/1: 0009: coerce flash.filesystem::FileStream
+  [HIGH]           manifest_change    APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'O=SnapDragon, OU=Researc'
+      detail: field=signer_subject
+      evidence: signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → O=SnapDragon, OU=Research, CN=HFX Route A Test Build
+  [HIGH]           manifest_change    APK signer_sha256 changed: '29f02b52ec1619399509c887' → 'daa7c54c0ab5d976da64a40a'
+      detail: field=signer_sha256
+      evidence: signer_sha256: 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777 → daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876
+  [HIGH]           new_class          3 class(es) added: hfxbackup::HFXBackup, hfxbackup::HFXEntry, hfxbackup::HFXFormat
+      detail: New classes are the primary vehicle for injected logic in mods.
+      evidence: hfxbackup::HFXBackup, hfxbackup::HFXEntry, hfxbackup::HFXFormat
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.fsPermStatus/0
+      detail: 0012: getlex flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.fsPermStatus/0
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.requestFsPermission/1
+      detail: 001f: findpropstrict flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.requestFsPermission/1
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.startBrowseExport/0
+      detail: 000c: coerce flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.startBrowseExport/0
+      
+  [HIGH]           api_reference      added code references FileReference: hfxbackup::HFXBackup.tryFRSave/0
+      detail: 0011: findpropstrict flash.net::FileReference
+      evidence: hfxbackup::HFXBackup.tryFRSave/0
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.exportStart/0
+      detail: 0002: findpropstrict flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.exportStart/0
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.ensureParent/1
+      detail: 0003: coerce flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.ensureParent/1
+      
+  [HIGH]           api_reference      added code references FileMode: hfxbackup::HFXBackup.verifyExport/1
+      detail: 0079: getlex flash.filesystem::FileMode
+      evidence: hfxbackup::HFXBackup.verifyExport/1
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.verifyDownload/0
+      detail: 000f: findpropstrict flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.verifyDownload/0
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.tryDirectWrite/0
+      detail: 0009: coerce flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.tryDirectWrite/0
+      
+  [HIGH]           api_reference      added code references FileMode: hfxbackup::HFXBackup.tryDirectWrite/0
+      detail: 011a: getlex flash.filesystem::FileMode
+      evidence: hfxbackup::HFXBackup.tryDirectWrite/0
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.onSaved/1
+      detail: 0009: coerce flash.filesystem::File
+      evidence: hfxbackup::HFXBackup.onSaved/1
+      
+  [HIGH]           api_reference      added code references FileMode: hfxbackup::HFXBackup.onSaved/1
+      detail: 00bb: getlex flash.filesystem::FileMode
+      evidence: hfxbackup::HFXBackup.onSaved/1
+      
+  [HIGH]           api_reference      added code references FileReference: hfxbackup::HFXBackup.importStart/0
+      detail: 0003: coerce flash.net::FileReference
+      evidence: hfxbackup::HFXBackup.importStart/0
+      
+  [HIGH]           api_reference      added code references FileReference: hfxbackup::HFXBackup.onImport/1
+      detail: 0009: coerce flash.net::FileReference
+      evidence: hfxbackup::HFXBackup.onImport/1
+      
+  [HIGH]           api_reference      added code references FileReference: hfxbackup::HFXBackup.onPicked/1
+      detail: 0014: getlex flash.net::FileReference
+      evidence: hfxbackup::HFXBackup.onPicked/1
+      
+  [HIGH]           api_reference      added code references File: hfxbackup::HFXBackup.onIOError/1
+      detail: 0008: pushstring 'File operation failed'
+      evidence: hfxbackup::HFXBackup.onIOError/1
+      
+  [HIGH]           api_increase       API reference count increased for File: 0 → 22
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: hfxbackup::HFXBackup.fsPermStatus/0: 0012: getlex flash.filesystem::File
+  [HIGH]           api_increase       API reference count increased for FileMode: 0 → 3
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: hfxbackup::HFXBackup.verifyExport/1: 0079: getlex flash.filesystem::FileMode
+  [HIGH]           api_increase       API reference count increased for FileReference: 0 → 11
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: hfxbackup::HFXBackup.tryFRSave/0: 0011: findpropstrict flash.net::FileReference
+  [MEDIUM]         api_reference      added code references SharedObject: hfxbackup::HFXBackup.openSave/0
+      detail: 0002: getlex flash.net::SharedObject
+      evidence: hfxbackup::HFXBackup.openSave/0
+      
+  [MEDIUM]         api_reference      added code references SharedObject: hfxbackup::HFXBackup.applyImport/1
+      detail: 0041: coerce flash.net::SharedObject
+      evidence: hfxbackup::HFXBackup.applyImport/1
+      
+  [MEDIUM]         api_reference      added code references SharedObject: hfxbackup::HFXBackup.onExport/1
+      detail: 0009: coerce flash.net::SharedObject
+      evidence: hfxbackup::HFXBackup.onExport/1
+      
+  [MEDIUM]         modified_logic     1 method(s) with substantial bytecode changes: HeroFighterX_fla::MainTimeline.onEnterFrame/1 (+107/-1744)
+      detail: Review each unified diff; gameplay mods legitimately touch some methods.
+      evidence: HeroFighterX_fla::MainTimeline.onEnterFrame/1 (+107/-1744)
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'exportPayload'
+      detail: added constant pool string; used at: block 0: multiname #9847 'exportPayload'
+      evidence: 'exportPayload'
+      block 0: multiname #9847 'exportPayload'
+  [MEDIUM]         suspicious_string  Added security-sensitive keyword: 'importPayload'
+      detail: added constant pool string; used at: block 0: multiname #9848 'importPayload'
+      evidence: 'importPayload'
+      block 0: multiname #9848 'importPayload'
+  [MEDIUM]         string_flood       235 new constant-pool strings
+      detail: Large string additions often accompany injected networking or UI.
+  [MEDIUM]         api_increase       API reference count increased for SharedObject: 0 → 4
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: hfxbackup::HFXBackup.openSave/0: 0002: getlex flash.net::SharedObject
+  [LOW]            container_files    APK file inventory changed: +2 / −2 / ~4
+      detail: Compare the file list (and hashes for changed members) before trusting the package.
+      evidence: removed META-INF/CERT.RSA; removed META-INF/CERT.SF; added META-INF/HFXROUTE.RSA; added META-INF/HFXROUTE.SF; changed META-INF/MANIFEST.MF; changed assets/HeroFighterX_FullVer.swf; changed classes.dex; changed lib/arm64-v8a/libCore.so
+  [LOW]            api_reference      added code references getTimer: hfxbackup::HFXBackup.setErr/1
+      detail: 000c: findpropstrict flash.utils::getTimer
+      evidence: hfxbackup::HFXBackup.setErr/1
+      
+  [LOW]            api_reference      added code references getTimer: hfxbackup::HFXBackup.update/1
+      detail: 004e: findpropstrict flash.utils::getTimer
+      evidence: hfxbackup::HFXBackup.update/1
+      
+  [LOW]            api_reference      added code references MouseEvent: hfxbackup::HFXBackup.makeButton/3
+      detail: 0086: getlex flash.events::MouseEvent
+      evidence: hfxbackup::HFXBackup.makeButton/3
+      
+  [LOW]            api_reference      added code references getTimer: hfxbackup::HFXBackup.diag/1
+      detail: 0014: findpropstrict flash.utils::getTimer
+      evidence: hfxbackup::HFXBackup.diag/1
+      
+  [LOW]            api_reference      added code references getTimer: hfxbackup::HFXBackup.setStatus/1
+      detail: 0024: findpropstrict flash.utils::getTimer
+      evidence: hfxbackup::HFXBackup.setStatus/1
+      
+  [LOW]            api_reference      added code references getTimer: hfxbackup::HFXBackup.onPicked/1
+      detail: 0050: findpropstrict flash.utils::getTimer
+      evidence: hfxbackup::HFXBackup.onPicked/1
+      
+  [LOW]            api_increase       API reference count increased for MouseEvent: 0 → 1
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: hfxbackup::HFXBackup.makeButton/3: 0086: getlex flash.events::MouseEvent
+  [INFO]           manifest_change    Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'O=SnapDragon, OU=Research, CN=HFX Route A Test Build'
+      detail: field=signer_issuer
+      evidence: signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → O=SnapDragon, OU=Research, CN=HFX Route A Test Build
+  [INFO]           tag_change         1 tag-level content change(s) detected
+  [INFO]           api_increase       API reference count increased for getTimer: 4 → 16
+      detail: New occurrences appear in changed/added method bodies relative to baseline.
+      evidence: hfxbackup::HFXBackup.setErr/1: 000c: findpropstrict flash.utils::getTimer
+
+CLASS / METHOD CHANGES
+  DoABC block #0
+    abc sha before: 5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b
+    abc sha after : a25cafd232d9bdcba91064231cbe7f320f43a423d179d16f3a63fbfd8f17d666
+    [ADDED   ] hfxbackup::HFXBackup
+      [added    ] hfxbackup::HFXBackup.<cinit>/0
+                 sig: anonymous_5570() -> *
+      [added    ] hfxbackup::HFXBackup.openSave/0
+                 sig: anonymous_5571() -> flash.net::SharedObject
+      [added    ] hfxbackup::HFXBackup.applyImport/1
+                 sig: anonymous_5572(Object) -> String
+      [added    ] hfxbackup::HFXBackup.tick/1
+                 sig: anonymous_5573(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.setErr/1
+                 sig: anonymous_5574(String) -> void
+      [added    ] hfxbackup::HFXBackup.gs/1
+                 sig: anonymous_5575(Function) -> String
+      [added    ] hfxbackup::HFXBackup.dbg/1
+                 sig: anonymous_5576(String) -> void
+      [added    ] hfxbackup::HFXBackup.update/1
+                 sig: anonymous_5577(HeroFighterX_fla::MainTimeline) -> void
+      [added    ] hfxbackup::HFXBackup.<init>/1
+                 sig: anonymous_5578(HeroFighterX_fla::MainTimeline) -> *
+      [added    ] hfxbackup::HFXBackup.build/0
+                 sig: anonymous_5579() -> void
+      [added    ] hfxbackup::HFXBackup.makeButton/3
+                 sig: anonymous_5580(uint, String, Function) -> flash.display::Sprite
+      [added    ] hfxbackup::HFXBackup.relayout/0
+                 sig: anonymous_5581() -> void
+      [added    ] hfxbackup::HFXBackup.layoutButton/7
+                 sig: anonymous_5582(flash.display::Sprite, flash.text::TextField, Number, Number, Number, Number, int) -> void
+      [added    ] hfxbackup::HFXBackup.diag/1
+                 sig: anonymous_5583(String) -> void
+      [added    ] hfxbackup::HFXBackup.setStatus/1
+                 sig: anonymous_5584(String) -> void
+      [added    ] hfxbackup::HFXBackup.expireStatus/1
+                 sig: anonymous_5585(int) -> void
+      [added    ] hfxbackup::HFXBackup.failMsg/2
+                 sig: anonymous_5586(String, Error) -> String
+      [added    ] hfxbackup::HFXBackup.truncate/2
+                 sig: anonymous_5587(String, int) -> String
+      [added    ] hfxbackup::HFXBackup.fsPermStatus/0
+                 sig: anonymous_5588() -> String
+      [added    ] hfxbackup::HFXBackup.requestFsPermission/1
+                 sig: anonymous_5589(String) -> void
+      [added    ] hfxbackup::HFXBackup.onFsPermission/1
+                 sig: anonymous_5590(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.onExport/1
+                 sig: anonymous_5591(flash.events::MouseEvent) -> void
+      [added    ] hfxbackup::HFXBackup.guideStatus/0
+                 sig: anonymous_5592() -> void
+      [added    ] hfxbackup::HFXBackup.startBrowseExport/0
+                 sig: anonymous_5593() -> void
+      [added    ] hfxbackup::HFXBackup.tryFRSave/0
+                 sig: anonymous_5594() -> Boolean
+      [added    ] hfxbackup::HFXBackup.plausible/1
+                 sig: anonymous_5595(String) -> Boolean
+      [added    ] hfxbackup::HFXBackup.onFRSelect/1
+                 sig: anonymous_5596(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.onFRCancel/1
+                 sig: anonymous_5597(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.onFRIOError/1
+                 sig: anonymous_5598(flash.events::IOErrorEvent) -> void
+      [added    ] hfxbackup::HFXBackup.cleanupFR/0
+                 sig: anonymous_5599() -> void
+      [added    ] hfxbackup::HFXBackup.exportStart/0
+                 sig: anonymous_5600() -> flash.filesystem::File
+      [added    ] hfxbackup::HFXBackup.displayName/1
+                 sig: anonymous_5601(flash.filesystem::File) -> String
+      [added    ] hfxbackup::HFXBackup.usableName/1
+                 sig: anonymous_5602(String) -> Boolean
+      [added    ] hfxbackup::HFXBackup.ensureParent/1
+                 sig: anonymous_5603(flash.filesystem::File) -> void
+      [added    ] hfxbackup::HFXBackup.verifyExport/1
+                 sig: anonymous_5604(flash.filesystem::File) -> int
+      [added    ] hfxbackup::HFXBackup.verifyDownload/0
+                 sig: anonymous_5605() -> int
+      [added    ] hfxbackup::HFXBackup.deleteQuietly/1
+                 sig: anonymous_5606(flash.filesystem::File) -> void
+      [added    ] hfxbackup::HFXBackup.numberedExportName/1
+                 sig: anonymous_5607(int) -> String
+      [added    ] hfxbackup::HFXBackup.tryDirectWrite/0
+                 sig: anonymous_5608() -> int
+      [added    ] hfxbackup::HFXBackup.retryExport/1
+                 sig: anonymous_5609(String) -> void
+      [added    ] hfxbackup::HFXBackup.onSaved/1
+                 sig: anonymous_5610(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.importStart/0
+                 sig: anonymous_5611() -> flash.net::FileReference
+      [added    ] hfxbackup::HFXBackup.onImport/1
+                 sig: anonymous_5612(flash.events::MouseEvent) -> void
+      [added    ] hfxbackup::HFXBackup.onPicked/1
+                 sig: anonymous_5613(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.onPickedLoaded/1
+                 sig: anonymous_5614(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.onPickedLoadFailed/1
+                 sig: anonymous_5615(flash.events::ErrorEvent) -> void
+      [added    ] hfxbackup::HFXBackup.onPickedTimeout/0
+                 sig: anonymous_5616() -> void
+      [added    ] hfxbackup::HFXBackup.cleanupPicked/0
+                 sig: anonymous_5617() -> void
+      [added    ] hfxbackup::HFXBackup.importBytes/1
+                 sig: anonymous_5618(flash.utils::ByteArray) -> void
+      [added    ] hfxbackup::HFXBackup.cleanupBrowse/0
+                 sig: anonymous_5619() -> void
+      [added    ] hfxbackup::HFXBackup.onCancelled/1
+                 sig: anonymous_5620(flash.events::Event) -> void
+      [added    ] hfxbackup::HFXBackup.onIOError/1
+                 sig: anonymous_5621(flash.events::IOErrorEvent) -> void
+    [ADDED   ] hfxbackup::HFXEntry
+      [added    ] hfxbackup::HFXEntry.<cinit>/0
+                 sig: anonymous_5640() -> *
+      [added    ] hfxbackup::HFXEntry.frame/1
+                 sig: anonymous_5641(HeroFighterX_fla::MainTimeline) -> void
+      [added    ] hfxbackup::HFXEntry.<init>/0
+                 sig: anonymous_5642() -> *
+    [ADDED   ] hfxbackup::HFXFormat
+      [added    ] hfxbackup::HFXFormat.<cinit>/0
+                 sig: anonymous_5623() -> *
+      [added    ] hfxbackup::HFXFormat.exportPayload/1
+                 sig: anonymous_5624(Object) -> flash.utils::ByteArray
+      [added    ] hfxbackup::HFXFormat.importPayload/1
+                 sig: anonymous_5625(flash.utils::ByteArray) -> Object
+      [added    ] hfxbackup::HFXFormat.importAny/1
+                 sig: anonymous_5626(flash.utils::ByteArray) -> Object
+      [added    ] hfxbackup::HFXFormat.importSol/1
+                 sig: anonymous_5627(flash.utils::ByteArray) -> Object
+      [added    ] hfxbackup::HFXFormat.wellFormed/1
+                 sig: anonymous_5628(flash.utils::ByteArray) -> Boolean
+      [added    ] hfxbackup::HFXFormat.need/2
+                 sig: anonymous_5629(flash.utils::ByteArray, Number) -> Boolean
+      [added    ] hfxbackup::HFXFormat.readU29/1
+                 sig: anonymous_5630(flash.utils::ByteArray) -> int
+      [added    ] hfxbackup::HFXFormat.readLen/3
+                 sig: anonymous_5631(flash.utils::ByteArray, Object, int) -> int
+      [added    ] hfxbackup::HFXFormat.takeStr/3
+                 sig: anonymous_5632(flash.utils::ByteArray, Object, int) -> Boolean
+      [added    ] hfxbackup::HFXFormat.walkStr/2
+                 sig: anonymous_5633(flash.utils::ByteArray, Object) -> Boolean
+      [added    ] hfxbackup::HFXFormat.readUtf8/2
+                 sig: anonymous_5634(flash.utils::ByteArray, int) -> Boolean
+      [added    ] hfxbackup::HFXFormat.walkValue/2
+                 sig: anonymous_5635(flash.utils::ByteArray, Object) -> Boolean
+      [added    ] hfxbackup::HFXFormat.walkArray/2
+                 sig: anonymous_5636(flash.utils::ByteArray, Object) -> Boolean
+      [added    ] hfxbackup::HFXFormat.walkObject/2
+                 sig: anonymous_5637(flash.utils::ByteArray, Object) -> Boolean
+      [added    ] hfxbackup::HFXFormat.<init>/0
+                 sig: anonymous_5638() -> *
+    [CHANGED ] <orphan>
+      [added    ] <orphan>.#5622/0
+                 sig: anonymous_5622() -> *
+      [added    ] <orphan>.#5639/0
+                 sig: anonymous_5639() -> *
+      [added    ] <orphan>.#5643/0
+                 sig: anonymous_5643() -> *
+    [CHANGED ] HeroFighterX_fla::MainTimeline
+      [changed  ] HeroFighterX_fla::MainTimeline.onEnterFrame/1  (+107/-1744 lines)
+      [added    ] HeroFighterX_fla::MainTimeline.onEnterFrame_orig/1
+                 sig: anonymous_4669(flash.events::Event) -> void
+
+UNIFIED BYTECODE DIFFS (1 changed method(s); showing up to 80 methods)
+
+  --- HeroFighterX_fla::MainTimeline.onEnterFrame/1 ---
+  before sig: anonymous_4669(flash.events::Event) -> void
+  after  sig: anonymous_5644(flash.events::Event) -> void
+  --- before:HeroFighterX_fla::MainTimeline.onEnterFrame/1
+  +++ after:HeroFighterX_fla::MainTimeline.onEnterFrame/1
+  @@ -1,1759 +1,122 @@
+   getlocal_0
+   pushscope
+  -getlocal_0
+  -getproperty AutoEnterTest
+  -iffalse label_
+  -getlocal_0
+  -getproperty keyPressed
+  -pushbyte 13
+  -pushtrue
+  -setproperty ||http://adobe.com/AS3/2006/builtin::[]
+  -getlocal_0
+  -getproperty fcount
+  -pushbyte 5
+  -ifnlt label_
+  -getlocal_0
+  +newactivation
+   dup
+  ... [diff truncated: 1829 lines omitted] ...
+  -getproperty c_energy_full
+  -equals
+  -not
+  -iffalse label_
+  -getlocal_0
+  -getproperty showing_referral_ad
+  -iffalse label_
+  -getlocal_0
+  -callpropvoid ReferralAdRun 0
+  -getlocal_0
+  -getproperty showing_rate_ad
+  -iffalse label_
+  -getlocal_0
+  -callpropvoid RateAdRun 0
+  -getlocal_0
+  -callpropvoid TestRotateLanguageAndResolutionDraw 0
+  -getlocal_0
+  -pushbyte 0
+  -initproperty tap_no
+  -returnvoid
+
+ADDED CONSTANT STRINGS (showing 40 of 235)
+  + ' ['
+  + ' [direct e'
+  + ' failed: '
+  + ') - allow it in Android Settings'
+  + ') - pick Downloads, then SAVE'
+  + ') - retrying'
+  + '.hfxsave'
+  + '/storage/emulated/0/Download/'
+  + 'Allow storage access, then retry...'
+  + 'B (name you typed)'
+  + 'B: '
+  + 'B: Download/'
+  + 'CANCEL'
+  + "Can't write there ("
+  + 'Cancelled'
+  + 'Choose a save file...'
+  + 'Clean failed ['
+  + 'DL_DIR'
+  + 'Download/'
+  + 'EXPORT SAVE'
+  + 'EXPORT_NAME'
+  + 'Export'
+  + 'Export cancelled'
+  + 'Export could not be verified - use Download/; '
+  + 'Export failed verification; invalid/0-byte '
+  + 'Export refused: save data is empty'
+  + 'Export save'
+  + 'Export: storage permission denied (3800 st='
+  + 'File operation failed'
+  + 'FileReference'
+  + 'GUIDANCE'
+  + 'HFXBackup'
+  + 'HFXEntry'
+  + 'HFXFormat'
+  + 'HFXSAVE1'
+  + 'HeroFighterX_save-'
+  + 'HeroFighterX_save.hfxsave'
+  + 'IMPORT SAVE'
+  + 'Import'
+  + 'Import '
+  ... 195 more
+
+NOTES / INCOMPLETE ANALYSIS
+  * baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97
+  * baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+  * candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35022570 entry_sha256=3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f
+  * candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================
