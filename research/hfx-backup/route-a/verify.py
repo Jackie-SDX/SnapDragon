@@ -62,6 +62,16 @@ GAME_CLASS = "HeroFighterX_fla::MainTimeline"
 FEATURE_CLASS = "hfxbackup::HFXBackup"
 ORIGINAL_METHOD = 4669  # game's onEnterFrame body
 
+# Methods+bodies the compiled feature adds (including the one private copy
+# of the entry point the game needs — AVM2 forbids one method owned by two
+# classes). Kept in one place because it tracks the feature source:
+#   62  original export/import feature
+#   66  r8: + guideStatus/verifyDownload/deleteQuietly/tryDirectWrite
+#   74  r9: + importAny/importSol (dual-container import), expireStatus,
+#           and the document-load fallback (onPickedLoaded,
+#           onPickedLoadFailed, onPickedTimeout, cleanupPicked, importBytes)
+EXPECTED_FEATURE_METHODS = 74
+
 # ---------------------------------------------------------------------------
 # Stack effects (value stack: pops, pushes)
 # ---------------------------------------------------------------------------
@@ -505,26 +515,26 @@ def verify_structure(abc: Abc) -> List[str]:
 def verify_hook(game: Abc, patched: Abc) -> List[str]:
     problems: List[str] = []
 
-    # 1. counts: +66 methods (the feature's declared functions + generated
-    #    constructors + class/script initialisers, plus 1 private copy of
-    #    the entry point for the game's onEnterFrame — AVM2 forbids one
-    #    method owned by two classes), +3 classes (HFXBackup + HFXFormat +
-    #    HFXEntry trampoline), +3 scripts, +66 bodies, instances +3.
-    #    62 was the count before the verified direct-export path added
-    #    guideStatus/verifyDownload/deleteQuietly/tryDirectWrite (+4).
+    # 1. counts: +EXPECTED_FEATURE_METHODS methods (the feature's declared
+    #    functions + generated constructors + class/script initialisers,
+    #    plus 1 private copy of the entry point for the game's
+    #    onEnterFrame — AVM2 forbids one method owned by two classes),
+    #    +3 classes (HFXBackup + HFXFormat + HFXEntry trampoline),
+    #    +3 scripts, same number of bodies, instances +3.
     dm = len(patched.methods) - len(game.methods)
-    if dm != 66:
-        problems.append(f"method count grew by {dm}, expected 66")
+    if dm != EXPECTED_FEATURE_METHODS:
+        problems.append(
+            f"method count grew by {dm}, expected {EXPECTED_FEATURE_METHODS}")
     if len(patched.instances) != len(game.instances) + 3:
         problems.append("instance count did not grow by 3")
     if len(patched.classes) != len(game.classes) + 3:
         problems.append("class count did not grow by 3")
     if len(patched.scripts) != len(game.scripts) + 3:
         problems.append("script count did not grow by 3")
-    if len(patched.bodies) != len(game.bodies) + 66:
+    if len(patched.bodies) != len(game.bodies) + EXPECTED_FEATURE_METHODS:
         problems.append(
             f"body count grew by {len(patched.bodies) - len(game.bodies)}, "
-            "expected 66"
+            f"expected {EXPECTED_FEATURE_METHODS}"
         )
 
     # 1b. one owner per method: a method reachable from two classes makes
