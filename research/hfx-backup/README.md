@@ -1936,3 +1936,112 @@ max save again reported valid structure, byte-identical re-encode and no
 consistency notes. r11 again passed apksigner **v1+v2+v3** and zipalign;
 the inner diff ZIP also passed CRC. A second manifest/diff/damage assertion
 reported `PUBLISHED MANIFEST/FILES/DIFF/DAMAGE: PASS`.
+
+
+## Phase 18 — R11a: Codex native document-import fix and updated ship bundle (2026-12-18)
+
+The owner supplied a new Codex-produced APK and reported that it **imports
+saves from any folder**. This supersedes r11's confirmed direct-import
+limitation. R11a is packaged as a new candidate, not represented as an
+OpenCode rebuild: no Codex build manifest or source tree was supplied. The
+artifact itself, Box metadata, native diff, signature and owner report are
+the evidence.
+
+### Source retrieval and shared-chat boundary
+
+The requested Composio MCP session was attempted first, but its direct MCP
+call returned **401: API key required**. No unrelated OpenCode/GitHub token
+was reused. Box's initial authenticated content URL also returned 401, after
+which its standard public shared-file endpoint returned the exact APK. This
+is recorded rather than claiming a Composio download.
+
+The downloaded artifact is:
+
+- Box: https://app.box.com/s/t7yn8lqev12s95axlxilf8cvyj0peloj
+- Original filename: `HeroFighterX_RouteA-r11-document-import.apk`
+- Box file id `2663356400698`, **58,114,769 bytes**;
+- Box SHA-1 `8d55b3f684f9af4cd620870bafd4694527a51a2b` — exact match;
+- APK SHA-256
+  `3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36`;
+- signer certificate SHA-256
+  `daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876`;
+- APK CRC, zipalign and apksigner **v1+v2+v3** all pass.
+
+The public ChatGPT backend-api share JSON was also obtained directly
+(962 nodes, title `Investigate Run Failures`). It covers the editor handoff
+through commit `1700dea`; it does **not** contain the newer document-import
+implementation. Only a small coverage assessment is bundled, not the shared
+chat's private save material. See `diff/r11a/chat-assessment.json`.
+
+### What R11a actually changes
+
+A member-by-member comparison of r11 and R11a found no added or removed APK
+members. Only `classes.dex` and the expected signing files differ. The game
+SWF is **byte-identical** at
+`3fc5289daa6f837ed333de0bdb56bfe6b42b08de40037d9310a19192f67d246f`.
+
+Consequently the r11→R11a swf-abc-diff result is complete with **zero class,
+method, string or SWF-tag changes** and only the container/signing warnings.
+R11a's numbered exports, backup UI and level-105+ damage fix are unchanged.
+Previous SWF gates remain relevant to that identical bytecode, but they are
+not execution evidence for the new native DEX.
+
+Targeted JADX comparison located the substantive fix in
+`com.adobe.air.AIRFileUtils.OpenFile`:
+
+- r11 performs a parent `FileIsDir` precheck before opening a selected file.
+  Valid `content://` document picks can fail there before the granted
+  document is opened.
+- R11a detects **read mode + `content://` + `/document/` path**, skips that
+  precheck and calls `ContentResolver.openFileDescriptor` directly on the
+  picker-granted URI.
+
+This is the native correction anticipated by the earlier AIR runtime review,
+not another blind AS3 picker rewrite and not a new Android permission. The
+full targeted source diff is
+`diff/r11a/AIRFileUtils.OpenFile.r11-r11a.diff`. Both whole-DEX JADX runs
+reported five decompiler errors, so clean whole-DEX decompilation or a
+whole-APK safety certification is not claimed. Relevant classes were
+available for comparison.
+
+### Updated original-baseline comparison
+
+A fresh swf-abc-diff run compared the preserved HFE APK with R11a. It is
+complete with no incomplete reasons and **0 ambiguous methods**:
+
+- classes +3 / −0 / changed 2;
+- methods +75 / −0 / changed 1 / unchanged 5,569;
+- strings +235 / −0 and one changed DoABC tag;
+- APK members +2 / −2 / changed 4 — r11's manifest/SWF/libCore changes plus
+  native `classes.dex`;
+- the same 45 expected heuristic indicators for backup/file APIs, classes,
+  hook, strings, signing and container changes. They are not a malware
+  verdict or proof of safety.
+
+`r11a-damage-slot-verification.json` independently revalidates
+`Game::World.hpDeducted: Number 0.0` with no contract problems.
+`r11a-provenance.json` records the exact Box identity, APK/DEX/SWF hashes,
+changed members, signing certificate and owner-result boundary. All reports,
+logs, the native diff and these JSON files are preserved in
+`diff/r11a/` and its smaller `r11a-diff-evidence.zip`.
+
+### R11a bundle and verification boundary
+
+The new `HFX-Backup-Ship-R11a-2026-12-18.zip` replaces r11's APK with the
+Box-verified R11a candidate, retains the final editor and tutorial-complete
+max save, updates `Simple Summary.md` and `PACKAGE_CONTENTS.md`, and adds the
+R11a comparison evidence. The earlier r11 release and ship bundle remain
+untouched for rollback and provenance.
+
+The package includes the previous r11 build manifest because the SWF is
+identical; it does not pretend that a Codex build manifest exists. R11a
+signature/alignment/member checks and static native analysis are new.
+Arbitrary-folder success remains **owner-reported device evidence**; no
+emulator or gameplay was run during this packaging phase.
+
+Release/tag: https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-backup-ship-r11a-2026-12-18
+Direct ZIP: https://github.com/Jackie-SDX/SnapDragon/releases/download/hfx-backup-ship-r11a-2026-12-18/HFX-Backup-Ship-R11a-2026-12-18.zip
+
+The final R11a ZIP hash and fresh-download verification are appended below
+after publication. No main merge was made and previous artifacts were not
+deleted.
