@@ -492,6 +492,7 @@ package hfxbackup {
         public function diag(s:String):void {
             if (_status != null) {
                 _status.text = s;
+                _statusT = getTimer();
             }
         }
 
@@ -499,6 +500,25 @@ package hfxbackup {
             _lastErr = ""; // a fresh user-facing message supersedes
             if (_status != null) {
                 _status.text = truncate(s, 52);
+                _statusT = getTimer();
+            }
+        }
+
+        /**
+         * Clear a transient status message once it has been read. Never
+         * clears while a system dialog or a document load is still in
+         * flight — the player still needs that guidance.
+         */
+        public function expireStatus(now:int):void {
+            if (_status == null || _status.text == "" || _statusT == 0) {
+                return;
+            }
+            if (_browse != null || _fr != null || _picked != null) {
+                return;
+            }
+            if (now - _statusT >= STATUS_HOLD_MS) {
+                _status.text = "";
+                _statusT = 0;
             }
         }
 
@@ -1046,6 +1066,7 @@ package hfxbackup {
             }
             try {
                 cleanupBrowse();
+                cleanupPicked();
                 var start:File = importStart();
                 _browse = start;
                 start.addEventListener(Event.SELECT, onPicked);
@@ -1070,18 +1091,108 @@ package hfxbackup {
         private function onPicked(e:Event):void {
             var f:File = e.target as File;
             cleanupBrowse();
-            // Stage tag: which step failed is shown in the status line.
-            var stg:String = "open";
+            cleanupPicked();
+            if (f == null) {
+                setStatus("Import cancelled");
+                return;
+            }
+            // 1) Raw-path read — real files on shared storage.
+            var ba:ByteArray = null;
+            var openErr:Error = null;
+            var fs:FileStream = new FileStream();
             try {
-                var fs:FileStream = new FileStream();
                 fs.open(f, FileMode.READ);
-                stg = "read";
-                var ba:ByteArray = new ByteArray();
+                ba = new ByteArray();
                 fs.readBytes(ba);
                 fs.close();
+            } catch (err:Error) {
+                openErr = err;
+                try {
+                    fs.close();
+                } catch (ec:Error) {
+                    // best effort
+                }
+            }
+            if (ba != null) {
+                importBytes(ba);
+                return;
+            }
+            // 2) Storage-Access-Framework document. FileStream only handles
+            // raw paths, so a content:// pick fails here with Error #3003
+            // ("File or directory does not exist") even though the document
+            // is fine. FileReference.load() (File extends FileReference)
+            // resolves the same document through Android's content
+            // resolver, so always fall through to it instead of failing.
+            try {
+                _picked = f;
+                _picked.addEventListener(Event.COMPLETE, onPickedLoaded);
+                _picked.addEventListener(IOErrorEvent.IO_ERROR,
+                    onPickedLoadFailed);
+                _loadStarted = getTimer();
+                _picked.load();
+                setStatus("Reading save...");
+            } catch (err2:Error) {
+                cleanupPicked();
+                setStatus("Import open failed" +
+                    (openErr != null ? " [" + openErr.errorID + "]" : "") +
+                    " - move the file into Download/ and retry");
+            }
+        }
 
-                stg = "parse";
-                var data:Object = HFXFormat.importPayload(ba);
+        /** The document-load fallback delivered the file's bytes. */
+        private function onPickedLoaded(e:Event):void {
+            var ba:ByteArray = null;
+            try {
+                ba = _picked.data;
+            } catch (err:Error) {
+                ba = null;
+            }
+            cleanupPicked();
+            if (ba == null) {
+                setStatus("Import read failed - could not read that file");
+                return;
+            }
+            importBytes(ba);
+        }
+
+        private function onPickedLoadFailed(e:IOErrorEvent):void {
+            cleanupPicked();
+            setStatus("Import read failed - put the file in Download/ " +
+                "and retry");
+        }
+
+        /** Watchdog path (update()): the document load never answered. */
+        public function onPickedTimeout():void {
+            cleanupPicked();
+            setStatus("Import timed out - put the file in Download/ " +
+                "and retry");
+        }
+
+        private function cleanupPicked():void {
+            _loadStarted = -1;
+            if (_picked == null) {
+                return;
+            }
+            try {
+                _picked.removeEventListener(Event.COMPLETE, onPickedLoaded);
+                _picked.removeEventListener(IOErrorEvent.IO_ERROR,
+                    onPickedLoadFailed);
+            } catch (e:Error) {
+                // best effort
+            }
+            _picked = null;
+        }
+
+        /**
+         * Shared tail of every import path: decode (either container),
+         * replace the live save, report. A rejected payload never touches
+         * the current save.
+         */
+        private function importBytes(ba:ByteArray):void {
+            // Stage tag: which step failed is shown in the status line.
+            var stg:String = "parse";
+            try {
+                var data:Object = HFXFormat.importAny(ba);
                 stg = "apply";
                 var err:String = applyImport(data);
                 if (err != null) {
