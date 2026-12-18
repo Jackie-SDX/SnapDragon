@@ -1435,3 +1435,9 @@ issue comment itself.
   a clean directory and the battery re-run there: **453 passed / 0 failed**
   (the remaining three checks need repo-only proof saves, not a defect).
 - Full issue report: comment 7828245789 on #217.
+
+Follow-up in the same phase: `tools/hfx_runtime_lab.py` (the Phase-12
+runtime gate) now uses the same order-insensitive disk comparison and
+reports **8 checks passed**, including the previously failing flushed-SOL
+comparison — the `phase12_assoc` item is closed in code as well as in
+analysis.
