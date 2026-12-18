@@ -22,6 +22,7 @@ This is a source-level runtime gate (Ruffle + AIR stubs), not an Android
 AIR device run; the on-device confirmation remains the user's.
 """
 import argparse
+import copy
 import os
 from pathlib import Path
 import subprocess
@@ -41,7 +42,35 @@ FILES = [
     ("maxed-sol-renamed-hfxsave", "proof/HeroFighterX_maxed.sol"),
     ("maxed-phase9", "proof/HeroFighterX_maxed_phase9.hfxsave"),
     ("act5-battle3-phase12", "proof/Act5_Battle3_phase12.hfxsave"),
+    # Phase-12's open item: a save carrying associative (string-keyed)
+    # arrays, including a nested one, with the optional ann/iha keys absent.
+    # Generated below; expectations are derived from the generated data.
+    ("mixed-assoc-variant", None),
 ]
+
+
+def unordered_equal(a, b) -> bool:
+    """Type-strict deep equality that ignores AMF object member ORDER.
+
+    hfxsave.deep_equal deliberately compares dict key order (it proves
+    byte-identical re-encoding). A runtime flush is allowed to re-order
+    members — AMF objects are unordered — so the disk read-back gate must
+    not: an order mismatch there is a comparison artifact, not data drift.
+    """
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a.keys()) != set(b.keys()):
+            return False
+        return all(unordered_equal(a[k], b[k]) for k in a)
+    if isinstance(a, H.AmfArray) and isinstance(b, H.AmfArray):
+        if not unordered_equal(a.assoc, b.assoc):
+            return False
+        if len(a) != len(b):
+            return False
+        return all(unordered_equal(x, y) for x, y in zip(a, b))
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(
+            unordered_equal(x, y) for x, y in zip(a, b))
+    return H.deep_equal(a, b)
 
 TEMPLATE = r"""
 package {
@@ -128,7 +157,21 @@ def stages_hex(root: dict) -> str:
 
 
 def run_one(name: str, rel: str, work: Path) -> bool:
-    raw = (HFX / rel).read_bytes()
+    if rel is None:
+        # Same shape as the Phase-12 mixed variant: optional keys absent,
+        # associative arrays present (one nested).
+        base = H.decode_hfxsave(
+            (HFX / "proof/Act5_Battle3_phase12.hfxsave").read_bytes())
+        variant = copy.deepcopy(base)
+        for key in ("ann", "iha"):
+            variant.pop(key, None)
+        variant["phase12_assoc"] = H.AmfArray(
+            [7, 8], {"friend": "ok",
+                     "nested": H.AmfArray([3], {"label": True})})
+        raw = H.encode_hfxsave(variant)
+        rel = "<generated mixed associative-array variant>"
+    else:
+        raw = (HFX / rel).read_bytes()
     fmt = H.detect_format(raw)
     _lso, root = H.decode(raw, fmt)
     src = (TEMPLATE
@@ -166,13 +209,20 @@ def run_one(name: str, rel: str, work: Path) -> bool:
         return False
     blob = rt._read_sol(rt.sharedobject_dir(str(swf)))
     _n, actual = H.decode_sol(blob)
-    if not H.deep_equal(actual, root):
+    if not unordered_equal(actual, root):
         changed = [k for k in set(actual) | set(root)
-                   if not H.deep_equal(actual.get(k, H.UNDEFINED),
-                                       root.get(k, H.UNDEFINED))]
+                   if not unordered_equal(actual.get(k, H.UNDEFINED),
+                                          root.get(k, H.UNDEFINED))]
         print(f"  HFXR9: FAIL flushed SOL differs from the source file: {changed}")
+        if not changed:
+            print("  HFXR9: INFO top-level mismatch with an empty per-key diff")
         return False
     print("  HFXR9: PASS flushed SOL is field-for-field identical to the source file")
+    if H.deep_equal(actual, root):
+        print("  HFXR9: INFO member order preserved too")
+    else:
+        print("  HFXR9: INFO member order differs on flush (allowed: AMF "
+              "objects are unordered; values identical)")
     return True
 
 
