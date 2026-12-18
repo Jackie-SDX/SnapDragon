@@ -1074,10 +1074,11 @@ package hfxbackup {
         }
 
         private function importStart():FileReference {
-            // FileReference owns the selected document on both Android and
-            // desktop AIR. Unlike a hard-coded /storage/emulated/0 path,
-            // its native picker is portable and its load() reads the picked
-            // document directly (including an Android SAF content:// URI).
+            // Keep the r10 route that the owner confirmed works from
+            // Download/. AIR's Android SAF behavior is provider-dependent:
+            // some other directories can be selected but not read. Do not
+            // claim universal content:// support; failures explicitly offer
+            // the verified Download/ workaround.
             if (importReferenceFactory != null) {
                 var injected:FileReference =
                     importReferenceFactory() as FileReference;
@@ -1135,10 +1136,10 @@ package hfxbackup {
                 return;
             }
             // Keep the exact FileReference returned by browse() alive until
-            // COMPLETE. Converting it to a filesystem File and trying
-            // FileStream first was r9's device failure: a SAF document has
-            // no raw path. load() uses the picker-granted document access on
-            // Android and the ordinary selected-file path on desktop AIR.
+            // COMPLETE. This preserves the working Download/ path. Android
+            // provider/URI support remains runtime-dependent; a failed load
+            // must give the user the working Download/ method, not a vague
+            // error or an unsupported universal-SAF promise.
             try {
                 setStatus("Reading save...");
                 _loadStarted = getTimer();
@@ -1146,7 +1147,7 @@ package hfxbackup {
             } catch (err:Error) {
                 cleanupPicked();
                 setStatus("Import open failed [" + err.errorID +
-                    "] - choose a readable save file");
+                    "] - copy save into Download/ and retry");
             }
         }
 
@@ -1160,7 +1161,8 @@ package hfxbackup {
             }
             cleanupPicked();
             if (ba == null) {
-                setStatus("Import read failed - could not read selected file");
+                setStatus("Import read failed - copy save into Download/ " +
+                    "and retry");
                 return;
             }
             importBytes(ba);
