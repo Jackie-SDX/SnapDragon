@@ -1,5 +1,6 @@
 package {
     import flash.display.Sprite;
+    import flash.net.ObjectEncoding;
     import flash.net.SharedObject;
     import flash.utils.ByteArray;
 
@@ -15,6 +16,123 @@ package {
 
         public function HFXFormatTest() {
             run();
+        }
+
+        /** Minimal big-endian U29 writer (element names are < 2^21 here). */
+        private function writeU29(b:ByteArray, v:int):void {
+            if (v < 0x80) {
+                b.writeByte(v);
+            } else if (v < 0x4000) {
+                b.writeByte((v >> 7) | 0x80);
+                b.writeByte(v & 0x7F);
+            } else {
+                b.writeByte((v >> 14) | 0x80);
+                b.writeByte((v >> 7) | 0x80);
+                b.writeByte(v & 0x7F);
+            }
+        }
+
+        /**
+         * Build a raw .sol exactly like the game's SharedObject container:
+         * 00 BF | uint32 length | TCSO | 00 04 | 4 reserved | name | 00000003
+         * then U29 name | value | 0x00 per element.
+         */
+        private function makeSol(o:Object, name:String = "heroFighterX"):ByteArray {
+            var b:ByteArray = new ByteArray();
+            b.objectEncoding = ObjectEncoding.AMF3;
+            b.writeByte(0);
+            b.writeByte(0xBF);
+            b.writeUnsignedInt(0); // patched with the real length below
+            b.writeUTFBytes("TCSO");
+            b.writeByte(0);
+            b.writeByte(4);
+            b.writeUnsignedInt(0);
+            b.writeShort(name.length);
+            b.writeUTFBytes(name);
+            b.writeUnsignedInt(3);
+            for (var k:String in o) {
+                writeU29(b, (k.length << 1) | 1);
+                b.writeUTFBytes(k);
+                b.writeObject(o[k]);
+                b.writeByte(0);
+            }
+            var total:uint = b.length;
+            b.position = 2;
+            b.writeUnsignedInt(total - 6);
+            b.position = 0;
+            return b;
+        }
+
+        private function solChecks():void {
+            // Two elements deliberately share a string value: a SOL is one
+            // AMF stream, so later elements may reference earlier strings.
+            var src:Object = {
+                act_reached: 7,
+                player_name: "hero",
+                intro_done: false,
+                pow_c: [1000, 0, 50000],
+                other: "hero"
+            };
+            var sol:ByteArray = makeSol(src);
+            var out:Object = HFXFormat.importAny(sol);
+            check(out != null, "sol importAny non-null");
+            if (out != null) {
+                check(out.act_reached == 7, "sol int field");
+                check(out.player_name == "hero", "sol string field");
+                check(out.intro_done === false, "sol boolean field");
+                check(out.pow_c is Array && out.pow_c.length == 3 &&
+                    out.pow_c[2] == 50000, "sol array field");
+                check(out.other == "hero", "sol repeated string field");
+            }
+            var direct:Object = HFXFormat.importSol(sol);
+            check(direct != null && direct.act_reached == 7,
+                "sol importSol direct");
+            // A raw .sol merely *named* .hfxsave must still import: the
+            // importer sniffs bytes, never the file name.
+            var renamed:ByteArray = makeSol(src, "heroFighterX");
+            check(HFXFormat.importAny(renamed) != null,
+                "sol content wins over file name");
+            // ...and our own wrapper still decodes through importAny.
+            var wrapped:Object = HFXFormat.importAny(
+                HFXFormat.exportPayload(src));
+            check(wrapped != null && wrapped.act_reached == 7,
+                "importAny decodes HFXSAVE1 too");
+
+            // --- rejections: never throw, never return a partial save ---
+            check(HFXFormat.importAny(null) == null, "importAny rejects null");
+            var junk:ByteArray = new ByteArray();
+            junk.writeUTFBytes("NOTAHFX!!");
+            check(HFXFormat.importAny(junk) == null, "importAny rejects junk");
+
+            var badLen:ByteArray = makeSol(src);
+            badLen.position = 2;
+            badLen.writeUnsignedInt(12345);
+            badLen.position = 0;
+            check(HFXFormat.importSol(badLen) == null,
+                "sol rejects wrong declared length");
+
+            var trunc:ByteArray = new ByteArray();
+            trunc.writeBytes(sol, 0, 40);
+            trunc.position = 0;
+            check(HFXFormat.importSol(trunc) == null, "sol rejects truncated");
+
+            var badSig:ByteArray = makeSol(src);
+            badSig.position = 6;
+            badSig.writeUTFBytes("XXXX");
+            badSig.position = 0;
+            check(HFXFormat.importSol(badSig) == null, "sol rejects bad TCSO");
+
+            var badVer:ByteArray = makeSol(src);
+            badVer[11] = 0x00;
+            badVer.position = 0;
+            check(HFXFormat.importSol(badVer) == null,
+                "sol rejects non-AMF3 version");
+
+            var badSep:ByteArray = makeSol(src);
+            badSep[badSep.length - 1] = 0x55;
+            badSep.position = 0;
+            check(HFXFormat.importSol(badSep) == null,
+                "sol rejects bad element separator");
         }
 
         private function check(cond:Boolean, name:String):void {
@@ -150,6 +268,30 @@ package {
             }
             check(tailThrows == 0,
                   "fuzz magic+garbage never throws (" + tailThrows + ")");
+
+            // --- .sol / dual-container import ---------------------------
+            solChecks();
+
+            // importAny must be just as exception-proof as importPayload.
+            var anyThrows:int = 0;
+            for (var ai:int = 0; ai < 256; ai++) {
+                var ab:ByteArray = new ByteArray();
+                var alen:int = ai % 48;
+                for (var aj:int = 0; aj < alen; aj++) {
+                    seed ^= seed << 13;
+                    seed ^= seed >>> 17;
+                    seed ^= seed << 5;
+                    ab.writeByte(seed & 0x7F);
+                }
+                ab.position = 0;
+                try {
+                    HFXFormat.importAny(ab);
+                } catch (e4:Error) {
+                    anyThrows++;
+                }
+            }
+            check(anyThrows == 0,
+                  "fuzz importAny never throws (" + anyThrows + ")");
 
             trace(fails == 0
                 ? "HFXFMT: ALL PASS"
