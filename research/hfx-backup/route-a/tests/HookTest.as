@@ -200,7 +200,7 @@ package {
                     "#3003 fallback status (" + statusText(layer) + ")");
 
                 // A raw .sol payload must import too (content sniffing).
-                File.testPayload = makeSol(
+                File.testPayload = SolMaker.make(
                     { hfxprobe: 909, act_reached: 2 });
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(HFXBackup.openSave().data.hfxprobe == 909 &&

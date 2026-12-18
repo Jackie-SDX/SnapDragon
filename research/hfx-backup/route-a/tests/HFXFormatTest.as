@@ -18,49 +18,9 @@ package {
             run();
         }
 
-        /** Minimal big-endian U29 writer (element names are < 2^21 here). */
-        private function writeU29(b:ByteArray, v:int):void {
-            if (v < 0x80) {
-                b.writeByte(v);
-            } else if (v < 0x4000) {
-                b.writeByte((v >> 7) | 0x80);
-                b.writeByte(v & 0x7F);
-            } else {
-                b.writeByte((v >> 14) | 0x80);
-                b.writeByte((v >> 7) | 0x80);
-                b.writeByte(v & 0x7F);
-            }
-        }
-
-        /**
-         * Build a raw .sol exactly like the game's SharedObject container:
-         * 00 BF | uint32 length | TCSO | 00 04 | 4 reserved | name | 00000003
-         * then U29 name | value | 0x00 per element.
-         */
+        /** Shared test builder for the raw .sol container (SolMaker.as). */
         private function makeSol(o:Object, name:String = "heroFighterX"):ByteArray {
-            var b:ByteArray = new ByteArray();
-            b.objectEncoding = ObjectEncoding.AMF3;
-            b.writeByte(0);
-            b.writeByte(0xBF);
-            b.writeUnsignedInt(0); // patched with the real length below
-            b.writeUTFBytes("TCSO");
-            b.writeByte(0);
-            b.writeByte(4);
-            b.writeUnsignedInt(0);
-            b.writeShort(name.length);
-            b.writeUTFBytes(name);
-            b.writeUnsignedInt(3);
-            for (var k:String in o) {
-                writeU29(b, (k.length << 1) | 1);
-                b.writeUTFBytes(k);
-                b.writeObject(o[k]);
-                b.writeByte(0);
-            }
-            var total:uint = b.length;
-            b.position = 2;
-            b.writeUnsignedInt(total - 6);
-            b.position = 0;
-            return b;
+            return SolMaker.make(o, name);
         }
 
         private function solChecks():void {
