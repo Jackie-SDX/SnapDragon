@@ -1139,15 +1139,13 @@ package hfxbackup {
         /** IOErrorEvent or SecurityErrorEvent (both are ErrorEvents). */
         private function onPickedLoadFailed(e:ErrorEvent):void {
             cleanupPicked();
-            setStatus("Import read failed - put the file in Download/ " +
-                "and retry");
+            setStatus("Import read failed - could not read selected file");
         }
 
         /** Watchdog path (update()): the document load never answered. */
         public function onPickedTimeout():void {
             cleanupPicked();
-            setStatus("Import timed out - put the file in Download/ " +
-                "and retry");
+            setStatus("Import timed out - please select the file again");
         }
 
         private function cleanupPicked():void {
@@ -1156,6 +1154,8 @@ package hfxbackup {
                 return;
             }
             try {
+                _picked.removeEventListener(Event.SELECT, onPicked);
+                _picked.removeEventListener(Event.CANCEL, onCancelled);
                 _picked.removeEventListener(Event.COMPLETE, onPickedLoaded);
                 _picked.removeEventListener(IOErrorEvent.IO_ERROR,
                     onPickedLoadFailed);
@@ -1198,7 +1198,6 @@ package hfxbackup {
                 return;
             }
             _browse.removeEventListener(Event.SELECT, onSaved);
-            _browse.removeEventListener(Event.SELECT, onPicked);
             _browse.removeEventListener(Event.CANCEL, onCancelled);
             _browse.removeEventListener(IOErrorEvent.IO_ERROR, onIOError);
             _browse = null;
@@ -1206,6 +1205,7 @@ package hfxbackup {
 
         private function onCancelled(e:Event):void {
             cleanupBrowse();
+            cleanupPicked();
             setStatus("Cancelled");
         }
 
