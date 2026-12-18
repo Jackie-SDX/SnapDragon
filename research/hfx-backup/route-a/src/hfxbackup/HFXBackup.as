@@ -363,8 +363,8 @@ package hfxbackup {
 
         private var _pending:ByteArray = null;
         private var _browse:File = null;
-        /** Document being loaded by the import fallback (SAF content URI). */
-        private var _picked:File = null;
+        /** Selected document being browsed/loaded by FileReference import. */
+        private var _picked:FileReference = null;
         /** When the current transient status text was shown (getTimer ms). */
         private var _statusT:int = 0;
         /** Active FileReference.save() operation (export primary path). */
@@ -1050,13 +1050,12 @@ package hfxbackup {
             }
         }
 
-        private function importStart():File {
-            try {
-                return new File("/storage/emulated/0/Download");
-            } catch (e1:Error) {
-                // fall through
-            }
-            return File.applicationStorageDirectory;
+        private function importStart():FileReference {
+            // FileReference owns the selected document on both Android and
+            // desktop AIR. Unlike a hard-coded /storage/emulated/0 path,
+            // its native picker is portable and its load() reads the picked
+            // document directly (including an Android SAF content:// URI).
+            return new FileReference();
         }
 
         // ------------------------------------------------------------------
