@@ -208,11 +208,16 @@ package hfxbackup {
 
         private static var _layer:HFXBackup = null;
         private static var _tickN:int = 0;
-        private static var _dbgField:TextField = null;
         private static var _updN:int = 0;
         private static var _ctorN:int = 0;
         private static var _lastErr:String = "";
         private static var _errT:int = -100000;
+
+        /** Watchdog for the asynchronous document-load import fallback. */
+        private static var _loadStarted:int = -1;
+        private static const LOAD_TIMEOUT_MS:int = 20000;
+        /** Transient status messages clear themselves after this long. */
+        private static const STATUS_HOLD_MS:int = 8000;
 
         /**
          * Record a diagnostic error and show it in the status line for a
