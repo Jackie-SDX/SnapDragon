@@ -120,7 +120,9 @@ def verify_damage_overflow_fix(game: abcpack.Abc, patched: abcpack.Abc) -> List[
         gs = _slot(game, gw)
         ps = _slot(patched, pw)
         int_name = _multiname(game, "int")
-        number_name = _multiname(patched, "Number")
+        # Grafting may append another Number multiname for the feature. Game
+        # pool indexes are stable, so validate against the original index.
+        number_name = _multiname(game, "Number")
     except abcpack.AbcError as exc:
         return [str(exc)]
     if gi != pi:
