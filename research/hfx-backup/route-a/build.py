@@ -177,6 +177,7 @@ def step_graft(
         "alias_trait_position": alias_pos,
         "declared_scope": [tb.init_scope, tb.max_scope],
         "original_scope": [ob.init_scope, ob.max_scope],
+        "damage_overflow_fix": damage_info,
         "counts": {
             "methods": len(out.methods),
             "instances": len(out.instances),
@@ -237,6 +238,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apk", required=True, help="original game APK")
     ap.add_argument("--out-dir", default=os.path.join(_HERE, "build"))
+    ap.add_argument(
+        "--damage-overflow-fix", action="store_true",
+        help="apply the verified hpDeducted int->Number candidate before grafting",
+    )
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -253,8 +258,13 @@ def main() -> int:
     print(f"      game ABC {len(game_abc)} bytes")
 
     print("[3/6] grafting + installing hook ...")
-    patched, info = step_graft(game_abc, feature_abc)
+    patched, info = step_graft(
+        game_abc, feature_abc, args.damage_overflow_fix)
     print(f"      {json.dumps(info['counts'])}")
+    if info["damage_overflow_fix"] is not None:
+        print("      damage fix: hpDeducted int -> Number; " +
+              f"{info['damage_overflow_fix']['original_method_bodies_unchanged']} " +
+              "original bodies unchanged; reverse byte identity PASS")
     print(
         f"      {GAME_CLASS}.{HOOK_METHOD} -> method {info['replacement_method']} "
         f"(original {info['original_method']} kept as {ALIAS_METHOD})"
