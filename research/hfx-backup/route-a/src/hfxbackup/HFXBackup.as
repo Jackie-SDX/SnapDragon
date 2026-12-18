@@ -1031,11 +1031,13 @@ package hfxbackup {
                 retryExport("Type a name, e.g. " + EXPORT_NAME);
                 return;
             }
+            var writeStarted:Boolean = false;
             try {
                 ensureParent(f);
                 var want:uint = _pending.length;
                 var fs:FileStream = new FileStream();
                 fs.open(f, FileMode.WRITE);
+                writeStarted = true;
                 fs.writeBytes(_pending);
                 fs.close();
                 var back:int = verifyExport(f);
@@ -1045,7 +1047,7 @@ package hfxbackup {
                     deleteQuietly(f);
                     _pending = null;
                     setErr("Export failed verification; invalid/0-byte " +
-                        "output removed - use Download/");
+                        "output rejected - use Download/");
                     return;
                 }
                 _pending = null;
@@ -1055,7 +1057,11 @@ package hfxbackup {
                     setStatus("Saved " + back + "B (name you typed)");
                 }
             } catch (err:Error) {
-                deleteQuietly(f);
+                // If open() itself failed, never delete a pre-existing file
+                // the user merely selected. Cleanup only our attempted write.
+                if (writeStarted) {
+                    deleteQuietly(f);
+                }
                 _pending = null;
                 if (err.errorID == 3003 || err.errorID == 3001 ||
                     err.errorID == 3006 || err.errorID == 3008) {
