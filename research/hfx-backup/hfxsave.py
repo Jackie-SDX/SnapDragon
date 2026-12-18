@@ -2060,6 +2060,13 @@ def cmd_encode(args) -> int:
           "re-decode round-trip OK")
     for w in warn:
         print(f"warning: {w}", file=sys.stderr)
+    if fmt == "sol":
+        # Guard-rail for the most common import mistake: a raw SharedObject
+        # *named* .hfxsave. Route A r8 only accepts the HFXSAVE1 wrapper;
+        # r9 sniffs the bytes and imports either container.
+        print("note: .sol is the raw SharedObject for rooted-phone restore. "
+              "For the Route A APK's IMPORT SAVE prefer .hfxsave "
+              "(required on r8; r9+ imports both containers).")
     return 0
 
 

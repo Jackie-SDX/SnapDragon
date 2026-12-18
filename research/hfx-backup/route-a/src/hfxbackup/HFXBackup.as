@@ -1,8 +1,10 @@
 package hfxbackup {
     import flash.display.Sprite;
     import flash.events.Event;
+    import flash.events.ErrorEvent;
     import flash.events.MouseEvent;
     import flash.events.IOErrorEvent;
+    import flash.events.SecurityErrorEvent;
     import flash.filesystem.File;
     import flash.filesystem.FileMode;
     import flash.filesystem.FileStream;
@@ -1128,6 +1130,8 @@ package hfxbackup {
                 _picked.addEventListener(Event.COMPLETE, onPickedLoaded);
                 _picked.addEventListener(IOErrorEvent.IO_ERROR,
                     onPickedLoadFailed);
+                _picked.addEventListener(SecurityErrorEvent.SECURITY_ERROR,
+                    onPickedLoadFailed);
                 setStatus("Reading save...");
                 _loadStarted = getTimer();
                 _picked.load();
@@ -1155,7 +1159,8 @@ package hfxbackup {
             importBytes(ba);
         }
 
-        private function onPickedLoadFailed(e:IOErrorEvent):void {
+        /** IOErrorEvent or SecurityErrorEvent (both are ErrorEvents). */
+        private function onPickedLoadFailed(e:ErrorEvent):void {
             cleanupPicked();
             setStatus("Import read failed - put the file in Download/ " +
                 "and retry");
@@ -1177,6 +1182,8 @@ package hfxbackup {
                 _picked.removeEventListener(Event.COMPLETE, onPickedLoaded);
                 _picked.removeEventListener(IOErrorEvent.IO_ERROR,
                     onPickedLoadFailed);
+                _picked.removeEventListener(
+                    SecurityErrorEvent.SECURITY_ERROR, onPickedLoadFailed);
             } catch (e:Error) {
                 // best effort
             }
