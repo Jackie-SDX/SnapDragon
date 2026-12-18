@@ -1304,3 +1304,121 @@ damage candidate from verified r8 and run low/high-level combat acceptance
 including intentional healing and save export/import. Dynamic Acts 8+
 and random rewards remain outstanding. See damage-fix/HFX_r8_damage_overflow.md
 for exact offsets, hashes, commands and acceptance criteria.
+
+
+## Phase 13 — Route A r9 (2026-12-18): import Error #3003 fixed, dual-container import, clean overlay
+
+OpenCode work on `oc/session-217`, answering issue comment 7823995391 and
+the still-open threads beneath it. Nothing above this section was
+rewritten; r8 and every earlier proof remain untouched.
+
+### Reports addressed
+
+1. **Persistent top-left readout** (`HFX r4 f=ok p=12` and friends) —
+   removed outright. It was development scaffolding created every frame by
+   `HFXBackup.tick`. Frame errors are still surfaced, but through the
+   Options panel's own transient status line, so the game screen is clean.
+2. **Buttons** — now `EXPORT SAVE` and `IMPORT SAVE`. The static caption
+   under them ("Backup: export / import your save") is gone; the line only
+   appears for transient feedback (saved / imported / what went wrong) and
+   clears itself after 8 s, never while a dialog or a document load is
+   still in flight.
+3. **Error #3003 when importing an edited save** — root-caused and fixed
+   (two independent causes, both closed; see below).
+4. **"Make sure you can import ALL the attached saves"** — new six-case
+   runtime acceptance gate (`tools/hfx_r9_lab.py`), all green.
+5. Older threads covered in the issue reply: the "play mission one first"
+   prompt (already handled by `--finish-tutorial` plus the editor's
+   warning line), and the premium-hero / infinite-energy questions from
+   the r8-era save-format discussion.
+
+### Root causes (evidence, not guesswork)
+
+**#3003 is a file-open failure, not a save-format failure.** In r8 the
+import handler ran `FileStream.open(f, READ)` first, so the error surfaced
+at its "open" stage. On Android a document picked through the Storage
+Access Framework from a place AIR cannot map to a raw filesystem path (the
+Termux working folder in the report) arrives as a `content://` document;
+`FileStream` only handles raw paths, so it throws Error #3003 ("File or
+directory does not exist") even though the document is perfectly readable.
+**Fix:** on open/read failure the importer now falls back to
+`FileReference.load()` (AIR's `File` extends `FileReference`), which
+resolves the document through Android's content resolver. `COMPLETE`,
+`IO_ERROR` and `SECURITY_ERROR` are all handled, a 20 s watchdog turns a
+load that never answers into a clear message instead of a hang, and if
+every path fails the panel says exactly what to do (put the file in
+`Download/` and retry). Two status lines were also moved *before* their
+async calls so the guidance can never overwrite the result.
+
+**Second, independent cause: a raw `.sol` named `.hfxsave`.** Pre-Phase-9
+the editor defaulted to the *source* container, so `encode my.txt -o
+my.hfxsave` could emit a SharedObject with an `.hfxsave` name, which r8's
+HFXSAVE1-only importer had to reject. Already fixed on the editor side in
+Phase 9 (output extension wins) and now belt-and-braces on both sides:
+`hfxsave.py` prints a note whenever it writes `.sol`, and **r9's importer
+accepts either container**, sniffing the bytes rather than trusting the
+name. A raw `.sol` therefore imports just as well as an `.hfxsave`.
+
+**Bonus diagnosis — Phase 12's `phase12_assoc` disk discrepancy was a
+comparison artifact, not a codec bug.** `hfxsave.deep_equal` compares
+object *key order* (it exists to prove byte-identical re-encoding), while
+AMF objects are unordered and the runtime reorders members on flush. The
+r9 gate compares type-strict but order-insensitively and all six cases —
+including that associative-array variant — read back field-for-field
+identical. Nothing in the codec needed changing.
+
+### Changes, file by file
+
+| File | Change |
+|---|---|
+| `route-a/src/hfxbackup/HFXBackup.as` | debug readout deleted; new button labels; empty default status + `expireStatus`; import split into raw read → document-load fallback → `importBytes`; `onPickedLoaded` / `onPickedLoadFailed` / `onPickedTimeout` / `cleanupPicked`; 20 s load watchdog; `securityError` handled alongside `ioError`; status text set before async calls |
+| `route-a/src/hfxbackup/HFXFormat.as` | `importAny` (container sniffing) and `importSol` (LSO header + element loop, shared AMF reference-table state across elements, same structural pre-validation as `importPayload`, null on any malformed input) |
+| `route-a/stubs/flash/filesystem/File.as` | `load()` / `data` (FileReference API) plus test-only device-behaviour hooks — external stub, none of it ships in the APK |
+| `route-a/stubs/flash/filesystem/FileStream.as` | test hooks for open-failure and served bytes |
+| `route-a/verify.py` | `EXPECTED_FEATURE_METHODS = 74` (was 66): exactly the eight new methods, enumerated in the comment; every other hook-contract check unchanged |
+| `route-a/tests/SolMaker.as` | new shared `.sol` builder for tests |
+| `route-a/tests/HFXFormatTest.as` | + SOL round-trip/rejection checks and an `importAny` fuzz round |
+| `route-a/tests/HookTest.as` | + no-readout assertion, raw-path import, #3003 fallback import, `.sol` through the button, bad-payload rejection, load-failure and watchdog guidance |
+| `tools/hfx_r9_lab.py` | new six-case import-acceptance gate with independent Python disk read-back |
+| `hfxsave.py` | prints a `.sol`-vs-APK note when encoding a raw SharedObject |
+
+### Evidence (fresh aarch64 VM, toolchain reprovisioned this run)
+
+| Gate | Result |
+|---|---|
+| `python3 test_hfxsave.py` | 456/456 |
+| `route-a/tests/run_tests.py` | PASS 6/6 — format, hook+overlay, SaveFixture (fingerprint `c171f66c` stable), game regression (no new error signatures), marked boot (270/270 frames), verifier mutation guard |
+| `route-a/verify.py` | VERIFY: PASS — 0 new body problems vs the original's 4 pre-existing quirks, structure + hook contract incl. the new method budget |
+| `tools/hfx_r9_lab.py` | 6/6 — every attached save imports, applies, re-exports and flushes field-for-field identical (raw `.sol`, `.hfxsave`, maxed proofs, Act-5 proof, assoc-array variant) |
+| `route-a/build.py` | APK rebuilt from the pristine original and signed, apksigner v1+v2+v3 verified |
+
+### Build-process note
+
+`build.py` must be given the **pristine** game APK (Phase-1 payload member
+`sources/hfx/HeroFighterX_FullVer-armv8.apk`, sha256
+`2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a`).
+Pointing it at r8 stops at `airgate: pattern not found: needsLicenseFile
+prologue`, because r8's captive runtime is already patched and its ABC
+already grafted — that is a wrong-input error, not a regression.
+
+### r9 device checks (the user's part)
+
+1. Install r9, open Options: only the two buttons, no top-left text, no
+   caption; status messages fade away by themselves.
+2. IMPORT SAVE each proof save, restart, and confirm the profile loads
+   (the maxed proofs still ask for mission one unless encoded with
+   `--finish-tutorial`, which the editor warns about).
+3. Repeat an import from a folder *outside* `Download/` — the old #3003
+   case — and, if you have one, a raw `.sol`.
+
+### Still open
+
+On-device confirmation is the user's, as agreed. Automatic
+repeated-export naming (`HeroFighterX_save-2.hfxsave`) remains an offered,
+unbuilt follow-up. Dynamic Acts 8+, random reward/currency simulation and
+the separate damage-overflow candidate (`damage-fix/`) are untouched by
+this phase. SAF behaviour is proven at source level against the real
+import code, not on a physical Android device. The linked ChatGPT share
+page renders only partially without a login; its visible story-5 rule is
+exactly what Phase 12 implemented, and the r9 fixes were taken from the
+issue comment itself.
