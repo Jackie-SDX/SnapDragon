@@ -625,21 +625,25 @@ package hfxbackup {
                     return;
                 }
                 var ba:ByteArray = HFXFormat.exportPayload(so.data);
+                if (ba == null || ba.length == 0) {
+                    _pending = null;
+                    setStatus("Export refused: save data is empty");
+                    return;
+                }
                 _pending = ba;
 
-                // 1) Dialog-free primary: write straight to
-                //    Download/EXPORT_NAME. The name and its .hfxsave
-                //    extension are decided by us - the save dialog can not
-                //    be prefilled reliably, which left players guessing
-                //    the extension - and the file is read back before we
-                //    claim success, so a 0-byte write can never be
-                //    reported as saved. Scoped storage may refuse a raw
-                //    path (Error #3001/#3800); that falls through to 2).
+                // 1) Dialog-free primary: choose the first unused name in
+                //    Download (save, save-2, save-3 ...), write it, then
+                //    read back and compare EVERY byte. Existing backups are
+                //    never intentionally truncated, and a zero/short/corrupt
+                //    result is deleted and never reported as saved. Scoped
+                //    storage may refuse the raw path; that falls through to
+                //    the dialog fallbacks with the same full name/extension.
                 var direct:int = tryDirectWrite();
                 if (direct > 0) {
                     _pending = null;
                     setStatus("Saved " + direct + "B: Download/" +
-                        EXPORT_NAME);
+                        _directName);
                     return;
                 }
 
@@ -715,7 +719,7 @@ package hfxbackup {
                 _fr.addEventListener(Event.SELECT, onFRSelect);
                 _fr.addEventListener(Event.CANCEL, onFRCancel);
                 _fr.addEventListener(IOErrorEvent.IO_ERROR, onFRIOError);
-                _fr.save(_pending, EXPORT_NAME);
+                _fr.save(_pending, _directName);
                 guideStatus();
                 ok = true;
             } catch (e:Error) {
