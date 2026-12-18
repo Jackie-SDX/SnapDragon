@@ -1484,7 +1484,7 @@ The checkpoint series changes six files (335 insertions, 91 deletions):
 No code correction was needed after this review: the supported pristine
 build and every required gate passed. The sections below distinguish the
 source-level Ruffle checks from Android/device behavior rather than
- treating the former as proof of the latter.
+treating the former as proof of the latter.
 
 ### Independent reproduction of the damage candidate
 
