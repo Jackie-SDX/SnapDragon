@@ -1441,3 +1441,195 @@ runtime gate) now uses the same order-insensitive disk comparison and
 reports **8 checks passed**, including the previously failing flushed-SOL
 comparison — the `phase12_assoc` item is closed in code as well as in
 analysis.
+
+## Phase 14 — Route A r10 (2026-12-18): automated-only import and damage-candidate handoff
+
+This phase implements the narrowed scope in issue comment 7837127026:
+resume the existing work, build it, run automated regressions, publish a
+signed test APK only if those gates pass, and leave gameplay/device
+verification to the owner. It started from the exact requested checkpoint
+`1c99f384bfbf18b8faf49ac1c50162a7d92c6457` (14 checkpoint commits after
+`d7f89a2`). **No Android emulator, physical device, desktop AIR picker,
+gameplay, combat, or healing test was performed in this phase.**
+
+### Review of the 14 saved checkpoints
+
+The checkpoint series changes six files (335 insertions, 91 deletions):
+
+- `route-a/src/hfxbackup/HFXBackup.as` replaces r9's raw-path-first import
+  with `FileReference.browse()` -> `load()` -> `data`. The exact selected
+  `FileReference` remains alive until `COMPLETE`; there is no conversion
+  to a raw-path `File` and no `FileStream` import attempt. This is the
+  portable Android/desktop AIR source path for ordinary files and SAF
+  `content://` selections. Existing dual-container sniffing, malformed
+  payload rejection, error handling and the 20-second watchdog remain.
+  `importReferenceFactory` is a test-only injection seam and is null in the
+  APK; `TestFileReference` itself is compiled only into `HookTest`.
+- `route-a/tests/HookTest.as` and
+  `route-a/tests/flash/net/TestFileReference.as` exercise the real IMPORT
+  SAVE button with raw file access deliberately poisoned to #3003. They
+  cover `.hfxsave`, raw `.sol`, bad payloads, load failure, a hung load,
+  picker refusal and status reporting.
+- `route-a/damagefix.py` is the integrated implementation of the separate
+  documented candidate. It changes only `Game::World.hpDeducted` from
+  signed `int` zero to `Number` explicit `0.0`; it does not edit a formula,
+  branch, method body, intentional-healing path or save value.
+- `route-a/build.py` exposes that patch only through the explicit
+  `--damage-overflow-fix` option and records its evidence in the manifest.
+- `route-a/verify.py` adds the corresponding opt-in final-graft contract:
+  the World instance cannot move, no other World trait may change, the
+  slot must be explicit Number zero, and all ordinary hook/body checks
+  still apply.
+
+No code correction was needed after this review: the supported pristine
+build and every required gate passed. The sections below distinguish the
+source-level Ruffle checks from Android/device behavior rather than
+ treating the former as proof of the latter.
+
+### Independent reproduction of the damage candidate
+
+The user-supplied `damage-fix/hfx_r8_damage_fix.py` was run against a fresh
+download of the published r8 APK. The APK hash matched
+`b299d6c0dded590f7873d6ffd4deaaf5f5bb1b32556cd7cbd2873e62691765ca`.
+Its arithmetic checks passed (including the documented level-104 control
+and level-105 signed-wrap example), all **5,165 r8 method bodies** remained
+unchanged, and it regenerated the documented candidate SWF at the exact
+expected SHA-256:
+
+`a1e39d80e5e2ad06cfb4bcb4bd35a314c495029a812e51fade1d75e6ce306465`
+
+This independently reproduces the supplied result; it is still arithmetic
+and binary evidence, **not an AVM combat test or Android gameplay test**.
+The integrated r10 patch was then applied separately to the pristine ABC:
+**5,099 original bodies unchanged**, reverse patch byte identity PASS.
+The final packaged APK was reopened and its DoABC independently checked:
+World instance 17, `hpDeducted` type `Number`, `vkind=6`, double index 275,
+value `0.0`, with no damage-contract problems.
+
+A supplementary attempt to call the new pristine-only helper directly on
+already-grafted r8 stopped before mutation at
+`expected one multiname int, found 2`. The helper intentionally requires
+its supported pristine input; r8 has an additional grafted multiname.
+That experiment is not counted as a pass or as an r10 gate failure. Its
+log is preserved as `supplemental-r8-direct-helper-attempt.log` in the
+release evidence ZIP.
+
+### r10 build identity
+
+Built with:
+
+```sh
+python3 build.py \
+  --apk /tmp/opencode/hfx/input/HeroFighterX_FullVer-armv8.apk \
+  --out-dir build --damage-overflow-fix
+python3 verify.py --game-abc build/game.abc \
+  --patched-abc build/HeroFighterX_patched.abc --damage-overflow-fix
+```
+
+- Release/tag:
+  https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r10
+- Tag target / code checkpoint:
+  `1c99f384bfbf18b8faf49ac1c50162a7d92c6457`.
+- APK: `HeroFighterX_RouteA-test-r10.apk`, **58,098,385 bytes**, SHA-256
+  `c809b535b667b48503afb781ee5c843126896f20dcdedb6b7a2e155dc6e21cb3`.
+- Direct APK download:
+  https://github.com/Jackie-SDX/SnapDragon/releases/download/route-a-test-build-2026-12-18-r10/HeroFighterX_RouteA-test-r10.apk
+- Pristine input APK SHA-256:
+  `2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a`.
+- Patched SWF SHA-256:
+  `aea53a53f8666aabb984d5aae7389da4326d4a289cd882104b17086ce3d13580`.
+- Packaged DoABC SHA-256:
+  `2ffe2163b36970959e663ec33968631ede43246fdcfecfd0ea6c1bb9b8a2ff21`.
+- Final ABC: 5,644 methods, 896 instances, 876 scripts and 5,173 bodies.
+- Test signer certificate SHA-256:
+  `c6c03cb1e68554ab812c26b817c49e369f17b2d4e459fbe6f28d6eb06d110d9e`.
+
+The original Phase-1 payload tarball matched its published sidecar SHA-256
+`66737b03838b27a5ee39ad1e689e92b68cbbf60fa40f7e9ac1b75783226892e0`,
+and the extracted pristine APK matched its independently recorded hash.
+The APK ZIP CRC passed, `zipalign -c -p 4` passed, and apksigner reports
+**v1=true, v2=true, v3=true**. Comparing uncompressed members against the
+pristine APK found only the intended common-member changes:
+`META-INF/MANIFEST.MF`, the game SWF and `lib/arm64-v8a/libCore.so`, plus
+the expected replacement of old signing files with `HFXROUTE.SF/RSA`.
+Apksigner also prints its v1-coverage warnings for the two existing
+`META-INF` app-metadata/version-control text entries; v2/v3 whole-APK
+verification passed.
+
+### Automated gate results (all required gates green)
+
+| Gate | Fresh result in this phase |
+|---|---|
+| Python syntax compilation for build, patch, verify and test drivers | PASS |
+| `python3 test_hfxsave.py` | **456 passed, 0 failed** |
+| `python3 test_hfxsave.py --ruffle` | **457 passed, 0 failed**; edited-save fingerprints `c171f66c -> 94ddf253`, stable |
+| Supplied r8 damage reproducer | PASS; exact candidate SWF hash above; 5,165/5,165 bodies unchanged |
+| `build.py --damage-overflow-fix` | PASS; 5,099 pristine bodies unchanged; reverse byte identity PASS |
+| `verify.py --damage-overflow-fix` | **VERIFY: PASS**; raw/re-encode round trips PASS; 5,173 patched bodies, 4 pre-existing baseline quirks, **0 new problems**; structure/hook/damage contracts PASS |
+| `tests/make_stubbed_game.py` | PASS; control, treatment and marked test-only SWFs built |
+| `tests/run_tests.py` | **PASS 6/6**: format, hook/overlay, SaveFixture, game regression, marked boot, mutation guard |
+| SaveFixture | Two runs PASS; default localPath sees 52 keys, `/` control sees 0; flushed fingerprint stable at `c171f66c` |
+| Control-vs-treatment game regression | PASS: no new error signature. Both sides have the stub-environment `#1069 orientation` and `#2007 text` signatures; this is not a claim of an error-free game boot |
+| Marked boot | PASS: **306/306** ticks reached entry/update/original handler; 301 original errors rethrown, 5 original-OK markers; no VerifyError |
+| Direct FileReference import | PASS with raw access forced to #3003; both containers and all error/watchdog paths listed above |
+| `tools/hfx_r9_lab.py` | **6/6** attached saves import, apply, re-export and flush field-for-field identically under independent Python read-back |
+| `tools/hfx_runtime_lab.py` | **8/8**, including the mixed associative-array flushed-SOL check |
+| APK structural/signature checks | ZIP CRC, packaged-SWF identity, packaged damage-slot check, zipalign and apksigner v1/v2/v3 PASS |
+| Published-asset check | All four assets downloaded back; APK/manifest/evidence hashes match `SHA256SUMS.txt`; downloaded APK again passes zipalign and apksigner |
+
+The full command logs, build manifest, checksums and the supplementary
+rejected experiment are published as `r10-automated-evidence.zip` on the
+r10 release. Asset hashes:
+
+- `manifest-r10.json`:
+  `4fb266ce27efb25549b78a8ab37a24d5dfad70bfe59b14cf2b4f0a0dcc17e76b`.
+- `r10-automated-evidence.zip`:
+  `92c6d650c20929276a28a0bd2fb993d83bff513ee67b8a3fecaed16079a9ec42`.
+- `SHA256SUMS.txt`:
+  `710891cfe62f5a5edd0d563f87a59bac4e223c1be9fc13efacc7735202c49087`.
+
+The fresh runner is aarch64. Flex 4.16.1 was verified with Apache's PGP
+signature and published MD5 (observed tarball SHA-256
+`17fda7ac8d3e476cad3127f345455ef316acfb87c6f4322e5897bd8d9b09388e`),
+playerglobal 11.1 matched its pinned SHA-256, and the runtime used was the
+official Ruffle 0.8.0 **aarch64** asset with release-metadata SHA-256
+`3ca76fb9f300ba7bde57157597885d4dee6024a9214f5755c6b8c018617371b3`.
+The existing provisioner downloaded its x86_64 Ruffle payload; that binary
+was not used on this aarch64 runner.
+
+### Exact verification boundary
+
+Ruffle executed the real import/format sources with AIR stubs, and the
+hook regression stages executed test-only ANE-stubbed game SWFs. The APK
+itself was never installed or launched. The control/treatment/marked boot
+SWFs built by `make_stubbed_game.py` do **not** enable the damage patch, so
+those stages prove import/hook regressions only; the combat candidate was
+verified statically in the final packaged ABC and by arithmetic/binary
+reproduction. No HP value, healing behavior, Android SAF picker, desktop
+AIR picker, or gameplay outcome is claimed as tested.
+
+### Owner-run device checks still outstanding
+
+1. **EXPORT SAVE first.** r10 uses a new disposable test key, and r8/r9
+   already used different disposable keys. Android may refuse an in-place
+   update on certificate mismatch. Uninstalling can erase local progress;
+   in-place upgrade compatibility is not claimed.
+2. Install/launch r10 and confirm Options shows only EXPORT SAVE and
+   IMPORT SAVE, with no persistent debug/caption text.
+3. Import `.hfxsave` from `Download/` and from a folder outside it,
+   especially the former Termux/#3003 location; import a raw `.sol` too.
+   Restart and confirm acts, stages, heroes, levels, cards and currency.
+   Desktop AIR picker compatibility is source-derived but untested.
+4. For damage, record actual HP before/after for a low-level baseline and
+   the same move/target immediately below and above the signed-32-bit
+   boundary (the documented unmodified example crosses near level 105;
+   the real threshold varies). Include both attack sides, a guarded hit,
+   a lethal hit, and intentional healing/lifesteal. Confirm hits never
+   increase HP through signed wrap and intentional healing still works.
+5. Export/import again after combat and confirm the resulting profile
+   persists after restart.
+
+Automatic repeated-export naming, dynamic Acts 8+, random reward/currency
+simulation and every other previously listed follow-up remain unchanged;
+this phase did not silently expand into them. Earlier releases, proof
+saves, native-session records and checkpoint history were preserved.
