@@ -1912,3 +1912,27 @@ Direct ZIP: https://github.com/Jackie-SDX/SnapDragon/releases/download/hfx-backu
 The final ZIP hash and publication evidence are appended below after the
 upload. Earlier releases, source files, proof saves and all session
 artifacts remain preserved; no main merge was made.
+
+### Final publication record
+
+- **ZIP:** `HFX-Backup-Ship-2026-12-18.zip`, **44,224,394 bytes**, 43 entries.
+- **ZIP SHA-256:**
+  `f382d4a9c9c16542633e469e45979d416b1b23f5797af4ee69cb363935b906fb`.
+- Release target: `510f35cf74727872cd88c69bb63538aa64f206e4`, which contains
+  this package's documentation and committed diff reports.
+- `MANIFEST.json` carries 41 payload records; `SHA256SUMS.txt` covers those
+  files plus the manifest (42 entries), and the checksum file itself is the
+  43rd ZIP entry. No `__pycache__`, original baseline APK, differ source, or
+  tutorial-incomplete max proof was bundled.
+- The release's separate `SHA256SUMS.txt` asset has SHA-256
+  `0c134353a021c33f12d34f375b6b0d5323ffe3788fd778c69d3f32a73e228975`.
+  GitHub presents the additional short-guide asset as `Simple.Summary.md`.
+
+After upload, the ZIP was downloaded again, its SHA-256 matched, and all 43
+entries passed ZIP CRC and extraction into a new directory. Every bundled
+manifest hash and every `sha256sum -c SHA256SUMS.txt` entry passed. The
+freshly extracted editor suite again reported **517 passed, 0 failed**; the
+max save again reported valid structure, byte-identical re-encode and no
+consistency notes. r11 again passed apksigner **v1+v2+v3** and zipalign;
+the inner diff ZIP also passed CRC. A second manifest/diff/damage assertion
+reported `PUBLISHED MANIFEST/FILES/DIFF/DAMAGE: PASS`.
