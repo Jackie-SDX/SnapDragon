@@ -1,0 +1,11 @@
+{
+  "title": "Investigate Run Failures",
+  "conversation_id": "6b256e0b-0aec-83e9-950b-4b615c9d5980",
+  "create_time": 1797615115.337552,
+  "update_time": 1797615120.292021,
+  "nodes": 962,
+  "notes": [
+    "Public backend-api share JSON retrieved directly after Composio MCP returned 401 missing API key.",
+    "Shared history covers the editor handoff through commit 1700dea. It does not contain the newer document-import APK fix details; the Box APK is the evidence for that change."
+  ]
+}
