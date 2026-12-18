@@ -1,5 +1,9 @@
 package flash.filesystem {
+    import flash.errors.IOError;
+    import flash.events.Event;
     import flash.events.EventDispatcher;
+    import flash.events.IOErrorEvent;
+    import flash.utils.ByteArray;
 
     /**
      * EXTERNAL stub of the AIR File class — compiled into stub.swc and
@@ -38,7 +42,51 @@ package flash.filesystem {
         }
 
         public function browseForOpen(title:String, typeFilter:Array = null):void {
+            if (testSelect) {
+                dispatchEvent(new Event(Event.SELECT));
+            }
         }
+
+        // ------------------------------------------------------------------
+        // FileReference members (AIR's File extends FileReference). The
+        // import fallback uses load()/data for Storage-Access-Framework
+        // documents, whose content:// URI FileStream cannot open (#3003).
+        // ------------------------------------------------------------------
+        private var _data:ByteArray = null;
+
+        public function load():void {
+            if (testLoadMode == "throw") {
+                throw new IOError("load() refused by test hook");
+            }
+            if (testLoadMode == "hang") {
+                return; // no event ever: exercises the import watchdog
+            }
+            if (testLoadMode == "ioerror") {
+                dispatchEvent(new IOErrorEvent(IOErrorEvent.IO_ERROR));
+                return;
+            }
+            _data = testPayload;
+            dispatchEvent(new Event(Event.COMPLETE));
+        }
+
+        public function get data():ByteArray {
+            return _data;
+        }
+
+        // ------------------------------------------------------------------
+        // TEST-HARNESS HOOKS. This class is an *external* stub in the real
+        // APK build, so nothing below ever ships; it only executes inside
+        // the Ruffle test movies to simulate device file behaviour.
+        // Defaults keep the old inert stub semantics for existing tests.
+        // ------------------------------------------------------------------
+        /** browseForOpen immediately dispatches SELECT (user picked us). */
+        public static var testSelect:Boolean = false;
+        /** When non-zero, FileStream.open throws an IOError (e.g. #3003). */
+        public static var testOpenError:int = 0;
+        /** Bytes served by FileStream.readBytes and by load()/data. */
+        public static var testPayload:ByteArray = null;
+        /** "complete" (default) | "ioerror" | "hang" | "throw". */
+        public static var testLoadMode:String = "complete";
 
         public static function get permissionStatus():String {
             return null;
