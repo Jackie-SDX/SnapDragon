@@ -373,6 +373,8 @@ package hfxbackup {
         private var _fr:FileReference = null;
         /** Error id of the last direct-to-Downloads write (0 = none). */
         private var _directErr:int = 0;
+        /** Collision-free file name selected for the current export. */
+        private var _directName:String = EXPORT_NAME;
         /** Save-picker re-open attempts for the current EXPORT click. */
         private var _retryN:int = 0;
 
