@@ -191,7 +191,7 @@ package {
                 check(firstBytes != null &&
                     HFXFormat.importAny(firstBytes) != null,
                     "first direct export has a valid full payload");
-                var firstLength:uint = firstBytes.length;
+                var firstLength:uint = firstBytes == null ? 0 : firstBytes.length;
                 exportBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 var secondBytes:ByteArray =
                     File.testFiles[exportPath2] as ByteArray;
@@ -271,6 +271,8 @@ package {
                 importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
                 check(statusText(layer).indexOf("Import read failed") == 0,
                     "load failure guided (" + statusText(layer) + ")");
+                check(statusText(layer).indexOf("Download/") >= 0,
+                    "load failure gives verified Download method");
 
                 // Document load never answers -> progress, then the same
                 // watchdog call update() makes after LOAD_TIMEOUT_MS.
@@ -294,6 +296,8 @@ package {
                 File.testOpenError = 0;
                 File.testPayload = null;
                 File.testLoadMode = "complete";
+                File.testWriteZero = false;
+                File.testFiles = {};
                 TestFileReference.testSelect = false;
                 TestFileReference.testPayload = null;
                 TestFileReference.testLoadMode = "complete";

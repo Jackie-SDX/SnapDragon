@@ -71,7 +71,8 @@ ORIGINAL_METHOD = 4669  # game's onEnterFrame body
 #   74  r9: + importAny/importSol (dual-container import), expireStatus,
 #           and the document-load fallback (onPickedLoaded,
 #           onPickedLoadFailed, onPickedTimeout, cleanupPicked, importBytes)
-EXPECTED_FEATURE_METHODS = 74
+#   75  r11: + numberedExportName (collision-free verified exports)
+EXPECTED_FEATURE_METHODS = 75
 
 # ---------------------------------------------------------------------------
 # Stack effects (value stack: pops, pushes)
