@@ -1811,3 +1811,104 @@ v1/v2/v3 verification.
 
 Earlier releases, the r10 evidence, final editor, proof saves and all
 session/checkpoint artifacts remain preserved. No main merge was made.
+
+
+## Phase 17 — final ship bundle, owner-confirmed limitation, and HFE diff (2026-12-18)
+
+The owner played r11 and confirmed that **direct import from another folder
+still did not work; copying the file into Downloads was required**. That is
+now a confirmed known bug, not merely an untested provider possibility. The
+supported method is to copy `.hfxsave` or `.sol` into `Download/`, import
+that copy and restart. The owner also confirmed that everything else works
+well. No further picker rewrite is hidden in this packaging phase.
+
+This phase produces the professional end-user ZIP requested in issue comment
+7845750735. It does not replace or shorten the existing chronicle. A new
+**`Simple Summary.md`** gives newcomers the short overview;
+**`PACKAGE_CONTENTS.md`** explains the archive layout and usage.
+
+### Bundle contents
+
+- `apk/`: the published r11 APK and canonical build manifest.
+- `tool/`: the final owner-confirmed `hfxsave.py`, its tests, fresh decoded
+  example, final editor evidence and only the public fixtures needed to
+  rerun the complete 517-check plain suite.
+- `saves/`: the **Phase-9 tutorial-complete max save**, decoded text and
+  verification. This is not the older `intro_done=false` proof.
+- `docs/`: feasibility report, the updated level-105+ analysis and the AIR
+  directory-import review.
+- `diff/`: swf-abc-diff JSON/HTML/text reports, their own smaller ZIP, the
+  execution log and supplemental damage-slot JSON.
+- `evidence/`: r11 automated logs and package-validation results.
+- Root: `Simple Summary.md`, `PACKAGE_CONTENTS.md`, this full README,
+  `MANIFEST.json` and `SHA256SUMS.txt`.
+
+The original HFE APK is identified by hash in the reports but is not
+redistributed in this bundle. The **diff tool is not included**, as
+requested. The old tutorial-incomplete max proof is not included either.
+
+### Tutorial-complete max save verification
+
+`HeroFighterX_maxed_tutorial-complete.hfxsave` is the existing Phase-9 file
+(SHA-256 `c3ed298cd16f1f2a156758819ad1f7bcc412ddc54a75aa2d5f853e531c1eaace`).
+Independent inspection with the final editor established:
+
+- 52 keys; `intro_done=true`; `tutorial_done=10`;
+- all 22 real hero slots at raw level value 50,000 (level 50) with caps 255;
+- all 20 card counts 500; `act_reached=40`; all 640 stage cells 17;
+- valid structure, round-trip decode/encode/decode, byte-identical
+  re-encode and **no consistency notes**.
+
+It is a demonstration profile and importing it replaces current progress;
+the guide tells users to export their real save first.
+
+### Actual swf-abc-diff run
+
+`swf-abc-diff 1.2.0` was run directly against the preserved HFE community
+APK and the published r11 APK. The baseline is the armv8 file linked from
+https://hf-empire.com/forum/showthread.php?tid=380 and preserved in Phase 1
+with SHA-256 `2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a`.
+The differ's own **117 tests passed** before the run. Reports and the exact
+log are committed under `diff/` and included in the ship ZIP.
+
+Result: **complete**, no incomplete reasons and **0 ambiguous methods**:
+
+- classes +3 / −0 / changed 2;
+- methods +75 / −0 / changed 1 / ambiguous 0 / unchanged 5,569;
+- strings +235 / −0; one changed DoABC tag;
+- APK members +2 / −2 / changed 3 and the expected three signer deltas.
+
+The added classes are the three backup classes. The changed method is the
+MainTimeline frame hook; the original body remains as `onEnterFrame_orig`.
+The container changes are the expected re-signing files, manifest, game SWF
+and AIR `libCore.so`. The 45 findings (4 critical, 22 high, 8 medium, 8 low,
+3 informational) are confirmed-fact **heuristics**, dominated by the new
+file/save APIs, new classes, hook, strings and signing/container changes.
+They are not a malware verdict or a safety certification;
+`is_verified_safe=false` remains explicit. `diff/README.md` maps every
+category to the intended change and the report's limitations.
+
+The general differ does not model the `hpDeducted` trait type/default-value
+change. Therefore `r11-damage-slot-verification.json` independently records
+baseline `int` zero → r11 `Number` `0.0`, World instance 17 and slot id 0,
+all 5,099 original method code bodies byte-identical, no contract problems,
+and reverse byte identity from the build manifest. The separate damage
+report now also records final r11 integration and the owner's level-200
+one-hit-kill confirmation. No independent HP trace or universal combat
+claim is made.
+
+### Package verification and release
+
+The bundle is generated from clean end-user paths, with a complete file
+inventory and SHA-256 sums. Validation includes the max-save flags and
+round trip, the editor suite from the bundled files, diff JSON
+completeness/input hashes, damage-contract checks, APK signature/alignment,
+inner diff ZIP CRC, outer ZIP CRC and a fresh download/extract check. No
+emulator or gameplay was run during packaging.
+
+Release/tag: https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-backup-ship-2026-12-18
+Direct ZIP: https://github.com/Jackie-SDX/SnapDragon/releases/download/hfx-backup-ship-2026-12-18/HFX-Backup-Ship-2026-12-18.zip
+
+The final ZIP hash and publication evidence are appended below after the
+upload. Earlier releases, source files, proof saves and all session
+artifacts remain preserved; no main merge was made.

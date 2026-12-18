@@ -28,3 +28,17 @@ The script will not overwrite an existing output. It does not sign or rebuild an
 
 ## Acceptance still outstanding
 Before publishing, assemble a separately identified test APK through the existing project build process; keep the verified r8 as rollback. Check a low-level baseline, hits on both sides of the signed boundary with the same move and target, guarded hits, a lethal hit, intentional healing or lifesteal, and save export/import. Record HP before and after, not just the bar animation. No Android runtime or gameplay confirmation was performed here.
+
+## Final r11 integration and owner confirmation (2026-12-18)
+
+The candidate is now integrated and published in **r11**, built from the pristine HFE baseline (`2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a`) with `--damage-overflow-fix`. r11 APK SHA-256 is `c3457d390101b05269229f7416a03a1df10b54446692371a9b9d7b53f7d732b4`.
+
+- `Game::World.hpDeducted`: signed `int` zero → `Number` explicit `0.0` (World instance 17, slot id 0, double index 275).
+- All **5,099 pristine method code bodies** are byte-identical; the build's reverse structural patch recovers the original ABC byte-for-byte.
+- Final `verify.py --damage-overflow-fix`: **PASS**, with no new body problems and no damage-contract problems.
+- The general swf-abc-diff report is method-centric and does not show this trait type/default change. See `../diff/r11-damage-slot-verification.json` for the independently re-read baseline/r11 slot values and `../diff/README.md` for the complete comparison.
+
+The owner subsequently reported that a **level-200 hit killed the enemy instead of healing it**, and that everything else works except the separately documented direct-import-from-other-folders bug. This is valuable owner-run gameplay confirmation, but not an independent HP trace and not proof of every move, level, guarded/lethal hit, or intentional-healing path. The detailed acceptance matrix above remains available for anyone who wants broader combat coverage.
+
+Release: https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r11
+Ship bundle: https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-backup-ship-2026-12-18
