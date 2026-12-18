@@ -2,10 +2,13 @@ package {
     import flash.display.Sprite;
     import flash.events.Event;
     import flash.events.MouseEvent;
+    import flash.filesystem.File;
     import flash.text.TextField;
+    import flash.utils.ByteArray;
 
     import HeroFighterX_fla.MainTimeline;
     import hfxbackup.HFXBackup;
+    import hfxbackup.HFXFormat;
 
     /**
      * Behavioural test of the ENTER_FRAME hook contract, run under Ruffle
@@ -163,6 +166,77 @@ package {
                 check(istatusAfter != istatusBefore,
                     "import click reported in status (" +
                     istatusAfter + ")");
+            }
+
+            // 7b. import paths end-to-end through the real button:
+            //     raw-path read, the #3003 document fallback, rejection of
+            //     a bad payload, and the load-failure / watchdog guidance.
+            //     (Stub File hooks simulate device behaviour; they never
+            //     ship in the APK.)
+            try {
+                var payload:ByteArray = HFXFormat.exportPayload(
+                    { hfxprobe: 4242, act_reached: 0 });
+                File.testSelect = true;
+                File.testOpenError = 0;
+                File.testPayload = payload;
+                File.testLoadMode = "complete";
+                importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                check(HFXBackup.openSave().data.hfxprobe == 4242,
+                    "raw-path import applied");
+                check(statusText(layer) == "Imported! Restart the game.",
+                    "raw-path import status (" + statusText(layer) + ")");
+
+                // Error #3003 on FileStream.open: the document is fine, the
+                // raw path just isn't readable — load() must rescue it.
+                File.testOpenError = 3003;
+                File.testPayload = HFXFormat.exportPayload(
+                    { hfxprobe: 777, act_reached: 4 });
+                importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                check(HFXBackup.openSave().data.hfxprobe == 777,
+                    "#3003 document-fallback import applied");
+                check(HFXBackup.openSave().data.act_reached == 4,
+                    "#3003 fallback values intact");
+                check(statusText(layer) == "Imported! Restart the game.",
+                    "#3003 fallback status (" + statusText(layer) + ")");
+
+                // A raw .sol payload must import too (content sniffing).
+                File.testPayload = makeSol(
+                    { hfxprobe: 909, act_reached: 2 });
+                importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                check(HFXBackup.openSave().data.hfxprobe == 909 &&
+                    HFXBackup.openSave().data.act_reached == 2,
+                    "raw .sol import applied through the button");
+
+                // Invalid payload: rejected, current save left alone.
+                var junk:ByteArray = new ByteArray();
+                junk.writeUTFBytes("NOTAHFX!!");
+                File.testPayload = junk;
+                importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                check(HFXBackup.openSave().data.hfxprobe == 909,
+                    "bad payload leaves the save alone");
+                check(statusText(layer).indexOf("Not a valid") == 0,
+                    "bad payload reported (" + statusText(layer) + ")");
+
+                // Document load itself fails -> guidance, no exception.
+                File.testLoadMode = "ioerror";
+                importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                check(statusText(layer).indexOf("Import read failed") == 0,
+                    "load failure guided (" + statusText(layer) + ")");
+
+                // Document load never answers -> progress, then the same
+                // watchdog call update() makes after LOAD_TIMEOUT_MS.
+                File.testLoadMode = "hang";
+                importBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                check(statusText(layer) == "Reading save...",
+                    "hung load shows progress");
+                (layer as HFXBackup).onPickedTimeout();
+                check(statusText(layer).indexOf("Import timed out") == 0,
+                    "watchdog timeout guided (" + statusText(layer) + ")");
+            } finally {
+                File.testSelect = false;
+                File.testOpenError = 0;
+                File.testPayload = null;
+                File.testLoadMode = "complete";
             }
 
             // 8. game-side exception: overlay still updates, error rethrows
