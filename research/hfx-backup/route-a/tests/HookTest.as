@@ -101,9 +101,10 @@ package {
             check(stagePar.getChildIndex(gameChild) ==
                 stagePar.numChildren - 1, "game child on top before frame");
             frame(tl);
-            // Above every game child (the compact debug readout is
-            // intentionally re-topped after us, so "last" is not the
-            // contract — "above game content" is).
+            // Above every game child. There is no debug readout any more,
+            // so the overlay is simply the top-most stage child.
+            check(stagePar.getChildByName("hfxdbg") == null,
+                "no persistent debug readout on stage");
             check(stagePar.getChildIndex(layer) >
                 stagePar.getChildIndex(gameChild),
                 "layer above game content after frame");
@@ -128,7 +129,7 @@ package {
             plain.removeEventListener(Event.ENTER_FRAME, HFXBackup.tick);
 
             // 7. AIR file failures contained -> status line, no exception
-            var exportBtn:Sprite = findButton(layer, "EXPORT");
+            var exportBtn:Sprite = findButton(layer, "EXPORT SAVE");
             check(exportBtn != null, "export button exists");
             if (exportBtn != null) {
                 var statusBefore:String = statusText(layer);
@@ -146,7 +147,7 @@ package {
                     statusAfter + ")");
             }
 
-            var importBtn:Sprite = findButton(layer, "IMPORT");
+            var importBtn:Sprite = findButton(layer, "IMPORT SAVE");
             check(importBtn != null, "import button exists");
             if (importBtn != null) {
                 var istatusBefore:String = statusText(layer);

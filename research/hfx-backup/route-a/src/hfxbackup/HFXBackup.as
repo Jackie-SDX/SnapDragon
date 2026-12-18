@@ -1072,8 +1072,8 @@ package hfxbackup {
                 start.addEventListener(Event.SELECT, onPicked);
                 start.addEventListener(Event.CANCEL, onCancelled);
                 start.addEventListener(IOErrorEvent.IO_ERROR, onIOError);
-                start.browseForOpen("Import save");
                 setStatus("Choose a save file...");
+                start.browseForOpen("Import save");
             } catch (err:Error) {
                 if (err.errorID == 3800 && !_permRetried) {
                     requestFsPermission("import");
@@ -1128,9 +1128,9 @@ package hfxbackup {
                 _picked.addEventListener(Event.COMPLETE, onPickedLoaded);
                 _picked.addEventListener(IOErrorEvent.IO_ERROR,
                     onPickedLoadFailed);
+                setStatus("Reading save...");
                 _loadStarted = getTimer();
                 _picked.load();
-                setStatus("Reading save...");
             } catch (err2:Error) {
                 cleanupPicked();
                 setStatus("Import open failed" +
