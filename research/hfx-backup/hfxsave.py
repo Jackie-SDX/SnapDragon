@@ -645,10 +645,11 @@ TUTORIAL_DONE_FULL = 10
 # Structure the game's loader depends on (method#280 defaults and the
 # method#178 config literals).
 HERO_SLOTS = 22     # pow_c/pow_lc indices 0..21 map to real heroes
+HERO_STORAGE_SLOTS = 100  # legacy editable layout and game save capacity
 STAGE_ACTS = 40     # stages: 40 rows of 16 cells (method#178 literal)
 STAGE_COLS = 16
 CARD_TYPES = 20     # cards_num length in the fixture / game default
-MAX_LEVEL = 50      # SavePow_C_All50 sets pow_c = 50000 for every hero
+MAX_LEVEL = INT_MAX // 1000  # AMF3 integer storage limit, not a gameplay limit
 
 # Schema of a game save: the 52 keys a load (method#280) and a flush write,
 # with their AMF3 types as decoded from the real fixture.  Used to reject
@@ -667,7 +668,7 @@ EXPECTED_TYPES = {
     "iha": "list",
     "act_reached": "int",
     "last_play_date": "date",
-    "dir_s": "int",
+    "dir_s": "number",
     "dir_y": "int",
     "name_changed": "bool",
     "player_id": "str",
@@ -690,10 +691,10 @@ EXPECTED_TYPES = {
     "lv_adjust": "int",
     "get_card_sequence": "list",
     "by_code": "str",
-    "total_min": "int",
+    "total_min": "number",
     "referrals": "list",
     "dir_x": "int",
-    "buttons_s": "int",
+    "buttons_s": "number",
     "energy_date": "date",
     "ann": "list",
     "lv_last_adjust": "int",
@@ -706,6 +707,8 @@ EXPECTED_TYPES = {
     "player_name": "str",
     "gem": "int",
     "total_day": "int",
+    "current_lang": "str",
+    "music_on": "bool",
 }
 
 MODES = [
@@ -731,6 +734,8 @@ R8_STAGES = tuple(tuple(tuple(mode.split()) for mode in act.split("|"))
 
 # key -> comment lines rendered above the key
 KEY_NOTES = {
+    "current_lang": ["selected game language; preserved from save."],
+    "music_on": ["music enabled flag; preserved from save."],
     "pow_c": [
         "hero levels -- index = hero ID - 1, value = level * 1000 (0 = locked).",
         "On load the game unlocks every hero with value > 0 and sets level =",
@@ -740,9 +745,10 @@ KEY_NOTES = {
         "Normal stage rewards choose eligible heroes by star tier. Existing",
         "owners are skipped (r8 methods 282/306/307); no fixed story hero",
         "is fabricated from act progress. Lucas and tutorial Drew/Shawn",
-        "remain known grants. Values",
-        "are clamped to 0..50000 (the game's own ceiling, SavePow_C_All50)",
-        "and rounded down to whole levels. The legacy premium labels do",
+        "remain known grants. Missing trailing entries are locked and shown as 0.",
+        "Nonnegative raw values, including levels above 50, are preserved.",
+        "High levels may cause runtime bugs; a warning is issued at level 105+.",
+        "The legacy premium labels do",
         "not establish the repack's unlock rules. Explicit hero edits are",
         "kept; a hero alone does not prove which acts were cleared.",
         "Use --set-hero NAME=LEVEL to edit by name, independent of acts.",
@@ -1092,6 +1098,83 @@ def render_val(v, indent: int, elem_fn=None) -> list:
     raise SaveError(f"cannot render {type(v).__name__}")
 
 
+def indexed_gameplay_array(key, v, strict=False):
+    """Merge canonical numeric associative indices into the editable vector.
+
+    HFX exports sparse arrays with e.g. named key "21" for Azrael.
+    Old editor text could also contain a padded dense copy of the same slot.
+    Keep the higher valid value if both representations disagree; never leave
+    a duplicate numeric key in the encoded array. Preserve other properties.
+    """
+    if not isinstance(v, AmfArray) or not v.assoc:
+        return v, []
+    numeric = [(int(k), x) for k, x in v.assoc.items()
+               if re.fullmatch(r"0|[1-9][0-9]{0,8}", k)]
+    if not numeric:
+        return v, []
+    limit = CARD_TYPES if key == "cards_num" else HERO_STORAGE_SLOTS
+    dense = list(v)
+    other = dict(v.assoc)
+    notes = []
+    default = 10 if key == "pow_lc" else 0
+    for i, x in numeric:
+        if i >= max(limit, len(dense)):
+            raise SaveError(f"{key}: numeric associative index {i} outside known storage slots")
+        problem = _int_problem(x, f"{key}[{i}]")
+        if problem:
+            raise SaveError(problem)
+        had = i < len(dense)
+        if not had:
+            dense.extend([default] * (i + 1 - len(dense)))
+        old = dense[i]
+        if had:
+            problem = _int_problem(old, f"{key}[{i}]")
+            if problem:
+                raise SaveError(problem)
+        if had and old != x and old != 0:
+            if strict:
+                raise SaveError(f"{key}[{i}]: conflicting dense {old} and named {x}; --strict refuses ambiguity")
+            if key == "pow_lc" and (old < 0 or x < 0 or old >= 255 or x >= 255):
+                chosen = 255
+            else:
+                chosen = max(old, x)
+            notes.append(f"{key}[{i}]: dense {old} vs named {x}; kept {chosen}")
+        else:
+            chosen = x
+            notes.append(f"{key}[{i}]: restored named index {x} into editable slot")
+        dense[i] = chosen
+        other.pop(str(i))
+    if len(dense) < limit:
+        dense.extend([default] * (limit - len(dense)))
+    return (AmfArray(dense, other) if other else dense), notes
+
+
+def normalize_gameplay_arrays(root, strict=False):
+    notes = []
+    for key in ("pow_c", "pow_lc", "cards_num"):
+        if key in root:
+            root[key], n = indexed_gameplay_array(key, root[key], strict)
+            notes.extend(n)
+    return notes
+
+
+def editable_array_block(text, key):
+    """Recognize both normal and annotated associative dense-list syntax."""
+    head = re.search(r'(?m)^[ \t]*"' + re.escape(key) + r'"[ \t]*:[ \t]*(\[|array\(\{)[ \t]*$', text)
+    if not head:
+        return None
+    start = head.end()
+    if head.group(1).startswith("array"):
+        middle = re.search(r'(?m)^  \}, \[[ \t]*$', text[start:])
+        if not middle:
+            return None
+        start += middle.end()
+    end = re.search(r'(?m)^  \]\)?[ \t]*,?[ \t]*$', text[start:])
+    if not end:
+        return None
+    return text[:head.start()], text[start:start + end.start()]
+
+
 def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out = []
     out.append("# HeroFighterX save -- decoded by research/hfx-backup/hfxsave.py")
@@ -1102,12 +1185,12 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
         out.append(f"# source: {source} -- format .hfxsave (HFXSAVE1), "
                    f"{len(root)} keys")
     out.append("#")
-    out.append("# Edit VALUES; comments are documentation, regenerated by")
-    out.append("# every decode (re-run decode after encoding to refresh them).")
+    out.append("# Edit VALUES or named hero level/locked and card owned comments.")
+    out.append("# Other comments are documentation. Do not edit the hero/card baselines.")
     out.append("# Types: 123=int  1.5=double  \"str\"  true/false  null")
     out.append("#        undefined  date(<epoch ms>)  bytes(\"<base64>\")")
     out.append("#        array({named keys}, [dense entries]) = associative array")
-    out.append("# '#' comments and trailing commas are ignored by encode.")
+    out.append("# Trailing commas are allowed; named pow_c and cards_num comments are edit-aware.")
     out.append("# Encode is self-validating: missing required keys / wrong types")
     out.append("# abort with an error (no file written), and cross-field")
     out.append("# mismatches (gem/ham, act vs stages, hero unlocks) are")
@@ -1127,7 +1210,14 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out.append("#     (see both notes below).")
     out.append("#   * pow_c/pow_lc unlock & level heroes; stages/act_reached")
     out.append("#     unlock story progress (see their notes).")
-    out.append("#   * Output extension chooses format automatically; the APK needs .hfxsave.")
+    out.append("#   * No -o required: decode creates .txt; encode creates a binary save.")
+    out.append("#   * Existing files are not overwritten: (1), (2), ... are appended.")
+    out.append("#   * A wrong output extension is corrected automatically.")
+    out.append("#   * For hero level 200 use 200000, or edit its comment to level 200.")
+    out.append("#   * pow_lc is a cap, NOT the current level or ownership flag.")
+    out.append("#   * One edited hero value wins over its unchanged baseline counterpart.")
+    out.append("#   * If both conflict, use the higher valid value; --strict rejects ambiguity.")
+    out.append("#   * Whole hero levels only; original raw XP remainders are preserved.")
     out.append("#   * After importing into r8, fully close and restart HFX.")
     out.append("#   * --complete-through-act N also completes the intro/tutorial;")
     out.append("#     --finish-tutorial does so without changing story progress.")
@@ -1138,6 +1228,10 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
     out.append("#   * Static-act prerequisites auto-fill on encode; see README.")
     out.append("{")
     for k, v in root.items():
+        if notes and k in ("pow_c", "pow_lc", "cards_num"):
+            v, restored = indexed_gameplay_array(k, v)
+            for msg in restored:
+                out.append("  # Restored indexed data: " + msg)
         if notes:
             note = KEY_NOTES.get(k)
             if note:
@@ -1148,6 +1242,15 @@ def render_text(root: dict, source: str, fmt: str, name, notes=True) -> str:
                 out.append(f"  # {k}: (no annotation for this key; "
                            "type preserved as decoded)")
         fn = ELEM_NOTES.get(k) if notes else None
+        if notes and k == "pow_c" and isinstance(v, list) and len(v) < HERO_STORAGE_SLOTS:
+            out.append(f"  #     Source has {len(v)} entries; padded to 100 editable slots (22 heroes, 78 spare).")
+            dense = list(v) + [0] * (HERO_STORAGE_SLOTS - len(v))
+            v = AmfArray(dense, v.assoc) if isinstance(v, AmfArray) else dense
+        if (notes and k == "pow_c" and isinstance(v, list)
+                and all(type(x) is int for x in v[:HERO_SLOTS])):
+            out.append("  # HFX hero baseline (do not edit): " + json.dumps(list(v[:HERO_SLOTS])))
+        if notes and k == "cards_num" and isinstance(v, list) and len(v) >= CARD_TYPES and all(type(x) is int for x in v[:CARD_TYPES]):
+            out.append("  # HFX card baseline (do not edit): " + json.dumps(list(v[:CARD_TYPES])))
         sub = render_val(v, 1, elem_fn=fn)
         out.append(f'  {json.dumps(k, ensure_ascii=False)}: ' + sub[0])
         out.extend(sub[1:])
@@ -1378,11 +1481,16 @@ def consistency_warnings(root) -> list:
                 f"from ham={ham}; for gem={gem} set ham={fix}")
     pow_c = root.get("pow_c")
     if isinstance(pow_c, list):
-        for i, x in enumerate(pow_c):
-            if isinstance(x, int) and x > 0 and x % 1000:
-                w.append(f"pow_c[{i}]={x} is not a multiple of 1000 "
-                         f"(level {x // 1000} + {x % 1000} raw; the "
-                         "remainder is kept but level = value/1000)")
+        for i, x in enumerate(pow_c[:HERO_SLOTS]):
+            if type(x) is int and 0 < x < 1000:
+                w.append(f"{HEROES[i]} has raw value {x} (below level 1). "
+                         "If you meant a whole level, multiply it by 1000 or use --set-hero.")
+        high = [f"{HEROES[i]} (level {x // 1000})"
+                for i, x in enumerate(pow_c[:len(HEROES)])
+                if isinstance(x, int) and not isinstance(x, bool) and x >= 105000]
+        if high:
+            w.append("High-level heroes: " + ", ".join(high) +
+                     "; level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.")
         if len(pow_c) > len(HEROES) and any(
                 isinstance(x, int) and x > 0 for x in pow_c[len(HEROES):]):
             w.append(f"pow_c has entries past index {len(HEROES) - 1} "
@@ -1458,6 +1566,8 @@ def _int_problem(v, where: str = "") -> str:
     if isinstance(v, bool):
         return f"{prefix}type bool, expected int"
     if isinstance(v, int):
+        if not INT_MIN <= v <= INT_MAX:
+            return f"{prefix}{v!r} outside AMF3 int range"
         return None
     if isinstance(v, float):
         if not v.is_integer():
@@ -1470,7 +1580,7 @@ def _int_problem(v, where: str = "") -> str:
 
 # These two server/UI metadata fields are absent in a user-reported
 # real r8 export. Preserve them if present; do not invent values.
-OPTIONAL_KEYS = frozenset(("ann", "iha"))
+OPTIONAL_KEYS = frozenset(("ann", "iha", "current_lang", "music_on"))
 
 
 def validate_schema(root) -> list:
@@ -1492,6 +1602,10 @@ def validate_schema(root) -> list:
             p = _int_problem(v, key)
             if p:
                 errors.append(p)
+        elif want == "number":
+            if (isinstance(v, bool) or not isinstance(v, (int, float))
+                    or (isinstance(v, float) and not (-float("inf") < v < float("inf")))):
+                errors.append(f"{key}: expected finite number")
         elif want == "list":
             if not isinstance(v, list):
                 errors.append(f"{key}: type {_type_name(v)}, expected list")
@@ -1505,7 +1619,7 @@ def validate_schema(root) -> list:
                       ("cards_num", CARD_TYPES)):
         v = root.get(key)
         if isinstance(v, list):
-            if len(v) < need:
+            if len(v) < need and key != "pow_c":
                 errors.append(f"{key} has {len(v)} entries, need at least "
                               f"{need}")
             for i, x in enumerate(v):
@@ -1526,14 +1640,24 @@ def validate_schema(root) -> list:
     return errors
 
 
+def pad_hero_levels(root) -> list:
+    """Missing trailing hero entries in real game exports mean locked."""
+    levels = root.get("pow_c")
+    if isinstance(levels, list) and len(levels) < HERO_STORAGE_SLOTS:
+        old = len(levels)
+        levels.extend([0] * (HERO_STORAGE_SLOTS - old))
+        return [f"pow_c: padded {old} entries to {HERO_STORAGE_SLOTS} with locked/spare zeros"]
+    return []
+
+
 def auto_fix(root) -> list:
     """Repair cross-field inconsistencies in place; return note lines.
 
     Everything the game would silently recompute, clamp or unlock on the
     next load is applied here first, so the encoded file is already
     self-consistent (the game's own formulas: gem/ham method#314, hero
-    load/unlock method#280, stage fill method#343/#344, level ceiling
-    SavePow_C_All50).  Called by encode; --strict turns every note into
+    load/unlock method#280, stage fill method#343/#344).
+    Called by encode; --strict turns every note into
     an error instead.
     """
     notes = []
@@ -1606,22 +1730,21 @@ def auto_fix(root) -> list:
             notes.append(f"stages: {filled} row(s) below act_reached={act} "
                          "filled with 17")
 
-    # 4) pow_c values: whole levels inside the game's own ceiling
-    #    (SavePow_C_All50 writes 50000 = level 50 for every hero)
+    # 4) Missing hero entries are locked; preserve fractional in-range progress.
+    notes.extend(pad_hero_levels(root))
+    # Negative values become locked; never reduce a nonnegative hero level.
     pow_c = root.get("pow_c")
     if isinstance(pow_c, list):
         n = 0
         for i, x in enumerate(pow_c):
             if isinstance(x, bool) or not isinstance(x, int):
                 continue                # validate_schema rejected it already
-            y = max(0, min(MAX_LEVEL * 1000, x))
-            y -= y % 1000
+            y = max(0, x)
             if y != x:
                 pow_c[i] = y
                 n += 1
         if n:
-            notes.append(f"pow_c: {n} value(s) clamped into 0.."
-                         f"{MAX_LEVEL * 1000} on whole levels")
+            notes.append(f"pow_c: {n} negative value(s) set to 0; positive raw progress preserved")
 
     # 5) Verified fixed grants only. Star-tier rewards cannot be inferred as specific heroes.
     if isinstance(pow_c, list) and isinstance(act, int):
@@ -1640,21 +1763,16 @@ def auto_fix(root) -> list:
                 notes.append("pow_c: unlocked " + ", ".join(grant)
                              + " (tutorial_done >= 10 grants them)")
 
-    # 6) demo mode: full_version=false caps every level at pow_lc
+    # 6) Keep finite caps consistent with actual hero levels and XP.
     pow_lc = root.get("pow_lc")
-    if (root.get("full_version") is False and isinstance(pow_lc, list)
-            and isinstance(pow_c, list)):
-        raised = 0
-        for i in range(min(len(pow_c), len(pow_lc))):
+    if isinstance(pow_c, list) and isinstance(pow_lc, list):
+        for i in range(min(HERO_SLOTS, len(pow_c), len(pow_lc))):
             c, lc = pow_c[i], pow_lc[i]
-            if (isinstance(c, int) and isinstance(lc, int)
-                    and 0 <= lc < 255 and c // 1000 > lc):
-                pow_lc[i] = c // 1000
-                raised += 1
-        if raised:
-            notes.append(f"pow_lc: raised {raised} cap(s) to the hero's "
-                         "level (full_version=false would clamp them on "
-                         "load)")
+            if type(c) is int and type(lc) is int and 0 <= lc < 255:
+                needed = min((c + 999) // 1000, 255)
+                if needed > lc:
+                    pow_lc[i] = needed
+                    notes.append(f"pow_lc: {HEROES[i]} cap {lc} -> {needed} (preserves level/XP)")
 
     # 7) card counts cannot go negative
     cards = root.get("cards_num")
@@ -1680,13 +1798,18 @@ def cmd_decode(args) -> int:
     check_acyclic(root)
     text = render_text(root, source=args.input, fmt=fmt, name=name,
                        notes=not args.no_notes)
-    if args.output:
-        with open(args.output, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-        print(f"decoded {args.input}: {fmt}, {len(root)} keys -> "
-              f"{args.output} ({len(text)} chars)", file=sys.stderr)
-    else:
+    if args.stdout:
+        if args.output:
+            raise SaveError("choose --stdout or -o, not both")
         sys.stdout.write(text)
+    else:
+        dest = pathlib.Path(args.output) if args.output else pathlib.Path(args.input).with_suffix(".txt")
+        if dest.suffix.lower() != ".txt":
+            dest = pathlib.Path(str(dest) + ".txt")
+            print(f"fixed: output extension -> {dest}", file=sys.stderr)
+        dest = save_output(args.input, dest, text.encode("utf-8"),
+                           overwrite=getattr(args, "overwrite", False))
+        print(f"decoded {args.input}: {fmt}, {len(root)} keys -> {dest} ({len(text)} chars)", file=sys.stderr)
     return 0
 
 
@@ -1865,7 +1988,7 @@ def apply_named_heroes(root, specs):
         # User's spelling Hester; canonical save slot is heater.
         name = {"hester": "heater"}.get(name, name)
         if not sep or name not in HEROES or not re.fullmatch(r"[0-9]+", value):
-            raise SaveError(f"invalid hero edit {spec!r}; use NAME=LEVEL (0..50)")
+            raise SaveError(f"invalid hero edit {spec!r}; use NAME=LEVEL (0..{MAX_LEVEL})")
         level = int(value)
         if not 0 <= level <= MAX_LEVEL:
             raise SaveError(f"{name}: level must be 0..{MAX_LEVEL}")
@@ -1880,9 +2003,10 @@ def apply_named_heroes(root, specs):
         # The full game normally ignores demo caps. Keep any finite cap
         # consistent with the requested level without lowering existing caps.
         cap = root["pow_lc"][i]
-        if 0 <= cap < level:
-            root["pow_lc"][i] = level
-            edits.append(f"{name}: pow_lc {cap} -> {level}")
+        if 0 <= cap < min(level, 255):
+            new_cap = min(level, 255)
+            root["pow_lc"][i] = new_cap
+            edits.append(f"{name}: pow_lc {cap} -> {new_cap}")
     return edits
 
 
@@ -1936,6 +2060,7 @@ def cmd_progress_diff(args):
         blob, fmt = load(path)
         name, obj = decode(blob, fmt)
         check_acyclic(obj)
+        normalize_gameplay_arrays(obj)
         errors = validate_schema(obj)
         if errors:
             raise SaveError(f"{path}: " + "; ".join(errors))
@@ -1967,19 +2092,256 @@ def atomic_write(path, payload):
             os.unlink(tmp)
 
 
+def reconcile_hero_comments(text, root, strict=False):
+    """Resolve annotated hero edits using the original decoded values."""
+    levels = root.get("pow_c")
+    if not isinstance(levels, list):
+        return []
+    block = editable_array_block(text, "pow_c")
+    if not block:
+        return []
+    prefix, body = block
+    markers = re.findall(r'(?m)^[ \t]*# HFX hero baseline \(do not edit\):[ \t]*(.*)$', prefix)
+    baseline = None
+    if markers:
+        try:
+            baseline = json.loads(markers[0])
+        except (ValueError, TypeError):
+            raise SaveError("invalid hero baseline; decode a fresh text file") from None
+        if (len(markers) != 1 or not isinstance(baseline, list)
+                or len(baseline) != HERO_SLOTS or any(type(x) is not int or
+                    not INT_MIN <= x <= INT_MAX for x in baseline)):
+            raise SaveError("invalid hero baseline; decode a fresh text file")
+    notes = []
+    row_re = re.compile(r'^\s*(-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)\s*,?\s*(?:#\s*(.*))?$')
+    hero_re = re.compile(r'^hero\s+(\d+)\s+\(([^)]+)\)\s*:\s*(.*?)\s*$', re.I)
+    state_re = re.compile(r'^(?:unlocked\s*[-—:]?\s*)?level\s+(-?\d+)(?:\s*\(\+(\d+)\s+raw\))?$', re.I)
+    position = 0
+    for line in body.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        row = row_re.fullmatch(line)
+        if not row:
+            if baseline is not None:
+                raise SaveError("hero rows must contain one numeric value per line; decode fresh")
+            return notes
+        i = position
+        position += 1
+        if i >= HERO_SLOTS or i >= len(levels) or not row.group(2):
+            continue
+        label = hero_re.fullmatch(row.group(2))
+        if not label:
+            continue
+        if int(label.group(1)) != i + 1 or label.group(2).lower() != HEROES[i]:
+            if baseline is not None:
+                raise SaveError(f"hero slot {i+1} label is out of order; keep {HEROES[i]} in its original slot")
+            continue
+        value = levels[i]
+        state = label.group(3).strip()
+        if state.lower() == "locked":
+            commented = 0
+        else:
+            m = state_re.fullmatch(state)
+            if not m:
+                raise SaveError(f"{HEROES[i]}: use 'locked' or an integer 'level N' in the hero comment (no decimal levels)")
+            level, raw = int(m.group(1)), int(m.group(2) or 0)
+            if raw >= 1000 or level * 1000 + raw > INT_MAX:
+                raise SaveError(f"{HEROES[i]}: hero comment level/raw outside storage range")
+            commented = level * 1000 + raw
+        old = baseline[i] if baseline is not None else None
+        # A small newly typed positive integer in the raw column normally means
+        # a level, not a legitimate sub-level raw counter. Never reinterpret
+        # original raw XP or a matching explicit raw annotation.
+        if (type(value) in (int, float) and 0 < value < 1000
+                and int(value) == value and value != commented
+                and (baseline is None or value != old)):
+            scaled = int(value) * 1000
+            notes.append(f"{HEROES[i]}: interpreted entered {value:g} as whole level {int(value)} -> {scaled} raw")
+            levels[i] = value = scaled
+        if value == commented:
+            continue
+        if baseline is not None and value == old:
+            levels[i] = commented
+            notes.append(f"{HEROES[i]}: level comment applied to pow_c {value} -> {commented}")
+        elif baseline is not None and commented == old:
+            notes.append(f"{HEROES[i]}: numeric edit {old} -> {value}; comment will refresh on decode")
+        else:
+            if strict:
+                raise SaveError(f"{HEROES[i]}: conflicting edits: pow_c={value}, comment={commented}; --strict refuses ambiguity")
+            chosen = max(value, commented)
+            levels[i] = chosen
+            notes.append(f"{HEROES[i]}: conflicting edits ({value} vs {commented}); kept higher valid value {chosen}. Use --set-hero to force a different level or lock.")
+    return notes
+
+
+def reconcile_card_comments(text, root, strict=False):
+    counts = root.get("cards_num")
+    block = editable_array_block(text, "cards_num")
+    if not isinstance(counts, list) or not block:
+        return []
+    prefix, body = block
+    markers = re.findall(r'(?m)^[ \t]*# HFX card baseline \(do not edit\):[ \t]*(.*)$', prefix)
+    baseline = None
+    if markers:
+        try:
+            baseline = json.loads(markers[0])
+        except (ValueError, TypeError):
+            raise SaveError("invalid card baseline; decode a fresh text file") from None
+        if (len(markers) != 1 or not isinstance(baseline, list) or len(baseline) != CARD_TYPES
+                or any(type(x) is not int or not INT_MIN <= x <= INT_MAX for x in baseline)):
+            raise SaveError("invalid card baseline; decode a fresh text file")
+    row_re = re.compile(r'^\s*(-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)\s*,?\s*(?:#\s*(.*))?$')
+    label_re = re.compile(r'^card id\s+(\d+):\s*(-?\d+)\s+owned$', re.I)
+    pos = 0
+    notes = []
+    for line in body.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        row = row_re.fullmatch(line)
+        if not row:
+            if baseline is not None:
+                raise SaveError("card rows must contain one numeric value per line; decode fresh")
+            return notes
+        i = pos
+        pos += 1
+        if i >= CARD_TYPES or i >= len(counts) or not row.group(2):
+            continue
+        comment = row.group(2)
+        label = label_re.fullmatch(comment)
+        if not label:
+            if comment.lower().startswith("card id"):
+                raise SaveError(f"card id {i}: use a whole nonnegative count followed by 'owned'")
+            continue
+        if int(label.group(1)) != i:
+            raise SaveError(f"card id {i}: label is out of order")
+        value, wanted = counts[i], int(label.group(2))
+        if not INT_MIN <= wanted <= INT_MAX:
+            raise SaveError(f"card id {i}: count outside AMF3 integer storage range")
+        if wanted < 0 and wanted != value:
+            raise SaveError(f"card id {i}: negative count is not valid")
+        if value == wanted:
+            continue
+        old = baseline[i] if baseline is not None else None
+        if baseline is not None and value == old:
+            chosen = wanted
+        elif baseline is not None and wanted == old:
+            chosen = value
+        else:
+            if strict:
+                raise SaveError(f"card id {i}: conflicting edits ({value} vs {wanted}); --strict refuses ambiguity")
+            chosen = max(value, wanted)
+        counts[i] = chosen
+        notes.append(f"card id {i}: numeric {value}, comment {wanted} -> {chosen} owned")
+    return notes
+
+
+def apply_named_cards(root, specs):
+    edits, seen = [], set()
+    for spec in specs:
+        card, sep, count = spec.partition("=")
+        if not sep or not re.fullmatch(r"[0-9]+", card) or not re.fullmatch(r"[0-9]+", count):
+            raise SaveError("card edit must be ID=COUNT (e.g. --set-card 17=5460)")
+        i, n = int(card), int(count)
+        if not 0 <= i < CARD_TYPES or not 0 <= n <= INT_MAX or i in seen:
+            raise SaveError(f"invalid or duplicate card edit {spec!r}; IDs 0..19, nonnegative integer count")
+        seen.add(i)
+        old = root["cards_num"][i]
+        root["cards_num"][i] = n
+        if old != n:
+            edits.append(f"card id {i}: {old} -> {n} owned")
+    return edits
+
+
+def protect_input(source, dest):
+    src, target = pathlib.Path(source), pathlib.Path(dest)
+    if src.resolve() == target.resolve() or (target.exists() and os.path.samefile(src, target)):
+        raise SaveError("refusing to overwrite the input file; choose a different output path")
+    if target.is_symlink():
+        raise SaveError("refusing to replace a symbolic-link output; choose a regular file")
+
+
+def backed_up_write(path, payload):
+    """Back up an existing output before atomic replacement."""
+    target = pathlib.Path(path)
+    if target.exists():
+        if not target.is_file():
+            raise SaveError(f"output is not a regular file: {target}")
+        old = target.read_bytes()
+        for n in range(10000):
+            backup = pathlib.Path(str(target) + (".bak" if n == 0 else f".bak.{n}"))
+            try:
+                with backup.open("xb") as fh:
+                    fh.write(old)
+                    fh.flush()
+                    os.fsync(fh.fileno())
+                break
+            except FileExistsError:
+                continue
+        else:
+            raise SaveError("too many output backups; choose a new filename")
+        print(f"backup: {backup}", file=sys.stderr)
+    atomic_write(path, payload)
+
+
+def save_output(source, dest, payload, *, dry=False, overwrite=False):
+    """Choose an unused output name, including on filesystems without hard links."""
+    target = pathlib.Path(dest)
+    if overwrite:
+        protect_input(source, target)
+        if not dry:
+            backed_up_write(target, payload)
+        return target
+    for n in range(10000):
+        candidate = target if n == 0 else target.with_name(f"{target.stem}({n}){target.suffix}")
+        if candidate.resolve() == pathlib.Path(source).resolve():
+            continue
+        if dry:
+            if os.path.lexists(candidate):
+                continue
+        else:
+            # Exclusive reservation prevents concurrent encodes from using the same path.
+            try:
+                with candidate.open("xb"):
+                    pass
+            except FileExistsError:
+                continue
+            try:
+                atomic_write(candidate, payload)
+            except BaseException:
+                candidate.unlink(missing_ok=True)
+                raise
+        if candidate != target:
+            print(f"note: output already exists; using {candidate}", file=sys.stderr)
+        return candidate
+    raise SaveError("no unused output name found; choose another filename")
+
+
 def cmd_encode(args) -> int:
     try:
         with open(args.input, "r", encoding="utf-8") as fh:
             text = fh.read()
+    except UnicodeDecodeError:
+        raise SaveError("encode expects decoded text, not a binary save; run decode first") from None
     except OSError as e:
         raise SaveError(f"cannot read {args.input}: {e}") from None
+    if text.startswith("HFXSAVE1"):
+        raise SaveError("encode expects decoded text, not a binary save; run decode first")
     root = parse_text(text)
     check_acyclic(root)
+    normalized = normalize_gameplay_arrays(root, strict=getattr(args, "strict", False))
     errors = validate_schema(root)
     if errors:
         raise SaveError("structural problems, nothing written:\n  - "
                         + "\n  - ".join(errors))
-    fixes = []
+    fixes = pad_hero_levels(root)
+    for note in normalized:
+        print(f"fixed: {note}")
+    for note in reconcile_hero_comments(text, root, strict=getattr(args, "strict", False)):
+        print(f"hero edit: {note}")
+    for note in reconcile_card_comments(text, root, strict=getattr(args, "strict", False)):
+        print(f"card edit: {note}")
+    for note in apply_named_cards(root, getattr(args, "set_card", [])):
+        print(f"edited: {note}")
     if getattr(args, "infer_completed_acts", False):
         fixes.extend(infer_completed_acts(root))
     hero_edits = apply_named_heroes(root, getattr(args, "set_hero", []))
@@ -2035,7 +2397,7 @@ def cmd_encode(args) -> int:
         raise SaveError("output extension conflicts with --format; choose matching container")
     header_format = re.search(r"^# source: .* -- format \.(sol|hfxsave)\b", text, re.M)
     fmt = args.format or suffix_format or (
-        header_format.group(1) if header_format else "sol")
+        header_format.group(1) if header_format else "hfxsave")
     name = args.name or _guess_name(text) or DEFAULT_LSO_NAME
     out = encode(root, fmt, name)
     # self-check: decode our own bytes and compare type-strict
@@ -2045,14 +2407,13 @@ def cmd_encode(args) -> int:
     if not deep_equal(root, root2):
         raise SaveError("internal round-trip check failed: re-decoded "
                         "output differs from parsed text")
-    dest = args.output
-    if not dest:
-        dest = str(pathlib.Path(args.input).with_suffix("." + fmt))
-    if pathlib.Path(dest).resolve() == pathlib.Path(args.input).resolve():
-        raise SaveError("refusing to overwrite input text file")
+    dest = pathlib.Path(args.output) if args.output else pathlib.Path(args.input).with_suffix("." + fmt)
+    if dest.suffix.lower() != "." + fmt:
+        dest = pathlib.Path(str(dest) + "." + fmt)
+        print(f"fixed: output extension -> {dest}")
     dry = getattr(args, "dry_run", False)
-    if not dry:
-        atomic_write(dest, out)
+    dest = save_output(args.input, dest, out, dry=dry,
+                       overwrite=getattr(args, "overwrite", False))
     warn = consistency_warnings(root)
     ext = "sol (game SharedObject)" if fmt == "sol" else "hfxsave (Route A)"
     print(f"{'would write (dry run)' if dry else 'wrote'} {dest}: "
@@ -2074,7 +2435,9 @@ def cmd_verify(args) -> int:
     data, fmt = load(args.input)
     name, root = decode(data, fmt)
     check_acyclic(root)
-    errors = validate_schema(root)
+    view = dict(root)
+    normalize_gameplay_arrays(view)
+    errors = validate_schema(view)
     suffix = pathlib.Path(args.input).suffix.lower()
     if suffix in (".sol", ".hfxsave") and suffix != "." + fmt:
         errors.append(f"filename extension {suffix} disagrees with actual {fmt} container")
@@ -2095,7 +2458,7 @@ def cmd_verify(args) -> int:
     if not identical and ok:
         print("  (semantically equal; byte differences are limited to "
               "AMF3 encoding choices)")
-    warn = consistency_warnings(root)
+    warn = consistency_warnings(view)
     if warn:
         print("consistency notes:")
         for w in warn:
@@ -2164,7 +2527,9 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("decode", help="save file -> annotated text")
     p.add_argument("input")
-    p.add_argument("-o", "--output", help="output path (default stdout)")
+    p.add_argument("-o", "--output", help="output path (default: input with .txt)")
+    p.add_argument("--stdout", action="store_true", help="print decoded text instead of saving a file")
+    p.add_argument("--overwrite", action="store_true", help="replace explicit output after backing it up (never the input)")
     p.add_argument("--no-notes", action="store_true",
                    help="omit the per-key annotation comments")
     p.set_defaults(fn=cmd_decode)
@@ -2172,9 +2537,10 @@ def main(argv=None) -> int:
     p = sub.add_parser("encode", help="text -> save file (self-validated)")
     p.add_argument("input")
     p.add_argument("-o", "--output",
-                   help="output path (default: input with .sol/.hfxsave)")
+                   help="output path (default: input with .sol/.hfxsave; existing files get numbered names)")
+    p.add_argument("--overwrite", action="store_true", help="replace output after backing it up (never the input)")
     p.add_argument("--format", choices=("sol", "hfxsave"),
-                   help="container (default: output extension, then source format, then sol)")
+                   help="container (default: output extension, then source format, then hfxsave)")
     p.add_argument("--name",
                    help="LSO name for --format sol (default: read from the "
                         f"text header, else '{DEFAULT_LSO_NAME}')")
@@ -2188,7 +2554,9 @@ def main(argv=None) -> int:
     p.add_argument("--finish-tutorial", action="store_true",
                    help="mark intro and tutorial finished without advancing story")
     p.add_argument("--set-hero", action="append", default=[], metavar="NAME=LEVEL",
-                   help="set a named hero level (0..50); repeat as needed")
+                   help=f"set a named hero level (0..{MAX_LEVEL}, storage limit); repeat as needed")
+    p.add_argument("--set-card", action="append", default=[], metavar="ID=COUNT",
+                   help="set card ownership directly; repeat as needed")
     p.add_argument("--complete-through-battle", action="append", default=[],
                    metavar="ACT:BATTLE",
                    help="complete r8 battle and actual prerequisites (Acts 1..7)")

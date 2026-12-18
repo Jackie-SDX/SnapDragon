@@ -1,0 +1,560 @@
+[1] round-trip byte-identity
+  PASS decode fixture  (decoded research/hfx-backup/route-a/tests/fixtures/heroFighter)
+  PASS encode decoded text
+  PASS sol re-encode byte-identical to fixture
+  PASS encode .hfxsave
+  PASS decode .hfxsave  (decoded <test-temp>/fix.hfxsave: hfxsave, 52 keys -> /tmp/hfxsave)
+  PASS text identical across containers
+  PASS cross-convert byte-identical
+  PASS verify: round-trip OK
+  PASS verify: byte-identical yes
+[2] text format
+  PASS comments/trailing commas parsed  (warning: unknown key 'zz_probe': preserved by this tool; game behavior unverifie)
+  PASS duplicate key rejected
+  PASS int out of AMF3 range rejected
+  PASS failed encode writes no file
+[3] corrupt-input rejection
+  PASS associative array decoded
+  PASS associative array text preserves both sections
+  PASS associative array binary round-trip
+  PASS reject truncated  (error: length field 3588 != filesize-6 (2994): truncated or corrupt fi)
+  PASS reject bad-header  (error: unrecognized file: neither HFXSAVE1 magic nor 00 BF LSO header)
+  PASS reject bad-separator  (error: expected 0x00 element separator, found 0x99 [byte 245])
+  PASS reject bad-utf8  (error: invalid UTF-8 in string: 'utf-8' codec can't decode byte 0xff i)
+  PASS reject unknown-marker  (error: unknown AMF3 marker 0x42 [byte 3577])
+  PASS reject hfx-bad-magic  (error: unrecognized file: neither HFXSAVE1 magic nor 00 BF LSO header)
+  PASS reject hfx-truncated  (error: unexpected end of file [byte 10])
+  PASS reject dangling-strref  (error: string reference #63 out of range [byte 3572])
+  PASS reject dangling-objref  (error: object reference #0 out of range [byte 10])
+  PASS reject cyclic-graph  (error: cyclic reference in save graph (cannot be represented as text))
+  PASS reject assoc-truncated  (error: unexpected end of file [byte 21])
+  PASS reject sealed-object  (error: class-instance object (alias '', 1 sealed members) is not suppo)
+  PASS reject text unclosed  (error: line 500: expected ',' or '}', found '"')
+  PASS reject text bad-token  (error: line 498: cannot parse value starting with 'u')
+  PASS reject text trailing  (error: line 502: trailing content: 'junk')
+[4] U29 / int codec fuzz (incl. 3-byte branch)
+  PASS u29 round-trip 20010 values  (bad=[])
+  PASS amf3 int round-trip 20007 values  (bad=[])
+[5] edit simulation (unlock-everything scenario)
+  PASS encode edited save  (warning: advanced story progress with unfinished intro/tutorial flags;)
+  PASS edited save round-trips  (structure : OK)
+  PASS edited save: only expected tutorial warning
+  PASS edited gem == 1000000  (got 1000000)
+  PASS edited ham == 1009777  (got 1009777)
+  PASS edited act_reached == 6  (got 6)
+  PASS edited tutorial_done == 1  (got 1)
+  PASS pow_c[0:22]=50000, rest 0  (n=100)
+  PASS pow_lc[0:22]=255, rest 10  (n=100)
+  PASS stages rows 0-5 all 17, rest all 0  (rows=40)
+  PASS edited re-encode byte-stable
+[6] auto-fix gates (encode repairs, verify reports)
+  PASS bad gem/ham pair auto-fixed
+  PASS repaired gem/ham verifies, only tutorial warning remains  (  - advanced story progress with unfinished intro/tutorial flags; if H)
+  PASS setup: pow_lc head found
+  PASS demo level-cap clamp auto-fixed
+  PASS raised caps verify, only tutorial warning remains  (  - advanced story progress with unfinished intro/tutorial flags; if H)
+  PASS setup: cleared act-1 row found
+  PASS act/stages mismatch auto-fixed
+  PASS all-17 rows above act_reached still warned  (warning: advanced story progress with unfinished intro/tutorial flags; if HFX prompts for )
+  PASS unknown key warned  (warning: unknown key 'zz_extra': preserved by this tool; game behavior unverified
+warning:)
+  PASS wrong-length stages row warned  (warning: advanced story progress with unfinished intro/tutorial flags; if HFX prompts for )
+  PASS --strict refuses fix-needed save  (error: --strict: these would be auto-fixed before encoding (nothing written):
+  - gem/ham )
+  PASS --strict accepts clean save
+[7] adversarial break-file battery (error vs auto-fix)
+  PASS gem/ham swap repaired
+  PASS act 99 clamped to 40 + all rows cleared
+  PASS act -5 clamped to 0 (rows untouched)
+  PASS rows below act_reached filled with 17
+  PASS story act alone does not fabricate star-tier hero rewards
+  PASS reverse coherence: premium-path hero kept, no unlock note
+  PASS pow_c positive values preserved; negative values locked
+  PASS demo cap raised to hero level
+  PASS integral double coerced to int
+  PASS short stages padded back to 40 rows
+  PASS missing key rejected  (error: structural problems, nothing written:
+  - missing key 'gem' (required sav)
+  PASS reject str at int field  (error: structural problems, nothing written:
+  - gem: type str, expected int)
+  PASS reject int at str field  (error: structural problems, nothing written:
+  - player_name: type int, expected)
+  PASS reject bool at int field  (error: structural problems, nothing written:
+  - energy: type bool, expected int)
+  PASS reject int at bool field  (error: structural problems, nothing written:
+  - full_version: type int, expecte)
+  PASS reject fractional double at int field  (error: structural problems, nothing written:
+  - gem: 1.5 is not a whole number )
+  PASS short pow_c normalized with locked zeros
+  PASS short cards_num rejected  (error: structural problems, nothing written:
+  - cards_num has 10 entries, need )
+  PASS bad stages cell rejected  (error: structural problems, nothing written:
+  - stages[0][0]: type str, expecte)
+  PASS extra key: written + warned  (warning: unknown key 'zz_extra': preserved by this tool; game behavior unverifie)
+  PASS wrong row length: written + warned  (warning: stages[5] has 5 cells, expected 16)
+  PASS verify: structure OK on fixture
+  PASS verify: flags structure errors, exit 1  (structure : 1 error(s))
+  PASS compact genuine-style save verifies
+  PASS compact decode shows 100 editable slots
+  PASS compact decode labels three unlocked, nineteen locked and 78 spare
+  PASS annotated rendering does not mutate source
+  PASS named edit extends a short hero array
+  PASS named edit preserves existing raw XP and other locked slots
+  PASS three fractional numeric fields preserved
+  PASS named hero cap raised
+  PASS reject bool for dir_s
+  PASS reject bool for buttons_s
+  PASS reject bool for total_min
+[9] Phase 9 compatibility regressions
+  PASS extension selects HFXSAVE1 (Raye/card edit)
+  PASS HFXSAVE1 magic independent of decoder
+  PASS HFXSAVE1 verify succeeds
+  PASS verify rejects mislabeled SOL
+  PASS explicit conflicting format rejected
+  PASS default output follows decoded source format
+  PASS decode without-ann
+  PASS preserve absence without-ann
+  PASS decode without-iha
+  PASS preserve absence without-iha
+  PASS decode without-ann-iha
+  PASS preserve absence without-ann-iha
+  PASS mixed arrays, unknown keys and undefined preserved  (warning: unknown key 'new_field': preserved by this tool; game behavior unverified
+)
+  PASS unknown field warning is honest
+  PASS anonymous object trait and string references decoded
+  PASS associative string reference decoded
+  PASS cycle in associative array rejected
+  PASS explicit completion updates act, stage rows and tutorial
+  PASS finish tutorial without modifying act progress
+  PASS invalid completion rejected
+  PASS explicit Raye unlock does not invent act progress
+  PASS existing maxed proof is byte-identical
+  PASS existing maxed proof needs no repairs
+  PASS existing proof verify succeeds
+[10/12] Named heroes and verified r8 stage policy
+  PASS battle 5:3 completes earlier acts and selected counter
+  PASS battle completion applies known hero and tutorial consistency
+  PASS battle output verifies
+  PASS earlier or lower targets cannot regress existing progress
+  PASS manual later counter infers four prerequisite acts
+  PASS inference fills cross-mode prerequisites and tutorial flags
+  PASS default encode infers verified layout
+  PASS raw opt-out preserves manual cells without act inference
+  PASS strict mode refuses implicit prerequisite repair
+  PASS full marked row advances cleared-act count through that row
+  PASS completed-act inference works without any battle column
+  PASS one value of 17 does not imply complete act
+  PASS reject dynamic act without replacing existing file
+  PASS reject column too high without replacing existing file
+  PASS reject zero act without replacing existing file
+  PASS reject invalid battle without replacing existing file
+  PASS reject malformed target without replacing existing file
+  PASS reject column without command without replacing existing file
+  PASS reject unknown hero without replacing existing file
+  PASS reject out of range hero level without replacing existing file
+  PASS reject duplicate hero aliases without replacing existing file
+  PASS reject counter outside explicit policy
+  PASS reject ambiguous short row under counter policy
+  PASS named heroes unlock independently with correct indices and caps
+  PASS named edit preserves unrelated hero and card values
+  PASS dry run validates but does not replace existing save
+  PASS progress-diff reports exact raw cell and act changes
+  PASS progress-diff names changed heroes
+  PASS progress-diff identical saves reports no changes
+  PASS progress-diff rejects unreadable save
+[12] Verified r8 stage graph
+  PASS 316 actual rounds across seven static acts
+  PASS r8 Act 1 tutorial 1 closure/idempotence
+  PASS r8 Act 1 tutorial 2 closure/idempotence
+  PASS r8 Act 1 tutorial 3 closure/idempotence
+  PASS r8 Act 1 tutorial 4 closure/idempotence
+  PASS r8 Act 1 tutorial 5 closure/idempotence
+  PASS r8 Act 1 tutorial 6 closure/idempotence
+  PASS r8 Act 1 duel 1 closure/idempotence
+  PASS r8 Act 1 duel 2 closure/idempotence
+  PASS r8 Act 1 duel 3 closure/idempotence
+  PASS r8 Act 1 mission 1 closure/idempotence
+  PASS r8 Act 1 mission 2 closure/idempotence
+  PASS r8 Act 1 mission 3 closure/idempotence
+  PASS r8 Act 1 story 1 closure/idempotence
+  PASS r8 Act 1 battle 1 closure/idempotence
+  PASS r8 Act 1 battle 2 closure/idempotence
+  PASS r8 Act 1 battle 3 closure/idempotence
+  PASS r8 Act 1 training 1 closure/idempotence
+  PASS r8 Act 2 duel 1 closure/idempotence
+  PASS r8 Act 2 duel 2 closure/idempotence
+  PASS r8 Act 2 duel 3 closure/idempotence
+  PASS r8 Act 2 duel 4 closure/idempotence
+  PASS r8 Act 2 duel 5 closure/idempotence
+  PASS r8 Act 2 duel 6 closure/idempotence
+  PASS r8 Act 2 mission 1 closure/idempotence
+  PASS r8 Act 2 mission 2 closure/idempotence
+  PASS r8 Act 2 mission 3 closure/idempotence
+  PASS r8 Act 2 mission 4 closure/idempotence
+  PASS r8 Act 2 story 1 closure/idempotence
+  PASS r8 Act 2 battle 1 closure/idempotence
+  PASS r8 Act 2 battle 2 closure/idempotence
+  PASS r8 Act 2 battle 3 closure/idempotence
+  PASS r8 Act 2 battle 4 closure/idempotence
+  PASS r8 Act 2 tournament 1 closure/idempotence
+  PASS r8 Act 2 vs 1 closure/idempotence
+  PASS r8 Act 2 vs 2 closure/idempotence
+  PASS r8 Act 2 vs 3 closure/idempotence
+  PASS r8 Act 2 vs 4 closure/idempotence
+  PASS r8 Act 2 vs 5 closure/idempotence
+  PASS r8 Act 2 vs 6 closure/idempotence
+  PASS r8 Act 2 training 1 closure/idempotence
+  PASS r8 Act 3 duel 1 closure/idempotence
+  PASS r8 Act 3 duel 2 closure/idempotence
+  PASS r8 Act 3 duel 3 closure/idempotence
+  PASS r8 Act 3 duel 4 closure/idempotence
+  PASS r8 Act 3 duel 5 closure/idempotence
+  PASS r8 Act 3 duel 6 closure/idempotence
+  PASS r8 Act 3 duel 7 closure/idempotence
+  PASS r8 Act 3 duel 8 closure/idempotence
+  PASS r8 Act 3 duel 9 closure/idempotence
+  PASS r8 Act 3 duel 10 closure/idempotence
+  PASS r8 Act 3 duel 11 closure/idempotence
+  PASS r8 Act 3 duel 12 closure/idempotence
+  PASS r8 Act 3 mission 1 closure/idempotence
+  PASS r8 Act 3 mission 2 closure/idempotence
+  PASS r8 Act 3 mission 3 closure/idempotence
+  PASS r8 Act 3 mission 4 closure/idempotence
+  PASS r8 Act 3 mission 5 closure/idempotence
+  PASS r8 Act 3 mission 6 closure/idempotence
+  PASS r8 Act 3 story 1 closure/idempotence
+  PASS r8 Act 3 battle 1 closure/idempotence
+  PASS r8 Act 3 battle 2 closure/idempotence
+  PASS r8 Act 3 battle 3 closure/idempotence
+  PASS r8 Act 3 battle 4 closure/idempotence
+  PASS r8 Act 3 battle 5 closure/idempotence
+  PASS r8 Act 3 battle 6 closure/idempotence
+  PASS r8 Act 3 tournament 1 closure/idempotence
+  PASS r8 Act 3 vs 1 closure/idempotence
+  PASS r8 Act 3 vs 2 closure/idempotence
+  PASS r8 Act 3 vs 3 closure/idempotence
+  PASS r8 Act 3 vs 4 closure/idempotence
+  PASS r8 Act 3 vs 5 closure/idempotence
+  PASS r8 Act 3 vs 6 closure/idempotence
+  PASS r8 Act 3 vs 7 closure/idempotence
+  PASS r8 Act 3 vs 8 closure/idempotence
+  PASS r8 Act 3 vs 9 closure/idempotence
+  PASS r8 Act 3 vs 10 closure/idempotence
+  PASS r8 Act 3 vs 11 closure/idempotence
+  PASS r8 Act 3 vs 12 closure/idempotence
+  PASS r8 Act 3 training 1 closure/idempotence
+  PASS r8 Act 4 duel 1 closure/idempotence
+  PASS r8 Act 4 duel 2 closure/idempotence
+  PASS r8 Act 4 duel 3 closure/idempotence
+  PASS r8 Act 4 duel 4 closure/idempotence
+  PASS r8 Act 4 duel 5 closure/idempotence
+  PASS r8 Act 4 duel 6 closure/idempotence
+  PASS r8 Act 4 duel 7 closure/idempotence
+  PASS r8 Act 4 duel 8 closure/idempotence
+  PASS r8 Act 4 duel 9 closure/idempotence
+  PASS r8 Act 4 duel 10 closure/idempotence
+  PASS r8 Act 4 duel 11 closure/idempotence
+  PASS r8 Act 4 duel 12 closure/idempotence
+  PASS r8 Act 4 duel 13 closure/idempotence
+  PASS r8 Act 4 duel 14 closure/idempotence
+  PASS r8 Act 4 duel 15 closure/idempotence
+  PASS r8 Act 4 duel 16 closure/idempotence
+  PASS r8 Act 4 mission 1 closure/idempotence
+  PASS r8 Act 4 mission 2 closure/idempotence
+  PASS r8 Act 4 mission 3 closure/idempotence
+  PASS r8 Act 4 mission 4 closure/idempotence
+  PASS r8 Act 4 mission 5 closure/idempotence
+  PASS r8 Act 4 mission 6 closure/idempotence
+  PASS r8 Act 4 mission 7 closure/idempotence
+  PASS r8 Act 4 mission 8 closure/idempotence
+  PASS r8 Act 4 mission 9 closure/idempotence
+  PASS r8 Act 4 mission 10 closure/idempotence
+  PASS r8 Act 4 mission 11 closure/idempotence
+  PASS r8 Act 4 mission 12 closure/idempotence
+  PASS r8 Act 4 story 1 closure/idempotence
+  PASS r8 Act 4 battle 1 closure/idempotence
+  PASS r8 Act 4 battle 2 closure/idempotence
+  PASS r8 Act 4 battle 3 closure/idempotence
+  PASS r8 Act 4 battle 4 closure/idempotence
+  PASS r8 Act 4 battle 5 closure/idempotence
+  PASS r8 Act 4 battle 6 closure/idempotence
+  PASS r8 Act 4 battle 7 closure/idempotence
+  PASS r8 Act 4 battle 8 closure/idempotence
+  PASS r8 Act 4 tournament 1 closure/idempotence
+  PASS r8 Act 4 vs 1 closure/idempotence
+  PASS r8 Act 4 vs 2 closure/idempotence
+  PASS r8 Act 4 vs 3 closure/idempotence
+  PASS r8 Act 4 vs 4 closure/idempotence
+  PASS r8 Act 4 vs 5 closure/idempotence
+  PASS r8 Act 4 vs 6 closure/idempotence
+  PASS r8 Act 4 vs 7 closure/idempotence
+  PASS r8 Act 4 vs 8 closure/idempotence
+  PASS r8 Act 4 vs 9 closure/idempotence
+  PASS r8 Act 4 vs 10 closure/idempotence
+  PASS r8 Act 4 vs 11 closure/idempotence
+  PASS r8 Act 4 vs 12 closure/idempotence
+  PASS r8 Act 4 vs 13 closure/idempotence
+  PASS r8 Act 4 vs 14 closure/idempotence
+  PASS r8 Act 4 vs 15 closure/idempotence
+  PASS r8 Act 4 vs 16 closure/idempotence
+  PASS r8 Act 4 training 1 closure/idempotence
+  PASS r8 Act 5 duel 1 closure/idempotence
+  PASS r8 Act 5 duel 2 closure/idempotence
+  PASS r8 Act 5 duel 3 closure/idempotence
+  PASS r8 Act 5 duel 4 closure/idempotence
+  PASS r8 Act 5 duel 5 closure/idempotence
+  PASS r8 Act 5 duel 6 closure/idempotence
+  PASS r8 Act 5 duel 7 closure/idempotence
+  PASS r8 Act 5 duel 8 closure/idempotence
+  PASS r8 Act 5 duel 9 closure/idempotence
+  PASS r8 Act 5 duel 10 closure/idempotence
+  PASS r8 Act 5 duel 11 closure/idempotence
+  PASS r8 Act 5 duel 12 closure/idempotence
+  PASS r8 Act 5 duel 13 closure/idempotence
+  PASS r8 Act 5 duel 14 closure/idempotence
+  PASS r8 Act 5 duel 15 closure/idempotence
+  PASS r8 Act 5 duel 16 closure/idempotence
+  PASS r8 Act 5 mission 1 closure/idempotence
+  PASS r8 Act 5 mission 2 closure/idempotence
+  PASS r8 Act 5 mission 3 closure/idempotence
+  PASS r8 Act 5 mission 4 closure/idempotence
+  PASS r8 Act 5 mission 5 closure/idempotence
+  PASS r8 Act 5 mission 6 closure/idempotence
+  PASS r8 Act 5 mission 7 closure/idempotence
+  PASS r8 Act 5 mission 8 closure/idempotence
+  PASS r8 Act 5 mission 9 closure/idempotence
+  PASS r8 Act 5 mission 10 closure/idempotence
+  PASS r8 Act 5 mission 11 closure/idempotence
+  PASS r8 Act 5 mission 12 closure/idempotence
+  PASS r8 Act 5 story 1 closure/idempotence
+  PASS r8 Act 5 battle 1 closure/idempotence
+  PASS r8 Act 5 battle 2 closure/idempotence
+  PASS r8 Act 5 battle 3 closure/idempotence
+  PASS r8 Act 5 battle 4 closure/idempotence
+  PASS r8 Act 5 battle 5 closure/idempotence
+  PASS r8 Act 5 battle 6 closure/idempotence
+  PASS r8 Act 5 battle 7 closure/idempotence
+  PASS r8 Act 5 battle 8 closure/idempotence
+  PASS r8 Act 5 battle 9 closure/idempotence
+  PASS r8 Act 5 tournament 1 closure/idempotence
+  PASS r8 Act 5 vs 1 closure/idempotence
+  PASS r8 Act 5 vs 2 closure/idempotence
+  PASS r8 Act 5 vs 3 closure/idempotence
+  PASS r8 Act 5 vs 4 closure/idempotence
+  PASS r8 Act 5 vs 5 closure/idempotence
+  PASS r8 Act 5 vs 6 closure/idempotence
+  PASS r8 Act 5 vs 7 closure/idempotence
+  PASS r8 Act 5 vs 8 closure/idempotence
+  PASS r8 Act 5 vs 9 closure/idempotence
+  PASS r8 Act 5 vs 10 closure/idempotence
+  PASS r8 Act 5 vs 11 closure/idempotence
+  PASS r8 Act 5 vs 12 closure/idempotence
+  PASS r8 Act 5 vs 13 closure/idempotence
+  PASS r8 Act 5 vs 14 closure/idempotence
+  PASS r8 Act 5 vs 15 closure/idempotence
+  PASS r8 Act 5 vs 16 closure/idempotence
+  PASS r8 Act 5 training 1 closure/idempotence
+  PASS r8 Act 6 duel 1 closure/idempotence
+  PASS r8 Act 6 duel 2 closure/idempotence
+  PASS r8 Act 6 duel 3 closure/idempotence
+  PASS r8 Act 6 duel 4 closure/idempotence
+  PASS r8 Act 6 duel 5 closure/idempotence
+  PASS r8 Act 6 duel 6 closure/idempotence
+  PASS r8 Act 6 duel 7 closure/idempotence
+  PASS r8 Act 6 duel 8 closure/idempotence
+  PASS r8 Act 6 duel 9 closure/idempotence
+  PASS r8 Act 6 duel 10 closure/idempotence
+  PASS r8 Act 6 duel 11 closure/idempotence
+  PASS r8 Act 6 duel 12 closure/idempotence
+  PASS r8 Act 6 duel 13 closure/idempotence
+  PASS r8 Act 6 duel 14 closure/idempotence
+  PASS r8 Act 6 duel 15 closure/idempotence
+  PASS r8 Act 6 duel 16 closure/idempotence
+  PASS r8 Act 6 mission 1 closure/idempotence
+  PASS r8 Act 6 mission 2 closure/idempotence
+  PASS r8 Act 6 mission 3 closure/idempotence
+  PASS r8 Act 6 mission 4 closure/idempotence
+  PASS r8 Act 6 mission 5 closure/idempotence
+  PASS r8 Act 6 mission 6 closure/idempotence
+  PASS r8 Act 6 mission 7 closure/idempotence
+  PASS r8 Act 6 mission 8 closure/idempotence
+  PASS r8 Act 6 mission 9 closure/idempotence
+  PASS r8 Act 6 mission 10 closure/idempotence
+  PASS r8 Act 6 mission 11 closure/idempotence
+  PASS r8 Act 6 mission 12 closure/idempotence
+  PASS r8 Act 6 story 1 closure/idempotence
+  PASS r8 Act 6 battle 1 closure/idempotence
+  PASS r8 Act 6 battle 2 closure/idempotence
+  PASS r8 Act 6 battle 3 closure/idempotence
+  PASS r8 Act 6 battle 4 closure/idempotence
+  PASS r8 Act 6 battle 5 closure/idempotence
+  PASS r8 Act 6 battle 6 closure/idempotence
+  PASS r8 Act 6 battle 7 closure/idempotence
+  PASS r8 Act 6 battle 8 closure/idempotence
+  PASS r8 Act 6 battle 9 closure/idempotence
+  PASS r8 Act 6 battle 10 closure/idempotence
+  PASS r8 Act 6 battle 11 closure/idempotence
+  PASS r8 Act 6 battle 12 closure/idempotence
+  PASS r8 Act 6 tournament 1 closure/idempotence
+  PASS r8 Act 6 vs 1 closure/idempotence
+  PASS r8 Act 6 vs 2 closure/idempotence
+  PASS r8 Act 6 vs 3 closure/idempotence
+  PASS r8 Act 6 vs 4 closure/idempotence
+  PASS r8 Act 6 vs 5 closure/idempotence
+  PASS r8 Act 6 vs 6 closure/idempotence
+  PASS r8 Act 6 vs 7 closure/idempotence
+  PASS r8 Act 6 vs 8 closure/idempotence
+  PASS r8 Act 6 vs 9 closure/idempotence
+  PASS r8 Act 6 vs 10 closure/idempotence
+  PASS r8 Act 6 vs 11 closure/idempotence
+  PASS r8 Act 6 vs 12 closure/idempotence
+  PASS r8 Act 6 vs 13 closure/idempotence
+  PASS r8 Act 6 vs 14 closure/idempotence
+  PASS r8 Act 6 vs 15 closure/idempotence
+  PASS r8 Act 6 vs 16 closure/idempotence
+  PASS r8 Act 6 training 1 closure/idempotence
+  PASS r8 Act 7 duel 1 closure/idempotence
+  PASS r8 Act 7 duel 2 closure/idempotence
+  PASS r8 Act 7 duel 3 closure/idempotence
+  PASS r8 Act 7 duel 4 closure/idempotence
+  PASS r8 Act 7 duel 5 closure/idempotence
+  PASS r8 Act 7 duel 6 closure/idempotence
+  PASS r8 Act 7 duel 7 closure/idempotence
+  PASS r8 Act 7 duel 8 closure/idempotence
+  PASS r8 Act 7 duel 9 closure/idempotence
+  PASS r8 Act 7 duel 10 closure/idempotence
+  PASS r8 Act 7 duel 11 closure/idempotence
+  PASS r8 Act 7 duel 12 closure/idempotence
+  PASS r8 Act 7 duel 13 closure/idempotence
+  PASS r8 Act 7 duel 14 closure/idempotence
+  PASS r8 Act 7 duel 15 closure/idempotence
+  PASS r8 Act 7 duel 16 closure/idempotence
+  PASS r8 Act 7 mission 1 closure/idempotence
+  PASS r8 Act 7 mission 2 closure/idempotence
+  PASS r8 Act 7 mission 3 closure/idempotence
+  PASS r8 Act 7 mission 4 closure/idempotence
+  PASS r8 Act 7 mission 5 closure/idempotence
+  PASS r8 Act 7 mission 6 closure/idempotence
+  PASS r8 Act 7 mission 7 closure/idempotence
+  PASS r8 Act 7 mission 8 closure/idempotence
+  PASS r8 Act 7 mission 9 closure/idempotence
+  PASS r8 Act 7 mission 10 closure/idempotence
+  PASS r8 Act 7 mission 11 closure/idempotence
+  PASS r8 Act 7 mission 12 closure/idempotence
+  PASS r8 Act 7 mission 13 closure/idempotence
+  PASS r8 Act 7 mission 14 closure/idempotence
+  PASS r8 Act 7 mission 15 closure/idempotence
+  PASS r8 Act 7 mission 16 closure/idempotence
+  PASS r8 Act 7 story 1 closure/idempotence
+  PASS r8 Act 7 battle 1 closure/idempotence
+  PASS r8 Act 7 battle 2 closure/idempotence
+  PASS r8 Act 7 battle 3 closure/idempotence
+  PASS r8 Act 7 battle 4 closure/idempotence
+  PASS r8 Act 7 battle 5 closure/idempotence
+  PASS r8 Act 7 battle 6 closure/idempotence
+  PASS r8 Act 7 battle 7 closure/idempotence
+  PASS r8 Act 7 battle 8 closure/idempotence
+  PASS r8 Act 7 battle 9 closure/idempotence
+  PASS r8 Act 7 battle 10 closure/idempotence
+  PASS r8 Act 7 battle 11 closure/idempotence
+  PASS r8 Act 7 battle 12 closure/idempotence
+  PASS r8 Act 7 battle 13 closure/idempotence
+  PASS r8 Act 7 battle 14 closure/idempotence
+  PASS r8 Act 7 battle 15 closure/idempotence
+  PASS r8 Act 7 battle 16 closure/idempotence
+  PASS r8 Act 7 tournament 1 closure/idempotence
+  PASS r8 Act 7 vs 1 closure/idempotence
+  PASS r8 Act 7 vs 2 closure/idempotence
+  PASS r8 Act 7 vs 3 closure/idempotence
+  PASS r8 Act 7 vs 4 closure/idempotence
+  PASS r8 Act 7 vs 5 closure/idempotence
+  PASS r8 Act 7 vs 6 closure/idempotence
+  PASS r8 Act 7 vs 7 closure/idempotence
+  PASS r8 Act 7 vs 8 closure/idempotence
+  PASS r8 Act 7 vs 9 closure/idempotence
+  PASS r8 Act 7 vs 10 closure/idempotence
+  PASS r8 Act 7 vs 11 closure/idempotence
+  PASS r8 Act 7 vs 12 closure/idempotence
+  PASS r8 Act 7 vs 13 closure/idempotence
+  PASS r8 Act 7 vs 14 closure/idempotence
+  PASS r8 Act 7 vs 15 closure/idempotence
+  PASS r8 Act 7 vs 16 closure/idempotence
+  PASS r8 Act 7 training 1 closure/idempotence
+  PASS stage plan exposes duel 5 mission 3 vs 5
+  PASS story gate includes all competitive modes and tier 6 reward
+  PASS story completion advances act and leaves later rows alone
+  PASS final battle does not itself clear story act
+  PASS bounds reflect actual nine battles
+  PASS independent hero selection survives prerequisite completion
+[15] Final editor: sparse indexed arrays, editable comments and safe filenames
+  PASS default decode creates text  (decoded <test-temp>/final-editor/fresh.hfxsave: hfxsave, 54 keys -> <test-temp>/final-editor/fresh.txt (23569 chars)
+)
+  PASS sparse numeric keys restored to correct hero slots
+  PASS all 22 hero labels, 78 spare slots and 100 caps displayed
+  PASS fractional XP and settings retained on decode
+  PASS default decode collision uses numbered output
+  PASS legacy mixed-array and card-comment edit encodes  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 200); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS legacy duplicate numeric hero keys collapsed; higher values retained
+  PASS all seven comment-only card edits stored in binary
+  PASS hero caps synchronized including uncapped sentinel above 255
+  PASS all other keys preserved including nested associative caches
+  PASS redecode displays restored heroes and cards
+  PASS second encode byte-identical after recovery
+  PASS verify recovered save
+  PASS card-comment  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 200); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS card-comment persists after decode
+  PASS card-number  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 200); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS card-number persists after decode
+  PASS card-zero  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 200); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS card-zero persists after decode
+  PASS card-higher  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 200); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS card-higher persists after decode
+  PASS card-strict-conflict  (error: card id 14: conflicting edits (40 vs 75); --strict refuses ambiguity
+)
+  PASS card-invalid-fraction  (error: card id 14: use a whole nonnegative count followed by 'owned'
+)
+  PASS card-invalid-negative  (error: card id 14: negative count is not valid
+)
+  PASS card-explicit-override  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 200); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS card-explicit-override persists after decode
+  PASS hero-comment  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 300); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS hero-comment persists after decode
+  PASS hero-number  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 120); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS hero-number persists after decode
+  PASS hero-shortcut  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 300); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS hero-shortcut persists after decode
+  PASS hero-higher  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 300); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS hero-higher persists after decode
+  PASS hero-lock  (warning: High-level heroes: livermore (level 120), saws (level 400); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS hero-lock persists after decode
+  PASS hero-invalid-fraction  (error: azrael: use 'locked' or an integer 'level N' in the hero comment (no decimal levels)
+)
+  PASS hero-strict-conflict  (error: azrael: conflicting edits: pow_c=100000, comment=300000; --strict refuses ambiguity
+)
+  PASS hero-explicit-override  (warning: High-level heroes: livermore (level 120), saws (level 400), azrael (level 300); level 105+ damage overflow affected older APKs. User tested level 200 successfully in a patched build; other builds/levels may differ. Values preserved.
+)
+  PASS hero-explicit-override persists after decode
+  PASS sparse cards and heroes keep nonnumeric associative properties
+  PASS mixed arrays support both comment edits
+  PASS wrong binary suffix corrected
+  PASS wrong text suffix corrected
+  PASS explicit output collision numbered without overwrite
+  PASS dry run creates neither output nor backup
+  PASS explicit overwrite backs up destination
+  PASS original binary never modified
+  PASS stdout option preserved
+  PASS max proof full CLI round-trip byte-identical
+
+TESTS: 517 passed, 0 failed
+

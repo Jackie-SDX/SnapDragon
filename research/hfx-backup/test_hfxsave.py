@@ -52,6 +52,11 @@ def check(name: str, cond: bool, detail: str = "") -> bool:
 
 
 def tool(*args: str) -> subprocess.CompletedProcess:
+    # Historical suite intentionally reuses explicit output paths.
+    if args and args[0] in ("encode", "decode") and "-o" in args:
+        dest = args[args.index("-o")+1]
+        if os.path.exists(dest):
+            args = (*args, "--overwrite")
     return subprocess.run([sys.executable, TOOL, *args],
                           capture_output=True, text=True)
 
@@ -450,9 +455,9 @@ def main() -> int:
                                         s["pow_c"].__setitem__(1, -1000),
                                         s["pow_c"].__setitem__(2, 999999)))
     g = decoded(outp)
-    check("pow_c clamped into 0..50000 on whole levels",
-          r.returncode == 0 and g["pow_c"][0] == 50000
-          and g["pow_c"][1] == 0 and g["pow_c"][2] == 50000)
+    check("pow_c positive values preserved; negative values locked",
+          r.returncode == 0 and g["pow_c"][0] == 50500
+          and g["pow_c"][1] == 0 and g["pow_c"][2] == 999999)
     r, outp = run("a_demo", lambda s: (s.__setitem__("full_version", False),
                                        s["pow_lc"].__setitem__(0, 1),
                                        s["pow_c"].__setitem__(0, 50000)))
@@ -491,9 +496,10 @@ def main() -> int:
               and not os.path.exists(outp), r.stderr.strip()[:80])
     r, outp = run("e_shortpow",
                   lambda s: s.__setitem__("pow_c", s["pow_c"][:5]))
-    check("short pow_c rejected",
-          r.returncode != 0 and "pow_c has 5 entries" in r.stderr
-          and not os.path.exists(outp), r.stderr.strip()[:80])
+    g = H.decode(open(outp, "rb").read(), "sol")[1] if r.returncode == 0 else {}
+    check("short pow_c normalized with locked zeros",
+          r.returncode == 0 and len(g["pow_c"]) >= H.HERO_SLOTS
+          and g["pow_c"][5:22] == [0]*17, r.stderr.strip()[:80])
     r, outp = run("e_shortcards",
                   lambda s: s.__setitem__("cards_num", s["cards_num"][:10]))
     check("short cards_num rejected",
@@ -528,6 +534,44 @@ def main() -> int:
           and "expected int" in r.stdout,
           r.stdout.splitlines()[3][:70] if len(r.stdout.splitlines()) > 3
           else "")
+
+    # Compact hero arrays and real fractional gameplay/UI fields.
+    import copy
+    compact = copy.deepcopy(H.decode(fixture_bytes, "sol")[1])
+    compact["pow_c"] = [2101, 2643, 2661]
+    compact["tutorial_done"] = 10
+    compact["intro_done"] = True
+    compact["dir_s"] = 0.8796835129500264
+    compact["buttons_s"] = 0.8128447743370869
+    compact["total_min"] = 3.006060606060606
+    compact_in = os.path.join(tmp, "compact.hfxsave")
+    compact_txt = os.path.join(tmp, "compact.txt")
+    compact_out = os.path.join(tmp, "compact-edited.hfxsave")
+    open(compact_in, "wb").write(H.encode(compact, "hfxsave"))
+    r = tool("verify", compact_in)
+    check("compact genuine-style save verifies", r.returncode == 0, r.stderr)
+    r = tool("decode", compact_in, "-o", compact_txt)
+    displayed = open(compact_txt, encoding="utf-8").read()
+    check("compact decode shows 100 editable slots",
+          r.returncode == 0 and H.parse_text(displayed)["pow_c"] == [2101,2643,2661]+[0]*97)
+    check("compact decode labels three unlocked, nineteen locked and 78 spare",
+          displayed.count("): level 2 (+") == 3 and displayed.count("): locked") == 19 and displayed.count("# spare slot (no hero)") == 78)
+    check("annotated rendering does not mutate source", len(compact["pow_c"]) == 3)
+    raw_txt = os.path.join(tmp, "compact-raw.txt")
+    open(raw_txt, "w", encoding="utf-8").write(H.render_text(compact, compact_in, "hfxsave", None, notes=False))
+    r = tool("encode", raw_txt, "--no-progress-inference", "--set-hero", "azrael=25", "-o", compact_out)
+    check("named edit extends a short hero array", r.returncode == 0, r.stderr)
+    if r.returncode == 0:
+        c = H.decode(open(compact_out, "rb").read(), "hfxsave")[1]
+        check("named edit preserves existing raw XP and other locked slots",
+              c["pow_c"] == [2101,2643,2661]+[0]*18+[25000]+[0]*78)
+        check("three fractional numeric fields preserved",
+              all(H.deep_equal(c[k], compact[k]) for k in ("dir_s","buttons_s","total_min")))
+        check("named hero cap raised", c["pow_lc"][21] >= 25)
+    for key in ("dir_s","buttons_s","total_min"):
+        broken = copy.deepcopy(compact)
+        broken[key] = True
+        check("reject bool for "+key, any(key in e for e in H.validate_schema(broken)))
 
     # ---------------------------------------------------------------- 9
     print("[9] Phase 9 compatibility regressions")
@@ -730,7 +774,7 @@ def main() -> int:
         ("malformed target", ["--complete-through-battle","five:3","--battle-column","4"]),
         ("column without command", ["--battle-column","4"]),
         ("unknown hero", ["--set-hero","unknown=1"]),
-        ("out of range hero level", ["--set-hero","raye=51"]),
+        ("out of range hero level", ["--set-hero","raye=268436"]),
         ("duplicate hero aliases", ["--set-hero","heater=1","--set-hero","hester=2"]),
     ):
         r = tool("encode", src, *flags, "-o", str(dest3))
@@ -830,6 +874,185 @@ def main() -> int:
     h=H.decode_hfxsave(dest4.read_bytes())
     check("independent hero selection survives prerequisite completion",
           r.returncode==0 and h["pow_c"][21]==50000 and h["act_reached"]==4)
+
+    # ---------------------------------------------------------------- 15
+    print("[15] Final editor: sparse indexed arrays, editable comments and safe filenames")
+    # Synthetic equivalents of user-reported exports; no account data or
+    # private saves are required. Keep nested non-gameplay arrays untouched.
+    gp = Path(tmp) / "final-editor"
+    gp.mkdir()
+    def guard_cli(*args):
+        # Unlike the historical helper, NEVER add --overwrite automatically.
+        return subprocess.run([sys.executable, TOOL, *map(str, args)],
+                              capture_output=True, text=True)
+    def get_save(path):
+        return H.decode_hfxsave(path.read_bytes())
+    sparse = copy.deepcopy(base)
+    sparse["pow_c"] = H.AmfArray([2604, 2643, 2661, 12000],
+                                  {"18": 120000, "21": 200000})
+    sparse["pow_lc"] = [-1, 5, 6] + [10]*97
+    sparse["cards_num"] = [1,1,1,1,0,0,0,2]+[0]*12
+    sparse["full_version"] = True
+    sparse["tutorial_done"] = 10
+    sparse["intro_done"] = True
+    sparse["act_reached"] = 0
+    sparse["stages"] = [[0]*16 for _ in range(40)]
+    sparse["current_lang"] = "en"
+    sparse["music_on"] = True
+    sparse["dir_s"] = 0.8796835129500264
+    sparse["buttons_s"] = 0.8128447743370869
+    sparse["total_min"] = 5.832323232323233
+    sparse["stage_lv"] = [H.AmfArray([], {"1": H.AmfArray([], {"1": 58845})})]
+    source = gp / "fresh.hfxsave"
+    source.write_bytes(H.encode_hfxsave(sparse))
+    original_bytes = source.read_bytes()
+    r = guard_cli("decode", source)
+    fresh = gp / "fresh.txt"
+    check("default decode creates text", r.returncode == 0 and fresh.exists(), r.stderr)
+    txt = fresh.read_text(encoding="utf-8")
+    view = H.parse_text(txt)
+    check("sparse numeric keys restored to correct hero slots",
+          len(view["pow_c"]) == 100 and view["pow_c"][18] == 120000
+          and view["pow_c"][21] == 200000 and not getattr(view["pow_c"], "assoc", {}))
+    check("all 22 hero labels, 78 spare slots and 100 caps displayed",
+          txt.count("# spare slot (no hero)") == 78 and len(view["pow_lc"]) == 100
+          and "hero 22 (azrael): level 200" in txt
+          and "hero 19 (livermore): level 120" in txt
+          and "hero 5 (taylor): locked" in txt)
+    check("fractional XP and settings retained on decode",
+          view["pow_c"][:3] == [2604,2643,2661] and
+          all(H.deep_equal(view[k], sparse[k]) for k in ("dir_s","buttons_s","total_min","stage_lv")))
+    r = guard_cli("decode", source)
+    check("default decode collision uses numbered output",
+          r.returncode == 0 and (gp/"fresh(1).txt").read_bytes() == fresh.read_bytes())
+    # The previous decoder produced this mixed padded representation and stale labels.
+    old = copy.deepcopy(sparse)
+    old["pow_c"] = H.AmfArray(list(sparse["pow_c"])+[0]*96, dict(sparse["pow_c"].assoc))
+    for idx, value in ((14,10000),(15,60000),(18,50000),(20,400000),(21,30000)):
+        old["pow_c"][idx] = value
+    # Render raw associative structure without the new normalization/baseline.
+    oldtxt = H.render_text(old, "synthetic.hfxsave", "hfxsave", None, notes=False)
+    # Replace only the raw pow_c and card blocks with old annotated syntax.
+    def replace_vector(text, key, lines):
+        import re
+        pat = r'(?ms)^  "'+key+r'": (?:array\(\{.*?^  \]\)|\[.*?^  \]|\[[^\n]*\]),'
+        result, n = re.subn(pat, lambda _: lines, text, count=1)
+        assert n == 1, key
+        return result
+    lines = ['  "pow_c": array({', '    "18": 120000,', '    "21": 200000,', '  }, [']
+    for i,v in enumerate(old["pow_c"]):
+        note = H._note_pow_c(i, v if i < 4 else 0)
+        lines.append(f"    {v}"+("," if i<99 else "")+f"  # {note}")
+    lines.append("  ]),")
+    oldtxt = replace_vector(oldtxt, "pow_c", "\n".join(lines))
+    wants = {9:90,11:90,12:90,14:30,17:5460,18:990,19:90}
+    lines = ['  "cards_num": [']
+    for i,v in enumerate(old["cards_num"]):
+        lines.append(f"    {v}"+("," if i<19 else "")+f"  # card id {i}: {wants.get(i,v)} owned")
+    lines.append("  ],")
+    oldtxt = replace_vector(oldtxt, "cards_num", "\n".join(lines))
+    edited_text = gp/"legacy.txt"; edited_text.write_text(oldtxt,encoding="utf-8")
+    r = guard_cli("encode",edited_text)
+    result = gp/"legacy.hfxsave"
+    check("legacy mixed-array and card-comment edit encodes",r.returncode==0 and result.exists(),r.stderr)
+    fixed = get_save(result)
+    check("legacy duplicate numeric hero keys collapsed; higher values retained",
+          [fixed["pow_c"][i] for i in (14,15,18,20,21)] == [10000,60000,120000,400000,200000]
+          and not getattr(fixed["pow_c"],"assoc",{}))
+    check("all seven comment-only card edits stored in binary",
+          all(fixed["cards_num"][i] == n for i,n in wants.items()))
+    check("hero caps synchronized including uncapped sentinel above 255",
+          [fixed["pow_lc"][i] for i in (3,15,18,20,21)] == [12,60,120,255,200])
+    check("all other keys preserved including nested associative caches",
+          all(H.deep_equal(v,fixed[k]) for k,v in old.items()
+              if k not in ("pow_c","pow_lc","cards_num")))
+    r = guard_cli("decode",result)
+    actual = gp/"legacy(1).txt"
+    refreshed = actual.read_text(encoding="utf-8")
+    check("redecode displays restored heroes and cards",
+          r.returncode==0 and "200000,  # hero 22 (azrael): level 200" in refreshed
+          and "5460,  # card id 17: 5460 owned" in refreshed)
+    r = guard_cli("encode",actual)
+    check("second encode byte-identical after recovery",
+          r.returncode==0 and (gp/"legacy(1).hfxsave").read_bytes()==result.read_bytes())
+    check("verify recovered save",guard_cli("verify",result).returncode==0)
+    # Test edit-aware comments with their original-value baselines.
+    def edit_guard(label, old_line, new_line, key, index, expected, flags=(), valid=True):
+        inp=gp/(label+".txt"); out=gp/(label+".hfxsave")
+        assert old_line in refreshed, old_line
+        inp.write_text(refreshed.replace(old_line,new_line,1),encoding="utf-8")
+        run=guard_cli("encode",inp,*flags)
+        if not valid:
+            check(label,run.returncode!=0 and not out.exists(),run.stderr)
+            return
+        check(label,run.returncode==0 and out.exists() and get_save(out)[key][index]==expected,run.stderr)
+        run=guard_cli("decode",out)
+        decoded=H.parse_text((gp/(label+"(1).txt")).read_text(encoding="utf-8"))
+        check(label+" persists after decode",run.returncode==0 and decoded[key][index]==expected)
+    cardline="30,  # card id 14: 30 owned"
+    edit_guard("card-comment",cardline,"30,  # card id 14: 70 owned","cards_num",14,70)
+    edit_guard("card-number",cardline,"80,  # card id 14: 30 owned","cards_num",14,80)
+    edit_guard("card-zero",cardline,"30,  # card id 14: 0 owned","cards_num",14,0)
+    edit_guard("card-higher",cardline,"40,  # card id 14: 75 owned","cards_num",14,75)
+    edit_guard("card-strict-conflict",cardline,"40,  # card id 14: 75 owned","cards_num",14,0,("--strict",),False)
+    edit_guard("card-invalid-fraction",cardline,"30,  # card id 14: 12.5 owned","cards_num",14,0,(),False)
+    edit_guard("card-invalid-negative",cardline,"30,  # card id 14: -1 owned","cards_num",14,0,(),False)
+    edit_guard("card-explicit-override",cardline,cardline,"cards_num",14,0,("--set-card","14=0"))
+    hero="200000,  # hero 22 (azrael): level 200"
+    edit_guard("hero-comment",hero,"200000,  # hero 22 (azrael): level 300","pow_c",21,300000)
+    edit_guard("hero-number",hero,"120000,  # hero 22 (azrael): level 200","pow_c",21,120000)
+    edit_guard("hero-shortcut",hero,"300,  # hero 22 (azrael): level 200","pow_c",21,300000)
+    edit_guard("hero-higher",hero,"100000,  # hero 22 (azrael): level 300","pow_c",21,300000)
+    edit_guard("hero-lock",hero,"200000,  # hero 22 (azrael): locked","pow_c",21,0)
+    edit_guard("hero-invalid-fraction",hero,"200000,  # hero 22 (azrael): level 12.5","pow_c",21,0,(),False)
+    edit_guard("hero-strict-conflict",hero,"100000,  # hero 22 (azrael): level 300","pow_c",21,0,("--strict",),False)
+    edit_guard("hero-explicit-override",hero,hero,"pow_c",21,300000,("--set-hero","azrael=300"))
+    # Mixed associative properties unrelated to numeric indexing survive.
+    mixed = copy.deepcopy(fixed)
+    mixed["cards_num"] = H.AmfArray([1,1,1,1],{"17":5460,"18":990,"19":90,"custom":True})
+    mixed["pow_c"] = H.AmfArray([2604,2643,2661,12000],{"18":120000,"21":200000,"custom":"keep"})
+    mi=gp/"mixed-sparse.hfxsave";mi.write_bytes(H.encode_hfxsave(mixed))
+    r=guard_cli("decode",mi)
+    mt=gp/"mixed-sparse.txt"
+    mr=H.parse_text(mt.read_text(encoding="utf-8"))
+    check("sparse cards and heroes keep nonnumeric associative properties",
+          r.returncode==0 and mr["cards_num"][17:20]==[5460,990,90]
+          and mr["pow_c"][21]==200000 and mr["cards_num"].assoc=={"custom":True}
+          and mr["pow_c"].assoc=={"custom":"keep"})
+    mt.write_text(mt.read_text(encoding="utf-8").replace(
+        "5460,  # card id 17: 5460 owned","5460,  # card id 17: 500 owned").replace(
+        hero,"200000,  # hero 22 (azrael): level 300"),encoding="utf-8")
+    r=guard_cli("encode",mt)
+    mg=get_save(gp/"mixed-sparse(1).hfxsave")
+    check("mixed arrays support both comment edits",
+          r.returncode==0 and mg["cards_num"][17]==500 and mg["pow_c"][21]==300000
+          and mg["cards_num"].assoc=={"custom":True} and mg["pow_c"].assoc=={"custom":"keep"})
+    # Filename protection and dry runs.
+    r=guard_cli("encode",actual,"-o",gp/"wrong.txt")
+    check("wrong binary suffix corrected",r.returncode==0 and (gp/"wrong.txt.hfxsave").exists() and not (gp/"wrong.txt").exists())
+    r=guard_cli("decode",result,"-o",gp/"wrong.hfxsave")
+    check("wrong text suffix corrected",r.returncode==0 and (gp/"wrong.hfxsave.txt").exists())
+    target=gp/"repeat.hfxsave"
+    guard_cli("encode",actual,"-o",target); saved=target.read_bytes()
+    r=guard_cli("encode",actual,"-o",target)
+    check("explicit output collision numbered without overwrite",
+          r.returncode==0 and target.read_bytes()==saved and (gp/"repeat(1).hfxsave").exists())
+    r=guard_cli("encode",actual,"-o",target,"--dry-run")
+    check("dry run creates neither output nor backup",
+          r.returncode==0 and not (gp/"repeat(2).hfxsave").exists() and not (gp/"repeat.hfxsave.bak").exists())
+    r=guard_cli("encode",actual,"-o",target,"--overwrite")
+    check("explicit overwrite backs up destination",r.returncode==0 and (gp/"repeat.hfxsave.bak").read_bytes()==saved)
+    check("original binary never modified",source.read_bytes()==original_bytes)
+    r=guard_cli("decode",source,"--stdout")
+    check("stdout option preserved",r.returncode==0 and '"pow_c"' in r.stdout)
+    # Published max proof is a test fixture, never a source of injected progress.
+    proof_file=Path(HERE)/"proof"/"HeroFighterX_maxed.hfxsave"
+    if proof_file.exists():
+        maxbin=gp/"max.hfxsave"; maxbin.write_bytes(proof_file.read_bytes())
+        r=guard_cli("decode",maxbin)
+        s2=guard_cli("encode",gp/"max.txt")
+        check("max proof full CLI round-trip byte-identical",
+              r.returncode==s2.returncode==0 and (gp/"max(1).hfxsave").read_bytes()==maxbin.read_bytes())
 
     # ---------------------------------------------------------------- 8
     if "--ruffle" in sys.argv:

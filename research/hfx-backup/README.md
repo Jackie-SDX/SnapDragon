@@ -1,122 +1,65 @@
 # HFX backup & save tools (issue #217)
 
-Everything in this directory came out of issue #217 (the fan's "is there a backup
-system?" question). Two deliverables:
+Two deliverables: Route A APK export/import, and the offline Python save editor.
+This is the final handoff for the editor on `oc/session-217`, December 18, 2026.
+The complete original chronicle and the final repair ledger follow below.
 
-1. **Route A** (`route-a/`) — the in-game **export/import** feature patched into
-   the game APK (shipped as releases `r2`–`r8`).
-2. **The save editor** (`hfxsave.py`) — an offline tool that decodes a save into
-   commented, hand-editable text and encodes it back, so progress can be changed
-   precisely (unlock heroes, levels, cards, stages, currency …).
+## Downloads and quick start
 
-## Downloads
+- **APK r10:** [release and automated evidence](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r10).
+- **Current editor:** [hfxsave.py](hfxsave.py) on this branch. The old December 17 tool release is historical and lacks these fixes.
+- **Regression suite:** [test_hfxsave.py](test_hfxsave.py).
+- **Maxed proof fixture:** [HeroFighterX_maxed.hfxsave](proof/HeroFighterX_maxed.hfxsave). It has 22 heroes at level 50 and 40 completed storage rows; these are not 40 playable acts.
+- Export your own save before changing APKs; disposable test keys differ. Keep the original.
 
-- **APK (Route A export/import):**
-  https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-17-r8
-- **Save editor (this tool):**
-  https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfxsave-tool-2026-12-17
-- **Proof-of-work maxed save** (cards 500 · all heroes lv 50 · all stages
-  cleared; import it via the r8 APK):
-  https://github.com/Jackie-SDX/SnapDragon/releases/download/route-a-test-build-2026-12-17-r8/HeroFighterX_maxed.hfxsave
-- Full usage + editability reference:
-  [issue #217 comment](https://github.com/Jackie-SDX/SnapDragon/issues/217#issuecomment-7808929577)
+Python 3, standard library only. Reads HFXSAVE1 (.hfxsave) and raw Flash SharedObject (.sol).
 
-## Save editor — `hfxsave.py`
+    python3 hfxsave.py decode backup.hfxsave
+    # edit backup.txt
+    python3 hfxsave.py encode backup.txt
+    python3 hfxsave.py verify 'backup(1).hfxsave'
+    python3 hfxsave.py info 'backup(1).hfxsave'
 
-Python 3, standard library only. Reads `.hfxsave` (Route A export) **and** raw
-`.sol` (Flash SharedObject, e.g. a rooted-phone backup of `heroFighterX.sol`).
+The output filename is reported. If a destination exists, the default is a new numbered file, never overwriting the original. An incorrect explicit extension is appended with the right one (e.g. out.txt.hfxsave); no extension is required. --stdout restores stdout decoding; --overwrite explicitly replaces a separate destination after backup. --dry-run writes nothing. Source format is retained by default; headerless text defaults to HFXSAVE1.
 
-```console
-$ python3 hfxsave.py decode my.hfxsave -o my.txt   # save -> annotated text
-$ <edit my.txt in any text editor>
-$ python3 hfxsave.py encode my.txt -o my.hfxsave   # text -> game-importable save
-$ python3 hfxsave.py verify my.hfxsave             # round-trip + consistency check
-$ python3 hfxsave.py info my.hfxsave               # key/type summary + field notes
-```
+### Editing rules
 
-What the text looks like (real output — `example-decoded.txt` ships with the
-release):
+| Field | Meaning / edit |
+|---|---|
+| pow_c | 22 named heroes, 78 spare slots in the standard 100-entry display. Raw level*1000; zero locked. Whole-level shortcuts 1..999 are interpreted only in annotated edit rows when distinguishable from original raw XP. |
+| pow_lc | Level cap, not ownership; finite caps raised as needed, 255/-1 uncapped. Cap-only edit does not unlock heroes. |
+| cards_num | Card IDs 0..19; edit numeric count or owned comment. Nonnegative whole counts. |
+| gem / ham | Set numeric gem; ham recomputed by the verified parity formula. |
+| act_reached / stages | Completed storage rows and per-mode progress. See static Act 1–7 rules in the chronicle. |
+| stage_lv / last_lv | Adaptive stage/level caches; preserved, exact enemy-scaling formula not verified. |
+| tutorial_done | 10 completes tutorial and grants Drew/Shawn; Lucas is a known starting grant. |
+| Other fields | Preserve unless purpose is known; unknown metadata is not discarded. |
 
-```text
-# LSO name: 'heroFighterX'
-{
-  # pow_c: hero levels -- index = hero ID - 1, value = level * 1000 (0 = locked).
-  #     On load the game unlocks every hero with value > 0 and sets level =
-  #     value/1000 (method#280); e.g. 50000 = level 50. ...
-  "pow_c": [
-    1000,  # hero 1 (lucas): level 1
-    0,  # hero 2 (drew): locked
-    ...
-```
+Examples:
 
-### Plain-English: what the values in the `.txt` mean
+    0,  # hero 22 (azrael): level 200
+    200000,  # hero 22 (azrael): locked
+    0,  # card id 17: 5460 owned
 
-The `.txt` is your save as readable key/value pairs. The ones people usually
-touch (every key also carries its own comment right above it in the file, and
-`hfxsave.py info` prints the same notes):
+Fresh annotated decodes include original hero/card baselines. If one side changes, that side wins (including reductions/locking/zero cards). If both disagree, the higher valid value wins; --strict refuses ambiguity. Older text lacks baselines, so a higher valid value is used on conflicts; use explicit commands for intentional reductions.
 
-| Value | Meaning | Safe edit |
-|---|---|---|
-| `gem` / `ham` | your gems, stored as two halves of one number (the game treats `ham` as source of truth) | set `gem`; encode recomputes `ham` for you |
-| `energy` | current energy points (4 = full, refills 1 per 15 min) | any whole number ≥ 0 |
-| `act_reached` | how far into the story you are (0 = fresh save, 40 = all acts) | raise it; the `stages` rows below it fill in automatically |
-| `stages` | 40 rows × 16 columns: which battles are cleared (17 = cleared) | leave alone unless you want specific battles cleared |
-| `pow_c` | hero levels — index = hero, value = level × 1000 (0 = locked) | e.g. `50000` = level 50; story heroes implied by your act unlock automatically |
-| `pow_lc` | hero level caps (255 = no cap) | keep it ≥ the hero's level, or use 255 |
-| `cards_num` | 20 card-collection counts (how many copies of each card you own) | whole numbers ≥ 0 |
-| `tutorial_done` | tutorial progress (10 = finished; also grants drew + shawn) | 10 marks it done |
-| `full_version` | `true` = full (paid) game | leave `true` unless you're testing demo behaviour |
-| dates/totals/IDs | last-played dates, win/loss totals, player name/id | normally leave alone |
+    python3 hfxsave.py encode backup.txt --set-hero azrael=200 --set-card 17=5460
+    python3 hfxsave.py encode backup.txt --set-hero azrael=0 --set-card 17=0
+    python3 hfxsave.py encode backup.txt --complete-through-act 5
+    python3 hfxsave.py encode backup.txt --complete-through-battle 5:3
+    python3 hfxsave.py encode backup.txt --complete-through-stage 5:story:1
+    python3 hfxsave.py progress-diff before.hfxsave after.hfxsave
 
-### How to use the tool
+Hero comments are integer levels; raw XP remainders such as 2643 (level 2 +643 raw) are preserved. No level-50 clamp. AMF3 storage limits remain; high-level warning is informational, not a runtime guarantee. The owner reported level-200 attacks no longer heal enemies on the patched APK.
 
-```console
-$ python3 hfxsave.py decode backup.sol -o save.txt   # 1. save -> text
-$ # 2. edit values in save.txt with any text editor
-$ python3 hfxsave.py encode save.txt -o save.sol     # 3. text -> save file
-$ python3 hfxsave.py verify save.sol                 # 4. sanity check
-```
-
-Then put the result back the way you got the backup (the APK's export/import
-for `.hfxsave`, or your file manager for a rooted-phone `.sol`). Comments
-(`# …`) and trailing commas are ignored by `encode`; re-run `decode` to
-refresh them after editing.
-
-### How it works (why it cannot produce a broken save)
-
-1. **Parse** the text — duplicate keys, bad tokens, or an integer outside the
-   AMF3 range abort immediately.
-2. **Structure check** — all 52 keys present with the right types, `pow_c` /
-   `pow_lc` ≥ 22 entries, `cards_num` ≥ 20, `stages` a matrix of ints.
-   Any problem aborts with a listed reason and **writes no file**.
-3. **Auto-fix** — cross-field mismatches are repaired exactly the way the
-   game itself would repair them on the next load (gem/ham pair, `act_reached`
-   vs `stages`, story heroes implied by your act, demo level caps, the game's
-   own level-50 ceiling), each printed as a `fixed:` line. `--strict` turns
-   every one of those into an error instead, if you'd rather be told.
-4. **Encode, then re-decode its own bytes and deep-compare** — it never emits
-   a file it can't read back.
-5. **Warn** (not fail) about anything suspicious but legal: unknown keys,
-   wrong-length stage rows, all-17 rows above `act_reached`.
-
-`verify` runs the structure check, round-trip and consistency report on any
-save — including ones written by the game or an older tool.
+Sparse numeric associative slots are merged for the three indexed gameplay arrays only. Unknown named properties and nested caches are preserved; --no-notes retains raw decode structure. Encode validates, applies corrections, then re-decodes and type-strict compares before writing. Binary round-trip validity does not guarantee every possible edit works in the game.
 
 ### Tests
 
-```console
-$ python3 test_hfxsave.py            # 76 checks: round-trip byte-identity,
-                                     # text format, corrupt-input rejection,
-                                     # U29/int fuzz, edit simulation, auto-fix
-                                     # gates, adversarial break-file battery
-$ python3 test_hfxsave.py --ruffle   # +1: import-compat through the real
-                                     # game-format path (needs Ruffle + Flex;
-                                     # env: RUFFLE, FLEX_HOME, HFX_CONF)
-```
+    python3 test_hfxsave.py
+    python3 test_hfxsave.py --ruffle  # optional; requires the existing Flex/Ruffle toolchain
 
-Green on `oc/session-217`: **76/76** for the plain battery; **47/47**
-including `--ruffle` at the proof-of-work pass (that extra check needs the
-Flash toolchain and re-verifies the same byte-identical output path).
+Final standalone Python suite: **517 passed, 0 failed**, including 50 new permanent final-editor checks beyond the 467-check intermediate suite. Historical counts below describe older snapshots. No private user saves are committed; synthetic fixtures reproduce their layouts. The existing HFX laboratory workflow runs test_hfxsave.py on branch pushes. See the final ledger and evidence log for verification boundaries.
 
 ## Route A pipeline — `route-a/`
 
@@ -1633,3 +1576,51 @@ Automatic repeated-export naming, dynamic Acts 8+, random reward/currency
 simulation and every other previously listed follow-up remain unchanged;
 this phase did not silently expand into them. Earlier releases, proof
 saves, native-session records and checkpoint history were preserved.
+
+
+## Phase 15 — final ChatGPT editor repairs and owner handoff (2026-12-18)
+
+This phase updates the editor and its regression suite only. The r10 APK,
+earlier releases, original proof saves, build sources and prior chronicle
+are preserved. The branch's original editor blob was
+`9e2b42d1e43f97a2823b4c1bbdfb60c23766e33f`. The final editor is the exact
+file delivered to the owner and confirmed working, SHA-256
+`2bdbbab65f43b0915dfc362e919f37848c7053a57ea2af022640fff2c319d0f4` (108987 bytes).
+The maxed proof fixture SHA-256 remains
+`663283aa2e5bbbde4913e391dec70ed8b77667bd2990a559806b30cabe2f8237`.
+
+### Complete final repair ledger
+
+| Problem / observed evidence | Resolution and regression coverage |
+|---|---|
+| Fresh export had only three dense pow_c entries; other heroes absent from text, encoder demanded >=22 | Accept compact arrays; annotated display and encode pad to 100, preserve 22 real labels and 78 spare slots; raw/no-notes decode stays unpadded. First repair used only 22 slots; owner supplied previous 100-slot layout, which was restored. |
+| Actual save verify/encode rejected decimal dir_s, buttons_s, total_min | Accept finite int/double for these fields; reject booleans; preserve exact values. |
+| Encoder rounded 2101, 2643, 2661 to whole thousands, losing XP | Preserve nonnegative raw values, including remainders; no warning merely for fractional XP. Whole hero level comments are not decimal levels. |
+| Existing upper clamp 50000 reduced level 120 to 50; named edits rejected >50 | Remove artificial clamp; use AMF3 integer storage bound for named edits; negative values retain existing repair behavior; high-level warning only. Direct and named level 120/200/300 tests; level 400 also persisted. |
+| Manual pow_c edit did not raise finite pow_lc in full version; cap could remain stale | Raise finite caps in either full/demo mode, using ceiling for raw remainder and 255 sentinel beyond finite cap range; preserve uncapped and higher caps; never infer ownership from cap alone. |
+| current_lang and music_on were flagged unknown in genuine exports | Recognize optional str/bool keys; preserve absence and existing value. |
+| Hero comments initially ignored; editing one half silently failed | New decoded baselines distinguish one-sided edits from conflicting edits; support level/locked comments and numeric changes, including intentional reductions. If both differ, higher valid value wins with message; strict rejects ambiguity. Old text without baseline resolves higher valid value; explicit --set-hero overrides. Reject invalid decimal level comments. Annotated small whole-number shortcut, not a blanket conversion of raw XP. |
+| encode accepted binary output named .txt; first hardening rejected it, frustrating user | Append correct extension, report it; no -o needed. Decode defaults to .txt, encode to original format or HFXSAVE1 if no header. Number collisions (1),(2),... for both commands; exclusive reservation and atomic output. --overwrite backs up separate destination, never input; dry-run creates nothing; --stdout supports pipes. Explicit incompatible --format vs recognized suffix still rejected. |
+| New export displayed Livermore/Azrael locked even though game had them | Actual edited decoded text showed associative pow_c named indices "18":120000, "21":200000 with only four original dense slots. The previous renderer padded zeros and ignored numeric associative keys for labels, while reconciliation only recognized plain list syntax. Merge canonical numeric indices in pow_c/pow_lc/cards_num for display/encode/verify/progress-diff, preserve nonnumeric properties and other arrays; remove duplicate named indices after normalization. Higher valid value wins conflicting dense/named copies; strict may reject ambiguous copies. |
+| Card ownership comment edits such as 0 # card id 17: 5460 owned silently discarded | Add card baseline and symmetric numeric/comment reconciliation, including legacy text, explicit --set-card ID=COUNT, zero/reduction, invalid fractional/negative rejection, and sparse/mixed-array support. |
+| Earlier OpenCode runs stopped after provider content-screening rejection; resumed session immediately rejected, overall workflow status could still report success | Explicit /oc restart controller path retains durable branch/checkpoints and archived transcript; owner narrowed task to build/automated checks only and personally tested device/gameplay. No screening circumvention; earlier logs/issue comments preserved. Controller regression and final r10 release evidence are documented in earlier phases. |
+
+### Actual-input and reproducible evidence
+
+- The original 3,408-byte partial export was decoded, manually edited, encoded, re-decoded and verified. Initial three raw values remained intact and unrelated keys were preserved. Full 100-slot layout and decimal settings were tested.
+- Actual uploaded edited text (54 keys) contained a four-entry original dense prefix, sparse named Livermore/Azrael values, padded dense edits and seven edited card comments. On the final editor, encode -> decode -> encode succeeded and the second binary was byte-identical; all other keys were unchanged. The resulting levels were Jenny 12, Iczzy 10, Heater 60, Livermore 120, Saws 400, Azrael 200. Card IDs 9/11/12/14/17/18/19 persisted at 90/90/90/30/5460/990/90. The higher-value conflict policy intentionally kept the existing 120/200 sparse values rather than stale dense 50/30. Explicit named edits allow deliberate lower values.
+- The original binary behind that edited text was not supplied; a synthetic sparse binary reproducing its observed layout was decoded and encoded successfully. No claim of testing that unavailable original binary. Separate synthetic tests preserve nonnumeric associative properties and nested stage caches.
+- Maxed proof: full CLI decode -> encode was byte-identical, all 22 heroes and 40 stored completed rows intact. The proof is a regression reference, never copied into someone's progression automatically.
+- The owner confirmed the final editor works and reported that attacks at level 200 no longer heal enemies after the previous APK damage fix. This is owner-reported device evidence, not a measured independent HP trace. Level 300/400 binary persistence is not gameplay verification. Exact enemy-scaling rules remain unverified; stage_lv/last_lv are not automatically rewritten for enemy manipulation.
+- Original private files were not modified. They are not included in this commit. Only synthetic equivalents, public repository fixtures and test code are used in permanent regressions.
+- Final Python suite: **517 passed, 0 failed**. The earlier delivered final script passed 467 existing/updated checks plus focused ad hoc tests; 50 more checks are now permanently in the suite. Historical tests reused explicit destinations; the old helper explicitly opts into --overwrite when necessary, while the new section exercises the real no-overwrite defaults. The expanded suite runs the existing codec, corrupt-input, progression and max-proof checks as well as all new guards.
+- Ruffle/APK gates for r10 are documented in Phase 14. They were not rerun for this Python-only handoff; the existing GitHub workflow will exercise the new suite when triggered. No new APK was built or signed, no release assets replaced, and no merge to main is requested.
+
+### Follow-up boundary
+
+The save editor and r10 import/damage candidate are handed off. Android signing
+compatibility, additional device-specific import/export checks, guarded/lethal
+hits and intentional healing across combat paths, runtime safety at extreme
+levels, dynamic Acts 8+, randomized rewards, and exact adaptive enemy-level
+formula are not established by these editor tests. See Phase 14 for all prior
+outstanding items. Do not silently change those mechanics in future work.
