@@ -1422,3 +1422,16 @@ import code, not on a physical Android device. The linked ChatGPT share
 page renders only partially without a login; its visible story-5 rule is
 exactly what Phase 12 implemented, and the r9 fixes were taken from the
 issue comment itself.
+
+### r9 release and publication record (2026-12-18)
+
+- Release: https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r9
+- APK: `HeroFighterX_RouteA-test-r9.apk`, 58,098,385 bytes, SHA-256
+  `6da1db784785999d4c4faf8b7fcfad2d5fe7a05fcbd7fd2fbcffa288cc4ca4bd`;
+  the published asset was downloaded again and hashed — identical.
+- Tool release `hfxsave-tool-2026-12-17` assets refreshed from this branch
+  (`hfxsave.py` SHA-256 `ff830ea2aa2f3447fdcca3b849f787bc9d167a331dabd46428ebb7a9f17b7182`,
+  `test_hfxsave.py`, `README.md`). The published files were downloaded into
+  a clean directory and the battery re-run there: **453 passed / 0 failed**
+  (the remaining three checks need repo-only proof saves, not a defect).
+- Full issue report: comment 7828245789 on #217.
