@@ -2045,3 +2045,27 @@ Direct ZIP: https://github.com/Jackie-SDX/SnapDragon/releases/download/hfx-backu
 The final R11a ZIP hash and fresh-download verification are appended below
 after publication. No main merge was made and previous artifacts were not
 deleted.
+
+### R11a final publication record
+
+- **ZIP:** `HFX-Backup-Ship-R11a-2026-12-18.zip`, **44,328,914 bytes**, 65 entries.
+- **ZIP SHA-256:**
+  `2004175cfa6f2f95b58b1dc3616b79c9a1c16c37f693a3614797d5879cfd25ad`.
+- Release target: `32592d44c68943f3ba31bfed57afcf1526299103`, containing
+  the R11a provenance, native source diff and updated comparison reports.
+- `MANIFEST.json` carries 63 payload records; `SHA256SUMS.txt` covers those
+  files plus the manifest (64 entries), and the checksum file itself is the
+  65th ZIP entry. No `__pycache__`, previous r11 APK, original baseline APK,
+  differ source or tutorial-incomplete proof was bundled.
+- The separate release `SHA256SUMS.txt` asset has SHA-256
+  `bcc352742c036bdb0554583383fbc87dc61fa80a1e5b356217b7c677cf80a6b0`.
+  GitHub presents the additional short-guide asset as `Simple.Summary.md`.
+
+The uploaded ZIP was downloaded again and its hash matched. All 65 entries
+passed CRC and extraction. Every manifest record and internal checksum
+passed, the freshly extracted editor again reported **517/517**, the max
+save again verified with no consistency notes, and R11a again passed
+apksigner **v1+v2+v3** and zipalign. The R11a inner evidence ZIP passed CRC,
+and `PUBLISHED R11a MANIFEST/FILES/DIFFS/DAMAGE: PASS` confirmed every file,
+both diff sets and the damage proof. Previous releases and artifacts remain
+available.
