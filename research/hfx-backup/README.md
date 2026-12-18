@@ -1719,8 +1719,9 @@ JADX 1.5.7 and compared with the official AIR references:
   a generic `URLLoader` fallback.
 
 Relevant classes decompiled for inspection; the whole-DEX JADX run also
-reported five unrelated decompiler errors. **No DEX/native runtime change
-is shipped in r11.** The complete targeted analysis is included as
+reported five decompiler errors, so no clean whole-DEX decompilation is
+claimed. **No DEX/native runtime change is shipped in r11.** The targeted
+analysis is included as
 `import-runtime-review.md` in the release evidence ZIP.
 
 The supported method is therefore explicit: use Android's Files app to
@@ -1764,9 +1765,9 @@ The final editor remains the Phase-15 file and passed **517/517** Python and
 - `manifest-r11.json` SHA-256:
   `825c217bc1da77e898e7268395999c232113ec7ecfce1534eca64725719ee68b`.
 - `r11-automated-evidence.zip` SHA-256:
-  `56f04a5c7cde6d6c85d95b1be5735e183ed317b3af114b461e12bb6214025bd3`.
+  `66911bd72994f48241e394a2dab9040b540819ca40523c1b8a499af9768ec1cc`.
 - `SHA256SUMS.txt` SHA-256:
-  `87e004ffe94804ef43b06f72cd589b1125147a95c43f8ff4f268a022aa9c2701`.
+  `ca87d5b58be8a531c70881f839ff09669f02faf09698ba6f0aa15b93ed67a853`.
 
 The final packaged APK was reopened: ZIP CRC and packaged-SWF identity
 passed, only the expected manifest/game-SWF/libCore common members differ
