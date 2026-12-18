@@ -104,19 +104,20 @@ package flash.filesystem {
         }
 
         public function get exists():Boolean {
-            return false;
+            return testFiles[_path] !== undefined;
         }
 
         public function get name():String {
-            return null;
+            var i:int = _path.lastIndexOf("/");
+            return i >= 0 ? _path.substring(i + 1) : _path;
         }
 
         public function get nativePath():String {
-            return null;
+            return _path;
         }
 
         public function get url():String {
-            return null;
+            return _path;
         }
     }
 }

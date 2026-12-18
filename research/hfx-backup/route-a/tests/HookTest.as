@@ -170,6 +170,51 @@ package {
                     istatusAfter + ")");
             }
 
+            // 7a2. Repeat exports never overwrite: save, save-2, save-3 ...
+            //      Verify real bytes through the stub FileStream, then force
+            //      a zero-byte write and require deletion + no success claim.
+            var exportPath1:String = "/storage/emulated/0/Download/" +
+                "HeroFighterX_save.hfxsave";
+            var exportPath2:String = "/storage/emulated/0/Download/" +
+                "HeroFighterX_save-2.hfxsave";
+            var exportPath3:String = "/storage/emulated/0/Download/" +
+                "HeroFighterX_save-3.hfxsave";
+            try {
+                File.testFiles = {};
+                File.testOpenError = 0;
+                File.testWriteZero = false;
+                exportBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                var firstBytes:ByteArray =
+                    File.testFiles[exportPath1] as ByteArray;
+                check(firstBytes != null && firstBytes.length > 0,
+                    "first direct export is non-zero");
+                check(firstBytes != null &&
+                    HFXFormat.importAny(firstBytes) != null,
+                    "first direct export has a valid full payload");
+                var firstLength:uint = firstBytes.length;
+                exportBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                var secondBytes:ByteArray =
+                    File.testFiles[exportPath2] as ByteArray;
+                check(secondBytes != null && secondBytes.length > 0,
+                    "repeat export creates numbered .hfxsave");
+                check(File.testFiles[exportPath1] == firstBytes &&
+                    firstBytes.length == firstLength,
+                    "repeat export leaves first backup untouched");
+                check(statusText(layer).indexOf("-2.hfxsave") >= 0,
+                    "numbered export name reported (" + statusText(layer) + ")");
+
+                File.testWriteZero = true;
+                exportBtn.dispatchEvent(new MouseEvent(MouseEvent.CLICK));
+                check(File.testFiles[exportPath3] === undefined,
+                    "zero-byte direct export is deleted");
+                check(statusText(layer).indexOf("Saved ") != 0,
+                    "zero-byte export never reports success (" +
+                    statusText(layer) + ")");
+            } finally {
+                File.testWriteZero = false;
+                File.testFiles = {};
+            }
+
             // 7b. FileReference import end-to-end through the real button:
             //     browse() -> load() -> bytes, both containers, rejection of
             //     a bad payload, picker/load failure and watchdog guidance.
