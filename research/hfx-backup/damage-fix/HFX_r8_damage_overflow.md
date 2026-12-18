@@ -42,3 +42,9 @@ The owner subsequently reported that a **level-200 hit killed the enemy instead 
 
 Release: https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r11
 Ship bundle: https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-backup-ship-2026-12-18
+
+## R11a native-import update
+
+R11a (`3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36`) leaves the game SWF **byte-identical to r11**, including `hpDeducted: Number 0.0`. Its arbitrary-folder import fix is in native `com.adobe.air.AIRFileUtils.OpenFile`, not in combat or ActionScript code. The updated proof is `../diff/r11a/r11a-damage-slot-verification.json`; the native import diff and updated HFE comparison are in `../diff/r11a/`. The owner reports both arbitrary-folder import and the previous level-200 damage outcome. The agent did not rerun gameplay.
+
+R11a ship bundle: https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-backup-ship-r11a-2026-12-18

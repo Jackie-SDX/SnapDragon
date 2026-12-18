@@ -72,3 +72,7 @@ These categories match the documented backup/export/import feature and necessary
 - `diff-run.log` — exact differ progress and final verdict.
 
 Static comparison only: no execution, sandboxing, behavioral monitoring, or assertion that either APK is safe.
+
+## R11a update
+
+R11a preserves the identical game SWF and damage fix while changing native `classes.dex` to repair document imports. See **`r11a/README.md`** for the r11→R11a comparison, updated R11a→HFE reports, the actual `AIRFileUtils.OpenFile` native diff, Box provenance, and the owner-reported arbitrary-folder result.
