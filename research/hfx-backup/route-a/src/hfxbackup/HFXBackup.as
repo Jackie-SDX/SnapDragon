@@ -757,17 +757,14 @@ package hfxbackup {
             cleanupFR();
             _pending = null;
             if (back > 0) {
-                setStatus("Saved " + back + "B: Download/" + EXPORT_NAME);
+                setStatus("Saved " + back + "B: Download/" + _directName);
                 return;
             }
-            // Saved somewhere we can not re-read: say exactly that
-            // instead of reporting RAM bytes as if they were on disk.
-            if (plausible(nm)) {
-                setStatus("Dialog saved: " + truncate(nm, 26) +
-                    " - check Files");
-            } else {
-                setStatus("Dialog saved - check your Files app");
-            }
+            // FileReference.save() does not expose a portable handle to a
+            // document chosen in another provider. Never turn an unreadable
+            // result (including a possible 0-byte file) into a success claim.
+            setErr("Export could not be verified - use Download/; " +
+                "no saved file reported (" + truncate(nm, 18) + ")");
         }
 
         /** Player closed the dialog without saving. */
@@ -813,17 +810,17 @@ package hfxbackup {
         private function exportStart():File {
             try {
                 return new File(
-                    "/storage/emulated/0/Download/" + EXPORT_NAME);
+                    "/storage/emulated/0/Download/" + _directName);
             } catch (e1:Error) {
                 // fall through
             }
             try {
                 return File.userDirectory.resolvePath(
-                    "Download/" + EXPORT_NAME);
+                    "Download/" + _directName);
             } catch (e2:Error) {
                 // fall through
             }
-            return File.applicationStorageDirectory.resolvePath(EXPORT_NAME);
+            return File.applicationStorageDirectory.resolvePath(_directName);
         }
 
         /**
@@ -881,49 +878,52 @@ package hfxbackup {
             }
         }
 
-        /** Bytes read back after writing; -1 when the file can't be read. */
-        private function verifyRead(f:File):int {
-            // Single trailing return: mxmlc rejects value-returning
-            // functions that return from both try and catch.
+        /**
+         * Read an exported file and compare every byte with _pending.
+         * Returns its positive byte length only on an exact match; zero,
+         * short, unreadable and corrupt files all return -1.
+         */
+        private function verifyExport(f:File):int {
             var n:int = -1;
+            var ba:ByteArray = null;
+            var good:Boolean = false;
             try {
-                var fs:FileStream = new FileStream();
-                fs.open(f, FileMode.READ);
-                var ba:ByteArray = new ByteArray();
-                fs.readBytes(ba);
-                fs.close();
-                n = int(ba.length);
+                if (f != null && f.exists && _pending != null &&
+                    _pending.length > 0) {
+                    var fs:FileStream = new FileStream();
+                    fs.open(f, FileMode.READ);
+                    ba = new ByteArray();
+                    fs.readBytes(ba);
+                    fs.close();
+                    if (ba.length > 0 && ba.length == _pending.length) {
+                        ba.position = 0;
+                        _pending.position = 0;
+                        good = true;
+                        for (var i:uint = 0; i < ba.length; i++) {
+                            if (ba.readByte() != _pending.readByte()) {
+                                good = false;
+                                break;
+                            }
+                        }
+                    }
+                }
             } catch (e:Error) {
-                n = -1;
+                good = false;
+            }
+            if (_pending != null) {
+                _pending.position = 0;
+            }
+            if (good) {
+                n = int(ba.length);
             }
             return n;
         }
 
-        /**
-         * Byte length of Download/EXPORT_NAME when that file exists, has
-         * the size we exported and starts with the HFXSAVE1 magic;
-         * -1 otherwise. Every "Saved" claim about that path goes through
-         * this: a 0-byte file must never be reported as success.
-         */
+        /** Verify the exact Download file selected for this export. */
         private function verifyDownload():int {
             var n:int = -1;
             try {
-                var t:File = new File(DL_DIR + EXPORT_NAME);
-                if (t.exists && _pending != null) {
-                    var size:int = verifyRead(t);
-                    if (size > 0 && size == int(_pending.length)) {
-                        var head:ByteArray = new ByteArray();
-                        var fs:FileStream = new FileStream();
-                        fs.open(t, FileMode.READ);
-                        fs.readBytes(head, 0, 8);
-                        fs.close();
-                        head.position = 0;
-                        if (head.length == 8 &&
-                            head.readUTFBytes(8) == HFXFormat.MAGIC) {
-                            n = size;
-                        }
-                    }
-                }
+                n = verifyExport(new File(DL_DIR + _directName));
             } catch (e:Error) {
                 n = -1;
             }
@@ -941,22 +941,42 @@ package hfxbackup {
             }
         }
 
+        /** save, save-2, save-3 ... always with the automatic extension. */
+        private function numberedExportName(index:int):String {
+            if (index <= 1) {
+                return EXPORT_NAME;
+            }
+            return "HeroFighterX_save-" + index + ".hfxsave";
+        }
+
         /**
-         * Write _pending to Download/EXPORT_NAME (fixed name, fixed
-         * .hfxsave extension, no dialog) and read it back. Returns the
-         * verified byte count, or 0 when the device refuses the raw path
-         * or the read-back does not match - in which case any bad file is
-         * deleted so the folder never keeps a 0-byte leftover.
+         * Write _pending to the first unused Download name and verify every
+         * byte. A failed/zero/corrupt output is deleted. Returns the verified
+         * byte count, or 0 when no candidate can be written and read back.
          */
         private function tryDirectWrite():int {
             // Single trailing return: mxmlc rejects value-returning
             // functions that return from both try and catch.
             var got:int = 0;
-            if (_pending != null) {
+            if (_pending != null && _pending.length > 0) {
                 var t:File = null;
                 var ok:Boolean = true;
                 try {
-                    t = new File(DL_DIR + EXPORT_NAME);
+                    // exists + an immediate second check before WRITE is the
+                    // strongest collision protection exposed by AIR File;
+                    // unlike desktop create-new, FileMode.WRITE can truncate.
+                    for (var index:int = 1; index <= 9999; index++) {
+                        _directName = numberedExportName(index);
+                        t = new File(DL_DIR + _directName);
+                        if (!t.exists) {
+                            break;
+                        }
+                        t = null;
+                    }
+                    if (t == null || t.exists) {
+                        _directErr = 3006;
+                        ok = false;
+                    }
                 } catch (e0:Error) {
                     _directErr = e0.errorID;
                     ok = false;
@@ -1017,30 +1037,25 @@ package hfxbackup {
                 var fs:FileStream = new FileStream();
                 fs.open(f, FileMode.WRITE);
                 fs.writeBytes(_pending);
-                var n:uint = fs.position;
                 fs.close();
+                var back:int = verifyExport(f);
+                if (back <= 0 || uint(back) != want) {
+                    // Never call an unreadable, zero, short or corrupt file
+                    // saved. Remove the failed output where AIR permits it.
+                    deleteQuietly(f);
+                    _pending = null;
+                    setErr("Export failed verification; invalid/0-byte " +
+                        "output removed - use Download/");
+                    return;
+                }
                 _pending = null;
-                var back:int = verifyRead(f);
-                if (back < 0) {
-                    // The written file can not be re-read: do not claim a
-                    // verified save we do not have.
-                    setStatus("Wrote " + n + "B (unverified) - check Files");
-                    return;
-                }
-                if (uint(back) != want) {
-                    // A 0-byte result is what the "unknown file type (0b)"
-                    // report looks like on disk: never call that saved.
-                    setErr("Verify failed: wanted " + want +
-                        " bytes, file has " + back +
-                        " - try Downloads");
-                    return;
-                }
                 if (plausible(nm)) {
-                    setStatus("Saved " + n + "B: " + truncate(nm, 26));
+                    setStatus("Saved " + back + "B: " + truncate(nm, 26));
                 } else {
-                    setStatus("Saved " + n + "B (name you typed)");
+                    setStatus("Saved " + back + "B (name you typed)");
                 }
             } catch (err:Error) {
+                deleteQuietly(f);
                 _pending = null;
                 if (err.errorID == 3003 || err.errorID == 3001 ||
                     err.errorID == 3006 || err.errorID == 3008) {
