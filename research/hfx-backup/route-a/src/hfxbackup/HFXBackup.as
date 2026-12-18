@@ -244,6 +244,8 @@ package hfxbackup {
          * set this to 0 to assert visibility synchronously.
          */
         public static var gateMs:int = 500;
+        /** Test-only injection seam; null in the APK means AIR FileReference. */
+        public static var importReferenceFactory:Function = null;
         private static var _readyAt:int = 0;
         private static var _menuReady:Boolean = false;
         private static var _fadeN:int = 0;

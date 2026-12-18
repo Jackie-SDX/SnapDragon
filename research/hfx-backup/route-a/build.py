@@ -67,7 +67,6 @@ def step_compile(out_dir: str) -> Tuple[str, str]:
         "flash.filesystem.File",
         "flash.filesystem.FileStream",
         "flash.filesystem.FileMode",
-        "flash.net.FileReference",
         "HeroFighterX_fla.MainTimeline",
     ]
     subprocess.run(
