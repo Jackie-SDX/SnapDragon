@@ -1,0 +1,35 @@
+{
+  "schema": "hfx-damage-slot-verification-v1",
+  "baseline": {
+    "file": "HeroFighterX_HFE-original.apk",
+    "apk_sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "abc_sha256": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b"
+  },
+  "candidate": {
+    "file": "HeroFighterX_RouteA-test-r11.apk",
+    "apk_sha256": "c3457d390101b05269229f7416a03a1df10b54446692371a9b9d7b53f7d732b4",
+    "abc_sha256": "a25cafd232d9bdcba91064231cbe7f320f43a423d179d16f3a63fbfd8f17d666"
+  },
+  "class": "Game::World",
+  "world_instance_before": 17,
+  "world_instance_after": 17,
+  "slot": "hpDeducted",
+  "slot_id": 0,
+  "before": {
+    "type": "int",
+    "vkind": 3,
+    "default": 0
+  },
+  "after": {
+    "type": "Number",
+    "vkind": 6,
+    "double_index": 275,
+    "default": 0.0
+  },
+  "damage_contract_problems": [],
+  "preexisting_method_code_bytes_identical": 5099,
+  "build_manifest_original_method_bodies_unchanged": 5099,
+  "build_manifest_reverse_byte_identity": true,
+  "owner_report": "At level 200, a hit killed the enemy instead of healing it (owner-reported gameplay, not an independent HP trace).",
+  "differ_note": "swf-abc-diff 1.2.0 reports class/method changes but does not expose this trait slot type/default-value change; this supplemental file closes that documentation gap."
+}
