@@ -12,8 +12,11 @@ package flash.filesystem {
      * Signatures match the official AIR reference (airsdk.dev).
      */
     public class File extends EventDispatcher {
+        private var _path:String;
+
         public function File(path:String = null) {
             super();
+            _path = path == null ? "" : path;
         }
 
         public static function get applicationStorageDirectory():File {
@@ -32,10 +35,11 @@ package flash.filesystem {
         }
 
         public function deleteFile():void {
+            delete testFiles[_path];
         }
 
         public function resolvePath(path:String):File {
-            return null;
+            return new File(_path + (_path.length > 0 ? "/" : "") + path);
         }
 
         public function browseForSave(title:String):void {
@@ -87,6 +91,10 @@ package flash.filesystem {
         public static var testPayload:ByteArray = null;
         /** "complete" (default) | "ioerror" | "hang" | "throw". */
         public static var testLoadMode:String = "complete";
+        /** In-memory paths/bytes used by export verification tests. */
+        public static var testFiles:Object = {};
+        /** Simulate a runtime that creates a zero-byte output on write. */
+        public static var testWriteZero:Boolean = false;
 
         public static function get permissionStatus():String {
             return null;

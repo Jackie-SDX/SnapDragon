@@ -29,9 +29,9 @@ package hfxbackup {
      *
      * Save format:  "HFXSAVE1" magic + AMF3-encoded SharedObject data
      * (SharedObject.getLocal("heroFighterX").data). Export prefers a
-     * dialog-free write to Download/HeroFighterX_save.hfxsave (fixed
-     * name + extension, read-back verified) and falls back to
-     * FileReference.save / File.browseForSave dialogs.
+     * dialog-free write to the first unused Download/HeroFighterX_save*.hfxsave
+     * name (exact read-back verification, never an intentional overwrite)
+     * and falls back to FileReference.save / File.browseForSave dialogs.
      */
     public class HFXBackup extends Sprite {
         private static const SO_NAME:String = "heroFighterX";
@@ -1171,13 +1171,15 @@ package hfxbackup {
         /** IOErrorEvent or SecurityErrorEvent (both are ErrorEvents). */
         private function onPickedLoadFailed(e:ErrorEvent):void {
             cleanupPicked();
-            setStatus("Import read failed - could not read selected file");
+            setStatus("Import read failed - copy save into Download/ " +
+                "and retry");
         }
 
         /** Watchdog path (update()): the document load never answered. */
         public function onPickedTimeout():void {
             cleanupPicked();
-            setStatus("Import timed out - please select the file again");
+            setStatus("Import timed out - copy save into Download/ " +
+                "and retry");
         }
 
         private function cleanupPicked():void {
