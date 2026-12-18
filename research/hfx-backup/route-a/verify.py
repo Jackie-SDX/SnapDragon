@@ -513,7 +513,9 @@ def verify_structure(abc: Abc) -> List[str]:
 # ---------------------------------------------------------------------------
 
 
-def verify_hook(game: Abc, patched: Abc) -> List[str]:
+def verify_hook(
+    game: Abc, patched: Abc, damage_overflow_fix: bool = False
+) -> List[str]:
     problems: List[str] = []
 
     # 1. counts: +EXPECTED_FEATURE_METHODS methods (the feature's declared
@@ -580,8 +582,9 @@ def verify_hook(game: Abc, patched: Abc) -> List[str]:
     if gmi is None or pmi is None or gmi != pmi:
         problems.append("MainTimeline instance missing or moved")
         return problems
+    damage_world = game.find_instance("Game::World") if damage_overflow_fix else -1
     for i in range(len(game.instances)):
-        if i == gmi:
+        if i == gmi or i == damage_world:
             continue
         g_raw = game.instances[i].raw
         p_raw = patched.instances[i].raw
@@ -592,6 +595,8 @@ def verify_hook(game: Abc, patched: Abc) -> List[str]:
                 problems.append(f"instance {i} semantic change")
         elif g_raw != p_raw:
             problems.append(f"instance {i} raw bytes changed")
+    if damage_overflow_fix:
+        problems.extend(damagefix.verify_damage_overflow_fix(game, patched))
 
     # 4. MainTimeline trait table: exactly the hook change + alias
     gv = game.instances[gmi].v
@@ -712,6 +717,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--game-abc", required=True)
     ap.add_argument("--patched-abc", required=True)
+    ap.add_argument("--damage-overflow-fix", action="store_true")
     args = ap.parse_args()
 
     game_bytes = open(args.game_abc, "rb").read()
