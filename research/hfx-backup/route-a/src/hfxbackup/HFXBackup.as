@@ -271,6 +271,12 @@ package hfxbackup {
 
         public static function update(tl:MainTimeline):void {
             _updN++;
+            // Import fallback watchdog: a document load that never answers
+            // must not leave the panel saying "Reading save..." forever.
+            if (_layer != null && _loadStarted > 0 &&
+                getTimer() - _loadStarted > LOAD_TIMEOUT_MS) {
+                _layer.onPickedTimeout();
+            }
             try {
                 var show:Boolean = (tl.page == tl.c_options);
                 // Parent the overlay to the STAGE, not the root timeline:
@@ -333,6 +339,7 @@ package hfxbackup {
                 if (_lastErr != "" && now - _errT < 5000) {
                     _layer.diag(_lastErr);
                 }
+                _layer.expireStatus(now);
             } catch (e:Error) {
                 setErr("upd:" + e.errorID + ":" + e.message);
             }
@@ -354,6 +361,10 @@ package hfxbackup {
 
         private var _pending:ByteArray = null;
         private var _browse:File = null;
+        /** Document being loaded by the import fallback (SAF content URI). */
+        private var _picked:File = null;
+        /** When the current transient status text was shown (getTimer ms). */
+        private var _statusT:int = 0;
         /** Active FileReference.save() operation (export primary path). */
         private var _fr:FileReference = null;
         /** Error id of the last direct-to-Downloads write (0 = none). */
@@ -371,8 +382,8 @@ package hfxbackup {
             _panel = new Sprite();
             addChild(_panel);
 
-            _exportBtn = makeButton(0x2563EB, "EXPORT", onExport);
-            _importBtn = makeButton(0x16A34A, "IMPORT", onImport);
+            _exportBtn = makeButton(0x2563EB, "EXPORT SAVE", onExport);
+            _importBtn = makeButton(0x16A34A, "IMPORT SAVE", onImport);
             _exportLabel = _exportBtn.getChildAt(0) as TextField;
             _importLabel = _importBtn.getChildAt(0) as TextField;
 
@@ -383,7 +394,11 @@ package hfxbackup {
             _status.selectable = false;
             _status.multiline = true;
             _status.wordWrap = true;
-            _status.text = "Backup: export / import your save";
+            // No static caption under the buttons: the panel is just the
+            // two buttons. The line below them is reserved for transient
+            // feedback (saved / imported / what went wrong) and clears
+            // itself again after a few seconds.
+            _status.text = "";
             addChild(_status);
         }
 
