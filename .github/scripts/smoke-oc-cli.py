@@ -37,6 +37,7 @@ def smoke(tmp, port):
     shutil.copytree(".github/scripts", root / ".github/scripts")
     shutil.copytree(".opencode", root / ".opencode", ignore=shutil.ignore_patterns("node_modules"))
     shutil.copy("opencode.json", root)
+    shutil.copy("AGENTS.md", root)
     # Change only this temporary fixture. The real workflow always uses NVIDIA.
     script = root / ".github/scripts/run-opencode-attempt.sh"
     original = "https://integrate.api.nvidia.com/v1"
