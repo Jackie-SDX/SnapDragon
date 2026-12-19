@@ -84,7 +84,13 @@ case "$result" in
     answer="The run stopped ($reason). Use /oc continue to resume." ;;
   *)
     title="Run failed"
-    answer="The run did not complete ($reason). Check the linked log and use /oc continue to resume." ;;
+    case "$reason" in
+      provider_no_response)
+        answer="OpenCode exhausted its retries waiting for response headers. No model output arrived. The previous recovery link was kept. Retry the request when the provider is responsive." ;;
+      provider_header_timeout)
+        answer="The model started work, then a later request timed out waiting for response headers. Check the recovery point below and use /oc continue." ;;
+      *) answer="The run did not complete ($reason). Check the linked log and use /oc continue to resume." ;;
+    esac ;;
 esac
 
 if [[ -n "$checkpoint" ]]; then

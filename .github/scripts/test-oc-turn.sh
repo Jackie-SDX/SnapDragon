@@ -7,7 +7,8 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp"/{controller,runner,home,bin}
 cp -R .github "$tmp/controller/"
 mkdir -p "$tmp/controller/.opencode/plugins"
-cp .opencode/.gitignore .opencode/instructions.md "$tmp/controller/.opencode/"
+# The legacy worktree from issue 161 had no SDK ignore file.
+cp .opencode/instructions.md "$tmp/controller/.opencode/"
 cp .opencode/plugins/agentic-observability.js "$tmp/controller/.opencode/plugins/"
 cp opencode.json "$tmp/controller/"
 cat >"$tmp/bin/gh" <<'SH'
@@ -99,6 +100,7 @@ for outcome in failure success; do
   if [[ "$outcome" == failure ]]; then
     [[ "$rc" == 1 && "$PHASE" == failed && "$OC_DURABLE_WORK" == false ]]
     test ! -e "$RUNNER_TEMP/opencode-final-response-1.md"
+    [[ "$(git --git-dir="$HOME/origin" rev-parse oc/session-42)" == "$start_sha" ]]
     if DW1=true bash "$RUNNER_TEMP/status" 2>&1 | sed "s/::error::/expected failure: /"; then exit 1; fi
   else
     [[ "$rc" == 0 && "$PHASE" == completed && "$OC_DURABLE_WORK" == true ]]

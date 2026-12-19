@@ -35,7 +35,7 @@ opencode_config_file="$runner_temp/opencode-$attempt-session-config.json"
 rm -f "$safe_log" "$progress_log" "$fifo" "$display_fifo" "$final_response_file" "$native_session_id_file" "$memory_stop_file" "$memory_report_file" "$opencode_config_file"
 : > "$native_session_id_file"
 candidate="$final_response_file.candidate"
-rm -f "$candidate" "$runner_temp/oc-verified-checkpoint" "$runner_temp/oc-blocker.md"
+rm -f "$candidate" "$candidate.failure" "$runner_temp/oc-verified-checkpoint" "$runner_temp/oc-blocker.md"
 export OC_HANDOFF_FILE="$runner_temp/oc-handoff.md"
 export OC_CLARIFICATION_FILE="$runner_temp/oc-clarification.md"
 export OC_RECOVER_SESSION="$PWD/.github/scripts/recover-oc-session.sh"
@@ -106,7 +106,15 @@ else
   }
 fi
 
+# Older work branches may lack the SDK ignore file. Track the exact bootstrap
+# bytes so setup alone cannot produce a progress commit.
+if [[ ! -e "$agent_cwd/.opencode/.gitignore" ]]; then
+  export OC_SDK_IGNORE_BASELINE="$runner_temp/oc-sdk-ignore-$attempt"
+fi
 bash "$controller_root/.github/scripts/preinstall-opencode-deps.sh" "$agent_cwd" || true
+if [[ -n "${OC_SDK_IGNORE_BASELINE:-}" && -f "$agent_cwd/.opencode/.gitignore" ]]; then
+  cp "$agent_cwd/.opencode/.gitignore" "$OC_SDK_IGNORE_BASELINE" || exit 1
+fi
 
 model_name="${MODEL:-opencode/mimo-v2.6-flash-free}"
 variant="$(printenv VARIANT || true)"
@@ -159,7 +167,11 @@ if [[ "$model_name" == nvidia/* ]]; then
     echo "::error::NVIDIA_API_KEY is missing"
     exit 1
   fi
-  jq '.provider.nvidia = {npm:"@ai-sdk/openai-compatible",name:"NVIDIA NIM",options:{baseURL:"https://integrate.api.nvidia.com/v1",apiKey:"{env:NVIDIA_API_KEY}"},models:{"moonshotai/kimi-k3.1-pro":{name:"Kimi K3.1 Pro"}}}' "$opencode_config_file" > "$opencode_config_file.tmp"
+  # OpenCode defaults to five minutes, then requeues the same request.
+  # Give slow NIM queues the longer ten-minute header window. Leave native
+  # retries, streaming idle timeout and the absolute job deadline in charge.
+  echo "[OC] NVIDIA request header wait: 600s per try. OpenCode owns retry backoff."
+  jq '.provider.nvidia = {npm:"@ai-sdk/openai-compatible",name:"NVIDIA NIM",options:{baseURL:"https://integrate.api.nvidia.com/v1",headerTimeout:600000,apiKey:"{env:NVIDIA_API_KEY}"},models:{"moonshotai/kimi-k3.1-pro":{name:"Kimi K3.1 Pro"}}}' "$opencode_config_file" > "$opencode_config_file.tmp"
   cat "$opencode_config_file.tmp" > "$opencode_config_file"
   rm -f "$opencode_config_file.tmp"
 fi
@@ -397,6 +409,12 @@ elif (( exit_code >= 128 )); then
   termination_reason=signal
 elif (( exit_code != 0 || stream_code != 0 )); then
   termination_reason=failed
+  if [[ -s "$candidate.failure" ]]; then
+    case "$(cat "$candidate.failure")" in
+      provider_no_response) termination_reason=provider_no_response ;;
+      provider_header_timeout) termination_reason=provider_header_timeout ;;
+    esac
+  fi
 elif [[ "$checkpoint_ok" != true ]]; then
   termination_reason=checkpoint_failed
 elif [[ -s "$OC_CLARIFICATION_FILE" ]]; then
@@ -420,7 +438,9 @@ timed_out=false
 if [[ "$termination_reason" == timeout || "$termination_reason" == memory_pressure ]]; then
   [[ "$durable_work" == true ]] && result_state=checkpointed
 fi
-if [[ "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
+# An empty failed turn would replace the last useful session and replay the
+# entire request on the next runner. Leave the previous recovery pointer intact.
+if [[ "$termination_reason" != provider_no_response && "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   export_path="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
   if [[ "$memory_pressure_stop" != true ]] && (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$native_session_id" > "$export_path" 2>/dev/null) && [[ -s "$export_path" ]]; then

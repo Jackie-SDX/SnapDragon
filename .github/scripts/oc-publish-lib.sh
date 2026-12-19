@@ -109,6 +109,11 @@ oc_guard_repo_publication() {
   fi
   git -C "$dir" add -A >/dev/null || return 1
   git -C "$dir" reset -q -- .opencode/NEEDS_CLARIFICATION.md .opencode/needs-clarification.md || return 1
+  if [[ -n "${OC_SDK_IGNORE_BASELINE:-}" ]] &&
+     cmp -s "$OC_SDK_IGNORE_BASELINE" "$dir/.opencode/.gitignore" &&
+     ! git -C "$dir" cat-file -e HEAD:.opencode/.gitignore 2>/dev/null; then
+    git -C "$dir" reset -q -- .opencode/.gitignore || return 1
+  fi
   oc_unstage_oversize_files "$dir"
 
   if git -C "$dir" ls-files -s | grep -E '^160000 ' >/dev/null; then

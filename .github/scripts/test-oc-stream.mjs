@@ -10,6 +10,7 @@ const start = event('step_start')
 const progress = event('text',{text:'OC-STATUS: waiting for tests'})
 const stop = event('step_finish',{reason:'stop'})
 const answer = event('text',{text:'OC-DONE: tested'})
+let log
 const run = (events,code=0) => {
   const file = join(root,'answer')
   rmSync(file,{force:true})
@@ -17,9 +18,20 @@ const run = (events,code=0) => {
     encoding:'utf8',input:events.map(x=>JSON.stringify(x)).join('\n')
   })
   assert.equal(res.status,code,res.stderr)
+  log = res.stdout
   return existsSync(file) ? readFileSync(file,'utf8').trim() : ''
 }
 try {
+  const error = {type:'provider.transport',message:'Timed out waiting for response headers'}
+  const retry = {...event('retry'),attempt:2,nextRetryAt:Date.now()+2100,error}
+  assert.equal(run([start,retry,{...event('error'),error}],1),'')
+  assert.match(log,/Provider retry 2 .*response header timeout/)
+  assert.doesNotMatch(log,/first model event/)
+  assert.equal(readFileSync(join(root,'answer.failure'),'utf8'),'provider_no_response')
+  assert.equal(run([start,progress,{...event('error'),error}],1),'')
+  assert.equal(readFileSync(join(root,'answer.failure'),'utf8'),'provider_header_timeout')
+  assert.equal(run([start,retry,answer,stop]),'OC-DONE: tested')
+  assert.match(log,/first model event/)
   assert.equal(run([start,progress,stop]),'')
   assert.equal(run([start,progress,event('text',{text:'OC-BLOCKED: dependency'}),stop]),'OC-BLOCKED: dependency')
   assert.equal(run([start,answer]),'')

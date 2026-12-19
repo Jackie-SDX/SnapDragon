@@ -16,10 +16,14 @@ class Provider(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         requests.append(body)
+        if len(requests) == 1:
+            # Withhold headers once to exercise OpenCode's own retry policy.
+            time.sleep(1.5)
+            return
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
-        answer = f"OC-DONE: response {len(requests)}"
+        answer = f"OC-DONE: response {len(requests)-1}"
         for delta, reason in [({"role": "assistant", "content": answer}, None), ({}, "stop")]:
             chunk = dict(id="chatcmpl-test", object="chat.completion.chunk", created=int(time.time()),
                          model=body["model"], choices=[dict(index=0, delta=delta, finish_reason=reason)])
@@ -37,7 +41,9 @@ def smoke(tmp, port):
     script = root / ".github/scripts/run-opencode-attempt.sh"
     original = "https://integrate.api.nvidia.com/v1"
     assert script.read_text().count(original) == 1
-    script.write_text(script.read_text().replace(original, f"http://127.0.0.1:{port}/v1"))
+    assert "headerTimeout:600000" in script.read_text()
+    script.write_text(script.read_text().replace(original, f"http://127.0.0.1:{port}/v1")
+                      .replace("headerTimeout:600000", "headerTimeout:800"))
     env = {k: v for k, v in os.environ.items() if k.lower() in
            ("path", "lang", "http_proxy", "https_proxy", "no_proxy", "node_extra_ca_certs", "ssl_cert_file")}
     env.update(HOME=str(tmp / "home"), RUNNER_TEMP=str(tmp), GITHUB_OUTPUT=str(tmp / "outputs"),
@@ -62,7 +68,10 @@ def smoke(tmp, port):
     run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qm", "base")
     run("git", "branch", "oc/session-42")
     first = turn(1)
-    assert len(requests) == 1 and requests[0]["tools"]
+    assert len(requests) == 2 and requests[0]["tools"]
+    log = (tmp / "opencode-1-safe.log").read_text()
+    assert log.index("Provider retry 2") < log.index("first model event")
+    assert requests[0]["messages"] == requests[1]["messages"]
     assert "OC_HANDOFF_FILE" in str(requests[0]["messages"])
     env.update(OC_NATIVE_SESSION_ID=first["native_session_id"], OC_NATIVE_SESSION_RUN_ID="42")
     crypto = ".github/scripts/oc-archive.mjs"
@@ -74,7 +83,7 @@ def smoke(tmp, port):
                OC_PREVIOUS_PHASE="working", OC_PREVIOUS_STATUS="active")
     second = turn(2)
     assert second["native_session_id"] == first["native_session_id"]
-    assert len(requests) == 2 and "OC-DONE: response 1" in str(requests[1]["messages"])
+    assert len(requests) == 3 and "OC-DONE: response 1" in str(requests[2]["messages"])
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")

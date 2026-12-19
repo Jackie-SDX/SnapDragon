@@ -21,6 +21,8 @@ let parts = []
 let answer = ''
 let failed = false
 let first = true
+const headerTimeout = event => /timed out waiting for response headers/i.test(event.error?.data?.message || event.error?.message || '')
+const failureFile = candidate + '.failure'
 const emit = (prefix, text) => {
   for (const line of clean(text).split('\n')) console.log(prefix + line)
 }
@@ -42,14 +44,29 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
     root = sid
     writeFileSync(idFile, root + '\n')
   }
-  if (first && ['step_start','reasoning','tool_use','text'].includes(type)) {
+  // V2 emits step_start for a scheduled retry even when no headers arrived.
+  // Count only actual content or a tool invocation as model activity.
+  if (type === 'retry') {
+    const delay = Math.max(0, Math.ceil((Number(event.nextRetryAt) - Date.now())/1000))
+    const attempt = Number(event.attempt)
+    const reason = headerTimeout(event) ? 'response header timeout' :
+      Number.isInteger(event.error?.status) ? 'HTTP ' + event.error.status : 'transient request error'
+    emit(clock + '⚠ Warning: ', `Provider retry ${attempt} in ${delay}s (${reason}).${first ? ' Still waiting for model output.' : ''}`)
+    continue
+  }
+  if (first && ((['reasoning','text'].includes(type) && p.text) || type === 'tool_use')) {
     first = false
     console.log(clock + 'first model event at +' + elapsed + 's')
     if (elapsed > 60) console.log('⚠ Warning: first model event delayed')
   }
   const main = !sid || sid === root
   if (type === 'error') {
-    if (main) failed = true
+    if (main) {
+      failed = true
+      if (headerTimeout(event)) {
+        writeFileSync(failureFile, first ? 'provider_no_response' : 'provider_header_timeout', {mode: 0o600})
+      }
+    }
     emit('✗ Error: ', event.error?.data?.message || event.error?.message || 'OpenCode reported an error.')
   }
   if (type === 'reasoning' && p.text) emit(clock + '🧠 : ', p.text)
