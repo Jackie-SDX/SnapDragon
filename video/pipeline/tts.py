@@ -11,8 +11,8 @@ import urllib.request
 
 VOICE_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/joe/medium"
 VOICE_FILES = {
-    "en_US-joe-medium.onnx": "58afce0321b8d9c46d7cdf9c16500cc55a793b4220212dba6b70fb788b3baf06",
-    "en_US-joe-medium.onnx.json": "3d6d5410b3795cb1950595247ef8f06190719e6fdbfa3a2356d8ec368e1aad33",
+    "en_US-joe-medium.onnx": "abf4b998e34045cbd00eaf050de2de620f81ded6eb8b85a24b022a1c2b3f08d2",
+    "en_US-joe-medium.onnx.json": "9b91a652090ffa8a49e36569afa9acc8ead2b3a22a950e8e6ca11914f3e85d56",
 }
 START_PAD = 0.30
 BEAT_GAP = 0.16

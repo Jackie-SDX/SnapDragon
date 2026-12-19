@@ -245,10 +245,16 @@ def set_constant(obj):
     ad = obj.animation_data
     if not ad or not ad.action:
         return
-    for fc in ad.action.fcurves:
+    curves = getattr(ad.action, "fcurves", None) or getattr(ad.action, "curves", None)
+    if not curves:
+        return
+    for fc in curves:
         if fc.data_path == "hide_render":
             for kp in fc.keyframe_points:
                 kp.interpolation = "CONSTANT"
+    if not ad.action.fcurves and ad.action.keyframe_points:
+        for kp in ad.action.keyframe_points:
+            kp.interpolation = "CONSTANT"
 
 
 # ---------------------------------------------------------------- main
