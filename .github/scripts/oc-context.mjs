@@ -50,7 +50,8 @@ if (process.argv[2] === 'request') {
   const recent = []
   const delta = []
   const comments = ['oc-comments-response.json','oc-review-comments-response.json']
-    .flatMap(f => json(file(f), []).flat())
+    .flatMap((f, index) => json(file(f), []).flat().filter(c =>
+      index !== Number(Boolean(event.comment?.path)) || !event.comment?.id || Number(c.id) < Number(event.comment.id)))
     .filter(c => c?.body && String(c.id) !== String(event.comment?.id) &&
       (!event.comment?.created_at || c.created_at <= event.comment.created_at) &&
       !/^<!-- oc-session-(state|memory):/.test(c.body))

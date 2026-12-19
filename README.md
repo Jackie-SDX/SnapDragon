@@ -23,19 +23,19 @@ Ask SnapDragon to investigate a failure, implement a change, review a specific r
 
 ## Commands
 
-Post a **new comment** as the repository owner. Use `/oc` or `/opencode` on an issue, a PR conversation or a PR review comment. Comments in the same thread share a session branch. GitHub serializes the jobs per thread.
+**One issue or PR is one native OpenCode conversation.** As the repository owner, post a new `/oc` or `/opencode` comment in an issue, PR conversation or review. Each comment adds a turn, including after successful delivery. Use another issue for a separate session.
 
-| Command | Behavior |
+| Example | What happens |
 |---|---|
-| `/oc <request>` | Continue the thread. Completed work starts a fresh model turn with a compact handoff. |
-| `/oc remember <preference or lesson>` | Ask for a change to the shared profile across threads. |
-| `/oc forget <detail>` | Ask to remove a detail from the current profile. Older Git history remains public. |
-| `/oc continue` | Pick up unfinished work. Include the answer to an outstanding question if applicable. |
-| `/oc restart <request>` | Keep the branch and issue history, skip importing the native transcript. |
-| `/oc recover <request>` | Explicitly request native history, including after a completed turn. |
-| `/oc new <request>` | Start a distinct session and branch in the same thread. Previous branches remain available. |
+| `/oc hi` | The model greets you. Prior work stays in the session. |
+| `/oc change the icon in that APK` | The same agent can retrieve the previous package and edit it. |
+| `/oc continue with the failing test` | The latest message asks for work to resume. |
+| `/oc remember I prefer the download first` | Update the portable profile. |
+| `/oc forget the emulator preference` | Remove the detail from the current profile. Older Git revisions remain public. |
 
-When the model needs earlier details, it can inspect indexed comments, inspect the live branch and checks, or decrypt the previous session on demand. A fresh model turn does not delete earlier work.
+The owner text after the command goes directly to the model. There is no complexity selector or extra recovery command. Ordinary words such as `new` and `restart` are part of your sentence. For a standalone greeting such as `hi` or `hello`, the provider receives only that turn and the system instructions. A tool hook prevents accidental actions. The next substantive message gets the native conversation again. A greeting followed by a task uses the normal tool path.
+
+GitHub queues [up to 100 pending jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency) per thread with `queue: max`. Each job processes its own event payload. Different threads can run in parallel. A full queue, manual cancellation or an outage can still interrupt delivery.
 
 ## Shared memory
 
@@ -43,7 +43,9 @@ When the model needs earlier details, it can inspect indexed comments, inspect t
 
 Upload `memory.md` to another assistant to share working preferences, communication style, project interests and reusable lessons. It is a small, plain Markdown file. The controller loads the latest checked-out default-branch version into system context on fresh and restored runs, including older work branches. There is no second model call or bulk history replay. Thread-specific state and encrypted native transcripts stay separate.
 
-For example, `/oc remember I prefer a direct download link before build details` or `/oc forget the note about emulator testing`. These commands leave the active thread’s task and recovery pointer intact. To replace the whole file, edit it on GitHub. A successful task can also contribute one short verified technical lesson. The controller checks for common secret patterns, compares the original Git blob SHA before updating and verifies the published bytes. A conflicting edit is reported without overwriting the newer file. The automated save accepts up to 8 KiB. Keep the file short to conserve context.
+The controller verifies the original blob SHA before saving profile edits and checks the remote bytes afterwards. Automatic edits can append one verified lesson. Explicit edits can revise the whole profile up to 8 KiB. Those turns share the native session, too.
+
+For deeper context the controller keeps a separate [searchable journal](https://github.com/Jackie-SDX/SnapDragon/tree/oc/ledger). The agent can search `$OC_KNOWLEDGE_DIR/lessons` and `$OC_KNOWLEDGE_DIR/tasks` with `rg` or `jq`. Project records can include public evidence links, versions, implementation details and tags. Run records include the request ID, timing, outcome, Git checkpoint and verified delivery locations. The agent reads relevant records on demand. Only the small profile is loaded into every prompt.
 
 **This file and its Git history are public.** Use only shareable preferences and technical notes. Pattern checks can miss sensitive information. Keep private additions in your own local copy.
 
@@ -59,32 +61,38 @@ Set repository secrets under **Settings → Secrets and variables → Actions**.
 | `COMPOSIO_API_KEY` | Enables the Composio Tool Router. Bootstrap runs every time. Without a working connection, the controller warns and the agent continues with its other tools. |
 | `UNIVERSAL_TOKEN` | Optional broader GitHub access for authorized cross-repository work. Repository operations normally use the automatic GitHub token. |
 | `OPENCODE_API_KEY` | Optional OpenCode service credential. It does not select the Actions model. |
-| `OC_SESSION_KEY` | Recommended dedicated random recovery secret. Generate with `openssl rand -hex 32` and store privately. Without it the controller derives per-export keys from the configured NVIDIA API key. |
-| `OC_PREVIOUS_SESSION_KEY` | Optional previous recovery secret during key rotation. Retain access to the old secret until all dependent archives expire. |
+| `OC_SESSION_KEY` | Required dedicated random recovery secret. Generate with `openssl rand -hex 32` and keep an independent secure copy when provisioning. |
+| `OC_NEXT_SESSION_KEY` | Staged replacement for a verified rotation. |
+| `OC_PREVIOUS_SESSION_KEY` | Optional previous key for reading older exports during transition. |
 
 Set `COMPOSIO_USER_ID` as a repository variable if your connected identity differs from the owner. `OPENCODE_VERSION` overrides both the CLI and plugin SDK pin. Use a release with a matching SDK and Linux ARM64 build. The workflow verifies the release archive against the GitHub release digest. The local `opencode.json` default remains `opencode/mimo-v2.6-flash-free`. Actions uses the same model for every comment. No paid fallback or automatic switching.
 
 ## How a run works
 
-1. Load trusted controller code from the default branch and verify bot-owned session state. Resolve the task branch, normally `oc/session-<number>`, and record its starting SHA.
-2. Collect the issue, comments, review context, references and CI. A fresh turn starts with up to 12,000 bytes of selected history plus the active request. Full indexed evidence stays on the runner. Restored turns avoid another large history block.
-3. Start OpenCode in a dedicated worktree with the `build` agent, unrestricted tool permissions, live `--thinking` and Composio bootstrap. On a fresh session a fixed title avoids an extra title-generation request.
-4. The agent installs tools as needed, works through the request and checks results. It can write a public-safe handoff to `$OC_HANDOFF_FILE`, clarification to `$OC_CLARIFICATION_FILE` and public outputs to `$OC_GENERATED_ARTIFACT_DIR`.
-5. Checkpoint roughly every five minutes and at exit. The controller checks remote HEAD against the session's starting SHA and verifies new pushes, including commits made directly by the agent.
-6. Publish one result, update thread memory and check the outcome. Live progress and tool events are separate from the terminal root answer.
+1. **Receive** the owner event, load the bot-owned state and resolve the work branch, normally `oc/session-<number>`. Git is authoritative for code.
+2. **Restore** the exact verified session referenced by `threads/<issue>/latest.json` on `oc/ledger`. For an older thread use its indexed legacy export. A missing known export, failed authentication or failed native import stops the turn and preserves the existing pointer.
+3. **Run** the build agent in a separate worktree with Composio, live `--thinking`, the current profile and operator instructions. CI primes the CLI and npm download cache on default-branch pushes. Comment jobs verify the CLI digest again. The agent can collect GitHub history and CI with `bash "$OC_LOAD_CONTEXT"`.
+4. **Checkpoint** the branch and native conversation about every five minutes and at exit. The journal advances only after remote verification. A stopped runner can lose work since the last verified checkpoint.
+5. **Publish** the terminal root reply and record the turn. Progress, child sessions and tool events never supply the final answer. A green workflow requires verified storage, delivery, reply, memory and successful execution.
 
 **Time budget.** The controller job runs for at most **5h45m**. Task work has a **5h30m** ceiling, including setup. The agent receives its UTC deadline and `OC_WORK_DEADLINE_EPOCH`. The remaining 15 minutes cover recovery, publication and cleanup. Memory pressure can stop work early.
 
 ## Recovery
 
-The controller stores a compact handoff in a bot comment and Git changes on the session branch. A native export is compressed and encrypted with AES-256-GCM and a per-export key derived with HKDF-SHA256. The recovery pointer advances only after upload succeeds. A failed upload preserves the last known pointer. Session exports and public deliverables have 90-day retention.
+The [journal](https://github.com/Jackie-SDX/SnapDragon/tree/oc/ledger) contains small JSON records. The controller stores large files as assets of **unpublished draft releases** named `OpenCode recovery · keep draft`. Leave those drafts unpublished and undeleted. They have no Actions artifact expiry. They remain dependent on this repository, its permissions, GitHub storage limits and the integrity of the draft assets. Keep independent backups of irreplaceable work.
 
-- For missing details mid-run, `bash "$OC_RECOVER_SESSION"` prints a runner-local path to the recovered JSON. Never paste raw transcripts or keys into a log, artifact or comment.
-- `/oc recover` requests native import. If the archive expired or cannot be recovered, use the handoff, Git history and live issue evidence.
-- Before rotating a key, save its current value in `OC_PREVIOUS_SESSION_KEY`. If using the NVIDIA fallback, that means the **old** NVIDIA key. A dedicated `OC_SESSION_KEY` decouples future archives from provider changes.
-- [Legacy migration](.github/workflows/oc-migrate.yml) is owner-dispatched on the default branch. It groups older native exports into encrypted archives. With `replace_verified` enabled it downloads each replacement, authenticates and decrypts every entry and compares its SHA-256 with the original before removing that batch's plaintext copies. Recovery uses the original run ID. Unconverted exports remain available for retry.
+- Each native record identifies the issue, run, attempt, session ID, release and asset IDs, SHA-256, key ID, size, timestamp and retention. Recovery downloads one indexed asset and checks its digest, AES-256-GCM authentication and session identity. New exports use HKDF-SHA256 with a dedicated root and repository, thread and run scope. The key ID is a public fingerprint. The model API key cannot seal an export.
+- The ordinary public Actions bundle expires after 90 days. Completed files placed in `$OC_GENERATED_ARTIFACT_DIR` also get a verified, persistent ZIP copy at checkpoints and final delivery. To retrieve a package on a later run, look up the original run and attempt in `$OC_KNOWLEDGE_DIR/tasks`, then use `python3 "$OC_VAULT" files RUN ATTEMPT "$RUNNER_TEMP/package.zip"`. It checks each indexed part and refuses to overwrite an existing file. These deliverables are intended for public release and are **not encrypted**.
+- Use [OpenCode recovery maintenance](.github/workflows/oc-migrate.yml) on the default branch for administrative operations. **Migrate** reads all retained native exports across branches and the original v1 shards. A repository importing unmigrated v1 ciphertext can temporarily supply its historical secret as `OC_LEGACY_SESSION_KEY`. The maintenance workflow has no provider credential. Every new asset is downloaded, decrypted and checked against the original before indexing. `replace_verified` allows removal of verified plaintext originals. Previously encrypted originals remain available until expiry.
+- **Restore** with an issue and original run ID for a deliberate conversation rollback. It verifies the pinned CLI can import and re-export the session before moving the pointer. It leaves code branches alone. Legacy 1.x exports are adapted for 2.x with the same session ID, conversation and compaction boundaries. Large historical tool outputs are represented by references. The original authenticated export remains in the journal.
 
-**Public repository notice.** Readers can download the encrypted bytes. The live reasoning and tool stream, issue replies, memory summaries, checkpoint branches and intended deliverables remain public. Actions masking and content checks cannot guarantee secrecy. Only use trusted requests and data appropriate for those surfaces. OpenCode's `share: disabled` setting governs OpenCode sharing. Keep secrets in Actions settings.
+### Rotate the recovery key
+
+1. Let active jobs finish and pause new requests for the rotation. Keep `OC_SESSION_KEY` unchanged. Generate a new random value and save it securely, then stage it as `OC_NEXT_SESSION_KEY`.
+2. Run **OpenCode recovery maintenance → rotate** on `main`. Each entry is downloaded, authenticated, resealed and downloaded again for verification. Both keys are accepted while the index changes. Leave both in place and retry after any failure.
+3. After successful verification, set `OC_SESSION_KEY` to the staged value. Check a resumed turn and its recorded key ID before clearing `OC_NEXT_SESSION_KEY`. Keep the old key privately if you need older backup copies. GitHub Actions secrets cannot be read back through Settings.
+
+**Public repository notice.** Live model reasoning, tool activity, replies, checkpoint branches, the profile, journal metadata, lessons and intended deliverables are public. Protect credentials and third-party data. Actions masking and file checks cannot guarantee secrecy.
 
 ## Provider delays
 
@@ -92,7 +100,7 @@ Every `/oc` and `/opencode` request, including greetings and questions, runs the
 
 To switch back when Kimi recovers, replace the one line in `.github/scripts/nvidia-model` with `moonshotai/kimi-k3.1-pro`. That restores Kimi’s maximum reasoning effort. There is no scheduled change.
 
-A heartbeat measures the runner. The first model event requires generated content or a tool call. A provider retry is logged separately. In the [December 19 probe](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50518086811), NVIDIA returned HTTP 504 about every five minutes.
+Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.json` with the per-step timings in Actions. A heartbeat measures the runner. The first model event requires generated content or a tool call. A provider retry is logged separately. In the [December 19 probe](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50518086811), NVIDIA returned HTTP 504 about every five minutes.
 
 - **Normal jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
 - **The [direct latency test](.github/workflows/nvidia-latency.yml)** times one streaming request to that same model without OpenCode.
@@ -122,4 +130,4 @@ for test in .github/scripts/test-*.mjs; do node "$test"; done
 python3 -B .github/scripts/test-oc-vault.py
 ```
 
-[Controller CI](.github/workflows/oc-controller-tests.yml) also runs ShellCheck, actionlint and syntax checks. It verifies the Linux CLI digest, then runs `python3 -B .github/scripts/smoke-oc-cli.py` with the actual CLI, an isolated loopback provider and a second fresh worktree. The fixtures exercise terminal messages, provider failure, real local Git pushes, session state, MCP header handling, encryption and recovery. They do not use a live provider account.
+[Controller CI](.github/workflows/oc-controller-tests.yml) also runs ShellCheck, actionlint and syntax checks. It verifies the Linux CLI digest, then runs `python3 -B .github/scripts/smoke-oc-cli.py` with the actual CLI, an isolated loopback provider and three disposable worktrees. The fixtures exercise terminal messages, provider failure, real local Git pushes, session state, MCP header handling, encryption and recovery. They do not use a live provider account.

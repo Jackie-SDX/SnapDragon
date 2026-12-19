@@ -102,9 +102,15 @@ class Ledger:
         return self.git("ls-files", "--", prefix).splitlines()
 
     def update(self, records):
+        # Rebase disjoint writes. A concurrent rotation, restore or newer
+        # checkpoint for the SAME path must never be silently overwritten.
+        initial = {path:self.read(path) for path in records}
         for i in range(5):
             if i:
                 self.refresh()
+                for path, value in records.items():
+                    if self.read(path) not in (initial[path], value):
+                        raise RuntimeError("Recovery entry advanced during publication")
             for path, value in records.items():
                 if not re.fullmatch(r"(threads|lessons|tasks)/[a-zA-Z0-9_./-]+\.json", path) or ".." in path:
                     raise ValueError("Invalid journal path")
@@ -248,8 +254,11 @@ class Store:
             knowledge = self.tmp / "oc-knowledge"
             for prefix in ("lessons", "tasks"):
                 (knowledge / prefix).mkdir(parents=True, exist_ok=True)
-                for path in self.ledger.files(prefix):
-                    (knowledge / path).write_text(self.ledger.git("show", ":"+path)+"\n")
+                paths = self.ledger.files(prefix)
+                if paths:
+                    # One Git process per group instead of one per prior turn.
+                    self.ledger.git("checkout-index", "--prefix="+str(knowledge)+"/", "--",
+                                    *[p for p in paths if re.fullmatch(r"(lessons|tasks)/[0-9-]+(?:-live)?[.]json",p)])
             print("OC_KNOWLEDGE_DIR="+str(knowledge), file=out)
             print("OC_LESSON_FILE="+str(self.tmp / "oc-lesson.json"), file=out)
 
@@ -340,6 +349,9 @@ class Store:
                 if self.ledger.read(pointer).get("asset_id") == old["asset_id"]:
                     changes[pointer] = updated
                 self.ledger.update(changes)
+        self.ledger.refresh()
+        if any(self.ledger.read(p)["key_id"] != target for p in self.ledger.files("threads")):
+            raise RuntimeError("Rotation incomplete. Retain both keys and run again.")
         print("Verified rotation to", target)
 
 

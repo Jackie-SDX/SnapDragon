@@ -56,7 +56,7 @@ jobs:
           OC_SESSION_KEY: ${{ secrets.OC_SESSION_KEY }}
           OC_PREVIOUS_SESSION_KEY: ${{ secrets.OC_PREVIOUS_SESSION_KEY }}
           OC_NEXT_SESSION_KEY: ${{ secrets.OC_NEXT_SESSION_KEY }}
-          OC_LEGACY_SESSION_KEY: ${{ inputs.operation == 'migrate' && secrets.NVIDIA_API_KEY || '' }}
+          OC_LEGACY_SESSION_KEY: ${{ inputs.operation == 'migrate' && secrets.OC_LEGACY_SESSION_KEY || '' }}
         run: |
           case "$OPERATION" in
             migrate|rotate|restore) python3 .github/scripts/oc-vault.py "$OPERATION" ;;

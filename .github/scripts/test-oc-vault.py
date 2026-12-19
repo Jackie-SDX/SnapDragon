@@ -96,6 +96,15 @@ class Recovery(TestCase):
         self.assertEqual(self.plain.read_bytes(), (p / "previous.json").read_bytes())
         self.assertEqual(store.ledger.read("threads/42/latest.json")["asset_id"],2)
 
+    def test_stale_writer_cannot_rewind_thread(self):
+        left = v.Store(self.tmp)
+        right = v.Store(self.tmp / "other")
+        pointer = "threads/42/latest.json"
+        left.ledger.update({pointer:{"asset_id":2}})
+        with self.assertRaises(RuntimeError):
+            right.ledger.update({pointer:{"asset_id":1}})
+        self.assertEqual(right.ledger.read(pointer),{"asset_id":2})
+
     def test_concurrent_threads_and_binary(self):
         left = v.Store(self.tmp)
         right = v.Store(self.tmp / "other")
@@ -107,6 +116,9 @@ class Recovery(TestCase):
         os.environ.update(TARGET_NUMBER="43")
         right.delivery()
         self.assertTrue(right.ledger.read("threads/42/latest.json"))
+        fresh = v.Store(self.tmp / "fresh")
+        fresh.prepare()
+        self.assertTrue((fresh.tmp / "oc-knowledge/tasks/43-101-1.json").is_file())
         self.assertEqual(right.ledger.read("tasks/43-101-1.json")["deliveries"][0]["asset_id"],2)
         archive = self.tmp / "delivery.zip"
         right.retrieve(101,1,archive)
