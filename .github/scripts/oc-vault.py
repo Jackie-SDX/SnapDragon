@@ -53,7 +53,10 @@ def download(path, dest, expected=None):
         time.sleep(delay)
         try:
             with dest.open("wb") as stream:
-                subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream", api(path)],
+                # The Actions ZIP endpoint requires JSON negotiation for its
+                # redirect. Release assets need octet-stream for the bytes.
+                accept = ["-H", "Accept: application/octet-stream"] if path.startswith("releases/assets/") else []
+                subprocess.run(["gh", "api", *accept, api(path)],
                                stdout=stream, check=True, timeout=300)
             if expected and digest(dest) != expected:
                 raise ValueError("Remote SHA-256 mismatch")
@@ -314,6 +317,7 @@ def migrate(store, replace=False):
     known = legacy_map()
     artifacts = [a for page in pages("actions/artifacts") for a in page["artifacts"] if not a["expired"]]
     failures = []
+    # Newer shards first. Duplicate uploads have the same run/session names.
     for a in artifacts:
         native = NATIVE.fullmatch(a["name"])
         if not native and not a["name"].startswith("oc-vault-v1-"):
@@ -335,7 +339,7 @@ def migrate(store, replace=False):
                             issue, run, attempt = known[run], int(run), "1"
                         path = f"threads/{int(issue)}/legacy-{run}-{sid}.json"
                         old = store.ledger.read(path)
-                        if old and (not native or old.get("source") == a["id"]):
+                        if old and (not native or (old.get("source") == a["id"] and attempt)):
                             continue
                         item = dict(issue=int(issue), run=run, sid=sid, phase="legacy",
                                     attempt=int(attempt or 1), source=a["id"], source_expires=a["expires_at"])
