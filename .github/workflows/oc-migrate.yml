@@ -1,0 +1,57 @@
+name: Migrate legacy OpenCode recovery files
+on:
+  workflow_dispatch:
+    inputs:
+      replace_verified:
+        description: Remove legacy native exports after verifying downloaded replacements
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: oc-migrate-native
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: github.actor == github.repository_owner && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Encrypt legacy native exports
+        id: stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OC_SESSION_KEY: ${{ secrets.OC_SESSION_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: python3 .github/scripts/oc-vault.py stage ${{ matrix.shard }}
+      - name: Upload encrypted sessions
+        id: vault
+        if: steps.stage.outputs.count != '0'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: oc-vault-v1-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/encrypted/*.ocenc
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+      - name: Verify downloaded content before removing originals
+        if: steps.stage.outputs.count != '0' && inputs.replace_verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OC_SESSION_KEY: ${{ secrets.OC_SESSION_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          ARCHIVE_ID: ${{ steps.vault.outputs.artifact-id }}
+        run: python3 .github/scripts/oc-vault.py verify "$ARCHIVE_ID"
+      - name: Report unconverted exports
+        if: steps.stage.outputs.retained != '0'
+        run: exit 1
