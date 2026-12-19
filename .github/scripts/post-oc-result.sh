@@ -105,6 +105,10 @@ case "$result" in
   *)
     title="Run failed"
     case "$reason" in
+      gateway_no_response)
+        answer="The provider gateway returned HTTP 504. No model output arrived. The previous recovery link was kept. Retry the request once the provider is responsive." ;;
+      gateway_timeout)
+        answer="The model started work, then the provider gateway returned HTTP 504. Check the recovery point below and use /oc continue." ;;
       provider_no_response)
         answer="OpenCode exhausted its retries waiting for response headers. No model output arrived. The previous recovery link was kept. Retry the request when the provider is responsive." ;;
       provider_header_timeout)

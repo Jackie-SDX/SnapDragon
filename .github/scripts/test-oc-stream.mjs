@@ -28,6 +28,11 @@ try {
   assert.match(log,/Provider retry 2 .*response header timeout/)
   assert.doesNotMatch(log,/first model event/)
   assert.equal(readFileSync(join(root,'answer.failure'),'utf8'),'provider_no_response')
+  const gateway = {...event('error'),error:{status:504,message:'Gateway timeout'}}
+  assert.equal(run([start,gateway],1),'')
+  assert.equal(readFileSync(join(root,'answer.failure'),'utf8'),'gateway_no_response')
+  assert.equal(run([start,progress,gateway],1),'')
+  assert.equal(readFileSync(join(root,'answer.failure'),'utf8'),'gateway_timeout')
   assert.equal(run([start,progress,{...event('error'),error}],1),'')
   assert.equal(readFileSync(join(root,'answer.failure'),'utf8'),'provider_header_timeout')
   assert.equal(run([start,retry,answer,stop]),'OC-DONE: tested')

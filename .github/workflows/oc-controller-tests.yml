@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/scripts/**"
       - ".github/workflows/oc-migrate.yml"
+      - ".github/workflows/nvidia-probe.yml"
       - ".github/workflows/opencode.yml"
       - ".github/workflows/oc-controller-tests.yml"
       - ".opencode/**"
@@ -14,6 +15,7 @@ on:
     paths:
       - ".github/scripts/**"
       - ".github/workflows/oc-migrate.yml"
+      - ".github/workflows/nvidia-probe.yml"
       - ".github/workflows/opencode.yml"
       - ".github/workflows/oc-controller-tests.yml"
       - ".opencode/**"
@@ -43,7 +45,7 @@ jobs:
           export PATH="$gopath/bin:$PATH"
           echo "$gopath/bin" >> "$GITHUB_PATH"
           # GitHub GA supports Ubuntu 26.04 ARM; Actionlint's runner-label catalogue is not updated yet.
-          actionlint -ignore 'label "ubuntu-26\.04-arm" is unknown' .github/workflows/opencode.yml .github/workflows/oc-controller-tests.yml .github/workflows/oc-migrate.yml
+          actionlint -ignore 'label "ubuntu-26\.04-arm" is unknown' .github/workflows/opencode.yml .github/workflows/oc-controller-tests.yml .github/workflows/oc-migrate.yml .github/workflows/nvidia-probe.yml
       - name: Validate controller shell syntax and style
         shell: bash
         run: |

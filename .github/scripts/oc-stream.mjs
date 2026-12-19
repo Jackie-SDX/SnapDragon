@@ -63,7 +63,9 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
   if (type === 'error') {
     if (main) {
       failed = true
-      if (headerTimeout(event)) {
+      if (event.error?.status === 504) {
+        writeFileSync(failureFile, first ? 'gateway_no_response' : 'gateway_timeout', {mode: 0o600})
+      } else if (headerTimeout(event)) {
         writeFileSync(failureFile, first ? 'provider_no_response' : 'provider_header_timeout', {mode: 0o600})
       }
     }

@@ -16,6 +16,10 @@ class Provider(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         requests.append(body)
+        if self.server.fail_gateway:
+            self.send_response(504)
+            self.end_headers()
+            return
         if len(requests) == 1:
             # Withhold headers once to exercise OpenCode's own retry policy.
             time.sleep(1.5)
@@ -39,12 +43,12 @@ def smoke(tmp, port):
     shutil.copy("opencode.json", root)
     shutil.copy("AGENTS.md", root)
     # Change only this temporary fixture. The real workflow always uses NVIDIA.
-    script = root / ".github/scripts/run-opencode-attempt.sh"
+    script = root / ".github/scripts/configure-oc-nvidia.mjs"
     original = "https://integrate.api.nvidia.com/v1"
     assert script.read_text().count(original) == 1
-    assert "headerTimeout:600000" in script.read_text()
+    assert "headerTimeout: probe ? 50000 : 315000" in script.read_text()
     script.write_text(script.read_text().replace(original, f"http://127.0.0.1:{port}/v1")
-                      .replace("headerTimeout:600000", "headerTimeout:800"))
+                      .replace("probe ? 50000 : 315000", "800"))
     env = {k: v for k, v in os.environ.items() if k.lower() in
            ("path", "lang", "http_proxy", "https_proxy", "no_proxy", "node_extra_ca_certs", "ssl_cert_file")}
     env.update(HOME=str(tmp / "home"), RUNNER_TEMP=str(tmp), GITHUB_OUTPUT=str(tmp / "outputs"),
@@ -91,6 +95,7 @@ def smoke(tmp, port):
                OC_PREVIOUS_PHASE="working", OC_PREVIOUS_STATUS="active")
     second = turn(2)
     for request in requests:
+        assert request["reasoning_effort"] == "max"
         messages = request["messages"]
         assert str(messages).count("Distinctive memory on main.") == 1
         assert "Obsolete fixture preferences" not in str(messages)
@@ -100,9 +105,28 @@ def smoke(tmp, port):
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")
+    # Replay the exact empty 504 seen in the manual NVIDIA probe. Exercise the
+    # installed retry hook with the real CLI in both modes, without an API key.
+    server.fail_gateway = True
+    config = tmp / "nvidia.json"
+    for probe, count in [("1",1), ("0",2)]:
+        before = len(requests)
+        config.write_text("{}")
+        env.update(OC_NVIDIA_PROBE=probe, OPENCODE_CONFIG=str(config))
+        run("node", str(script), str(config))
+        result = subprocess.run(["opencode", "--standalone", "run", "--title", "Test",
+                                 "--format", "json", "--model", env["MODEL"], "--agent", "build",
+                                 "--thinking", "Gateway fixture"], cwd=root, env=env,
+                                capture_output=True, text=True, timeout=60)
+        assert result.returncode != 0
+        assert len(requests) == before + count
+        assert all(body["reasoning_effort"] == "max" for body in requests[before:])
+        assert any('"type":"error"' in line and '"status":504' in line for line in result.stdout.splitlines())
+    print("Kimi max effort, one probe attempt and one production retry on 504: OK")
 
 
 with ThreadingHTTPServer(("127.0.0.1", 0), Provider) as server, tempfile.TemporaryDirectory() as folder:
+    server.fail_gateway = False
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         smoke(Path(folder), server.server_port)

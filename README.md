@@ -88,7 +88,14 @@ The controller stores a compact handoff in a bot comment and Git changes on the 
 
 ## Provider delays
 
-A heartbeat measures the runner. A retry means a model request failed. The first model event now requires actual model content or a tool call. OpenCode gives NVIDIA up to ten minutes to return headers per request and handles retries itself. Multiple failed attempts can take about 40 minutes. The work deadline still applies. If no response ever arrives, the run fails and retains the previous recovery pointer. A timeout after work begins is reported separately. The optional [manual NVIDIA probe](.github/workflows/nvidia-probe.yml) uses one small test prompt on the configured route.
+The Actions model is Kimi K3.1 Pro. Both normal runs and the manual probe explicitly request `"reasoning_effort": "max"`, the [highest setting documented by Moonshot](https://huggingface.co/moonshotai/Kimi-K3.1-Pro). The `--thinking` flag controls display separately.
+
+A heartbeat measures the runner. The first model event requires generated content or a tool call. A provider retry is logged separately. In the [December 19 probe](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50518086811), NVIDIA returned HTTP 504 about every five minutes.
+
+- **Normal jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
+- **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup.
+- **Recovery** distinguishes failure before any model output from a later interruption. An empty failed turn leaves the previous recovery pointer in place. Check the published result and checkpoint before continuing.
+
 
 ## Reading the result
 

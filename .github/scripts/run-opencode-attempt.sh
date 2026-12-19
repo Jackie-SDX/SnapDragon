@@ -176,13 +176,8 @@ if [[ "$model_name" == nvidia/* ]]; then
     echo "::error::NVIDIA_API_KEY is missing"
     exit 1
   fi
-  # OpenCode defaults to five minutes, then requeues the same request.
-  # Give slow NIM queues the longer ten-minute header window. Leave native
-  # retries, streaming idle timeout and the absolute job deadline in charge.
-  echo "[OC] NVIDIA request header wait: 600s per try. OpenCode owns retry backoff."
-  jq '.provider.nvidia = {npm:"@ai-sdk/openai-compatible",name:"NVIDIA NIM",options:{baseURL:"https://integrate.api.nvidia.com/v1",headerTimeout:600000,apiKey:"{env:NVIDIA_API_KEY}"},models:{"moonshotai/kimi-k3.1-pro":{name:"Kimi K3.1 Pro"}}}' "$opencode_config_file" > "$opencode_config_file.tmp"
-  cat "$opencode_config_file.tmp" > "$opencode_config_file"
-  rm -f "$opencode_config_file.tmp"
+  node "$controller_root/.github/scripts/configure-oc-nvidia.mjs" "$opencode_config_file" || exit 1
+  echo "[OC] Kimi reasoning effort: max. One retry on HTTP 504 or response header timeout."
 fi
 
 
@@ -424,6 +419,8 @@ elif (( exit_code != 0 || stream_code != 0 )); then
   if [[ -s "$candidate.failure" ]]; then
     case "$(cat "$candidate.failure")" in
       provider_no_response) termination_reason=provider_no_response ;;
+      gateway_no_response) termination_reason=gateway_no_response ;;
+      gateway_timeout) termination_reason=gateway_timeout ;;
       provider_header_timeout) termination_reason=provider_header_timeout ;;
     esac
   fi
@@ -452,7 +449,7 @@ if [[ "$termination_reason" == timeout || "$termination_reason" == memory_pressu
 fi
 # An empty failed turn would replace the last useful session and replay the
 # entire request on the next runner. Leave the previous recovery pointer intact.
-if [[ ! "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ && "$termination_reason" != provider_no_response && "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
+if [[ ! "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ && ! "$termination_reason" =~ ^(provider|gateway)_no_response$ && "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   export_path="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
   if [[ "$memory_pressure_stop" != true ]] && (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$native_session_id" > "$export_path" 2>/dev/null) && [[ -s "$export_path" ]]; then
