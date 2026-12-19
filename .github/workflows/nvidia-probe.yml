@@ -6,6 +6,17 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        model:
+          - nvidia/nemotron-3.5-lightning-30b-a3b
+          - qwen/qwen4-35b-a3b
+          - z-ai/glm-5.3-flash
+          - nvidia/nemotron-3-ultra-550b-a55b
+          - stepfun-ai/step-5-preview
+          - minimaxai/minimax-m3.1-flash
     timeout-minutes: 4
     env:
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -22,6 +33,7 @@ jobs:
       - name: OpenCode reasoning and terminal answer smoke test
         timeout-minutes: 3
         env:
+          MODEL: ${{ matrix.model }}
           OC_NVIDIA_PROBE: '1'
         run: |
           set -euo pipefail
@@ -31,7 +43,16 @@ jobs:
           export OPENCODE_CONFIG="$RUNNER_TEMP/nvidia.json"
           echo '{}' > "$OPENCODE_CONFIG"
           node .github/scripts/configure-oc-nvidia.mjs "$OPENCODE_CONFIG"
-          cd "$RUNNER_TEMP"
-          timeout --kill-after=5s 60s "$RUNNER_TEMP/opencode" --standalone run --title "SnapDragon probe" --format json --model nvidia/moonshotai/kimi-k3.1-pro --agent build --thinking 'Read-only test: reason about signed 32-bit integer overflow in a damage calculation. Explain a safe fix briefly. Do not modify files.' | tee "$RUNNER_TEMP/oc-probe.jsonl"
-          jq -es 'any(.[]; .type == "step_finish" and .part.reason == "stop") and any(.[]; .type == "text" and (.part.text | length > 0))' "$RUNNER_TEMP/oc-probe.jsonl"
-          jq -es 'any(.[]; .type == "reasoning" and ((.part.text // "") | length > 0))' "$RUNNER_TEMP/oc-probe.jsonl"
+          jq --arg m "$MODEL" '.provider.nvidia.models = {($m):{name:$m,reasoning:true}}' "$OPENCODE_CONFIG" > "$RUNNER_TEMP/test.json"
+          export OPENCODE_CONFIG="$RUNNER_TEMP/test.json"
+          mkdir "$RUNNER_TEMP/task"
+          cd "$RUNNER_TEMP/task"
+          printf '{"a":17,"b":39,"c":25,"d":8}\n' > scores.json
+          echo '{"permissions":[{"action":"*","resource":"*","effect":"allow"}]}' > opencode.json
+          start=$SECONDS
+          rc=0
+          timeout --kill-after=5s 75s "$RUNNER_TEMP/opencode" --standalone run --title "Test" --format json --model "nvidia/$MODEL" --agent build --thinking 'Use the read tool on scores.json. Return only the key with the second highest value and its squared value formatted key=number. Do not modify files.' > ../events || rc=$?
+          echo "elapsed=$((SECONDS-start)) rc=$rc"
+          jq -cs '[.[]|{type,tool:.part.tool,reason:.part.reason,status:.error.status}]' ../events
+          test "$rc" = 0
+          jq -es 'any(.[];.type=="tool_use" and .part.state.status=="completed") and any(.[];.type=="step_finish" and .part.reason=="stop") and any(.[];.type=="text" and (.part.text|contains("c=625")))' ../events
