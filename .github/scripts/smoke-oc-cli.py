@@ -118,8 +118,10 @@ def smoke(tmp, port):
     latest = requests[2]["messages"][-1]
     assert latest["role"] == "user" and latest["content"].strip() == "hi", latest
     assert "Stale command" not in str(requests[-1]["messages"])
-    assert requests[-1]["tools"] and "Build the fixture package" in str(requests[-1]["messages"])
-    assert "The runner work deadline is" in str(requests[-1]["messages"])
+    assert requests[-1]["tools"] and "Build the fixture package" not in str(requests[2]["messages"])
+    assert "OC-DONE: response 1" not in str(requests[2]["messages"])
+    assert "Build the fixture package" in Path(second["native_session_export_file"]).read_text()
+    assert "short friendly greeting" in str(requests[2]["messages"])
     (tmp / "request.txt").write_text("Hi, update that package and create a marker")
     env.update(XDG_DATA_HOME=str(tmp / "third-data"), XDG_STATE_HOME=str(tmp / "third-state"),
                OC_NATIVE_SESSION_EXPORT_FILE=second["native_session_export_file"])
@@ -133,7 +135,9 @@ def smoke(tmp, port):
         assert "Obsolete fixture preferences" not in str(messages)
         assert "Distinctive memory on main." in str([m for m in messages if m["role"] == "system"])
     assert second["native_session_id"] == first["native_session_id"]
-    assert len(requests) == 6 and "OC-DONE: response 1" in str(requests[2]["messages"])
+    assert len(requests) == 6 and "OC-DONE: response 1" in str(requests[4]["messages"])
+    assert "Build the fixture package" in str(requests[4]["messages"])
+    assert "The runner work deadline is" in str(requests[4]["messages"])
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")

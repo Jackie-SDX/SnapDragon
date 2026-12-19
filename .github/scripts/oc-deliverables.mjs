@@ -2,9 +2,10 @@
 // and live stream stay out of this archive.
 import fs from 'node:fs'
 import path from 'node:path'
+import {createHash} from 'node:crypto'
 const e = process.env
 const root = path.join(e.RUNNER_TEMP, 'oc-generated')
-const output = path.join(e.RUNNER_TEMP, 'oc-public')
+const output = process.argv[2] || path.join(e.RUNNER_TEMP, 'oc-public')
 fs.mkdirSync(output, {mode:0o700})
 const secrets = ['NVIDIA_API_KEY','UNIVERSAL_TOKEN','OPENCODE_API_KEY','COMPOSIO_API_KEY','GH_TOKEN','GITHUB_TOKEN']
   .map(k => e[k]).filter(Boolean)
@@ -15,6 +16,7 @@ function seconds(file) {
   const value = Number(fs.readFileSync(src,'utf8'))
   return Number.isSafeInteger(value) && value >= 0 ? value : null
 }
+const files = []
 let count = 0
 async function collect(dir) {
   if (!fs.lstatSync(dir).isDirectory()) throw Error('Invalid deliverable directory')
@@ -26,14 +28,17 @@ async function collect(dir) {
     const dest = path.join(output,'deliverables',path.relative(root,file))
     fs.mkdirSync(path.dirname(dest),{recursive:true})
     fs.copyFileSync(file,dest,fs.constants.COPYFILE_EXCL)
+    const sha = createHash('sha256')
     let tail = ''
     for await (const bytes of fs.createReadStream(dest)) {
+      sha.update(bytes)
       const chunk = tail + bytes.toString('latin1')
       if (pattern.test(chunk) || secrets.some(secret => chunk.includes(secret))) {
         throw Error('Potential credential in generated files. Public upload stopped.')
       }
       tail = chunk.slice(-4096)
     }
+    files.push([path.relative(root,file),sha.digest('hex')])
     count++
   }
 }
@@ -44,5 +49,6 @@ fs.writeFileSync(path.join(output,'run.json'), JSON.stringify({
   start_sha:e.OC_SESSION_START_SHA, checkpoint_sha:e.OC_VERIFIED_CHECKPOINT || null,
   agent_outcome:e.A1 || 'not_started', termination:e.TERMINATION_REASON || 'setup_failed',
   setup_seconds:seconds('oc-setup-seconds'), first_event_seconds:seconds('oc-first-event-seconds'),
+  delivery_digest:count ? createHash('sha256').update(JSON.stringify(files.sort())).digest('hex') : null,
   attempt_seconds:Number(e.ATTEMPT_SECONDS || 0), deliverables:count
 }, null, 2) + '\n')

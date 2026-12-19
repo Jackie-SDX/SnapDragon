@@ -195,6 +195,13 @@ class Store:
         path = f"threads/{issue}/{run}-{attempt}-{record['asset_id']}.json"
         self.ledger.update({path:record, pointer:record})
         print(f"Durable native {phase} · asset {record['asset_id']} · key {record['key_id']}", flush=True)
+        if phase == "heartbeat":
+            generated = self.tmp / "oc-generated"
+            if generated.is_dir() and any(generated.iterdir()):
+                with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+                    stage = Path(tmp) / "stage"
+                    subprocess.run(["node", str(BASE / "oc-deliverables.mjs"), str(stage)], check=True)
+                    self.delivery(stage)
         if phase == "final":
             with open(E["GITHUB_OUTPUT"], "a") as out:
                 print("verified=true", file=out)
@@ -246,14 +253,48 @@ class Store:
             print("OC_KNOWLEDGE_DIR="+str(knowledge), file=out)
             print("OC_LESSON_FILE="+str(self.tmp / "oc-lesson.json"), file=out)
 
-    def delivery(self):
+    def retrieve(self, run, attempt, dest):
+        # Join only the indexed parts, in manifest order. Never auto-extract a
+        # ZIP, execute its contents, or overwrite an existing owner file.
+        issue = int(E["TARGET_NUMBER"])
+        entry = self.ledger.read(f"tasks/{issue}-{run}-{attempt}.json")
+        if not entry.get("deliveries"):
+            entry = self.ledger.read(f"tasks/{issue}-{run}-{attempt}-live.json")
+        if not entry.get("deliveries"):
+            raise FileNotFoundError("No durable delivery in this thread for the selected run and attempt")
+        with tempfile.TemporaryDirectory(dir=dest.parent) as td:
+            part = Path(td) / "part"
+            archive = Path(td) / "delivery"
+            with archive.open("wb") as stream:
+                for record in entry["deliveries"]:
+                    fetch_asset(record, part)
+                    with part.open("rb") as src:
+                        shutil.copyfileobj(src, stream)
+            if not zipfile.is_zipfile(archive):
+                raise ValueError("Invalid delivery ZIP")
+            os.link(archive, dest)
+        print(f"Verified delivery saved to {dest}")
+
+    def delivery(self, stage=None):
         issue, run = int(E["TARGET_NUMBER"]), int(E["GITHUB_RUN_ID"])
         attempt = int(E["GITHUB_RUN_ATTEMPT"])
-        record = json.loads((self.tmp / "oc-public/run.json").read_text())
+        srcdir = stage or self.tmp / "oc-public"
+        record = json.loads((srcdir / "run.json").read_text())
+        base = f"tasks/{issue}-{run}-{attempt}"
+        if stage:
+            if not record["deliverables"]:
+                return
+            record["agent_outcome"] = "working"
+            record["termination"] = None
+        previous = self.ledger.read(base+"-live.json")
         record["trigger"] = E["OC_TRIGGER_ID"]
         record["deliveries"] = []
-        if record["deliverables"]:
-            root = self.tmp / "oc-public/deliverables"
+        if record.get("delivery_digest") and record["delivery_digest"] == previous.get("delivery_digest"):
+            if stage:
+                return
+            record["deliveries"] = previous["deliveries"]
+        elif record["deliverables"]:
+            root = srcdir / "deliverables"
             with tempfile.TemporaryDirectory(dir=self.tmp) as td:
                 # Split the ZIP stream below GitHub's per-asset cap.
                 archive = Path(shutil.make_archive(td+"/files", "zip", root))
@@ -267,9 +308,9 @@ class Store:
                                     break
                                 dst.write(data)
                         record["deliveries"].append(self.upload(part, "zip"))
-        records = {f"tasks/{issue}-{run}-{attempt}.json":record}
+        records = {base+("-live.json" if stage else ".json"):record}
         lesson = self.tmp / "oc-lesson.json"
-        if lesson.exists() and record["agent_outcome"] == "success":
+        if not stage and lesson.exists() and record["agent_outcome"] == "success":
             try:
                 if lesson.is_symlink() or not lesson.is_file() or lesson.stat().st_nlink != 1:
                     raise ValueError()
@@ -425,6 +466,8 @@ if __name__ == "__main__":
         store.snapshot(Path(sys.argv[2]), action)
     elif action == "delivery":
         store.delivery()
+    elif action == "files":
+        store.retrieve(int(sys.argv[2]), int(sys.argv[3]), Path(sys.argv[4]))
     elif action == "migrate":
         migrate(store, E.get("REPLACE_VERIFIED") == "true")
     elif action == "rotate":

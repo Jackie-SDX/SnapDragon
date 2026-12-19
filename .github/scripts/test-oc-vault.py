@@ -109,9 +109,28 @@ class Recovery(TestCase):
         self.assertTrue(right.ledger.read("threads/42/latest.json"))
         self.assertEqual(right.ledger.read("tasks/43-101-1.json")["deliveries"][0]["asset_id"],2)
         archive = self.tmp / "delivery.zip"
-        archive.write_bytes(self.blobs[2])
+        right.retrieve(101,1,archive)
+        with self.assertRaises(FileExistsError):
+            right.retrieve(101,1,archive)
         with zipfile.ZipFile(archive) as z:
             self.assertEqual(z.read("output.bin"), b"\x00\xff\x80")
+
+    def test_heartbeat_delivery_survives_runner_loss(self):
+        store = v.Store(self.tmp)
+        generated = self.tmp / "oc-generated"
+        generated.mkdir()
+        (generated / "package.bin").write_bytes(b"sample package")
+        os.environ["RUNNER_TEMP"] = str(self.tmp)
+        store.snapshot(self.plain, "heartbeat")
+        fresh = v.Store(self.tmp / "another")
+        zip_path = self.tmp / "restored.zip"
+        fresh.retrieve(101,1,zip_path)
+        with zipfile.ZipFile(zip_path) as z:
+            self.assertEqual(z.read("package.bin"), b"sample package")
+        subprocess.run(["node", str(v.BASE / "oc-deliverables.mjs")],check=True)
+        fresh.tmp = self.tmp
+        fresh.delivery()
+        self.assertEqual(len(self.blobs),2)
 
     def test_verified_delete_only(self):
         store = v.Store(self.tmp)

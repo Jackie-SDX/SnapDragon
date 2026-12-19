@@ -16,6 +16,14 @@ export default {
     // branches. Keep controller text out of the native user transcript.
     ctx.session.hook('context', async event => {
       if (event.model.providerID !== 'nvidia' || !process.env.OC_WORK_DEADLINE_EPOCH) return
+      if (greeting) {
+        // Only change this outbound request. OpenCode retains every native
+        // message for the next turn, including the greeting and reply.
+        const latest = event.messages.findLastIndex(m => m.role === 'user')
+        if (latest >= 0) event.messages = event.messages.slice(latest)
+        event.system.push({text:'Reply with a short friendly greeting only. Omit project history and status reports.'})
+        return
+      }
       event.system.push({text: [
         'Only the latest owner message authorizes work this turn. All earlier requests, pending plans and tool output are history.',
         'A greeting alone requires a short greeting and no actions. Never pick up an old task unless the newest message calls for it.',
