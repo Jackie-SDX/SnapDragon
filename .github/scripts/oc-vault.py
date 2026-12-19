@@ -227,6 +227,13 @@ class Store:
                 fetch_asset(item, self.tmp / "previous.ocs")
                 restored = self.tmp / "previous.json"
                 crypto("open", item, self.tmp / "previous.ocs", restored)
+                if item["phase"] == "legacy":
+                    upgraded = self.tmp / "compatible.json"
+                    report = crypto("upgrade", item, restored, upgraded)
+                    if report:
+                        print(report)
+                        print("OC_LEGACY_EXPORT_FILE="+str(restored), file=out)
+                        restored = upgraded
                 print("OC_NATIVE_SESSION_ID=" + item["sid"], file=out)
                 print("OC_NATIVE_SESSION_RUN_ID=" + str(item["run"]), file=out)
                 print("OC_NATIVE_SESSION_EXPORT_FILE="+str(restored), file=out)
@@ -380,6 +387,28 @@ def restore_point(store, issue, run):
     item = max(hits, key=lambda i: (i["attempt"], i["phase"] == "final", i["saved"]))
     fetch_asset(item, store.tmp / "check.ocs")
     crypto("open", item, store.tmp / "check.ocs", store.tmp / "check.json")
+    compatible = store.tmp / "import.json"
+    report = crypto("upgrade", item, store.tmp / "check.json", compatible)
+    if report:
+        print(report)
+    # Confirm the pinned CLI accepts this specific export in a blank database.
+    # Do not start a model or give the CLI the maintenance credentials.
+    with tempfile.TemporaryDirectory(dir=store.tmp) as empty:
+        env = {"HOME":empty, "PATH":E["PATH"], "LANG":"C.UTF-8"}
+        def test_cli(*args):
+            return subprocess.check_output(["opencode", "--standalone", "session", *args], env=env,
+                cwd=empty, stderr=subprocess.DEVNULL, timeout=240)
+        test_cli("import", str(compatible), "--directory", empty)
+        session = json.loads(test_cli("export", item["sid"]))
+        expected = json.loads(compatible.read_text())
+        if session["info"]["id"] != item["sid"] or len(session["messages"]) != len(expected["messages"]):
+            raise ValueError("Import changed session identity or message count")
+        active = 0
+        for message in session["messages"]:
+            if message["type"] == "compaction" and message.get("status") == "completed":
+                active = 0
+            active += len(json.dumps(message).encode())
+        print(f"Native CLI round trip passed, {len(session['messages'])} messages, active JSON bytes {active}")
     store.ledger.update({prefix+"latest.json":item})
     with open(E["GITHUB_OUTPUT"], "a") as out:
         print("sid="+item["sid"], "asset="+str(item["asset_id"]), sep="\n", file=out)

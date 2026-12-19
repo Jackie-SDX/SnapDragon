@@ -40,6 +40,14 @@ jobs:
           persist-credentials: false
       - name: Set up repository access
         run: gh auth setup-git
+      - name: Install verified CLI for native import check
+        if: inputs.operation == 'restore'
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 120 https://github.com/anomalyco/opencode/releases/download/v2.6.4/opencode-linux-x64.tar.gz -o "$RUNNER_TEMP/oc.tar.gz"
+          echo "df2551f1e95cb7f2a2582643303693faf09d0cda16689d5f9f7b1ff380bdd170  $RUNNER_TEMP/oc.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/oc.tar.gz" -C "$RUNNER_TEMP" opencode
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Verify and index recovery files
         id: vault
         env:

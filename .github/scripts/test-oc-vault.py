@@ -66,6 +66,18 @@ class Recovery(TestCase):
         with self.assertRaises(ValueError):
             v.Store(p / "damaged").prepare()
 
+    def test_legacy_user_wrappers(self):
+        old = {"info":{"id":"ses_example", "time":{"created":1,"updated":2}, "projectID":"global"},
+               "messages":[{"info":{"role":"user","id":"msg_1","time":{"created":1}},
+                           "parts":[{"type":"text","text":"You are continuing an existing /oc task thread on this GitHub issue/PR.\n\nCURRENT USER REQUEST (active instruction):\noriginal task\n\nHISTORICAL /OC CONTEXT (evidence):\nwrong task"}]}]}
+        self.plain.write_text(json.dumps(old))
+        destination = self.tmp / "portable"
+        v.crypto("upgrade",self.item,self.plain,destination)
+        converted = json.loads(destination.read_text())
+        self.assertEqual(converted["info"]["id"], "ses_example")
+        self.assertEqual(converted["messages"][0]["text"],"original task")
+        self.assertIn("wrong task",self.plain.read_text())
+
     def test_identity_and_key_rotation(self):
         p = self.tmp
         store = v.Store(p)

@@ -43,12 +43,69 @@ function open(data, material) {
   if (data.subarray(0,4).toString() !== 'OCS2' || id !== material.id) throw Error()
   return decrypt(data,28,Buffer.from(material.key,'hex'),pack(scope.toString(),sid,id))
 }
+// CLI 2.x cannot import a 1.x {info,parts} export directly. Preserve the
+// original separately. Upgrade the message stream, including actual compaction
+// boundaries, without converting historical instructions into new prompts.
+function upgrade(data) {
+  check(data)
+  const {info,messages} = JSON.parse(data)
+  if (!messages[0].info?.role) return data
+  const history = []
+  const summaries = new Map(messages.filter(m => m.info.summary && m.info.time.completed && !m.info.error)
+    .map(m => [m.info.parentID,m]))
+  const text = m => m.parts.filter(p => p.type === 'text' && !p.ignored && !p.synthetic).map(p=>p.text).join('\n\n')
+  for (const m of messages) {
+    const {id,time,role} = m.info
+    const base = {id,time:{created:time.created}}
+    if (role === 'user') {
+      const compact = m.parts.find(p => p.type === 'compaction')
+      if (compact) {
+        const summary = summaries.get(id)
+        if (summary) {
+          const entry = {...base,type:'compaction',status:'completed',reason:compact.auto?'auto':'manual',summary:text(summary)}
+          const start = history.findIndex(msg => msg.id === compact.tail_start_id)
+          if (start >= 0) entry.metadata = {recent:history.slice(start).map(msg =>
+            msg.type==='user' ? '[User] '+msg.text : '[Assistant] '+(msg.content||[]).map(c=>c.text||'').join(' ')).join('\n')}
+          history.push(entry)
+        }
+        continue
+      }
+      const original = text(m)
+      const owner = original.match(/^You are continuing an existing \/oc task thread[^\n]*\n+CURRENT USER REQUEST \(active instruction\):\n([\s\S]*?)\n+HISTORICAL \/OC CONTEXT /)
+      const value = owner ? owner[1] : original
+      if (value) history.push({...base,type:'user',text:value})
+      continue
+    }
+    if (role !== 'assistant' || m.info.summary) continue
+    const content = []
+    for (const part of m.parts) {
+      if (part.type === 'text' && !part.ignored && part.text) content.push({type:'text',text:part.text})
+      if (part.type !== 'tool') continue
+      const s = part.state
+      // Keep tool provenance without replaying unbounded media, old commands
+      // or interrupted tool calls. The authenticated source retains all parts.
+      const result = String(s.output || s.error || s.status)
+      const detail = s.time?.compacted || result.length > 4096 ? 'Output available in original export' : result
+      content.push({type:'text',text:'[Historical tool '+part.tool+' · '+s.status+' · '+id+'] '+detail})
+    }
+    if (content.length) history.push({...base,type:'assistant',agent:'build',content,
+      model:{id:m.info.modelID||'legacy',providerID:m.info.providerID||'opencode'},
+      time:{created:time.created,completed:time.completed||time.created},finish:'stop'})
+  }
+  if (!history.length) throw Error()
+  const upgraded = {info:{id:sid,projectID:info.projectID,agent:'build',title:info.title,
+    location:{directory:info.directory||process.cwd()},time:{created:info.time.created,updated:info.time.updated},
+    tokens:{input:0,output:0,reasoning:0,cache:{read:0,write:0}},cost:0},messages:history}
+  console.log('Adapted v1 session for native import. Messages: '+history.length+', compactions: '+summaries.size)
+  return Buffer.from(JSON.stringify(upgraded))
+}
 function main() {
   if (mode === 'id') return console.log(kid(e.OC_SESSION_KEY))
   if (!repo || !/^[1-9]\d*$/.test(target) || !/^[1-9]\d*$/.test(run)) throw Error()
   if (mode === 'prepare') return save(input,JSON.stringify({...derive(e.OC_SESSION_KEY),scope:scope.toString()}))
   if (!/^ses_[\w-]+$/.test(sid)) throw Error()
   const bytes = readFileSync(input)
+  if (mode === 'upgrade') return save(output,upgrade(bytes))
   if (mode === 'seal') {
     check(bytes)
     const {id,key} = writer()
