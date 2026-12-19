@@ -26,5 +26,7 @@ assert_restore waiting waiting
 assert_restore "" ""
 OC_REQUEST_MODE=restart assert_skip working active
 OC_REQUEST_MODE=new assert_skip working active
+OC_REQUEST_MODE=remember assert_skip working active
+OC_REQUEST_MODE=forget assert_skip working active
 OC_REQUEST_MODE=recover assert_restore completed complete
 echo "native OpenCode restore policy: OK"

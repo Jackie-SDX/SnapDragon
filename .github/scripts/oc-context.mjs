@@ -18,7 +18,7 @@ if (process.argv[2] === 'request') {
   const match = raw.match(/^\/(?:oc|opencode)(?:\s+|$)/i)
   if (!match) process.exit(0)
   const text = raw.slice(match[0].length).trim()
-  const mode = text.match(/^(new|continue|restart|recover)(?:\s|$)/i)?.[1]?.toLowerCase() || 'request'
+  const mode = text.match(/^(new|continue|restart|recover|remember|forget)(?:\s|$)/i)?.[1]?.toLowerCase() || 'request'
   const active = text || 'Address the issue or PR described in the supplied context.'
   fs.writeFileSync(file('oc-request.txt'), active, {mode: 0o600})
   set('OC_REQUEST_FILE', file('oc-request.txt'))

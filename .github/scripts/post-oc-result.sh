@@ -58,6 +58,26 @@ else
   result=failed
 fi
 
+memory_note=""
+saved=""
+if [[ "$result" == completed && -n "${OC_DEFAULT_BRANCH:-}" && -f .opencode/memory.md ]]; then
+  memory_url="$GITHUB_SERVER_URL/$repo/blob/$OC_DEFAULT_BRANCH/.opencode/memory.md"
+  if saved="$(node .github/scripts/oc-memory.mjs)"; then
+    if [[ "$saved" == saved ]]; then
+      memory_note="Updated and verified the [shared profile]($memory_url)."
+    elif [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]]; then
+      memory_note="The [shared profile]($memory_url) was unchanged."
+    fi
+  else
+    memory_note="Shared profile update unverified. Check the [latest version]($memory_url) before retrying."
+    echo "::warning::Shared memory update could not be verified."
+    if [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]]; then
+      result=failed
+      reason=profile_update_failed
+    fi
+  fi
+fi
+
 next="inspect the error, reconcile the last saved work and resume with /oc continue"
 status=failed
 phase=failed
@@ -93,6 +113,9 @@ case "$result" in
     esac ;;
 esac
 
+if [[ -n "$memory_note" ]]; then
+  answer+=$'\n\n'"$memory_note"
+fi
 if [[ -n "$checkpoint" ]]; then
   answer+=$'\n\n'"Verified checkpoint on ${OC_SESSION_BRANCH:-session branch} · [$checkpoint]($GITHUB_SERVER_URL/$repo/commit/$checkpoint)"
 elif [[ "$result" != completed ]]; then
@@ -127,6 +150,14 @@ else
   next="recover the response and publish it"
 fi
 printf 'phase=%s\n' "$phase" >> "$GITHUB_OUTPUT"
+# Profile commands must not complete an unfinished task or replace its transcript.
+if [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]]; then
+  if [[ "$phase" == completed && ( "$saved" == saved || "$saved" == unchanged ) ]]; then
+    printf 'memory_persisted=true\n' >> "$GITHUB_OUTPUT"
+    exit 0
+  fi
+  exit 1
+fi
 if [[ -s "${OC_SESSION_STATE_FILE:-}" && -n "${OC_SESSION_START_SHA:-}" ]]; then
   OC_SESSION_PHASE="$phase" OC_SESSION_STATUS="$status" OC_SESSION_HEAD_SHA="$head" \
     OC_SESSION_MILESTONE=finished OC_TERMINATION_REASON="$reason" OC_SESSION_NEXT_ACTION="$next" \

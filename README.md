@@ -11,7 +11,7 @@
 ![Composio](https://img.shields.io/badge/Composio-Remote_MCP-f97316?style=for-the-badge)
 [![Controller tests](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/oc-controller-tests.yml/badge.svg)](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/oc-controller-tests.yml)
 
-[Commands](#commands) · [Setup](#setup) · [Operator playbook](.opencode/instructions.md) · [Recovery](#recovery) · [Actions](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/opencode.yml)
+[Commands](#commands) · [Setup](#setup) · [Shared memory](#shared-memory) · [Operator playbook](.opencode/instructions.md) · [Recovery](#recovery) · [Actions](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/opencode.yml)
 
 </div>
 
@@ -28,12 +28,24 @@ Post a **new comment** as the repository owner. Use `/oc` or `/opencode` on an i
 | Command | Behavior |
 |---|---|
 | `/oc <request>` | Continue the thread. Completed work starts a fresh model turn with a compact handoff. |
+| `/oc remember <preference or lesson>` | Ask for a change to the shared profile across threads. |
+| `/oc forget <detail>` | Ask to remove a detail from the current profile. Older Git history remains public. |
 | `/oc continue` | Pick up unfinished work. Include the answer to an outstanding question if applicable. |
 | `/oc restart <request>` | Keep the branch and issue history, skip importing the native transcript. |
 | `/oc recover <request>` | Explicitly request native history, including after a completed turn. |
 | `/oc new <request>` | Start a distinct session and branch in the same thread. Previous branches remain available. |
 
 When the model needs earlier details, it can inspect indexed comments, inspect the live branch and checks, or decrypt the previous session on demand. A fresh model turn does not delete earlier work.
+
+## Shared memory
+
+[Read the profile](.opencode/memory.md) · [Download Markdown](https://raw.githubusercontent.com/Jackie-SDX/SnapDragon/main/.opencode/memory.md) · [Edit on GitHub](https://github.com/Jackie-SDX/SnapDragon/edit/main/.opencode/memory.md)
+
+Upload `memory.md` to another assistant to share working preferences, communication style, project interests and reusable lessons. It is a small, plain Markdown file. The controller loads the latest checked-out default-branch version into system context on fresh and restored runs, including older work branches. There is no second model call or bulk history replay. Thread-specific state and encrypted native transcripts stay separate.
+
+For example, `/oc remember I prefer a direct download link before build details` or `/oc forget the note about emulator testing`. These commands leave the active thread’s task and recovery pointer intact. To replace the whole file, edit it on GitHub. A successful task can also contribute one short verified technical lesson. The controller checks for common secret patterns, compares the original Git blob SHA before updating and verifies the published bytes. A conflicting edit is reported without overwriting the newer file. The automated save accepts up to 8 KiB. Keep the file short to conserve context.
+
+**This file and its Git history are public.** Use only shareable preferences and technical notes. Pattern checks can miss sensitive information. Keep private additions in your own local copy.
 
 ## Setup
 
@@ -73,6 +85,10 @@ The controller stores a compact handoff in a bot comment and Git changes on the 
 - [Legacy migration](.github/workflows/oc-migrate.yml) is owner-dispatched on the default branch. It groups older native exports into encrypted archives. With `replace_verified` enabled it downloads each replacement, authenticates and decrypts every entry and compares its SHA-256 with the original before removing that batch's plaintext copies. Recovery uses the original run ID. Unconverted exports remain available for retry.
 
 **Public repository notice.** Readers can download the encrypted bytes. The live reasoning and tool stream, issue replies, memory summaries, checkpoint branches and intended deliverables remain public. Actions masking and content checks cannot guarantee secrecy. Only use trusted requests and data appropriate for those surfaces. OpenCode's `share: disabled` setting governs OpenCode sharing. Keep secrets in Actions settings.
+
+## Provider delays
+
+A heartbeat measures the runner. A retry means a model request failed. The first model event now requires actual model content or a tool call. OpenCode gives NVIDIA up to ten minutes to return headers per request and handles retries itself. Multiple failed attempts can take about 40 minutes. The work deadline still applies. If no response ever arrives, the run fails and retains the previous recovery pointer. A timeout after work begins is reported separately. The optional [manual NVIDIA probe](.github/workflows/nvidia-probe.yml) uses one small test prompt on the configured route.
 
 ## Reading the result
 

@@ -66,7 +66,14 @@ def smoke(tmp, port):
     run("git", "init", "-qb", "main")
     run("git", "add", ".")
     run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qm", "base")
-    run("git", "branch", "oc/session-42")
+    run("git", "checkout", "-qb", "oc/session-42")
+    # Simulate an older work branch. Replaying its stale profile would silently
+    # override corrections on main.
+    (root / ".opencode/memory.md").write_text("Obsolete fixture preferences")
+    run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "old branch")
+    run("git", "checkout", "-q", "main")
+    (root / ".opencode/memory.md").write_text("# Profile fixture\n\nDistinctive memory on main.\n")
+    run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "current profile")
     first = turn(1)
     assert len(requests) == 2 and requests[0]["tools"]
     log = (tmp / "opencode-1-safe.log").read_text()
@@ -82,6 +89,11 @@ def smoke(tmp, port):
                OC_NATIVE_SESSION_EXPORT_FILE=str(tmp / "recovered.json"), OC_COMMAND_TEXT="Second fixture turn",
                OC_PREVIOUS_PHASE="working", OC_PREVIOUS_STATUS="active")
     second = turn(2)
+    for request in requests:
+        messages = request["messages"]
+        assert str(messages).count("Distinctive memory on main.") == 1
+        assert "Obsolete fixture preferences" not in str(messages)
+        assert "Distinctive memory on main." in str([m for m in messages if m["role"] == "system"])
     assert second["native_session_id"] == first["native_session_id"]
     assert len(requests) == 3 and "OC-DONE: response 1" in str(requests[2]["messages"])
     run("node", ".github/scripts/oc-deliverables.mjs")

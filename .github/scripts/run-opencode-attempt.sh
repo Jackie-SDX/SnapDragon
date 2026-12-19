@@ -162,6 +162,15 @@ else
   jq -cn '{"$schema":"https://opencode.ai/config.json","mcp":{}}' > "$opencode_config_file"
 fi
 chmod 600 "$opencode_config_file"
+
+# Load the shared profile as a system instruction from this controller revision.
+# A worktree can predate the profile by months. Never replay it as a user turn.
+export OC_MEMORY_FILE="$runner_temp/oc-memory.md"
+if [[ -s "$controller_root/.opencode/memory.md" ]]; then
+  cp "$controller_root/.opencode/memory.md" "$OC_MEMORY_FILE" || exit 1
+  jq --arg profile "$OC_MEMORY_FILE" '.instructions = [$profile]' "$opencode_config_file" > "$opencode_config_file.tmp" &&
+    mv "$opencode_config_file.tmp" "$opencode_config_file" || exit 1
+fi
 if [[ "$model_name" == nvidia/* ]]; then
   if [[ -z "${NVIDIA_API_KEY:-}" ]]; then
     echo "::error::NVIDIA_API_KEY is missing"
@@ -198,7 +207,9 @@ start_epoch="$(date +%s)"
 export OC_WORK_DEADLINE_EPOCH=$((start_epoch + effective_timeout_seconds))
 deadline="$(date -u -d "@$OC_WORK_DEADLINE_EPOCH" +%FT%TZ)"
 prompt="$(printf 'Current owner request (mode %s)\n%s\n\nWork deadline %s UTC. Runner is disposable. Checkpoint before the deadline.\n\nHistorical evidence only\n%s' "${OC_REQUEST_MODE:-request}" "$request" "$deadline" "$context_block")"
-if [[ -n "$native_session_id" ]]; then
+if [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]]; then
+  prompt="$(printf 'Shared profile edit only. Update %s according to the owner request. Keep it public-safe and end with a newline. Deadline %s UTC.\n\n%s' "$OC_MEMORY_FILE" "$deadline" "$request")"
+elif [[ -n "$native_session_id" ]]; then
   prompt="$(printf 'Current owner request\n%s\n\nNative thread restored. Check live changes. Work deadline %s UTC. Use OC_ISSUE_CONTEXT_FILE for history.' "$request" "$deadline")"
   if [[ -s "$runner_temp/oc-thread-delta.md" ]]; then
     prompt+=$'\n\nNew issue and review evidence\n'"$(cat "$runner_temp/oc-thread-delta.md")"
@@ -296,6 +307,7 @@ mkdir -p "$generated_artifact_dir"
 printf 'OC_GENERATED_ARTIFACT_DIR=%s\n' "$generated_artifact_dir" >> "$GITHUB_ENV"
 
 checkpoint_session_state() {
+  [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]] && return 0
   local verified durable=false
   verified="$(cat "$runner_temp/oc-verified-checkpoint" 2>/dev/null || true)"
   [[ -n "$verified" ]] && durable=true
@@ -326,7 +338,7 @@ heartbeat() {
     last_rss="$rss_kb"
     last_sample="$elapsed"
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
-    if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
+    if [[ ! "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ && "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       last_native_export="$elapsed"
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
       if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
@@ -440,7 +452,7 @@ if [[ "$termination_reason" == timeout || "$termination_reason" == memory_pressu
 fi
 # An empty failed turn would replace the last useful session and replay the
 # entire request on the next runner. Leave the previous recovery pointer intact.
-if [[ "$termination_reason" != provider_no_response && "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
+if [[ ! "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ && "$termination_reason" != provider_no_response && "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   export_path="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
   if [[ "$memory_pressure_stop" != true ]] && (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$native_session_id" > "$export_path" 2>/dev/null) && [[ -s "$export_path" ]]; then

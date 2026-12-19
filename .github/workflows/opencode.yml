@@ -258,6 +258,7 @@ jobs:
           OC_NATIVE_SESSION_ID: ${{ steps.attempt_1.outputs.native_session_id }}
           OC_NATIVE_SESSION_ARTIFACT: ${{ steps.attempt_1.outputs.native_session_artifact }}
           OC_UPLOAD_VERIFIED: ${{ steps.upload.outcome == 'success' && steps.upload.outputs.artifact-id != '' }}
+          OC_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           OC_PUBLIC_READY: ${{ steps.public.outcome == 'success' }}
         run: bash .github/scripts/post-oc-result.sh
 

@@ -8,13 +8,17 @@ mkdir -p "$tmp"/{controller,runner,home,bin}
 cp -R .github "$tmp/controller/"
 mkdir -p "$tmp/controller/.opencode/plugins"
 # The legacy worktree from issue 161 had no SDK ignore file.
-cp .opencode/instructions.md "$tmp/controller/.opencode/"
+cp .opencode/memory.md .opencode/instructions.md "$tmp/controller/.opencode/"
 cp .opencode/plugins/agentic-observability.js "$tmp/controller/.opencode/plugins/"
 cp opencode.json "$tmp/controller/"
 cat >"$tmp/bin/gh" <<'SH'
 #!/usr/bin/env bash
 set -eu
 case "$*" in
+  'api --method PUT /repos/example/repo/contents/.opencode/memory.md --input -')
+    jq -e '{content,sha}' > "$RUNNER_TEMP/profile-upload" ;;
+  'api /repos/example/repo/contents/.opencode/memory.md?ref=main')
+    cat "$RUNNER_TEMP/profile-upload" ;;
   'api --paginate --slurp '*) jq -s '.' "$RUNNER_TEMP/comments" ;;
   'api --method POST '*|'api --method PATCH '*|'api -X POST '*)
     for arg in "$@"; do if [[ "$arg" == body=* ]]; then body="${arg#body=}"; fi; done
@@ -109,5 +113,17 @@ for outcome in failure success; do
     bash "$RUNNER_TEMP/status"
   fi
 done
+
+# A global preference change cannot erase or finish a pending task.
+cp "$OC_SESSION_STATE_FILE" "$RUNNER_TEMP/state-before"
+: > "$GITHUB_OUTPUT"
+export OC_DEFAULT_BRANCH=main OC_REQUEST_MODE=remember GITHUB_RUN_ID=779
+printf 'OC-DONE: prepared the preference.\n' > "$RUNNER_TEMP/opencode-final-response-1.md"
+echo '- Prefer the ZIP link first.' >> "$RUNNER_TEMP/oc-memory.md"
+bash .github/scripts/post-oc-result.sh
+cmp "$RUNNER_TEMP/state-before" "$OC_SESSION_STATE_FILE"
+[[ "$(output memory_persisted)" == true ]]
+grep -q 'Updated and verified' "$RUNNER_TEMP/comments"
+jq -r .content "$RUNNER_TEMP/profile-upload" | base64 -d | cmp - "$RUNNER_TEMP/oc-memory.md"
 SH
 echo 'Continuation, remote checkpoint, delivery and final status: OK'
