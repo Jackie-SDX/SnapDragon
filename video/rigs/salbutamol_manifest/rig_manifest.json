@@ -1,0 +1,253 @@
+{
+  "src": "assets/characters/1792603058580.jpg",
+  "parts": {
+    "hand_l": {
+      "png": "hand_l.png",
+      "pivot": [
+        255,
+        208
+      ],
+      "pivot_src": [
+        945,
+        800
+      ],
+      "size": [
+        300,
+        339
+      ],
+      "z": 15
+    },
+    "arm_l": {
+      "png": "arm_l.png",
+      "pivot": [
+        172,
+        119
+      ],
+      "pivot_src": [
+        985,
+        945
+      ],
+      "size": [
+        238,
+        229
+      ],
+      "z": 14
+    },
+    "hand_r": {
+      "png": "hand_r.png",
+      "pivot": [
+        85,
+        52
+      ],
+      "pivot_src": [
+        1520,
+        1040
+      ],
+      "size": [
+        185,
+        179
+      ],
+      "z": 15
+    },
+    "arm_r": {
+      "png": "arm_r.png",
+      "pivot": [
+        45,
+        64
+      ],
+      "pivot_src": [
+        1540,
+        960
+      ],
+      "size": [
+        151,
+        174
+      ],
+      "z": 14
+    },
+    "shoe_l": {
+      "png": "shoe_l.png",
+      "pivot": [
+        175,
+        82
+      ],
+      "pivot_src": [
+        960,
+        1400
+      ],
+      "size": [
+        351,
+        243
+      ],
+      "z": 8
+    },
+    "leg_l": {
+      "png": "leg_l.png",
+      "pivot": [
+        88,
+        24
+      ],
+      "pivot_src": [
+        1058,
+        1290
+      ],
+      "size": [
+        151,
+        139
+      ],
+      "z": 7
+    },
+    "shoe_r": {
+      "png": "shoe_r.png",
+      "pivot": [
+        155,
+        49
+      ],
+      "pivot_src": [
+        1480,
+        1375
+      ],
+      "size": [
+        319,
+        234
+      ],
+      "z": 8
+    },
+    "leg_r": {
+      "png": "leg_r.png",
+      "pivot": [
+        48,
+        29
+      ],
+      "pivot_src": [
+        1338,
+        1300
+      ],
+      "size": [
+        124,
+        134
+      ],
+      "z": 7
+    },
+    "brow_l": {
+      "png": "brow_l.png",
+      "pivot": [
+        106,
+        49
+      ],
+      "pivot_src": [
+        1188,
+        522
+      ],
+      "size": [
+        211,
+        84
+      ],
+      "z": 16
+    },
+    "brow_r": {
+      "png": "brow_r.png",
+      "pivot": [
+        89,
+        53
+      ],
+      "pivot_src": [
+        1437,
+        537
+      ],
+      "size": [
+        179,
+        91
+      ],
+      "z": 16
+    },
+    "eye_l": {
+      "png": "eye_l.png",
+      "pivot": [
+        116,
+        147
+      ],
+      "pivot_src": [
+        1185,
+        685
+      ],
+      "size": [
+        217,
+        242
+      ],
+      "z": 16
+    },
+    "eye_r": {
+      "png": "eye_r.png",
+      "pivot": [
+        111,
+        136
+      ],
+      "pivot_src": [
+        1450,
+        710
+      ],
+      "size": [
+        215,
+        229
+      ],
+      "z": 16
+    },
+    "mouth": {
+      "png": "mouth.png",
+      "pivot": [
+        163,
+        55
+      ],
+      "pivot_src": [
+        1310,
+        825
+      ],
+      "size": [
+        300,
+        133
+      ],
+      "z": 16
+    },
+    "canister": {
+      "png": "canister.png",
+      "pivot": [
+        237,
+        300
+      ],
+      "pivot_src": [
+        1296,
+        400
+      ],
+      "size": [
+        492,
+        347
+      ],
+      "z": 12
+    },
+    "body": {
+      "png": "body.png",
+      "pivot": [
+        444,
+        941
+      ],
+      "pivot_src": [
+        1275,
+        1180
+      ],
+      "size": [
+        734,
+        1167
+      ],
+      "z": 10
+    }
+  },
+  "world": {
+    "char_height_px": 1420,
+    "char_height_world": 3.6,
+    "origin_px": [
+      712,
+      1546
+    ]
+  }
+}
