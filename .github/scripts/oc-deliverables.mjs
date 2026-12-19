@@ -9,6 +9,12 @@ fs.mkdirSync(output, {mode:0o700})
 const secrets = ['NVIDIA_API_KEY','UNIVERSAL_TOKEN','OPENCODE_API_KEY','COMPOSIO_API_KEY','GH_TOKEN','GITHUB_TOKEN']
   .map(k => e[k]).filter(Boolean)
 const pattern = /(?:nvapi-|gh[pousr]_|github_pat_|sk-|comp_|opencode_|AIza)[\w-]{20,}|Bearer\s+\S{12,}|-----BEGIN (?:\w+ )?PRIVATE KEY-----/
+function seconds(file) {
+  const src = path.join(e.RUNNER_TEMP,file)
+  if (!fs.existsSync(src)) return null
+  const value = Number(fs.readFileSync(src,'utf8'))
+  return Number.isSafeInteger(value) && value >= 0 ? value : null
+}
 let count = 0
 async function collect(dir) {
   if (!fs.lstatSync(dir).isDirectory()) throw Error('Invalid deliverable directory')
@@ -37,5 +43,6 @@ fs.writeFileSync(path.join(output,'run.json'), JSON.stringify({
   issue:Number(e.TARGET_NUMBER), version:e.OC_VERSION, controller_sha:e.OC_INITIAL_SHA,
   start_sha:e.OC_SESSION_START_SHA, checkpoint_sha:e.OC_VERIFIED_CHECKPOINT || null,
   agent_outcome:e.A1 || 'not_started', termination:e.TERMINATION_REASON || 'setup_failed',
+  setup_seconds:seconds('oc-setup-seconds'), first_event_seconds:seconds('oc-first-event-seconds'),
   attempt_seconds:Number(e.ATTEMPT_SECONDS || 0), deliverables:count
 }, null, 2) + '\n')

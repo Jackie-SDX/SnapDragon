@@ -88,3 +88,11 @@ if grep -Eq 'trigger should|earlier reply' "$RUNNER_TEMP/oc-thread-delta.md"; th
 if grep -Fq 'trigger should' "$seed_file"; then exit 1; fi
 [[ "$(wc -c < "$seed_file")" -le 4096 ]]
 echo 'Fresh and restored context deduplication: OK'
+
+for body in 'new design' 'recover the file' 'restart the service' 'continue' hi; do
+  jq -cn --arg body "/oc $body" '{comment:{id:15,body:$body}}' > "$GITHUB_EVENT_PATH"
+  node .github/scripts/oc-context.mjs request
+  [[ "$(cat "$RUNNER_TEMP/oc-request.txt")" == "$body" ]]
+  [[ "$(grep '^OC_REQUEST_MODE=' "$envfile" | tail -1)" == OC_REQUEST_MODE=request ]]
+done
+echo 'Session continuity for ordinary verbs: OK'

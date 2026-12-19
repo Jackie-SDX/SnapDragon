@@ -27,8 +27,15 @@ class Provider(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
-        answer = f"OC-DONE: response {len(requests)-1}"
-        for delta, reason in [({"role": "assistant", "content": answer}, None), ({}, "stop")]:
+        answer = "OC-DONE: response " + str({2:1,4:2,6:3}.get(len(requests), 0))
+        events = [({"role":"assistant", "content":answer}, None), ({}, "stop")]
+        if len(requests) in (3,5):
+            # Try the same harmless shell action after a bare greeting and
+            # after a greeting followed by an actual instruction.
+            call = {"index":0, "id":"call"+str(len(requests)), "type":"function",
+                    "function":{"name":"shell","arguments":json.dumps({"command":"touch "+str(self.server.marker)})}}
+            events = [({"role":"assistant","tool_calls":[call]},None), ({}, "tool_calls")]
+        for delta, reason in events:
             chunk = dict(id="chatcmpl-test", object="chat.completion.chunk", created=int(time.time()),
                          model=body["model"], choices=[dict(index=0, delta=delta, finish_reason=reason)])
             self.wfile.write(("data: " + json.dumps(chunk) + "\n\n").encode())
@@ -102,12 +109,23 @@ def smoke(tmp, port):
                OC_PREVIOUS_PHASE="completed", OC_PREVIOUS_STATUS="complete")
     (tmp / "oc-thread-delta.md").write_text("Stale command to resume the old job")
     env["OC_ISSUE_CONTEXT_SEED_FILE"] = str(tmp / "oc-thread-delta.md")
+    server.marker = tmp / "action"
+    env["OC_REQUEST_FILE"] = str(tmp / "request.txt")
+    (tmp / "request.txt").write_text("hi")
     second = turn(2)
-    latest = requests[-1]["messages"][-1]
+    assert not server.marker.exists(), "Stale work ran after greeting"
+    assert len(requests) == 4 and "only a greeting" in str(requests[-1]["messages"])
+    latest = requests[2]["messages"][-1]
     assert latest["role"] == "user" and latest["content"].strip() == "hi", latest
     assert "Stale command" not in str(requests[-1]["messages"])
     assert requests[-1]["tools"] and "Build the fixture package" in str(requests[-1]["messages"])
-    assert "Only the latest" in str(requests[-1]["messages"])
+    assert "The runner work deadline is" in str(requests[-1]["messages"])
+    (tmp / "request.txt").write_text("Hi, update that package and create a marker")
+    env.update(XDG_DATA_HOME=str(tmp / "third-data"), XDG_STATE_HOME=str(tmp / "third-state"),
+               OC_NATIVE_SESSION_EXPORT_FILE=second["native_session_export_file"])
+    third = turn(3)
+    assert third["native_session_id"] == first["native_session_id"] and server.marker.exists()
+    assert "OC-DONE: response 2" in str(requests[4]["messages"])
     for request in requests:
         check_model(request)
         messages = request["messages"]
@@ -115,7 +133,7 @@ def smoke(tmp, port):
         assert "Obsolete fixture preferences" not in str(messages)
         assert "Distinctive memory on main." in str([m for m in messages if m["role"] == "system"])
     assert second["native_session_id"] == first["native_session_id"]
-    assert len(requests) == 3 and "OC-DONE: response 1" in str(requests[2]["messages"])
+    assert len(requests) == 6 and "OC-DONE: response 1" in str(requests[2]["messages"])
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")

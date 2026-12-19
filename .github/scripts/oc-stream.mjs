@@ -56,6 +56,7 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
   }
   if (first && ((['reasoning','text'].includes(type) && p.text) || type === 'tool_use')) {
     first = false
+    if (env.OC_FIRST_EVENT_FILE) writeFileSync(env.OC_FIRST_EVENT_FILE,String(elapsed),{mode:0o600})
     console.log(clock + 'first model event at +' + elapsed + 's')
     if (elapsed > 60) console.log('⚠ Warning: first model event delayed')
   }

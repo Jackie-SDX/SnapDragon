@@ -1,8 +1,17 @@
 // OpenCode 2.6.4 normally allows ten retries on a 504. NIM can spend five
 // minutes on each one. Change only the provider request, never replay a tool.
+import {readFileSync} from 'node:fs'
+
 export default {
   id: 'snapdragon-nvidia-retry',
   setup(ctx) {
+    // The same model sees the same tools. Prevent the specific no-request
+    // regression at execution time, even if an old transcript suggests edits.
+    const path = process.env.OC_REQUEST_FILE
+    const greeting = path && /^(?:hi|hello|hey|hiya|good (?:morning|afternoon|evening))[\s!,.?👋]*$/iu.test(readFileSync(path,'utf8').trim())
+    if (greeting) ctx.tool.hook('execute.before', async () => {
+      throw Error('The latest message is only a greeting. Reply directly. No action was requested.')
+    })
     // Reinforce turn ownership after project instructions, including stale
     // branches. Keep controller text out of the native user transcript.
     ctx.session.hook('context', async event => {

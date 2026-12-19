@@ -85,18 +85,6 @@ jobs:
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
         run: bash .github/scripts/prepare-oc-session.sh
 
-      - name: Collect bounded /oc context
-        id: context
-        continue-on-error: true
-        shell: bash
-        env:
-          TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
-          BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          OC_REQUEST_FILE="$RUNNER_TEMP/oc-request.txt" OC_TARGET_REPO="$GITHUB_REPOSITORY" OC_TARGET_BASE="$BASE_REF" OC_TARGET_BRANCH="$(printenv OC_SESSION_BRANCH || true)" bash .github/scripts/collect-oc-context.sh
-
       - name: Resolve and verify OpenCode release
         id: opencode_release
         shell: bash
@@ -138,7 +126,6 @@ jobs:
         with:
           path: |
             ${{ runner.temp }}/oc-cache
-            ~/.npm/_cacache
           key: oc-${{ runner.os }}-${{ runner.arch }}-${{ steps.opencode_release.outputs.version }}-${{ steps.opencode_release.outputs.digest }}
 
       - name: Install verified OpenCode release
@@ -216,6 +203,7 @@ jobs:
           TERMINATION_REASON: ${{ steps.attempt_1.outputs.termination_reason }}
           OC_VERIFIED_CHECKPOINT: ${{ steps.attempt_1.outputs.verified_checkpoint }}
           OC_VERSION: ${{ steps.opencode_release.outputs.version }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           ATTEMPT_SECONDS: ${{ steps.attempt_1.outputs.attempt_elapsed_seconds }}
         run: node .github/scripts/oc-deliverables.mjs
 

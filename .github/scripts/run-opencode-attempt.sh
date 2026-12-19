@@ -41,6 +41,13 @@ export OC_CLARIFICATION_FILE="$runner_temp/oc-clarification.md"
 rm -f "$OC_HANDOFF_FILE" "$OC_CLARIFICATION_FILE"
 
 controller_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+export OC_LOAD_CONTEXT="$controller_root/.github/scripts/collect-oc-context.sh"
+export OC_VAULT="$controller_root/.github/scripts/oc-vault.py"
+export OC_ISSUE_CONTEXT_FILE="$runner_temp/oc-issue-context-full.md"
+export OC_ISSUE_CONTEXT_INDEX_FILE="$runner_temp/oc-issue-context.index"
+export OC_ISSUE_CONTEXT_SEED_FILE="$runner_temp/oc-issue-context-seed.md"
+export OC_REFERENCE_CONTEXT_FILE="$runner_temp/oc-reference-context.md"
+export OC_TARGET_REPO="$GITHUB_REPOSITORY" OC_TARGET_BASE="${BASE_REF:-main}" OC_TARGET_BRANCH="${OC_SESSION_BRANCH:-}"
 agent_worktree="$runner_temp/opencode-agent-$$-$attempt"
 agent_cwd="$agent_worktree"
 session_branch="$(printenv OC_SESSION_BRANCH || true)"
@@ -100,7 +107,7 @@ fi
 if [[ ! -e "$agent_cwd/.opencode/.gitignore" ]]; then
   export OC_SDK_IGNORE_BASELINE="$runner_temp/oc-sdk-ignore-$attempt"
 fi
-bash "$controller_root/.github/scripts/preinstall-opencode-deps.sh" "$agent_cwd" || true
+npm_config_cache="$runner_temp/oc-cache/npm" bash "$controller_root/.github/scripts/preinstall-opencode-deps.sh" "$agent_cwd" || true
 if [[ -n "${OC_SDK_IGNORE_BASELINE:-}" && -f "$agent_cwd/.opencode/.gitignore" ]]; then
   cp "$agent_cwd/.opencode/.gitignore" "$OC_SDK_IGNORE_BASELINE" || exit 1
 fi
@@ -110,7 +117,7 @@ variant="$(printenv VARIANT || true)"
 if [[ -n "$variant" ]]; then
   model_name="${model_name%%#*}#$variant"
 fi
-opencode_isolated_env=(env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STEP_SUMMARY -u COMPOSIO_API_KEY -u COMPOSIO_USER_ID -u COMPOSIO_MCP_URL -u COMPOSIO_MCP_HEADERS_JSON "OPENCODE_CONFIG=$opencode_config_file")
+opencode_isolated_env=(env -u OC_RUN_KEY -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STEP_SUMMARY -u COMPOSIO_API_KEY -u COMPOSIO_USER_ID -u COMPOSIO_MCP_URL -u COMPOSIO_MCP_HEADERS_JSON "OPENCODE_CONFIG=$opencode_config_file")
 agent_cmd=(opencode --standalone run --title "SnapDragon #${TARGET_NUMBER:-local}" --format json --model "$model_name" --agent build --thinking)
 
 restore_native_session() {
@@ -190,6 +197,12 @@ fi
 }
 
 start_epoch="$(date +%s)"
+if [[ "$job_start_epoch" =~ ^[0-9]+$ ]]; then
+  echo "$((start_epoch-job_start_epoch))" > "$runner_temp/oc-setup-seconds"
+  echo "[OC] Setup including dependency install and import: $((start_epoch-job_start_epoch))s"
+fi
+export OC_FIRST_EVENT_FILE="$runner_temp/oc-first-event-seconds"
+rm -f "$OC_FIRST_EVENT_FILE"
 export OC_WORK_DEADLINE_EPOCH=$((start_epoch + effective_timeout_seconds))
 # The only new user message is the owner text. No controller suffix, seed,
 # pending commands, handoff, or historic tool instructions enter this turn.
@@ -312,7 +325,7 @@ heartbeat() {
     last_rss="$rss_kb"
     last_sample="$elapsed"
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
-    if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
+    if [[ -s "$OC_FIRST_EVENT_FILE" && "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       last_native_export="$elapsed"
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
       if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then

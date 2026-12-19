@@ -19,7 +19,7 @@ if (process.argv[2] === 'request') {
   if (!match) process.exit(0)
   const text = raw.slice(match[0].length).trim()
   const mode = text.match(/^(remember|forget)(?:\s|$)/i)?.[1]?.toLowerCase() || 'request'
-  const active = text || 'Address the issue or PR described in the supplied context.'
+  const active = text || 'Read the current issue or PR with bash "$OC_LOAD_CONTEXT" and address its request.'
   fs.writeFileSync(file('oc-request.txt'), active, {mode: 0o600})
   set('OC_REQUEST_FILE', file('oc-request.txt'))
   set('OC_REQUEST_MODE', mode)
