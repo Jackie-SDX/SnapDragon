@@ -26,4 +26,4 @@ These are my defaults. Follow my latest request if it differs. This profile help
 ## Lessons worth carrying forward
 
 - In Codex Cloud for Jackie-SDX/SnapDragon, direct Git pushes returned 403. The connected Composio GitHub account Jackie-SDX successfully published a tree, commit and non-forced ref update. Prefer that working route there and read back the SHA. GitHub Actions has a separate identity and can push its own session checkpoints.
-- My GitHub agent is SnapDragon. Keep its autonomy, live activity, Composio tools and free Kimi route unless I ask for a change. Keep credentials and private material out of public logs, downloads and memory.
+- My GitHub agent is SnapDragon. Keep its autonomy, live activity, Composio tools and one shared free model for every /oc request unless I ask for a change. Keep credentials and private material out of public logs, downloads and memory.

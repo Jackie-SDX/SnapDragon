@@ -177,7 +177,7 @@ if [[ "$model_name" == nvidia/* ]]; then
     exit 1
   fi
   node "$controller_root/.github/scripts/configure-oc-nvidia.mjs" "$opencode_config_file" || exit 1
-  echo "[OC] Kimi reasoning effort: max. One retry on HTTP 504 or response header timeout."
+  echo "[OC] Reasoning enabled for $model_name. One retry on HTTP 504 or response header timeout."
 fi
 
 

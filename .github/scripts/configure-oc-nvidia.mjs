@@ -5,6 +5,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
 
+const model = readFileSync(new URL('./nvidia-model',import.meta.url),'utf8').trim()
 const file = process.argv[2]
 const probe = process.env.OC_NVIDIA_PROBE === '1'
 const config = JSON.parse(readFileSync(file,'utf8'))
@@ -24,10 +25,11 @@ config.provider.nvidia = {
     apiKey: '{env:NVIDIA_API_KEY}'
   },
   models: {
-    'moonshotai/kimi-k3.1-pro': {
-      name: 'Kimi K3.1 Pro',
+    [model]: {
+      name: model,
       reasoning: true,
-      options: {reasoningEffort: 'max'}
+      // Lightning reasons by default. Only Kimi accepts the max effort setting here.
+      ...(model === 'moonshotai/kimi-k3.1-pro' ? {options:{reasoningEffort:'max'}} : {})
     }
   }
 }

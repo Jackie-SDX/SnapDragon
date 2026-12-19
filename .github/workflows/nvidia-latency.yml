@@ -1,22 +1,22 @@
 name: NVIDIA direct latency
 on:
   workflow_dispatch:
-    inputs:
-      chat:
-        description: Time the lightweight chat endpoint instead of Kimi
-        type: boolean
-        default: false
-permissions: {}
+permissions:
+  contents: read
 jobs:
   measure:
     if: github.actor == github.repository_owner && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 2
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/scripts/nvidia-model
       - name: Time raw NVIDIA completions without OpenCode
         timeout-minutes: 1
         env:
-          CHAT: ${{ inputs.chat }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           python3 - <<'PY'
@@ -24,11 +24,9 @@ jobs:
 
           def measure(model):
               body = dict(model=model, messages=[dict(role='user', content='Hi! Reply with a brief greeting.')],
-                          stream=True, max_tokens=256)
+                          stream=True, max_tokens=2048)
               if model.startswith('moonshotai/'):
                   body['reasoning_effort'] = 'max'
-              else:
-                  body['chat_template_kwargs'] = {'enable_thinking': False}
               url = 'https://integrate.api.nvidia.com/v1/chat/completions'
               req = urllib.request.Request(url, json.dumps(body).encode(), {
                   'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'],
@@ -60,7 +58,7 @@ jobs:
               print(f'{model} status={status} headers_s={headers} first_token_s={first} answer_s={answer} elapsed_s={elapsed()}', flush=True)
               return answer is not None
 
-          model = 'nvidia/nemotron-3.5-lightning-30b-a3b' if os.environ['CHAT'] == 'true' else 'moonshotai/kimi-k3.1-pro'
+          model = open('.github/scripts/nvidia-model').read().strip()
           if not measure(model):
               raise SystemExit('No answer text within the probe window.')
           PY

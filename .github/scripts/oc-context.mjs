@@ -52,8 +52,7 @@ if (process.argv[2] === 'request') {
   const comments = ['oc-comments-response.json','oc-review-comments-response.json']
     .flatMap(f => json(file(f), []).flat())
     .filter(c => c?.body && String(c.id) !== String(event.comment?.id) &&
-      !/^<!-- oc-session-(state|memory):/.test(c.body) &&
-      !c.body.startsWith('<!-- oc-controller-result:run-' + env.GITHUB_RUN_ID + ' attempt-'))
+      !/^<!-- oc-session-(state|memory):/.test(c.body))
     .sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)))
   if (env.OC_REQUEST_MODE !== 'new') {
     for (const c of comments) {

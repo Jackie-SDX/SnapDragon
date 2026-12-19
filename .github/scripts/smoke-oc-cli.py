@@ -51,10 +51,16 @@ def smoke(tmp, port):
                       .replace("probe ? 50000 : 315000", "800"))
     env = {k: v for k, v in os.environ.items() if k.lower() in
            ("path", "lang", "http_proxy", "https_proxy", "no_proxy", "node_extra_ca_certs", "ssl_cert_file")}
+    model = (root / ".github/scripts/nvidia-model").read_text().strip()
+    def check_model(body):
+        assert body['model'] == model
+        assert body.get('reasoning_effort') == ('max' if model == 'moonshotai/kimi-k3.1-pro' else None)
+        assert not body.get('chat_template_kwargs', {}).get('enable_thinking') is False
+
     env.update(HOME=str(tmp / "home"), RUNNER_TEMP=str(tmp), GITHUB_OUTPUT=str(tmp / "outputs"),
                GITHUB_ENV=str(tmp / "env"), GITHUB_REPOSITORY="test/example", GITHUB_RUN_ID="42",
                OC_SESSION_BRANCH="oc/session-42", TARGET_NUMBER="42", OPENCODE_AGENT_TIMEOUT_MINUTES="2",
-               MODEL="nvidia/moonshotai/kimi-k3.1-pro", NVIDIA_API_KEY="temporary-loopback-fixture-only",
+               MODEL="nvidia/" + model, NVIDIA_API_KEY="temporary-loopback-fixture-only",
                OC_COMMAND_TEXT="First fixture turn", OC_RESTORE_KEYS=str(tmp / "keys"))
     (tmp / "home/.opencode").mkdir(parents=True)
 
@@ -95,7 +101,7 @@ def smoke(tmp, port):
                OC_PREVIOUS_PHASE="working", OC_PREVIOUS_STATUS="active")
     second = turn(2)
     for request in requests:
-        assert request["reasoning_effort"] == "max"
+        check_model(request)
         messages = request["messages"]
         assert str(messages).count("Distinctive memory on main.") == 1
         assert "Obsolete fixture preferences" not in str(messages)
@@ -120,9 +126,10 @@ def smoke(tmp, port):
                                 capture_output=True, text=True, timeout=60)
         assert result.returncode != 0
         assert len(requests) == before + count
-        assert all(body["reasoning_effort"] == "max" for body in requests[before:])
+        for body in requests[before:]:
+            check_model(body)
         assert any('"type":"error"' in line and '"status":504' in line for line in result.stdout.splitlines())
-    print("Kimi max effort, one probe attempt and one production retry on 504: OK")
+    print("Single NVIDIA model, one probe attempt and one production retry on 504: OK")
 
 
 with ThreadingHTTPServer(("127.0.0.1", 0), Provider) as server, tempfile.TemporaryDirectory() as folder:
