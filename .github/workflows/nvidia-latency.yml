@@ -1,0 +1,58 @@
+name: NVIDIA direct latency
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  measure:
+    if: github.actor == github.repository_owner && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 2
+    steps:
+      - name: Time raw NVIDIA completions without OpenCode
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, os, time, urllib.request, urllib.error
+
+          def measure(model):
+              body = dict(model=model, messages=[dict(role='user', content='Hi! Reply with a brief greeting.')],
+                          stream=True, max_tokens=256)
+              if model.startswith('moonshotai/'):
+                  body['reasoning_effort'] = 'max'
+              url = 'https://integrate.api.nvidia.com/v1/chat/completions'
+              req = urllib.request.Request(url, json.dumps(body).encode(), {
+                  'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'],
+                  'Content-Type': 'application/json', 'Accept': 'text/event-stream'})
+              start = time.monotonic()
+              elapsed = lambda: round(time.monotonic() - start, 2)
+              status, headers, first, answer = 'no headers', None, None, None
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      status, headers = response.status, elapsed()
+                      for line in response:
+                          if elapsed() >= 30 or line.strip() == b'data: [DONE]':
+                              break
+                          if not line.startswith(b'data:'):
+                              continue
+                          for choice in json.loads(line[5:]).get('choices', []):
+                              part = choice.get('delta') or {}
+                              if first is None and (part.get('content') or part.get('reasoning_content')):
+                                  first = elapsed()
+                              if (part.get('content') or '').strip():
+                                  answer = elapsed()
+                                  break
+                          if answer is not None:
+                              break
+              except urllib.error.HTTPError as exc:
+                  status = exc.code
+              except (OSError, ValueError) as exc:
+                  status = type(exc).__name__
+              print(f'{model} status={status} headers_s={headers} first_token_s={first} answer_s={answer} elapsed_s={elapsed()}', flush=True)
+              return answer is not None
+
+          with concurrent.futures.ThreadPoolExecutor(2) as pool:
+              results = list(pool.map(measure, ['moonshotai/kimi-k3.1-pro', 'google/gemma-3-4b-it']))
+          if not all(results):
+              raise SystemExit('One or more endpoints did not return answer text within the probe window.')
+          PY
