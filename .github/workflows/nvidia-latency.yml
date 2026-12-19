@@ -1,6 +1,11 @@
 name: NVIDIA direct latency
 on:
   workflow_dispatch:
+    inputs:
+      controls:
+        description: Test short requests to alternative NVIDIA endpoints instead of Kimi
+        type: boolean
+        default: false
 permissions: {}
 jobs:
   measure:
@@ -10,6 +15,7 @@ jobs:
     steps:
       - name: Time raw NVIDIA completions without OpenCode
         env:
+          CONTROLS: ${{ inputs.controls }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           python3 - <<'PY'
@@ -51,8 +57,11 @@ jobs:
               print(f'{model} status={status} headers_s={headers} first_token_s={first} answer_s={answer} elapsed_s={elapsed()}', flush=True)
               return answer is not None
 
-          with concurrent.futures.ThreadPoolExecutor(2) as pool:
-              results = list(pool.map(measure, ['moonshotai/kimi-k3.1-pro', 'google/gemma-3-4b-it']))
+          models = ['moonshotai/kimi-k3.1-pro']
+          if os.environ['CONTROLS'] == 'true':
+              models = ['minimaxai/minimax-m3.1-flash', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'qwen/qwen4-35b-a3b']
+          with concurrent.futures.ThreadPoolExecutor(len(models)) as pool:
+              results = list(pool.map(measure, models))
           if not all(results):
               raise SystemExit('One or more endpoints did not return answer text within the probe window.')
           PY
