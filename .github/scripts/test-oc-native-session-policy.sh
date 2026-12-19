@@ -18,10 +18,13 @@ assert_skip() {
 
 assert_skip completed complete
 assert_skip completed active
-assert_skip checkpointed active
-assert_skip checkpointed checkpointed
+assert_restore checkpointed active
+assert_restore checkpointed checkpointed
 assert_skip working complete
 assert_restore working active
 assert_restore waiting waiting
 assert_restore "" ""
+OC_REQUEST_MODE=restart assert_skip working active
+OC_REQUEST_MODE=new assert_skip working active
+OC_REQUEST_MODE=recover assert_restore completed complete
 echo "native OpenCode restore policy: OK"

@@ -9,25 +9,13 @@ fi
 [[ "$target" =~ ^[0-9]+$ && "$target" != "0" ]] || exit 0
 
 run_id="${GITHUB_RUN_ID:-0}"
-result_marker="<!-- oc-controller-result:run-$run_id -->"
-marker="$result_marker"
-published_exists=false
-final_response_captured=false
-runner_temp="$(printenv RUNNER_TEMP || printf /tmp)"
-
-emit_env() { printf '%s=%s\n' "$1" "$2" >> "${GITHUB_ENV:-/dev/null}"; }
-emit_env OC_RESULT_PUBLISHED false
-emit_env OC_SESSION_MEMORY_PERSISTED false
-emit_env OC_FINAL_RESPONSE_CAPTURED false
-
-if gh api --paginate --slurp "/repos/$repo/issues/$target/comments?per_page=100" 2>/dev/null |
-    jq -e --arg marker "$result_marker" 'add // [] | any(.[]; (.body // "") | contains($marker))' >/dev/null 2>&1; then
-  published_exists=true
-fi
-
-body=""
-clarification_file="$runner_temp/oc-clarification.md"
-
+marker="<!-- oc-controller-result:run-$run_id attempt-${GITHUB_RUN_ATTEMPT:-1} -->"
+runner_temp="${RUNNER_TEMP:-/tmp}"
+result="${RESULT_STATE:-failed}"
+reason="${TERMINATION_REASON:-setup_failed}"
+checkpoint="${OC_VERIFIED_CHECKPOINT:-}"
+head="${ATTEMPT_HEAD:-${OC_SESSION_START_SHA:-}}"
+export OC_HANDOFF_FILE="$runner_temp/oc-handoff.md"
 sanitize_response() {
   local file="$1"
   sed -E \
@@ -40,94 +28,97 @@ sanitize_response() {
     -e '/^[[:space:]]*⚙[[:space:]]*/d' \
     -e '/^[[:space:]]*\\$[[:space:]]+/d' \
     -e 's/(gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})/[REDACTED_GITHUB_TOKEN]/g' \
-    -e 's/(sk-or-v1-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,})/[REDACTED_API_KEY]/g' \
+    -e 's/(nvapi-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,})/[REDACTED_API_KEY]/g' \
     -e 's/(Bearer[[:space:]]+)[^[:space:]]+/\1[REDACTED]/g' \
-    "$file" | tr -d '\r' | sed 's/[[:space:]]*$//' | python3 -c 'import sys; s=sys.stdin.buffer.read().decode("utf-8", "replace"); limit=58000; sys.stdout.write(s if len(s)<=limit else s[:limit-50]+"\n\n[Response truncated to fit the GitHub comment limit.]\n")'
+    "$file" | tr -d '\r' | sed 's/[[:space:]]*$//' | python3 -c 'import sys; s=sys.stdin.buffer.read().decode("utf-8", "replace"); limit=52000; sys.stdout.write(s if len(s)<=limit else s[:limit-50]+"\n\n[Response truncated to fit the GitHub comment limit.]\n")'
 }
 
-if [ -s "$clarification_file" ]; then
-  question="$(sanitize_response "$clarification_file")"
-  if [ -n "$question" ]; then
-    body="$(printf "%s\n## /oc - clarification required\n\n%s\n\nPlease answer this question in the issue/PR, then resume with /oc continue." "$marker" "$question")"
-  else
-    body="$(printf "%s\n## /oc - clarification required\n\nThe agent needs clarification before it can safely continue. Answer the latest question, then resume with /oc continue." "$marker")"
-  fi
-elif [[ "${MERGE_REQUESTED:-false}" == "true" ]]; then
-  if [[ "${MERGE_EXIT:-1}" == "0" ]]; then
-    body="$(printf "%s\n## /oc\nMerge command completed successfully." "$marker")"
-  else
-    body="$(printf "%s\n## /oc\nMerge command did not complete successfully. No merge success is claimed." "$marker")"
-  fi
-else
-  response_file="$runner_temp/opencode-final-response-1.md"
-  answer=""
-  a1="$(printenv A1 || true)"
-  if [[ -s "$response_file" ]]; then
-    answer="$(sanitize_response "$response_file")"
-  fi
+response_file="$runner_temp/opencode-final-response-1.md"
+question_file="$runner_temp/oc-clarification.md"
+answer=""
+if [[ "${OC_PUBLIC_READY:-true}" != true ]]; then
+  result=failed
+  reason=public_artifact_failed
+elif [[ "${A1:-}" == success && "$result" == completed && "$reason" == completed && -s "$response_file" ]]; then
+  answer="$(sanitize_response "$response_file")"
   if [[ -n "$answer" ]]; then
-    final_response_captured=true
-    emit_env OC_FINAL_RESPONSE_CAPTURED true
-    native_note=""
-    native_id="$(printenv OC_NATIVE_SESSION_ID || true)"
-    native_exported="$(printenv OC_NATIVE_SESSION_EXPORTED || true)"
-    if [[ "$native_exported" == "true" && "$native_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
-      native_note="$(printf "\n\nNative OpenCode session: %s\nResume automatically with the next /oc request." "$native_id")"
-    fi
-    body="$(printf "%s\n## /oc\n\n%s%s" "$marker" "$answer" "$native_note")"
-  elif [[ "$a1" == "success" ]]; then
-    body="$(printf "%s\n## /oc\nOpenCode completed, but its final response was not captured." "$marker")"
+    printf 'captured=true\n' >> "$GITHUB_OUTPUT"
   else
-    body="$(printf "%s\n## /oc\nOpenCode did not complete successfully. No success is claimed." "$marker")"
+    result=failed
+    reason=missing_final_answer
   fi
+elif [[ "${A1:-}" == clarification && "$result" == awaiting-input && -s "$question_file" ]]; then
+  answer="$(sanitize_response "$question_file")"
+elif [[ "$reason" == timeout || "$reason" == memory_pressure ]]; then
+  result=checkpointed
+else
+  result=failed
 fi
 
-if [[ "$published_exists" != "true" ]]; then
-  if [[ -n "${GH_COMMENT_FILE:-}" ]]; then
-    gh issue comment "$target" --body "$body" >/dev/null
+next="inspect the error, reconcile the last saved work and resume with /oc continue"
+status=failed
+phase=failed
+case "$result" in
+  completed)
+    phase=completed
+    status=complete
+    next="await the next owner request"
+    title="Result" ;;
+  awaiting-input)
+    phase=waiting_for_clarification
+    status=waiting
+    next="reply with the decision and use /oc continue"
+    title="Clarification required"
+    answer="$answer"$'\n\n'"Please $next." ;;
+  checkpointed)
+    status=active
+    phase=checkpointed
+    title="Stopped before completion"
+    next="check the saved state and resume with /oc continue"
+    answer="The run stopped ($reason). Use /oc continue to resume." ;;
+  *)
+    title="Run failed"
+    answer="The run did not complete ($reason). Check the linked log and use /oc continue to resume." ;;
+esac
+
+if [[ -n "$checkpoint" ]]; then
+  answer+=$'\n\n'"Verified checkpoint on ${OC_SESSION_BRANCH:-session branch} · [$checkpoint]($GITHUB_SERVER_URL/$repo/commit/$checkpoint)"
+elif [[ "$result" != completed ]]; then
+  answer+=$'\n\n'"No new controller checkpoint was verified on the remote."
+fi
+if [[ "${OC_UPLOAD_VERIFIED:-false}" == true ]]; then
+  answer+=$'\n\nEncrypted session saved. Use `/oc recover` if full history is needed.'
+fi
+if [[ "$result" != completed && -s "$OC_HANDOFF_FILE" ]]; then
+  note="$(sanitize_response "$OC_HANDOFF_FILE")"
+  answer+=$'\n\n'"${note:0:3000}"
+fi
+body="$(printf '%s\n## /oc · %s\n\n%s\n\n[Run log](%s/%s/actions/runs/%s)' "$marker" "$title" "$answer" "$GITHUB_SERVER_URL" "$repo" "$run_id")"
+publish() {
+  local published id
+  published="$(gh api --paginate --slurp "/repos/$repo/issues/$target/comments?per_page=100")" || return 1
+  id="$(jq -r --arg marker "$marker" 'add // [] | map(select(.user.login == "github-actions[bot]" and (.body | startswith($marker)))) | last.id // empty' <<<"$published")" || return 1
+  if [[ "$id" =~ ^[0-9]+$ ]]; then
+    published="$(gh api --method PATCH -f "body=$body" "/repos/$repo/issues/comments/$id")" || return 1
   else
-    gh api -X POST -f body="$body" "/repos/$repo/issues/$target/comments" >/dev/null
+    published="$(gh api --method POST -f "body=$body" "/repos/$repo/issues/$target/comments")" || return 1
   fi
+  jq -e --arg body "$body" '(.id|type=="number") and .user.login=="github-actions[bot]" and .body==$body' >/dev/null <<<"$published"
+}
+if publish; then
+  printf 'published=true\n' >> "$GITHUB_OUTPUT"
+else
+  echo "::error::Unable to verify the published response."
+  phase=failed
+  status=failed
+  reason=publication_failed
+  next="recover the response and publish it"
 fi
-
-if ! gh api --paginate --slurp "/repos/$repo/issues/$target/comments?per_page=100" 2>/dev/null |
-    jq -e --arg marker "$result_marker" 'add // [] | any(.[]; (.body // "") | contains($marker))' >/dev/null 2>&1; then
-  emit_env OC_RESULT_PUBLISHED false
-  echo "::error title=Result publication not verified::The /oc result comment could not be verified after publishing." >&2
+printf 'phase=%s\n' "$phase" >> "$GITHUB_OUTPUT"
+if [[ -s "${OC_SESSION_STATE_FILE:-}" && -n "${OC_SESSION_START_SHA:-}" ]]; then
+  OC_SESSION_PHASE="$phase" OC_SESSION_STATUS="$status" OC_SESSION_HEAD_SHA="$head" \
+    OC_SESSION_MILESTONE=finished OC_TERMINATION_REASON="$reason" OC_SESSION_NEXT_ACTION="$next" \
+    bash .github/scripts/record-oc-session-progress.sh
+else
   exit 1
 fi
-emit_env OC_RESULT_PUBLISHED true
-
-if [[ "${A1:-}" == "success" && "${MERGE_REQUESTED:-false}" != "true" && "${CL1:-false}" != "true" && "$final_response_captured" != "true" ]]; then
-  emit_env OC_FINAL_RESPONSE_CAPTURED false
-  echo "::error title=Final response capture failed::OpenCode reported success but no non-empty final response was captured." >&2
-  exit 1
-fi
-
-if [[ "${A1:-}" == "success" && "${MERGE_REQUESTED:-false}" != "true" ]]; then
-  OC_SESSION_PHASE="completed" \
-  OC_SESSION_STATUS="complete" \
-  OC_SESSION_MILESTONE="response_published" \
-  OC_SESSION_NEXT_ACTION="await user direction" \
-  OC_SESSION_EVIDENCE="final OpenCode response published and verified by run $run_id" \
-  OC_DURABLE_WORK="false" \
-  bash .github/scripts/record-oc-session-progress.sh >/dev/null 2>&1 || true
-elif [[ "${CL1:-false}" == "true" ]]; then
-  OC_SESSION_PHASE="waiting_for_clarification" \
-  OC_SESSION_STATUS="waiting" \
-  OC_SESSION_MILESTONE="clarification_requested" \
-  OC_SESSION_NEXT_ACTION="answer the clarification request, then resume with /oc continue" \
-  OC_DURABLE_WORK="false" \
-  bash .github/scripts/record-oc-session-progress.sh >/dev/null 2>&1 || true
-fi
-
-memory_persisted="$(printenv OC_SESSION_MEMORY_PERSISTED || true)"
-if [[ -z "$memory_persisted" ]]; then
-  memory_persisted="$(sed -nE 's/^memory_persisted=//p' "${GITHUB_OUTPUT:-/dev/null}" 2>/dev/null | tail -n 1)"
-fi
-if [[ "$memory_persisted" != "true" ]]; then
-  emit_env OC_SESSION_MEMORY_PERSISTED false
-  echo "::error title=Session memory not verified::Result was published, but durable session memory was not verified. The next run can reconstruct from issue/PR history, Git, and live CI." >&2
-  exit 1
-fi
-emit_env OC_SESSION_MEMORY_PERSISTED true

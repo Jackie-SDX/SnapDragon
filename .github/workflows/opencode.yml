@@ -15,9 +15,12 @@ jobs:
     if: |
       github.event.comment.user.type == 'User' &&
       github.event.comment.user.login == github.repository_owner &&
-      (startsWith(github.event.comment.body, '/oc') || startsWith(github.event.comment.body, '/opencode'))
+      (contains(fromJSON('["/oc","/opencode"]'), github.event.comment.body) ||
+       startsWith(github.event.comment.body, '/oc ') || startsWith(github.event.comment.body, '/opencode ') ||
+       startsWith(github.event.comment.body, fromJSON('"/oc\n"')) || startsWith(github.event.comment.body, fromJSON('"/opencode\n"')) ||
+       startsWith(github.event.comment.body, fromJSON('"/oc\r"')) || startsWith(github.event.comment.body, fromJSON('"/opencode\r"')))
     runs-on: ubuntu-26.04-arm
-    timeout-minutes: 300
+    timeout-minutes: 345
     permissions:
       contents: write
       issues: write
@@ -29,37 +32,41 @@ jobs:
       UNIVERSAL_TOKEN: ${{ secrets.UNIVERSAL_TOKEN }}
       GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
-      OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
-      OPENCODE_PLUGIN_SDK_VERSION: "2.5.1"
+      OPENCODE_AGENT_TIMEOUT_MINUTES: "330"
+      OPENCODE_PLUGIN_SDK_VERSION: ${{ vars.OPENCODE_VERSION || '2.6.4' }}
+      TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
+      BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
       COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || github.repository_owner }}
-      OC_JOB_BUDGET_SECONDS: "18000"
-      OC_JOB_SAFETY_MARGIN_SECONDS: "1800"
+      OC_JOB_BUDGET_SECONDS: "20700"
+      OC_JOB_SAFETY_MARGIN_SECONDS: "900"
       OC_PROGRESS_INTERVAL_SECONDS: "10"
       OC_MEMORY_RESERVE_PERCENT: "10"
-      OC_CONTEXT_SEED_BYTES: "60000"
+      OC_CONTEXT_SEED_BYTES: "12000"
     steps:
+      - name: Start work budget
+        run: echo "OC_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - name: Checkout repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 1
           persist-credentials: false
-
 
       - name: Capture initial state
         id: initial_state
         shell: bash
         run: |
           set -euo pipefail
+          node .github/scripts/oc-context.mjs request
+          test -s "$RUNNER_TEMP/oc-request.txt"
           sha="$(git rev-parse HEAD)"
           printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
           {
             printf 'OC_INITIAL_SHA=%s\n' "$sha"
             printf 'OC_RUN_START_ISO=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            printf 'OC_JOB_START_EPOCH=%s\n' "$(date +%s)"
           } >> "$GITHUB_ENV"
-
 
       - name: Load durable /oc session state
         id: target
@@ -69,7 +76,6 @@ jobs:
           TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
         run: bash .github/scripts/oc-session-state.sh load
 
-
       - name: Prepare durable /oc session
         id: prepare_session
         shell: bash
@@ -78,7 +84,6 @@ jobs:
           TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
         run: bash .github/scripts/prepare-oc-session.sh
-
 
       - name: Collect bounded /oc context
         id: context
@@ -90,16 +95,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -r '.comment.body // ""' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/oc-request.txt"
           OC_REQUEST_FILE="$RUNNER_TEMP/oc-request.txt" OC_TARGET_REPO="$GITHUB_REPOSITORY" OC_TARGET_BASE="$BASE_REF" OC_TARGET_BRANCH="$(printenv OC_SESSION_BRANCH || true)" bash .github/scripts/collect-oc-context.sh
-
 
       - name: Resolve and verify OpenCode release
         id: opencode_release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          OPENCODE_VERSION_PIN: ${{ vars.OPENCODE_VERSION || '2.5.1' }}
+          OPENCODE_VERSION_PIN: ${{ vars.OPENCODE_VERSION || '2.6.4' }}
         run: |
           set -euo pipefail
           json="$(mktemp)"
@@ -129,7 +132,6 @@ jobs:
             printf 'digest=%s\n' "$digest"
           } >> "$GITHUB_OUTPUT"
 
-
       - name: Install verified OpenCode release
         shell: bash
         run: |
@@ -147,35 +149,29 @@ jobs:
           install -Dm755 "$binary" "$HOME/.opencode/bin/opencode"
           "$HOME/.opencode/bin/opencode" --version
 
-
       - name: Add OpenCode to PATH
         shell: bash
         run: echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
 
-
-      - name: Restore native OpenCode session
+      - name: Prepare on-demand recovery and restore unfinished work
         if: env.OC_NATIVE_SESSION_ID != '' && env.OC_NATIVE_SESSION_RUN_ID != '' && env.OC_NATIVE_SESSION_ARTIFACT != ''
         continue-on-error: true
-        shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          OC_SESSION_KEY: ${{ secrets.OC_SESSION_KEY }}
+          OC_PREVIOUS_SESSION_KEY: ${{ secrets.OC_PREVIOUS_SESSION_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           set -euo pipefail
-          restore_dir="$RUNNER_TEMP/opencode-native-session-restore"
-          rm -rf "$restore_dir"
-          mkdir -p "$restore_dir"
-          if ! gh run download "$OC_NATIVE_SESSION_RUN_ID" -R "$GITHUB_REPOSITORY" -n "$OC_NATIVE_SESSION_ARTIFACT" -D "$restore_dir"; then
-            echo "::warning title=Native OpenCode session artifact unavailable::Falling back to durable logical session recovery."
-            exit 1
+          export OC_RESTORE_KEYS="$RUNNER_TEMP/oc-restore-keys"
+          node .github/scripts/oc-archive.mjs prepare "$OC_RESTORE_KEYS"
+          echo "OC_RESTORE_KEYS=$OC_RESTORE_KEYS" >> "$GITHUB_ENV"
+          source .github/scripts/oc-native-session-policy.sh
+          if oc_should_restore_native_session "$OC_PREVIOUS_PHASE" "$OC_PREVIOUS_STATUS"; then
+            path="$(bash .github/scripts/recover-oc-session.sh)"
+            echo "OC_NATIVE_SESSION_EXPORT_FILE=$path" >> "$GITHUB_ENV"
+          else
+            echo "Starting fresh with the durable handoff. Full history remains available on demand."
           fi
-          export_file="$(find "$restore_dir" -maxdepth 2 -type f -name '*.json' -print -quit)"
-          [[ -n "$export_file" ]] || {
-            echo "::warning title=Native OpenCode session artifact invalid::No JSON session export was found."
-            exit 1
-          }
-          echo "OC_NATIVE_SESSION_EXPORT_FILE=$export_file" >> "$GITHUB_ENV"
-          echo "Recovered native OpenCode session artifact for $OC_NATIVE_SESSION_ID"
-
 
       - name: Bootstrap Composio MCP bridge
         continue-on-error: true
@@ -185,7 +181,6 @@ jobs:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID || github.repository_owner }}
         run: bash .github/scripts/prepare-composio-mcp.sh
-
 
       - name: Run OpenCode attempt
         id: attempt_1
@@ -201,83 +196,89 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           COMPOSIO_MCP_URL: ${{ steps.composio_session.outputs.mcp_url }}
           COMPOSIO_MCP_HEADERS_JSON: ${{ steps.composio_session.outputs.mcp_headers_json }}
-          OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
-          OC_JOB_BUDGET_SECONDS: "18000"
-          OC_JOB_SAFETY_MARGIN_SECONDS: "1800"
-          OC_PROGRESS_INTERVAL_SECONDS: "10"
-          OC_MEMORY_RESERVE_PERCENT: "10"
-          OC_CONTEXT_SEED_BYTES: "60000"
         shell: bash
         run: bash .github/scripts/run-opencode-attempt.sh "$ATTEMPT"
 
+      - name: Seal native recovery file
+        id: seal
+        if: always() && steps.attempt_1.outputs.native_session_export_file != ''
+        continue-on-error: true
+        env:
+          OC_SESSION_KEY: ${{ secrets.OC_SESSION_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OC_NATIVE_SESSION_ID: ${{ steps.attempt_1.outputs.native_session_id }}
+          OC_NATIVE_SESSION_RUN_ID: ${{ github.run_id }}
+          EXPORT: ${{ steps.attempt_1.outputs.native_session_export_file }}
+        run: node .github/scripts/oc-archive.mjs seal "$EXPORT" "$RUNNER_TEMP/session.ocenc"
 
-      - name: Persist native OpenCode session artifact
-        if: always() && steps.attempt_1.outputs.native_session_export_file != '' && steps.attempt_1.outputs.native_session_artifact != ''
+      - name: Save encrypted recovery file
+        id: upload
+        if: always() && steps.seal.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: ${{ steps.attempt_1.outputs.native_session_artifact }}
-          path: ${{ steps.attempt_1.outputs.native_session_export_file }}
+          path: ${{ runner.temp }}/session.ocenc
+          compression-level: 0
           if-no-files-found: error
           retention-days: 90
 
-
-      - name: Upload generated session artifacts
+      - name: Prepare public deliverables and run record
+        id: record
         if: always()
-        continue-on-error: true
+        env:
+          A1: ${{ steps.attempt_1.outputs.agent_outcome }}
+          TERMINATION_REASON: ${{ steps.attempt_1.outputs.termination_reason }}
+          OC_VERIFIED_CHECKPOINT: ${{ steps.attempt_1.outputs.verified_checkpoint }}
+          OC_VERSION: ${{ steps.opencode_release.outputs.version }}
+          ATTEMPT_SECONDS: ${{ steps.attempt_1.outputs.attempt_elapsed_seconds }}
+        run: node .github/scripts/oc-deliverables.mjs
+
+      - name: Upload public deliverables and run record
+        id: public
+        if: always() && steps.record.outcome == 'success'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: opencode-generated-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/oc-generated/**
-          if-no-files-found: ignore
+          path: ${{ runner.temp }}/oc-public/
+          if-no-files-found: error
           retention-days: 90
 
-
-      - name: Post controlled stop continuation
-        if: always() && (steps.attempt_1.outputs.termination_reason == 'timeout' || steps.attempt_1.outputs.termination_reason == 'memory_pressure' || steps.attempt_1.outputs.timed_out == 'true')
+      - name: Publish the terminal result and verify the new memory revision
+        id: report
+        if: always() && steps.initial_state.outputs.accepted == 'true'
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ github.token }}
-          TARGET_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || 0 }}
-          BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
-          OPENCODE_AGENT_TIMEOUT_MINUTES: "270"
-        shell: bash
-        run: bash .github/scripts/post-oc-continuation.sh
-
-
-      - name: Post final /oc result
-        if: always()
-        continue-on-error: true
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
           A1: ${{ steps.attempt_1.outputs.agent_outcome }}
-          CL1: ${{ steps.attempt_1.outputs.clarification_required }}
+          RESULT_STATE: ${{ steps.attempt_1.outputs.result_state }}
+          TERMINATION_REASON: ${{ steps.attempt_1.outputs.termination_reason }}
+          ATTEMPT_HEAD: ${{ steps.attempt_1.outputs.session_head_sha }}
+          OC_VERIFIED_CHECKPOINT: ${{ steps.attempt_1.outputs.verified_checkpoint }}
+          OC_DURABLE_WORK: ${{ steps.attempt_1.outputs.durable_work }}
+          OC_NATIVE_SESSION_ID: ${{ steps.attempt_1.outputs.native_session_id }}
+          OC_NATIVE_SESSION_ARTIFACT: ${{ steps.attempt_1.outputs.native_session_artifact }}
+          OC_UPLOAD_VERIFIED: ${{ steps.upload.outcome == 'success' && steps.upload.outputs.artifact-id != '' }}
+          OC_PUBLIC_READY: ${{ steps.public.outcome == 'success' }}
         run: bash .github/scripts/post-oc-result.sh
-
 
       - name: Final status
         if: always()
         env:
+          ATTEMPT: ${{ steps.attempt_1.outcome }}
           A1: ${{ steps.attempt_1.outputs.agent_outcome }}
-          DW1: ${{ steps.attempt_1.outputs.durable_work }}
-          CL1: ${{ steps.attempt_1.outputs.clarification_required }}
-          RESULT_PUBLISHED: ${{ env.OC_RESULT_PUBLISHED || 'false' }}
-          MEMORY_PERSISTED: ${{ env.OC_SESSION_MEMORY_PERSISTED || 'false' }}
-          FINAL_RESPONSE_CAPTURED: ${{ env.OC_FINAL_RESPONSE_CAPTURED || 'false' }}
+          PHASE: ${{ steps.report.outputs.phase }}
+          RESULT_PUBLISHED: ${{ steps.report.outputs.published }}
+          MEMORY_PERSISTED: ${{ steps.report.outputs.memory_persisted }}
+          FINAL_RESPONSE_CAPTURED: ${{ steps.report.outputs.captured }}
         run: |
           set -euo pipefail
-          success=false
-          if [[ "$CL1" == "true" ]]; then
-            [[ "$RESULT_PUBLISHED" == "true" && "$MEMORY_PERSISTED" == "true" ]] && success=true
-          elif [[ "$A1" == "success" ]]; then
-            [[ "$RESULT_PUBLISHED" == "true" && "$MEMORY_PERSISTED" == "true" && "$FINAL_RESPONSE_CAPTURED" == "true" ]] && success=true
-          elif [[ "$DW1" == "true" ]]; then
-            success=true
+          if [[ "$ATTEMPT" == success && "$A1" == success && "$PHASE" == completed &&
+                "$RESULT_PUBLISHED" == true && "$MEMORY_PERSISTED" == true && "$FINAL_RESPONSE_CAPTURED" == true ]]; then
+            exit 0
           fi
-          if [[ "$success" == "true" ]]; then exit 0; fi
-          echo "::error title=OpenCode operation not verified::No successful completion or durable checkpoint was produced."
+          echo "::error::Task incomplete (${PHASE:-setup failed}). Recovery and completion are tracked separately."
           exit 1
+
       - name: Clean up Composio session MCP
         if: always()
         continue-on-error: true

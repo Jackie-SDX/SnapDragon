@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -46,6 +46,9 @@ try {
 
   const { default: plugin } = await import(pathToFileURL(testPlugin).href)
   assert.equal(plugin.id, "agentic-observability")
+  const logged = []
+  const original = console.log
+  console.log = line => logged.push(line)
   const cleanup = plugin.setup({
     event: {
       subscribe: async function* () {
@@ -64,16 +67,17 @@ try {
           type: "session.text.ended",
           data: { sessionID: "ses_root", assistantMessageID: "msg_root", ordinal: 0, text: "Final V2 response" },
         }
-        yield { type: "session.idle", data: { sessionID: "ses_root" } }
+        yield { type: "session.execution.succeeded", data: { sessionID: "ses_root" } }
+        yield { type: "session.execution.failed", data: { sessionID: "ses_other", error: "private content" } }
       },
     },
   })
-  await new Promise((resolve) => setTimeout(resolve, 60))
-
-  assert.equal(readFileSync(output, "utf8"), "Final V2 response\n")
-  assert.equal(statSync(output).mode & 0o777, 0o600)
+  await new Promise((resolve) => setTimeout(resolve, 80))
+  console.log = original
+  assert.equal(existsSync(output), false, "only the controller may write the final answer")
+  assert.deepEqual(logged, ["[OPENCODE] execution succeeded", "[OPENCODE] execution failed"])
   cleanup()
-  console.log("OpenCode V2 root-session response persistence contract: OK")
+  console.log("OpenCode lifecycle reporting without a competing writer: OK")
 } finally {
   delete process.env.OC_FINAL_RESPONSE_FILE
   rmSync(root, { recursive: true, force: true })

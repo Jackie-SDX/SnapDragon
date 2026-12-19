@@ -38,7 +38,7 @@ fi
 version_major="${version%%.*}"
 if (( version_major >= 2 )); then
   plugin_package="@opencode/plugin"
-  plugin_version="${OPENCODE_PLUGIN_SDK_VERSION:-2.5.1}"
+  plugin_version="${OPENCODE_PLUGIN_SDK_VERSION:-2.6.4}"
 else
   plugin_package="@opencode-ai/plugin"
   plugin_version="$version"

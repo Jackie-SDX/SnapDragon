@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Decide whether a prior native OpenCode transcript is worth importing.
-# Completed and checkpointed attempts resume from the durable Git branch +
-# issue history. Re-importing a stopped transcript is redundant and can be
-# prohibitively expensive on a fresh runner.
+# Evaluate the saved phase before preparation changes the branch state.
 oc_should_restore_native_session() {
-  local phase="${1:-}"
-  local status="${2:-}"
-  [[ "$phase" != "completed" && "$phase" != "checkpointed" && "$status" != "complete" ]]
+  case "${OC_REQUEST_MODE:-}" in
+    new|restart) return 1 ;;
+    recover) return 0 ;;
+  esac
+  [[ "${1:-}" != completed && "${2:-}" != complete ]]
 }

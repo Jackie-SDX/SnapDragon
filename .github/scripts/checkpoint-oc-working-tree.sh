@@ -1,35 +1,33 @@
 #!/usr/bin/env bash
 set -euo pipefail
 dir="${1:-.}"
-branch="${OC_SESSION_BRANCH:-$(git -C "$dir" branch --show-current 2>/dev/null || true)}"
-attempt="${OC_ATTEMPT:-checkpoint}"
+branch="${OC_SESSION_BRANCH:-}"
 # shellcheck source=.github/scripts/oc-publish-lib.sh
 source "$(cd "$(dirname "$0")" && pwd)/oc-publish-lib.sh"
-
-[[ -d "$dir/.git" || -f "$dir/.git" ]] || exit 0
-[[ -n "$branch" && "$branch" != "main" ]] || exit 0
-if [[ -z "$(git -C "$dir" status --porcelain --untracked-files=normal 2>/dev/null)" ]]; then
-  exit 0
-fi
-
-if ! git -C "$dir" diff --check >/dev/null 2>&1; then
-  echo "::warning title=Checkpoint quality warning::The current checkpoint fails git diff --check; preserving it anyway for /oc continue recovery."
-fi
-oc_guard_repo_publication "$dir" || exit 0
-if git -C "$dir" diff --cached --quiet; then
-  git -C "$dir" reset -q >/dev/null 2>&1 || true
-  exit 0
-fi
-oc_repo_identity "$dir"
-git -C "$dir" commit -m "checkpoint(oc): preserve session progress (attempt $attempt)" >/dev/null 2>&1 || {
-  git -C "$dir" reset -q >/dev/null 2>&1 || true
-  exit 0
+[[ -n "$branch" && "$branch" != main && "$branch" != "${BASE_REF:-main}" ]] || exit 0
+[[ "$(git -C "$dir" branch --show-current)" == "$branch" ]] || {
+  echo "::warning::Worktree changed branch. Skipping automatic publication to the original branch."
+  exit 1
 }
-checkpoint_sha="$(git -C "$dir" rev-parse HEAD)"
-if (cd "$dir" && oc_git_push origin "HEAD:refs/heads/$branch") >/dev/null 2>&1; then
-  printf "OC_CHECKPOINT_SHA=%s\n" "$checkpoint_sha" >> "${GITHUB_ENV:-/dev/null}"
-  printf "checkpoint_sha=%s\n" "$checkpoint_sha" >> "${GITHUB_OUTPUT:-/dev/null}"
-  echo "Durable checkpoint pushed: $branch @ $checkpoint_sha"
-else
-  echo "::warning title=Checkpoint push degraded::Checkpoint commit exists locally but could not be pushed."
+if [[ -n "$(git -C "$dir" status --porcelain)" ]]; then
+  oc_guard_repo_publication "$dir" || exit 1
+  if ! git -C "$dir" diff --cached --quiet; then
+    git -C "$dir" diff --cached --check >/dev/null || echo "::warning::Checkpoint contains whitespace warnings."
+    oc_repo_identity "$dir"
+    git -C "$dir" commit -m "checkpoint(oc): preserve session progress (run ${GITHUB_RUN_ID:-local})" >/dev/null
+  fi
 fi
+# Also publish clean, local commits. Only a matching remote SHA is durable.
+sha="$(git -C "$dir" rev-parse HEAD)"
+[[ -n "${OC_SESSION_START_SHA:-}" && "$sha" != "$OC_SESSION_START_SHA" ]] || exit 0
+cd "$dir"
+remote_head() { oc_git_authed ls-remote --heads origin "refs/heads/$branch" | cut -f1; }
+if [[ "$(remote_head)" != "$sha" ]]; then
+  oc_git_push origin "HEAD:refs/heads/$branch" >/dev/null || {
+    echo "::warning::Checkpoint push failed. Retaining local work for a retry."
+    exit 1
+  }
+  [[ "$(remote_head)" == "$sha" ]] || { echo "::error::Remote SHA mismatch"; exit 1; }
+  echo "Durable checkpoint pushed: $branch @ $sha"
+fi
+printf '%s\n' "$sha" > "$RUNNER_TEMP/oc-verified-checkpoint"

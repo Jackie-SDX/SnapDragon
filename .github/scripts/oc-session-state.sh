@@ -8,8 +8,6 @@ runner_temp="$(printenv RUNNER_TEMP || printf /tmp)"
 state_file="$(printenv OC_SESSION_STATE_FILE || printf '%s/oc-session-state.json' "$runner_temp")"
 state_marker="<!-- oc-session-state:v2 issue:$target -->"
 state_end="<!-- /oc-session-state -->"
-memory_marker="<!-- oc-session-memory:v2 issue:$target -->"
-memory_end="<!-- /oc-session-memory -->"
 legacy_marker="<!-- oc-session-state:v1 issue:$target -->"
 
 mkdir -p "$runner_temp"
@@ -19,14 +17,9 @@ out_file="$(printenv GITHUB_OUTPUT || printf /dev/null)"
 emit_env(){ printf '%s=%s\n' "$1" "$2" >> "$env_file"; }
 emit_out(){ printf '%s=%s\n' "$1" "$2" >> "$out_file"; }
 
-issue_body(){ gh issue view "$target" --repo "$repo" --json body --jq .body 2>/dev/null || gh api "/repos/$repo/issues/$target" --jq .body 2>/dev/null; }
 comments_json(){ gh api --paginate --slurp "/repos/$repo/issues/$target/comments?per_page=100" 2>/dev/null | jq -c 'add // []'; }
-extract_block(){
-  local body="$1" begin="$2" end="$3"
-  awk -v a="$begin" -v b="$end" 'index($0,a){inside=1;next} index($0,b){inside=0;next} inside{print}' <<<"$body"
-}
 legacy_comment_id(){
-  comments_json | jq -r --arg marker "$legacy_marker" '[.[] | select(.user.login == "github-actions[bot]") | select((.body // "") | contains($marker)) | .id] | last // empty'
+  comments_json | jq -r --arg marker "$legacy_marker" '[.[] | select(.user.login == "github-actions[bot]") | select((.body // "") | startswith($marker)) | .id] | last // empty'
 }
 remove_legacy_comment(){
   local id
@@ -37,10 +30,10 @@ remove_legacy_comment(){
 normalize_state(){
   jq -c '
     .current_request = (.current_request // .goal // "")
-    | del(.goal,.milestone,.capabilities,.last_verified_evidence,.last_processed_comment_id,
+    | del(.goal,.capabilities,
           .completed_steps,.remaining_steps,.tests_run,.ci_runs,.research_sources,.warnings,.artifacts,
           .native_session_archive_branch,.native_session_archive_path,.native_session_archive_commit,
-          .last_run_id,.agent_attempt,.last_checkpoint_at)
+          .agent_attempt,.last_checkpoint_at)
   ' <<<"$1"
 }
 write_memory(){
@@ -48,7 +41,7 @@ write_memory(){
   json="$(normalize_state "$(cat "$state_file")")"
   printf '%s\n' "$json" > "$state_file"
   comments="$(comments_json)" || return 1
-  id="$(jq -r --arg marker "$state_marker" '[.[] | select(.user.login == "github-actions[bot]") | select((.body // "") | contains($marker)) | .id] | last // empty' <<<"$comments")"
+  id="$(jq -r --arg marker "$state_marker" '[.[] | select(.user.login == "github-actions[bot]") | select((.body // "") | startswith($marker)) | .id] | last // empty' <<<"$comments")"
   body="$(jq -nr --arg marker "$state_marker" --arg json "$json" --arg closing "$state_end" '$marker+"\nSTATE-BEGIN\n"+$json+"\nSTATE-END\n"+$closing')"
   if [[ "$id" =~ ^[0-9]+$ ]]; then
     response="$(gh api --method PATCH -f "body=$body" "/repos/$repo/issues/comments/$id")" || return 1
@@ -78,6 +71,8 @@ export_state(){
   emit_env OC_SESSION_HEAD_SHA "$(jq -r '.active_head_sha // ""' "$state_file")"
   emit_env OC_SESSION_PR_NUMBER "$(jq -r '.active_pr_number // 0' "$state_file")"
   emit_env OC_SESSION_PR_URL "$(jq -r '.active_pr_url // ""' "$state_file")"
+  emit_env OC_PREVIOUS_PHASE "$(jq -r '.phase // "unknown"' "$state_file")"
+  emit_env OC_PREVIOUS_STATUS "$(jq -r '.status // "new"' "$state_file")"
   emit_env OC_SESSION_PHASE "$(jq -r '.phase // "unknown"' "$state_file")"
   emit_env OC_SESSION_STATUS "$(jq -r '.status // "new"' "$state_file")"
   emit_env OC_NATIVE_SESSION_ID "$(jq -r '.native_session_id // ""' "$state_file")"
@@ -98,8 +93,12 @@ valid_candidate(){
   local candidate="$1" expected_target="$2" stored_target
   valid_json "$candidate" || return 1
   jq -e --arg repo "$repo" --argjson issue "$target" '(.repository // "") == $repo and (.issue // -1) == $issue' >/dev/null 2>&1 <<<"$candidate" || return 1
+  jq -e '(.schema_version == 1 or .schema_version == 2) and
+    ([.session_id,.active_branch,.base_ref,.active_head_sha,.active_pr_number,.active_pr_url,.phase,.status,
+      .native_session_id,.native_session_run_id,.native_session_artifact,.native_session_exported]
+       | all(. == null or (tostring | test("[[:cntrl:]]") | not)))' >/dev/null <<<"$candidate" || return 1
   stored_target="$(jq -r '.target_repository // ""' <<<"$candidate")"
-  if [[ -n "$expected_target" || -n "$stored_target" ]] && [[ "$expected_target" != "$stored_target" ]]; then
+  if [[ -n "$expected_target" && -n "$stored_target" ]] && [[ "$expected_target" != "$stored_target" ]]; then
     echo "::warning title=Session scope mismatch::Ignoring durable memory for $stored_target because this request targets $expected_target."
     return 1
   fi
@@ -133,37 +132,17 @@ case "$cmd" in
       exit 0
     fi
 
-    body="$(issue_body || true)"
-    issue_json="$(extract_block "$body" "$memory_marker" "$memory_end" | sed -n '/^STATE-BEGIN$/,/^STATE-END$/p' | sed '1d;$d')"
-    source_kind=issue
-    candidate="$issue_json"
-    if ! valid_candidate "$candidate" "$expected_target"; then
-      comments="$(comments_json || printf '[]')"
-      candidate="$(jq -r --arg marker "$state_marker" '[.[] | select(.user.login == "github-actions[bot]") | select((.body // "") | contains($marker))] | last | .body // empty' <<<"$comments" | sed -n '/^STATE-BEGIN$/,/^STATE-END$/p' | sed '1d;$d')"
-      source_kind=comment
-      if ! valid_candidate "$candidate" "$expected_target"; then
-        candidate="$(jq -r --arg marker "$legacy_marker" '[.[] | select(.user.login == "github-actions[bot]") | select((.body // "") | contains($marker))] | last | .body // empty' <<<"$comments" | sed -n '/^STATE-BEGIN$/,/^STATE-END$/p' | sed '1d;$d')"
-        source_kind=legacy_comment
+    # State is control data. Only accept an exact bot marker on this thread.
+    comments="$(comments_json)" || { echo "::error::Cannot read previous session state"; exit 1; }
+    for marker in "$state_marker" "$legacy_marker"; do
+      candidate="$(jq -r --arg marker "$marker" '[.[] | select(.user.login == "github-actions[bot]") | select((.body // "") | startswith($marker))] | last | .body // empty' <<<"$comments" | sed -n '/^STATE-BEGIN$/,/^STATE-END$/p' | sed '1d;$d')"
+      if valid_candidate "$candidate" "$expected_target"; then
+        export_state "$(normalize_state "$candidate")"
+        echo "Loaded previous /oc session memory"
+        emit_env OC_SESSION_MEMORY_PERSISTED false
+        exit 0
       fi
-    fi
-    if valid_candidate "$candidate" "$expected_target"; then
-      json="$(normalize_state "$candidate")"
-      export_state "$json"
-      if [[ "$source_kind" != comment ]]; then
-        if write_memory; then
-          if [[ "$source_kind" == issue && "$body" == *"$memory_marker"* ]]; then
-            stripped="$(awk -v a="$memory_marker" -v b="$memory_end" 'index($0,a){inside=1;next} index($0,b){inside=0;next} !inside{print}' <<<"$body")"
-            gh api --method PATCH -f "body=$stripped" "/repos/$repo/issues/$target" >/dev/null || echo "::warning title=Old session state migration incomplete::The bot comment was saved, but hidden issue-body state remains until the next successful save."
-          fi
-        else
-          echo "::warning title=Session state migration incomplete::Continuing with the previously stored durable state."
-        fi
-      fi
-      echo "Loaded durable session memory $(jq -r '.session_id' "$state_file")"
-      emit_env OC_SESSION_MEMORY_PERSISTED true
-      emit_env OC_SESSION_EXISTS true
-      exit 0
-    fi
+    done
 
     now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     json="$(jq -n --arg repo "$repo" --arg base "$base" --arg now "$now" --arg sid "oc-$target" --arg target_base "$base" --argjson issue "$target" '{
@@ -185,13 +164,13 @@ case "$cmd" in
       valid_json "$json" || exit 2
       printf '%s\n' "$(normalize_state "$json")" > "$state_file"
     fi
-    if grep -Eq 'gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-or-v1-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]+' "$state_file"; then
+    if grep -Eq 'gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|nvapi-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]+' "$state_file"; then
       echo "::warning title=Session memory blocked::Potential credential material detected."
-      exit 0
+      emit_env OC_SESSION_MEMORY_PERSISTED false
+      exit 1
     fi
     memory_persisted=true
     write_memory || memory_persisted=false
-    export_state "$(cat "$state_file")"
     emit_env OC_SESSION_MEMORY_PERSISTED "$memory_persisted"
     [[ "$memory_persisted" == true ]]
     ;;

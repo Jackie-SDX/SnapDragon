@@ -76,7 +76,7 @@ oc_unstage_oversize_files() {
     (( size > limit )) || continue
     dest="$artifact_dir/$rel"
     mkdir -p "$(dirname "$dest")"
-    if grep -Eq '(gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)' "$dir/$rel"; then
+    if grep -Eq '(nvapi-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)' "$dir/$rel"; then
       echo "::warning title=Large file excluded from artifact::$rel exceeded the Git checkpoint limit and matched a credential pattern; it was not copied to the Actions artifact."
     else
       scan_status=$?
@@ -107,20 +107,21 @@ oc_guard_repo_publication() {
     echo "::error title=Publication guard error::$dir is not a Git repository." >&2
     return 1
   fi
-  git -C "$dir" add -A >/dev/null 2>&1 || true
+  git -C "$dir" add -A >/dev/null || return 1
+  git -C "$dir" reset -q -- .opencode/NEEDS_CLARIFICATION.md .opencode/needs-clarification.md || return 1
   oc_unstage_oversize_files "$dir"
 
-  if git -C "$dir" ls-files -s | grep -Eq '^[0-9]+ 160000 '; then
+  if git -C "$dir" ls-files -s | grep -E '^160000 ' >/dev/null; then
     echo "::error title=Nested repository publication blocked::Refusing to publish a nested Git repository (mode 160000 gitlink). Remove the nested .git directory and re-run." >&2
     git -C "$dir" reset -q || true
     return 1
   fi
-  if git -C "$dir" ls-files | grep -Eq '(^|/)\.octmp(/|$)|(^|/)\.oc-tmp(/|$)'; then
+  if git -C "$dir" ls-files | grep -E '(^|/)\.octmp(/|$)|(^|/)\.oc-tmp(/|$)' >/dev/null; then
     echo "::error title=Temporary tree publication blocked::Refusing to publish paths under .octmp/ or .oc-tmp/." >&2
     git -C "$dir" reset -q || true
     return 1
   fi
-  if git -C "$dir" diff --cached --binary | grep -Eiq "(gh[pous]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-or-v1-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)"; then
+  if git -C "$dir" diff --cached --binary | grep -Ei "(nvapi-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)" >/dev/null; then
     echo "::error title=Secret material detected::Refusing to publish a staged diff containing a high-confidence credential pattern." >&2
     git -C "$dir" reset -q || true
     return 1

@@ -1,61 +1,45 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-state_file="${OC_SESSION_STATE_FILE:-${RUNNER_TEMP:-/tmp}/oc-session-state.json}"
-[[ -f "$state_file" ]] || exit 0
-
-phase="${OC_SESSION_PHASE:-${SESSION_PHASE:-}}"
-status="${OC_SESSION_STATUS:-${SESSION_STATUS:-active}}"
-next_action="${OC_SESSION_NEXT_ACTION:-${SESSION_NEXT_ACTION:-}}"
-request="${OC_COMMAND_TEXT:-${SESSION_REQUEST:-}}"
-session_branch="${OC_SESSION_BRANCH:-}"
-head_sha="${OC_SESSION_HEAD_SHA:-}"
-if [[ -z "$head_sha" && -n "$session_branch" ]]; then head_sha="$(git rev-parse "$session_branch" 2>/dev/null || true)"; fi
-pr_number="${OC_SESSION_PR_NUMBER:-0}"
-[[ "$pr_number" =~ ^[0-9]+$ ]] || pr_number=0
-pr_url="${OC_SESSION_PR_URL:-}"
-durable="${OC_DURABLE_WORK:-false}"
-[[ "$durable" == "true" || "$durable" == "false" ]] || durable=false
-target_repo="${OC_TARGET_REPO:-}"
-target_base="${OC_TARGET_BASE:-}"
-target_branch="${OC_TARGET_BRANCH:-${session_branch:-}}"
-termination="${OC_TERMINATION_REASON:-}"
-native_session_id="${OC_NATIVE_SESSION_ID:-}"
-native_session_run_id="${OC_NATIVE_SESSION_RUN_ID:-${GITHUB_RUN_ID:-}}"
-native_session_artifact="${OC_NATIVE_SESSION_ARTIFACT:-}"
-native_session_exported="$(printenv OC_NATIVE_SESSION_EXPORTED || printf false)"
-now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-
-json="$(jq   --arg phase "$phase"   --arg status "$status"   --arg next "$next_action"   --arg request "$request"   --arg branch "$session_branch"   --arg head "$head_sha"   --arg pr_url "$pr_url"   --arg now "$now"   --arg target_repo "$target_repo"   --arg target_base "$target_base"   --arg target_branch "$target_branch"   --arg termination "$termination"   --arg native_session_id "$native_session_id"   --arg native_session_run_id "$native_session_run_id"   --arg native_session_artifact "$native_session_artifact"   --arg native_session_exported "$native_session_exported"   --argjson pr "${pr_number:-0}"   --argjson durable "${durable:-false}"   '.phase = (if $phase != "" then $phase else .phase end)
-   | .status = (if $status != "" then $status else .status end)
-   | .next_action = (if $next != "" then $next else .next_action end)
-   | .current_request = (if $request != "" then $request else .current_request end)
-   | .last_verified_sha = (if $head != "" then $head else .last_verified_sha end)
-   | .active_branch = (if $branch != "" then $branch else .active_branch end)
-   | .active_head_sha = (if $head != "" then $head else .active_head_sha end)
-   | .active_pr_number = (if $pr > 0 then $pr else .active_pr_number end)
-   | .active_pr_url = (if $pr_url != "" then $pr_url else .active_pr_url end)
-   | .durable_work = $durable
-   | .target_repository = (if $target_repo != "" then $target_repo else (.target_repository // "") end)
-   | .target_base = (if $target_base != "" then $target_base else (.target_base // .base_ref // "main") end)
-   | .target_branch = (if $target_branch != "" then $target_branch else (.target_branch // .active_branch // "") end)
-   | .termination_reason = (if $termination != "" then $termination else .termination_reason end)
-   | .native_session_id = (if $native_session_id != "" then $native_session_id else (.native_session_id // "") end)
-   | .native_session_run_id = (if ($native_session_run_id | test("^[0-9]+$")) then ($native_session_run_id|tonumber) else .native_session_run_id end)
-   | .native_session_artifact = (if $native_session_artifact != "" then $native_session_artifact else (.native_session_artifact // "") end)
-   | .native_session_exported = (if $native_session_exported == "true" then true else (.native_session_exported // false) end)
-   | .updated_at = $now
-   | .state_revision = ((.state_revision // 0) + 1)
-   | del(.goal,.milestone,.capabilities,.last_verified_evidence,.last_processed_comment_id,
-         .completed_steps,.remaining_steps,.tests_run,.ci_runs,.research_sources,.warnings,.artifacts,
-         .native_session_archive_branch,.native_session_archive_path,.native_session_archive_commit,
-         .last_run_id,.agent_attempt,.last_checkpoint_at)' "$state_file")"
-
-printf '%s\n' "$json" > "$state_file"
-persist_rc=0
-SESSION_JSON="$json" bash .github/scripts/oc-session-state.sh set || persist_rc=$?
-memory_persisted=true
-[[ "$persist_rc" -eq 0 ]] || memory_persisted=false
-printf 'OC_SESSION_MEMORY_PERSISTED=%s\n' "$memory_persisted" >> "${GITHUB_ENV:-/dev/null}"
-printf 'memory_persisted=%s\n' "$memory_persisted" >> "${GITHUB_OUTPUT:-/dev/null}"
-echo "Session checkpoint: phase=$(jq -r '.phase' "$state_file") revision=$(jq -r '.state_revision' "$state_file") durable=$(jq -r '.durable_work' "$state_file") memory_persisted=$memory_persisted"
+state="${OC_SESSION_STATE_FILE:-${RUNNER_TEMP:-/tmp}/oc-session-state.json}"
+[[ -s "$state" ]] || exit 1
+request="${OC_REQUEST_FILE:-/dev/null}"
+handoff="${OC_HANDOFF_FILE:-/dev/null}"
+[[ -s "$request" ]] || request=/dev/null
+[[ -s "$handoff" ]] || handoff=/dev/null
+head="${OC_SESSION_HEAD_SHA:-}"
+checkpoint="${OC_VERIFIED_CHECKPOINT:-}"
+json="$(jq -c --arg head "$head" --arg checkpoint "$checkpoint" \
+    --rawfile request "$request" --rawfile handoff "$handoff" '
+    .phase = (env.OC_SESSION_PHASE // .phase)
+    | .status = (env.OC_SESSION_STATUS // .status)
+    | .milestone = (env.OC_SESSION_MILESTONE // .milestone)
+    | .last_processed_comment_id = (env.OC_TRIGGER_ID // .last_processed_comment_id)
+    | .next_action = (env.OC_SESSION_NEXT_ACTION // .next_action)
+    | .last_run_id = env.GITHUB_RUN_ID
+    | .current_request = (if $request != "" and (env.OC_REQUEST_MODE // "request" | . == "request" or . == "new")
+        then $request[:1500] else (.current_request // "") end)
+    | .handoff = (if $handoff != "" then $handoff[:3000] else (.handoff // "") end)
+    | .active_branch = (env.OC_SESSION_BRANCH // .active_branch)
+    | .active_head_sha = (if $head != "" then $head else .active_head_sha end)
+    | .target_branch = (env.OC_TARGET_BRANCH // (if (.target_repository // "") == "" then .active_branch else .target_branch end))
+    | .remote_checkpoint_sha = (if $checkpoint != "" then $checkpoint else .remote_checkpoint_sha end)
+    | .durable_work = (env.OC_DURABLE_WORK == "true")
+    | .termination_reason = (env.OC_TERMINATION_REASON // .termination_reason)
+    | if env.OC_UPLOAD_VERIFIED == "true" then
+        .native_session_id = env.OC_NATIVE_SESSION_ID
+        | .native_session_run_id = (env.GITHUB_RUN_ID | tonumber)
+        | .native_session_artifact = env.OC_NATIVE_SESSION_ARTIFACT
+        | .native_session_exported = true
+      else . end
+    | .updated_at = (now | todateiso8601)
+    | .state_revision = ((.state_revision // 0) + 1)
+  ' "$state")"
+if SESSION_JSON="$json" bash "$(dirname "$0")/oc-session-state.sh" set; then
+  printf 'memory_persisted=true\n' >> "${GITHUB_OUTPUT:-/dev/null}"
+  echo "Session checkpoint: phase=$(jq -r .phase "$state") revision=$(jq -r .state_revision "$state")"
+else
+  printf 'memory_persisted=false\n' >> "${GITHUB_OUTPUT:-/dev/null}"
+  echo "::error::Session revision could not be persisted."
+  exit 1
+fi

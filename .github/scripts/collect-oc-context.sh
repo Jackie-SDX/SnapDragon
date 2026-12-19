@@ -10,7 +10,6 @@ seed="$runner_temp/oc-issue-context-seed.md"
 index="$runner_temp/oc-issue-context.index"
 refs="$runner_temp/oc-reference-context.md"
 ci_file="$runner_temp/oc-live-ci.md"
-seed_bytes="${OC_CONTEXT_SEED_BYTES:-60000}"
 ci_limit="${OC_CONTEXT_CI_RUNS:-10}"
 
 mkdir -p "$runner_temp"
@@ -55,7 +54,7 @@ is_pr="$(jq -r 'if .pull_request then "true" else "false" end' "$issue_json" 2>/
   echo "# /oc on-demand context"
   echo
   echo "Source: GitHub issue/PR #$target in $repo"
-  echo "This context was explicitly collected on demand. The agent chose to retrieve it for the current request."
+  echo "Historical evidence collected by the controller."
   echo
   if [[ -n "$(printf "%s" "$issue_memory" | tr -d "[:space:]")" ]] && jq -e 'type=="object"' >/dev/null 2>&1 <<<"$issue_memory"; then
     echo "## Durable /oc memory"
@@ -147,10 +146,19 @@ target_repo="${OC_TARGET_REPO:-$repo}"
 target_base="${OC_TARGET_BASE:-main}"
 target_branch="${OC_TARGET_BRANCH:-}"
 target_head_sha=""
-if [[ -n "$target_branch" ]]; then
+if [[ "$is_pr" == true ]]; then
+  if gh api "/repos/$repo/pulls/$target" > "$runner_temp/oc-pr.json" 2>/dev/null; then
+    target_head_sha="$(jq -r '.head.sha // empty' "$runner_temp/oc-pr.json")"
+    target_branch="$(jq -r '.head.ref // empty' "$runner_temp/oc-pr.json")"
+    target_base="$(jq -r '.base.ref // empty' "$runner_temp/oc-pr.json")"
+  else
+    context_degraded=true
+    ci_complete=false
+  fi
+elif [[ -n "$target_branch" ]]; then
   target_head_sha="$(gh api "/repos/$target_repo/commits/$target_branch" --jq '.sha // empty' 2>/dev/null || true)"
 fi
-if [[ -z "$target_head_sha" && "$target_repo" == "$repo" ]]; then
+if [[ "$is_pr" != true && -z "$target_head_sha" && "$target_repo" == "$repo" ]]; then
   target_head_sha="$(git rev-parse HEAD 2>/dev/null || true)"
 fi
 
@@ -190,31 +198,7 @@ else
 fi
 
 full_size="$(wc -c < "$full")"
-if ! [[ "$seed_bytes" =~ ^[0-9]+$ ]] || (( seed_bytes < 4096 )); then
-  seed_bytes=60000
-fi
-seed_prefix=12000
-if (( seed_prefix >= seed_bytes )); then
-  seed_prefix=$((seed_bytes / 3))
-fi
-seed_tail=$((seed_bytes - seed_prefix))
-{
-  echo "## Current /oc request"
-  cat "$request_file" 2>/dev/null || true
-  echo
-  echo "## Bounded historical context"
-  if (( full_size <= seed_bytes )); then
-    cat "$full"
-  else
-    head -c "$seed_prefix" "$full"
-    printf '
-
-...[middle of context elided; recent comments and CI follow]...
-
-'
-    tail -c "$seed_tail" "$full"
-  fi
-} > "$seed"
+node "$(dirname "$0")/oc-context.mjs" seed || { context_degraded=true; : > "$seed"; }
 
 {
   printf "OC_ISSUE_CONTEXT_FILE=%s\n" "$full"

@@ -23,7 +23,7 @@ cat > "$tmp/bin/opencode" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ "$1" == --version ]]; then
-  echo "opencode-native v2.5.1"
+  echo "opencode-native v2.6.4"
   exit 0
 fi
 [[ "$1" == --standalone ]] || exit 89
@@ -57,7 +57,7 @@ printf '%s\n' "$PWD" > "$OC_MOCK_CWD_FILE"
 [[ "$(printenv GITHUB_TOKEN || true)" == must-not-reach-model ]] || exit 97
 [[ "$(printenv UNIVERSAL_TOKEN || true)" == obsolete-pat ]] || exit 98
 check_isolated_environment
-printf '%s\n' '{"type":"step_start","part":{}}'
+printf '%s\n' '{"type":"step_start","sessionID":"ses_mock_session","part":{"messageID":"msg_root"}}'
 long_reasoning="$(printf '%0255d' 0 | tr '0' 'R')"
 long_command="$(printf '%0230d' 0 | tr '0' 'C')"
 long_status="$(printf '%0270d' 0 | tr '0' 'S')"
@@ -65,7 +65,8 @@ reasoning_text="$(printf 'Checking the isolated mock runtime. %s\nThe reasoning 
 jq -cn --arg text "$reasoning_text" '{type:"reasoning",part:{text:$text}}'
 jq -cn --arg command "$long_command" '{type:"tool_use",part:{tool:"bash",state:{status:"running",input:{command:$command}}}}'
 jq -cn --arg command "$long_command" '{type:"tool_use",part:{tool:"bash",state:{status:"completed",time:{start:1000,end:2500},metadata:{exit:0},input:{command:$command}}}}'
-jq -cn --arg suffix "$long_status" '{type:"text",part:{text:("OC-DONE: mock complete " + $suffix + " master-secret-must-not-leak")}}'
+jq -cn --arg suffix "$long_status" '{type:"text",part:{messageID:"msg_root",text:("OC-DONE: mock complete " + $suffix + " master-secret-must-not-leak")}}'
+printf '%s\n' '{"type":"step_finish","sessionID":"ses_mock_session","part":{"messageID":"msg_root","reason":"stop"}}'
 EOF
 cat > "$tmp/bin/npm" <<'EOF'
 #!/usr/bin/env bash
@@ -98,8 +99,8 @@ MODEL=mock/provider-model \
 VARIANT=mock-variant \
 OC_NATIVE_SESSION_ID=ses_mock_session \
 OC_NATIVE_SESSION_EXPORT_FILE="$tmp/native-session.json" \
-OC_SESSION_PHASE=completed \
-OC_SESSION_STATUS=complete \
+OC_SESSION_PHASE=working \
+OC_SESSION_STATUS=active \
 GITHUB_RUN_ID=mock-run-id \
 INITIAL_SHA="$initial_sha" \
 OC_INITIAL_SHA="$initial_sha" \
@@ -137,7 +138,7 @@ if grep -R -Fq 'master-secret-must-not-leak' "$runner_temp/oc-generated" "$runne
   echo 'credential text reached a generated log or response' >&2
   exit 1
 fi
-test -s "$runner_temp/oc-generated/controller/opencode-final-response-1.md"
+test ! -e "$runner_temp/oc-generated/controller"
 grep -Fxq -- "run" "$tmp/opencode-args"
 grep -Fxq -- "--session" "$tmp/opencode-args"
 grep -Fxq -- "ses_mock_session" "$tmp/opencode-args"
