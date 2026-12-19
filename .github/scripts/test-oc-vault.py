@@ -25,7 +25,8 @@ class Recovery(TestCase):
             source = json.dumps({"info": {"id": "ses_test"}, "messages": [{"text": "private example"}]}).encode()
             old = dict(id=1, name="opencode-native-session-42-ses_test", workflow_run=dict(id=25, head_branch="main"))
             new = dict(id=2, name="oc-vault-v1-1-35-1")
-            vault.artifacts = lambda repo: [old, new]
+            current = dict(old, id=3, name="opencode-native-session-42-ses_another-id-sealed-12")
+            vault.artifacts = lambda repo: [old, new, current]
             deleted = []
             vault.gh = lambda *args: deleted.append(args)
             def download(repo, artifact, dest):
@@ -36,6 +37,7 @@ class Recovery(TestCase):
                         archive.writestr("r25-ses_test.ocenc", payload)
             vault.download = download
             vault.stage("example/repo", 1, folder)
+            self.assertEqual((folder / "output").read_text().splitlines(), ["count=1", "retained=0"])
             sealed = (folder / "encrypted/r25-ses_test.ocenc").read_bytes()
             self.assertNotIn(b"private example", sealed)
             payload = sealed[:-1] + bytes([sealed[-1] ^ 1])

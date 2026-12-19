@@ -11,7 +11,8 @@ import zipfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-LEGACY = re.compile(r"opencode-native-session-([1-9]\d*)-(ses_[\w-]+)")
+# Native IDs can contain hyphens. Exclude the encrypted upload suffix explicitly.
+LEGACY = re.compile(r"opencode-native-session-([1-9]\d*)-(?!.*-sealed-\d+$)(ses_[\w-]+)")
 SHARDS = 8
 
 
