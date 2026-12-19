@@ -2,8 +2,8 @@ name: NVIDIA direct latency
 on:
   workflow_dispatch:
     inputs:
-      controls:
-        description: Test short requests to alternative NVIDIA endpoints instead of Kimi
+      chat:
+        description: Time the lightweight chat endpoint instead of Kimi
         type: boolean
         default: false
 permissions: {}
@@ -14,18 +14,21 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Time raw NVIDIA completions without OpenCode
+        timeout-minutes: 1
         env:
-          CONTROLS: ${{ inputs.controls }}
+          CHAT: ${{ inputs.chat }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           python3 - <<'PY'
-          import concurrent.futures, json, os, time, urllib.request, urllib.error
+          import json, os, time, urllib.request, urllib.error
 
           def measure(model):
               body = dict(model=model, messages=[dict(role='user', content='Hi! Reply with a brief greeting.')],
                           stream=True, max_tokens=256)
               if model.startswith('moonshotai/'):
                   body['reasoning_effort'] = 'max'
+              else:
+                  body['chat_template_kwargs'] = {'enable_thinking': False}
               url = 'https://integrate.api.nvidia.com/v1/chat/completions'
               req = urllib.request.Request(url, json.dumps(body).encode(), {
                   'Authorization': 'Bearer ' + os.environ['NVIDIA_API_KEY'],
@@ -57,11 +60,7 @@ jobs:
               print(f'{model} status={status} headers_s={headers} first_token_s={first} answer_s={answer} elapsed_s={elapsed()}', flush=True)
               return answer is not None
 
-          models = ['moonshotai/kimi-k3.1-pro']
-          if os.environ['CONTROLS'] == 'true':
-              models = ['minimaxai/minimax-m3.1-flash', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'qwen/qwen4-35b-a3b']
-          with concurrent.futures.ThreadPoolExecutor(len(models)) as pool:
-              results = list(pool.map(measure, models))
-          if not all(results):
-              raise SystemExit('One or more endpoints did not return answer text within the probe window.')
+          model = 'nvidia/nemotron-3.5-lightning-30b-a3b' if os.environ['CHAT'] == 'true' else 'moonshotai/kimi-k3.1-pro'
+          if not measure(model):
+              raise SystemExit('No answer text within the probe window.')
           PY
