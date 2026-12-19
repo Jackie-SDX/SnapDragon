@@ -23,10 +23,12 @@ Ask SnapDragon to investigate a failure, implement a change, review a specific r
 
 ## Commands
 
-Post a **new comment** as the repository owner. Use `/oc` or `/opencode` on an issue, a PR conversation or a PR review comment. Comments in the same thread share a session branch. GitHub serializes the jobs per thread.
+Post a **new comment** as the repository owner. Use `/oc` or `/opencode` on an issue, a PR conversation or a PR review comment. Comments in the same thread share a session branch. GitHub serializes full OpenCode tasks per thread. Standalone chat can reply while a task is running.
 
 | Command | Behavior |
 |---|---|
+| `/oc hi` | A short conversational reply from NVIDIA Nemotron 3.5 Lightning. Also handles standalone greetings and thanks. |
+| `/oc chat <question>` | Ask a standalone question using Lightning and the public profile. No tools or prior thread history. |
 | `/oc <request>` | Continue the thread. Completed work starts a fresh model turn with a compact handoff. |
 | `/oc remember <preference or lesson>` | Ask for a change to the shared profile across threads. |
 | `/oc forget <detail>` | Ask to remove a detail from the current profile. Older Git history remains public. |
@@ -36,6 +38,10 @@ Post a **new comment** as the repository owner. Use `/oc` or `/opencode` on an i
 | `/oc new <request>` | Start a distinct session and branch in the same thread. Previous branches remain available. |
 
 When the model needs earlier details, it can inspect indexed comments, inspect the live branch and checks, or decrypt the previous session on demand. A fresh model turn does not delete earlier work.
+
+The quick reply job reads the current message and public profile. It sends one request to Lightning with thinking disabled for low latency. It leaves task memory, branches, encrypted sessions and active jobs untouched. Greetings have an 8-second API timeout and explicit chat has 15 seconds, plus GitHub scheduling and publication. Failures are reported in the thread.
+
+A greeting with a task, such as `/oc hi, check CI`, uses the full agent. The controller posts a receipt with a run link and updates that comment with the verified result. Use `/oc restart hi` to explicitly test a fresh full-agent conversation.
 
 ## Shared memory
 
@@ -62,7 +68,7 @@ Set repository secrets under **Settings → Secrets and variables → Actions**.
 | `OC_SESSION_KEY` | Recommended dedicated random recovery secret. Generate with `openssl rand -hex 32` and store privately. Without it the controller derives per-export keys from the configured NVIDIA API key. |
 | `OC_PREVIOUS_SESSION_KEY` | Optional previous recovery secret during key rotation. Retain access to the old secret until all dependent archives expire. |
 
-Set `COMPOSIO_USER_ID` as a repository variable if your connected identity differs from the owner. `OPENCODE_VERSION` overrides both the CLI and plugin SDK pin. Use a release with a matching SDK and Linux ARM64 build. The workflow verifies the release archive against the GitHub release digest. The local `opencode.json` default remains `opencode/mimo-v2.6-flash-free`. Actions explicitly selects Kimi and has no paid fallback or automatic model switching.
+Set `COMPOSIO_USER_ID` as a repository variable if your connected identity differs from the owner. `OPENCODE_VERSION` overrides both the CLI and plugin SDK pin. Use a release with a matching SDK and Linux ARM64 build. The workflow verifies the release archive against the GitHub release digest. The local `opencode.json` default remains `opencode/mimo-v2.6-flash-free`. Full agent jobs select Kimi. Quick conversations use Lightning on the same NVIDIA account. Neither path retries with a paid fallback.
 
 ## How a run works
 
@@ -88,11 +94,12 @@ The controller stores a compact handoff in a bot comment and Git changes on the 
 
 ## Provider delays
 
-The Actions model is Kimi K3.1 Pro. Both normal runs and the manual probe explicitly request `"reasoning_effort": "max"`, the [highest setting documented by Moonshot](https://huggingface.co/moonshotai/Kimi-K3.1-Pro). The `--thinking` flag controls display separately.
+The full OpenCode model is Kimi K3.1 Pro. Both normal runs and the manual probe explicitly request `"reasoning_effort": "max"`, the [highest setting documented by Moonshot](https://huggingface.co/moonshotai/Kimi-K3.1-Pro). The `--thinking` flag controls display separately.
 
 A heartbeat measures the runner. The first model event requires generated content or a tool call. A provider retry is logged separately. In the [December 19 probe](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50518086811), NVIDIA returned HTTP 504 about every five minutes.
 
 - **Normal jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
+- **The [direct latency check](.github/workflows/nvidia-latency.yml)** measures one streaming API request with the repository key, without checking out the repository or starting OpenCode. Leave `chat` unchecked for Kimi or check it for Lightning. It reports HTTP status and elapsed seconds to headers, first token and first answer text. It does not print the response body.
 - **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup.
 - **Recovery** distinguishes failure before any model output from a later interruption. An empty failed turn leaves the previous recovery pointer in place. Check the published result and checkpoint before continuing.
 

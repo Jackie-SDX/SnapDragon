@@ -7,11 +7,7 @@ on:
     types: [created]
 
 jobs:
-  opencode:
-
-    concurrency:
-      group: oc-agent-${{ github.repository }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
-      cancel-in-progress: false
+  receive:
     if: |
       github.event.comment.user.type == 'User' &&
       github.event.comment.user.login == github.repository_owner &&
@@ -19,6 +15,36 @@ jobs:
        startsWith(github.event.comment.body, '/oc ') || startsWith(github.event.comment.body, '/opencode ') ||
        startsWith(github.event.comment.body, fromJSON('"/oc\n"')) || startsWith(github.event.comment.body, fromJSON('"/opencode\n"')) ||
        startsWith(github.event.comment.body, fromJSON('"/oc\r"')) || startsWith(github.event.comment.body, fromJSON('"/opencode\r"')))
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    outputs:
+      mode: ${{ steps.reply.outputs.mode }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/oc-reply.mjs
+            /.opencode/memory.md
+      - name: Respond to chat or acknowledge a task
+        id: reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: node .github/scripts/oc-reply.mjs
+
+  opencode:
+    needs: receive
+    if: needs.receive.outputs.mode == 'agent'
+    concurrency:
+      group: oc-agent-${{ github.repository }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: false
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 345
     permissions:
