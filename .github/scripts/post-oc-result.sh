@@ -23,7 +23,8 @@ sanitize_response() {
     -e '/\[object Object\]/d' \
     -e 's/OC-STATUS:[[:space:]]*//g' \
     -e 's/OC-PLAN:[[:space:]]*//g' \
-    -e 's/OC-DONE:[[:space:]]*//g' \
+    -e 's/^OC-BLOCKED:[[:space:]]*//g' \
+    -e 's/^OC-DONE:[[:space:]]*//g' \
     -e '/^[[:space:]]*Thinking:[[:space:]]*/d' \
     -e '/^[[:space:]]*⚙[[:space:]]*/d' \
     -e '/^[[:space:]]*\\$[[:space:]]+/d' \
@@ -49,6 +50,8 @@ elif [[ "${A1:-}" == success && "$result" == completed && "$reason" == completed
   fi
 elif [[ "${A1:-}" == clarification && "$result" == awaiting-input && -s "$question_file" ]]; then
   answer="$(sanitize_response "$question_file")"
+elif [[ "$reason" == blocked && -s "$runner_temp/oc-blocker.md" ]]; then
+  result=blocked
 elif [[ "$reason" == timeout || "$reason" == memory_pressure ]]; then
   result=checkpointed
 else
@@ -70,6 +73,9 @@ case "$result" in
     next="reply with the decision and use /oc continue"
     title="Clarification required"
     answer="$answer"$'\n\n'"Please $next." ;;
+  blocked)
+    title="Blocked"
+    answer="$(sanitize_response "$runner_temp/oc-blocker.md")" ;;
   checkpointed)
     status=active
     phase=checkpointed

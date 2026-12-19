@@ -35,7 +35,7 @@ opencode_config_file="$runner_temp/opencode-$attempt-session-config.json"
 rm -f "$safe_log" "$progress_log" "$fifo" "$display_fifo" "$final_response_file" "$native_session_id_file" "$memory_stop_file" "$memory_report_file" "$opencode_config_file"
 : > "$native_session_id_file"
 candidate="$final_response_file.candidate"
-rm -f "$candidate" "$runner_temp/oc-verified-checkpoint"
+rm -f "$candidate" "$runner_temp/oc-verified-checkpoint" "$runner_temp/oc-blocker.md"
 export OC_HANDOFF_FILE="$runner_temp/oc-handoff.md"
 export OC_CLARIFICATION_FILE="$runner_temp/oc-clarification.md"
 export OC_RECOVER_SESSION="$PWD/.github/scripts/recover-oc-session.sh"
@@ -122,7 +122,7 @@ restore_native_session() {
   native_session_id="$prior_session_id"
   printf '%s\n' "$native_session_id" > "$native_session_id_file"
   echo "[OC] restoring active native session (limit=${native_import_timeout_seconds}s)"
-  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s "${native_import_timeout_seconds}s" "${opencode_isolated_env[@]}" opencode --standalone session import "$native_restore_file" >/dev/null 2>&1); then
+  if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s "${native_import_timeout_seconds}s" "${opencode_isolated_env[@]}" opencode --standalone session import "$native_restore_file" --directory "$agent_cwd" >/dev/null 2>&1); then
     agent_cmd=(opencode --standalone run --session "$native_session_id" --format json --model "$model_name" --agent build --thinking)
     echo "[OC] native OpenCode session restored"
   else
@@ -188,6 +188,16 @@ deadline="$(date -u -d "@$OC_WORK_DEADLINE_EPOCH" +%FT%TZ)"
 prompt="$(printf 'Current owner request (mode %s)\n%s\n\nWork deadline %s UTC. Runner is disposable. Checkpoint before the deadline.\n\nHistorical evidence only\n%s' "${OC_REQUEST_MODE:-request}" "$request" "$deadline" "$context_block")"
 if [[ -n "$native_session_id" ]]; then
   prompt="$(printf 'Current owner request\n%s\n\nNative thread restored. Check live changes. Work deadline %s UTC. Use OC_ISSUE_CONTEXT_FILE for history.' "$request" "$deadline")"
+  if [[ -s "$runner_temp/oc-thread-delta.md" ]]; then
+    prompt+=$'\n\nNew issue and review evidence\n'"$(cat "$runner_temp/oc-thread-delta.md")"
+  fi
+fi
+
+# Old work branches may contain a previous controller contract. Keep their
+# tracked files untouched and identify the current runner instructions.
+export OC_OPERATOR_INSTRUCTIONS="$controller_root/.opencode/instructions.md"
+if ! cmp -s "$OC_OPERATOR_INSTRUCTIONS" "$agent_cwd/.opencode/instructions.md"; then
+  prompt+=$'\n\n'"This worktree carries older runner instructions. Read the current protocol in $OC_OPERATOR_INSTRUCTIONS first. The supplied work deadline governs this run."
 fi
 
 memory_metrics() {
@@ -396,6 +406,9 @@ elif [[ -s "$OC_CLARIFICATION_FILE" ]]; then
   result_state=awaiting-input
 elif [[ ! -s "$candidate" ]]; then
   termination_reason=missing_final_answer
+elif grep -q '^OC-BLOCKED:' "$candidate"; then
+  termination_reason=blocked
+  mv "$candidate" "$runner_temp/oc-blocker.md"
 elif mv "$candidate" "$final_response_file"; then
   echo '📄 Final response captured'
   termination_reason=completed

@@ -18,12 +18,15 @@ jobs:
           set -eu
           curl -fsS --max-time 30 -H "Authorization: Bearer $NVIDIA_API_KEY" https://integrate.api.nvidia.com/v1/models | jq -r '.data[].id' | sort
 
-      - name: OpenCode reasoning smoke test
+      - name: OpenCode reasoning and terminal answer smoke test
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 90 https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz -o "$RUNNER_TEMP/oc.tar.gz"
+          curl -fsSL --max-time 90 https://github.com/anomalyco/opencode/releases/download/v2.6.4/opencode-linux-x64.tar.gz -o "$RUNNER_TEMP/oc.tar.gz"
+          echo "df2551f1e95cb7f2a2582643303693faf09d0cda16689d5f9f7b1ff380bdd170  $RUNNER_TEMP/oc.tar.gz" | sha256sum --check -
           tar -xzf "$RUNNER_TEMP/oc.tar.gz" -C "$RUNNER_TEMP"
           export OPENCODE_CONFIG="$RUNNER_TEMP/nvidia.json"
           jq -n '{provider:{nvidia:{npm:"@ai-sdk/openai-compatible",name:"NVIDIA NIM",options:{baseURL:"https://integrate.api.nvidia.com/v1",apiKey:"{env:NVIDIA_API_KEY}"},models:{"moonshotai/kimi-k3.1-pro":{name:"Kimi K3.1 Pro"}}}}}' > "$OPENCODE_CONFIG"
-          "$RUNNER_TEMP/opencode" --standalone run --format json --model nvidia/moonshotai/kimi-k3.1-pro --agent build --thinking 'Read-only test: reason about signed 32-bit integer overflow in a damage calculation. Explain a safe fix briefly. Do not modify files.' | tee "$RUNNER_TEMP/oc-probe.jsonl"
+          "$RUNNER_TEMP/opencode" --standalone run --title "SnapDragon probe" --format json --model nvidia/moonshotai/kimi-k3.1-pro --agent build --thinking 'Read-only test: reason about signed 32-bit integer overflow in a damage calculation. Explain a safe fix briefly. Do not modify files.' | tee "$RUNNER_TEMP/oc-probe.jsonl"
+          jq -es 'any(.[]; .type == "step_finish" and .part.reason == "stop") and any(.[]; .type == "text" and (.part.text | length > 0))' "$RUNNER_TEMP/oc-probe.jsonl"
           jq -es 'any(.[]; .type == "reasoning" and ((.part.text // "") | length > 0))' "$RUNNER_TEMP/oc-probe.jsonl"

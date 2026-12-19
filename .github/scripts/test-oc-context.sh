@@ -73,3 +73,18 @@ grep -Fq 'Remote context regression' "$context_file"
 grep -Fq 'Referenced GitHub item: https://github.com/MangaD/cpp-project-template/issues/7' "$refs_file"
 grep -Fq 'Referenced issue' "$refs_file"
 echo 'remote-target context capture regression: OK'
+
+# The current owner message appears once. Imported sessions still get new replies.
+export RUNNER_TEMP="$tmp/runner" GITHUB_EVENT_PATH="$tmp/event" GITHUB_ENV="$envfile" GITHUB_OUTPUT="$out"
+export GITHUB_REPOSITORY=example/repo TARGET_NUMBER=117 OC_CONTEXT_SEED_BYTES=4096
+printf '%s\n' '{"comment":{"id":13,"body":"/oc continue --test\n/oc example"}}' > "$GITHUB_EVENT_PATH"
+node .github/scripts/oc-context.mjs request
+grep -Fxq '/oc example' "$RUNNER_TEMP/oc-request.txt"
+printf '%s\n' '{"last_processed_comment_id":"11"}' > "$RUNNER_TEMP/oc-session-state.json"
+printf '%s\n' '[[{"id":13,"body":"trigger should be excluded"},{"id":12,"body":"recent decision"},{"id":10,"body":"earlier reply"}]]' > "$RUNNER_TEMP/oc-comments-response.json"
+node .github/scripts/oc-context.mjs seed
+grep -Fq 'recent decision' "$RUNNER_TEMP/oc-thread-delta.md"
+if grep -Eq 'trigger should|earlier reply' "$RUNNER_TEMP/oc-thread-delta.md"; then exit 1; fi
+if grep -Fq 'trigger should' "$seed_file"; then exit 1; fi
+[[ "$(wc -c < "$seed_file")" -le 4096 ]]
+echo 'Fresh and restored context deduplication: OK'

@@ -40,7 +40,7 @@ if [[ "$1" == session ]]; then
   check_isolated_environment
   case "${2:-}" in
     import)
-      [[ -s "${3:-}" ]] || exit 99
+      [[ -s "${3:-}" && "$4" == --directory && "$5" == "$PWD" ]] || exit 99
       exit 0 ;;
     export)
       [[ "${3:-}" == ses_mock_session ]] || exit 100

@@ -1,0 +1,88 @@
+"""Use the real pinned OpenCode binary and a loopback-only synthetic provider."""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+
+requests = []
+
+
+class Provider(BaseHTTPRequestHandler):
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        requests.append(body)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.end_headers()
+        answer = f"OC-DONE: response {len(requests)}"
+        for delta, reason in [({"role": "assistant", "content": answer}, None), ({}, "stop")]:
+            chunk = dict(id="chatcmpl-test", object="chat.completion.chunk", created=int(time.time()),
+                         model=body["model"], choices=[dict(index=0, delta=delta, finish_reason=reason)])
+            self.wfile.write(("data: " + json.dumps(chunk) + "\n\n").encode())
+        self.wfile.write(b"data: [DONE]\n\n")
+
+
+def smoke(tmp, port):
+    root = tmp / "controller"
+    root.mkdir()
+    shutil.copytree(".github/scripts", root / ".github/scripts")
+    shutil.copytree(".opencode", root / ".opencode", ignore=shutil.ignore_patterns("node_modules"))
+    shutil.copy("opencode.json", root)
+    # Change only this temporary fixture. The real workflow always uses NVIDIA.
+    script = root / ".github/scripts/run-opencode-attempt.sh"
+    original = "https://integrate.api.nvidia.com/v1"
+    assert script.read_text().count(original) == 1
+    script.write_text(script.read_text().replace(original, f"http://127.0.0.1:{port}/v1"))
+    env = {k: v for k, v in os.environ.items() if k.lower() in
+           ("path", "lang", "http_proxy", "https_proxy", "no_proxy", "node_extra_ca_certs", "ssl_cert_file")}
+    env.update(HOME=str(tmp / "home"), RUNNER_TEMP=str(tmp), GITHUB_OUTPUT=str(tmp / "outputs"),
+               GITHUB_ENV=str(tmp / "env"), GITHUB_REPOSITORY="test/example", GITHUB_RUN_ID="42",
+               OC_SESSION_BRANCH="oc/session-42", TARGET_NUMBER="42", OPENCODE_AGENT_TIMEOUT_MINUTES="2",
+               MODEL="nvidia/moonshotai/kimi-k3.1-pro", NVIDIA_API_KEY="temporary-loopback-fixture-only",
+               OC_COMMAND_TEXT="First fixture turn", OC_RESTORE_KEYS=str(tmp / "keys"))
+    (tmp / "home/.opencode").mkdir(parents=True)
+
+    def run(*args):
+        subprocess.run(args, cwd=root, env=env, check=True, timeout=280)
+
+    def turn(number):
+        run("bash", ".github/scripts/run-opencode-attempt.sh", str(number))
+        output = dict(line.split("=", 1) for line in (tmp / "outputs").read_text().splitlines())
+        assert output["agent_outcome"] == "success"
+        assert (tmp / f"opencode-final-response-{number}.md").read_text().strip() == f"OC-DONE: response {number}"
+        return output
+
+    run("git", "init", "-qb", "main")
+    run("git", "add", ".")
+    run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qm", "base")
+    run("git", "branch", "oc/session-42")
+    first = turn(1)
+    assert len(requests) == 1 and requests[0]["tools"]
+    assert "OC_HANDOFF_FILE" in str(requests[0]["messages"])
+    env.update(OC_NATIVE_SESSION_ID=first["native_session_id"], OC_NATIVE_SESSION_RUN_ID="42")
+    crypto = ".github/scripts/oc-archive.mjs"
+    run("node", crypto, "seal", first["native_session_export_file"], tmp / "session.ocenc")
+    run("node", crypto, "prepare", env["OC_RESTORE_KEYS"])
+    run("node", crypto, "open", tmp / "session.ocenc", tmp / "recovered.json")
+    env.update(XDG_DATA_HOME=str(tmp / "fresh-data"), XDG_STATE_HOME=str(tmp / "fresh-state"),
+               OC_NATIVE_SESSION_EXPORT_FILE=str(tmp / "recovered.json"), OC_COMMAND_TEXT="Second fixture turn",
+               OC_PREVIOUS_PHASE="working", OC_PREVIOUS_STATUS="active")
+    second = turn(2)
+    assert second["native_session_id"] == first["native_session_id"]
+    assert len(requests) == 2 and "OC-DONE: response 1" in str(requests[1]["messages"])
+    run("node", ".github/scripts/oc-deliverables.mjs")
+    assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
+    print("Fresh CLI worktree, encrypted recovery and second turn: OK")
+
+
+with ThreadingHTTPServer(("127.0.0.1", 0), Provider) as server, tempfile.TemporaryDirectory() as folder:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        smoke(Path(folder), server.server_port)
+    finally:
+        server.shutdown()

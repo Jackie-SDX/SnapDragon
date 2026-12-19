@@ -6,5 +6,7 @@
     ".opencode/instructions.md"
   ],
   "share": "disabled",
-  "permission": "allow"
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" }
+  ]
 }

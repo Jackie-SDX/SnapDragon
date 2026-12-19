@@ -29,5 +29,5 @@ OC_NPM_LOG="$tmp/npm.log" \
 bash "$source_root/.github/scripts/preinstall-opencode-deps.sh" "$tmp/agent" > "$tmp/output"
 
 grep -Fq 'OpenCode plugin dependencies pre-installed in 3/3 config dirs (CLI v2.6.4; SDK 2.6.4)' "$tmp/output"
-[[ "$(grep -c '@opencode/plugin@2.6.4' "$tmp/npm.log")" -eq 3 ]]
+[[ "$(grep -c '@opencode/plugin@2.6.4' "$tmp/npm.log")" -eq 1 ]]
 echo 'OpenCode V2 version parsing and plugin SDK pre-install: OK'

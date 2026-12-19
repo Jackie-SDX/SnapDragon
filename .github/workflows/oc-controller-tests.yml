@@ -18,6 +18,9 @@ on:
       - ".opencode/**"
       - "opencode.json"
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -25,6 +28,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
       - name: Install shellcheck and actionlint
         shell: bash
         run: |
@@ -53,3 +58,11 @@ jobs:
           for script in .github/scripts/test-*.sh; do bash "$script"; done
           for script in .github/scripts/test-*.mjs; do node "$script"; done
           python3 -B .github/scripts/test-oc-vault.py
+      - name: Exercise the real CLI across disposable worktrees with a local model stub
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 120 https://github.com/anomalyco/opencode/releases/download/v2.6.4/opencode-linux-x64.tar.gz -o "$RUNNER_TEMP/oc.tar.gz"
+          echo "df2551f1e95cb7f2a2582643303693faf09d0cda16689d5f9f7b1ff380bdd170  $RUNNER_TEMP/oc.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/oc.tar.gz" -C "$RUNNER_TEMP" opencode
+          PATH="$RUNNER_TEMP:$PATH" python3 -B .github/scripts/smoke-oc-cli.py

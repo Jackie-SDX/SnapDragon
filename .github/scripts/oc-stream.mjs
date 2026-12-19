@@ -83,9 +83,11 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
     const text = parts.join('\n\n').trim()
     // A final message can contain progress followed by a separate OC-DONE block.
     const done = text.match(/^OC-DONE:[ \t]*([\s\S]*)/m)
+    const blocked = text.match(/^OC-BLOCKED:/m)
     const progress = /^OC-(STATUS|PLAN):/m.test(text)
     if (p.reason === 'stop' && !p.synthetic && !p.ignored) {
-      if (done?.[1].trim()) answer = text.slice(done.index)
+      if (blocked) answer = text.slice(blocked.index)
+      else if (done?.[1].trim()) answer = text.slice(done.index)
       else if (!progress && !done) answer = text
     }
     current = ''

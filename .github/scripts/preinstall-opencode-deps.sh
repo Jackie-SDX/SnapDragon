@@ -49,6 +49,7 @@ package_spec="$plugin_package@$plugin_version"
 declare -A seen=()
 ok=0
 total=0
+seed_dir=""
 for dir in "${dirs[@]}"; do
   [[ -n "${seen[$dir]:-}" ]] && continue
   seen[$dir]=1
@@ -62,11 +63,22 @@ for dir in "${dirs[@]}"; do
     continue
   }
   [[ -e "$dir/.gitignore" ]] || printf 'node_modules\npackage.json\npackage-lock.json\nbun.lock\n' > "$dir/.gitignore"
+  # Reuse a clean SDK install on this runner. Never copy an existing project
+  # dependency tree into another config directory.
+  pristine=false
+  if [[ ! -e "$dir/package.json" && ! -e "$dir/node_modules" && ! -e "$dir/package-lock.json" ]]; then
+    pristine=true
+    if [[ -n "$seed_dir" ]] && cp -a --reflink=auto "$seed_dir/package.json" "$seed_dir/node_modules" "$dir/"; then
+      ok=$((ok + 1))
+      continue
+    fi
+  fi
   [[ -f "$dir/package.json" ]] || printf '{"name":"opencode-deps","private":true}\n' > "$dir/package.json"
   package_dir="$dir/node_modules/$plugin_package"
-  if (cd "$dir" && timeout --signal=TERM --kill-after=5s 60s npm install "$package_spec" --ignore-scripts --no-audit --no-fund --no-progress --fetch-retries=1 --fetch-timeout=20000 --loglevel=error >/dev/null 2>&1) \
+  if (cd "$dir" && timeout --signal=TERM --kill-after=5s 60s npm install "$package_spec" --save-exact --ignore-scripts --no-audit --no-fund --no-progress --fetch-retries=1 --fetch-timeout=20000 --loglevel=error >/dev/null 2>&1) \
      && [[ -f "$package_dir/package.json" ]]; then
     ok=$((ok + 1))
+    if [[ "$pristine" == true && -z "$seed_dir" ]]; then seed_dir="$dir"; fi
   else
     echo "::warning title=OpenCode dependency pre-install incomplete::$dir; OpenCode will use its built-in installer there."
   fi

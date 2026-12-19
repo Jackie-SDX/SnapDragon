@@ -21,6 +21,7 @@ const run = (events,code=0) => {
 }
 try {
   assert.equal(run([start,progress,stop]),'')
+  assert.equal(run([start,progress,event('text',{text:'OC-BLOCKED: dependency'}),stop]),'OC-BLOCKED: dependency')
   assert.equal(run([start,answer]),'')
   assert.equal(run([start,answer,event('step_finish',{reason:'tool-calls'})]),'')
   assert.equal(run([start,answer,stop,event('error')],1),'')

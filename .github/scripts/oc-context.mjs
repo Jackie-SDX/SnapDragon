@@ -29,7 +29,7 @@ if (process.argv[2] === 'request') {
 } else {
   // Keep full history available through the indexed reader. The active request
   // is supplied exactly once by the calling script, outside the history budget.
-  const budget = Number(env.OC_CONTEXT_SEED_BYTES) || 12000
+  const budget = Math.max(4096, Number(env.OC_CONTEXT_SEED_BYTES) || 12000)
   const state = json(env.OC_SESSION_STATE_FILE || file('oc-session-state.json'), {})
   const issue = json(file('oc-issue.json'), {})
   const full = fs.readFileSync(file('oc-issue-context-full.md'), 'utf8')
@@ -41,12 +41,14 @@ if (process.argv[2] === 'request') {
       previous: state.previous_phase, previousHead: state.previous_head_sha, next: state.next_action, handoff: state.handoff,
       target: state.target_repository, targetBranch: state.target_branch, checkpoint: state.remote_checkpoint_sha
     }), 3000), '## Issue / PR', clip([issue.title,issue.body].filter(Boolean).join('\n'), 2200)]
-  if (event.comment?.path) header.push(clip(JSON.stringify({path:event.comment.path,
-    line:event.comment.line, sha:event.comment.commit_id, hunk:event.comment.diff_hunk}), 1300))
+  const review = event.comment?.path ? clip(JSON.stringify({path:event.comment.path,
+    line:event.comment.line, sha:event.comment.commit_id, hunk:event.comment.diff_hunk}), 1300) : ''
+  if (review) header.push(review)
   header.push(clip(ci, 1700))
   const base = clip(header.join('\n'), budget)
   let left = budget - Buffer.byteLength(base)
   const recent = []
+  const delta = []
   const comments = ['oc-comments-response.json','oc-review-comments-response.json']
     .flatMap(f => json(file(f), []).flat())
     .filter(c => c?.body && String(c.id) !== String(event.comment?.id) &&
@@ -57,8 +59,13 @@ if (process.argv[2] === 'request') {
       if (left < 100) break
       const section = clip('\n#' + c.id + ' @' + c.user?.login + '\n' + c.body, Math.min(left,1800))
       recent.unshift(section)
+      // An imported transcript predates later replies, including answers to
+      // clarification questions. Carry those forward without replaying history.
+      if (state.last_processed_comment_id && Number(c.id) > Number(state.last_processed_comment_id) &&
+          c.user?.login !== 'github-actions[bot]') delta.unshift(section)
       left -= Buffer.byteLength(section)
     }
   }
+  fs.writeFileSync(file('oc-thread-delta.md'), clip(review + delta.join(''), 4000))
   fs.writeFileSync(file('oc-issue-context-seed.md'), base + recent.join(''))
 }
