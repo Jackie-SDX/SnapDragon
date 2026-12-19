@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -24,9 +25,18 @@ def artifacts(repo):
 
 
 def download(repo, artifact_id, path):
-    with path.open("wb") as out:
-        subprocess.run(["gh", "api", f"/repos/{repo}/actions/artifacts/{int(artifact_id)}/zip"],
-                       stdout=out, timeout=300, check=True)
+    # GitHub can return 404 briefly after a successful artifact upload.
+    for delay in (0, 3, 10, 30, 60):
+        time.sleep(delay)
+        try:
+            with path.open("wb") as out:
+                subprocess.run(["gh", "api", f"/repos/{repo}/actions/artifacts/{int(artifact_id)}/zip"],
+                               stdout=out, timeout=300, check=True)
+            if zipfile.is_zipfile(path):
+                return
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+            pass
+    raise OSError(f"Cannot download a complete ZIP for artifact {artifact_id}")
 
 
 def entry(run, sid):
