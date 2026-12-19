@@ -1,0 +1,17 @@
+{
+  "asset_id": 908147687,
+  "attempt": 1,
+  "bytes": 28526596,
+  "expires_at": null,
+  "issue": 198,
+  "key_id": "0dd24894d1cc50efd77f2d8f",
+  "phase": "legacy",
+  "release_id": 489532934,
+  "retention": "draft-release",
+  "run": 46982610805,
+  "saved": "2026-12-19T23:23:23Z",
+  "sha256": "ab432a77e923de4fe9034052f87aa04283fb95cd81da6fbc77b78457842ac91e",
+  "sid": "ses_dcce66179ffeK16SDkCeu7Lczk",
+  "source": 17309078758,
+  "source_expires": "2027-03-19T12:30:28Z"
+}
