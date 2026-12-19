@@ -37,7 +37,10 @@ sanitize_response() {
 response_file="$runner_temp/opencode-final-response-1.md"
 question_file="$runner_temp/oc-clarification.md"
 answer=""
-if [[ "${OC_PUBLIC_READY:-true}" != true ]]; then
+if [[ "${OC_RESTORE_FAILED:-false}" == true || "$reason" == import_failed ]]; then
+  result=failed
+  reason=restore_failed
+elif [[ "${OC_PUBLIC_READY:-true}" != true ]]; then
   result=failed
   reason=public_artifact_failed
 elif [[ "${A1:-}" == success && "$result" == completed && "$reason" == completed && -s "$response_file" ]]; then
@@ -78,7 +81,7 @@ if [[ "$result" == completed && -n "${OC_DEFAULT_BRANCH:-}" && -f .opencode/memo
   fi
 fi
 
-next="inspect the error, reconcile the last saved work and resume with /oc continue"
+next="inspect the error, reconcile the last saved work and await the next owner request"
 status=failed
 phase=failed
 case "$result" in
@@ -90,7 +93,7 @@ case "$result" in
   awaiting-input)
     phase=waiting_for_clarification
     status=waiting
-    next="reply with the decision and use /oc continue"
+    next="reply with /oc and your decision"
     title="Clarification required"
     answer="$answer"$'\n\n'"Please $next." ;;
   blocked)
@@ -100,23 +103,32 @@ case "$result" in
     status=active
     phase=checkpointed
     title="Stopped before completion"
-    next="check the saved state and resume with /oc continue"
-    answer="The run stopped ($reason). Use /oc continue to resume." ;;
+    next="check the saved state and await the next owner request"
+    answer="The run stopped ($reason). Reply with /oc and the next instruction." ;;
   *)
     title="Run failed"
     case "$reason" in
+      restore_failed)
+        answer="Could not verify or import the saved conversation. Your request was not run. The saved session is intact." ;;
       gateway_no_response)
         answer="The provider gateway returned HTTP 504. No model output arrived. The previous recovery link was kept. Retry the request once the provider is responsive." ;;
       gateway_timeout)
-        answer="The model started work, then the provider gateway returned HTTP 504. Check the recovery point below and use /oc continue." ;;
+        answer="The model started work, then the provider gateway returned HTTP 504. Check the recovery point below and reply with /oc and the next instruction." ;;
       provider_no_response)
         answer="OpenCode exhausted its retries waiting for response headers. No model output arrived. The previous recovery link was kept. Retry the request when the provider is responsive." ;;
       provider_header_timeout)
-        answer="The model started work, then a later request timed out waiting for response headers. Check the recovery point below and use /oc continue." ;;
-      *) answer="The run did not complete ($reason). Check the linked log and use /oc continue to resume." ;;
+        answer="The model started work, then a later request timed out waiting for response headers. Check the recovery point below and reply with /oc and the next instruction." ;;
+      *) answer="The run did not complete ($reason). Check the linked log and reply with /oc and the next instruction to resume." ;;
     esac ;;
 esac
 
+if [[ "$phase" == completed && ( "${OC_UPLOAD_VERIFIED:-true}" != true || "${OC_DELIVERY_READY:-true}" != true ) ]]; then
+  phase=failed
+  status=failed
+  title="Response captured · recovery incomplete"
+  reason=storage_failed
+  answer+=$'\n\nThe controller could not verify all recovery files. Check the last saved checkpoint before retrying.'
+fi
 if [[ -n "$memory_note" ]]; then
   answer+=$'\n\n'"$memory_note"
 fi
@@ -124,9 +136,6 @@ if [[ -n "$checkpoint" ]]; then
   answer+=$'\n\n'"Verified checkpoint on ${OC_SESSION_BRANCH:-session branch} · [$checkpoint]($GITHUB_SERVER_URL/$repo/commit/$checkpoint)"
 elif [[ "$result" != completed ]]; then
   answer+=$'\n\n'"No new controller checkpoint was verified on the remote."
-fi
-if [[ "${OC_UPLOAD_VERIFIED:-false}" == true ]]; then
-  answer+=$'\n\nEncrypted session saved. Use `/oc recover` if full history is needed.'
 fi
 if [[ "$result" != completed && -s "$OC_HANDOFF_FILE" ]]; then
   note="$(sanitize_response "$OC_HANDOFF_FILE")"
@@ -154,14 +163,7 @@ else
   next="recover the response and publish it"
 fi
 printf 'phase=%s\n' "$phase" >> "$GITHUB_OUTPUT"
-# Profile commands must not complete an unfinished task or replace its transcript.
-if [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]]; then
-  if [[ "$phase" == completed && ( "$saved" == saved || "$saved" == unchanged ) ]]; then
-    printf 'memory_persisted=true\n' >> "$GITHUB_OUTPUT"
-    exit 0
-  fi
-  exit 1
-fi
+if [[ "$reason" == restore_failed ]]; then exit 1; fi
 if [[ -s "${OC_SESSION_STATE_FILE:-}" && -n "${OC_SESSION_START_SHA:-}" ]]; then
   OC_SESSION_PHASE="$phase" OC_SESSION_STATUS="$status" OC_SESSION_HEAD_SHA="$head" \
     OC_SESSION_MILESTONE=finished OC_TERMINATION_REASON="$reason" OC_SESSION_NEXT_ACTION="$next" \

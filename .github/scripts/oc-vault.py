@@ -1,136 +1,402 @@
-"""Move legacy native session JSON into authenticated, independently verified shards."""
+"""A thread's remote journal is authoritative for native sessions and deliveries.
+
+Write immutable draft assets first, verify GitHub's digest, then commit the small
+index. A killed worker cannot move the pointer to a local or incomplete file.
+"""
 import hashlib
 import json
 import os
+from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 import zipfile
-from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-# Native IDs can contain hyphens. Exclude the encrypted upload suffix explicitly.
-LEGACY = re.compile(r"opencode-native-session-([1-9]\d*)-(?!.*-sealed-\d+$)(ses_[\w-]+)")
-SHARDS = 8
+E = os.environ
+BRANCH = "oc/ledger"
+NATIVE = re.compile(r"opencode-native-session-([1-9]\d*)-(ses_[\w-]+?)(?:-sealed-(\d+))?")
+ENTRY = re.compile(r"r(\d+)-(ses_[\w-]+)\.ocenc")
 
 
 def gh(*args):
-    return subprocess.check_output(["gh", "api", *args], timeout=180)
+    return subprocess.check_output(["gh", "api", *args], timeout=120)
 
 
-def artifacts(repo):
-    pages = json.loads(gh("--paginate", "--slurp", f"/repos/{repo}/actions/artifacts?per_page=100"))
-    return [a for page in pages for a in page["artifacts"] if not a["expired"]]
+def api(path):
+    return "/repos/" + E["GITHUB_REPOSITORY"] + "/" + path
 
 
-def download(repo, artifact_id, path):
-    # GitHub can return 404 briefly after a successful artifact upload.
-    for delay in (0, 3, 10, 30, 60):
+def pages(path):
+    return json.loads(gh("--paginate", "--slurp", api(path + "?per_page=100")))
+
+
+def digest(file):
+    with file.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def crypto(mode, item, *files, root=None):
+    env = dict(E, TARGET_NUMBER=str(item["issue"]), OC_NATIVE_SESSION_ID=item.get("sid", ""),
+               OC_NATIVE_SESSION_RUN_ID=str(item["run"]))
+    if root:
+        env["OC_SESSION_KEY"] = root
+    return subprocess.check_output(["node", "--max-old-space-size=6144", str(BASE / "oc-archive.mjs"),
+                                    mode, *map(str, files)], env=env, timeout=300).decode().strip()
+
+
+def download(path, dest, expected=None):
+    for delay in (0, 2, 6):
         time.sleep(delay)
         try:
-            with path.open("wb") as out:
-                subprocess.run(["gh", "api", f"/repos/{repo}/actions/artifacts/{int(artifact_id)}/zip"],
-                               stdout=out, timeout=300, check=True)
-            if zipfile.is_zipfile(path):
+            with dest.open("wb") as stream:
+                subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream", api(path)],
+                               stdout=stream, check=True, timeout=300)
+            if expected and digest(dest) != expected:
+                raise ValueError("Remote SHA-256 mismatch")
+            return
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, ValueError):
+            if delay == 6:
+                raise
+
+
+def fetch_asset(record, dest):
+    download("releases/assets/" + str(int(record["asset_id"])), dest, record["sha256"])
+
+
+class Ledger:
+    """A data-only orphan branch. Never check out a remote tree or force-push."""
+    def __init__(self, folder):
+        self.folder = folder
+        self.folder.mkdir(parents=True, exist_ok=True)
+        self.git("init", "-q")
+        self.url = "https://github.com/" + E["GITHUB_REPOSITORY"] + ".git"
+        self.refresh()
+
+    def git(self, *args, data=None):
+        return subprocess.check_output(["git", "-c", "user.name=github-actions[bot]", "-c",
+            "user.email=41898282+github-actions[bot]@users.noreply.github.com", *args],
+            cwd=self.folder, input=data, timeout=90).decode().strip()
+
+    def refresh(self):
+        if self.git("ls-remote", "--heads", self.url, "refs/heads/" + BRANCH):
+            self.git("fetch", "-q", "--depth=1", "--no-tags", self.url, "refs/heads/" + BRANCH)
+            self.head = self.git("rev-parse", "FETCH_HEAD")
+            self.git("read-tree", self.head)
+        else:
+            self.head = ""
+            self.git("read-tree", "--empty")
+
+    def read(self, path):
+        if self.git("ls-files", "--", path):
+            return json.loads(self.git("show", ":" + path))
+        return {}
+
+    def files(self, prefix):
+        return self.git("ls-files", "--", prefix).splitlines()
+
+    def update(self, records):
+        for i in range(5):
+            if i:
+                self.refresh()
+            for path, value in records.items():
+                if not re.fullmatch(r"(threads|lessons|tasks)/[a-zA-Z0-9_./-]+\.json", path) or ".." in path:
+                    raise ValueError("Invalid journal path")
+                blob = self.git("hash-object", "-w", "--stdin", data=(json.dumps(value, sort_keys=True,
+                                ensure_ascii=False, indent=2) + "\n").encode())
+                self.git("update-index", "--add", "--cacheinfo", "100644", blob, path)
+            tree = self.git("write-tree")
+            if self.head and tree == self.git("rev-parse", self.head + "^{tree}"):
                 return
-        except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
-            pass
-    raise OSError(f"Cannot download a complete ZIP for artifact {artifact_id}")
+            parent = ["-p", self.head] if self.head else []
+            commit = self.git("commit-tree", tree, *parent, "-m", "Index verified OpenCode recovery and task records")
+            try:
+                self.git("push", "-q", self.url, commit + ":refs/heads/" + BRANCH)
+                self.head = commit
+                return
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                if i == 4:
+                    raise
+                time.sleep(i + 1)
 
 
-def entry(run, sid):
-    return f"r{int(run)}-{sid}.ocenc"
+class Store:
+    def __init__(self, tmp):
+        self.tmp = tmp
+        self.ledger = Ledger(tmp / "oc-index")
+        self.release = None
+
+    def container(self):
+        if not self.release:
+            for page in pages("releases"):
+                for r in page:
+                    if (r["draft"] and r["tag_name"].startswith("oc-recovery-v2-")
+                            and len(r["assets"]) < 850):
+                        self.release = r
+                        return r
+            tag = "oc-recovery-v2-" + str(time.time_ns())
+            self.release = json.loads(gh("-X", "POST", api("releases"), "-f", "tag_name="+tag,
+                "-F", "draft=true", "-f", "name=OpenCode recovery · keep draft",
+                "-f", "body=Recovery store for oc/ledger. Keep this release unpublished."))
+        return self.release
+
+    def upload(self, file, suffix):
+        sha = digest(file)
+        release = self.container()
+        rid = int(release["id"])
+        if not release["draft"]:
+            raise ValueError("Expected unpublished storage")
+        name = f"oc-{time.time_ns()}-{sha[:16]}.{suffix}"
+        url = f"https://uploads.github.com{api('releases')}/{rid}/assets?name={name}"
+        # Never put the bearer token on the command line or forward it on redirect.
+        reply = subprocess.check_output(["curl", "-fsS", "--connect-timeout", "10", "--max-time", "420",
+            "-H", "@-", "-H", "Content-Type: application/octet-stream", "--data-binary", "@"+str(file), url],
+            input=("Authorization: Bearer " + E["GH_TOKEN"] + "\n").encode())
+        obj = json.loads(reply)
+        if obj["state"] != "uploaded" or obj["size"] != file.stat().st_size or obj.get("digest") != "sha256:"+sha:
+            raise ValueError("Upload not verified")
+        release["assets"].append(obj)
+        if len(release["assets"]) >= 850:
+            self.release = None
+        return dict(release_id=rid, asset_id=obj["id"], sha256=sha, bytes=obj["size"],
+                    saved=obj["created_at"], expires_at=None, retention="draft-release")
+
+    def seal(self, item, plain, folder, root=None, verify=False):
+        sealed = folder / "new.ocs"
+        crypto("seal", item, plain, sealed, root=root)
+        with sealed.open("rb") as stream:
+            key_id = stream.read(28)[4:].decode()
+        record = dict(item, **self.upload(sealed, "ocs"), key_id=key_id)
+        if verify:
+            fetch_asset(record, folder / "readback")
+            crypto("open", item, folder / "readback", folder / "verified", root=root)
+            if digest(plain) != digest(folder / "verified"):
+                raise ValueError("Native export differs after download")
+        return record
+
+    def snapshot(self, source, phase):
+        issue, run, attempt = int(E["TARGET_NUMBER"]), int(E["GITHUB_RUN_ID"]), int(E["GITHUB_RUN_ATTEMPT"])
+        sid = E["OC_NATIVE_SESSION_ID"]
+        if not re.fullmatch(r"ses_[\w-]+", sid):
+            raise ValueError("Invalid session")
+        item = dict(issue=issue, run=run, attempt=attempt, sid=sid, phase=phase, trigger=E["OC_TRIGGER_ID"])
+        pointer = f"threads/{issue}/latest.json"
+        previous = self.ledger.read(pointer)
+        if previous and (previous["run"], previous.get("attempt", 0)) == (run, attempt) and previous["phase"] == "final":
+            raise ValueError("Already finalized")
+        with tempfile.TemporaryDirectory(dir=self.tmp) as td:
+            record = self.seal(item, source, Path(td))
+        path = f"threads/{issue}/{run}-{attempt}-{record['asset_id']}.json"
+        self.ledger.update({path:record, pointer:record})
+        print(f"Durable native {phase} · asset {record['asset_id']} · key {record['key_id']}", flush=True)
+        if phase == "final":
+            with open(E["GITHUB_OUTPUT"], "a") as out:
+                print("verified=true", file=out)
+                print("asset=" + str(record["asset_id"]), file=out)
+
+    def prepare(self):
+        issue = int(E["TARGET_NUMBER"])
+        scoped = self.tmp / "oc-run-key"
+        crypto("prepare", dict(issue=issue, run=E["GITHUB_RUN_ID"]), scoped)
+        state = json.loads(Path(E["OC_SESSION_STATE_FILE"]).read_text())
+        item = self.ledger.read(f"threads/{issue}/latest.json")
+        if not item and state.get("native_session_id"):
+            run = int(state["native_session_run_id"])
+            sid = state["native_session_id"]
+            if not re.fullmatch(r"ses_[\w-]+", sid):
+                raise ValueError("Invalid saved ID")
+            item = self.ledger.read(f"threads/{issue}/legacy-{run}-{sid}.json")
+            if not item:
+                raise FileNotFoundError("Saved session missing from ledger. Run recovery migration before retrying.")
+        if not item:
+            # Pre-bot threads can have history even without a state comment.
+            legacy = [self.ledger.read(path) for path in self.ledger.files(f"threads/{issue}/")
+                      if "/legacy-" in path]
+            item = max(legacy, key=lambda x: (x["run"], x["attempt"]), default=None)
+        with open(E["GITHUB_ENV"], "a") as out:
+            print("OC_RUN_KEY="+str(scoped), file=out)
+            if item:
+                if item["issue"] != issue:
+                    raise ValueError("Thread mismatch")
+                fetch_asset(item, self.tmp / "previous.ocs")
+                restored = self.tmp / "previous.json"
+                crypto("open", item, self.tmp / "previous.ocs", restored)
+                print("OC_NATIVE_SESSION_ID=" + item["sid"], file=out)
+                print("OC_NATIVE_SESSION_RUN_ID=" + str(item["run"]), file=out)
+                print("OC_NATIVE_SESSION_EXPORT_FILE="+str(restored), file=out)
+                print(f"Verified native {item['phase']} from {item['run']} · key {item['key_id']}")
+            knowledge = self.tmp / "oc-knowledge"
+            for prefix in ("lessons", "tasks"):
+                (knowledge / prefix).mkdir(parents=True, exist_ok=True)
+                for path in self.ledger.files(prefix):
+                    (knowledge / path).write_text(self.ledger.git("show", ":"+path)+"\n")
+            print("OC_KNOWLEDGE_DIR="+str(knowledge), file=out)
+            print("OC_LESSON_FILE="+str(self.tmp / "oc-lesson.json"), file=out)
+
+    def delivery(self):
+        issue, run = int(E["TARGET_NUMBER"]), int(E["GITHUB_RUN_ID"])
+        attempt = int(E["GITHUB_RUN_ATTEMPT"])
+        record = json.loads((self.tmp / "oc-public/run.json").read_text())
+        record["trigger"] = E["OC_TRIGGER_ID"]
+        record["deliveries"] = []
+        if record["deliverables"]:
+            root = self.tmp / "oc-public/deliverables"
+            with tempfile.TemporaryDirectory(dir=self.tmp) as td:
+                # Split the ZIP stream below GitHub's per-asset cap.
+                archive = Path(shutil.make_archive(td+"/files", "zip", root))
+                with archive.open("rb") as src:
+                    while src.tell() < archive.stat().st_size:
+                        part = Path(td) / "part"
+                        with part.open("wb") as dst:
+                            for _ in range(1800):
+                                data = src.read(1024*1024)
+                                if not data:
+                                    break
+                                dst.write(data)
+                        record["deliveries"].append(self.upload(part, "zip"))
+        records = {f"tasks/{issue}-{run}-{attempt}.json":record}
+        lesson = self.tmp / "oc-lesson.json"
+        if lesson.exists() and record["agent_outcome"] == "success":
+            try:
+                if lesson.is_symlink() or not lesson.is_file() or lesson.stat().st_nlink != 1:
+                    raise ValueError()
+                records[f"lessons/{issue}-{run}-{attempt}.json"] = validate_lesson(json.loads(lesson.read_text()))
+            except (OSError, ValueError):
+                print("::warning::Skipped invalid project lesson")
+        self.ledger.update(records)
+        print("Verified task journal and", len(record["deliveries"]), "durable delivery parts")
+
+    def rotate(self):
+        root = E["OC_NEXT_SESSION_KEY"]
+        target = crypto("id", dict(issue=1, run=1), root=root)
+        for path in self.ledger.files("threads"):
+            if path.endswith("/latest.json"):
+                continue
+            old = self.ledger.read(path)
+            if old["key_id"] == target:
+                continue
+            with tempfile.TemporaryDirectory(dir=self.tmp) as td:
+                td = Path(td)
+                fetch_asset(old, td / "cipher")
+                crypto("open", old, td / "cipher", td / "plain")
+                item = {k:old[k] for k in ("issue","sid","run","phase","attempt","trigger","source") if k in old}
+                updated = self.seal(item, td / "plain", td, root=root, verify=True)
+                pointer = f"threads/{old['issue']}/latest.json"
+                changes = {path:updated}
+                if self.ledger.read(pointer).get("asset_id") == old["asset_id"]:
+                    changes[pointer] = updated
+                self.ledger.update(changes)
+        print("Verified rotation to", target)
 
 
-def lookup(repo, run, sid, dest):
-    # Original run IDs remain stable even if a migration is resumed in another run.
-    prefix = f"oc-vault-v1-{int(run) % SHARDS}-"
-    for a in artifacts(repo):
-        if not a["name"].startswith(prefix):
-            continue
-        with tempfile.TemporaryDirectory() as folder:
-            archive = Path(folder) / "vault.zip"
-            download(repo, a["id"], archive)
-            with zipfile.ZipFile(archive) as z:
-                name = entry(run, sid)
-                if name in z.namelist():
-                    dest.write_bytes(z.read(name))
-                    return
-    raise FileNotFoundError("No migrated session in retained recovery archives")
+def validate_lesson(note):
+    if not isinstance(note, dict) or set(note) != {"project", "lesson", "evidence", "tags"}:
+        raise ValueError()
+    if not isinstance(note["tags"], list) or not all(isinstance(s,str) and s.strip() for s in
+            [note["project"], note["lesson"], note["evidence"], *note["tags"]]):
+        raise ValueError()
+    if re.search(r"(?i)PRIVATE KEY|Bearer\s|gh[pousr]_|github_pat_|nvapi-|sk-[\w-]{15}|comp_[\w-]{15}|AIza[\w-]{15}|"
+                 r"opencode_[\w-]{20}|https?://[^/\s]+@|[?&](token|key|signature|sig)=|<!--|\{(env|file):", json.dumps(note)):
+        raise ValueError()
+    return note
 
 
-def crypto(action, item, source, dest=None):
-    args = ["node", str(BASE / "oc-archive.mjs"), action, str(source)]
-    if dest:
-        args.append(str(dest))
-    env = dict(os.environ, OC_NATIVE_SESSION_ID=item["sid"], TARGET_NUMBER=item["target"],
-               OC_NATIVE_SESSION_RUN_ID=str(item["run"]))
-    subprocess.run(args, check=True, env=env, timeout=240)
+def legacy_map():
+    # V1 shard entry names omitted the issue. This map comes from the verified
+    # original artifact inventory. No plaintext or session content is in Git.
+    return json.loads((BASE.parents[1] / "docs/oc-runs/v1-threads.json").read_text())
 
 
-def stage(repo, shard, root):
-    vault = root / "encrypted"
-    vault.mkdir(mode=0o700)
-    manifest = []
+def migrate(store, replace=False):
+    known = legacy_map()
+    artifacts = [a for page in pages("actions/artifacts") for a in page["artifacts"] if not a["expired"]]
     failures = []
-    for a in artifacts(repo):
-        match = LEGACY.fullmatch(a["name"])
-        run = a.get("workflow_run") or {}
-        if not match or run.get("head_branch") != "main" or run["id"] % SHARDS != shard:
+    for a in artifacts:
+        native = NATIVE.fullmatch(a["name"])
+        if not native and not a["name"].startswith("oc-vault-v1-"):
             continue
-        item = dict(target=match[1], sid=match[2], run=run["id"], id=a["id"])
         try:
-            with tempfile.TemporaryDirectory(dir=root) as td:
-                td = Path(td)
-                download(repo, item["id"], td / "source.zip")
-                with zipfile.ZipFile(td / "source.zip") as z:
+            with tempfile.TemporaryDirectory(dir=store.tmp) as folder:
+                archive = Path(folder) / "source.zip"
+                download(f"actions/artifacts/{int(a['id'])}/zip", archive)
+                with zipfile.ZipFile(archive) as z:
                     names = [n for n in z.namelist() if not n.endswith("/")]
-                    if len(names) != 1 or not names[0].endswith(".json"):
-                        raise ValueError("unexpected archive layout")
-                    raw = z.read(names[0])
-                item["digest"] = hashlib.sha256(raw).hexdigest()
-                (td / "original").write_bytes(raw)
-                crypto("seal", item, td / "original", vault / entry(item["run"], item["sid"]))
-                manifest.append(item)
+                    if not names or (native and len(names) != 1):
+                        raise ValueError("Unexpected archive layout")
+                    for name in names:
+                        if native:
+                            issue, sid, attempt = native.groups()
+                            run = int(a["workflow_run"]["id"])
+                        else:
+                            run, sid = ENTRY.fullmatch(name).groups()
+                            issue, run, attempt = known[run], int(run), "1"
+                        path = f"threads/{int(issue)}/legacy-{run}-{sid}.json"
+                        old = store.ledger.read(path)
+                        if old and (not native or old.get("source") == a["id"]):
+                            continue
+                        item = dict(issue=int(issue), run=run, sid=sid, phase="legacy",
+                                    attempt=int(attempt or 1), source=a["id"], source_expires=a["expires_at"])
+                        with tempfile.TemporaryDirectory(dir=folder) as sub:
+                            td = Path(sub)
+                            plain = td / "plain"
+                            if not attempt:
+                                plain.write_bytes(z.read(name))
+                            else:
+                                (td / "old").write_bytes(z.read(name))
+                                crypto("open", item, td / "old", plain)
+                            if old:
+                                if old["attempt"] > item["attempt"]:
+                                    continue
+                            record = store.seal(item, plain, td, verify=True)
+                            store.ledger.update({path:record})
+                            print(f"Verified session from run {run} · issue {issue} · key {record['key_id']}", flush=True)
+                        if native and not attempt and replace:
+                            gh("-X", "DELETE", api(f"actions/artifacts/{int(a['id'])}"))
         except Exception as error:
-            print(f"::warning::Retained artifact {a['id']} ({type(error).__name__})")
+            print(f"::error::Retained source {a['id']} ({type(error).__name__})", flush=True)
             failures.append(a["id"])
-    (root / "manifest").write_text(json.dumps(manifest))
-    with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-        print(f"count={len(manifest)}", file=output)
-        print(f"retained={len(failures)}", file=output)
-    print(f"Prepared {len(manifest)} sessions, retained {len(failures)}")
+    indexed = [store.ledger.read(path) for path in store.ledger.files("threads") if "/legacy-" in path]
+    missing = set(map(int, known)) - {item["run"] for item in indexed}
+    print(f"Indexed {len(indexed)} legacy exports, {len(missing)} missing, {len(failures)} failures")
+    if missing or failures:
+        raise RuntimeError("Incomplete migration")
 
 
-def verify_and_remove(repo, root, replacement):
-    manifest = json.loads((root / "manifest").read_text())
-    # Verify the *downloaded* artifact, not the runner's staged files.
-    download(repo, replacement, root / "verification.zip")
-    with zipfile.ZipFile(root / "verification.zip") as z:
-        for item in manifest:
-            with tempfile.TemporaryDirectory(dir=root) as td:
-                td = Path(td)
-                (td / "cipher").write_bytes(z.read(entry(item["run"], item["sid"])))
-                os.environ["OC_RESTORE_KEYS"] = str(td / "key")
-                crypto("prepare", item, td / "key")
-                crypto("open", item, td / "cipher", td / "verified")
-                if hashlib.sha256((td / "verified").read_bytes()).hexdigest() != item["digest"]:
-                    raise ValueError("Recovery verification failed. Keeping all originals.")
-    print(f"Verified recovery for all {len(manifest)} sessions in artifact {replacement}", flush=True)
-    for item in manifest:
-        gh("--method", "DELETE", f"/repos/{repo}/actions/artifacts/{int(item['id'])}")
-        print(f"Replaced legacy export {item['id']} from run {item['run']}", flush=True)
+def restore_point(store, issue, run):
+    # Explicit owner-selected rollback. Verify before moving the pointer. Restore
+    # the native conversation only. Never move a work branch.
+    prefix = f"threads/{issue}/"
+    hits = [store.ledger.read(path) for path in store.ledger.files(prefix)
+            if not path.endswith("/latest.json") and store.ledger.read(path)["run"] == run]
+    if not hits:
+        raise FileNotFoundError("No verified session for this issue and run")
+    item = max(hits, key=lambda i: (i["attempt"], i["phase"] == "final", i["saved"]))
+    fetch_asset(item, store.tmp / "check.ocs")
+    crypto("open", item, store.tmp / "check.ocs", store.tmp / "check.json")
+    store.ledger.update({prefix+"latest.json":item})
+    with open(E["GITHUB_OUTPUT"], "a") as out:
+        print("sid="+item["sid"], "asset="+str(item["asset_id"]), sep="\n", file=out)
+    print(f"Restored verified history for issue {issue} from run {run}")
 
 
 if __name__ == "__main__":
     os.umask(0o077)
-    repository = os.environ["GITHUB_REPOSITORY"]
-    workspace = Path(os.environ["RUNNER_TEMP"])
-    if sys.argv[1] == "lookup":
-        lookup(repository, os.environ["OC_NATIVE_SESSION_RUN_ID"], os.environ["OC_NATIVE_SESSION_ID"], Path(sys.argv[2]))
-    elif sys.argv[1] == "stage":
-        stage(repository, int(sys.argv[2]), workspace)
-    elif sys.argv[1] == "verify":
-        verify_and_remove(repository, workspace, int(sys.argv[2]))
+    store = Store(Path(E["RUNNER_TEMP"]))
+    action = sys.argv[1]
+    if action == "prepare":
+        store.prepare()
+    elif action in ("heartbeat", "final"):
+        store.snapshot(Path(sys.argv[2]), action)
+    elif action == "delivery":
+        store.delivery()
+    elif action == "migrate":
+        migrate(store, E.get("REPLACE_VERIFIED") == "true")
+    elif action == "rotate":
+        store.rotate()
+    elif action == "restore":
+        restore_point(store, int(E["TARGET_NUMBER"]), int(E["SOURCE_RUN"]))
+    else:
+        raise ValueError("Unknown recovery operation")

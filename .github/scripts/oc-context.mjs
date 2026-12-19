@@ -18,12 +18,12 @@ if (process.argv[2] === 'request') {
   const match = raw.match(/^\/(?:oc|opencode)(?:\s+|$)/i)
   if (!match) process.exit(0)
   const text = raw.slice(match[0].length).trim()
-  const mode = text.match(/^(new|continue|restart|recover|remember|forget)(?:\s|$)/i)?.[1]?.toLowerCase() || 'request'
+  const mode = text.match(/^(remember|forget)(?:\s|$)/i)?.[1]?.toLowerCase() || 'request'
   const active = text || 'Address the issue or PR described in the supplied context.'
   fs.writeFileSync(file('oc-request.txt'), active, {mode: 0o600})
   set('OC_REQUEST_FILE', file('oc-request.txt'))
   set('OC_REQUEST_MODE', mode)
-  set('OC_NEW_SESSION_REQUEST', String(mode === 'new'))
+  set('OC_TRIGGER_TIME', event.comment.created_at || '')
   set('OC_TRIGGER_ID', event.comment.id || 0)
   fs.appendFileSync(env.GITHUB_OUTPUT, 'accepted=true\n')
 } else {
@@ -52,9 +52,10 @@ if (process.argv[2] === 'request') {
   const comments = ['oc-comments-response.json','oc-review-comments-response.json']
     .flatMap(f => json(file(f), []).flat())
     .filter(c => c?.body && String(c.id) !== String(event.comment?.id) &&
+      (!event.comment?.created_at || c.created_at <= event.comment.created_at) &&
       !/^<!-- oc-session-(state|memory):/.test(c.body))
     .sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)))
-  if (env.OC_REQUEST_MODE !== 'new') {
+  {
     for (const c of comments) {
       if (left < 100) break
       const section = clip('\n#' + c.id + ' @' + c.user?.login + '\n' + c.body, Math.min(left,1800))

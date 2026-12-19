@@ -38,7 +38,6 @@ candidate="$final_response_file.candidate"
 rm -f "$candidate" "$candidate.failure" "$runner_temp/oc-verified-checkpoint" "$runner_temp/oc-blocker.md"
 export OC_HANDOFF_FILE="$runner_temp/oc-handoff.md"
 export OC_CLARIFICATION_FILE="$runner_temp/oc-clarification.md"
-export OC_RECOVER_SESSION="$PWD/.github/scripts/recover-oc-session.sh"
 rm -f "$OC_HANDOFF_FILE" "$OC_CLARIFICATION_FILE"
 
 controller_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
@@ -53,10 +52,7 @@ if [[ ! "$native_import_timeout_seconds" =~ ^[0-9]+$ ]] || (( native_import_time
   echo "::warning title=Invalid native import timeout::Using the safe default of 90 seconds."
   native_import_timeout_seconds=90
 fi
-# shellcheck source=.github/scripts/oc-native-session-policy.sh
-source "$(dirname "${BASH_SOURCE[0]}")/oc-native-session-policy.sh"
 native_session_export_file=""
-native_session_artifact=""
 
 request="${OC_COMMAND_TEXT:-}"
 if [[ -s "${OC_REQUEST_FILE:-}" ]]; then
@@ -65,13 +61,6 @@ elif [[ -z "$request" && -s "${GITHUB_EVENT_PATH:-}" ]]; then
   request="$(jq -r '.comment.body // "" | sub("^/(oc|opencode)\\s+";"")' "$GITHUB_EVENT_PATH")"
 fi
 [[ -n "$request" ]] || request="Execute the user's latest request."
-context_file="${OC_ISSUE_CONTEXT_SEED_FILE:-}"
-context_block=""
-if [[ -s "$context_file" ]]; then
-  context_block="$(cat "$context_file")"
-elif [[ -s "${OC_SESSION_STATE_FILE:-}" ]]; then
-  context_block="$(jq -c '{active_branch,active_head_sha,current_request,previous_phase,next_action,handoff}' "$OC_SESSION_STATE_FILE")"
-fi
 initial_sha="$(printenv OC_INITIAL_SHA 2>/dev/null || true)"
 [[ -n "$initial_sha" ]] || initial_sha="$(printenv INITIAL_SHA 2>/dev/null || true)"
 [[ -n "$initial_sha" ]] || initial_sha="$(git rev-parse HEAD)"
@@ -125,8 +114,11 @@ opencode_isolated_env=(env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITH
 agent_cmd=(opencode --standalone run --title "SnapDragon #${TARGET_NUMBER:-local}" --format json --model "$model_name" --agent build --thinking)
 
 restore_native_session() {
-  [[ "$prior_session_id" =~ ^ses_[A-Za-z0-9_-]+$ && -s "$native_restore_file" ]] || return 0
-  oc_should_restore_native_session "${OC_PREVIOUS_PHASE:-${OC_SESSION_PHASE:-}}" "${OC_PREVIOUS_STATUS:-${OC_SESSION_STATUS:-}}" || return 0
+  [[ -n "$prior_session_id" ]] || return 0
+  if [[ ! "$prior_session_id" =~ ^ses_[A-Za-z0-9_-]+$ || ! -s "$native_restore_file" ]]; then
+    echo "::error::Missing native session. Keeping the saved pointer."
+    return 1
+  fi
   native_session_id="$prior_session_id"
   printf '%s\n' "$native_session_id" > "$native_session_id_file"
   echo "[OC] restoring active native session (limit=${native_import_timeout_seconds}s)"
@@ -134,15 +126,8 @@ restore_native_session() {
     agent_cmd=(opencode --standalone run --session "$native_session_id" --format json --model "$model_name" --agent build --thinking)
     echo "[OC] native OpenCode session restored"
   else
-    import_exit=$?
-    if [[ "$import_exit" -eq 124 || "$import_exit" -eq 137 ]]; then
-      echo "::warning title=Native OpenCode session import timed out::Import exceeded ${native_import_timeout_seconds}s; continuing from durable branch and issue context."
-    else
-      echo "::warning title=Native OpenCode session restore failed::opencode import exited with status $import_exit; continuing from durable branch and issue context."
-    fi
-    native_session_id=""
-    native_restore_file=""
-    : > "$native_session_id_file"
+    echo "::error::Native import failed. Keeping the saved session without forking it."
+    return 1
   fi
 }
 # OpenCode 2.x supports remote MCP directly. Keep the short-lived session
@@ -171,6 +156,12 @@ if [[ -s "$controller_root/.opencode/memory.md" ]]; then
   jq --arg profile "$OC_MEMORY_FILE" '.instructions = [$profile]' "$opencode_config_file" > "$opencode_config_file.tmp" &&
     mv "$opencode_config_file.tmp" "$opencode_config_file" || exit 1
 fi
+# Supply the current protocol on older branches without requiring a tool call.
+export OC_OPERATOR_INSTRUCTIONS="$controller_root/.opencode/instructions.md"
+if [[ -s "$OC_OPERATOR_INSTRUCTIONS" ]] && ! cmp -s "$OC_OPERATOR_INSTRUCTIONS" "$agent_cwd/.opencode/instructions.md"; then
+  jq --arg protocol "$OC_OPERATOR_INSTRUCTIONS" '.instructions += [$protocol]' "$opencode_config_file" > "$opencode_config_file.tmp" &&
+    mv "$opencode_config_file.tmp" "$opencode_config_file" || exit 1
+fi
 if [[ "$model_name" == nvidia/* ]]; then
   if [[ -z "${NVIDIA_API_KEY:-}" ]]; then
     echo "::error::NVIDIA_API_KEY is missing"
@@ -183,7 +174,7 @@ fi
 
 # Import after the per-run config exists, so the private server sees the same
 # Composio MCP settings as the later agent run.
-restore_native_session
+restore_native_session || { echo termination_reason=import_failed >> "$output_file"; exit 1; }
 
 configured_timeout_seconds=$((agent_timeout_minutes * 60))
 effective_timeout_seconds="$configured_timeout_seconds"
@@ -200,23 +191,9 @@ fi
 
 start_epoch="$(date +%s)"
 export OC_WORK_DEADLINE_EPOCH=$((start_epoch + effective_timeout_seconds))
-deadline="$(date -u -d "@$OC_WORK_DEADLINE_EPOCH" +%FT%TZ)"
-prompt="$(printf 'Current owner request (mode %s)\n%s\n\nWork deadline %s UTC. Runner is disposable. Checkpoint before the deadline.\n\nHistorical evidence only\n%s' "${OC_REQUEST_MODE:-request}" "$request" "$deadline" "$context_block")"
-if [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]]; then
-  prompt="$(printf 'Shared profile edit only. Update %s according to the owner request. Keep it public-safe and end with a newline. Deadline %s UTC.\n\n%s' "$OC_MEMORY_FILE" "$deadline" "$request")"
-elif [[ -n "$native_session_id" ]]; then
-  prompt="$(printf 'Current owner request\n%s\n\nNative thread restored. Check live changes. Work deadline %s UTC. Use OC_ISSUE_CONTEXT_FILE for history.' "$request" "$deadline")"
-  if [[ -s "$runner_temp/oc-thread-delta.md" ]]; then
-    prompt+=$'\n\nNew issue and review evidence\n'"$(cat "$runner_temp/oc-thread-delta.md")"
-  fi
-fi
-
-# Old work branches may contain a previous controller contract. Keep their
-# tracked files untouched and identify the current runner instructions.
-export OC_OPERATOR_INSTRUCTIONS="$controller_root/.opencode/instructions.md"
-if ! cmp -s "$OC_OPERATOR_INSTRUCTIONS" "$agent_cwd/.opencode/instructions.md"; then
-  prompt+=$'\n\n'"This worktree carries older runner instructions. Read the current protocol in $OC_OPERATOR_INSTRUCTIONS first. The supplied work deadline governs this run."
-fi
+# The only new user message is the owner text. No controller suffix, seed,
+# pending commands, handoff, or historic tool instructions enter this turn.
+prompt="$request"
 
 memory_metrics() {
   local total_kb available_kb cgroup_max cgroup_current
@@ -302,7 +279,6 @@ mkdir -p "$generated_artifact_dir"
 printf 'OC_GENERATED_ARTIFACT_DIR=%s\n' "$generated_artifact_dir" >> "$GITHUB_ENV"
 
 checkpoint_session_state() {
-  [[ "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ ]] && return 0
   local verified durable=false
   verified="$(cat "$runner_temp/oc-verified-checkpoint" 2>/dev/null || true)"
   [[ -n "$verified" ]] && durable=true
@@ -316,7 +292,10 @@ checkpoint_session_state() {
 heartbeat() {
   local elapsed last_native_export=0 next_checkpoint=300 sid snapshot rss_kb available_kb total_kb last_rss=0 last_sample=0 growth_per_min clock
   while kill -0 "$agent_pid" 2>/dev/null; do
-    sleep "$heartbeat_interval"
+    for ((tick=0; tick<heartbeat_interval; tick++)); do
+      [[ ! -e "$runner_temp/oc-heartbeat-stop" ]] || return 0
+      sleep 1
+    done
     kill -0 "$agent_pid" 2>/dev/null || break
     elapsed=$(( $(date +%s) - start_epoch ))
     read -r total_kb available_kb < <(memory_metrics)
@@ -333,11 +312,15 @@ heartbeat() {
     last_rss="$rss_kb"
     last_sample="$elapsed"
     sid="$(cat "$native_session_id_file" 2>/dev/null || true)"
-    if [[ ! "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ && "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
+    if [[ "$sid" =~ ^ses_[A-Za-z0-9_-]+$ ]] && (( elapsed - last_native_export >= 300 )); then
       last_native_export="$elapsed"
       snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
       if (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$sid" > "$snapshot.tmp" 2>/dev/null) && [[ -s "$snapshot.tmp" ]]; then
         mv -f "$snapshot.tmp" "$snapshot"
+        if [[ -n "${OC_RUN_KEY:-}" ]]; then
+          OC_NATIVE_SESSION_ID="$sid" timeout -k 5 160 python3 "$controller_root/.github/scripts/oc-vault.py" heartbeat "$snapshot" ||
+            echo "::warning::Native checkpoint not verified. Previous remote pointer preserved."
+        fi
       else
         rm -f "$snapshot.tmp"
       fi
@@ -370,6 +353,7 @@ timeout --signal=TERM --kill-after=60s "${effective_timeout_seconds}s" "${agent_
 agent_pid=$!
 popd >/dev/null || exit 2
 
+rm -f "$runner_temp/oc-heartbeat-stop"
 heartbeat 3>&- &
 heartbeat_pid=$!
 memory_watchdog 3>&- &
@@ -381,7 +365,9 @@ exec 3>&-
 wait "$filter_pid" 2>/dev/null || true
 wait "$agent_pid"
 exit_code=$?
-kill "$heartbeat_pid" "$watchdog_pid" 2>/dev/null || true
+# Join any in-flight remote commit before final publication.
+touch "$runner_temp/oc-heartbeat-stop"
+kill "$watchdog_pid" 2>/dev/null || true
 wait "$heartbeat_pid" "$watchdog_pid" 2>/dev/null || true
 heartbeat_pid="" watchdog_pid=""
 native_session_id="$(cat "$native_session_id_file")"
@@ -449,17 +435,15 @@ if [[ "$termination_reason" == timeout || "$termination_reason" == memory_pressu
 fi
 # An empty failed turn would replace the last useful session and replay the
 # entire request on the next runner. Leave the previous recovery pointer intact.
-if [[ ! "${OC_REQUEST_MODE:-}" =~ ^(remember|forget)$ && ! "$termination_reason" =~ ^(provider|gateway)_no_response$ && "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
+if [[ ! "$termination_reason" =~ ^(provider|gateway)_no_response$ && "$native_session_id" =~ ^ses_[A-Za-z0-9_-]+$ ]]; then
   export_path="$runner_temp/opencode-native-session-$attempt-${TARGET_NUMBER:-0}.json"
   snapshot="$runner_temp/opencode-native-session-live-${TARGET_NUMBER:-0}.json"
   if [[ "$memory_pressure_stop" != true ]] && (cd "$agent_cwd" && timeout --signal=TERM --kill-after=5s 60s "${opencode_isolated_env[@]}" opencode --standalone session export "$native_session_id" > "$export_path" 2>/dev/null) && [[ -s "$export_path" ]]; then
     native_session_export_file="$export_path"
-  elif [[ -s "$snapshot" ]]; then
+  elif [[ -s "$snapshot" && "$agent_outcome" != success ]]; then
     native_session_export_file="$snapshot"
   fi
-  if [[ -n "$native_session_export_file" ]]; then
-    native_session_artifact="opencode-native-session-${TARGET_NUMBER:-0}-$native_session_id-sealed-${GITHUB_RUN_ATTEMPT:-1}"
-  else
+  if [[ -z "$native_session_export_file" ]]; then
     echo "::warning::No new native export. Keeping the last verified recovery pointer."
   fi
 fi

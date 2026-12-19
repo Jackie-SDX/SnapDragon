@@ -89,9 +89,9 @@ for outcome in failure success; do
   fi
   rc=0
   bash .github/scripts/run-opencode-attempt.sh 1 >"$RUNNER_TEMP/log" 2>&1 || rc=$?
-  test ! -e "$RUNNER_TEMP/imported"
-  grep -q '^check this change$' "$RUNNER_TEMP/request"
-  export A1="$(output agent_outcome)" RESULT_STATE="$(output result_state)" ATTEMPT="$outcome"
+  test -e "$RUNNER_TEMP/imported"
+  [[ "$(cat "$RUNNER_TEMP/request")" == "check this change" ]]
+  export STORE_READY=true A1="$(output agent_outcome)" RESULT_STATE="$(output result_state)" ATTEMPT="$outcome"
   export ATTEMPT_HEAD="$(output session_head_sha)" OC_VERIFIED_CHECKPOINT="$(output verified_checkpoint)"
   export TERMINATION_REASON="$(output termination_reason)" OC_DURABLE_WORK="$(output durable_work)"
   [[ "$A1" == "$outcome" ]]
@@ -114,14 +114,14 @@ for outcome in failure success; do
   fi
 done
 
-# A global preference change cannot erase or finish a pending task.
+# Preference edits are also part of the same thread.
 cp "$OC_SESSION_STATE_FILE" "$RUNNER_TEMP/state-before"
 : > "$GITHUB_OUTPUT"
 export OC_DEFAULT_BRANCH=main OC_REQUEST_MODE=remember GITHUB_RUN_ID=779
 printf 'OC-DONE: prepared the preference.\n' > "$RUNNER_TEMP/opencode-final-response-1.md"
 echo '- Prefer the ZIP link first.' >> "$RUNNER_TEMP/oc-memory.md"
 bash .github/scripts/post-oc-result.sh
-cmp "$RUNNER_TEMP/state-before" "$OC_SESSION_STATE_FILE"
+jq -e '.native_session_id == "ses_local" and .last_run_id == "779"' "$OC_SESSION_STATE_FILE"
 [[ "$(output memory_persisted)" == true ]]
 grep -q 'Updated and verified' "$RUNNER_TEMP/comments"
 jq -r .content "$RUNNER_TEMP/profile-upload" | base64 -d | cmp - "$RUNNER_TEMP/oc-memory.md"

@@ -1,54 +1,127 @@
-"""Round-trip through the real crypto with a local GitHub artifact store."""
+"""Real encryption and local Git with an in-memory release transport."""
 import importlib.util
 import json
 import os
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
 from unittest.mock import patch
 import zipfile
-import subprocess
 
 spec = importlib.util.spec_from_file_location("vault", Path(__file__).with_name("oc-vault.py"))
-vault = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(vault)
+v = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(v)
 
 
 class Recovery(TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = p = Path(tmp.name)
+        self.blobs = {}
+        self.key = "test-only-material-for-an-archive-123"
+        self.plain = p / "session.json"
+        self.plain.write_text(json.dumps({"info":{"id":"ses_example"}, "messages":[{"text":"private example"}]}))
+        self.item = dict(issue=42, run=101, sid="ses_example")
+        subprocess.run(["git","init","--bare","-q",str(p / "remote")], check=True)
+        (p / "state").write_text("{}")
+        env = dict(GITHUB_REPOSITORY="example/repo", OC_SESSION_KEY=self.key,
+                   GITHUB_RUN_ID="101", GITHUB_RUN_ATTEMPT="1", OC_TRIGGER_ID="123", TARGET_NUMBER="42",
+                   GITHUB_OUTPUT=str(p / "out"), GITHUB_ENV=str(p / "env"), HOME=str(p),
+                   OC_NATIVE_SESSION_ID="ses_example", OC_SESSION_STATE_FILE=str(p / "state"),
+                   OC_PREVIOUS_SESSION_KEY="", OC_NEXT_SESSION_KEY="", OC_RUN_KEY="",
+                   NVIDIA_API_KEY="dummy-model-credential-not-for-archive-use",
+                   GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="url."+str(p / "remote")+".insteadOf",
+                   GIT_CONFIG_VALUE_0="https://github.com/example/repo.git")
+        self.enterContext(patch.dict(os.environ,env))
+
+        def upload(store, file, suffix):
+            i = len(self.blobs)+1
+            self.blobs[i] = file.read_bytes()
+            return dict(asset_id=i, sha256=v.digest(file), saved="today", expires_at=None)
+
+        def fetch(record, dest):
+            dest.write_bytes(self.blobs[record["asset_id"]])
+            if v.digest(dest) != record["sha256"]:
+                raise ValueError()
+        self.enterContext(patch.object(v.Store, "upload", upload))
+        self.enterContext(patch.object(v, "fetch_asset", fetch))
+
+    def test_runner_lost_after_heartbeat(self):
+        p = self.tmp
+        store = v.Store(p)
+        store.prepare()
+        os.environ.update(OC_RUN_KEY=str(p / "oc-run-key"), OC_SESSION_KEY="")
+        store.snapshot(self.plain, "heartbeat")
+        self.assertNotIn(b"private example", self.blobs[1])
+        os.environ.update(OC_SESSION_KEY=self.key, GITHUB_RUN_ID="102", OC_RUN_KEY="")
+        fresh = p / "runner"
+        fresh.mkdir()
+        other = v.Store(fresh)
+        other.prepare()
+        self.assertEqual(self.plain.read_bytes(), (fresh / "previous.json").read_bytes())
+        self.assertNotIn("private example", other.ledger.git("show", ":threads/42/latest.json"))
+        self.blobs[1] += b"tampered"
+        with self.assertRaises(ValueError):
+            v.Store(p / "damaged").prepare()
+
+    def test_identity_and_key_rotation(self):
+        p = self.tmp
+        store = v.Store(p)
+        os.environ["OC_SESSION_KEY"] = ""
+        with self.assertRaises(subprocess.CalledProcessError):
+            v.crypto("seal", self.item, self.plain, p / "bad")
+        os.environ["OC_SESSION_KEY"] = self.key
+        store.snapshot(self.plain, "final")
+        (p / "sealed").write_bytes(self.blobs[1])
+        with self.assertRaises(subprocess.CalledProcessError):
+            v.crypto("open", dict(self.item,issue=43), p / "sealed", p / "wrong")
+        os.environ["OC_NEXT_SESSION_KEY"] = self.key+"-new"
+        store.rotate()
+        os.environ.update(OC_SESSION_KEY=self.key+"-new", OC_NEXT_SESSION_KEY="")
+        store.prepare()
+        self.assertEqual(self.plain.read_bytes(), (p / "previous.json").read_bytes())
+        self.assertEqual(store.ledger.read("threads/42/latest.json")["asset_id"],2)
+
+    def test_concurrent_threads_and_binary(self):
+        left = v.Store(self.tmp)
+        right = v.Store(self.tmp / "other")
+        left.snapshot(self.plain, "final")
+        folder = right.tmp / "oc-public"
+        (folder / "deliverables").mkdir(parents=True)
+        (folder / "deliverables/output.bin").write_bytes(b"\x00\xff\x80")
+        (folder / "run.json").write_text('{"deliverables":1,"agent_outcome":"success"}')
+        os.environ.update(TARGET_NUMBER="43")
+        right.delivery()
+        self.assertTrue(right.ledger.read("threads/42/latest.json"))
+        self.assertEqual(right.ledger.read("tasks/43-101-1.json")["deliveries"][0]["asset_id"],2)
+        archive = self.tmp / "delivery.zip"
+        archive.write_bytes(self.blobs[2])
+        with zipfile.ZipFile(archive) as z:
+            self.assertEqual(z.read("output.bin"), b"\x00\xff\x80")
+
     def test_verified_delete_only(self):
-        with TemporaryDirectory() as tmp, patch.dict(os.environ, {
-            "GITHUB_REPOSITORY": "example/repo", "GITHUB_OUTPUT": tmp + "/output",
-            "OC_SESSION_KEY": "test-only-material-for-an-archive",
-            "OC_PREVIOUS_SESSION_KEY": "", "NVIDIA_API_KEY": ""
-        }):
-            folder = Path(tmp)
-            source = json.dumps({"info": {"id": "ses_test"}, "messages": [{"text": "private example"}]}).encode()
-            old = dict(id=1, name="opencode-native-session-42-ses_test", workflow_run=dict(id=25, head_branch="main"))
-            new = dict(id=2, name="oc-vault-v1-1-35-1")
-            current = dict(old, id=3, name="opencode-native-session-42-ses_another-id-sealed-12")
-            vault.artifacts = lambda repo: [old, new, current]
-            deleted = []
-            vault.gh = lambda *args: deleted.append(args)
-            def download(repo, artifact, dest):
-                with zipfile.ZipFile(dest, "w") as archive:
-                    if artifact == 1:
-                        archive.writestr("session.json", source)
-                    else:
-                        archive.writestr("r25-ses_test.ocenc", payload)
-            vault.download = download
-            vault.stage("example/repo", 1, folder)
-            self.assertEqual((folder / "output").read_text().splitlines(), ["count=1", "retained=0"])
-            sealed = (folder / "encrypted/r25-ses_test.ocenc").read_bytes()
-            self.assertNotIn(b"private example", sealed)
-            payload = sealed[:-1] + bytes([sealed[-1] ^ 1])
-            with self.assertRaises(subprocess.CalledProcessError):
-                vault.verify_and_remove("example/repo", folder, 2)
-            self.assertEqual(deleted, [])
-            payload = sealed
-            vault.verify_and_remove("example/repo", folder, 2)
-            self.assertEqual(deleted, [("--method","DELETE","/repos/example/repo/actions/artifacts/1")])
-            vault.lookup("example/repo", 25, "ses_test", folder / "restored")
-            self.assertEqual((folder / "restored").read_bytes(), sealed)
+        store = v.Store(self.tmp)
+        old = dict(id=1,name="opencode-native-session-42-ses_example",expired=False,
+                   expires_at="tomorrow",workflow_run=dict(id=101,head_branch="other"))
+        def download(path, dest):
+            with zipfile.ZipFile(dest, "w") as z:
+                z.write(self.plain, "session.json")
+        with patch.object(v,"pages",return_value=[{"artifacts":[old]}]), patch.object(v,"download",download), \
+             patch.object(v,"gh") as gh, patch.object(v,"legacy_map",return_value={}):
+            with patch.object(v,"fetch_asset",side_effect=ValueError()):
+                with self.assertRaises(RuntimeError):
+                    v.migrate(store,True)
+                gh.assert_not_called()
+            v.migrate(store,True)
+            gh.assert_called_once_with("-X","DELETE","/repos/example/repo/actions/artifacts/1")
+
+    def test_searchable_knowledge(self):
+        good = dict(project="SnapDragon", tags=["CI"], lesson="Confirmed stable deployment", evidence="https://github.com/example/repo")
+        self.assertEqual(good, v.validate_lesson(good))
+        with self.assertRaises(ValueError):
+            v.validate_lesson(dict(good,evidence="https://example.org/?token=test"))
 
 
 if __name__ == "__main__":

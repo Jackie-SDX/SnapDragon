@@ -80,6 +80,7 @@ fi
 
 while IFS=$'\t' read -r id user created body_encoded; do
   [[ -n "$id" ]] || continue
+  if [[ -n "${OC_TRIGGER_TIME:-}" && "$created" > "$OC_TRIGGER_TIME" ]]; then continue; fi
   body="$(printf '%s' "$body_encoded" | base64 -d 2>/dev/null || true)"
   start="$(( $(wc -l < "$full") + 1 ))"
   {
@@ -106,6 +107,7 @@ if [[ "$is_pr" == "true" ]]; then
   fi
   while IFS=$'\t' read -r id user created body_encoded; do
     [[ -n "$id" ]] || continue
+    if [[ -n "${OC_TRIGGER_TIME:-}" && "$created" > "$OC_TRIGGER_TIME" ]]; then continue; fi
     body="$(printf '%s' "$body_encoded" | base64 -d 2>/dev/null || true)"
     start="$(( $(wc -l < "$full") + 1 ))"
     {

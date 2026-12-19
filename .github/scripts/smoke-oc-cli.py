@@ -61,7 +61,7 @@ def smoke(tmp, port):
                GITHUB_ENV=str(tmp / "env"), GITHUB_REPOSITORY="test/example", GITHUB_RUN_ID="42",
                OC_SESSION_BRANCH="oc/session-42", TARGET_NUMBER="42", OPENCODE_AGENT_TIMEOUT_MINUTES="2",
                MODEL="nvidia/" + model, NVIDIA_API_KEY="temporary-loopback-fixture-only",
-               OC_COMMAND_TEXT="First fixture turn", OC_RESTORE_KEYS=str(tmp / "keys"))
+               OC_COMMAND_TEXT="Build the fixture package", OC_SESSION_KEY="dedicated-fixture-key-32-bytes-long", OC_RESTORE_KEYS=str(tmp / "keys"))
     (tmp / "home/.opencode").mkdir(parents=True)
 
     def run(*args):
@@ -81,6 +81,7 @@ def smoke(tmp, port):
     # Simulate an older work branch. Replaying its stale profile would silently
     # override corrections on main.
     (root / ".opencode/memory.md").write_text("Obsolete fixture preferences")
+    (root / ".opencode/instructions.md").write_text("Legacy runner instructions")
     run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "old branch")
     run("git", "checkout", "-q", "main")
     (root / ".opencode/memory.md").write_text("# Profile fixture\n\nDistinctive memory on main.\n")
@@ -97,9 +98,16 @@ def smoke(tmp, port):
     run("node", crypto, "prepare", env["OC_RESTORE_KEYS"])
     run("node", crypto, "open", tmp / "session.ocenc", tmp / "recovered.json")
     env.update(XDG_DATA_HOME=str(tmp / "fresh-data"), XDG_STATE_HOME=str(tmp / "fresh-state"),
-               OC_NATIVE_SESSION_EXPORT_FILE=str(tmp / "recovered.json"), OC_COMMAND_TEXT="Second fixture turn",
-               OC_PREVIOUS_PHASE="working", OC_PREVIOUS_STATUS="active")
+               OC_NATIVE_SESSION_EXPORT_FILE=str(tmp / "recovered.json"), OC_COMMAND_TEXT="hi",
+               OC_PREVIOUS_PHASE="completed", OC_PREVIOUS_STATUS="complete")
+    (tmp / "oc-thread-delta.md").write_text("Stale command to resume the old job")
+    env["OC_ISSUE_CONTEXT_SEED_FILE"] = str(tmp / "oc-thread-delta.md")
     second = turn(2)
+    latest = requests[-1]["messages"][-1]
+    assert latest["role"] == "user" and latest["content"].strip() == "hi", latest
+    assert "Stale command" not in str(requests[-1]["messages"])
+    assert requests[-1]["tools"] and "Build the fixture package" in str(requests[-1]["messages"])
+    assert "Only the latest" in str(requests[-1]["messages"])
     for request in requests:
         check_model(request)
         messages = request["messages"]

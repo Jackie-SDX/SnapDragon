@@ -1,68 +1,81 @@
-// Only sealed bytes leave the runner. Bind a session to its thread, run and ID.
-// The worker gets a key for this particular restore, never the dedicated master.
-import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto'
+// A disposable worker receives a run-scoped key. Only setup and maintenance
+// steps have the dedicated root. V1 decryption exists for migration alone.
+import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 
 const [mode, input, output] = process.argv.slice(2)
 const e = process.env
-const purpose = e.OC_ARCHIVE_PURPOSE || 'session'
-const id = e.OC_NATIVE_SESSION_ID
+const repo = e.GITHUB_REPOSITORY
+const target = e.TARGET_NUMBER
 const run = e.OC_NATIVE_SESSION_RUN_ID
-const context = Buffer.from(JSON.stringify(['snapdragon/v1', purpose, e.GITHUB_REPOSITORY, e.TARGET_NUMBER, run, id]))
-const save = (file, bytes) => writeFileSync(file, bytes, {mode: 0o600, flag: 'wx'})
-const derive = secret => Buffer.from(hkdfSync('sha256', secret, 'SnapDragon Actions recovery v1', context, 32))
-const keys = () => [...new Set([e.OC_SESSION_KEY, e.NVIDIA_API_KEY, e.OC_PREVIOUS_SESSION_KEY]
-  .filter(k => k && k.length >= 24))].map(derive)
-const magic = Buffer.from('OCS1')
-function check(data) {
-  if (purpose === 'session') {
-    const json = JSON.parse(data)
-    if (json.info?.id !== id || !Array.isArray(json.messages) || !json.messages.length) throw Error()
-  }
+const sid = e.OC_NATIVE_SESSION_ID
+const pack = (...args) => Buffer.from(JSON.stringify(args))
+const scope = pack('snapdragon/v2', 'session', repo, target, run)
+const save = (file, bytes) => writeFileSync(file, bytes, {mode:0o600,flag:'wx'})
+function kid(root) {
+  if (!root || root.length < 32) throw Error()
+  return createHash('sha256').update('oc-session-key/v2:').update(root).digest('hex').slice(0,24)
 }
-function open(data, key) {
-  if (!data.subarray(0, 4).equals(magic)) throw Error()
-  const dec = createDecipheriv('aes-256-gcm', key, data.subarray(4, 16))
-  dec.setAAD(context)
-  dec.setAuthTag(data.subarray(16, 32))
-  return gunzipSync(Buffer.concat([dec.update(data.subarray(32)), dec.final()]))
+function derive(root) {
+  return {id:kid(root), key:Buffer.from(hkdfSync('sha256',root,'SnapDragon Actions recovery v2',scope,32)).toString('hex')}
 }
-
-try {
-  if (!e.GITHUB_REPOSITORY || !/^[1-9]\d*$/.test(e.TARGET_NUMBER) ||
-      !/^[1-9]\d*$/.test(run) || !/^ses_[\w-]+$/.test(id)) throw Error()
-  if (mode === 'prepare') {
-    const material = keys()
-    if (!material.length) throw Error()
-    save(input, Buffer.concat(material))
-  } else if (mode === 'seal') {
-    const data = readFileSync(input)
-    check(data)
-    const key = keys()[0]
+function writer() {
+  if (e.OC_SESSION_KEY) return derive(e.OC_SESSION_KEY)
+  const scoped = JSON.parse(readFileSync(e.OC_RUN_KEY))
+  if (scoped.scope !== scope.toString()) throw Error()
+  return scoped
+}
+function check(bytes) {
+  const json = JSON.parse(bytes)
+  if (json.info?.id !== sid || !Array.isArray(json.messages) || !json.messages.length) throw Error()
+}
+function decrypt(data, offset, key, aad) {
+  const dec = createDecipheriv('aes-256-gcm',key,data.subarray(offset,offset+12))
+  dec.setAAD(aad)
+  dec.setAuthTag(data.subarray(offset+12,offset+28))
+  const bytes = gunzipSync(Buffer.concat([dec.update(data.subarray(offset+28)),dec.final()]))
+  check(bytes)
+  return bytes
+}
+function open(data, material) {
+  const id = data.subarray(4,28).toString()
+  if (data.subarray(0,4).toString() !== 'OCS2' || id !== material.id) throw Error()
+  return decrypt(data,28,Buffer.from(material.key,'hex'),pack(scope.toString(),sid,id))
+}
+function main() {
+  if (mode === 'id') return console.log(kid(e.OC_SESSION_KEY))
+  if (!repo || !/^[1-9]\d*$/.test(target) || !/^[1-9]\d*$/.test(run)) throw Error()
+  if (mode === 'prepare') return save(input,JSON.stringify({...derive(e.OC_SESSION_KEY),scope:scope.toString()}))
+  if (!/^ses_[\w-]+$/.test(sid)) throw Error()
+  const bytes = readFileSync(input)
+  if (mode === 'seal') {
+    check(bytes)
+    const {id,key} = writer()
     const iv = randomBytes(12)
-    const enc = createCipheriv('aes-256-gcm', key, iv)
-    enc.setAAD(context)
-    const body = Buffer.concat([enc.update(gzipSync(data)), enc.final()])
-    const archive = Buffer.concat([magic, iv, enc.getAuthTag(), body])
-    if (!open(archive, key).equals(data)) throw Error()
-    save(output, archive)
-  } else if (mode === 'open') {
-    const data = readFileSync(input)
-    const material = readFileSync(e.OC_RESTORE_KEYS)
-    let plain
-    for (let i = 0; i < material.length; i += 32) {
-      try { plain = open(data, material.subarray(i, i+32)); break } catch { /* next rotation key */ }
+    const enc = createCipheriv('aes-256-gcm',Buffer.from(key,'hex'),iv)
+    enc.setAAD(pack(scope.toString(),sid,id))
+    const body = Buffer.concat([enc.update(gzipSync(bytes,{level:3})), enc.final()])
+    const sealed = Buffer.concat([Buffer.from('OCS2'+id),iv,enc.getAuthTag(),body])
+    if (!open(sealed,{id,key}).equals(bytes)) throw Error()
+    save(output,sealed)
+  } else if (mode === 'open' && bytes.subarray(0,4).toString() === 'OCS1') {
+    const aad = pack('snapdragon/v1','session',repo,target,run,sid)
+    for (const root of [e.OC_SESSION_KEY,e.OC_PREVIOUS_SESSION_KEY,e.OC_LEGACY_SESSION_KEY]) {
+      if (!root) continue
+      const key = Buffer.from(hkdfSync('sha256',root,'SnapDragon Actions recovery v1',aad,32))
+      let data
+      try { data = decrypt(bytes,4,key,aad) } catch { continue }
+      return save(output,data)
     }
-    if (!plain) throw Error()
-    check(plain)
-    save(output, plain)
-  } else if (mode === 'legacy') {
-    const data = readFileSync(input)
-    check(data)
-    save(output, data)
+    throw Error()
+  } else if (mode === 'open') {
+    const id = bytes.subarray(4,28).toString()
+    const root = [e.OC_SESSION_KEY,e.OC_PREVIOUS_SESSION_KEY,e.OC_NEXT_SESSION_KEY].find(k => k && kid(k) === id)
+    save(output,open(bytes,root ? derive(root) : writer()))
   } else throw Error()
-} catch {
-  console.error('OpenCode archive operation failed. Check the session identity, export and recovery key.')
+}
+try { main() } catch {
+  console.error('OpenCode archive failed. Check export, key ID and session identity.')
   process.exitCode = 1
 }

@@ -109,29 +109,6 @@ case "$cmd" in
   load)
     base="$(printenv BASE_REF || printf main)"
     expected_target="$(printenv OC_TARGET_REPO || true)"
-    target_repo="$(printenv OC_TARGET_REPO || true)"
-    target_base="$(printenv OC_TARGET_BASE || printf '%s' "$base")"
-    target_branch="$(printenv OC_TARGET_BRANCH || true)"
-    if [[ "$(printenv OC_NEW_SESSION_REQUEST || printf false)" == true ]]; then
-      now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-      fresh_suffix="$(date -u +%Y%m%d%H%M%S)-$(printenv GITHUB_RUN_ID || printf 0)-$(printenv GITHUB_RUN_ATTEMPT || printf 1)"
-      fresh_session_id="oc-$target-new-$fresh_suffix"
-      fresh_branch="oc/session-$target-new-$fresh_suffix"
-      json="$(jq -n --arg repo "$repo" --arg sid "$fresh_session_id" --arg base "$base" --arg target_repo "$target_repo" --arg target_base "$target_base" --arg target_branch "$target_branch" --arg now "$now" --argjson issue "$target" --arg branch "$fresh_branch" '{
-        schema_version:2,session_id:$sid,repository:$repo,issue:$issue,base_ref:$base,
-        active_branch:$branch,active_pr_number:0,active_pr_url:"",active_head_sha:"",
-        phase:"received",status:"new",state_revision:0,current_request:"",next_action:"classify request",
-        durable_work:false,target_repository:$target_repo,target_base:$target_base,target_branch:$target_branch,
-        last_verified_sha:"",native_session_id:"",native_session_run_id:null,
-        native_session_artifact:"",native_session_exported:false,created_at:$now,updated_at:$now
-      }')"
-      export_state "$json"
-      emit_env OC_SESSION_MEMORY_PERSISTED false
-      emit_env OC_SESSION_EXISTS false
-      echo "Started fresh /oc session $fresh_session_id on $fresh_branch"
-      exit 0
-    fi
-
     # State is control data. Only accept an exact bot marker on this thread.
     comments="$(comments_json)" || { echo "::error::Cannot read previous session state"; exit 1; }
     for marker in "$state_marker" "$legacy_marker"; do
@@ -148,7 +125,7 @@ case "$cmd" in
     json="$(jq -n --arg repo "$repo" --arg base "$base" --arg now "$now" --arg sid "oc-$target" --arg target_base "$base" --argjson issue "$target" '{
       schema_version:2,session_id:$sid,repository:$repo,issue:$issue,base_ref:$base,
       active_branch:"",active_pr_number:0,active_pr_url:"",active_head_sha:"",
-      phase:"received",status:"new",state_revision:0,current_request:"",next_action:"classify request",
+      phase:"received",status:"new",state_revision:0,current_request:"",next_action:"await owner request",
       durable_work:false,target_repository:"",target_base:$target_base,target_branch:"",
       last_verified_sha:"",native_session_id:"",native_session_run_id:null,
       native_session_artifact:"",native_session_exported:false,created_at:$now,updated_at:$now

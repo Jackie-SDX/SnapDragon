@@ -75,7 +75,7 @@ for dir in "${dirs[@]}"; do
   fi
   [[ -f "$dir/package.json" ]] || printf '{"name":"opencode-deps","private":true}\n' > "$dir/package.json"
   package_dir="$dir/node_modules/$plugin_package"
-  if (cd "$dir" && timeout --signal=TERM --kill-after=5s 60s npm install "$package_spec" --save-exact --ignore-scripts --no-audit --no-fund --no-progress --fetch-retries=1 --fetch-timeout=20000 --loglevel=error >/dev/null 2>&1) \
+  if (cd "$dir" && timeout --signal=TERM --kill-after=5s 60s npm install "$package_spec" --save-exact --prefer-offline --ignore-scripts --no-audit --no-fund --no-progress --fetch-retries=1 --fetch-timeout=20000 --loglevel=error >/dev/null 2>&1) \
      && [[ -f "$package_dir/package.json" ]]; then
     ok=$((ok + 1))
     if [[ "$pristine" == true && -z "$seed_dir" ]]; then seed_dir="$dir"; fi

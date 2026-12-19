@@ -11,7 +11,7 @@ jobs:
 
     concurrency:
       group: oc-agent-${{ github.repository }}-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
-      cancel-in-progress: false
+      queue: max
     if: |
       github.event.comment.user.type == 'User' &&
       github.event.comment.user.login == github.repository_owner &&
@@ -132,18 +132,31 @@ jobs:
             printf 'digest=%s\n' "$digest"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Restore CLI and npm download cache
+        continue-on-error: true
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: |
+            ${{ runner.temp }}/oc-cache
+            ~/.npm/_cacache
+          key: oc-${{ runner.os }}-${{ runner.arch }}-${{ steps.opencode_release.outputs.version }}-${{ steps.opencode_release.outputs.digest }}
+
       - name: Install verified OpenCode release
         shell: bash
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
-          curl -fsSL --retry 4 --retry-all-errors --connect-timeout 5 --max-time 120 "${{ steps.opencode_release.outputs.url }}" -o "$tmp/opencode.tar.gz"
           digest="${{ steps.opencode_release.outputs.digest }}"
           digest="${digest#sha256:}"
-          echo "$digest  $tmp/opencode.tar.gz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/oc-cache"
+          archive="$RUNNER_TEMP/oc-cache/opencode.tar.gz"
+          if ! echo "$digest  $archive" | sha256sum --check --status 2>/dev/null; then
+            curl -fsSL --retry 4 --retry-all-errors --connect-timeout 5 --max-time 120 "${{ steps.opencode_release.outputs.url }}" -o "$archive"
+          fi
+          echo "$digest  $archive" | sha256sum --check -
           mkdir -p "$tmp/extract"
-          tar -xzf "$tmp/opencode.tar.gz" -C "$tmp/extract"
+          tar -xzf "$archive" -C "$tmp/extract"
           binary="$(find "$tmp/extract" -type f -name opencode -perm -u+x | head -n 1)"
           [[ -n "$binary" ]] || exit 1
           install -Dm755 "$binary" "$HOME/.opencode/bin/opencode"
@@ -153,25 +166,13 @@ jobs:
         shell: bash
         run: echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
 
-      - name: Prepare on-demand recovery and restore unfinished work
-        if: env.OC_NATIVE_SESSION_ID != '' && env.OC_NATIVE_SESSION_RUN_ID != '' && env.OC_NATIVE_SESSION_ARTIFACT != ''
-        continue-on-error: true
+      - name: Verify and restore the thread conversation
+        id: recovery
         env:
           OC_SESSION_KEY: ${{ secrets.OC_SESSION_KEY }}
           OC_PREVIOUS_SESSION_KEY: ${{ secrets.OC_PREVIOUS_SESSION_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-        run: |
-          set -euo pipefail
-          export OC_RESTORE_KEYS="$RUNNER_TEMP/oc-restore-keys"
-          node .github/scripts/oc-archive.mjs prepare "$OC_RESTORE_KEYS"
-          echo "OC_RESTORE_KEYS=$OC_RESTORE_KEYS" >> "$GITHUB_ENV"
-          source .github/scripts/oc-native-session-policy.sh
-          if oc_should_restore_native_session "$OC_PREVIOUS_PHASE" "$OC_PREVIOUS_STATUS"; then
-            path="$(bash .github/scripts/recover-oc-session.sh)"
-            echo "OC_NATIVE_SESSION_EXPORT_FILE=$path" >> "$GITHUB_ENV"
-          else
-            echo "Starting fresh with the durable handoff. Full history remains available on demand."
-          fi
+          OC_NEXT_SESSION_KEY: ${{ secrets.OC_NEXT_SESSION_KEY }}
+        run: python3 .github/scripts/oc-vault.py prepare
 
       - name: Bootstrap Composio MCP bridge
         continue-on-error: true
@@ -198,29 +199,14 @@ jobs:
         shell: bash
         run: MODEL="nvidia/$(cat .github/scripts/nvidia-model)" bash .github/scripts/run-opencode-attempt.sh "$ATTEMPT"
 
-      - name: Seal native recovery file
-        id: seal
+      - name: Commit verified native recovery point
+        id: upload
         if: always() && steps.attempt_1.outputs.native_session_export_file != ''
         continue-on-error: true
         env:
-          OC_SESSION_KEY: ${{ secrets.OC_SESSION_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           OC_NATIVE_SESSION_ID: ${{ steps.attempt_1.outputs.native_session_id }}
-          OC_NATIVE_SESSION_RUN_ID: ${{ github.run_id }}
           EXPORT: ${{ steps.attempt_1.outputs.native_session_export_file }}
-        run: node .github/scripts/oc-archive.mjs seal "$EXPORT" "$RUNNER_TEMP/session.ocenc"
-
-      - name: Save encrypted recovery file
-        id: upload
-        if: always() && steps.seal.outcome == 'success'
-        continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: ${{ steps.attempt_1.outputs.native_session_artifact }}
-          path: ${{ runner.temp }}/session.ocenc
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 90
+        run: python3 .github/scripts/oc-vault.py final "$EXPORT"
 
       - name: Prepare public deliverables and run record
         id: record
@@ -232,6 +218,12 @@ jobs:
           OC_VERSION: ${{ steps.opencode_release.outputs.version }}
           ATTEMPT_SECONDS: ${{ steps.attempt_1.outputs.attempt_elapsed_seconds }}
         run: node .github/scripts/oc-deliverables.mjs
+
+      - name: Archive deliverables and index task
+        id: delivery
+        if: always() && steps.record.outcome == 'success' && steps.attempt_1.outputs.agent_outcome != ''
+        continue-on-error: true
+        run: python3 .github/scripts/oc-vault.py delivery
 
       - name: Upload public deliverables and run record
         id: public
@@ -255,9 +247,11 @@ jobs:
           OC_VERIFIED_CHECKPOINT: ${{ steps.attempt_1.outputs.verified_checkpoint }}
           OC_DURABLE_WORK: ${{ steps.attempt_1.outputs.durable_work }}
           OC_NATIVE_SESSION_ID: ${{ steps.attempt_1.outputs.native_session_id }}
-          OC_NATIVE_SESSION_ARTIFACT: ${{ steps.attempt_1.outputs.native_session_artifact }}
-          OC_UPLOAD_VERIFIED: ${{ steps.upload.outcome == 'success' && steps.upload.outputs.artifact-id != '' }}
+          OC_NATIVE_SESSION_ARTIFACT: release-asset-${{ steps.upload.outputs.asset }}
+          OC_UPLOAD_VERIFIED: ${{ steps.upload.outputs.verified == 'true' }}
           OC_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          OC_DELIVERY_READY: ${{ steps.delivery.outcome == 'success' }}
+          OC_RESTORE_FAILED: ${{ steps.recovery.outcome == 'failure' }}
           OC_PUBLIC_READY: ${{ steps.public.outcome == 'success' }}
         run: bash .github/scripts/post-oc-result.sh
 
@@ -269,10 +263,11 @@ jobs:
           PHASE: ${{ steps.report.outputs.phase }}
           RESULT_PUBLISHED: ${{ steps.report.outputs.published }}
           MEMORY_PERSISTED: ${{ steps.report.outputs.memory_persisted }}
+          STORE_READY: ${{ steps.delivery.outcome == 'success' && steps.upload.outputs.verified == 'true' }}
           FINAL_RESPONSE_CAPTURED: ${{ steps.report.outputs.captured }}
         run: |
           set -euo pipefail
-          if [[ "$ATTEMPT" == success && "$A1" == success && "$PHASE" == completed &&
+          if [[ "$STORE_READY" == true && "$ATTEMPT" == success && "$A1" == success && "$PHASE" == completed &&
                 "$RESULT_PUBLISHED" == true && "$MEMORY_PERSISTED" == true && "$FINAL_RESPONSE_CAPTURED" == true ]]; then
             exit 0
           fi

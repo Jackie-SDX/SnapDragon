@@ -14,10 +14,11 @@ json="$(jq -c --arg head "$head" --arg checkpoint "$checkpoint" \
     .phase = (env.OC_SESSION_PHASE // .phase)
     | .status = (env.OC_SESSION_STATUS // .status)
     | .milestone = (env.OC_SESSION_MILESTONE // .milestone)
-    | .last_processed_comment_id = (env.OC_TRIGGER_ID // .last_processed_comment_id)
+    | .trigger_id = env.OC_TRIGGER_ID
+    | if .milestone == "finished" then .last_processed_comment_id = (env.OC_TRIGGER_ID // .last_processed_comment_id) else . end
     | .next_action = (env.OC_SESSION_NEXT_ACTION // .next_action)
     | .last_run_id = env.GITHUB_RUN_ID
-    | .current_request = (if $request != "" and (env.OC_REQUEST_MODE // "request" | . == "request" or . == "new")
+    | .current_request = (if $request != ""
         then $request[:1500] else (.current_request // "") end)
     | .handoff = (if $handoff != "" then $handoff[:3000] else (.handoff // "") end)
     | .active_branch = (env.OC_SESSION_BRANCH // .active_branch)
