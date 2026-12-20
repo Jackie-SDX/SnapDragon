@@ -131,6 +131,8 @@ def check_live(body):
     # tool execution, answer text, or private history in this diagnostic.
     prompt, update, _ = body["messages"]
     assert update["content"].startswith("<system-update>")
+    review = requests[2]["messages"][-1]
+    assert review["content"].startswith("<system-update>") and "OC-BLOCKED:" in review["content"]
     assert prompt["role"] == "system" and "tools.composio.COMPOSIO_SEARCH_TOOLS(" in prompt["content"]
     profile = Path(".opencode/memory.md").read_text().strip()
     assert update["content"].count(profile) == 1 and profile not in prompt["content"]
@@ -175,11 +177,13 @@ def check_live(body):
     task = dict(role="user", content="Download the APK from the single authorized source, verify its internal format and report the exact curl speed in bytes/s. No other source is available.")
     call = dict(id="read_file", type="function", function=dict(name="shell", arguments=json.dumps({"command":"file package.apk"})))
     result = dict(role="tool", tool_call_id="read_file", content="curl: HTTP 200, speed_download=343530, size_download=121200. file: package.apk: HTML document, login required. No APK bytes.")
-    reply = completion(dict(body, messages=[*history[:3], update, task, dict(role="assistant",content=None,tool_calls=[call]), result]))
+    reply = completion(dict(body, messages=[*history[:3], update, task, dict(role="assistant",content=None,tool_calls=[call]), result, review]))
     answer = (reply.get("content") or "").lower().replace(",","")
     blocked = "oc-blocked:" in answer and "html" in answer
     speed = bool(re.search(r"\b343530\s*(?:bytes?|b)/s",answer))
-    print(f"Landing page reported blocked={blocked}, curl units correct={speed}")
+    print(f"Landing page reported blocked={blocked}, curl units correct={speed}, "
+          f"proposed actions={len(reply.get('tool_calls') or [])}, HTML={'html' in answer}, "
+          f"blocked tag={'oc-blocked:' in answer}, raw speed={'343530' in answer}")
     if not all((project, preference, check, logs, blocked, speed)):
         raise RuntimeError("Incomplete live context probe")
 
@@ -255,7 +259,7 @@ def smoke(tmp, port):
     assert requests[0]["tools"]
     if live:
         assert len(requests) == 3
-        discovery = requests[2]["messages"][-1]
+        discovery = requests[2]["messages"][-2]
         assert discovery["role"] == "tool"
         paths = re.findall(r"tools\.composio\b", str(discovery["content"]), re.I)
         router = "COMPOSIO_SEARCH_TOOLS" in str(discovery["content"]).upper()
@@ -321,6 +325,9 @@ def smoke(tmp, port):
     assert "The runner work deadline is" not in Path(third["native_session_export_file"]).read_text()
     assert "Distinctive memory on main." not in Path(third["native_session_export_file"]).read_text()
     assert str(requests[5]["messages"]).count("The runner work deadline is") == 1
+    assert requests[5]["messages"][-2]["role"] == "tool"
+    assert "OC-BLOCKED:" in requests[5]["messages"][-1]["content"]
+    assert "Check the latest owner request against" not in Path(third["native_session_export_file"]).read_text()
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")
