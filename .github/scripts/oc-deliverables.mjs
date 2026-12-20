@@ -9,7 +9,7 @@ const output = process.argv[2] || path.join(e.RUNNER_TEMP, 'oc-public')
 fs.mkdirSync(output, {mode:0o700})
 const secrets = ['NVIDIA_API_KEY','UNIVERSAL_TOKEN','OPENCODE_API_KEY','COMPOSIO_API_KEY','GH_TOKEN','GITHUB_TOKEN']
   .map(k => e[k]).filter(Boolean)
-const pattern = /(?:nvapi-|gh[pousr]_|github_pat_|sk-|comp_|opencode_|AIza)[\w-]{20,}|Bearer\s+\S{12,}|-----BEGIN (?:\w+ )?PRIVATE KEY-----/
+const overlap = Math.max(1, ...secrets.map(value => value.length))
 function seconds(file) {
   const src = path.join(e.RUNNER_TEMP,file)
   if (!fs.existsSync(src)) return null
@@ -17,7 +17,7 @@ function seconds(file) {
   return Number.isSafeInteger(value) && value >= 0 ? value : null
 }
 const files = []
-let count = 0
+let count = 0, omitted = 0
 async function collect(dir) {
   if (!fs.lstatSync(dir).isDirectory()) throw Error('Invalid deliverable directory')
   for (const child of fs.readdirSync(dir,{withFileTypes:true})) {
@@ -29,14 +29,21 @@ async function collect(dir) {
     fs.mkdirSync(path.dirname(dest),{recursive:true})
     fs.copyFileSync(file,dest,fs.constants.COPYFILE_EXCL)
     const sha = createHash('sha256')
-    let tail = ''
+    let tail = '', containsToken = false
     for await (const bytes of fs.createReadStream(dest)) {
       sha.update(bytes)
       const chunk = tail + bytes.toString('latin1')
-      if (pattern.test(chunk) || secrets.some(secret => chunk.includes(secret))) {
-        throw Error('Potential credential in generated files. Public upload stopped.')
+      if (secrets.some(secret => chunk.includes(secret))) {
+        containsToken = true
+        break
       }
-      tail = chunk.slice(-4096)
+      tail = chunk.slice(-overlap)
+    }
+    if (containsToken) {
+      fs.unlinkSync(dest)
+      omitted++
+      console.warn('::warning::Omitted a file containing a runner token. Packaging the remaining files.')
+      continue
     }
     files.push([path.relative(root,file),sha.digest('hex')])
     count++
@@ -50,5 +57,5 @@ fs.writeFileSync(path.join(output,'run.json'), JSON.stringify({
   agent_outcome:e.A1 || 'not_started', termination:e.TERMINATION_REASON || 'setup_failed',
   setup_seconds:seconds('oc-setup-seconds'), first_event_seconds:seconds('oc-first-event-seconds'),
   delivery_digest:count ? createHash('sha256').update(JSON.stringify(files.sort())).digest('hex') : null,
-  attempt_seconds:Number(e.ATTEMPT_SECONDS || 0), deliverables:count
+  attempt_seconds:Number(e.ATTEMPT_SECONDS || 0), deliverables:count, omitted
 }, null, 2) + '\n')

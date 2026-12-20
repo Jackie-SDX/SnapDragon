@@ -65,7 +65,7 @@ oc_unstage_oversize_files() {
   local dir="${1:-.}"
   local limit="${OC_CHECKPOINT_MAX_FILE_BYTES:-5000000}"
   local artifact_dir="${OC_GENERATED_ARTIFACT_DIR:-${RUNNER_TEMP:-/tmp}/oc-generated}/files"
-  local rel size dest scan_status
+  local rel size dest
   [[ "$limit" =~ ^[0-9]+$ ]] || limit=5000000
   local -a staged_paths=()
   mapfile -d '' -t staged_paths < <(git -C "$dir" diff --cached --name-only -z --diff-filter=AMR)
@@ -76,30 +76,45 @@ oc_unstage_oversize_files() {
     (( size > limit )) || continue
     dest="$artifact_dir/$rel"
     mkdir -p "$(dirname "$dest")"
-    if grep -Eq '(nvapi-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)' "$dir/$rel"; then
-      echo "::warning title=Large file excluded from artifact::$rel exceeded the Git checkpoint limit and matched a credential pattern; it was not copied to the Actions artifact."
+    # The public packaging step handles these like all other outputs.
+    if cp -p -- "$dir/$rel" "$dest"; then
+      echo "::warning title=Large checkpoint file moved to artifact::File exceeds the $limit-byte Git checkpoint limit."
     else
-      scan_status=$?
-      if (( scan_status == 1 )); then
-        if cp -p -- "$dir/$rel" "$dest"; then
-          echo "::warning title=Large checkpoint file moved to artifact::$rel ($size bytes) exceeds the $limit-byte Git checkpoint limit; preserved in the short-lived Actions artifact."
-        else
-          echo "::warning title=Large checkpoint file skipped::$rel ($size bytes) exceeds the Git checkpoint limit and could not be copied to the artifact."
-        fi
-      else
-        echo "::warning title=Large file excluded from artifact::$rel exceeded the Git checkpoint limit and could not be scanned for credentials; it was not copied to the Actions artifact."
-      fi
+      echo "::warning title=Large checkpoint file skipped::Could not copy file to the artifact."
     fi
     git -C "$dir" reset -q -- "$rel" >/dev/null 2>&1 || true
   done
 }
 
-# Stops publication when the staged tree contains structures that must never
-# be staged or published: nested Git repositories (mode 160000 gitlinks) and
-# temporary/test directories such as .octmp/. Also refuses high-confidence
-# secret material. Runs `git add -A` itself so the check is authoritative, and
-# unstages everything when it refuses.
-#
+# Match exact runner tokens in staged blobs only. A PEM label in a library
+# is ordinary content. Keep the tokens out of argv and the logs.
+oc_unstage_runner_tokens() {
+  local dir="$1" key status matches
+  local -a tokens=() paths=()
+  for key in NVIDIA_API_KEY UNIVERSAL_TOKEN OPENCODE_API_KEY COMPOSIO_API_KEY GH_TOKEN GITHUB_TOKEN; do
+    [[ -z "${!key:-}" ]] || tokens+=("${!key}")
+  done
+  (( ${#tokens[@]} )) || return 0
+  mapfile -d '' -t paths < <(git -C "$dir" diff --cached --name-only -z --diff-filter=ACMRT)
+  (( ${#paths[@]} )) || return 0
+  local offset
+  matches="$(mktemp)" || return 1
+  for ((offset=0; offset<${#paths[@]}; offset+=256)); do
+    if printf '%s\n' "${tokens[@]}" | git -C "$dir" --literal-pathspecs grep --cached --no-textconv -F -l -z -f - -- "${paths[@]:offset:256}" >> "$matches"; then
+      continue
+    else
+      status=$?
+      if (( status != 1 )); then rm -f "$matches"; return 1; fi
+    fi
+  done
+  if [[ -s "$matches" ]]; then
+    git -C "$dir" --literal-pathspecs reset -q --pathspec-from-file="$matches" --pathspec-file-nul || { rm -f "$matches"; return 1; }
+    echo "::warning::Omitted staged files containing a runner token. Other changes will be checkpointed."
+  fi
+  rm -f "$matches"
+}
+
+# Stage the worktree, omitting transient files and keeping nested repo checks.
 # Usage: oc_guard_repo_publication [repo-dir]
 oc_guard_repo_publication() {
   local dir="${1:-.}"
@@ -126,12 +141,7 @@ oc_guard_repo_publication() {
     git -C "$dir" reset -q || true
     return 1
   fi
-  if git -C "$dir" diff --cached --binary | grep -Ei "(nvapi-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|opencode_[A-Za-z0-9_-]{20,}|comp_[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer[[:space:]]+[A-Za-z0-9._-]{20,}|-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----)" >/dev/null; then
-    echo "::error title=Secret material detected::Refusing to publish a staged diff containing a high-confidence credential pattern." >&2
-    git -C "$dir" reset -q || true
-    return 1
-  fi
-  return 0
+  oc_unstage_runner_tokens "$dir"
 }
 
 # Ensures a repository has the identity needed for committing.

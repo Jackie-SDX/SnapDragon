@@ -140,6 +140,10 @@ fi
 footer="[Run log]($GITHUB_SERVER_URL/$repo/actions/runs/$run_id)"
 if [[ "${OC_PUBLIC_READY:-false}" == true && "${OC_PUBLIC_ARTIFACT_ID:-}" =~ ^[0-9]+$ ]]; then
   count="$(jq -r '.deliverables' "$runner_temp/oc-public/run.json")"
+  omitted="$(jq -r '.omitted // 0' "$runner_temp/oc-public/run.json")"
+  if [[ "$omitted" =~ ^[1-9][0-9]*$ ]]; then
+    footer+=" · Omitted $omitted file(s) containing a runner token"
+  fi
   if [[ "$count" =~ ^[1-9][0-9]*$ ]]; then
     label="$count files"
     if [[ "$count" == 1 ]]; then label="1 file"; fi

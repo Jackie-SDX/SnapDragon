@@ -104,7 +104,7 @@ On older session branches the controller prioritizes the current playbook, profi
 
 The owner can use **Inspect** in recovery maintenance with an issue and run number to check tool-request counts for up to five recent turns in a verified snapshot. These pattern matches help diagnose missing checks. They cannot prove a successful read. **Logs** takes an issue number and checks linked log availability. Neither operation moves the restore point or prints transcript or log contents.
 
-**Public repository notice.** Live model reasoning, tool activity, replies, checkpoint branches, the profile, journal metadata, lessons and intended deliverables are public. Protect credentials and third-party data. Actions masking and file checks cannot guarantee secrecy.
+**Public repository notice.** Live model reasoning, tool activity, replies, checkpoint branches, the profile, journal metadata, lessons and intended deliverables are public. Protect credentials and third-party data. Checkpoint and delivery packaging ignore credential-shaped strings such as PEM labels in compiled libraries. A file containing an exact configured runner token is omitted while other files publish. These checks cannot detect unrelated credentials or secrets inside compressed data.
 
 ## Model settings and provider delays
 
