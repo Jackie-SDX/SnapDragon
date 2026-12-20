@@ -49,16 +49,21 @@ export default {
         event.system.push({text:'Reply with a short friendly greeting only. Omit project history and status reports.'})
         return
       }
-      event.system.push({text: [
-        'Follow the latest owner message. Interpret short corrections and references using the surrounding conversation. Keep the original question in scope.',
-        'Past assistant claims, session summaries, runner specifications and project restrictions can be stale. A finished project stays finished unless requested.',
-        'The runner is disposable. The conversation, cross-project profile, GitHub history and task journal persist.',
-        'Use the profile above for questions about the owner. Do not mistake a machine or project for a person.',
-        'Verify capability claims with relevant read-only checks. Never assume unlimited access or deny access without testing it.',
-        composio ? 'Composio is in the current tool catalog. Use execute and search({namespace:"composio"}) to discover connected operations.' : 'Check available tools and GitHub CLI before making any claim about access.',
-        'A greeting alone requires a short greeting and no actions. Never pick up an old task unless the newest message calls for it.',
+      // OpenCode renders a system update at the boundary of the new turn.
+      // Keep the owner message verbatim, including after compaction. Neither
+      // the reminder nor the shared profile is written to the native session.
+      const latest = event.messages.findLastIndex(m => m.role === 'user')
+      const update = [
+        'Current turn. Prior tasks and assistant claims are history. The next owner message sets the goal. Interpret corrections in context.',
+        'Your runner is fresh. Your native conversation, shared owner profile ($OC_MEMORY_FILE), GitHub history and project journal ($OC_KNOWLEDGE_DIR) persist.',
+        'When the question concerns the owner, use their actual preferences AND multiple projects from the shared profile. Separate the person from the last job and runner. Never generalize project restrictions.',
+        'When asked to check, use a relevant tool now. Verify access before claiming or denying it.',
+        composio ? 'Composio is live in execute via search({namespace:"composio"}).' : 'Check available tools and GitHub CLI.',
+        'For issue-wide run logs, start with shell: python3 "$OC_VAULT" logs NUMBER. Inspect the downloaded files and report coverage. Metadata alone cannot prove log contents.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.'
-      ].join(' ')})
+      ].join('\n')
+      if (latest >= 0) event.messages.splice(latest,0,{role:'system',content:[{type:'text',text:update}]})
+      else event.system.push({text:update})
     })
     ctx.session.hook('retry', async event => {
       if (event.model.providerID !== 'nvidia') return

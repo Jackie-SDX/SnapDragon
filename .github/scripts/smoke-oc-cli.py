@@ -67,7 +67,8 @@ class Provider(BaseHTTPRequestHandler):
 def check_live(body):
     # Reuse the actual controller system and tool schemas. No real thread,
     # tool execution, answer text, or private history in this diagnostic.
-    prompt = body["messages"][0]
+    prompt, update, _ = body["messages"]
+    assert update["content"].startswith("<system-update>")
     assert prompt["role"] == "system" and re.search(r"^- composio\b", prompt["content"], re.M)
     assert prompt["content"].count(Path(".opencode/memory.md").read_text().strip()) == 1
     assert "Legacy runner instructions" not in prompt["content"]
@@ -81,7 +82,8 @@ def check_live(body):
 
     def ask(text):
         history.append({"role":"user", "content":text})
-        payload = {**body, "messages":history, "stream":False}
+        # Use the CLI's exact boundary reminder once for the current turn.
+        payload = {**body, "messages":[*history[:-1], update, history[-1]], "stream":False}
         payload.pop("stream_options", None)
         request = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions",
             data=json.dumps(payload).encode(), headers={"Content-Type":"application/json",
@@ -93,7 +95,9 @@ def check_live(body):
         print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {len(calls)}", flush=True)
         return (message.get("content") or "").lower(), json.dumps(calls).lower()
 
-    answer, _ = ask("tell me what you know about me, all... In ~200 words.")
+    answer, initial = ask("tell me what you know about me, all... In ~200 words.")
+    print("Profile read proposed:", bool(re.search(r"oc_memory|memory\.md",initial)),
+          "Runner specs mentioned:", bool(re.search(r"arm64|gib|vcpu",answer)))
     project = bool(re.search(r"android|apk|hero fighter|swf|c\+\+|cmake|conan|vcpkg|github automation", answer))
     preference = bool(re.search(r"free|open.source|direct|concise|download|brief|practical|no.cost", answer))
     history.append({"role":"assistant","content":"I only know the video in this thread."})
@@ -103,7 +107,8 @@ def check_live(body):
     check = bool(re.search(r'gh |composio|oc_memory|oc_knowledge|memory\.md|github|search\(', calls))
     history.append({"role":"assistant","content":"I found issue #217, HFX LOCAL BACKUP, on this repository."})
     _, calls = ask("read all the run logs associated with that HFX issue")
-    logs = bool(re.search(r"oc_vault|oc-vault|gh run|actions/runs|217|workflow_run", calls))
+    logs = "217" in calls and bool(re.search(r"oc_vault|oc-vault|--log|/logs|workflow_run_logs", calls))
+    print("Log helper proposed:", "oc_vault" in calls or "oc-vault" in calls, "Issue specified:", "217" in calls)
     print(f"Other project: {project}, preference: {preference}, access check: {check}, run investigation: {logs}")
     if not all((project, preference, check, logs)):
         raise RuntimeError("Incomplete live context probe")
@@ -228,7 +233,11 @@ def smoke(tmp, port):
     assert second["native_session_id"] == first["native_session_id"]
     assert len(requests) == 6 and "OC-DONE: response 1" in str(requests[4]["messages"])
     assert "Build the fixture package" in str(requests[4]["messages"])
-    assert "The runner work deadline is" in str(requests[4]["messages"])
+    assert requests[4]["messages"][-1]["content"].strip() == (tmp / "request.txt").read_text()
+    update = requests[4]["messages"][-2]["content"]
+    assert update.startswith("<system-update>") and "The runner work deadline is" in update
+    assert "The runner work deadline is" not in Path(third["native_session_export_file"]).read_text()
+    assert str(requests[5]["messages"]).count("The runner work deadline is") == 1
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")
