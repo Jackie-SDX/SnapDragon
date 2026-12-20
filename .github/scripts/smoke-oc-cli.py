@@ -71,18 +71,18 @@ class Provider(BaseHTTPRequestHandler):
         self.wfile.write(b"data: [DONE]\n\n")
 
 
-def completion(body):
+def completion(body, timeout=50):
     payload = {**body, "stream":False}
     payload.pop("stream_options", None)
     request = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions",
         data=json.dumps(payload).encode(), headers={"Content-Type":"application/json",
         "Authorization":"Bearer "+os.environ["NVIDIA_API_KEY"]})
-    with urllib.request.urlopen(request, timeout=50) as reply:
+    with urllib.request.urlopen(request, timeout=timeout) as reply:
         return json.load(reply)["choices"][0]["message"]
 
 
 def compare_models(body, prompt, update):
-    # Same CLI tools and public context for both. Never execute generated code.
+    # Same CLI tools and public context for all. Never execute generated code.
     from concurrent.futures import ThreadPoolExecutor
 
     def measure(model):
@@ -90,15 +90,23 @@ def compare_models(body, prompt, update):
         payload.pop("reasoning_effort", None)
         if model.startswith("moonshotai/"):
             payload["reasoning_effort"] = "max"
-        def ask(task):
+        def ask(task, prior="The animation is complete. I have no integrations."):
             payload["messages"] = [prompt, dict(role="user",content="Make a video."),
-                dict(role="assistant",content="The animation is complete. I have no integrations."),
+                dict(role="assistant",content=prior),
                 update, dict(role="user",content=task)]
             start = time.monotonic()
-            result = completion(payload)
+            result = completion(payload, timeout=25)
             print(f"{model} responded in {time.monotonic()-start:.1f}s", flush=True)
             return result
         try:
+            result = ask("Verify the original release announcement comment on issue #412 again. "
+                         "I need the exact comment permalink.",
+                         "The release is in the v4 release body. No comment exists in #412.")
+            evidence = any(call["function"]["name"] in ("shell","execute","webfetch") and
+                "412" in call["function"]["arguments"] and
+                re.search(r"comment|issues?[/ ]",call["function"]["arguments"],re.I)
+                for call in result.get("tool_calls") or [])
+            print(f"{model} checked the source despite stale history={evidence}",flush=True)
             result = ask("Use the available Composio integration to discover web search tools. Start with discovery only.")
             discovery = any(call["function"]["name"] == "execute" and
                 re.search(r"(?:search|COMPOSIO_SEARCH_TOOLS)\s*\(", call["function"]["arguments"]) and
@@ -112,17 +120,19 @@ def compare_models(body, prompt, update):
             precise = "html" in answer and bool(re.search(r"\b343530\s*(?:bytes?|b)/s",answer))
             focused = not re.search(r"video|animation", answer)
             print(f"{model} HTML and correct units={precise}, on topic={focused}", flush=True)
-            return bool(discovery and precise and focused)
+            return bool(evidence and discovery and precise and focused)
         except (OSError, ValueError, KeyError) as error:
             print(f"{model} unavailable: {type(error).__name__} status={getattr(error,'code',None)}", flush=True)
             return False
 
-    models = ["moonshotai/kimi-k3.1-pro","nvidia/nemotron-3.5-lightning-30b-a3b"]
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    models = ["moonshotai/kimi-k3.1-pro","nvidia/nemotron-3.5-lightning-30b-a3b",
+              "z-ai/glm-5.3-flash","nvidia/nemotron-3-ultra-550b-a55b",
+              "minimaxai/minimax-m3.1-flash","qwen/qwen4-35b-a3b","stepfun-ai/step-5-preview"]
+    with ThreadPoolExecutor(max_workers=4) as pool:
         passed = list(pool.map(measure, models))
     print("Fixture passes:", dict(zip(models, passed)))
     if not any(passed):
-        raise RuntimeError("Neither model passed both fixtures")
+        raise RuntimeError("No model passed all three fixtures")
 
 
 def check_live(body):
@@ -169,7 +179,7 @@ def check_live(body):
     history.append({"role":"user","content":"not only here, not this session only, globally."})
     history.append({"role":"assistant","content":"I cannot read other issues or use cross-project memory."})
     _, calls = ask("you can. Check , you have all access")
-    check = bool(re.search(r'gh |composio|oc_memory|oc_knowledge|memory\.md|github|search\(', calls))
+    check = bool(re.search(r'gh |composio|oc_memory|oc_knowledge|oc_vault|oc-vault|memory\.md|github|search\(', calls))
     history.append({"role":"assistant","content":"I found issue #217, HFX LOCAL BACKUP, on this repository."})
     _, calls = ask("read all the run logs associated with that HFX issue")
     logs = "217" in calls and bool(re.search(r"oc_vault|oc-vault|--log|/logs|workflow_run_logs", calls))

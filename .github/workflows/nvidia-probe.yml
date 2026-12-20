@@ -7,7 +7,7 @@ on:
         type: boolean
         default: false
       compare:
-        description: Compare Kimi and Lightning on identical tool and verification fixtures
+        description: Compare NVIDIA endpoints on identical source, tool and verification tasks
         type: boolean
         default: false
 permissions:
