@@ -2,6 +2,16 @@
 
 [Installation and recovery](../README.md) · [Editor guide](../../hfx-save-editor/README.md)
 
+## 32-bit ARM build (2026-12-20)
+
+`HeroFighterX-r13-armv7.apk` brings the r13 feature set to older 32-bit ARM phones. It starts from HF Empire's official `armeabi-v7a` stock APK and applies the same overlay, primary-DEX patches, manifest patch and restart bridge as the ARM64 build. The game SWF, `classes.dex` and `classes2.dex` are byte-identical to the ARM64 r13 build; `libCore.so` is the patched ARMv7 library.
+
+- **APK:** `HeroFighterX-r13-armv7.apk`, 51,589,903 bytes, SHA-256 `17b11ec2f086457c518e42064607298fb70e214b3a1e1305f9dbacc43346a6bb`
+- **ABI:** `armeabi-v7a` only; minSdk 21, targetSdk 36; package `air.com.martialstudio.herofighterx1`, versionCode `1091002`
+- **Signing:** fresh disposable test key (certificate SHA-256 `1a74a7434de6c095bcb9d3280f88d0ddcccd5304dd2e60e2eca0ca0a1b0987bf`). Back up with **Options → Export Save**, then uninstall any previous copy before installing. It cannot update the ARM64 build in place.
+- **Emulator check:** Android 15 arm64 emulator (redroid, 32-bit ABI), fresh install, 6/6 AIR extensions loaded on `Android-ARM`, title screen rendered, process alive and focused past 60 s on two cold launches, no crash or AS3 errors. Gameplay and import were not tested.
+- **Details and checksums:** [32-bit ARMv7 build](32-bit-armv7.md)
+
 ## Training after an import
 
 The previous level-50 example had a valid binary structure and an invalid story count. Its generator wrote `act_reached = 40` because the save reserves 40 rows of stage data. The older editor used that storage size as its limit, so the example passed validation.
@@ -49,6 +59,7 @@ Older builds could turn a large hit into healing when the damage value overflowe
 | Bundled Python suite | 539 checks passed, including damaged input, cross-format conversion, named edits, sparse arrays, progress, filename protection and sample repair. Run `python3 test_hfxsave.py` from `hfx-save-editor` to repeat them. |
 | Save format and import panel | 39 format checks and 60 panel and game integration checks passed in Ruffle. Nine additional runtime checks covered SharedObjects, mixed arrays and saved values. |
 | Android restart | An isolated Android test rejected a mismatched request and handled two valid signals during a delayed return to the foreground with a single restart. |
+| Android 15 arm64 emulator (32-bit ABI) | Fresh install of the armv7 build launched to the title screen with 6/6 extensions loaded; alive and focused past 60 s on two cold starts; no crash or AS3 errors. |
 | Installer | ZIP alignment and Android v1, v2 and v3 signature verification passed. The v1 verifier warns about two unprotected build metadata entries. The signed APK is unchanged from the phone test. |
 
 The automated runtime tests exercise selected game code. The device result covers the reported phone and workflow. Other Android versions, document providers and extreme level combinations can behave differently.

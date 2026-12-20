@@ -6,7 +6,7 @@ This folder groups the three active Hero Fighter X projects in one place, using 
 
 | Project | Path | Latest |
 |---|---|---|
-| **HFX repackaging** (Route A save export/import) | [`hfx-repackaging/`](hfx-repackaging/) | **r13** — ARM64 APK, source, tests, evidence, level-50 save |
+| **HFX repackaging** (Route A save export/import) | [`hfx-repackaging/`](hfx-repackaging/) | **r13** — ARM64 + 32-bit ARMv7 APKs, source, tests, evidence, level-50 save |
 | **Save editor** (`hfxsave.py`) | [`hfx-save-editor/`](hfx-save-editor/) | **r13 backup-bundle build** — 539/539 tests passing |
 | **SWF ABC diff tool + reports** | [`swf-abc-diff/`](swf-abc-diff/) | **v1.2.0** — 117/117 tests passing, full report archive |
 
@@ -16,12 +16,18 @@ The same tree is shipped in the consolidated ZIP on Box and in the GitHub releas
 
 ## 1. HFX repackaging — Route A r13
 
-- **APK:** `HeroFighterX-r13-arm64.apk` — 58,123,019 bytes
+- **APK (ARM64):** `HeroFighterX-r13-arm64.apk` — 58,123,019 bytes
   - SHA-256: `1064e4a2422328e679e39162be054bc50edd9cb71737353e2eaf070bbf2e36c4`
   - Package `air.com.martialstudio.herofighterx1`, version name `1.091`, version code `1091002`, ABI `arm64-v8a`
   - Signing certificate SHA-256: `daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876`
+- **APK (32-bit ARMv7, older phones):** `HeroFighterX-r13-armv7.apk` — 51,589,903 bytes
+  - SHA-256: `17b11ec2f086457c518e42064607298fb70e214b3a1e1305f9dbacc43346a6bb`
+  - Package `air.com.martialstudio.herofighterx1`, version name `1.091`, version code `1091002`, ABI `armeabi-v7a` only
+  - Signing certificate SHA-256: `1a74a7434de6c095bcb9d3280f88d0ddcccd5304dd2e60e2eca0ca0a1b0987bf` (fresh test key; export your save, then uninstall any previous copy before installing)
+  - [GitHub release `hfx-r13-armv7-2026-12-20`](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) · [build and emulator report](hfx-repackaging/docs/32-bit-armv7.md)
 - **User guide:** [`hfx-repackaging/README.md`](hfx-repackaging/README.md) (install/update, export/import, recovery)
 - **Technical guide:** [`hfx-repackaging/source/README-r13.md`](hfx-repackaging/source/README-r13.md)
+- **32-bit ARMv7 report:** [`hfx-repackaging/docs/32-bit-armv7.md`](hfx-repackaging/docs/32-bit-armv7.md)
 - **Release notes:** [`hfx-repackaging/docs/Release-notes.md`](hfx-repackaging/docs/Release-notes.md)
 - **Included save:** `hfx-repackaging/saves/HeroFighterX-Level50.hfxsave` — SHA-256 `e36291b039e9a98677480621253292ee7fc4d39db67160ef89cd9ff85d74e714` (plus editable `.txt`)
 - **Source/tests:** `hfx-repackaging/source/route-a/` (ActionScript, Android restart bridge, Python patch/build/verify scripts, tests), `source/evidence/` (build and runtime logs), `source/proof/`, `source/tools/`
@@ -70,7 +76,9 @@ Reports are the 2026-12-12 refresh generated with `swf-abc-diff` 1.2.0, plus the
 | `hfxsave.py` suite | **539 passed, 0 failed** |
 | `swf-abc-diff` unit/regression suite | **117 tests, OK** |
 | Python syntax for `hfx-repackaging` route-a/tools | compiled cleanly; path imports resolve to `projects/swf-abc-diff` and `projects/hfx-save-editor` |
-| APK SHA-256 / size | matches Box and r13 manifest (`1064e4a2…e36c4`, 58,123,019 bytes) |
+| APK SHA-256 / size (ARM64) | matches Box and r13 manifest (`1064e4a2…e36c4`, 58,123,019 bytes) |
+| APK SHA-256 / size (ARMv7) | matches local build (`17b11ec2…a6bb`, 51,589,903 bytes); SWF, `classes.dex` and `classes2.dex` byte-identical to ARM64 r13 |
+| Android 15 arm64 emulator (32-bit ABI) | Fresh install launched to title screen with 6/6 AIR extensions, stable past 60 s on two cold starts, no crash or AS3 errors (launch-only) |
 | Save SHA-256 | matches r13 manifest (`e36291b0…74e714`, 3,602 bytes) |
 | Consolidated ZIP | tested with `unzip -t`; extracted-copy test suites re-run; under Box's 250 MB per-file limit |
 | Box upload | verified by read-back / file metadata |
@@ -78,7 +86,7 @@ Reports are the 2026-12-12 refresh generated with `swf-abc-diff` 1.2.0, plus the
 
 ### Known limits
 
-- The Ruffle and Android runtime tests for `route-a` need Flex 4.16.1, Ruffle, Apktool and an Android SDK/emulator; they were not run in this packaging runner. Their scripts and paths were updated and syntax-checked.
+- The Ruffle and Android runtime tests for `route-a` need Flex 4.16.1, Ruffle, Apktool and an Android SDK/emulator; they were not run in the original packaging runner. Their scripts and paths were updated and syntax-checked. The ARMv7 build was compiled, verified and launch-tested in an Android 15 emulator with 32-bit ABI support; gameplay, save import/restart and older-Android/physical-32-bit-phone testing were not performed.
 - `swf-abc-diff/validation/validate.py` needs the pinned sample SWFs (not bundled; listed in `validation/manifest.json`).
 - `hfxsave.py` was tested with Python 3.14 in this runner (the manual states testing with Python 3.12).
 
@@ -87,4 +95,5 @@ Reports are the 2026-12-12 refresh generated with `swf-abc-diff` 1.2.0, plus the
 - Box source folder: <https://app.box.com/s/kcngszxwncztzhs4q6zypc44lkjrr9y9>
 - Box r13 artifacts: `HeroFighterX-Backup-r13.zip`, `HeroFighterX-r13-source-and-tests.zip`, `HeroFighterX_RouteA-r13-arm64.apk`, `HeroFighterX-level50-training-fixed.hfxsave`, `README-r13.md`
 - GitHub release reports: `hfx-r13-diff-2026-12-18`, `hfxsave-tool-2026-12-17`
+- 32-bit ARMv7 r13 release: `hfx-r13-armv7-2026-12-20` (APK, evidence ZIP, report, SHA-256 sums)
 - Full report refresh: issue #198 (2026-12-12, `swf-abc-diff` 1.2.0)

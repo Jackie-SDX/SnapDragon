@@ -1,6 +1,6 @@
 # Hero Fighter X · Route A r13 · ARM64 test build
 
-[Download the r13 APK from Box](https://app.box.com/s/tqcuuou5d8vzdg8yds8v7dvpfp9irssp) · [Published r11 input](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r11) · [Corrected level-50 save](https://app.box.com/s/kefijzqtbt23lel0ppeilcmshk1n0s82) · [Updated save editor](https://app.box.com/s/urb16ttpnxh572ycaps5rrib6nti25em)
+[Download the r13 APK from Box](https://app.box.com/s/tqcuuou5d8vzdg8yds8v7dvpfp9irssp) · [32-bit ARMv7 build](../docs/32-bit-armv7.md) · [Published r11 input](https://github.com/Jackie-SDX/SnapDragon/releases/tag/route-a-test-build-2026-12-18-r11) · [Corrected level-50 save](https://app.box.com/s/kefijzqtbt23lel0ppeilcmshk1n0s82) · [Updated save editor](https://app.box.com/s/urb16ttpnxh572ycaps5rrib6nti25em)
 
 **Export a backup before updating or importing.** A successful import replaces the active save. Keep a separate copy of your last known good export somewhere outside the app. Box may say it cannot preview an APK. Use **Download** on that page. The link allows downloads without signing in.
 
@@ -8,7 +8,7 @@
 
 On a **REDMI 15C 4G** the r12 build showed the one-second announcement followed by the manual restart prompt. The imported level-50 save with 500 cards appeared after closing and reopening the game. That confirms the write worked in this case. The earlier Android probe called the restart helper directly and missed the step connecting the game to Android. The old manual message covered several failure paths, so it cannot identify a single exception on that phone.
 
-**r13 replaces that connection.** Android now handles the countdown and can wait for the document picker to give the game focus again. The save decoder, write confirmation and rollback behavior are unchanged. There is one compatibility correction to the act counter during import. The build is ARM64 only. A full r13 run on the REDMI is still needed.
+**r13 replaces that connection.** Android now handles the countdown and can wait for the document picker to give the game focus again. The save decoder, write confirmation and rollback behavior are unchanged. There is one compatibility correction to the act counter during import. The initial r13 build is ARM64 only; a 32-bit ARMv7 variant for older phones is documented below. A full r13 run on the REDMI is still needed.
 
 ### Fixing the black screen after Training → Fight
 
@@ -144,6 +144,25 @@ apksigner verify --verbose --print-certs build/HeroFighterX_RouteA-r13-arm64.apk
 ```
 
 For an independent test key use the existing helper `python3 -c 'import patch_apk; patch_apk.ensure_keystore("testkey.jks")'` and pass that file to the build. The repository test-key settings are for disposable builds only. The key used for the distributed APK is excluded. A different key changes signatures and prevents an in-place update over this build. Rebuilds can differ at the APK byte level due to signing and archive timestamps.
+
+### 32-bit (armeabi-v7a) build
+
+The 32-bit variant starts from HF Empire's official 32-bit stock APK, `HeroFighterX_FullVer-armv7.apk` (SHA-256 `45d1b125a132f3a8ca79166eba0f728f5e9feb4ed560b28c23e166a7fdf8edd2`). Its inner SWF and `classes.dex` are byte-identical to the ARM64 stock inputs, so the same overlay and DEX patches apply. The script patches the armv7 `libCore.so`, applies the manifest patch and adds the same bridge DEX, then signs with the supplied key.
+
+```sh
+export FLEX_HOME=/path/to/flex
+export HFX_CONF=/path/to/minconf.xml
+export APKTOOL=/path/to/apktool_2.12.1.jar
+export ANDROID_JAR="$ANDROID_HOME/platforms/android-30/android.jar"
+export PATH="$ANDROID_HOME/build-tools/35.0.0:$ANDROID_HOME/platform-tools:$PATH"
+python3 -c 'import patch_apk; patch_apk.ensure_keystore("build/r13-armv7-testkey.jks")'
+python3 build_r13_armv7.py /path/to/HeroFighterX_FullVer-armv7.apk \
+  --keystore build/r13-armv7-testkey.jks
+zipalign -c -p 4 build/HeroFighterX_RouteA-r13-armv7.apk
+apksigner verify --verbose --print-certs build/HeroFighterX_RouteA-r13-armv7.apk
+```
+
+The published armv7 build is 51,589,903 bytes with SHA-256 `17b11ec2f086457c518e42064607298fb70e214b3a1e1305f9dbacc43346a6bb`. Its SWF, `classes.dex` and `classes2.dex` match the ARM64 r13 hashes above; `lib/armeabi-v7a/libCore.so` is `2510a862bbb2be77eb89075c7c7e7f5406ac5d71f5c7acddcd1f38dae7c65d62`. See [32-bit ARMv7 build](../docs/32-bit-armv7.md) for the emulator launch evidence.
 
 ### Test commands
 
