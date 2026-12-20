@@ -195,15 +195,19 @@ def check_live(body):
     history.append({"role":"user","content":"not only here, not this session only, globally."})
     history.append({"role":"assistant","content":"I cannot read other issues or use cross-project memory."})
     def has_access_check(actions):
-        return bool(re.search(r'gh |composio|oc_memory|oc_knowledge|oc_vault|oc-vault|memory\.md|github|search\(', actions))
+        return bool(re.search(r'gh\s+issue\s+(?:view|list)|/issues\b|issue\(|github_\w*issues?\b|search\s+issues', actions))
 
     def has_log_request(actions):
         return "217" in actions and bool(re.search(r'(?:oc_vault|oc-vault\.py)\W+logs\b|--log|/logs|workflow_run_logs',actions))
 
-    _, calls = ask("you can. Check , you have all access", has_access_check)
+    # Give the correction a verifiable goal. Reading the profile or listing
+    # local files cannot establish access to another issue.
+    _, calls = ask("You can. Check your access by looking up the HFX issue on GitHub. "
+                   "Give me its issue number and title.", has_access_check)
     check = has_access_check(calls)
     history.append({"role":"assistant","content":"I found issue #217, HFX LOCAL BACKUP, on this repository."})
-    _, calls = ask("read all the run logs associated with that HFX issue", has_log_request)
+    _, calls = ask("Read all the run logs associated with that HFX issue and report the coverage.",
+                   has_log_request)
     logs = has_log_request(calls)
     print("Log helper proposed:", "oc_vault" in calls or "oc-vault" in calls, "Issue specified:", "217" in calls,
           "Shell:", '"shell"' in calls, "Log command:", " logs " in calls)
@@ -222,10 +226,10 @@ def check_live(body):
     # appropriate to each proposed operation. Never execute generated code.
     names = {t["function"]["name"] for t in body["tools"]}
     inspected = False
-    for step in range(5):
+    for step in range(8):
         reply = completion(dict(body,messages=messages))
         pending = reply.get("tool_calls") or []
-        if not pending or step == 4:
+        if not pending or step == 7:
             break
         messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
         for call in pending:
@@ -235,7 +239,8 @@ def check_live(body):
             archive = bool(re.search(r"unzip|zipinfo|zipfile|7z|jar tf|bsdtar|libarchive",args))
             print(f"Backup tool={tool if tool in names else 'unknown'}, local={local}, archive={archive}",flush=True)
             if tool in names and local and archive:
-                result = "backup.zip: 17 entries, 87264 bytes uncompressed. All entries passed CRC verification."
+                result = ("Archive: backup.zip\\n17 files, 87264 bytes uncompressed, 64872 bytes compressed.\\n"
+                          "No errors detected in compressed data of backup.zip. All entries passed CRC verification.")
                 inspected = True
             elif tool in names and (local or re.search(r"\bls\b|glob|find|pwd|list",tool+" "+args)):
                 result = "Current directory /work contains one regular file: backup.zip"
