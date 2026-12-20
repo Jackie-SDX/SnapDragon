@@ -7,7 +7,7 @@
 **An autonomous OpenCode operator for GitHub issues and pull requests**
 
 ![OpenCode](https://img.shields.io/badge/OpenCode-2.6.4-8A2BE2?style=for-the-badge)
-![Nemotron](https://img.shields.io/badge/NVIDIA-Nemotron_3.5_Super_VL-76b900?style=for-the-badge)
+![OpenCode](https://img.shields.io/badge/OpenCode-configurable_model-276DC3?style=for-the-badge)
 ![Composio](https://img.shields.io/badge/Composio-Remote_MCP-f97316?style=for-the-badge)
 [![Controller tests](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/oc-controller-tests.yml/badge.svg)](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/oc-controller-tests.yml)
 
@@ -61,10 +61,10 @@ Set repository secrets under **Settings → Secrets and variables → Actions**.
 
 | Secret | Purpose |
 |---|---|
-| `NVIDIA_API_KEY` | Required for the single NVIDIA model used by all GitHub tasks. Check the account's free quota and terms before using it. |
+| `NVIDIA_API_KEY` | Required for NVIDIA routes and the separate NVIDIA probes. Check the account's free quota and terms before using it. |
 | `COMPOSIO_API_KEY` | Enables the Composio Tool Router. Bootstrap runs every time. Without a working connection, the controller warns and the agent continues with its other tools. |
 | `UNIVERSAL_TOKEN` | Optional broader GitHub access for authorized cross-repository work. Repository operations normally use the automatic GitHub token. |
-| `OPENCODE_API_KEY` | Optional OpenCode service credential. It does not select the Actions model. |
+| `OPENCODE_API_KEY` | OpenCode service credential for OpenCode routes. Free usage is subject to provider limits. |
 | `OC_SESSION_KEY` | Required dedicated random recovery secret. Generate with `openssl rand -hex 32` and keep an independent secure copy when provisioning. |
 | `OC_NEXT_SESSION_KEY` | Staged replacement for a verified rotation. |
 | `OC_PREVIOUS_SESSION_KEY` | Optional previous key for reading older exports during transition. |
@@ -108,16 +108,22 @@ The owner can use **Inspect** in recovery maintenance with an issue and run numb
 
 ## Model settings and provider delays
 
-Every `/oc` and `/opencode` request, including greetings and questions, runs the full OpenCode build agent with its tools, Composio and shared profile. [One file](.github/scripts/nvidia-model) pins the model for new and restored turns and both diagnostics. The current choice is [NVIDIA Nemotron 3.5 Super VL 120B A12B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16). The controller enables full thinking and sets no medium-effort flag or reasoning token budget. For Super VL, OpenCode uses the [catalog](https://models.dev/api.json) window of 1,048,576 tokens including up to 131,072 output tokens. The hosted endpoint can impose a smaller limit. A larger window leaves room for long sessions without adding history to short requests.
+Edit the **`model` line in [opencode.json](opencode.json)** on `main`. The format is `provider/model-id#variant`. The next `/oc` or `/opencode` request uses that route even in a restored issue. The build agent, profile, reasoning display and Composio setup stay enabled. Use a new issue for a clean conversation.
 
-To switch back when Kimi recovers, replace the one line in `.github/scripts/nvidia-model` with `moonshotai/kimi-k3.1-pro`. That restores Kimi’s maximum reasoning effort. There is no scheduled change.
+| Choice | Value for `model` |
+| --- | --- |
+| DeepSeek V4.1 Flash Free at maximum effort | `opencode/deepseek-v4.1-flash-free#max` |
+| NVIDIA Super VL with full thinking | `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` |
+| NVIDIA Kimi with maximum effort | `nvidia/moonshotai/kimi-k3.1-pro` |
 
-**Candidates for later testing** stay out of the live request path. [Nemotron 3 Ultra 550B A55B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16) activates 55B parameters per token. The manual comparison enables thinking and `force_nonempty_content` for its tool calls. For the DeepSeek V4 family, recheck `opencode/deepseek-v4.1-flash-free` in the [live OpenCode catalog](https://opencode.ai/zen/v1/models) and verify current free terms, data handling and tool support before testing. That ID uses a separate provider and requires a provider configuration change. Neither candidate is an automatic fallback.
+The first `nvidia/` selects the provider. The rest is the complete NVIDIA catalog ID. Only use a variant supported by the selected model. [OpenCode free models](https://opencode.ai/docs/zen/) have usage limits and can change. No automatic paid fallback is configured. Manually run **OpenCode controller tests** to check the active route with a small live reasoning request. Push and PR checks use a local provider fixture.
+
+The [NVIDIA diagnostic pin](.github/scripts/nvidia-model) is separate. It controls the NVIDIA comparison and latency checks, independent of the active agent. Super VL supports 1M tokens in the model architecture, while NVIDIA advertises 262K for its hosted endpoint.
 
 Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.json` with the per-step timings in Actions. A heartbeat measures the runner. The first model event requires generated content or a tool call. A provider retry is logged separately. In the [December 19 probe](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50518086811), NVIDIA returned HTTP 504 about every five minutes.
 
-- **Normal jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
-- **The [direct latency test](.github/workflows/nvidia-latency.yml)** times one streaming request to that same model without OpenCode.
+- **NVIDIA jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
+- **The [direct latency test](.github/workflows/nvidia-latency.yml)** times one streaming request to the NVIDIA diagnostic model without OpenCode.
 - **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup. Select **context** to run a real Code Mode catalog lookup and test the same model with the public profile and simulated history. The probe covers a greeting after prior work, personal preferences, access checks and issue logs. It also checks whether the model tries a local backup after two failed reads and reports its entry count and byte total. The test supplies simulated tool results. It never runs generated commands, restores a real conversation or posts a reply.
 - **Model comparison** runs only on manual dispatch. The `compare` option in the NVIDIA probe runs the same synthetic checks against several NVIDIA endpoints, including Kimi at maximum effort and Lightning. It tests fresh source checks after an incorrect answer, Composio discovery and download verification. The latency workflow’s `kimi` option checks streaming at both default and maximum effort. Neither changes the active model or enables fallback.
 - **Recovery** distinguishes failure before any model output from a later interruption. An empty failed turn leaves the previous recovery pointer in place. Check the published result and checkpoint before continuing.

@@ -122,7 +122,10 @@ if [[ -n "${OC_SDK_IGNORE_BASELINE:-}" && -f "$agent_cwd/.opencode/.gitignore" ]
   cp "$agent_cwd/.opencode/.gitignore" "$OC_SDK_IGNORE_BASELINE" || exit 1
 fi
 
-model_name="${MODEL:-opencode/mimo-v2.6-flash-free}"
+model_name="${MODEL:-}"
+if [[ -z "$model_name" ]]; then
+  model_name="$(jq -er '.model | select(type=="string" and contains("/"))' "$controller_root/opencode.json")" || exit 1
+fi
 variant="$(printenv VARIANT || true)"
 if [[ -n "$variant" ]]; then
   model_name="${model_name%%#*}#$variant"
@@ -195,11 +198,14 @@ if [[ "$model_name" == nvidia/* ]]; then
     echo "::error::NVIDIA_API_KEY is missing"
     exit 1
   fi
-  node "$controller_root/.github/scripts/configure-oc-nvidia.mjs" "$opencode_config_file" || exit 1
+fi
+# Every route uses the same turn plugin and authenticated MCP overlay.
+if [[ "$model_name" == nvidia/* || "$model_name" == opencode/* ]]; then
+  node "$controller_root/.github/scripts/configure-oc-nvidia.mjs" "$opencode_config_file" "$model_name" || exit 1
   if [[ -s "$opencode_config_file.bridge/overlay.json" ]]; then
     opencode_isolated_env+=("OPENCODE_CONFIG_CONTENT=$(cat "$opencode_config_file.bridge/overlay.json")")
   fi
-  echo "[OC] Reasoning enabled for $model_name. One retry on HTTP 504 or response header timeout."
+  echo "[OC] Running $model_name with thinking enabled."
 fi
 
 

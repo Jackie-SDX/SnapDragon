@@ -5,7 +5,10 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
 
-const model = readFileSync(new URL('./nvidia-model',import.meta.url),'utf8').trim()
+// Manual NVIDIA diagnostics have a separate pin. Production passes the
+// complete provider/model#variant taken from main, even on restored branches.
+const route = process.argv[3] || 'nvidia/' + readFileSync(new URL('./nvidia-model',import.meta.url),'utf8').trim()
+const model = route.split('#')[0].slice(route.indexOf('/') + 1)
 const file = process.argv[2]
 const probe = process.env.OC_NVIDIA_PROBE === '1'
 const config = JSON.parse(readFileSync(file,'utf8'))
@@ -16,7 +19,7 @@ copyFileSync(new URL('./oc-nvidia-retry.mjs',import.meta.url),join(plugins,'snap
 // Wait just beyond the observed 300s gateway cutoff to distinguish HTTP 504
 // from a local timeout. Neither timeout applies to an active response stream.
 config.provider ??= {}
-config.provider.nvidia = {
+if (route.startsWith('nvidia/')) config.provider.nvidia = {
   npm: '@ai-sdk/openai-compatible',
   name: 'NVIDIA NIM',
   options: {

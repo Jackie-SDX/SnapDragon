@@ -1,6 +1,7 @@
 name: OpenCode controller tests
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - ".github/scripts/**"
@@ -73,6 +74,26 @@ jobs:
           echo "df2551f1e95cb7f2a2582643303693faf09d0cda16689d5f9f7b1ff380bdd170  $RUNNER_TEMP/oc.tar.gz" | sha256sum --check -
           tar -xzf "$RUNNER_TEMP/oc.tar.gz" -C "$RUNNER_TEMP" opencode
           PATH="$RUNNER_TEMP:$PATH" python3 -B .github/scripts/smoke-oc-cli.py
+
+      - name: Check active model on manual dispatch
+        if: github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.ref_name == github.event.repository.default_branch
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OC_NVIDIA_PROBE: '1'
+        run: |
+          set -euo pipefail
+          model=$(jq -er '.model' opencode.json)
+          echo "Testing $model"
+          export OPENCODE_CONFIG="$RUNNER_TEMP/probe.json"
+          echo '{}' > "$OPENCODE_CONFIG"
+          node .github/scripts/configure-oc-nvidia.mjs "$OPENCODE_CONFIG" "$model"
+          cd "$RUNNER_TEMP"
+          timeout 100 ./opencode --standalone run --title Probe --format json --model "$model" --agent build --thinking 'Answer 7 times 8 with only the number. Use no tools.' > events.jsonl || {
+            jq -r 'select(.type=="error") | .error | [.type,.status] | @tsv' events.jsonl
+            exit 1
+          }
+          jq -es 'any(.[]; .type=="reasoning" and (.part.text | length)>0) and any(.[]; .type=="text" and (.part.text | contains("56"))) and any(.[]; .type=="step_finish" and .part.reason=="stop")' events.jsonl
 
   # issue_comment cache tokens are read-only. Warm just the verified archive
   # and SDK download cache from trusted default-branch revisions.

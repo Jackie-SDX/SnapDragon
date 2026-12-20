@@ -184,7 +184,7 @@ jobs:
           COMPOSIO_MCP_URL: ${{ steps.composio_session.outputs.mcp_url }}
           COMPOSIO_MCP_HEADERS_JSON: ${{ steps.composio_session.outputs.mcp_headers_json }}
         shell: bash
-        run: MODEL="nvidia/$(cat .github/scripts/nvidia-model)" bash .github/scripts/run-opencode-attempt.sh "$ATTEMPT"
+        run: bash .github/scripts/run-opencode-attempt.sh "$ATTEMPT"
 
       - name: Commit verified native recovery point
         id: upload

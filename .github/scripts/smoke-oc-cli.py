@@ -293,7 +293,7 @@ def smoke(tmp, port):
     shutil.copytree(".opencode", root / ".opencode", ignore=shutil.ignore_patterns("node_modules"))
     shutil.copy("opencode.json", root)
     shutil.copy("AGENTS.md", root)
-    # Change only this temporary fixture. The real workflow always uses NVIDIA.
+    # Change only this temporary fixture. Keep the NVIDIA recovery and retry fixture independent of the live default.
     script = root / ".github/scripts/configure-oc-nvidia.mjs"
     original = "https://integrate.api.nvidia.com/v1"
     assert script.read_text().count(original) == 1
