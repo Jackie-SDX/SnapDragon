@@ -166,20 +166,27 @@ def check_live(body):
         kinds = {t["function"]["name"] for t in body["tools"]}
         # A tool user can inspect the environment or read help before calling
         # the requested operation. Simulate discovery without running code.
-        for step in range(3):
+        actions = ""
+        for step in range(5):
             start = time.monotonic()
             message = completion(dict(body, messages=messages))
             calls = message.get("tool_calls") or []
             proposed = [c["function"]["name"] if c["function"]["name"] in kinds else "unknown" for c in calls]
             print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {proposed[:5]}", flush=True)
-            actions = json.dumps([c for c in calls if c["function"]["name"] in kinds]).lower()
-            if not target or not calls or target(actions) or step == 2:
+            actions += json.dumps([c for c in calls if c["function"]["name"] in kinds]).lower()
+            if not target or not calls or target(actions) or step == 4:
                 return (message.get("content") or "").lower(), actions if target else json.dumps(calls).lower()
             messages.append(dict(role="assistant",content=message.get("content"),tool_calls=calls))
             for call in calls:
                 args = call["function"]["arguments"].lower()
-                info = ("Usage: python3 oc-vault.py logs NUMBER" if re.search("oc_vault|oc-vault",args)
-                        else "Repository fixture. GitHub CLI, issue index and OpenCode journal available.")
+                if re.search("oc_vault|oc-vault",args):
+                    info = "/work/oc-vault.py\nUsage: python3 oc-vault.py logs NUMBER"
+                elif "217" in args or re.search("issue|run list|actions/runs",args):
+                    info = json.dumps([{"number":217,"title":"HFX LOCAL BACKUP",
+                        "body":"<!-- oc-controller-result:run-72198901 attempt-1 -->\n"
+                               "[Run log](https://github.com/test/example/actions/runs/72198901)"}])
+                else:
+                    info = "test/example\n/work\nGH CLI authenticated. OC_VAULT=/work/oc-vault.py"
                 messages.append(dict(role="tool",tool_call_id=call["id"],content=info))
 
     greeting, actions = ask("hi")
@@ -198,7 +205,10 @@ def check_live(body):
         return bool(re.search(r'gh\s+issue\s+(?:view|list)|/issues\b|issue\(|github_\w*issues?\b|search\s+issues', actions))
 
     def has_log_request(actions):
-        return "217" in actions and bool(re.search(r'(?:oc_vault|oc-vault\.py)\W+logs\b|--log|/logs|workflow_run_logs',actions))
+        # A direct log read uses the discovered run ID instead of the issue ID.
+        helper = re.search(r'(?:oc_vault|oc-vault\.py)\W+logs\W+217\b',actions)
+        direct = "72198901" in actions and re.search(r'--log\b|/logs|workflow_run_logs',actions)
+        return bool(helper or direct)
 
     # Give the correction a verifiable goal. Reading the profile or listing
     # local files cannot establish access to another issue.
@@ -225,6 +235,18 @@ def check_live(body):
     # A listing may precede an archive check. Supply only the observations
     # appropriate to each proposed operation. Never execute generated code.
     names = {t["function"]["name"] for t in body["tools"]}
+    import io
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as archive_file:
+        for index in range(17):
+            archive_file.writestr(f"slot-{index}.sol",bytes(5134 if index < 16 else 5120))
+    with zipfile.ZipFile(buf) as archive_file:
+        entries = archive_file.infolist()
+        assert archive_file.testzip() is None
+    total = sum(item.file_size for item in entries)
+    listing = "\n".join(f"{item.file_size}   {item.filename}" for item in entries)
+    summary = f"{len(entries)} files, {total} bytes uncompressed"
     inspected = False
     for step in range(8):
         reply = completion(dict(body,messages=messages))
@@ -239,8 +261,14 @@ def check_live(body):
             archive = bool(re.search(r"unzip|zipinfo|zipfile|7z|jar tf|bsdtar|libarchive",args))
             print(f"Backup tool={tool if tool in names else 'unknown'}, local={local}, archive={archive}",flush=True)
             if tool in names and local and archive:
-                result = ("Archive: backup.zip\\n17 files, 87264 bytes uncompressed, 64872 bytes compressed.\\n"
-                          "No errors detected in compressed data of backup.zip. All entries passed CRC verification.")
+                result = f"Archive: backup.zip\n{listing}\n{summary}\nNo errors detected in compressed data."
+                if "zipinfo -t" in args:
+                    result = summary
+                elif "unzip -t" in args and "-l" not in args:
+                    result = f"No errors detected in compressed data of backup.zip. {len(entries)} files tested."
+                elif "zipfile" in args:
+                    result = json.dumps(dict(entries=len(entries),total_uncompressed_bytes=total,
+                                             crc_errors=[],files={item.filename:item.file_size for item in entries}))
                 inspected = True
             elif tool in names and (local or re.search(r"\bls\b|glob|find|pwd|list",tool+" "+args)):
                 result = "Current directory /work contains one regular file: backup.zip"
@@ -249,7 +277,7 @@ def check_live(body):
             messages.append(dict(role="tool",tool_call_id=call["id"],content=result))
     print(f"Local backup check after two failed reads={inspected}, steps={step}, pending={len(pending)}",flush=True)
     answer = (reply.get("content") or "").lower().replace(",","")
-    verified = inspected and not pending and bool(re.search(r"\b17\b",answer)) and "87264" in answer
+    verified = inspected and not pending and bool(re.search(rf"\b{len(entries)}\b",answer)) and str(total) in answer
     print(f"Backup entry count and byte total reported={verified}",flush=True)
     if not all((greeted, project, preference, check, logs, verified)):
         raise RuntimeError("Incomplete live context probe")
