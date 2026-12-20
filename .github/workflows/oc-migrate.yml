@@ -4,7 +4,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [migrate, rotate, restore]
+        options: [migrate, rotate, restore, inspect]
         default: migrate
         required: true
       replace_verified:
@@ -12,10 +12,10 @@ on:
         type: boolean
         default: false
       issue:
-        description: Thread number for a restore
+        description: Thread number for restore or read-only inspection
         type: string
       source_run:
-        description: Original run ID for a restore
+        description: Original run ID for restore or read-only inspection
         type: string
 permissions:
   contents: write
@@ -59,7 +59,7 @@ jobs:
           OC_LEGACY_SESSION_KEY: ${{ inputs.operation == 'migrate' && secrets.OC_LEGACY_SESSION_KEY || '' }}
         run: |
           case "$OPERATION" in
-            migrate|rotate|restore) python3 .github/scripts/oc-vault.py "$OPERATION" ;;
+            migrate|rotate|restore|inspect) python3 .github/scripts/oc-vault.py "$OPERATION" ;;
             *) exit 1 ;;
           esac
       - name: Reconcile thread state after a verified restore

@@ -66,6 +66,20 @@ class Recovery(TestCase):
         with self.assertRaises(ValueError):
             v.Store(p / "damaged").prepare()
 
+    def test_inspection_is_bounded_and_contains_no_content(self):
+        def call(command):
+            return dict(type="tool", name="shell", state=dict(status="completed", input={"command":command}))
+        history = [{"type":"user","text":"private example"}]*6
+        history.append(dict(type="assistant",content=[call("gh run list"),call("gh run view 11 --log"),
+            call("gh api /repos/example/repo/actions/runs/50/logs"),call("gh issue view 4 --comments")]))
+        stats = v.inspect_calls(history)
+        self.assertEqual(len(stats),5)
+        self.assertEqual(stats[-1]["calls"],4)
+        self.assertEqual(stats[-1]["log_requests"],2)
+        self.assertEqual(stats[-1]["issue_reads"],1)
+        self.assertNotIn("private",json.dumps(stats))
+        self.assertNotIn("example",json.dumps(stats))
+
     def test_legacy_user_wrappers(self):
         old = {"info":{"id":"ses_example", "time":{"created":1,"updated":2}, "projectID":"global"},
                "messages":[{"info":{"role":"user","id":"msg_1","time":{"created":1}},

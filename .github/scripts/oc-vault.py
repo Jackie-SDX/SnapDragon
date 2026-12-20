@@ -429,7 +429,7 @@ def migrate(store, replace=False):
         raise RuntimeError("Incomplete migration")
 
 
-def restore_point(store, issue, run):
+def read_point(store, issue, run):
     # Explicit owner-selected rollback. Verify before moving the pointer. Restore
     # the native conversation only. Never move a work branch.
     prefix = f"threads/{issue}/"
@@ -440,6 +440,38 @@ def restore_point(store, issue, run):
     item = max(hits, key=lambda i: (i["attempt"], i["phase"] == "final", i["saved"]))
     fetch_asset(item, store.tmp / "check.ocs")
     crypto("open", item, store.tmp / "check.ocs", store.tmp / "check.json")
+    return item
+
+
+def inspect_calls(messages):
+    # Only bounded counters leave the runner. Neither commands, arguments,
+    # responses, user text nor model output belong in public diagnostics.
+    turns = []
+    for message in messages:
+        if message.get("type") == "user":
+            turns.append(dict(calls=0, errors=0, issue_reads=0, run_metadata=0,
+                              log_requests=0, profile_reads=0, composio=0))
+        if not turns or message.get("type") != "assistant":
+            continue
+        stats = turns[-1]
+        for part in message.get("content", []):
+            if part["type"] != "tool":
+                continue
+            stats["calls"] += 1
+            state = part.get("state", {})
+            stats["errors"] += state.get("status") == "error"
+            request = part.get("name","") + " " + json.dumps(state.get("input",{}))
+            stats["issue_reads"] += bool(re.search(r"gh issue (?:view|list)|/issues(?:/|\?)", request))
+            stats["run_metadata"] += bool(re.search(r"gh run (?:view|list)|/actions/(?:runs|jobs)", request))
+            stats["log_requests"] += bool(re.search(r"--log\b|/(?:logs|logs\.zip)\b|(?:fetch|download|get)_\w*logs", request, re.I))
+            stats["profile_reads"] += bool(re.search(r"OC_MEMORY_FILE|OC_KNOWLEDGE_DIR|memory\.md", request))
+            stats["composio"] += "composio" in request.lower()
+    return turns[-5:]
+
+
+def restore_point(store, issue, run):
+    item = read_point(store, issue, run)
+    prefix = f"threads/{issue}/"
     compatible = store.tmp / "import.json"
     report = crypto("upgrade", item, store.tmp / "check.json", compatible)
     if report:
@@ -484,6 +516,12 @@ if __name__ == "__main__":
         migrate(store, E.get("REPLACE_VERIFIED") == "true")
     elif action == "rotate":
         store.rotate()
+    elif action == "inspect":
+        read_point(store, int(E["TARGET_NUMBER"]), int(E["SOURCE_RUN"]))
+        data = json.loads((store.tmp / "check.json").read_text())
+        print("Recent tool request counts, oldest first. Pattern matches do not prove successful reads.")
+        for stats in inspect_calls(data["messages"]):
+            print("Audit", json.dumps(stats, sort_keys=True))
     elif action == "restore":
         restore_point(store, int(E["TARGET_NUMBER"]), int(E["SOURCE_RUN"]))
     else:
