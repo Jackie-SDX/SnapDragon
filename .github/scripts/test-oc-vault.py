@@ -81,6 +81,16 @@ class Recovery(TestCase):
         self.assertNotIn("private",json.dumps(stats))
         self.assertNotIn("example",json.dumps(stats))
 
+    def test_error_categories_are_private(self):
+        tools = [dict(type="tool", name=name, state=dict(status="error", input=args, error=error))
+                 for name, args, error in [
+                     ("shell", {"workdir":"/private/opencode-agent-4812-1"}, "ENOENT /private/file"),
+                     ("websearch", {}, "HTTP 402 payment required")]]
+        row, = v.inspect_calls([{"type":"user"},dict(type="assistant",content=tools)])
+        for key in ("shell_errors","shell_pid_path","missing_path","websearch","payment"):
+            self.assertEqual(row[key], 1)
+        self.assertNotIn("private", json.dumps(row))
+
     def test_comment_search_reads_every_page(self):
         first = [dict(id=n, html_url=f"https://example.org/#issuecomment-{n}", body="older") for n in range(100)]
         last = dict(id=101, html_url="https://example.org/#issuecomment-101", body="A"*8000+"New build (r2).")

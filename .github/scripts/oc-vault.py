@@ -514,6 +514,9 @@ def inspect_calls(messages):
     for message in messages:
         if message.get("type") == "user":
             turns.append(dict(calls=0, errors=0, issue_reads=0, run_metadata=0,
+                              shell=0, shell_errors=0, shell_workdir=0, shell_pid_path=0,
+                              missing_path=0, permission=0, bad_input=0, timeout=0, payment=0,
+                              websearch=0, search_provider=0,
                               log_requests=0, profile_reads=0, composio=0, discovery=0, direct_search=0,
                               execute=0, router_call=0, router_listed=0, verifier_fetch=0, verifier_check=0, invalid_archive=0))
         if not turns or message.get("type") != "assistant":
@@ -526,6 +529,25 @@ def inspect_calls(messages):
             state = part.get("state", {})
             stats["errors"] += state.get("status") == "error"
             request = part.get("name","") + " " + json.dumps(state.get("input",{}))
+            # Emit only fixed counters. Paths and command text can contain secrets.
+            if part.get("name") == "shell":
+                stats["shell"] += 1
+                stats["shell_errors"] += state.get("status") == "error"
+                args = state.get("input") or {}
+                if isinstance(args, dict):
+                    directory = str(args.get("workdir") or args.get("cwd") or "")
+                    stats["shell_workdir"] += bool(directory)
+                    stats["shell_pid_path"] += bool(re.search(r"/opencode-agent-\d+-\d+", directory))
+            stats["websearch"] += part.get("name") == "websearch"
+            stats["search_provider"] += part.get("name") == "execute" and bool(re.search(
+                r"SERPER_|EXA_SEARCH|FIRECRAWL_SEARCH|TAVILY_SEARCH|COMPOSIO_SEARCH_WEB", request, re.I))
+            if state.get("status") == "error":
+                error = str(state.get("error") or state.get("output") or "")
+                stats["missing_path"] += bool(re.search(r"ENOENT|no such file|not found|does not exist|directory", error, re.I))
+                stats["permission"] += bool(re.search(r"denied|permission|forbidden|EACCES", error, re.I))
+                stats["bad_input"] += bool(re.search(r"invalid|argument|expected|required field|parameter|schema", error, re.I))
+                stats["timeout"] += bool(re.search(r"timed? ?out", error, re.I))
+                stats["payment"] += bool(re.search(r"\b402\b|payment required", error, re.I))
             stats["issue_reads"] += bool(re.search(r"gh issue (?:view|list)|/issues(?:/|\?)", request))
             stats["run_metadata"] += bool(re.search(r"gh run (?:view|list)|/actions/(?:runs|jobs)", request))
             stats["log_requests"] += bool(re.search(r"--log\b|(?:OC_VAULT|oc-vault\.py)\W+logs\b|/(?:logs|logs\.zip)\b|(?:fetch|download|get)_\w*logs", request, re.I))
