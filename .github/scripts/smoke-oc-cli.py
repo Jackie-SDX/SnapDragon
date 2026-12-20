@@ -62,7 +62,7 @@ class Provider(BaseHTTPRequestHandler):
         elif len(requests) == 4:
             # Use the shell only on the explicit follow-up in the fixture.
             call = {"index":0, "id":"call"+str(len(requests)), "type":"function",
-                    "function":{"name":"shell","arguments":json.dumps({"command":"touch "+str(self.server.marker)})}}
+                    "function":{"name":"shell","arguments":json.dumps({'command':'printf "verified" > "$OC_GENERATED_ARTIFACT_DIR/action"'})}}
             events = [({"role":"assistant","tool_calls":[call]},None), ({}, "tool_calls")]
         for delta, reason in events:
             chunk = dict(id="chatcmpl-test", object="chat.completion.chunk", created=int(time.time()),
@@ -329,7 +329,7 @@ def smoke(tmp, port):
                OC_PREVIOUS_PHASE="completed", OC_PREVIOUS_STATUS="complete")
     (tmp / "oc-thread-delta.md").write_text("Stale command to resume the old job")
     env["OC_ISSUE_CONTEXT_SEED_FILE"] = str(tmp / "oc-thread-delta.md")
-    server.marker = tmp / "action"
+    server.marker = tmp / "oc-generated/action"
     env["OC_REQUEST_FILE"] = str(tmp / "request.txt")
     (tmp / "request.txt").write_text("hi")
     second = turn(2)
@@ -372,7 +372,9 @@ def smoke(tmp, port):
     assert requests[4]["messages"][-1]["role"] == "tool"
     assert "OC-BLOCKED:" not in str(requests[4]["messages"])
     run("node", ".github/scripts/oc-deliverables.mjs")
-    assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
+    assert str(server.marker.parent) in update and "$OC_GENERATED_ARTIFACT_DIR" in update
+    assert json.loads((tmp / "oc-public/run.json").read_text())["deliverables"] == 1
+    assert (tmp / "oc-public/deliverables/action").read_text() == "verified"
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")
     # Replay the exact empty 504 seen in the manual NVIDIA probe. Exercise the
     # installed retry hook with the real CLI in both modes, without an API key.

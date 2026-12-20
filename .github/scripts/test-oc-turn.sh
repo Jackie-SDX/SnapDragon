@@ -105,6 +105,10 @@ for outcome in failure success; do
   export ATTEMPT_HEAD="$(output session_head_sha)" OC_VERIFIED_CHECKPOINT="$(output verified_checkpoint)"
   export TERMINATION_REASON="$(output termination_reason)" OC_DURABLE_WORK="$(output durable_work)"
   [[ "$A1" == "$outcome" ]]
+  export OC_PUBLIC_ARTIFACT_ID=12345 OC_PUBLIC_READY=true
+  mkdir -p "$RUNNER_TEMP/oc-public"
+  if [[ "$outcome" == success ]]; then count=3; else count=0; fi
+  jq -n --argjson n "$count" '{deliverables:$n}' > "$RUNNER_TEMP/oc-public/run.json"
   bash .github/scripts/post-oc-result.sh
   export PHASE="$(output phase)" RESULT_PUBLISHED="$(output published)"
   export MEMORY_PERSISTED="$(output memory_persisted)" FINAL_RESPONSE_CAPTURED="$(output captured)"
@@ -114,15 +118,19 @@ for outcome in failure success; do
   if [[ "$outcome" == failure ]]; then
     [[ "$rc" == 1 && "$PHASE" == failed && "$OC_DURABLE_WORK" == false ]]
     test ! -e "$RUNNER_TEMP/opencode-final-response-1.md"
+    grep -q '0 generated files' "$RUNNER_TEMP/comments"
+    if grep -q 'artifacts/12345' "$RUNNER_TEMP/comments"; then exit 1; fi
     [[ "$(git --git-dir="$HOME/origin" rev-parse oc/session-42)" == "$start_sha" ]]
     if DW1=true bash "$RUNNER_TEMP/status" 2>&1 | sed "s/::error::/expected failure: /"; then exit 1; fi
   else
     [[ "$rc" == 0 && "$PHASE" == completed && "$OC_DURABLE_WORK" == true ]]
     [[ "$(git --git-dir="$HOME/origin" rev-parse oc/session-42)" == "$ATTEMPT_HEAD" && "$ATTEMPT_HEAD" != "$start_sha" ]]
     grep -q 'Backup check finished' "$RUNNER_TEMP/comments"
+    grep -Fq '[Download 3 files](https://github.com/example/repo/actions/runs/778/artifacts/12345)' "$RUNNER_TEMP/comments"
     bash "$RUNNER_TEMP/status"
   fi
 done
+unset OC_PUBLIC_READY OC_PUBLIC_ARTIFACT_ID
 
 # Preference edits are also part of the same thread.
 cp "$OC_SESSION_STATE_FILE" "$RUNNER_TEMP/state-before"

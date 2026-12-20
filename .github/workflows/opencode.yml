@@ -241,6 +241,7 @@ jobs:
           OC_DELIVERY_READY: ${{ steps.delivery.outcome == 'success' }}
           OC_RESTORE_FAILED: ${{ steps.recovery.outcome == 'failure' }}
           OC_PUBLIC_READY: ${{ steps.public.outcome == 'success' }}
+          OC_PUBLIC_ARTIFACT_ID: ${{ steps.public.outputs.artifact-id }}
         run: bash .github/scripts/post-oc-result.sh
 
       - name: Final status

@@ -135,7 +135,20 @@ if [[ "$result" != completed && -s "$OC_HANDOFF_FILE" ]]; then
   note="$(sanitize_response "$OC_HANDOFF_FILE")"
   answer+=$'\n\n'"${note:0:3000}"
 fi
-body="$(printf '%s\n## /oc · %s\n\n%s\n\n[Run log](%s/%s/actions/runs/%s)' "$marker" "$title" "$answer" "$GITHUB_SERVER_URL" "$repo" "$run_id")"
+# Use the staged file count and GitHub's returned artifact ID. A run
+# record by itself is not a downloadable delivery.
+footer="[Run log]($GITHUB_SERVER_URL/$repo/actions/runs/$run_id)"
+if [[ "${OC_PUBLIC_READY:-false}" == true && "${OC_PUBLIC_ARTIFACT_ID:-}" =~ ^[0-9]+$ ]]; then
+  count="$(jq -r '.deliverables' "$runner_temp/oc-public/run.json")"
+  if [[ "$count" =~ ^[1-9][0-9]*$ ]]; then
+    label="$count files"
+    if [[ "$count" == 1 ]]; then label="1 file"; fi
+    footer+=" · [Download $label]($GITHUB_SERVER_URL/$repo/actions/runs/$run_id/artifacts/$OC_PUBLIC_ARTIFACT_ID)"
+  elif [[ "$count" == 0 ]]; then
+    footer+=" · 0 generated files"
+  fi
+fi
+body="$(printf '%s\n## /oc · %s\n\n%s\n\n%s' "$marker" "$title" "$answer" "$footer")"
 publish() {
   local published id
   published="$(gh api --paginate --slurp "/repos/$repo/issues/$target/comments?per_page=100")" || return 1

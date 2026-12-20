@@ -130,7 +130,7 @@ Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.jso
 | Stopped before completion | The controller reached a time or memory limit. Check the reported recovery point. |
 | Run failed | Check the failure, any verified checkpoint and the run log. A prior commit or a new checkpoint alone cannot make this run green. |
 
-The public `opencode-generated-<run>-<attempt>` artifact contains a [run record](docs/oc-runs/README.md) and deliverables when present. Native transcripts, controller logs and progress messages are excluded from that automatic bundle.
+The reply footer shows the generated file count and links to the actual uploaded ZIP when it contains files. The public `opencode-generated-<run>-<attempt>` artifact contains a [run record](docs/oc-runs/README.md) and deliverables when present. Native transcripts, controller logs and progress messages are excluded from that automatic bundle.
 
 ## Verify a checkout
 
