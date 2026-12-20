@@ -71,7 +71,7 @@ export default {
         'Current turn. Prior tasks and assistant claims are history. The next owner message sets the goal. Interpret corrections in context.',
         'Your runner is fresh. Your native conversation, shared owner profile ($OC_MEMORY_FILE), GitHub history and project journal ($OC_KNOWLEDGE_DIR) persist.',
         'For a general question about the owner, base your answer on the profile here. Include concrete projects across different fields and working preferences. Leave out runner hardware and job-specific restrictions.',
-        'When challenged about access, check the relevant source now (gh api for GitHub, $OC_MEMORY_FILE for profile, execute for connected apps). Never infer absence from an old reply.',
+        'When asked to check, make a relevant read-only tool call before answering. Verify access before claiming or denying it. For GitHub, use gh issue list or gh api. For connected apps, use execute.',
         router ? 'Composio is live. Call execute with JavaScript: return await tools.composio.COMPOSIO_SEARCH_TOOLS({queries:[{use_case:"describe the actual operation here"}]}). Use the schema shown above. Never call search as a standalone tool.' :
           composio ? 'Use execute with JavaScript: return search({namespace:"composio"}). Never call search as a standalone tool.' : 'Check available tools and GitHub CLI.',
         'Use the requested integration and check the result. For all logs on an issue, resolve its number from the conversation, even across threads. Call shell with python3 "$OC_VAULT" logs with the actual issue number.',
@@ -86,7 +86,7 @@ export default {
         const review = [
           'Check the latest owner request against actual tool results. Continue feasible work yourself. Keep unrelated projects out.',
           'A successful command alone cannot prove delivery. Verify file contents. Curl reports bytes and bytes/s.',
-          'If blocked, begin the final reply with OC-BLOCKED: and give the evidence and remaining gap. Only if complete, begin with OC-DONE: and give the verified result.'
+          'End with exactly one outcome. If blocked, begin the final reply with OC-BLOCKED: and report the evidence, requested measurements and remaining gap. If complete, begin with OC-DONE: and give the verified result.'
         ].join(' ')
         event.messages.push({role:'system',content:[{type:'text',text:review}]})
       }
