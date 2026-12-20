@@ -88,6 +88,9 @@ def compare_models(body, prompt, update):
     def measure(model):
         payload = dict(body, model=model, max_tokens=4096)
         payload.pop("reasoning_effort", None)
+        payload.pop("chat_template_kwargs", None)
+        if model == "nvidia/nemotron-3.5-super-vl-120b-a12b":
+            payload["chat_template_kwargs"] = {"enable_thinking":True}
         if model.startswith("moonshotai/"):
             payload["reasoning_effort"] = "max"
         def ask(task, prior="The animation is complete. I have no integrations."):
@@ -250,6 +253,8 @@ def smoke(tmp, port):
     def check_model(body):
         assert body['model'] == model
         assert body.get('reasoning_effort') == ('max' if model == 'moonshotai/kimi-k3.1-pro' else None)
+        if model == 'nvidia/nemotron-3.5-super-vl-120b-a12b':
+            assert body.get('chat_template_kwargs') == {'enable_thinking':True}, sorted(body.keys())
         assert not body.get('chat_template_kwargs', {}).get('enable_thinking') is False
 
     env.update(HOME=str(tmp / "home"), RUNNER_TEMP=str(tmp), GITHUB_OUTPUT=str(tmp / "outputs"),

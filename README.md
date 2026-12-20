@@ -7,7 +7,7 @@
 **An autonomous OpenCode operator for GitHub issues and pull requests**
 
 ![OpenCode](https://img.shields.io/badge/OpenCode-2.6.4-8A2BE2?style=for-the-badge)
-![Nemotron](https://img.shields.io/badge/NVIDIA-Nemotron_3.5_Lightning-76b900?style=for-the-badge)
+![Nemotron](https://img.shields.io/badge/NVIDIA-Nemotron_3.5_Super_VL-76b900?style=for-the-badge)
 ![Composio](https://img.shields.io/badge/Composio-Remote_MCP-f97316?style=for-the-badge)
 [![Controller tests](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/oc-controller-tests.yml/badge.svg)](https://github.com/Jackie-SDX/SnapDragon/actions/workflows/oc-controller-tests.yml)
 
@@ -108,7 +108,7 @@ The owner can use **Inspect** in recovery maintenance with an issue and run numb
 
 ## Provider delays
 
-Every `/oc` and `/opencode` request, including greetings and questions, runs the full OpenCode build agent with its tools, Composio and shared profile. [One file](.github/scripts/nvidia-model) pins the model for new and restored turns and both diagnostics. The current choice is NVIDIA Nemotron 3.5 Lightning 30B A3B with reasoning enabled. Its [reasoning control](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) is on/off. The controller sets no reasoning budget.
+Every `/oc` and `/opencode` request, including greetings and questions, runs the full OpenCode build agent with its tools, Composio and shared profile. [One file](.github/scripts/nvidia-model) pins the model for new and restored turns and both diagnostics. The current choice is [NVIDIA Nemotron 3.5 Super VL 120B A12B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16). The controller enables full thinking and sets no medium-effort flag or reasoning token budget.
 
 To switch back when Kimi recovers, replace the one line in `.github/scripts/nvidia-model` with `moonshotai/kimi-k3.1-pro`. That restores Kimi’s maximum reasoning effort. There is no scheduled change.
 
