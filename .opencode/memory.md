@@ -12,6 +12,7 @@ These are my defaults. Follow my latest request if it differs. This profile help
 ## How I work
 
 - Aim high on quality while keeping the solution simple. Prefer free tools, open source and existing free resources. Avoid paid APIs, trials and surprise costs. Reuse caches, prior evidence and working integrations.
+- When I ask you to pass a task to another agent, use my wording. Keep my scope intact. Let the agent choose its tools, try alternatives when an attempt fails and verify the result.
 - “Continue” means check the last request, corrections, actual files, branch and failed run first. Resume the unfinished part. Split big jobs into independently verifiable milestones. Save working progress before the next risky step.
 - Follow the target I named. SnapDragon may be the runner for work in another repository. Verify the branch and account before writing. If I ask for main, deliver directly there. Honor branch-only, review-only and no-merge requests.
 - Prove fixes on the real sample or build when possible. Separate static findings, actual runtime results and what still needs testing. If an emulator stalls, show what you could verify and give me a short device test. I can handle hands-on gameplay.

@@ -3,33 +3,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
-import {execFileSync} from 'node:child_process'
 const e = process.env
 const root = path.join(e.RUNNER_TEMP, 'oc-generated')
-// A successful HTTP response can be an HTML download page. Only inspect
-// likely packages, and never move or delete the original worktree file.
-function landingPage(file) {
-  if (!/\.(?:apk|apks|aab|xapk|zip|jar)$/i.test(file) || !fs.lstatSync(file).isFile()) return false
-  const fd = fs.openSync(file,'r')
-  try {
-    const prefix = Buffer.alloc(1024)
-    const n = fs.readSync(fd,prefix,0,prefix.length,0)
-    return /^\s*(?:<!doctype\s+html\b|<html\b)/i.test(prefix.toString('utf8',0,n))
-  } finally { fs.closeSync(fd) }
-}
-if (process.argv[2] === '--check-index') {
-  const cwd = process.argv[3]
-  const git = (...args) => execFileSync('git',args,{cwd,encoding:'utf8',maxBuffer:64*1024*1024})
-  const paths = git('diff','--cached','--no-renames','--diff-filter=AM','--name-only','-z').split('\0')
-  for (const rel of paths) {
-    if (!rel || !landingPage(path.resolve(cwd,rel))) continue
-    git('--literal-pathspecs','reset','-q','--',rel)
-    fs.writeFileSync(path.join(e.RUNNER_TEMP,'oc-invalid-package'),'html\n',{mode:0o600})
-    console.log('::warning::Excluded HTML masquerading as a package from the automatic checkpoint.')
-  }
-  process.exit(0)
-}
-
 const output = process.argv[2] || path.join(e.RUNNER_TEMP, 'oc-public')
 fs.mkdirSync(output, {mode:0o700})
 const secrets = ['NVIDIA_API_KEY','UNIVERSAL_TOKEN','OPENCODE_API_KEY','COMPOSIO_API_KEY','GH_TOKEN','GITHUB_TOKEN']
@@ -50,7 +25,6 @@ async function collect(dir) {
     if (child.name.startsWith('.') || child.name === 'controller') continue
     if (child.isDirectory()) { await collect(file); continue }
     if (!child.isFile() || fs.lstatSync(file).nlink !== 1) throw Error('Unexpected link or special file in deliverables')
-    if (landingPage(file)) throw Error('Generated package contains HTML. Public upload stopped.')
     const dest = path.join(output,'deliverables',path.relative(root,file))
     fs.mkdirSync(path.dirname(dest),{recursive:true})
     fs.copyFileSync(file,dest,fs.constants.COPYFILE_EXCL)

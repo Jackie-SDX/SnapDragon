@@ -35,11 +35,10 @@ opencode_config_file="$runner_temp/opencode-$attempt-session-config.json"
 rm -f "$safe_log" "$progress_log" "$fifo" "$display_fifo" "$final_response_file" "$native_session_id_file" "$memory_stop_file" "$memory_report_file" "$opencode_config_file"
 : > "$native_session_id_file"
 candidate="$final_response_file.candidate"
-rm -f "$candidate" "$candidate.failure" "$runner_temp/oc-verified-checkpoint" "$runner_temp/oc-blocker.md"
+rm -f "$candidate" "$candidate.failure" "$runner_temp/oc-verified-checkpoint"
 export OC_HANDOFF_FILE="$runner_temp/oc-handoff.md"
 export OC_CLARIFICATION_FILE="$runner_temp/oc-clarification.md"
-export OC_INCOMPLETE_FILE="$runner_temp/oc-incomplete"
-rm -f "$OC_HANDOFF_FILE" "$OC_CLARIFICATION_FILE" "$OC_INCOMPLETE_FILE"
+rm -f "$OC_HANDOFF_FILE" "$OC_CLARIFICATION_FILE"
 
 controller_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 export OC_LOAD_CONTEXT="$controller_root/.github/scripts/collect-oc-context.sh"
@@ -457,9 +456,6 @@ elif [[ -s "$OC_CLARIFICATION_FILE" ]]; then
   result_state=awaiting-input
 elif [[ ! -s "$candidate" ]]; then
   termination_reason=missing_final_answer
-elif [[ -f "$OC_INCOMPLETE_FILE" ]] || [[ "$(head -n 1 "$candidate")" == OC-BLOCKED:* ]]; then
-  termination_reason=blocked
-  mv "$candidate" "$runner_temp/oc-blocker.md"
 elif mv "$candidate" "$final_response_file"; then
   echo '📄 Final response captured'
   termination_reason=completed

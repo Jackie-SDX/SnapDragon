@@ -9,13 +9,6 @@ const section = (file, body) => 'Instructions from: '+file+'\n'+body
 export default {
   id: 'snapdragon-nvidia-retry',
   setup(ctx) {
-    // The same model sees the same tools. Prevent the specific no-request
-    // regression at execution time, even if an old transcript suggests edits.
-    const path = process.env.OC_REQUEST_FILE
-    const greeting = path && /^(?:hi|hello|hey|hiya|good (?:morning|afternoon|evening))[\s!,.?👋]*$/iu.test(readFileSync(path,'utf8').trim())
-    if (greeting) ctx.tool.hook('execute.before', async () => {
-      throw Error('The latest message is only a greeting. Reply directly. No action was requested.')
-    })
     // Show the router's real input schema on the first request. All other
     // connected operations stay available through the same Code Mode catalog.
     ctx.tool.transform(tools => {
@@ -51,23 +44,15 @@ export default {
         measured = true
       }
       if (protocol) event.system.push({text:protocol})
-      const memory = profile ? 'Shared owner profile from the default branch (first person refers to the owner):\n'+profile : ''
-      if (greeting) {
-        if (memory) event.system.push({text:memory})
-        // Only change this outbound request. OpenCode retains every native
-        // message for the next turn, including the greeting and reply.
-        const latest = event.messages.findLastIndex(m => m.role === 'user')
-        if (latest >= 0) event.messages = event.messages.slice(latest)
-        event.system.push({text:'Reply with a short friendly greeting only. Omit project history and status reports.'})
-        return
-      }
+      const memory = profile ? 'Owner profile across projects. First person refers to the owner. Runner hardware and individual task constraints vary.\n'+profile : ''
       // OpenCode renders a system update at the boundary of the new turn.
       // Keep the owner message verbatim, including after compaction. Neither
       // the reminder nor the shared profile is written to the native session.
       const latest = event.messages.findLastIndex(m => m.role === 'user')
       const update = [
         memory,
-        'Use the conversation to interpret the next owner message. That message sets the goal.',
+        'The next message is the current request. Earlier turns are context. A greeting by itself calls for a greeting.',
+        'Runner resources include shell, GitHub CLI and the issue log helper. For all run logs on an issue, shell can run python3 "$OC_VAULT" logs NUMBER with the issue number from the conversation.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.'
       ].join('\n')
       if (latest >= 0) event.messages.splice(latest,0,{role:'system',content:[{type:'text',text:update}]})

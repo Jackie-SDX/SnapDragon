@@ -38,7 +38,6 @@ try {
   assert.equal(run([start,retry,answer,stop]),'OC-DONE: tested')
   assert.match(log,/first model event/)
   assert.equal(run([start,progress,stop]),'')
-  assert.equal(run([start,progress,event('text',{text:'OC-BLOCKED: dependency'}),stop]),'OC-BLOCKED: dependency')
   assert.equal(run([start,answer]),'')
   assert.equal(run([start,answer,event('step_finish',{reason:'tool-calls'})]),'')
   assert.equal(run([start,answer,stop,event('error')],1),'')
@@ -54,7 +53,6 @@ try {
   assert.equal(run([start,denied,progress,stop]), '')
   assert.equal(run([start,event('text',{text:'OC-STATUS: test\nOC-DONE: complete'}),stop]),'OC-DONE: complete')
   assert.equal(run([start,use,answer,stop]), 'OC-DONE: tested')
-  assert.equal(run([start,use,event('text',{text:'OC-BLOCKED: HTML'}),stop]), 'OC-BLOCKED: HTML')
   assert.equal(run([start,use,progress,stop]), '')
   console.log('Only complete root answers survive terminal validation: OK')
 } finally {

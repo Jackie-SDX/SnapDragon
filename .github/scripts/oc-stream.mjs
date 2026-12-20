@@ -105,9 +105,9 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
     const progress = parts.findLastIndex(part => /^OC-(STATUS|PLAN):/m.test(part))
     const text = parts.slice(progress + 1).join('\n\n').trim()
     if (p.reason === 'stop' && !p.synthetic && !p.ignored) {
-      if (text && !/^OC-(DONE|BLOCKED):\s*$/.test(text)) answer = text
+      if (text && !/^OC-DONE:\s*$/.test(text)) answer = text
       else if (progress >= 0) {
-        const legacy = parts[progress].match(/^OC-(?:DONE|BLOCKED):\s*\S[\s\S]*/m)
+        const legacy = parts[progress].match(/^OC-DONE:\s*\S[\s\S]*/m)
         if (legacy) answer = legacy[0]
       }
     }

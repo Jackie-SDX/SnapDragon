@@ -9,7 +9,6 @@ source "$(cd "$(dirname "$0")" && pwd)/oc-publish-lib.sh"
   echo "::warning::Worktree changed branch. Skipping automatic publication to the original branch."
   exit 1
 }
-rm -f "$RUNNER_TEMP/oc-invalid-package"
 if [[ -n "$(git -C "$dir" status --porcelain)" ]]; then
   oc_guard_repo_publication "$dir" || exit 1
   if ! git -C "$dir" diff --cached --quiet; then

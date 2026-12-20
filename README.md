@@ -33,7 +33,7 @@ Ask SnapDragon to investigate a failure, implement a change, review a specific r
 | `/oc remember I prefer the download first` | Update the portable profile. |
 | `/oc forget the emulator preference` | Remove the detail from the current profile. Older Git revisions remain public. |
 
-The owner text after the command goes directly to the model. There is no complexity selector or extra recovery command. Ordinary words such as `new` and `restart` are part of your sentence. For a standalone greeting such as `hi` or `hello`, the provider receives only that turn and the system instructions. A tool hook prevents accidental actions. The next substantive message gets the native conversation again. A greeting followed by a task uses the normal tool path.
+The owner text after the command goes straight to the same model with the same tools and native conversation on every turn. The agent interprets greetings, corrections and follow-ups. The controller neither classifies prompts nor intercepts tool calls. Ordinary words such as `new` and `restart` are part of your sentence.
 
 GitHub queues [up to 100 pending jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency) per thread with `queue: max`. Each job processes its own event payload. Different threads can run in parallel. A full queue, manual cancellation or an outage can still interrupt delivery.
 
@@ -77,9 +77,7 @@ Set `COMPOSIO_USER_ID` as a repository variable if your connected identity diffe
 4. **Checkpoint** the branch and native conversation about every five minutes and at exit. The journal advances only after remote verification. A stopped runner can lose work since the last verified checkpoint.
 5. **Publish** the terminal root reply and record the turn. Progress, child sessions and tool events never supply the final answer. A green workflow requires verified storage, delivery, reply, memory and successful execution.
 
-The model receives each tool result directly. A failed call leaves the agent free to try another approach. A normal terminal answer needs no special prefix. When work remains incomplete at the end, the agent can signal failure with `touch "$OC_INCOMPLETE_FILE"` and give a plain account of what happened. Each attempt starts with a clean signal. The controller checks execution and delivery. It cannot independently validate every claim in an answer.
-
-Automatic checkpoints skip HTML pages misnamed as APK, ZIP or JAR files and mention the exclusion in the reply. Leftover scratch files do not decide the outcome. The public deliverables stage rejects such files. The agent still needs to verify package integrity and contents.
+Tool results go directly to the agent. It decides how to recover from failed calls and how to verify the requested outputs. The terminal answer needs no special prefix or status file. A green workflow confirms successful execution, recovery and publication. Read the agent's evidence to establish what the work achieved.
 
 **Time budget.** The controller job runs for at most **5h45m**. Task work has a **5h30m** ceiling, including setup. The agent receives its UTC deadline and `OC_WORK_DEADLINE_EPOCH`. The remaining 15 minutes cover recovery, publication and cleanup. Memory pressure can stop work early.
 
@@ -116,7 +114,7 @@ Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.jso
 
 - **Normal jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
 - **The [direct latency test](.github/workflows/nvidia-latency.yml)** times one streaming request to that same model without OpenCode.
-- **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup. Select **context** to run a real Code Mode catalog lookup and replay four questions against the same model with the public profile and simulated history. The final case checks that after two failed reads the model tries a local backup and reports the verified entry count and byte total from simulated tool results. This checks topic coverage and proposed tool use without running model-proposed commands, restoring a real conversation or posting a reply.
+- **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup. Select **context** to run a real Code Mode catalog lookup and test the same model with the public profile and simulated history. The probe covers a greeting after prior work, personal preferences, access checks and issue logs. It also checks whether the model tries a local backup after two failed reads and reports its entry count and byte total. The test supplies simulated tool results. It never runs generated commands, restores a real conversation or posts a reply.
 - **Model comparison** runs only on manual dispatch. The `compare` option in the NVIDIA probe tests Kimi at maximum effort and Lightning on identical synthetic tasks. The latency workflow’s `kimi` option checks streaming at both default and maximum effort. Neither changes the active model or enables fallback.
 - **Recovery** distinguishes failure before any model output from a later interruption. An empty failed turn leaves the previous recovery pointer in place. Check the published result and checkpoint before continuing.
 
@@ -128,7 +126,7 @@ Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.jso
 | Completed | Successful agent exit, terminal answer, published reply and saved memory. Check the actual evidence before relying on a build, deployment or claim. |
 | Clarification required | A decision is needed. Answer and continue. |
 | Stopped before completion | The controller reached a time or memory limit. Check the reported recovery point. |
-| Run failed or incomplete | Check the failure, any verified checkpoint and the run log. A prior commit or a new checkpoint alone cannot make this run green. |
+| Run failed | Check the failure, any verified checkpoint and the run log. A prior commit or a new checkpoint alone cannot make this run green. |
 
 The public `opencode-generated-<run>-<attempt>` artifact contains a [run record](docs/oc-runs/README.md) and deliverables when present. Native transcripts, controller logs and progress messages are excluded from that automatic bundle.
 

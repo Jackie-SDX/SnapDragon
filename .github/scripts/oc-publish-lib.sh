@@ -114,7 +114,6 @@ oc_guard_repo_publication() {
      ! git -C "$dir" cat-file -e HEAD:.opencode/.gitignore 2>/dev/null; then
     git -C "$dir" reset -q -- .opencode/.gitignore || return 1
   fi
-  node "$(dirname "${BASH_SOURCE[0]}")/oc-deliverables.mjs" --check-index "$dir" || return 1
   oc_unstage_oversize_files "$dir"
 
   if git -C "$dir" ls-files -s | grep -E '^160000 ' >/dev/null; then

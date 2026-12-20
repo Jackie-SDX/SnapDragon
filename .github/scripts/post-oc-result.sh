@@ -23,7 +23,6 @@ sanitize_response() {
     -e '/\[object Object\]/d' \
     -e 's/OC-STATUS:[[:space:]]*//g' \
     -e 's/OC-PLAN:[[:space:]]*//g' \
-    -e 's/^OC-BLOCKED:[[:space:]]*//g' \
     -e 's/^OC-DONE:[[:space:]]*//g' \
     -e '/^[[:space:]]*Thinking:[[:space:]]*/d' \
     -e '/^[[:space:]]*⚙[[:space:]]*/d' \
@@ -53,8 +52,6 @@ elif [[ "${A1:-}" == success && "$result" == completed && "$reason" == completed
   fi
 elif [[ "${A1:-}" == clarification && "$result" == awaiting-input && -s "$question_file" ]]; then
   answer="$(sanitize_response "$question_file")"
-elif [[ "$reason" == blocked && -s "$runner_temp/oc-blocker.md" ]]; then
-  result=blocked
 elif [[ "$reason" == timeout || "$reason" == memory_pressure ]]; then
   result=checkpointed
 else
@@ -96,9 +93,6 @@ case "$result" in
     next="reply with /oc and your decision"
     title="Clarification required"
     answer="$answer"$'\n\n'"Please $next." ;;
-  blocked)
-    title="Incomplete"
-    answer="$(sanitize_response "$runner_temp/oc-blocker.md")" ;;
   checkpointed)
     status=active
     phase=checkpointed
@@ -136,9 +130,6 @@ if [[ -n "$checkpoint" ]]; then
   answer+=$'\n\n'"Verified checkpoint on ${OC_SESSION_BRANCH:-session branch} · [$checkpoint]($GITHUB_SERVER_URL/$repo/commit/$checkpoint)"
 elif [[ "$result" != completed && -n "$head" && "$head" != "${OC_SESSION_START_SHA:-}" ]]; then
   answer+=$'\n\n'"No new controller checkpoint was verified on the remote."
-fi
-if [[ -s "$runner_temp/oc-invalid-package" ]]; then
-  answer+=$'\n\nThe automatic checkpoint excluded a file containing an HTML page in place of a package.'
 fi
 if [[ "$result" != completed && -s "$OC_HANDOFF_FILE" ]]; then
   note="$(sanitize_response "$OC_HANDOFF_FILE")"

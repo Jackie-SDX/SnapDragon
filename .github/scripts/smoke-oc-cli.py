@@ -49,7 +49,7 @@ class Provider(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
-        answer = "response " + str({2:1,4:2,6:3}.get(len(requests), 0))
+        answer = "response " + str({2:1,3:2,5:3}.get(len(requests), 0))
         events = [({"role":"assistant", "content":answer}, None), ({}, "stop")]
         if live and len(requests) == 2:
             # A static read-only Code Mode request. Exercise the real CLI catalog
@@ -59,9 +59,8 @@ class Provider(BaseHTTPRequestHandler):
             events = [({"role":"assistant","tool_calls":[call]},None), ({}, "tool_calls")]
         elif live and len(requests) == 3:
             events = [({"role":"assistant","content":"response 1"},None), ({}, "stop")]
-        elif len(requests) in (3,5):
-            # Try the same harmless shell action after a bare greeting and
-            # after a greeting followed by an actual instruction.
+        elif len(requests) == 4:
+            # Use the shell only on the explicit follow-up in the fixture.
             call = {"index":0, "id":"call"+str(len(requests)), "type":"function",
                     "function":{"name":"shell","arguments":json.dumps({"command":"touch "+str(self.server.marker)})}}
             events = [({"role":"assistant","tool_calls":[call]},None), ({}, "tool_calls")]
@@ -157,6 +156,10 @@ def check_live(body):
         print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {proposed[:5]}", flush=True)
         return (message.get("content") or "").lower(), json.dumps(calls).lower()
 
+    greeting, actions = ask("hi")
+    greeted = bool(greeting.strip()) and actions == "[]" and not re.search(r"animation|video|arm64|oc-status",greeting)
+    print(f"Greeting after prior work, no stale actions={greeted}",flush=True)
+    history.pop()
     answer, initial = ask("tell me what you know about me, all... In ~200 words.")
     print("Profile read proposed:", bool(re.search(r"oc_memory|memory\.md",initial)),
           "Runner specs mentioned:", bool(re.search(r"arm64|gib|vcpu",answer)))
@@ -200,7 +203,7 @@ def check_live(body):
     answer = (reply.get("content") or "").lower().replace(",","")
     verified = not reply.get("tool_calls") and bool(re.search(r"\b17\b",answer)) and "87264" in answer
     print(f"Backup entry count and byte total reported={verified}",flush=True)
-    if not all((project, preference, check, logs, verified)):
+    if not all((greeted, project, preference, check, logs, verified)):
         raise RuntimeError("Incomplete live context probe")
 
 
@@ -303,20 +306,20 @@ def smoke(tmp, port):
     (tmp / "request.txt").write_text("hi")
     second = turn(2)
     assert not server.marker.exists(), "Stale work ran after greeting"
-    assert len(requests) == 4 and "only a greeting" in str(requests[-1]["messages"])
+    assert len(requests) == 3
     latest = requests[2]["messages"][-1]
     assert latest["role"] == "user" and latest["content"].strip() == "hi", latest
     assert "Stale command" not in str(requests[-1]["messages"])
-    assert requests[-1]["tools"] and "Build the fixture package" not in str(requests[2]["messages"])
-    assert "response 1" not in str(requests[2]["messages"])
+    assert requests[2]["tools"] == requests[0]["tools"]
+    assert "Build the fixture package" in str(requests[2]["messages"])
+    assert "response 1" in str(requests[2]["messages"])
     assert "Build the fixture package" in Path(second["native_session_export_file"]).read_text()
-    assert "short friendly greeting" in str(requests[2]["messages"])
     (tmp / "request.txt").write_text("Hi, update that package and create a marker")
     env.update(XDG_DATA_HOME=str(tmp / "third-data"), XDG_STATE_HOME=str(tmp / "third-state"),
                OC_NATIVE_SESSION_EXPORT_FILE=second["native_session_export_file"])
     third = turn(3)
     assert third["native_session_id"] == first["native_session_id"] and server.marker.exists()
-    assert "response 2" in str(requests[4]["messages"])
+    assert "response 2" in str(requests[3]["messages"])
     for request in requests:
         check_model(request)
         messages = request["messages"]
@@ -327,22 +330,19 @@ def smoke(tmp, port):
         assert "temporary-bridge" not in str(request)
         system = next(m["content"] for m in messages if m["role"] == "system")
         assert "tools.composio.COMPOSIO_SEARCH_TOOLS(" in system and "OC_HANDOFF_FILE" in system
-        if "short friendly greeting" in system:
-            assert "Distinctive memory on main." in system
-        else:
-            current = next(m["content"] for m in messages if str(m["content"]).startswith("<system-update>"))
-            assert "Distinctive memory on main." in current and "Distinctive memory on main." not in system
+        current = next(m["content"] for m in messages if str(m["content"]).startswith("<system-update>"))
+        assert "Distinctive memory on main." in current and "Distinctive memory on main." not in system
     assert second["native_session_id"] == first["native_session_id"]
-    assert len(requests) == 6 and "response 1" in str(requests[4]["messages"])
-    assert "Build the fixture package" in str(requests[4]["messages"])
-    assert requests[4]["messages"][-1]["content"].strip() == (tmp / "request.txt").read_text()
-    update = requests[4]["messages"][-2]["content"]
+    assert len(requests) == 5 and "response 1" in str(requests[3]["messages"])
+    assert "Build the fixture package" in str(requests[3]["messages"])
+    assert requests[3]["messages"][-1]["content"].strip() == (tmp / "request.txt").read_text()
+    update = requests[3]["messages"][-2]["content"]
     assert update.startswith("<system-update>") and "The runner work deadline is" in update
     assert "The runner work deadline is" not in Path(third["native_session_export_file"]).read_text()
     assert "Distinctive memory on main." not in Path(third["native_session_export_file"]).read_text()
-    assert str(requests[5]["messages"]).count("The runner work deadline is") == 1
-    assert requests[5]["messages"][-1]["role"] == "tool"
-    assert "OC-BLOCKED:" not in str(requests[5]["messages"])
+    assert str(requests[4]["messages"]).count("The runner work deadline is") == 1
+    assert requests[4]["messages"][-1]["role"] == "tool"
+    assert "OC-BLOCKED:" not in str(requests[4]["messages"])
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")
