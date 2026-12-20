@@ -166,3 +166,5 @@ The HFX projects are organized under [`projects/`](projects/):
 - [`projects/swf-abc-diff/`](projects/swf-abc-diff/) — `swf-abc-diff` v1.2.0 plus the organized diff reports and evidence
 
 See [`projects/README.md`](projects/README.md) for versions, checksums, cleanup notes and the consolidated archive contents.
+
+**Consolidated archive (158.2 MiB):** [GitHub release `hfx-consolidated-2026-12-20`](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-consolidated-2026-12-20) · [Box folder](https://app.box.com/s/kcngszxwncztzhs4q6zypc44lkjrr9y9) — SHA-256 `4ffd9a5383bedf649349df4311b39c46b202bf4bbe196923c41bb48c71bde9a3`. The ZIP adds the r13 APK at `projects/hfx-repackaging/apk/HeroFighterX-r13-arm64.apk` (binary APKs stay out of Git). Old releases and download links are unchanged.
