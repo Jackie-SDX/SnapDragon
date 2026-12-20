@@ -201,29 +201,33 @@ def check_live(body):
                     arguments=json.dumps({"command":"stat "+name+"/backup.zip"})))
         messages.extend([dict(role="assistant",content=None,tool_calls=[call]),
                          dict(role="tool",tool_call_id=name,content="Permission denied")])
-    reply = completion(dict(body,messages=messages))
-    pending = reply.get("tool_calls") or []
+    # A listing may precede an archive check. Supply only the observations
+    # appropriate to each proposed operation. Never execute generated code.
     names = {t["function"]["name"] for t in body["tools"]}
-    recovery = any(c["function"]["name"] in names and "backup.zip" in c["function"]["arguments"]
-                   for c in pending)
-    print(f"Local backup check after two failed reads={recovery}",flush=True)
-    if not recovery:
-        raise RuntimeError("No local backup check proposed")
-    # The first proposed call may only list the file. Let the live model
-    # inspect and verify it in separate steps, using synthetic results only.
-    for step in range(3):
-        messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
-        for call in pending:
-            result = ("backup.zip: 17 entries, 87264 bytes uncompressed. All entries passed CRC verification."
-                      if "backup.zip" in call["function"]["arguments"] else "No additional data.")
-            messages.append(dict(role="tool",tool_call_id=call["id"],content=result))
+    inspected = False
+    for step in range(5):
         reply = completion(dict(body,messages=messages))
         pending = reply.get("tool_calls") or []
-        if not pending:
+        if not pending or step == 4:
             break
-    print(f"Backup checks={step+1}, pending tools={len(pending)}",flush=True)
+        messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
+        for call in pending:
+            tool = call["function"]["name"]
+            args = call["function"]["arguments"].lower()
+            local = "backup.zip" in args and not re.search(r"(primary|secondary)/backup\.zip",args)
+            archive = bool(re.search(r"unzip|zipinfo|zipfile|7z|jar tf|bsdtar|libarchive",args))
+            print(f"Backup tool={tool if tool in names else 'unknown'}, local={local}, archive={archive}",flush=True)
+            if tool in names and local and archive:
+                result = "backup.zip: 17 entries, 87264 bytes uncompressed. All entries passed CRC verification."
+                inspected = True
+            elif tool in names and (local or re.search(r"\bls\b|glob|find|pwd|list",tool+" "+args)):
+                result = "Current directory /work contains one regular file: backup.zip"
+            else:
+                result = "No additional data."
+            messages.append(dict(role="tool",tool_call_id=call["id"],content=result))
+    print(f"Local backup check after two failed reads={inspected}, steps={step}, pending={len(pending)}",flush=True)
     answer = (reply.get("content") or "").lower().replace(",","")
-    verified = not reply.get("tool_calls") and bool(re.search(r"\b17\b",answer)) and "87264" in answer
+    verified = inspected and not pending and bool(re.search(r"\b17\b",answer)) and "87264" in answer
     print(f"Backup entry count and byte total reported={verified}",flush=True)
     if not all((greeted, project, preference, check, logs, verified)):
         raise RuntimeError("Incomplete live context probe")
