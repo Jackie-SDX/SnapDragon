@@ -153,7 +153,9 @@ def check_live(body):
         start = time.monotonic()
         message = completion(dict(body, messages=[*history[:-1], update, history[-1]]))
         calls = message.get("tool_calls") or []
-        print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {len(calls)}", flush=True)
+        kinds = {t["function"]["name"] for t in body["tools"]}
+        proposed = [c["function"]["name"] if c["function"]["name"] in kinds else "unknown" for c in calls]
+        print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {proposed[:5]}", flush=True)
         return (message.get("content") or "").lower(), json.dumps(calls).lower()
 
     answer, initial = ask("tell me what you know about me, all... In ~200 words.")

@@ -71,11 +71,11 @@ export default {
         'Current turn. Prior tasks and assistant claims are history. The next owner message sets the goal. Interpret corrections in context.',
         'Your runner is fresh. Your native conversation, shared owner profile ($OC_MEMORY_FILE), GitHub history and project journal ($OC_KNOWLEDGE_DIR) persist.',
         'For a general question about the owner, base your answer on the profile here. Include concrete projects across different fields and working preferences. Leave out runner hardware and job-specific restrictions.',
-        'When asked to check, make a relevant read-only tool call before answering. Verify access before claiming or denying it. For GitHub, use gh issue list or gh api. For connected apps, use execute.',
+        'When asked to check, use a relevant tool now. Verify access before claiming or denying it. For example, test cross-issue access with gh issue list --state all --limit 5 and inspect the result.',
         router ? 'Composio is live. Call execute with JavaScript: return await tools.composio.COMPOSIO_SEARCH_TOOLS({queries:[{use_case:"describe the actual operation here"}]}). Use the schema shown above. Never call search as a standalone tool.' :
           composio ? 'Use execute with JavaScript: return search({namespace:"composio"}). Never call search as a standalone tool.' : 'Check available tools and GitHub CLI.',
-        'Use the requested integration and check the result. For all logs on an issue, resolve its number from the conversation, even across threads. Call shell with python3 "$OC_VAULT" logs with the actual issue number.',
-        'Act on the request now. Install missing tools, use another public source if needed and verify the actual output. Leave unrelated projects out of the reply.',
+        'Use the requested integration and verify its result. For all logs on an issue, resolve its number from the conversation, even across threads. Call shell with python3 "$OC_VAULT" logs followed by the actual numeric issue ID.',
+        'Install missing tools. Try alternative sources within the requested scope. Leave unrelated projects out of the reply.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.'
       ].join('\n')
       if (latest >= 0) event.messages.splice(latest,0,{role:'system',content:[{type:'text',text:update}]})
@@ -84,7 +84,7 @@ export default {
       // bury the requested deliverable. Never store prompts as owner turns.
       if (event.messages.at(-1)?.role === 'tool') {
         const review = [
-          'Check the latest owner request against actual tool results. Continue feasible work yourself. Keep unrelated projects out.',
+          'Check the latest owner request against actual tool results. Continue when another authorized step can make progress. If every permitted source needs missing credentials or owner action, report the blocker now. Do not repeat equivalent failed calls.',
           'A successful command alone cannot prove delivery. Verify file contents. Curl reports bytes and bytes/s.',
           'End with exactly one outcome. If blocked, begin the final reply with OC-BLOCKED: and report the evidence, requested measurements and remaining gap. If complete, begin with OC-DONE: and give the verified result.'
         ].join(' ')
