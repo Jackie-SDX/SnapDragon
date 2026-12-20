@@ -1,0 +1,10 @@
+HFXP12: PASS unmodified raw SOL passes r12 import gate
+HFXP12: PASS Python HFXSAVE1 proof parsed with actual stage/hero values
+HFXP12: PASS applyImport proof succeeds
+HFXP12: PASS proof fields persisted in SharedObject
+HFXP12: PASS missing optional fields and named/dense arrays parsed
+HFXP12: PASS applyImport mixed variant succeeds
+HFXP12: PASS mixed arrays and absent metadata persisted
+HFXP12: PASS runtime re-export/import retains proof and named array values
+HFXP12: PASS flushed runtime SOL matches Python mixed input
+HFXP12: 9 checks passed; source-level runtime harness, not Android AIR

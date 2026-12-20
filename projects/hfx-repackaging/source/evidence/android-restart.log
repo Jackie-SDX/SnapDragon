@@ -1,0 +1,16 @@
+I: Using Apktool 2.12.1 on HeroFighterX_RouteA-r13-arm64.apk with 2 threads
+I: Copying raw resources...
+I: Smaling smali folder into classes.dex...
+I: Building apk file...
+I: Built apk into: build/restart-test13/launcher.apk
+Performing Streamed Install
+Success
+Success
+Starting: Intent { cmp=hfx.restart.test13/air.com.martialstudio.herofighterx1.AIRAppEntry }
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-18 18:43:48.353  3340  3340 I HFXRestart: Wrong ticket ignored
+12-18 18:43:48.416  3340  3340 I HFXRestart: Sending ticket twice with focus withheld for 1600 ms
+12-18 18:43:48.446  3340  3340 I HFXRestart: Confirmed import signal. Starting countdown
+12-18 18:44:02.002  3518  3518 I HFXRestart: PASS old=3340 new=3518

@@ -1,0 +1,24 @@
+path              : files/HF Story Editor Setup 1.0.0.exe
+file sha256       : 625bec6d270ff1ae209f7f0bdb02f46edc30d16b1c1ae4468b41110d38006bdc
+file bytes        : 70634045
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2018-01-30 03:58:52 UTC (0x5a6fed7c)
+flash projector   : no
+projector sha256  : 660dc0f1d8c848a2da0f10e5ee28187e45a3337d39618a7e09d8b09da84f0b77
+runtime sha256    : 46c23f40e7879de7fa02cb51cfe7e36f0088b96821fd846a95e5111e8bb0f4dd
+fingerprint basis : PE headers + section raw data (overlay excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 1.0.0
+version source    : StringFileInfo ProductVersion
+FileVersion      : 1.0.0
+ProductVersion   : 1.0.0
+FixedFileVersion : 1.0.0.0
+FixedProductVersion: 1.0.0.0
+ProductName      : HF Story Editor
+FileDescription  : Hero Fighter Story Editor
+CompanyName      : MangaD
+LegalCopyright   : Copyright © Martial Studio Limited. All rights reserved.
+note              : embedded SWF not located: no plausible SWF signature found (FWS/CWS/ZWS) inside a PE executable — the payload is not stored in any recoverable FWS/CWS/ZWS form, which means the SWF is protected/encrypted (known example: original Hero Fighter v0.7 HF.exe; its SWF is encrypted and only recoverable via a memory dump). Use an unencrypted build instead (e.g. HFv0.7_unencrypted.swf, HF_v0.7.swf or the HF Portable projector), or the browser build which this tool can decrypt automatically (MochiCrypt).
+note              : string table does not identify Flash Player — version reported from StringFileInfo may describe the game, not the runtime
+note              : no embedded SWF located — this PE is not identified as a Flash projector

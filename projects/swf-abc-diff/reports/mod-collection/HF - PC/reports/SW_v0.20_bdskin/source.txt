@@ -1,0 +1,3 @@
+file: SW v0.20 bdskin.exe
+bytes: 49516564
+sha256: 3838c64f041d4120a4289a9f007244a95f72c8b7369eeaf1c5c7ddc7756df0e4

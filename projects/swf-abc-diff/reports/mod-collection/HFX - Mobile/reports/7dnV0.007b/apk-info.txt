@@ -1,0 +1,1 @@
+error: error: not a readable ZIP/APK: /tmp/opencode/hf-batch/files/7dnV0.007b.apk: File is not a zip file

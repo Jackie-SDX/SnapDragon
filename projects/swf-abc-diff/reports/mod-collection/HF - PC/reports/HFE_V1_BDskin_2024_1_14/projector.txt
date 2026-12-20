@@ -1,0 +1,23 @@
+path              : files/HFE V1_BDskin_2024_1_14.exe
+file sha256       : 845e99e7494a24723ea3c01d31473e9e1d16cde2ce0219d6ff47993eceeca930
+file bytes        : 53647239
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2012-09-16 23:15:58 UTC (0x50565dae)
+flash projector   : yes — embedded CWS SWF at offset 8834992
+projector sha256  : efc9364ea95f286613cc93a606ac69a15afd54d38870ce7ec9f5ccb262650f89
+runtime sha256    : 4efe15c3b2f7eb416be9857ced866a0802c001b1530aa298674b34e7369cedd8
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 11.4.402.278
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 11,4,402,278
+FileVersion      : 11,4,402,278
+ProductVersion   : 11,4,402,278
+FixedFileVersion : 11.4.402.278
+FixedProductVersion: 11.4.402.278
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 11.4 r402
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

@@ -1,0 +1,4 @@
+Jackie-SDX/SnapDragon
+Local revision 1df6ed667f374457efe8647a71afc00dba9bebbc
+Published r11 base b07cbcb948ed764e046f4b16ea8cd8b6ff2c43e0
+Extract with directory structure intact. Start in research/hfx-backup/route-a/README.md

@@ -1,0 +1,23 @@
+path              : files/HF 球王争霸 V1.2.0.exe
+file sha256       : 7ad26e54a161606453823998842944415664c7bc4c7926bf1236bb3d8f3f0d13
+file bytes        : 50273839
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2012-09-16 23:15:58 UTC (0x50565dae)
+flash projector   : yes — embedded CWS SWF at offset 8853936
+projector sha256  : ce29dad1c1be5357927dd2e74eab1040215b5f4386f5613a11a1ccdbb385a5fb
+runtime sha256    : 70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 11.4.402.278
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 11,4,402,278
+FileVersion      : 11,4,402,278
+ProductVersion   : 11,4,402,278
+FixedFileVersion : 11.4.402.278
+FixedProductVersion: 11.4.402.278
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 11.4 r402
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

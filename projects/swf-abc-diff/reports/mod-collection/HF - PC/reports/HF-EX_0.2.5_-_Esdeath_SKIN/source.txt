@@ -1,0 +1,3 @@
+file: HF-EX 0.2.5 - Esdeath SKIN.exe
+bytes: 37063439
+sha256: 0271828a165f96503d7daccd0643c309e8a5483de80d62c5121c8f2c08801db5

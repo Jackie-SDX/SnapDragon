@@ -1,0 +1,1 @@
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 8 high/critical heuristic finding(s) requiring manual review: 23 method(s) with substantial bytecode changes: Console.receiveData/1 (+37/-0); Data::Global.<cinit>;

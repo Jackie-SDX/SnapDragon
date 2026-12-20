@@ -1,0 +1,466 @@
+# Hero Fighter X save | hfxsave.py
+# source: HeroFighterX-Level50.hfxsave -- format .hfxsave (HFXSAVE1), 52 keys
+#
+# Edit a value or its named hero level / card count. Keep the baselines intact.
+# Save as UTF-8 text. Preserve the field names, types and array order.
+# Types include integers, decimals, strings, true, false, null, undefined,
+# date(<epoch ms>), bytes("<base64>") and array({named keys}, [dense entries]).
+# Trailing commas are allowed. See the editor guide for the full syntax.
+#
+# Rename a working copy to save.txt and put it beside hfxsave.py.
+#   python3 hfxsave.py encode save.txt --dry-run
+#   python3 hfxsave.py encode save.txt
+# The editor keeps the source format and numbers existing outputs by default.
+# Use --strict to reject automatic repairs and ambiguous edits.
+#
+# A level of 50 is stored as 50000 in pow_c. The cap is stored in pow_lc.
+# Explicit hero edits leave story progression independent.
+# Only the first seven stage rows correspond to playable story acts.
+# Keep act_reached between 0 and 7 so Training can load.
+# Import the binary save through Options. The game restarts after a confirmed write.
+{
+  # pow_c: hero levels -- index = hero ID - 1, value = level * 1000 (0 = locked).
+  #     On load the game unlocks every hero with value > 0 and sets level =
+  #     value/1000 (method#280); e.g. 50000 = level 50.  Only indices 0..21
+  #     are real heroes (22 total); the rest are spare slots.  Raise pow_lc
+  #     together with this when levelling up (see pow_lc).
+  #     Stage rewards depend on star tier and current ownership. A hero alone
+  #     does not identify a cleared act. Lucas is available from the start.
+  #     Completing the tutorial grants Drew and Shawn. Missing trailing entries
+  #     represent locked heroes. The editor preserves positive raw progress
+  #     and warns when levels reach 105 because older builds can overflow.
+  #     Use --set-hero NAME=LEVEL to edit by name, independent of acts.
+  #     Use --complete-through-act N when you also want story progression.
+  # HFX hero baseline (do not edit): [50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 50000]
+  "pow_c": [
+    50000,  # hero 1 (lucas): level 50
+    50000,  # hero 2 (drew): level 50
+    50000,  # hero 3 (shawn): level 50
+    50000,  # hero 4 (jenny): level 50
+    50000,  # hero 5 (taylor): level 50
+    50000,  # hero 6 (leo): level 50
+    50000,  # hero 7 (legge): level 50
+    50000,  # hero 8 (eason): level 50
+    50000,  # hero 9 (yaga): level 50
+    50000,  # hero 10 (jason): level 50
+    50000,  # hero 11 (gordon): level 50
+    50000,  # hero 12 (giggs): level 50
+    50000,  # hero 13 (titto): level 50
+    50000,  # hero 14 (sinan): level 50
+    50000,  # hero 15 (iczzy): level 50
+    50000,  # hero 16 (heater): level 50
+    50000,  # hero 17 (raye): level 50
+    50000,  # hero 18 (vivian): level 50
+    50000,  # hero 19 (livermore): level 50
+    50000,  # hero 20 (eason0): level 50
+    50000,  # hero 21 (saws): level 50
+    50000,  # hero 22 (azrael): level 50
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0,  # spare slot (no hero)
+    0  # spare slot (no hero)
+  ],
+  # energy: current energy points; the game treats 4 as full and refills 1 per
+  #     energy_interval = 900s tracked against energy_date (method#297).
+  "energy": 4,
+  # command_x: control layout: special-command button horizontal position.
+  "command_x": 0,
+  # full_version: true = full (paid) version.  Also gates the demo level-cap clamp on
+  #     load (see pow_lc).
+  "full_version": true,
+  # stages: 40 rows of 16 counters. Only rows 0 through 6 are playable story acts.
+  #     Columns 0 to 7 are tutorial, duel, mission, story, battle, tournament,
+  #     vs and training. A locked round starts at 0. The first unlock is 1.
+  #     Clearing round N sets the counter to N+1. The game marks a completed
+  #     act with 17 in all 16 cells. A single 17 has a different meaning.
+  #     Use --complete-through-battle 5:3 or --complete-through-stage A:MODE:R.
+  #     Encoding infers prerequisites from valid counters unless you specify
+  #     --no-progress-inference. Use --infer-completed-acts for full rows.
+  "stages": [
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 1: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 2: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 3: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 4: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 5: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 6: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 7: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 8: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 9: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 10: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 11: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 12: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 13: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 14: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 15: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 16: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 17: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 18: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 19: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 20: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 21: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 22: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 23: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 24: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 25: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 26: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 27: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 28: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 29: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 30: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 31: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 32: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 33: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 34: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 35: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 36: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 37: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 38: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17],  # act 39: cleared
+    [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17]  # act 40: cleared
+  ],
+  # next_ad_date: Date the next rewarded ad becomes allowed; default 1980-01-01
+  #     (set into the past = ad ready now).
+  "next_ad_date": date(1797347403468),
+  # buttons_x: control layout: action buttons horizontal position.
+  "buttons_x": 0,
+  # training_date: Date of the last training action (cooldown timing); default 1980-01-01.
+  "training_date": date(315532800000),
+  # last_lv: scalar cache written by the game's rebuild pass (fixture: 1000,
+  #     same level*1000-style units as pow_c).  Recomputed on load
+  #     (methods #280/#343) -- leave unchanged.
+  "last_lv": 1000,
+  # total_training: lifetime training count (stat).
+  "total_training": 0,
+  # iha: optional ad config: [shown flag, version YYYYMMDD, (banner URL, landing URL)*].
+  #     Fixture [0, 20150104] = no ad URLs configured.  Not gameplay.
+  "iha": [0, 20150104],
+  # act_reached: Number of completed story acts, from 0 to 7. Rows below this count
+  #     are filled with 17 on encode. Higher counts can prevent Training
+  #     from loading. The editor repairs these counts unless --strict is set.
+  "act_reached": 7,
+  # last_play_date: Date of the last session; the game compares its fullYear() with the
+  #     current year for returning-player reset logic (method#309).
+  "last_play_date": date(315532800000),
+  # dir_s: control layout: d-pad scale.
+  "dir_s": 1,
+  # dir_y: control layout: d-pad vertical position.
+  "dir_y": 0,
+  # name_changed: how many times the display name was changed.
+  "name_changed": false,
+  # player_id: account/player identifier (string).
+  "player_id": "8746017842852875600",
+  # mode_to_choose: menu cursor: selected game mode; -1 or 255 = nothing selected
+  #     (fixture: -1).
+  "mode_to_choose": -1,
+  # stage_to_choose: menu cursor: selected stage; -1 or 255 = nothing selected
+  #     (fixture: -1).
+  "stage_to_choose": -1,
+  # all_referral_u: referral reward bookkeeping (server-synced).
+  "all_referral_u": false,
+  # tutorial_done: tutorial progress flag (fixture: int 0). The game syncs this into
+  #     a global on load (method#280). Use --finish-tutorial for 10 plus
+  #     intro_done=true; restart the game after import.
+  #     The game grants drew and shawn when it finishes the tutorial with
+  #     SetTutorial_done(10) (method#4705); verify warns if 10+ but either
+  #     of pow_c[1]/pow_c[2] is 0.
+  "tutorial_done": 10,
+  # gained_3_star_by_entercode: true once the 3-star invite-code bonus was claimed.
+  "gained_3_star_by_entercode": false,
+  # intro_done: true = intro cinematic already shown (set true to skip).
+  "intro_done": true,
+  # need_hard_beat: server heartbeat/sync flag; leave unchanged.
+  "need_hard_beat": 0,
+  # referral_num: number of successful referrals.
+  "referral_num": 0,
+  # op_key: server operation key (sync-related); leave unchanged.
+  "op_key": 0,
+  # stage_lv: per-stage level cache [act][mode] -> list of levels; empty in the
+  #     fixture.  The game rebuilds rows from stages as needed (methods
+  #     #280/#343/#344) -- leave unchanged.
+  "stage_lv": [],
+  # total_lose: lifetime losses (stat).
+  "total_lose": 0,
+  # total_win: lifetime wins (stat).
+  "total_win": 0,
+  # cards_num: card ownership counts -- the game reads cards_num[card_id] (20
+  #     entries; fresh-save default [1,1,1,1,0,...] = first four card ids
+  #     owned once).  Raise a count to own more copies; deck capacity in
+  #     GameSetupRun sums these.
+  # HFX card baseline (do not edit): [500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  "cards_num": [
+    500,  # card id 0: 500 owned
+    500,  # card id 1: 500 owned
+    500,  # card id 2: 500 owned
+    500,  # card id 3: 500 owned
+    500,  # card id 4: 500 owned
+    500,  # card id 5: 500 owned
+    500,  # card id 6: 500 owned
+    500,  # card id 7: 500 owned
+    500,  # card id 8: 500 owned
+    500,  # card id 9: 500 owned
+    500,  # card id 10: 500 owned
+    500,  # card id 11: 500 owned
+    500,  # card id 12: 500 owned
+    500,  # card id 13: 500 owned
+    500,  # card id 14: 500 owned
+    500,  # card id 15: 500 owned
+    500,  # card id 16: 500 owned
+    500,  # card id 17: 500 owned
+    500,  # card id 18: 500 owned
+    500  # card id 19: 500 owned
+  ],
+  # isAdmin: developer / IAB-test flag.  Set by the server when a cloud save
+  #     reports full==4096 (methods #361/#364); only gates in-app-purchase
+  #     test paths -- no gameplay unlock was found for it.
+  "isAdmin": false,
+  # crazy: game flag (exact role unverified); leave unchanged.
+  "crazy": false,
+  # invite_code: this player's invite code (string).
+  "invite_code": "9719645",
+  # lv_adjust: cloud level-reconciliation counter (sentinels 254/255 seen); leave
+  #     unchanged unless syncing with the server.
+  "lv_adjust": 0,
+  # get_card_sequence: gacha draw order handed out by GetCardRun; controls which card is
+  #     granted next.  Leave alone unless steering draws.
+  "get_card_sequence": [
+    10, 16, 9, 17, 1, 7, 7, 9, 4, 3,
+    7, 13, 2, 17, 11, 2, 11, 18, 1, 1,
+    8, 3, 9, 15, 0, 2, 13, 14, 19, 5,
+    2, 6, 18, 12, 10, 9, 12, 19, 0, 15,
+    0, 8, 0, 6, 5, 16, 14, 4, 3, 0,
+    11, 2, 0, 7, 16, 2, 1, 0, 9, 1,
+    14, 2, 7, 2, 18, 7, 4, 11, 15, 4,
+    1, 4, 1, 9, 9, 11, 2, 10, 10, 10,
+    0, 3, 7, 9, 2, 6, 13, 9, 19, 1,
+    0, 5, 0, 3, 2, 5, 8, 17, 0, 9,
+    12, 3, 14, 5, 3, 3, 9, 15
+  ],
+  # by_code: invite code this player redeemed (string).
+  "by_code": "",
+  # total_min: lifetime minutes played (stat).
+  "total_min": 0,
+  # referrals: invite/referral bookkeeping (server-synced).
+  "referrals": [],
+  # dir_x: control layout: d-pad horizontal position.
+  "dir_x": 0,
+  # buttons_s: control layout: action buttons scale.
+  "buttons_s": 1,
+  # energy_date: Date of the last energy tick (refill timer); defaults to 1980-01-01.
+  #     Set it into the past to let refill logic run immediately.
+  "energy_date": date(315532800000),
+  # ann: optional server announcement shown at startup: [shown flag, version
+  #     YYYYMMDD, text...].  Fixture: [0, 20150108, '<announcement text>'];
+  #     methods #368/#369 display index 2+ and reset index 1 when seen.
+  "ann": [0, 20150108, "Special Announcement:^If all your heroes become level 10 after update^please send email to me hfx@martialstudio.com^and tell me your referral code.  I can recover the levels.^Thanks! by Marti", "", "", "Announcement 1/2:^Android version of this game is updated and now all the stages are free to play.^Stages no longer require payment to unlock.^Therefore, getting heroes by referral friends becomes much easier!^(iPhone/iPad version will be updated around 4 Nov 2015.)", "", "", "Announcement 2/2:^Also. if you'd like to communicate with the author or other players,^you may join our facebook group.^(search 'Hero Fighter' in facebook).^Please continue support this game and refer your friends to play.^Thank you!", "", ""],
+  # lv_last_adjust: cloud level-reconciliation partner of lv_adjust; leave unchanged.
+  "lv_last_adjust": 0,
+  # pow_lc: hero level caps -- applied on load as hero.lc = pow_lc[i] (method#280).
+  #     The game writes GetLevelCap(level) on level-up: level+4 (lv<5), +3
+  #     (lv<15), +2 (lv>=15), floored at lc_start.  Negative (fixture -1) or
+  #     255 = uncapped (RemoveLevelCapFor writes 255).  When full_version is
+  #     false the game also clamps pow_c[i] to lc*1000 on load; with
+  #     full_version=true that clamp is skipped.  Safe edit: set to the new
+  #     level, or 255 = uncapped.  encode raises any cap below the hero's
+  #     current level up to that level (printed as 'fixed:').
+  "pow_lc": [
+    255,  # hero 1 (lucas): uncapped
+    255,  # hero 2 (drew): uncapped
+    255,  # hero 3 (shawn): uncapped
+    255,  # hero 4 (jenny): uncapped
+    255,  # hero 5 (taylor): uncapped
+    255,  # hero 6 (leo): uncapped
+    255,  # hero 7 (legge): uncapped
+    255,  # hero 8 (eason): uncapped
+    255,  # hero 9 (yaga): uncapped
+    255,  # hero 10 (jason): uncapped
+    255,  # hero 11 (gordon): uncapped
+    255,  # hero 12 (giggs): uncapped
+    255,  # hero 13 (titto): uncapped
+    255,  # hero 14 (sinan): uncapped
+    255,  # hero 15 (iczzy): uncapped
+    255,  # hero 16 (heater): uncapped
+    255,  # hero 17 (raye): uncapped
+    255,  # hero 18 (vivian): uncapped
+    255,  # hero 19 (livermore): uncapped
+    255,  # hero 20 (eason0): uncapped
+    255,  # hero 21 (saws): uncapped
+    255,  # hero 22 (azrael): uncapped
+    10,  # slot 23: cap 10
+    10,  # slot 24: cap 10
+    10,  # slot 25: cap 10
+    10,  # slot 26: cap 10
+    10,  # slot 27: cap 10
+    10,  # slot 28: cap 10
+    10,  # slot 29: cap 10
+    10,  # slot 30: cap 10
+    10,  # slot 31: cap 10
+    10,  # slot 32: cap 10
+    10,  # slot 33: cap 10
+    10,  # slot 34: cap 10
+    10,  # slot 35: cap 10
+    10,  # slot 36: cap 10
+    10,  # slot 37: cap 10
+    10,  # slot 38: cap 10
+    10,  # slot 39: cap 10
+    10,  # slot 40: cap 10
+    10,  # slot 41: cap 10
+    10,  # slot 42: cap 10
+    10,  # slot 43: cap 10
+    10,  # slot 44: cap 10
+    10,  # slot 45: cap 10
+    10,  # slot 46: cap 10
+    10,  # slot 47: cap 10
+    10,  # slot 48: cap 10
+    10,  # slot 49: cap 10
+    10,  # slot 50: cap 10
+    10,  # slot 51: cap 10
+    10,  # slot 52: cap 10
+    10,  # slot 53: cap 10
+    10,  # slot 54: cap 10
+    10,  # slot 55: cap 10
+    10,  # slot 56: cap 10
+    10,  # slot 57: cap 10
+    10,  # slot 58: cap 10
+    10,  # slot 59: cap 10
+    10,  # slot 60: cap 10
+    10,  # slot 61: cap 10
+    10,  # slot 62: cap 10
+    10,  # slot 63: cap 10
+    10,  # slot 64: cap 10
+    10,  # slot 65: cap 10
+    10,  # slot 66: cap 10
+    10,  # slot 67: cap 10
+    10,  # slot 68: cap 10
+    10,  # slot 69: cap 10
+    10,  # slot 70: cap 10
+    10,  # slot 71: cap 10
+    10,  # slot 72: cap 10
+    10,  # slot 73: cap 10
+    10,  # slot 74: cap 10
+    10,  # slot 75: cap 10
+    10,  # slot 76: cap 10
+    10,  # slot 77: cap 10
+    10,  # slot 78: cap 10
+    10,  # slot 79: cap 10
+    10,  # slot 80: cap 10
+    10,  # slot 81: cap 10
+    10,  # slot 82: cap 10
+    10,  # slot 83: cap 10
+    10,  # slot 84: cap 10
+    10,  # slot 85: cap 10
+    10,  # slot 86: cap 10
+    10,  # slot 87: cap 10
+    10,  # slot 88: cap 10
+    10,  # slot 89: cap 10
+    10,  # slot 90: cap 10
+    10,  # slot 91: cap 10
+    10,  # slot 92: cap 10
+    10,  # slot 93: cap 10
+    10,  # slot 94: cap 10
+    10,  # slot 95: cap 10
+    10,  # slot 96: cap 10
+    10,  # slot 97: cap 10
+    10,  # slot 98: cap 10
+    10,  # slot 99: cap 10
+    10  # slot 100: cap 10
+  ],
+  # saved_hold: cloud save in-flight flag (set while a server save is pending);
+  #     leave unchanged.
+  "saved_hold": false,
+  # ham: authoritative gem store (obfuscated partner of gem -- see the gem
+  #     note).  Keep the pair consistent or the displayed gem count resets
+  #     on the next load.
+  "ham": 10077,
+  # update_u: server update flag (exact role unverified); leave unchanged.
+  "update_u": 0,
+  # buttons_y: control layout: action buttons vertical position.
+  "buttons_y": 0,
+  # command_y: control layout: special-command button vertical position.
+  "command_y": 0,
+  # player_name: display name (string).
+  "player_name": "",
+  # gem: premium-currency DISPLAY value.  On every load the game re-derives
+  #     gem from ham (method#315):  ham odd -> gem = ham - 9777,
+  #     ham even -> gem = ham / 4.
+  #     To set gems to G you MUST also fix ham:  G even -> ham = G + 9777,
+  #     G odd -> ham = 4*G.  (That pair is the game's own save formula,
+  #     method#314.  Fixture check: gem 300 <-> ham 10077.)
+  #     encode repairs ham from gem automatically (printed as 'fixed:').
+  "gem": 300,
+  # total_day: lifetime days played (stat).
+  "total_day": 0,
+}

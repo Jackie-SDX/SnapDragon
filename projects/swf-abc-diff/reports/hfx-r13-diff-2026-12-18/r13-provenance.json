@@ -1,0 +1,40 @@
+{
+  "schema": "hfx-r13-diff-provenance-v1",
+  "box": {
+    "shared_url": "https://app.box.com/s/kcngszxwncztzhs4q6zypc44lkjrr9y9",
+    "file_id": "2663681331874",
+    "name": "HeroFighterX-Backup-r13.zip",
+    "size": 58188280,
+    "sha1": "7d4787896a72e393276c254bd90c845d51d142c3",
+    "sha256": "dc334f2d3fa1a5632915605581121f5fd4aacacfe1245fd6adf284b3ead9a1db"
+  },
+  "inner_apk": {
+    "path": "HeroFighterX-Backup-r13/apk/HeroFighterX-r13-arm64.apk",
+    "size": 58123019,
+    "sha256": "1064e4a2422328e679e39162be054bc50edd9cb71737353e2eaf070bbf2e36c4",
+    "signer_certificate_sha256": "daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876",
+    "version_code": 1091002,
+    "abi": "arm64-v8a"
+  },
+  "r11a_baseline": {
+    "name": "HeroFighterX_RouteA-r11a-document-import.apk",
+    "sha256": "3bcedaf8a9fd413083c1820dd62ae73b027eb244754277053ccfc82d84511a36"
+  },
+  "hfe_baseline": {
+    "name": "HeroFighterX_HFE-original.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a"
+  },
+  "verification": {
+    "box_sha1_matched": true,
+    "outer_r13_zip_crc": "PASS",
+    "inner_apk_crc": "PASS",
+    "apk_signatures": [
+      "v1=true",
+      "v2=true",
+      "v3=true"
+    ],
+    "zipalign": "PASS"
+  },
+  "scope": "Diff-only package. No APK, original R13 ship ZIP, editor, max save or full ship bundle is included.",
+  "device_evidence_boundary": "The owner supplied the final R13 copy and its release notes. The agent performed static diff/signature/save checks only, not an emulator or gameplay run."
+}

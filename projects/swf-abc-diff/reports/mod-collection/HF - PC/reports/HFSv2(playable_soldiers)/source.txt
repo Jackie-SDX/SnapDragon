@@ -1,0 +1,3 @@
+file: HFSv2(playable_soldiers).exe
+bytes: 36962194
+sha256: 90a433aa5c0cd57defbcccf2da38685d60bb7d0bd900df5bc8576b076b75b3c6

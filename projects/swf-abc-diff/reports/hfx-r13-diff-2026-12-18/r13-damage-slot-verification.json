@@ -1,0 +1,31 @@
+{
+  "schema": "hfx-damage-slot-verification-v1",
+  "baseline": {
+    "file": "HeroFighterX_HFE-original.apk",
+    "apk_sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "abc_sha256": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b"
+  },
+  "candidate": {
+    "file": "HeroFighterX-r13-arm64.apk",
+    "apk_sha256": "1064e4a2422328e679e39162be054bc50edd9cb71737353e2eaf070bbf2e36c4",
+    "abc_sha256": "f82bf98c94a3d5314107d3f82b1eb3ccb296068d6f2c5893fcfc3b2de84b320d"
+  },
+  "class": "Game::World",
+  "world_instance": 17,
+  "slot": "hpDeducted",
+  "slot_id": 0,
+  "before": {
+    "type": "int",
+    "vkind": 3,
+    "default": 0
+  },
+  "after": {
+    "type": "Number",
+    "vkind": 6,
+    "double_index": 275,
+    "default": 0.0
+  },
+  "damage_contract_problems": [],
+  "preexisting_method_code_bytes_identical": 5099,
+  "note": "R13 retains the level-105+ damage fix. General swf-abc-diff reports do not expose trait slot type/default changes; this file supplies that proof."
+}

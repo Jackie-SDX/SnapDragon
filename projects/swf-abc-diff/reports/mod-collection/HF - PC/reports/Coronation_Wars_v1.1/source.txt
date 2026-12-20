@@ -1,0 +1,3 @@
+file: Coronation Wars v1.1.zip
+bytes: 296561874
+sha256: f4cd077ced5fc451c03ecaf8d29a7bdc9fa2ba4dd8b439981395b2da84797cce

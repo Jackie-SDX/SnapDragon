@@ -1,0 +1,3 @@
+file: HFE v0.8.9_BD_22_9_22.exe
+bytes: 49994734
+sha256: 249c40034db03d6225e6a6a73cd3bf1d8c31ff260ab3ded08c40488c99cbd12f

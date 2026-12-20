@@ -1,0 +1,8 @@
+TRAIN PASS act=40 loop=0 entries=22 error=1009
+TRAIN PASS act=40 loop=1 entries=4 error=1009
+TRAIN PASS act=40 loop=2 entries=13 error=1009
+TRAIN PASS act=40 loop=3 entries=13 error=1009
+TRAIN PASS act=7 loop=0 entries=22 error=0
+TRAIN PASS act=7 loop=1 entries=4 error=0
+TRAIN PASS act=7 loop=2 entries=13 error=0
+TRAIN PASS act=7 loop=3 entries=13 error=0

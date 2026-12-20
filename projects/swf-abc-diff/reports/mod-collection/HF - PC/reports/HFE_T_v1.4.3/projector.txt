@@ -1,0 +1,15 @@
+path              : files/HFE_T v1.4.3.exe
+file sha256       : 541b5b5d26a39c700b434c2fbe64a211fd717db1e37fec7049c1cb887f867506
+file bytes        : 98592768
+PE machine        : amd64 (0x8664)
+COFF timestamp    : 2020-12-10 14:23:24 UTC (0x5fd22f5c)
+flash projector   : no
+projector sha256  : 541b5b5d26a39c700b434c2fbe64a211fd717db1e37fec7049c1cb887f867506
+runtime sha256    : 631f7966642b8de50abc8ad36c9f1bf4ce9f8e86e82279cbbdb40e6dfbd2935a
+fingerprint basis : PE headers + section raw data (overlay excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : absent
+Flash Player ver. : (unknown)
+version source    : unknown (no version resource or recognizable version string)
+note              : embedded SWF not located: no plausible SWF signature found (FWS/CWS/ZWS) inside a PE executable — the payload is not stored in any recoverable FWS/CWS/ZWS form, which means the SWF is protected/encrypted (known example: original Hero Fighter v0.7 HF.exe; its SWF is encrypted and only recoverable via a memory dump). Use an unencrypted build instead (e.g. HFv0.7_unencrypted.swf, HF_v0.7.swf or the HF Portable projector), or the browser build which this tool can decrypt automatically (MochiCrypt).
+note              : no embedded SWF located — this PE is not identified as a Flash projector

@@ -1,0 +1,180 @@
+test_apk_info_cli (test_container_support.TestApkMeta.test_apk_info_cli) ... ok
+test_apk_metadata_synthetic (test_container_support.TestApkMeta.test_apk_metadata_synthetic) ... ok
+test_parse_axml_rejects_non_xml (test_container_support.TestApkMeta.test_parse_axml_rejects_non_xml) ... ok
+test_parse_axml_synthetic (test_container_support.TestApkMeta.test_parse_axml_synthetic) ... ok
+test_pairs_by_class_overlap_not_index (test_container_support.TestBlockPairing.test_pairs_by_class_overlap_not_index)
+Baseline block must pair with the candidate sharing its classes. ... ok
+test_pairs_by_doabc_name (test_container_support.TestBlockPairing.test_pairs_by_doabc_name)
+Pass 1: identical non-empty DoABC names win over position. ... ok
+test_positional_fallback_when_no_signals (test_container_support.TestBlockPairing.test_positional_fallback_when_no_signals)
+Pass 3: unnamed, class-less blocks still pair by index. ... ok
+test_container_risk_findings_signer_and_permission (test_container_support.TestContainerDiff.test_container_risk_findings_signer_and_permission) ... ok
+test_detect_kind (test_container_support.TestContainerDiff.test_detect_kind) ... ok
+test_end_to_end_apk_diff_has_container_section (test_container_support.TestContainerDiff.test_end_to_end_apk_diff_has_container_section) ... ok
+test_mixed_container_kinds (test_container_support.TestContainerDiff.test_mixed_container_kinds) ... ok
+test_pe_sections_and_overlay (test_container_support.TestContainerDiff.test_pe_sections_and_overlay) ... ok
+test_raw_swf_container_is_none (test_container_support.TestContainerDiff.test_raw_swf_container_is_none) ... ok
+test_zip_inventory_added_removed_changed (test_container_support.TestContainerDiff.test_zip_inventory_added_removed_changed) ... ok
+test_zip_manifest_field_delta (test_container_support.TestContainerDiff.test_zip_manifest_field_delta) ... ok
+test_cli_returns_2_with_the_same_message (test_container_support.TestEncryptedPe.test_cli_returns_2_with_the_same_message) ... ok
+test_mz_without_swf_raises_actionable_error (test_container_support.TestEncryptedPe.test_mz_without_swf_raises_actionable_error) ... ok
+test_case_insensitive_symbol_match (test_container_support.TestMochiCrypt.test_case_insensitive_symbol_match) ... ok
+test_decrypt_roundtrip_via_load_swf (test_container_support.TestMochiCrypt.test_decrypt_roundtrip_via_load_swf) ... ok
+test_extract_cli_decrypts (test_container_support.TestMochiCrypt.test_extract_cli_decrypts) ... ok
+test_failed_decryption_marks_analysis_incomplete (test_container_support.TestMochiCrypt.test_failed_decryption_marks_analysis_incomplete) ... ok
+test_pool_only_string_reports_empty_usage (test_container_support.TestStringUsageAttribution.test_pool_only_string_reports_empty_usage) ... ok
+test_pushstring_site_is_reported (test_container_support.TestStringUsageAttribution.test_pushstring_site_is_reported) ... ok
+test_scan_strings_pool_only_detail (test_container_support.TestStringUsageAttribution.test_scan_strings_pool_only_detail) ... ok
+test_scan_strings_uses_usage_map_in_detail (test_container_support.TestStringUsageAttribution.test_scan_strings_uses_usage_map_in_detail) ... ok
+test_diff_identical_apks_is_complete (test_container_support.TestZipContainer.test_diff_identical_apks_is_complete) ... ok
+test_diff_mutated_apk_end_to_end (test_container_support.TestZipContainer.test_diff_mutated_apk_end_to_end) ... ok
+test_extract_swf_cli (test_container_support.TestZipContainer.test_extract_swf_cli) ... ok
+test_info_cli_on_apk (test_container_support.TestZipContainer.test_info_cli_on_apk) ... ok
+test_list_and_select_game_swf (test_container_support.TestZipContainer.test_list_and_select_game_swf) ... ok
+test_load_swf_explicit_entry (test_container_support.TestZipContainer.test_load_swf_explicit_entry) ... ok
+test_load_swf_from_apk (test_container_support.TestZipContainer.test_load_swf_from_apk) ... ok
+test_nested_projector_member_in_zip (test_container_support.TestZipContainer.test_nested_projector_member_in_zip)
+ZIP with a PE projector (no raw *.swf) still loads via nested scan. ... ok
+test_stub_only_container_is_rejected (test_container_support.TestZipContainer.test_stub_only_container_is_rejected) ... ok
+test_zip_without_swf_or_pe_still_rejected (test_container_support.TestZipContainer.test_zip_without_swf_or_pe_still_rejected) ... ok
+test_decoy_cws_signature_does_not_crash_scan (test_extraction.TestCandidateScan.test_decoy_cws_signature_does_not_crash_scan)
+Regression: a bogus CWS header raised zlib.error and aborted the scan. ... ok
+test_empty_and_tiny_inputs (test_extraction.TestCandidateScan.test_empty_and_tiny_inputs) ... ok
+test_no_swf_raises (test_extraction.TestCandidateScan.test_no_swf_raises) ... ok
+test_valid_swf_found_after_invalid_candidates (test_extraction.TestCandidateScan.test_valid_swf_found_after_invalid_candidates)
+Later valid SWF must still be discovered after several bad hits. ... ok
+test_extract_cws_normalises_to_fws_and_respects_length (test_extraction.TestExtractCli.test_extract_cws_normalises_to_fws_and_respects_length) ... extract-swf: /tmp/swf-abc-diff-ext-m4z2bc3f/container.swf (351 bytes) -> CWS v10 at offset 300, declared 60 bytes
+extract-swf: decompressing CWS body (52 declared bytes, cap 1048628) ...
+ok
+test_extract_fws_is_byte_identical (test_extraction.TestExtractCli.test_extract_fws_is_byte_identical) ... extract-swf: /tmp/swf-abc-diff-ext-m4z2bc3f/proj with spaces.exe (4174 bytes) -> FWS v10 at offset 4098, declared 60 bytes
+ok
+test_extract_rejects_decoy_without_hiding_valid_payload (test_extraction.TestExtractCli.test_extract_rejects_decoy_without_hiding_valid_payload) ... extract-swf: /tmp/swf-abc-diff-ext-m4z2bc3f/decoy container.exe (388 bytes) -> FWS v10 at offset 328, declared 60 bytes
+ok
+test_extract_reports_errors_as_exit_2 (test_extraction.TestExtractCli.test_extract_reports_errors_as_exit_2) ... error: no plausible SWF signature found (FWS/CWS/ZWS)
+error: [Errno 2] No such file or directory: '/tmp/swf-abc-diff-ext-m4z2bc3f/missing file.exe'
+ok
+test_load_sws_cws_garbage_is_controlled_error (test_extraction.TestExtractCli.test_load_sws_cws_garbage_is_controlled_error)
+A file *named* .swf starting with CWS must fail as SwfError. ... ok
+test_candidate_limit_admits_145mb_declared_body (test_extraction.TestLargeCandidateCap.test_candidate_limit_admits_145mb_declared_body) ... ok
+test_candidate_limit_still_bounded_by_global_cap (test_extraction.TestLargeCandidateCap.test_candidate_limit_still_bounded_by_global_cap) ... ok
+test_cws_body_larger_than_decompress_chunk (test_extraction.TestLargeSwf.test_cws_body_larger_than_decompress_chunk)
+A compressed SWF whose body exceeds the streaming chunk size. ... ok
+test_rejects_garbage (test_extraction.TestValidatePayload.test_rejects_garbage) ... ok
+test_rejects_truncated_tag_stream (test_extraction.TestValidatePayload.test_rejects_truncated_tag_stream) ... ok
+test_valid_fws_and_cws (test_extraction.TestValidatePayload.test_valid_fws_and_cws) ... ok
+test_allow_truncated_empty_input (test_extraction.TestZlibSafety.test_allow_truncated_empty_input) ... ok
+test_garbage_raises_swf_error_not_zlib_error (test_extraction.TestZlibSafety.test_garbage_raises_swf_error_not_zlib_error)
+The audit failure: zlib.error escaped the decompressor. ... ok
+test_multi_chunk_input_position_tracking (test_extraction.TestZlibSafety.test_multi_chunk_input_position_tracking)
+Regression: unconsumed_tail must advance from the *fed* chunk. ... ok
+test_output_limit_enforced (test_extraction.TestZlibSafety.test_output_limit_enforced) ... ok
+test_truncated_stream_rejected (test_extraction.TestZlibSafety.test_truncated_stream_rejected) ... ok
+test_garbage_zws_header_raises_swf_error (test_extraction.TestZwsExtraction.test_garbage_zws_header_raises_swf_error) ... ok
+test_safe_zws_decompress_roundtrip (test_extraction.TestZwsExtraction.test_safe_zws_decompress_roundtrip) ... ok
+test_truncated_zws_raises_swf_error (test_extraction.TestZwsExtraction.test_truncated_zws_raises_swf_error) ... ok
+test_zws_candidate_validated_in_scan (test_extraction.TestZwsExtraction.test_zws_candidate_validated_in_scan) ... ok
+test_zws_load_swf (test_extraction.TestZwsExtraction.test_zws_load_swf) ... ok
+test_changed_projector_bytes_detected (test_projector.TestProjectorIdentity.test_changed_projector_bytes_detected) ... ok
+test_different_flash_versions_are_reported (test_projector.TestProjectorIdentity.test_different_flash_versions_are_reported) ... ok
+test_overlay_padding_does_not_affect_identity (test_projector.TestProjectorIdentity.test_overlay_padding_does_not_affect_identity) ... ok
+test_pe_without_swf_is_unknown_identity (test_projector.TestProjectorIdentity.test_pe_without_swf_is_unknown_identity) ... ok
+test_same_projector_new_game_swf_is_identical (test_projector.TestProjectorIdentity.test_same_projector_new_game_swf_is_identical) ... ok
+test_same_runtime_different_stamped_resources_is_identical (test_projector.TestProjectorIdentity.test_same_runtime_different_stamped_resources_is_identical)
+Iczzy VS Heater vs Boss Duel: identical runtime code, different .rsrc. ... ok
+test_diff_reports_different_projector_end_to_end (test_projector.TestProjectorReporting.test_diff_reports_different_projector_end_to_end) ... ok
+test_diff_reports_projector_identity_end_to_end (test_projector.TestProjectorReporting.test_diff_reports_projector_identity_end_to_end) ... ok
+test_info_cli_includes_projector_block (test_projector.TestProjectorReporting.test_info_cli_includes_projector_block) ... ok
+test_projector_info_cli (test_projector.TestProjectorReporting.test_projector_info_cli) ... ok
+test_projector_info_cli_rejects_non_pe (test_projector.TestProjectorReporting.test_projector_info_cli_rejects_non_pe) ... ok
+test_comma_separated_version_is_normalised (test_projector.TestProjectorVersion.test_comma_separated_version_is_normalised) ... ok
+test_game_owned_version_resource_uses_fixed_info (test_projector.TestProjectorVersion.test_game_owned_version_resource_uses_fixed_info)
+HFv0.7+.exe pattern: the game overwrites the string table. ... ok
+test_no_version_resource_falls_back_to_file_scan (test_projector.TestProjectorVersion.test_no_version_resource_falls_back_to_file_scan) ... ok
+test_non_pe_raises (test_projector.TestProjectorVersion.test_non_pe_raises) ... ok
+test_root_wtype0_real_world_layout (test_projector.TestProjectorVersion.test_root_wtype0_real_world_layout)
+Real projector toolchains write wType=0 on the VS_VERSION_INFO root. ... ok
+test_stringless_resource_falls_back_to_fixed_info (test_projector.TestProjectorVersion.test_stringless_resource_falls_back_to_fixed_info) ... ok
+test_unknown_version_is_reported_honestly (test_projector.TestProjectorVersion.test_unknown_version_is_reported_honestly) ... ok
+test_version_resource_parsed (test_projector.TestProjectorVersion.test_version_resource_parsed) ... ok
+test_instance_before_class_layout (test_swf_abc_diff.TestAbcLayout.test_instance_before_class_layout)
+Two classes: instances must be parsed as a block, then classes. ... ok
+test_option_detail_value_then_kind (test_swf_abc_diff.TestAbcLayout.test_option_detail_value_then_kind)
+AVM2 option_detail is { u30 val; u8 kind } — value first. ... ok
+test_disasm_minimal (test_swf_abc_diff.TestAbcParse.test_disasm_minimal) ... ok
+test_minimal_abc (test_swf_abc_diff.TestAbcParse.test_minimal_abc) ... ok
+test_orphan_rewrite_marks_partial_not_changed (test_swf_abc_diff.TestAmbiguousCompleteness.test_orphan_rewrite_marks_partial_not_changed) ... ok
+test_self_diff_of_same_file_stays_complete (test_swf_abc_diff.TestAmbiguousCompleteness.test_self_diff_of_same_file_stays_complete) ... ok
+test_s24 (test_swf_abc_diff.TestByteReader.test_s24) ... ok
+test_u30_roundtrip (test_swf_abc_diff.TestByteReader.test_u30_roundtrip) ... ok
+test_info_and_diff_cli (test_swf_abc_diff.TestCli.test_info_and_diff_cli) ... [20:12:59 +   0.0s] diff '/tmp/swf-abc-diff-3yc3imio/cli_a.swf' vs '/tmp/swf-abc-diff-3yc3imio/cli_b.swf'
+[20:12:59 +   0.0s] loading baseline: /tmp/swf-abc-diff-3yc3imio/cli_a.swf
+[20:12:59 +   0.0s] baseline loaded: CWS v10, 2 tags, 1 DoABC block(s)
+[20:12:59 +   0.0s] loading candidate: /tmp/swf-abc-diff-3yc3imio/cli_b.swf
+[20:12:59 +   0.0s] candidate loaded: FWS v10, 2 tags, 1 DoABC block(s)
+[20:12:59 +   0.0s] diffing outer container ...
+[20:12:59 +   0.0s] aligning tag streams ...
+[20:12:59 +   0.0s] tag alignment done: 0 changed tag region(s)
+[20:12:59 +   0.0s] parsing ABC constant pools / method tables ...
+[20:12:59 +   0.0s] ABC parse done: 1 baseline block(s), 1 candidate block(s)
+[20:12:59 +   0.0s] disassembling + matching 1 block(s): now [1/1] 'block 0' ...
+[20:12:59 +   0.0s] attributing added string usage in candidate ABCs ...
+[20:12:59 +   0.0s] assessing risks and building verdict ...
+[20:12:59 +   0.0s] analysis finished: changed=0 added=0 removed=0 unchanged=1 ambiguous=0 risks=0
+[20:12:59 +   0.0s] writing text,json reports to /tmp/swf-abc-diff-3yc3imio/cli_out ...
+wrote /tmp/swf-abc-diff-3yc3imio/cli_out/diff.txt
+wrote /tmp/swf-abc-diff-3yc3imio/cli_out/diff.json
+verdict: [complete/no_suspicious_changes] No suspicious changes detected relative to the baseline within the scope of this static comparison. This is NOT a 'verified safe' result — it only means no flagged differences were found under current
+ok
+test_equal_body_different_anonymous_index_unchanged (test_swf_abc_diff.TestDiff.test_equal_body_different_anonymous_index_unchanged)
+Same body + structural sig (only anonymous_N differs) => unchanged. ... ok
+test_identical_and_mutated (test_swf_abc_diff.TestDiff.test_identical_and_mutated) ... ok
+test_identical_self_diff_counts_unchanged (test_swf_abc_diff.TestDiff.test_identical_self_diff_counts_unchanged)
+Vanilla self-comparison must report unchanged methods, not zero. ... ok
+test_label_offset_normalization_unchanged (test_swf_abc_diff.TestDiff.test_label_offset_normalization_unchanged)
+Offset/label shifts from constant-pool width must not count as changes. ... ok
+test_method_index_shift_and_semantic_counts (test_swf_abc_diff.TestDiff.test_method_index_shift_and_semantic_counts)
+method_N index shifts + offset drift must not fake changes/counts. ... ok
+test_orphan_match_not_body_hash_keyed (test_swf_abc_diff.TestDiff.test_orphan_match_not_body_hash_keyed)
+Orphan match_keys must not embed body hashes (false add/remove). ... ok
+test_nested_attributed_to_owner_class (test_swf_abc_diff.TestNestedFunctionMatching.test_nested_attributed_to_owner_class) ... ok
+test_nested_body_change_pairs_as_changed (test_swf_abc_diff.TestNestedFunctionMatching.test_nested_body_change_pairs_as_changed) ... ok
+test_scan_newfunction_targets (test_swf_abc_diff.TestNestedFunctionMatching.test_scan_newfunction_targets) ... ok
+test_known_opcodes (test_swf_abc_diff.TestOpcodes.test_known_opcodes) ... ok
+test_table_has_essentials (test_swf_abc_diff.TestOpcodes.test_table_has_essentials) ... ok
+test_identifiable_named_orphan_pairs_by_name (test_swf_abc_diff.TestOrphanMatching.test_identifiable_named_orphan_pairs_by_name) ... ok
+test_mixed_identical_and_differing_orphans (test_swf_abc_diff.TestOrphanMatching.test_mixed_identical_and_differing_orphans) ... ok
+test_offset_shifted_body_pairs_unchanged (test_swf_abc_diff.TestOrphanMatching.test_offset_shifted_body_pairs_unchanged) ... ok
+test_one_sided_orphans_are_add_remove (test_swf_abc_diff.TestOrphanMatching.test_one_sided_orphans_are_add_remove) ... ok
+test_reordered_identical_bodies_pair_unchanged (test_swf_abc_diff.TestOrphanMatching.test_reordered_identical_bodies_pair_unchanged) ... ok
+test_two_sided_unmatched_reported_ambiguous (test_swf_abc_diff.TestOrphanMatching.test_two_sided_unmatched_reported_ambiguous) ... ok
+test_cli_progress_on_stderr_and_quiet_flag (test_swf_abc_diff.TestProgress.test_cli_progress_on_stderr_and_quiet_flag) ... ok
+test_no_progress_callback_is_safe (test_swf_abc_diff.TestProgress.test_no_progress_callback_is_safe) ... ok
+test_progress_callback_reports_phases_in_order (test_swf_abc_diff.TestProgress.test_progress_callback_reports_phases_in_order) ... ok
+test_as_local_names_not_flagged_as_c2 (test_swf_abc_diff.TestRiskFindings.test_as_local_names_not_flagged_as_c2)
+Bare 'c2' used to match AS local variables (_loc2_.._loc24_). ... ok
+test_baseline_strings_not_flagged (test_swf_abc_diff.TestRiskFindings.test_baseline_strings_not_flagged) ... ok
+test_duplicate_url_strings_not_repeated (test_swf_abc_diff.TestRiskFindings.test_duplicate_url_strings_not_repeated) ... ok
+test_new_shell_string_flagged (test_swf_abc_diff.TestRiskFindings.test_new_shell_string_flagged) ... ok
+test_real_c2_indicators_still_flagged (test_swf_abc_diff.TestRiskFindings.test_real_c2_indicators_still_flagged) ... ok
+test_url_string_reported_once (test_swf_abc_diff.TestRiskFindings.test_url_string_reported_once) ... ok
+test_url_with_context_keeps_full_string_evidence (test_swf_abc_diff.TestRiskFindings.test_url_with_context_keeps_full_string_evidence) ... ok
+test_verdict_never_verified_safe (test_swf_abc_diff.TestRiskFindings.test_verdict_never_verified_safe) ... ok
+test_minimal_cws (test_swf_abc_diff.TestSwf.test_minimal_cws) ... ok
+
+----------------------------------------------------------------------
+Ran 117 tests in 0.236s
+
+OK
+wrote /tmp/swf-abc-diff-ext-m4z2bc3f/norm.swf (60 bytes, signature=FWS (source container CWS), offset=300, declared_length=60)
+wrote /tmp/swf-abc-diff-ext-m4z2bc3f/out dir/extracted.swf (60 bytes, signature=FWS (source container FWS), offset=4098, declared_length=60)
+wrote /tmp/swf-abc-diff-ext-m4z2bc3f/decoy out.swf (60 bytes, signature=FWS (source container FWS), offset=328, declared_length=60)
+path         : /tmp/swf-abc-diff-3yc3imio/cli_a.swf
+sha256       : ea8ed2ce16ad87b8d32f22e482c38f1e3b3cb30e586ef210bc7ee1f1f965be63
+signature    : CWS (source=swf)
+swf version  : 10
+file_length  : 60
+frames       : count=1 rate=12.0
+tags         : 2
+DoABC blocks : 1
+  [0] flags=0x0 name='' abc_bytes=37 sha256=b2be8bc8f61138a0…
+  [0] methods=1 bodies=1 classes=0 scripts=0 strings=2 abc_version=46.0

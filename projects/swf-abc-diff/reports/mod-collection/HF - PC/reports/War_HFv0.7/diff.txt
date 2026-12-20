@@ -1,0 +1,88 @@
+==============================================================================
+SWF / ActionScript Bytecode (DoABC) DIFF REPORT
+==============================================================================
+Generated (UTC): 2026-12-12 17:34:05
+
+BASELINE (before)
+  path     : files/HFv0.7_unencrypted.swf
+  sha256   : 25f5a1d935d8733417e801e07c66ef6edf1d979d326dadcf83a06024d54ca4f9
+  signature: FWS  SWF version 10
+
+CANDIDATE (after)
+  path     : files/War HFv0.7.exe
+  sha256   : 8b5adc3cc35c46762e21e8e947713d63848a30d744339b4a8645e901a450b793
+  signature: FWS  SWF version 10
+
+SUMMARY
+  DoABC blocks          : 2 → 2
+  Classes  + / − / ~    : 0 / 0 / 2
+  Methods  + / − / ~ / ? / =: 0 / 0 / 2 / 0 / 15977
+  Strings  + / −        : 0 / 0
+  Tag content changes   : 2
+  Risk findings         : 4
+  Analysis complete     : yes
+
+ANALYSIS VERDICT
+  status   : complete
+  category : changes_detected  (CHANGES DETECTED — REVIEW REQUIRED)
+  summary  : Differences from baseline detected (6 counted change units) without high/critical heuristic hits. Review the class/method diffs; this is NOT a 'verified safe' result.
+  limitations:
+    - Static analysis only — no execution, sandboxing, or behavioural monitoring.
+    - Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.
+    - This tool does not evaluate the trustworthiness of the baseline itself.
+    - DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope.
+  note     : IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+
+CONTAINER DIFF (mismatch)
+  note: container kinds differ: baseline=raw, candidate=pe
+  candidate: Flash Player 11.1.102.55 (StringFileInfo ProductVersion) | fp 261a0fa5644f1677… | rt fef662b48cdcfc16… | swf FWS@3322016
+            Shockwave Flash · Adobe Systems, Inc.
+
+SWF TAG CENSUS DELTA (non-zero count changes only)
+  (no tag count changes)
+
+SWF TAG CONTENT CHANGES (2 tag(s))
+  [changed ] DefineBinaryData         (# 87) b#233 → a#233  size 23186 → 23186
+             sha b277bffcd5e2aa7d… → 6513dd4ef87a8ac7…
+  [changed ] DefineBinaryData         (# 87) b#248 → a#248  size 1355 → 1355
+             sha b4b9293e9c6e756a… → 81aaef702d16a9f1…
+
+RISK FINDINGS (heuristic — manual review required)
+  [LOW]            tag_change         2 non-ABC tag payload(s) changed (codes: [87])
+      detail: Asset/timeline changes are common in gameplay mods; review if unexpected.
+  [LOW]            modified_logic     2 class(es) with method-level changes
+  [INFO]           container          container kinds differ: baseline=raw, candidate=pe
+  [INFO]           projector_identity Candidate input is a Flash Player 11.1.102.55 projector — packaging evidence only
+      detail: The candidate is a Flash projector executable, so its Adobe Flash Player runtime version and PE-image fingerprint are reported. The baseline input has no PE projector layer, so no projector comparison is possible here. Not a safety verdict.
+      evidence: Flash Player 11.1.102.55 (StringFileInfo ProductVersion); image sha256=261a0fa5644f1677b6fcf55b4c23b9213a74334cda82003abe019e9bb845f0a0; runtime sha256=fef662b48cdcfc162d9e3d740315ca98384c2637974b649680d0972cc997ae62; swf FWS@3322016
+
+CLASS / METHOD CHANGES
+  DoABC block #0 name='frame1'  [identical]
+    note: incomplete disassembly in <orphan>.#573/0: unknown opcode 0x4d at offset 0x5 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#573/0  (+0/-0 lines)
+                 disasm: unknown opcode 0x4d at offset 0x5
+  DoABC block #1 name='frame2'  [identical]
+    note: incomplete disassembly in <orphan>.#15404/0: unknown opcode 0xdd at offset 0x7 (unreferenced orphan body)
+    [CHANGED ] <orphan>
+      [changed  ] <orphan>.#15404/0  (+0/-0 lines)
+                 disasm: unknown opcode 0xdd at offset 0x7
+
+UNIFIED BYTECODE DIFFS (2 changed method(s); showing up to 80 methods)
+
+  --- <orphan>.#573/0 ---
+  before sig: anonymous_573() -> *
+  after  sig: anonymous_573() -> *
+
+  --- <orphan>.#15404/0 ---
+  before sig: anonymous_15404() -> *
+  after  sig: anonymous_15404() -> *
+
+NOTES / INCOMPLETE ANALYSIS
+  * container: container kinds differ: baseline=raw, candidate=pe
+
+==============================================================================
+End of report. Findings are heuristic indicators, not a verdict.
+IMPORTANT: "no suspicious changes detected" is NOT the same as "verified safe". This tool performs static comparison only and never certifies a file as safe.
+Always review unified diffs for gameplay-relevant methods before trusting a mod.
+==============================================================================

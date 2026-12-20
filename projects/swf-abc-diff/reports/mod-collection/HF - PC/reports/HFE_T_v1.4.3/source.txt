@@ -1,0 +1,3 @@
+file: HFE·T v1.4.3.exe
+bytes: 98592768
+sha256: 541b5b5d26a39c700b434c2fbe64a211fd717db1e37fec7049c1cb887f867506

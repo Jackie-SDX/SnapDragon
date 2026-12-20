@@ -1,0 +1,3 @@
+file: HFET 1.3.2b BDskin_2025_5_22 (2).exe
+bytes: 108619776
+sha256: f6e862320d0b1bcec031dc30998b0f243fdbbf6a99adaf4be11aa4c346011c6f

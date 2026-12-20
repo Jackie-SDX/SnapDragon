@@ -1,0 +1,23 @@
+path              : files/HF- Lunar gravity.exe
+file sha256       : 7ee9b07796a6f51a707624256421e46b7260865dd9ad602d72449c2dd2a237cc
+file bytes        : 47872179
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2012-09-16 23:15:58 UTC (0x50565dae)
+flash projector   : yes — embedded CWS SWF at offset 8872368
+projector sha256  : 780e9037054b042187b2cf013518950a70d7b11cc095620c88aaf0baf608fc50
+runtime sha256    : 70d969aacabd9f238b1025f4715a87bf89a03587f89edd9e5741ddbf8b85c169
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 11.4.402.278
+version source    : StringFileInfo ProductVersion
+player build str. : WIN 11,4,402,278
+FileVersion      : 11,4,402,278
+ProductVersion   : 11,4,402,278
+FixedFileVersion : 11.4.402.278
+FixedProductVersion: 11.4.402.278
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 11.4 r402
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

@@ -1,0 +1,132 @@
+[1/6] HFXFormatTest (save format)
+      HFXFMT: PASS payload non-empty
+      HFXFMT: PASS magic prefix
+      HFXFMT: PASS import non-null
+      HFXFMT: PASS int field
+      HFXFMT: PASS string field
+      HFXFMT: PASS big number field
+      HFXFMT: PASS boolean field
+      HFXFMT: PASS null field preserved
+      HFXFMT: PASS nested object
+      HFXFMT: PASS nested array
+      HFXFMT: PASS reimport without rewind
+      HFXFMT: PASS reject bad magic
+      HFXFMT: PASS reject truncated
+      HFXFMT: PASS reject null input
+      HFXFMT: PASS reject array root
+      HFXFMT: PASS reject string root
+      HFXFMT: PASS reject null root
+      HFXFMT: PASS reject number root
+      HFXFMT: PASS sharedobject round-trip
+      HFXFMT: PASS fuzz random bytes never throw (0)
+      HFXFMT: PASS fuzz random bytes never accepted (0)
+      HFXFMT: PASS fuzz magic+garbage never throws (0)
+      HFXFMT: PASS sol importAny non-null
+      HFXFMT: PASS sol int field
+      HFXFMT: PASS sol string field
+      HFXFMT: PASS sol boolean field
+      HFXFMT: PASS sol array field
+      HFXFMT: PASS sol repeated string field
+      HFXFMT: PASS sol importSol direct
+      HFXFMT: PASS sol content wins over file name
+      HFXFMT: PASS importAny decodes HFXSAVE1 too
+      HFXFMT: PASS importAny rejects null
+      HFXFMT: PASS importAny rejects junk
+      HFXFMT: PASS sol rejects wrong declared length
+      HFXFMT: PASS sol rejects truncated
+      HFXFMT: PASS sol rejects bad TCSO
+      HFXFMT: PASS sol rejects non-AMF3 version
+      HFXFMT: PASS sol rejects bad element separator
+      HFXFMT: PASS fuzz importAny never throws (0)
+      -> PASS
+[2/6] HookTest (hook + overlay contract)
+      HOOKT: PASS no install off options page
+      HOOKT: PASS installs on options page
+      HOOKT: PASS layer is HFXBackup
+      HOOKT: PASS layer visible on options page
+      HOOKT: PASS single instance across frames
+      HOOKT: PASS layer kept while hidden
+      HOOKT: PASS layer hidden off options page
+      HOOKT: PASS layer visible again
+      HOOKT: PASS game removed layer
+      HOOKT: PASS layer re-added after removal
+      HOOKT: PASS game child on top before frame
+      HOOKT: PASS no persistent debug readout on stage
+      HOOKT: PASS layer above game content after frame
+      HOOKT: PASS relayout on stage change no-throw
+      HOOKT: PASS tick tolerates non-MainTimeline target
+      HOOKT: PASS export button exists
+      HOOKT: PASS export click contained
+      HOOKT: PASS export click reported in status (Saved 1727B: Download/HeroFighterX_save.hfxsave)
+      HOOKT: PASS import button exists
+      HOOKT: PASS import click contained
+      HOOKT: PASS import click reported in status (Choose a save file...)
+      HOOKT: PASS first direct export is non-zero
+      HOOKT: PASS first direct export has a valid full payload
+      HOOKT: PASS repeat export creates numbered .hfxsave
+      HOOKT: PASS repeat export leaves first backup untouched
+      HOOKT: PASS numbered export name reported (Saved 1727B: Download/HeroFighterX_save-2.hfxsave)
+      HOOKT: PASS zero-byte direct export is deleted
+      HOOKT: PASS zero-byte export never reports success (Type a name WITH .hfxsave, then SAVE (e.g. mysave...)
+      HOOKT: PASS FileReference document import applied
+      HOOKT: PASS legacy HFX wrapper corrected only on imported copy
+      HOOKT: PASS document import status (Save imported! Restarting in 1 second...)
+      HOOKT: PASS one exact ticket after successful flush, second tap ignored
+      HOOKT: PASS missing Android acknowledgement unlocks UI
+      HOOKT: PASS import independent of raw-path #3003
+      HOOKT: PASS document values intact
+      HOOKT: PASS document load status (Save imported! Restarting in 1 second...)
+      HOOKT: PASS raw .sol import applied through FileReference
+      HOOKT: PASS exactly one restart per valid import
+      HOOKT: PASS bad payload leaves the save alone
+      HOOKT: PASS bad payload reported (Invalid or damaged HFX save.)
+      HOOKT: PASS PDF detected even with a save extension
+      HOOKT: PASS unrelated AMF payload rejected
+      HOOKT: PASS trailing data rejected
+      HOOKT: PASS empty hfxsave
+      HOOKT: PASS empty SOL with IO error
+      HOOKT: PASS oversize refused before load
+      HOOKT: PASS load failure guided (Import read failed. Try a local copy.)
+      HOOKT: PASS no misleading Download advice
+      HOOKT: PASS hung load shows progress
+      HOOKT: PASS watchdog timeout guided (Import timed out. Try a local copy.)
+      HOOKT: PASS picker refusal reported (Import open failed - file picker unavailable)
+      HOOKT: PASS rejections preserve progress and never schedule a restart
+      HOOKT: PASS write failure distinguished from unavailable bridge
+      HOOKT: PASS no ready file means manual restart and no signal
+      HOOKT: PASS pending flush rolled back
+      HOOKT: PASS throwing flush restores memory and reports failure
+      HOOKT: PASS stub orig throws on demand
+      HOOKT: PASS update() still runs when orig throws
+      HOOKT: PASS game-side error rethrown by tick
+      HOOKT: PASS overlay recovers after game-side error
+      -> PASS
+[3/6] SaveFixture (Bug #4: real save open + import round trip)
+      fixture: 3594 bytes, seeded as heroFighterX.sol
+      run A: HFXFIX: PASS openSave keys=52 expect=52 | HFXFIX: PASS payload magic=HFXSAVE1 | HFXFIX: PASS real save passes import gate | HFXFIX: PASS applyImport rewrites save (keys=53 expect=53) | HFXFIX: PASS export/import round trip restores save | HFXFIX: PASS malformed import rejected, save untouched (badErr=Not a valid HFX save file junkErr=Not a valid HFX save file) | HFXFIX: PASS applyImport flushes save to disk
+      run A: defaultKeys=52 slashKeys=0 (Bug #4 control: '/' must see 0)
+      run A flushed 3594 bytes
+      run B: HFXFIX: PASS openSave keys=52 expect=52 | HFXFIX: PASS payload magic=HFXSAVE1 | HFXFIX: PASS real save passes import gate | HFXFIX: PASS applyImport rewrites save (keys=53 expect=53) | HFXFIX: PASS export/import round trip restores save | HFXFIX: PASS malformed import rejected, save untouched (badErr=Not a valid HFX save file junkErr=Not a valid HFX save file) | HFXFIX: PASS applyImport flushes save to disk
+      PASS content fingerprint stable across runs: c171f66c
+      -> PASS
+[4/6] game regression (control vs treatment)
+      control  distinct errors: ['Error #1069: Property orientation not found on flash', 'Error #2007: Parameter text must be non-null']
+      treatment distinct errors: ['Error #1069: Property orientation not found on flash', 'Error #2007: Parameter text must be non-null']
+      PASS treatment introduces no new runtime error signature
+      -> PASS
+[5/6] marked boot (hook chain in the real game ABC)
+      markers: {"HFXBACKUP_ENTRYPOST": 350, "HFXBACKUP_ENTRYPRE": 350, "HFXBACKUP_ORIG_ERR": 345, "HFXBACKUP_ORIG_OK": 5, "HFXBACKUP_RETHROW": 345, "HFXBACKUP_TICK": 350, "HFXBACKUP_UPDATE": 350}
+      PASS tick entered (350 frames)
+      PASS HFXEntry.frame ran for every tick
+      PASS update() ran for every tick
+      PASS original onEnterFrame ran for every tick (350/350)
+      PASS game-side errors rethrown unchanged
+      PASS overlay never broke the game loop
+      PASS no VerifyError in the marked run
+      error signatures: {"Error #1069: Property orientation not found on flash": 1, "Error #2007: Parameter text must be non-null": 345}
+      -> PASS
+[6/6] verifier mutation test (one-owner guard)
+      feature entry method 5575
+      PASS guard flags re-introduced shared method: {5575: ['687:HeroFighterX_fla::MainTimeline', 'class893']}
+      -> PASS
+TESTS: PASS

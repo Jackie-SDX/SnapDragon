@@ -1,0 +1,3 @@
+file: Boss Duel v0.14.exe
+bytes: 75916497
+sha256: 198e66d5a009f880ccc9e074050574906f7b15a2af4fef10a79f7263c0a33aa8

@@ -69,7 +69,7 @@ Set repository secrets under **Settings → Secrets and variables → Actions**.
 | `OC_NEXT_SESSION_KEY` | Staged replacement for a verified rotation. |
 | `OC_PREVIOUS_SESSION_KEY` | Optional previous key for reading older exports during transition. |
 
-Set `COMPOSIO_USER_ID` as a repository variable if your connected identity differs from the owner. `OPENCODE_VERSION` overrides both the CLI and plugin SDK pin. Use a release with a matching SDK and Linux ARM64 build. The workflow verifies the release archive against the GitHub release digest. The local `opencode.json` default remains `opencode/mimo-v2.6-flash-free`. Actions uses the same model for every comment. No paid fallback or automatic switching.
+Set `COMPOSIO_USER_ID` as a repository variable if your connected identity differs from the owner. `OPENCODE_VERSION` overrides both the CLI and plugin SDK pin. Use a release with a matching SDK and Linux ARM64 build. The workflow verifies the release archive against the GitHub release digest. The local `opencode.json` default remains `opencode/deepseek-v4.1-flash-free#max`. Actions uses the same model for every comment. No paid fallback or automatic switching.
 
 ## How a run works
 
@@ -152,3 +152,17 @@ python3 -B .github/scripts/test-oc-vault.py
 ```
 
 [Controller CI](.github/workflows/oc-controller-tests.yml) also runs ShellCheck, actionlint and syntax checks. It verifies the Linux CLI digest, then runs `python3 -B .github/scripts/smoke-oc-cli.py` with the actual CLI, an isolated loopback provider and three disposable worktrees. The fixtures exercise terminal messages, provider failure, real local Git pushes, session state, MCP header handling, encryption and recovery. They do not use a live provider account.
+
+## Contact
+
+Maintainer: [naylacruz1303@gmail.com](mailto:naylacruz1303@gmail.com)
+
+## Projects
+
+The HFX projects are organized under [`projects/`](projects/):
+
+- [`projects/hfx-repackaging/`](projects/hfx-repackaging/) — Route A r13 APK/source/tests/evidence, level-50 save and guides
+- [`projects/hfx-save-editor/`](projects/hfx-save-editor/) — latest `hfxsave.py`, manual and 539-test suite
+- [`projects/swf-abc-diff/`](projects/swf-abc-diff/) — `swf-abc-diff` v1.2.0 plus the organized diff reports and evidence
+
+See [`projects/README.md`](projects/README.md) for versions, checksums, cleanup notes and the consolidated archive contents.

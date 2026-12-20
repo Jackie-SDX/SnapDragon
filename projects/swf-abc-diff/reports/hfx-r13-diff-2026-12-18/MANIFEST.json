@@ -1,0 +1,116 @@
+{
+  "schema": "hfx-r13-diff-only-manifest-v1",
+  "created_utc": "2026-12-18T20:20:30Z",
+  "source_zip_sha256": "dc334f2d3fa1a5632915605581121f5fd4aacacfe1245fd6adf284b3ead9a1db",
+  "apk_sha256": "1064e4a2422328e679e39162be054bc50edd9cb71737353e2eaf070bbf2e36c4",
+  "comparisons": {
+    "r13_vs_hfe": {
+      "blocks": 1,
+      "classes_added": 3,
+      "classes_removed": 0,
+      "classes_changed": 2,
+      "methods_added": 82,
+      "methods_removed": 0,
+      "methods_changed": 1,
+      "methods_ambiguous": 0,
+      "methods_unchanged": 5569,
+      "strings_added": 268,
+      "strings_removed": 0,
+      "risks": 53,
+      "tag_changes": 1
+    },
+    "r13_vs_r11a": {
+      "blocks": 1,
+      "classes_added": 0,
+      "classes_removed": 0,
+      "classes_changed": 2,
+      "methods_added": 8,
+      "methods_removed": 1,
+      "methods_changed": 12,
+      "methods_ambiguous": 0,
+      "methods_unchanged": 5632,
+      "strings_added": 56,
+      "strings_removed": 23,
+      "risks": 11,
+      "tag_changes": 1
+    }
+  },
+  "scope": "diff reports and verification only; no APK or full ship bundle",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 4172,
+      "sha256": "b9dc56099cc1a2b0893ab1225ac12dbcc2c0f3a47e91832b358c96c34a2effcb"
+    },
+    {
+      "path": "diff-tool-tests.log",
+      "size": 18015,
+      "sha256": "55792c60a40596aba22047af8228dc4c4f7cbb516a9ed8be7ac488006114ea17"
+    },
+    {
+      "path": "r13-damage-slot-verification.json",
+      "size": 1027,
+      "sha256": "76c28fef2b6d722b46e4af18e7f92c7a6cb79b385df9ffa4e9726a232a3f797f"
+    },
+    {
+      "path": "r13-member-diff.log",
+      "size": 1129,
+      "sha256": "52e48d42636d43e4085b0510e8619226fc14094c96e384e3238227d590dcf7d2"
+    },
+    {
+      "path": "r13-provenance.json",
+      "size": 1560,
+      "sha256": "ad2ba1cb2f869fc1d75ca611e0421c87def35d2c0aa2703d3b273c0eb800147e"
+    },
+    {
+      "path": "r13-save-verification.json",
+      "size": 873,
+      "sha256": "44306b4bf242c66da2b35da2c07557e036925b578ee5cf8d327ae105f306fa4d"
+    },
+    {
+      "path": "r13-signature.log",
+      "size": 1372,
+      "sha256": "1a49861facc754d7a98359cb6e662dbd00295d8b3e215e10e9213728571c12c0"
+    },
+    {
+      "path": "r13-vs-hfe-original/r13-vs-hfe-original.html",
+      "size": 43614,
+      "sha256": "72a56da14eb50db9fedab344b61d79ef7aee581a3a10c931dba42ae8eb84bcef"
+    },
+    {
+      "path": "r13-vs-hfe-original/r13-vs-hfe-original.json",
+      "size": 64165,
+      "sha256": "f16b2e58ec6bb1891fd4c6490217cca86d54c0d3baae9dd4343462cddc140f22"
+    },
+    {
+      "path": "r13-vs-hfe-original/r13-vs-hfe-original.txt",
+      "size": 34184,
+      "sha256": "36172dd36f211b13dbf09a642838636476c8d3ab158fd82ce557e11baf32f5e2"
+    },
+    {
+      "path": "r13-vs-hfe-original/run.log",
+      "size": 1900,
+      "sha256": "fe8411e0ce05b817085fbbd34d8d5c3b1c2123a7d526c8f84c97c678afbf025d"
+    },
+    {
+      "path": "r13-vs-r11a/r13-vs-r11a.html",
+      "size": 39688,
+      "sha256": "f683cce6b77ad745bb796d666f5806537902e3680680c8129d098ffa6854bf6b"
+    },
+    {
+      "path": "r13-vs-r11a/r13-vs-r11a.json",
+      "size": 40231,
+      "sha256": "0ba7145f3a90346de8b9d129df048a568ace8164e7f1af6fb7d8b1fd5faeeb17"
+    },
+    {
+      "path": "r13-vs-r11a/r13-vs-r11a.txt",
+      "size": 25673,
+      "sha256": "d7cbe00b88e96d294a66d1292806e0439d6c46e09841d7e3df03b0a161348801"
+    },
+    {
+      "path": "r13-vs-r11a/run.log",
+      "size": 1841,
+      "sha256": "602e093272753d5576bc61ccd6f61c38233364d53de0c5af5b25e4e88841c4be"
+    }
+  ]
+}

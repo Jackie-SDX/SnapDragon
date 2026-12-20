@@ -1,0 +1,3 @@
+file: HFv0.7+ Epic Mode 3.9.exe
+bytes: 47976238
+sha256: 925662dd3dd8d4ca161255450a5c50d837add735afd4dff0043c20728a6900f8

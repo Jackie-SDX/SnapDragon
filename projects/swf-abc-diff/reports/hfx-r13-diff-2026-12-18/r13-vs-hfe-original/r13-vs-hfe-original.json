@@ -1,0 +1,1749 @@
+{
+  "tool": "swf-abc-diff",
+  "generated_utc": "2026-12-18T20:13:03.784501+00:00",
+  "verdict": {
+    "status": "complete",
+    "category": "suspicious_changes_detected",
+    "label": "SUSPICIOUS CHANGES DETECTED — MANUAL REVIEW REQUIRED",
+    "summary": "Changes relative to baseline include 31 high/critical heuristic finding(s) requiring manual review: added code references FileStream: hfxbackup::HFXBackup.verifyExport/1; added code references FileStream: hfxbackup::HFXBackup.tryDirectWrite/0; added code references FileStream: hfxbackup::HFXBackup.onSaved/1. This is NOT a malware verdict — inspect the evidence before trusting the mod.",
+    "limitations": [
+      "Static analysis only — no execution, sandboxing, or behavioural monitoring.",
+      "Heuristic findings are indicators, not proof of malware; absence of findings is not proof that a mod is safe.",
+      "This tool does not evaluate the trustworthiness of the baseline itself.",
+      "DoABC/ActionScript bytecode and (when both inputs are ZIP/APK or both PE) the outer container inventory/manifest or section table were compared; PE/loader behaviour outside the section table, resources not inventoried, and runtime data files remain out of scope."
+    ],
+    "is_verified_safe": false,
+    "disclaimer": "IMPORTANT: \"no suspicious changes detected\" is NOT the same as \"verified safe\". This tool performs static comparison only and never certifies a file as safe."
+  },
+  "analysis_complete": true,
+  "incomplete_reasons": [],
+  "baseline": {
+    "path": "/tmp/opencode/hfx-final-diff/input/HeroFighterX_HFE-original.apk",
+    "sha256": "2c77513f9f7a27595f4cf985a37363c038b025eacc89c7e2374df7ca8adf290a",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "candidate": {
+    "path": "/tmp/opencode/hfx-final-diff/r13/HeroFighterX-Backup-r13/apk/HeroFighterX-r13-arm64.apk",
+    "sha256": "1064e4a2422328e679e39162be054bc50edd9cb71737353e2eaf070bbf2e36c4",
+    "signature": "FWS",
+    "swf_version": 28,
+    "doabc_count": 1,
+    "tag_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 174,
+      "6": 2,
+      "8": 1,
+      "9": 1,
+      "11": 107,
+      "14": 132,
+      "20": 1,
+      "21": 88,
+      "22": 43,
+      "32": 68,
+      "33": 2,
+      "35": 15,
+      "36": 153,
+      "37": 6,
+      "39": 224,
+      "45": 1,
+      "69": 1,
+      "73": 11,
+      "74": 87,
+      "75": 11,
+      "76": 1,
+      "78": 3,
+      "82": 1,
+      "83": 27,
+      "86": 1,
+      "87": 88,
+      "88": 11
+    }
+  },
+  "summary": {
+    "blocks": 1,
+    "classes_added": 3,
+    "classes_removed": 0,
+    "classes_changed": 2,
+    "methods_added": 82,
+    "methods_removed": 0,
+    "methods_changed": 1,
+    "methods_ambiguous": 0,
+    "methods_unchanged": 5569,
+    "strings_added": 268,
+    "strings_removed": 0,
+    "risks": 53,
+    "tag_changes": 1
+  },
+  "risks": [
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references FileStream: hfxbackup::HFXBackup.verifyExport/1",
+      "detail": "0009: coerce flash.filesystem::FileStream",
+      "evidence": "hfxbackup::HFXBackup.verifyExport/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references FileStream: hfxbackup::HFXBackup.tryDirectWrite/0",
+      "detail": "001c: coerce flash.filesystem::FileStream",
+      "evidence": "hfxbackup::HFXBackup.tryDirectWrite/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references FileStream: hfxbackup::HFXBackup.onSaved/1",
+      "detail": "001d: coerce flash.filesystem::FileStream",
+      "evidence": "hfxbackup::HFXBackup.onSaved/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_reference",
+      "message": "added code references FileStream: hfxbackup::HFXBackup.requestRestart/0",
+      "detail": "001b: coerce flash.filesystem::FileStream",
+      "evidence": "hfxbackup::HFXBackup.requestRestart/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "critical",
+      "category": "api_increase",
+      "message": "API reference count increased for FileStream: 0 → 22",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "hfxbackup::HFXBackup.verifyExport/1: 0009: coerce flash.filesystem::FileStream",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "manifest_change",
+      "message": "APK signer_subject changed: 'C=HK, O=Martial Studio L' → 'O=SnapDragon, OU=Researc'",
+      "detail": "field=signer_subject",
+      "evidence": "signer_subject: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → O=SnapDragon, OU=Research, CN=HFX Route A Test Build",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "manifest_change",
+      "message": "APK signer_sha256 changed: '29f02b52ec1619399509c887' → 'daa7c54c0ab5d976da64a40a'",
+      "detail": "field=signer_sha256",
+      "evidence": "signer_sha256: 29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777 → daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "new_class",
+      "message": "3 class(es) added: hfxbackup::HFXBackup, hfxbackup::HFXEntry, hfxbackup::HFXFormat",
+      "detail": "New classes are the primary vehicle for injected logic in mods.",
+      "evidence": "hfxbackup::HFXBackup, hfxbackup::HFXEntry, hfxbackup::HFXFormat",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.fsPermStatus/0",
+      "detail": "0012: getlex flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.fsPermStatus/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.requestFsPermission/1",
+      "detail": "001f: findpropstrict flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.requestFsPermission/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.startBrowseExport/0",
+      "detail": "000c: coerce flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.startBrowseExport/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references FileReference: hfxbackup::HFXBackup.tryFRSave/0",
+      "detail": "0011: findpropstrict flash.net::FileReference",
+      "evidence": "hfxbackup::HFXBackup.tryFRSave/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.exportStart/0",
+      "detail": "0002: findpropstrict flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.exportStart/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.ensureParent/1",
+      "detail": "0003: coerce flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.ensureParent/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references FileMode: hfxbackup::HFXBackup.verifyExport/1",
+      "detail": "0079: getlex flash.filesystem::FileMode",
+      "evidence": "hfxbackup::HFXBackup.verifyExport/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.verifyDownload/0",
+      "detail": "000f: findpropstrict flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.verifyDownload/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.tryDirectWrite/0",
+      "detail": "0009: coerce flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.tryDirectWrite/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references FileMode: hfxbackup::HFXBackup.tryDirectWrite/0",
+      "detail": "011a: getlex flash.filesystem::FileMode",
+      "evidence": "hfxbackup::HFXBackup.tryDirectWrite/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.onSaved/1",
+      "detail": "0009: coerce flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.onSaved/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references FileMode: hfxbackup::HFXBackup.onSaved/1",
+      "detail": "00bb: getlex flash.filesystem::FileMode",
+      "evidence": "hfxbackup::HFXBackup.onSaved/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references FileReference: hfxbackup::HFXBackup.importStart/0",
+      "detail": "0003: coerce flash.net::FileReference",
+      "evidence": "hfxbackup::HFXBackup.importStart/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references FileReference: hfxbackup::HFXBackup.onImport/1",
+      "detail": "0009: coerce flash.net::FileReference",
+      "evidence": "hfxbackup::HFXBackup.onImport/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.onPicked/1",
+      "detail": "0047: pushstring 'File too large for an HFX save'",
+      "evidence": "hfxbackup::HFXBackup.onPicked/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.readFailed/1",
+      "detail": "0016: pushstring 'Invalid save. File is empty or unreadable.'",
+      "evidence": "hfxbackup::HFXBackup.readFailed/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.importBytes/2",
+      "detail": "0035: pushstring 'Invalid save. File is empty (0 bytes).'",
+      "evidence": "hfxbackup::HFXBackup.importBytes/2\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.requestRestart/0",
+      "detail": "0055: getlex flash.filesystem::File",
+      "evidence": "hfxbackup::HFXBackup.requestRestart/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references FileMode: hfxbackup::HFXBackup.requestRestart/0",
+      "detail": "012f: getlex flash.filesystem::FileMode",
+      "evidence": "hfxbackup::HFXBackup.requestRestart/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_reference",
+      "message": "added code references File: hfxbackup::HFXBackup.onIOError/1",
+      "detail": "0008: pushstring 'File operation failed'",
+      "evidence": "hfxbackup::HFXBackup.onIOError/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_increase",
+      "message": "API reference count increased for File: 0 → 31",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "hfxbackup::HFXBackup.fsPermStatus/0: 0012: getlex flash.filesystem::File",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_increase",
+      "message": "API reference count increased for FileMode: 0 → 5",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "hfxbackup::HFXBackup.verifyExport/1: 0079: getlex flash.filesystem::FileMode",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "high",
+      "category": "api_increase",
+      "message": "API reference count increased for FileReference: 0 → 9",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "hfxbackup::HFXBackup.tryFRSave/0: 0011: findpropstrict flash.net::FileReference",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "manifest_change",
+      "message": "activities added: hfx.restart.RestartActivity",
+      "detail": "field=activities+",
+      "evidence": "activities+:  → hfx.restart.RestartActivity",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: hfxbackup::HFXBackup.openSave/0",
+      "detail": "0002: getlex flash.net::SharedObject",
+      "evidence": "hfxbackup::HFXBackup.openSave/0\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: hfxbackup::HFXBackup.applyImport/1",
+      "detail": "0003: coerce flash.net::SharedObject",
+      "evidence": "hfxbackup::HFXBackup.applyImport/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_reference",
+      "message": "added code references SharedObject: hfxbackup::HFXBackup.onExport/1",
+      "detail": "0009: coerce flash.net::SharedObject",
+      "evidence": "hfxbackup::HFXBackup.onExport/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "modified_logic",
+      "message": "1 method(s) with substantial bytecode changes: HeroFighterX_fla::MainTimeline.onEnterFrame/1 (+107/-1744)",
+      "detail": "Review each unified diff; gameplay mods legitimately touch some methods.",
+      "evidence": "HeroFighterX_fla::MainTimeline.onEnterFrame/1 (+107/-1744)",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'exportPayload'",
+      "detail": "added constant pool string; used at: block 0: multiname #9857 'exportPayload'",
+      "evidence": "'exportPayload'\nblock 0: multiname #9857 'exportPayload'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "suspicious_string",
+      "message": "Added security-sensitive keyword: 'importPayload'",
+      "detail": "added constant pool string; used at: block 0: multiname #9858 'importPayload'",
+      "evidence": "'importPayload'\nblock 0: multiname #9858 'importPayload'",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "string_flood",
+      "message": "268 new constant-pool strings",
+      "detail": "Large string additions often accompany injected networking or UI.",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "medium",
+      "category": "api_increase",
+      "message": "API reference count increased for SharedObject: 0 → 5",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "hfxbackup::HFXBackup.openSave/0: 0002: getlex flash.net::SharedObject",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "container_files",
+      "message": "APK file inventory changed: +3 / −2 / ~5",
+      "detail": "Compare the file list (and hashes for changed members) before trusting the package.",
+      "evidence": "changed AndroidManifest.xml; removed META-INF/CERT.RSA; removed META-INF/CERT.SF; added META-INF/HFXROUTE.RSA; added META-INF/HFXROUTE.SF; changed META-INF/MANIFEST.MF; changed assets/HeroFighterX_FullVer.swf; changed classes.dex",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "manifest_change",
+      "message": "Manifest field version_code: '1091000' → '1091002'",
+      "detail": "field=version_code",
+      "evidence": "version_code: 1091000 → 1091002",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: hfxbackup::HFXBackup.setErr/1",
+      "detail": "000c: findpropstrict flash.utils::getTimer",
+      "evidence": "hfxbackup::HFXBackup.setErr/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: hfxbackup::HFXBackup.update/1",
+      "detail": "004e: findpropstrict flash.utils::getTimer",
+      "evidence": "hfxbackup::HFXBackup.update/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references MouseEvent: hfxbackup::HFXBackup.makeButton/3",
+      "detail": "0086: getlex flash.events::MouseEvent",
+      "evidence": "hfxbackup::HFXBackup.makeButton/3\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: hfxbackup::HFXBackup.diag/1",
+      "detail": "0014: findpropstrict flash.utils::getTimer",
+      "evidence": "hfxbackup::HFXBackup.diag/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: hfxbackup::HFXBackup.setStatus/1",
+      "detail": "0024: findpropstrict flash.utils::getTimer",
+      "evidence": "hfxbackup::HFXBackup.setStatus/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: hfxbackup::HFXBackup.onPicked/1",
+      "detail": "005a: findpropstrict flash.utils::getTimer",
+      "evidence": "hfxbackup::HFXBackup.onPicked/1\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_reference",
+      "message": "added code references getTimer: hfxbackup::HFXBackup.importBytes/2",
+      "detail": "01fd: findpropstrict flash.utils::getTimer",
+      "evidence": "hfxbackup::HFXBackup.importBytes/2\n",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "low",
+      "category": "api_increase",
+      "message": "API reference count increased for MouseEvent: 0 → 1",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "hfxbackup::HFXBackup.makeButton/3: 0086: getlex flash.events::MouseEvent",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "manifest_change",
+      "message": "Manifest field signer_issuer: 'C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign' → 'O=SnapDragon, OU=Research, CN=HFX Route A Test Build'",
+      "detail": "field=signer_issuer",
+      "evidence": "signer_issuer: C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign → O=SnapDragon, OU=Research, CN=HFX Route A Test Build",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "tag_change",
+      "message": "1 tag-level content change(s) detected",
+      "detail": "",
+      "evidence": "",
+      "confirmed_fact": true
+    },
+    {
+      "severity": "info",
+      "category": "api_increase",
+      "message": "API reference count increased for getTimer: 4 → 18",
+      "detail": "New occurrences appear in changed/added method bodies relative to baseline.",
+      "evidence": "hfxbackup::HFXBackup.setErr/1: 000c: findpropstrict flash.utils::getTimer",
+      "confirmed_fact": true
+    }
+  ],
+  "tag_changes": [
+    {
+      "kind": "changed",
+      "code": 82,
+      "name": "DoABC",
+      "index_before": 1258,
+      "index_after": 1258,
+      "size_before": 1363510,
+      "size_after": 1387519,
+      "sha_before": "d005cbee1f14f8f6aced01e78df979e886c62cceca14a1f691f08b4e64022872",
+      "sha_after": "a8fd0d77346f436b85586378f6d1eed003d19e8c5ecad251bf1dbc741fb0eec8",
+      "detail": "same tag code, different payload"
+    }
+  ],
+  "strings_added": [
+    " [",
+    " [direct e",
+    " failed: ",
+    ") - allow it in Android Settings",
+    ") - pick Downloads, then SAVE",
+    ") - retrying",
+    ".hfxsave",
+    ".sol",
+    "/data/",
+    "/data/data/",
+    "/files/hfx-restart/",
+    "/storage/emulated/0/Download/",
+    "ANDROID_ID",
+    "Allow storage access, then retry...",
+    "B (name you typed)",
+    "B: ",
+    "B: Download/",
+    "CANCEL",
+    "Can't write there (",
+    "Cancelled",
+    "Cannot read save data",
+    "Choose a save file...",
+    "DL_DIR",
+    "Download/",
+    "EXPORT SAVE",
+    "EXPORT_NAME",
+    "Export",
+    "Export cancelled",
+    "Export could not be verified - use Download/; ",
+    "Export failed verification; invalid/0-byte ",
+    "Export refused: save data is empty",
+    "Export save",
+    "Export: storage permission denied (3800 st=",
+    "FLUSHED",
+    "File operation failed",
+    "File too large for an HFX save",
+    "FileReference",
+    "GUIDANCE",
+    "HFXBackup",
+    "HFXEntry",
+    "HFXFormat",
+    "HFXSAVE1",
+    "HeroFighterX_save-",
+    "HeroFighterX_save.hfxsave",
+    "IMPORT SAVE",
+    "Import",
+    "Import open failed - file picker unavailable",
+    "Import read failed. Try a local copy.",
+    "Import timed out. Try a local copy.",
+    "Import: storage permission denied (3800 st=",
+    "Invalid or damaged HFX save.",
+    "Invalid save. File is empty (0 bytes).",
+    "Invalid save. File is empty or unreadable.",
+    "Key count mismatch",
+    "LEN_ERR",
+    "LEN_REF",
+    "LOAD_TIMEOUT_MS",
+    "MAGIC",
+    "MAX_DEPTH",
+    "MAX_IMPORT",
+    "No save data found",
+    "Not a valid HFX save file",
+    "Not an HFX save. Choose .sol or .hfxsave.",
+    "PERM err=",
+    "Permission error: ",
+    "R13-A",
+    "R13-W",
+    "Reading save...",
+    "SELECT",
+    "SO_NAME",
+    "STATUS_HOLD_MS",
+    "Save dialog failed (",
+    "Save file has no data",
+    "Save imported! Restarting in 1 second...",
+    "Save imported. Please restart manually. ",
+    "Save imported. Please restart manually. R13-T",
+    "Save storage unavailable",
+    "Save write failed. Previous save restored.",
+    "Saved ",
+    "SharedObjectFlushStatus",
+    "TCSO",
+    "Type a name WITH .hfxsave, then SAVE (e.g. mysave.hfxsave)",
+    "Type a name, e.g. ",
+    "Value mismatch",
+    "Write failed. Check storage and your backup.",
+    "^\\s+|\\s+$",
+    "_browse",
+    "_ctorN",
+    "_dbgLast",
+    "_dbgN",
+    "_directErr",
+    "_directName",
+    "_errT",
+    "_exportBtn",
+    "_exportLabel",
+    "_fadeN",
+    "_fr",
+    "_importBtn",
+    "_importLabel",
+    "_lastErr",
+    "_layer",
+    "_loadStarted",
+    "_menuReady",
+    "_panel",
+    "_pending",
+    "_permAction",
+    "_permFile",
+    "_permRetried",
+    "_permSt",
+    "_picked",
+    "_readyAt",
+    "_restartStart",
+    "_restarting",
+    "_retryN",
+    "_sh",
+    "_status",
+    "_statusT",
+    "_sw",
+    "_tickN",
+    "_tl",
+    "_updN",
+    "air.com.martialstudio.herofighterx1",
+    "applicationStorageDirectory",
+    "applyImport",
+    "before",
+    "browse",
+    "browseForSave",
+    "build",
+    "cleanupBrowse",
+    "cleanupFR",
+    "cleanupPicked",
+    "closeError",
+    "createDirectory",
+    "currentTarget",
+    "dbg",
+    "deleteFile",
+    "deleteQuietly",
+    "depth",
+    "diag",
+    "direct",
+    "dyn",
+    "e0",
+    "e1",
+    "ensureParent",
+    "err",
+    "exists",
+    "expireStatus",
+    "export",
+    "exportPayload",
+    "exportStart",
+    "failMsg",
+    "fe",
+    "frame ",
+    "frameErr",
+    "fsPermStatus",
+    "gateMs",
+    "good",
+    "got",
+    "gs",
+    "guideStatus",
+    "hfxbackup",
+    "hfxbackup:HFXBackup",
+    "hfxbackup:HFXEntry",
+    "hfxbackup:HFXFormat",
+    "ignored",
+    "import",
+    "importAny",
+    "importBytes",
+    "importPayload",
+    "importReferenceFactory",
+    "importSol",
+    "importStart",
+    "isFinite",
+    "isGameSave",
+    "layoutButton",
+    "live",
+    "makeButton",
+    "missingPath",
+    "n/a",
+    "named",
+    "need",
+    "nlen",
+    "nm",
+    "no saved file reported (",
+    "noData",
+    "noName",
+    "nobj",
+    "now",
+    "nstr",
+    "ntrt",
+    "numberedExportName",
+    "numbers",
+    "onCancelled",
+    "onEnterFrame_orig",
+    "onExport",
+    "onFRCancel",
+    "onFRIOError",
+    "onFRSelect",
+    "onFsPermission",
+    "onIOError",
+    "onImport",
+    "onPicked",
+    "onPickedLoadFailed",
+    "onPickedLoaded",
+    "onPickedTimeout",
+    "onSaved",
+    "openSave",
+    "origErr",
+    "origError",
+    "out",
+    "output",
+    "output rejected - use Download/",
+    "par",
+    "path",
+    "pdf",
+    "permissionStatus",
+    "pickedSize",
+    "pkg",
+    "plausible",
+    "please enter",
+    "problem",
+    "readBytes",
+    "readError",
+    "readFailed",
+    "readLen",
+    "readU29",
+    "readUnsignedInt",
+    "readUnsignedShort",
+    "readUtf8",
+    "relayout",
+    "replaceAndFlush",
+    "replaceKeys",
+    "requestFsPermission",
+    "requestPermission",
+    "requestRestart",
+    "restoreError",
+    "retryExport",
+    "roots",
+    "save",
+    "sc",
+    "selectable",
+    "setErr",
+    "setStatus",
+    "startBrowseExport",
+    "storage",
+    "suffix",
+    "takeStr",
+    "textColor",
+    "tick",
+    "ticket",
+    "traits",
+    "truncate",
+    "tryDirectWrite",
+    "tryFRSave",
+    "upd:",
+    "usableName",
+    "userDirectory",
+    "verifyDownload",
+    "verifyExport",
+    "vis",
+    "walkArray",
+    "walkObject",
+    "walkStr",
+    "walkValue",
+    "want",
+    "wellFormed",
+    "writeError",
+    "writeStarted"
+  ],
+  "strings_removed": [],
+  "string_usage": {
+    "exportPayload": [
+      "block 0: multiname #9857 'exportPayload'"
+    ],
+    "importPayload": [
+      "block 0: multiname #9858 'importPayload'"
+    ]
+  },
+  "container": {
+    "kind": "zip",
+    "before_path": "/tmp/opencode/hfx-final-diff/input/HeroFighterX_HFE-original.apk",
+    "after_path": "/tmp/opencode/hfx-final-diff/r13/HeroFighterX-Backup-r13/apk/HeroFighterX-r13-arm64.apk",
+    "notes": [],
+    "files_added": 3,
+    "files_removed": 2,
+    "files_changed": 5,
+    "manifest": [
+      {
+        "field": "version_code",
+        "before": "1091000",
+        "after": "1091002"
+      },
+      {
+        "field": "signer_subject",
+        "before": "C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign",
+        "after": "O=SnapDragon, OU=Research, CN=HFX Route A Test Build"
+      },
+      {
+        "field": "signer_issuer",
+        "before": "C=HK, O=Martial Studio Limited, OU=HK, CN=SelfSign",
+        "after": "O=SnapDragon, OU=Research, CN=HFX Route A Test Build"
+      },
+      {
+        "field": "signer_sha256",
+        "before": "29f02b52ec1619399509c887e268966f034c734525ab93755a5731f82f42a777",
+        "after": "daa7c54c0ab5d976da64a40a6ff36dd364bf1f9a8a089e4f4325336f3088d876"
+      },
+      {
+        "field": "activities+",
+        "before": "",
+        "after": "hfx.restart.RestartActivity"
+      }
+    ],
+    "files": [
+      {
+        "name": "AndroidManifest.xml",
+        "kind": "changed",
+        "size_before": 9556,
+        "size_after": 10092,
+        "crc_before": 1220268688,
+        "crc_after": 2105920439,
+        "sha_before": "6ebe43f6c4463566ed88b0f8cc1f445f47089428531a11cba17e8bb6c777fca6",
+        "sha_after": "b7bd6266bd7ae50ca5afd545d4aadf5bf645ad956000030e9bcab050edbce67a"
+      },
+      {
+        "name": "META-INF/CERT.RSA",
+        "kind": "removed",
+        "size_before": 1314,
+        "size_after": 0,
+        "crc_before": 133967527,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "META-INF/CERT.SF",
+        "kind": "removed",
+        "size_before": 29474,
+        "size_after": 0,
+        "crc_before": 621614675,
+        "crc_after": -1,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "META-INF/HFXROUTE.RSA",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 1277,
+        "crc_before": -1,
+        "crc_after": 1277869730,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "META-INF/HFXROUTE.SF",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 29554,
+        "crc_before": -1,
+        "crc_after": 236525836,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "META-INF/MANIFEST.MF",
+        "kind": "changed",
+        "size_before": 29400,
+        "size_after": 29427,
+        "crc_before": 804637543,
+        "crc_after": 3594519675,
+        "sha_before": "9f81c21c73f988ede901432373496fa5a33f24b990371f5a09bad8732d132bd6",
+        "sha_after": "06e4bf5582253e6878f03e6022e239b76c79169f3b44397639d1cb34aebdd382"
+      },
+      {
+        "name": "assets/HeroFighterX_FullVer.swf",
+        "kind": "changed",
+        "size_before": 35001258,
+        "size_after": 35025267,
+        "crc_before": 4013592098,
+        "crc_after": 4025627156,
+        "sha_before": "e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+        "sha_after": "1eddb71524bc3e629604f404c25879ad100f1d5374a2f11e7e22413b1f47a17f"
+      },
+      {
+        "name": "classes.dex",
+        "kind": "changed",
+        "size_before": 3154520,
+        "size_after": 3161920,
+        "crc_before": 1109658543,
+        "crc_after": 942679210,
+        "sha_before": "c0b9684350db5b4633d09313b6c5bfeead61b7c318ba8737b11da2cc9be43437",
+        "sha_after": "2c1e013cb5927d9e723d2698cb58c916bdd32f0eb4eef893dffd2e96e3282b41"
+      },
+      {
+        "name": "classes2.dex",
+        "kind": "added",
+        "size_before": 0,
+        "size_after": 10124,
+        "crc_before": -1,
+        "crc_after": 793187224,
+        "sha_before": "",
+        "sha_after": ""
+      },
+      {
+        "name": "lib/arm64-v8a/libCore.so",
+        "kind": "changed",
+        "size_before": 21849904,
+        "size_after": 21849904,
+        "crc_before": 957143709,
+        "crc_after": 631869929,
+        "sha_before": "72cda855e2e8452991691254b3e51c2e85289147e64f44477c0b361ee01e86f5",
+        "sha_after": "f5a929c061962d1e6c76f87469aa1dc078d3baf3982e25916621b9d29c3c3de6"
+      }
+    ],
+    "sections_before": [],
+    "sections_after": [],
+    "overlay_size_before": 0,
+    "overlay_size_after": 0,
+    "overlay_sha_before": "",
+    "overlay_sha_after": "",
+    "swf_offset_before": -1,
+    "swf_offset_after": -1,
+    "swf_sig_before": "",
+    "swf_sig_after": "",
+    "projector_before": null,
+    "projector_after": null,
+    "projector_identical": null,
+    "projector_resources_differ": null,
+    "projector_flash_version_before": "",
+    "projector_flash_version_after": ""
+  },
+  "notes": [
+    "baseline: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35001258 entry_sha256=e02c8ae77ccbcf846dcc51c716e63ff706eff1d0d425cda297816f98f6c7ab97",
+    "baseline: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf",
+    "candidate: info: container=zip entry='assets/HeroFighterX_FullVer.swf' entry_bytes=35025267 entry_sha256=1eddb71524bc3e629604f404c25879ad100f1d5374a2f11e7e22413b1f47a17f",
+    "candidate: info: zip also contains other SWF entries (not analyzed): assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.GoViral/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.chartboost.plugin.air/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.CoreMobile/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.milkmangames.extensions.AndroidIAB/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-ARM64/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/Android-x86/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.jirbo.airadc.AirAdColony/META-INF/ANE/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/default/library.swf, assets/META-INF/AIR/extensions/com.adobe.ane.social/META-INF/ANE/library.swf"
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "name_before": "",
+      "name_after": "",
+      "sha_before": "5b28e52e177178050b6b26a2bb04ac57251b7af227cef4076eff31d3b27db11b",
+      "sha_after": "f82bf98c94a3d5314107d3f82b1eb3ccb296068d6f2c5893fcfc3b2de84b320d",
+      "identical": false,
+      "methods_added": 82,
+      "methods_removed": 0,
+      "methods_changed": 1,
+      "methods_unchanged": 5569,
+      "methods_ambiguous": 0,
+      "before_complete": true,
+      "after_complete": true,
+      "notes": [],
+      "strings_added_count": 268,
+      "strings_removed_count": 0,
+      "classes": [
+        {
+          "name": "hfxbackup::HFXBackup",
+          "status": "added",
+          "methods": [
+            {
+              "key": "hfxbackup::HFXBackup.<cinit>/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5570() -> *",
+              "added_lines": 80,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.openSave/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5571() -> flash.net::SharedObject",
+              "added_lines": 6,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.applyImport/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5572(Object) -> String",
+              "added_lines": 49,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.replaceAndFlush/3",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5573(Object, Object, Function) -> String",
+              "added_lines": 171,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.replaceKeys/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5574(Object, Array) -> void",
+              "added_lines": 149,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.tick/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5575(flash.events::Event) -> void",
+              "added_lines": 122,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.setErr/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5576(String) -> void",
+              "added_lines": 16,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.gs/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5577(Function) -> String",
+              "added_lines": 46,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.dbg/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5578(String) -> void",
+              "added_lines": 14,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.update/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5579(HeroFighterX_fla::MainTimeline) -> void",
+              "added_lines": 278,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.<init>/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5580(HeroFighterX_fla::MainTimeline) -> *",
+              "added_lines": 12,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.build/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5581() -> void",
+              "added_lines": 84,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.makeButton/3",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5582(uint, String, Function) -> flash.display::Sprite",
+              "added_lines": 65,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.relayout/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5583() -> void",
+              "added_lines": 192,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.layoutButton/7",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5584(flash.display::Sprite, flash.text::TextField, Number, Number, Number, Number, int) -> void",
+              "added_lines": 73,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.diag/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5585(String) -> void",
+              "added_lines": 15,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.setStatus/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5586(String) -> void",
+              "added_lines": 21,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.expireStatus/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5587(int) -> void",
+              "added_lines": 76,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.failMsg/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5588(String, Error) -> String",
+              "added_lines": 28,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.truncate/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5589(String, int) -> String",
+              "added_lines": 22,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.fsPermStatus/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5590() -> String",
+              "added_lines": 36,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.requestFsPermission/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5591(String) -> void",
+              "added_lines": 71,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onFsPermission/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5592(flash.events::Event) -> void",
+              "added_lines": 73,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onExport/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5593(flash.events::MouseEvent) -> void",
+              "added_lines": 186,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.guideStatus/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5594() -> void",
+              "added_lines": 21,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.startBrowseExport/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5595() -> void",
+              "added_lines": 35,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.tryFRSave/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5596() -> Boolean",
+              "added_lines": 70,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.plausible/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5597(String) -> Boolean",
+              "added_lines": 21,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onFRSelect/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5598(flash.events::Event) -> void",
+              "added_lines": 75,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onFRCancel/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5599(flash.events::Event) -> void",
+              "added_lines": 11,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onFRIOError/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5600(flash.events::IOErrorEvent) -> void",
+              "added_lines": 21,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.cleanupFR/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5601() -> void",
+              "added_lines": 44,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.exportStart/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5602() -> flash.filesystem::File",
+              "added_lines": 47,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.displayName/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5603(flash.filesystem::File) -> String",
+              "added_lines": 137,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.usableName/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5604(String) -> Boolean",
+              "added_lines": 30,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.ensureParent/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5605(flash.filesystem::File) -> void",
+              "added_lines": 35,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.verifyExport/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5606(flash.filesystem::File) -> int",
+              "added_lines": 177,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.verifyDownload/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5607() -> int",
+              "added_lines": 40,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.deleteQuietly/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5608(flash.filesystem::File) -> void",
+              "added_lines": 28,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.numberedExportName/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5609(int) -> String",
+              "added_lines": 13,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.tryDirectWrite/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5610() -> int",
+              "added_lines": 198,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.retryExport/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5611(String) -> void",
+              "added_lines": 33,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onSaved/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5612(flash.events::Event) -> void",
+              "added_lines": 271,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.importStart/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5613() -> flash.net::FileReference",
+              "added_lines": 22,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onImport/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5614(flash.events::MouseEvent) -> void",
+              "added_lines": 151,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.pickedSize/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5615() -> Number",
+              "added_lines": 20,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onPicked/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5616(flash.events::Event) -> void",
+              "added_lines": 74,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onPickedLoaded/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5617(flash.events::Event) -> void",
+              "added_lines": 77,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.readFailed/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5618(Boolean) -> void",
+              "added_lines": 23,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onPickedLoadFailed/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5619(flash.events::ErrorEvent) -> void",
+              "added_lines": 20,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onPickedTimeout/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5620() -> void",
+              "added_lines": 18,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.cleanupPicked/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5621() -> void",
+              "added_lines": 61,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.importBytes/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5622(flash.utils::ByteArray, String) -> void",
+              "added_lines": 273,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.requestRestart/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5623() -> String",
+              "added_lines": 348,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.cleanupBrowse/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5624() -> void",
+              "added_lines": 32,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onCancelled/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5625(flash.events::Event) -> void",
+              "added_lines": 10,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXBackup.onIOError/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5626(flash.events::IOErrorEvent) -> void",
+              "added_lines": 8,
+              "removed_lines": 0
+            }
+          ]
+        },
+        {
+          "name": "hfxbackup::HFXEntry",
+          "status": "added",
+          "methods": [
+            {
+              "key": "hfxbackup::HFXEntry.<cinit>/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5647() -> *",
+              "added_lines": 3,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXEntry.frame/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5648(HeroFighterX_fla::MainTimeline) -> void",
+              "added_lines": 6,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXEntry.<init>/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5649() -> *",
+              "added_lines": 5,
+              "removed_lines": 0
+            }
+          ]
+        },
+        {
+          "name": "hfxbackup::HFXFormat",
+          "status": "added",
+          "methods": [
+            {
+              "key": "hfxbackup::HFXFormat.<cinit>/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5628() -> *",
+              "added_lines": 15,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.exportPayload/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5629(Object) -> flash.utils::ByteArray",
+              "added_lines": 21,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.importPayload/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5630(flash.utils::ByteArray) -> Object",
+              "added_lines": 125,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.importAny/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5631(flash.utils::ByteArray) -> Object",
+              "added_lines": 62,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.isGameSave/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5632(Object) -> Boolean",
+              "added_lines": 117,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.numbers/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5633(*, int) -> Boolean",
+              "added_lines": 44,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.importSol/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5634(flash.utils::ByteArray) -> Object",
+              "added_lines": 265,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.wellFormed/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5635(flash.utils::ByteArray) -> Boolean",
+              "added_lines": 31,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.need/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5636(flash.utils::ByteArray, Number) -> Boolean",
+              "added_lines": 9,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.readU29/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5637(flash.utils::ByteArray) -> int",
+              "added_lines": 55,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.readLen/3",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5638(flash.utils::ByteArray, Object, int) -> int",
+              "added_lines": 60,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.takeStr/3",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5639(flash.utils::ByteArray, Object, int) -> Boolean",
+              "added_lines": 29,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.walkStr/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5640(flash.utils::ByteArray, Object) -> Boolean",
+              "added_lines": 32,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.readUtf8/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5641(flash.utils::ByteArray, int) -> Boolean",
+              "added_lines": 202,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.walkValue/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5642(flash.utils::ByteArray, Object) -> Boolean",
+              "added_lines": 595,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.walkArray/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5643(flash.utils::ByteArray, Object) -> Boolean",
+              "added_lines": 175,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.walkObject/2",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5644(flash.utils::ByteArray, Object) -> Boolean",
+              "added_lines": 260,
+              "removed_lines": 0
+            },
+            {
+              "key": "hfxbackup::HFXFormat.<init>/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5645() -> *",
+              "added_lines": 5,
+              "removed_lines": 0
+            }
+          ]
+        },
+        {
+          "name": "<orphan>",
+          "status": "changed",
+          "methods": [
+            {
+              "key": "<orphan>.#5627/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5627() -> *",
+              "added_lines": 25,
+              "removed_lines": 0
+            },
+            {
+              "key": "<orphan>.#5646/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5646() -> *",
+              "added_lines": 10,
+              "removed_lines": 0
+            },
+            {
+              "key": "<orphan>.#5650/0",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_5650() -> *",
+              "added_lines": 10,
+              "removed_lines": 0
+            }
+          ]
+        },
+        {
+          "name": "HeroFighterX_fla::MainTimeline",
+          "status": "changed",
+          "methods": [
+            {
+              "key": "HeroFighterX_fla::MainTimeline.onEnterFrame/1",
+              "status": "changed",
+              "before_sig": "anonymous_4669(flash.events::Event) -> void",
+              "after_sig": "anonymous_5651(flash.events::Event) -> void",
+              "added_lines": 107,
+              "removed_lines": 1744,
+              "unified": [
+                "--- before:HeroFighterX_fla::MainTimeline.onEnterFrame/1",
+                "+++ after:HeroFighterX_fla::MainTimeline.onEnterFrame/1",
+                "@@ -1,1759 +1,122 @@",
+                " getlocal_0",
+                " pushscope",
+                "-getlocal_0",
+                "-getproperty AutoEnterTest",
+                "-iffalse label_",
+                "-getlocal_0",
+                "-getproperty keyPressed",
+                "-pushbyte 13",
+                "-pushtrue",
+                "-setproperty ||http://adobe.com/AS3/2006/builtin::[]",
+                "-getlocal_0",
+                "-getproperty fcount",
+                "-pushbyte 5",
+                "-ifnlt label_",
+                "-getlocal_0",
+                "+newactivation",
+                " dup",
+                "... [diff truncated: 1829 lines omitted] ...",
+                "-getproperty c_energy_full",
+                "-equals",
+                "-not",
+                "-iffalse label_",
+                "-getlocal_0",
+                "-getproperty showing_referral_ad",
+                "-iffalse label_",
+                "-getlocal_0",
+                "-callpropvoid ReferralAdRun 0",
+                "-getlocal_0",
+                "-getproperty showing_rate_ad",
+                "-iffalse label_",
+                "-getlocal_0",
+                "-callpropvoid RateAdRun 0",
+                "-getlocal_0",
+                "-callpropvoid TestRotateLanguageAndResolutionDraw 0",
+                "-getlocal_0",
+                "-pushbyte 0",
+                "-initproperty tap_no",
+                "-returnvoid"
+              ]
+            },
+            {
+              "key": "HeroFighterX_fla::MainTimeline.onEnterFrame_orig/1",
+              "status": "added",
+              "before_sig": "",
+              "after_sig": "anonymous_4669(flash.events::Event) -> void",
+              "added_lines": 1759,
+              "removed_lines": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

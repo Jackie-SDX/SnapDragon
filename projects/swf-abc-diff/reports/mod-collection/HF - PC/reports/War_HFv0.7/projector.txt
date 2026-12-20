@@ -1,0 +1,22 @@
+path              : files/War HFv0.7.exe
+file sha256       : 8b5adc3cc35c46762e21e8e947713d63848a30d744339b4a8645e901a450b793
+file bytes        : 34480982
+PE machine        : i386 (0x014c)
+COFF timestamp    : 2011-11-01 05:35:29 UTC (0x4eaf8521)
+flash projector   : yes — embedded FWS SWF at offset 3322016
+projector sha256  : 261a0fa5644f1677b6fcf55b4c23b9213a74334cda82003abe019e9bb845f0a0
+runtime sha256    : fef662b48cdcfc162d9e3d740315ca98384c2637974b649680d0972cc997ae62
+fingerprint basis : PE headers + section raw data (game SWF appended in overlay, excluded)
+runtime basis     : runtime view: machine + per-section content hashes (game SWF and .rsrc excluded; raw offsets/sizes/VAs ignored)
+version resource  : present
+Flash Player ver. : 11.1.102.55
+version source    : StringFileInfo ProductVersion
+FileVersion      : 11,1,102,55
+ProductVersion   : 11,1,102,55
+FixedFileVersion : 11.1.102.55
+FixedProductVersion: 11.1.102.55
+ProductName      : Shockwave Flash
+FileDescription  : Adobe Flash Player 11.1 r102
+CompanyName      : Adobe Systems, Inc.
+OriginalFilename : SAFlashPlayer.exe
+LegalCopyright   : Adobe® Flash® Player. Copyright © 1996-2011 Adobe Systems Incorporated. All Rights Reserved. Adobe and Flash are either trademarks or registered trademarks in the United States and/or other countries.

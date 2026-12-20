@@ -1,0 +1,3 @@
+file: HFE v0.8.5a BD_skin.exe
+bytes: 48229036
+sha256: cb9947dc7998f42e8700d1e3c68fe508a3b8727dab08b1e06548e747b38f4b32

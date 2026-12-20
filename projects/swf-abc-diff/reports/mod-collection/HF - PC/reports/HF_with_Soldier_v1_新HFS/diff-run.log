@@ -1,0 +1,1 @@
+error: verdict: [complete/suspicious_changes_detected] Changes relative to baseline include 2 high/critical heuristic finding(s) requiring manual review: 1 class(es) added: Data::Global_z_horsearcherSpt; 8 method(s) with substantial bytecode changes: Cons

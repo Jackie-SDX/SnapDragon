@@ -1,0 +1,3 @@
+file: Promised Mystery of Moisture V-1.7.0.exe
+bytes: 86781422
+sha256: df16cbac840acbf932b4b3d5f2dde4ec1d167ff281522145b511678fce5a6688
