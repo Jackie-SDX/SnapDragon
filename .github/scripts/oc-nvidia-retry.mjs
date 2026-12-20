@@ -44,7 +44,11 @@ export default {
         measured = true
       }
       if (protocol) event.system.push({text:protocol})
-      const memory = profile ? 'Owner profile across projects. First person refers to the owner. Runner hardware and individual task constraints vary.\n'+profile : ''
+      const memory = profile ? [
+        'Shared profile. First person refers to the owner.',
+        profile,
+        'For questions about the owner, draw on this profile across projects. Include concrete projects in different fields and working preferences. Runner hardware and per-task instructions describe a job.'
+      ].join('\n') : ''
       // OpenCode renders a system update at the boundary of the new turn.
       // Keep the owner message verbatim, including after compaction. Neither
       // the reminder nor the shared profile is written to the native session.
