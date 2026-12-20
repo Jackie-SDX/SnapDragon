@@ -45,6 +45,7 @@ jobs:
         if: inputs.context
         timeout-minutes: 3
         env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           COMPOSIO_MCP_URL: ${{ steps.bridge.outputs.mcp_url }}
           COMPOSIO_MCP_HEADERS_JSON: ${{ steps.bridge.outputs.mcp_headers_json }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

@@ -170,7 +170,8 @@ def smoke(tmp, port):
     run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "old branch")
     run("git", "checkout", "-q", "main")
     if live:
-        env.update(COMPOSIO_MCP_URL=os.environ["COMPOSIO_MCP_URL"],
+        env.update(COMPOSIO_API_KEY=os.environ["COMPOSIO_API_KEY"],
+                   COMPOSIO_MCP_URL=os.environ["COMPOSIO_MCP_URL"],
                    COMPOSIO_MCP_HEADERS_JSON=os.environ["COMPOSIO_MCP_HEADERS_JSON"])
     else:
         (root / ".opencode/memory.md").write_text("# Profile fixture\n\nDistinctive memory on main.\n")

@@ -79,6 +79,7 @@ cleanup() {
   [[ -n "$agent_worktree" && -d "$agent_worktree" ]] && {
     git -C "$controller_root" worktree remove --force "$agent_worktree" >/dev/null 2>&1 || true
   }
+  if [[ -n "${bridge_pid:-}" ]]; then kill "$bridge_pid" 2>/dev/null || true; fi
   if [[ -n "${filter_pid:-}" ]]; then kill "$filter_pid" 2>/dev/null || true; fi
   rm -f "$opencode_config_file"
   rm -rf -- "$opencode_config_file.bridge"
@@ -144,6 +145,17 @@ mcp_url="${COMPOSIO_MCP_URL:-}"
 mcp_headers="$(printenv COMPOSIO_MCP_HEADERS_JSON || printf '{}')"
 if [[ -n "$mcp_url" && "$mcp_url" =~ ^https://(app|backend)\.composio\.dev/tool_router/(v[0-9]+/)?[^/]+/mcp$ ]] \
    && jq -e 'type == "object" and all(to_entries[]; (.key | test("^[A-Za-z0-9-]+$")) and (.value | type == "string" and (test("[\\r\\n]") | not)))' >/dev/null 2>&1 <<<"$mcp_headers"; then
+  if [[ -n "${COMPOSIO_API_KEY:-}" ]] && jq -e 'length == 0' >/dev/null <<<"$mcp_headers"; then
+    # Authenticate only the hosted session. Pass the CLI a temporary loopback
+    # route, never the project key. Keep the bridge alive through session import.
+    coproc OC_BRIDGE { exec node "$controller_root/.github/scripts/oc-composio.mjs"; }
+    bridge_pid=$!
+    if IFS= read -r -t 8 -u "${OC_BRIDGE[0]}" endpoint && [[ "$endpoint" =~ ^http://127\.0\.0\.1:[0-9]+/[0-9a-f-]+$ ]]; then
+      mcp_url="$endpoint"
+    else
+      echo "::warning::Could not start Composio session authentication."
+    fi
+  fi
   jq -cn --arg url "$mcp_url" --argjson headers "$mcp_headers" '{
     "$schema":"https://opencode.ai/config.json",
     mcp:{composio:{type:"remote",url:$url,oauth:false,headers:$headers,enabled:true,timeout:20000}}
@@ -390,6 +402,9 @@ kill "$watchdog_pid" 2>/dev/null || true
 wait "$heartbeat_pid" "$watchdog_pid" 2>/dev/null || true
 heartbeat_pid="" watchdog_pid=""
 if [[ -s "$OC_CONTEXT_REPORT" ]]; then
+  if [[ -n "$mcp_url" ]] && ! jq -e '.composio == true' "$OC_CONTEXT_REPORT" >/dev/null; then
+    echo "::warning::The Composio session was prepared but its tools were absent from the first model request."
+  fi
   jq -r '"[OC] Context · shared profile=\(.profile == true) · current playbook=\(.playbook == true) · Composio advertised=\(.composio == true)"' "$OC_CONTEXT_REPORT"
 fi
 native_session_id="$(cat "$native_session_id_file")"
