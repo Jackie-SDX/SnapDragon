@@ -32,7 +32,7 @@ export default {
     ].filter(([,body]) => body).map(([file,body]) => section(file,body))
     let measured = false
     ctx.session.hook('context', async event => {
-      if (event.model.providerID !== 'nvidia' || !process.env.OC_WORK_DEADLINE_EPOCH) return
+      if (!process.env.OC_WORK_DEADLINE_EPOCH) return
       for (const part of event.system) {
         for (const block of managed) part.text = part.text.replaceAll(block,'')
       }

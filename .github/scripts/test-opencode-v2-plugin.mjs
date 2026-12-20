@@ -17,10 +17,13 @@ import plugin from './oc-nvidia-retry.mjs'
     {role:'assistant',content:'Checking the next source.'},
     {role:'tool',content:[{type:'tool-result',result:{value:'Permission denied.'}}]}
   ]
-  const event = {model:{providerID:'nvidia'},system:[],messages:structuredClone(turn)}
-  await hooks.context(event)
-  assert.deepEqual(event.messages.slice(-turn.length),turn)
-  assert.doesNotMatch(JSON.stringify(event),/OC-(BLOCKED|DONE)|Two consecutive/)
+  for (const providerID of ['nvidia','opencode']) {
+    const event = {model:{providerID},system:[],messages:structuredClone(turn)}
+    await hooks.context(event)
+    assert.match(JSON.stringify(event.messages[0]), /The runner work deadline is/)
+    assert.deepEqual(event.messages.slice(-turn.length),turn)
+    assert.doesNotMatch(JSON.stringify(event),/OC-(BLOCKED|DONE)|Two consecutive/)
+  }
   delete process.env.OC_WORK_DEADLINE_EPOCH
 }
 
