@@ -1,0 +1,16 @@
+{
+  "asset_id": 912491768,
+  "attempt": 1,
+  "bytes": 1091,
+  "expires_at": null,
+  "issue": 225,
+  "key_id": "0dd24894d1cc50efd77f2d8f",
+  "phase": "final",
+  "release_id": 489532934,
+  "retention": "draft-release",
+  "run": 50677813968,
+  "saved": "2026-12-20T20:46:36Z",
+  "sha256": "06e57b2f62110418e068a2a1d3fea85db71e583d013e0f1f6cbc2aad7fd06884",
+  "sid": "ses_d6acb476cffeA8wjoWsjZFmae1",
+  "trigger": "7894244518"
+}
