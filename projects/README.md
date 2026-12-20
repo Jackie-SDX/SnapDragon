@@ -92,7 +92,7 @@ Reports are the 2026-12-12 refresh generated with `swf-abc-diff` 1.2.0, plus the
 
 ## Provenance
 
-- Box source folder: <https://app.box.com/s/kcngszxwncztzhs4q6zypc44lkjrr9y9>
+- Box source backup (`HeroFighterX-Backup-r13.zip`): <https://app.box.com/s/kcngszxwncztzhs4q6zypc44lkjrr9y9>
 - Box r13 artifacts: `HeroFighterX-Backup-r13.zip`, `HeroFighterX-r13-source-and-tests.zip`, `HeroFighterX_RouteA-r13-arm64.apk`, `HeroFighterX-level50-training-fixed.hfxsave`, `README-r13.md`
 - GitHub release reports: `hfx-r13-diff-2026-12-18`, `hfxsave-tool-2026-12-17`
 - 32-bit ARMv7 r13 release: `hfx-r13-armv7-2026-12-20` (APK, evidence ZIP, report, SHA-256 sums)

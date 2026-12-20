@@ -2,7 +2,7 @@
 
 **Built:** 2026-12-20 · **Game version:** 1.091 · **Package:** `air.com.martialstudio.herofighterx1`
 
-[Download the armv7 APK from GitHub](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) · [Box folder](https://app.box.com/s/kcngszxwncztzhs4q6zypc44lkjrr9y9) · [Installation guide](../README.md)
+[Download the armv7 APK from GitHub](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) · [Box APK](https://app.box.com/s/fd0y5eqcrzx22fr0hsofmvspgs9ko0f9) · [Box evidence ZIP](https://app.box.com/s/b1a2cgbn8e46cwrjog69vsykh3hjqhm7) · [Installation guide](../README.md)
 
 > **Back up first.** This 32-bit build is signed with a fresh test key, different from the ARM64 r13 build and the stock APK. Use **Options → Export Save** in your current game, then uninstall the old copy before installing. Uninstalling clears app data, so do not skip the export.
 
@@ -83,7 +83,7 @@ The script pins the stock input hash and checks every expected payload hash befo
 
 ## Evidence
 
-Attached to the release and Box as `HeroFighterX-r13-armv7-evidence.zip`:
+Attached to the [GitHub release](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) and Box ([APK](https://app.box.com/s/fd0y5eqcrzx22fr0hsofmvspgs9ko0f9), [evidence ZIP](https://app.box.com/s/b1a2cgbn8e46cwrjog69vsykh3hjqhm7)) as `HeroFighterX-r13-armv7-evidence.zip`:
 
 - `screenshots/01-fullscreen-hint.png`, `02-deprecated-abi-warning.png`, `03-title-screen.png`
 - `logs/build.log`, `verify.txt`, `apk-check.txt`, `apksigner.txt`, `badging.txt`, `manifest.txt`

@@ -2,7 +2,7 @@
 
 **r13 · Android ARM64 + 32-bit ARMv7 · Game version 1.091**
 
-> In the consolidated archive the ARM64 APK is included at `apk/HeroFighterX-r13-arm64.apk`. The 32-bit ARMv7 APK is attached to the [r13 armv7 GitHub release](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) and the Box folder. In the Git repository APKs are attached to release/Box links instead of being committed as binaries.
+> In the consolidated archive the ARM64 APK is included at `apk/HeroFighterX-r13-arm64.apk`. The 32-bit ARMv7 APK is attached to the [r13 armv7 GitHub release](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) and Box ([APK](https://app.box.com/s/fd0y5eqcrzx22fr0hsofmvspgs9ko0f9), [evidence ZIP](https://app.box.com/s/b1a2cgbn8e46cwrjog69vsykh3hjqhm7)). In the Git repository APKs are attached to release/Box links instead of being committed as binaries.
 
 Export progress from the game, restore a backup through Android’s file picker, or edit a copy on a computer. The installer and example save are included. Python is optional.
 
