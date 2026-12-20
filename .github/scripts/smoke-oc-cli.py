@@ -51,7 +51,15 @@ class Provider(BaseHTTPRequestHandler):
         self.end_headers()
         answer = "OC-DONE: response " + str({2:1,4:2,6:3}.get(len(requests), 0))
         events = [({"role":"assistant", "content":answer}, None), ({}, "stop")]
-        if len(requests) in (3,5):
+        if live and len(requests) == 2:
+            # A static read-only Code Mode request. Exercise the real CLI catalog
+            # before asking either provider, without running any generated code.
+            call = {"index":0, "id":"discover", "type":"function", "function":{
+                "name":"execute", "arguments":json.dumps({"code":'return search({namespace:"composio",limit:100}).items.map(item=>item.path)'})}}
+            events = [({"role":"assistant","tool_calls":[call]},None), ({}, "tool_calls")]
+        elif live and len(requests) == 3:
+            events = [({"role":"assistant","content":"OC-DONE: response 1"},None), ({}, "stop")]
+        elif len(requests) in (3,5):
             # Try the same harmless shell action after a bare greeting and
             # after a greeting followed by an actual instruction.
             call = {"index":0, "id":"call"+str(len(requests)), "type":"function",
@@ -234,10 +242,18 @@ def smoke(tmp, port):
         (root / ".opencode/memory.md").write_text("# Profile fixture\n\nDistinctive memory on main.\n")
         run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "current profile")
     first = turn(1)
-    assert len(requests) == 2 and requests[0]["tools"]
+    assert requests[0]["tools"]
     if live:
+        assert len(requests) == 3
+        discovery = requests[2]["messages"][-1]
+        assert discovery["role"] == "tool"
+        paths = re.findall(r"tools\.composio\b", str(discovery["content"]), re.I)
+        router = "COMPOSIO_SEARCH_TOOLS" in str(discovery["content"]).upper()
+        print(f"Code Mode returned {len(paths)} Composio paths, search operation={router}", flush=True)
+        assert paths and router
         check_model(requests[0])
         return check_live(requests[0])
+    assert len(requests) == 2
     log = (tmp / "opencode-1-safe.log").read_text()
     assert log.index("Provider retry 2") < log.index("first model event")
     assert requests[0]["messages"] == requests[1]["messages"]

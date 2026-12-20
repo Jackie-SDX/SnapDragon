@@ -501,7 +501,7 @@ def inspect_calls(messages):
         if message.get("type") == "user":
             turns.append(dict(calls=0, errors=0, issue_reads=0, run_metadata=0,
                               log_requests=0, profile_reads=0, composio=0, discovery=0, direct_search=0,
-                              execute=0, verifier_fetch=0, verifier_check=0, invalid_archive=0))
+                              execute=0, router_call=0, router_listed=0, verifier_fetch=0, verifier_check=0, invalid_archive=0))
         if not turns or message.get("type") != "assistant":
             continue
         stats = turns[-1]
@@ -519,7 +519,10 @@ def inspect_calls(messages):
             stats["composio"] += "composio" in request.lower()
             stats["execute"] += part.get("name") == "execute"
             stats["direct_search"] += part.get("name") == "search"
-            stats["discovery"] += part.get("name") == "execute" and "composio" in request.lower()
+            if part.get("name") == "execute":
+                stats["discovery"] += "composio" in request.lower() and "search(" in request
+                stats["router_call"] += bool(re.search(r"tools\.composio|COMPOSIO_(?:SEARCH|MULTI|REMOTE)",request,re.I))
+                stats["router_listed"] += "COMPOSIO_SEARCH_TOOLS" in str(state).upper()
             if re.search(r"ffdec|jpexs|jadx|apktool",request,re.I):
                 stats["verifier_check"] += 1
                 stats["verifier_fetch"] += bool(re.search(r"curl|wget|install|download|releases|urlretrieve",request,re.I))

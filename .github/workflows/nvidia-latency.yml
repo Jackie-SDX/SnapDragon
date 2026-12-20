@@ -1,6 +1,11 @@
 name: NVIDIA direct latency
 on:
   workflow_dispatch:
+    inputs:
+      kimi:
+        description: Check Kimi streaming at both the historical default and maximum reasoning effort
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -17,15 +22,16 @@ jobs:
       - name: Time raw NVIDIA completions without OpenCode
         timeout-minutes: 1
         env:
+          TEST_KIMI: ${{ inputs.kimi }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.request, urllib.error
 
-          def measure(model):
+          def measure(model, maximum=True):
               body = dict(model=model, messages=[dict(role='user', content='Hi! Reply with a brief greeting.')],
                           stream=True, max_tokens=2048)
-              if model.startswith('moonshotai/'):
+              if maximum and model.startswith('moonshotai/'):
                   body['reasoning_effort'] = 'max'
               url = 'https://integrate.api.nvidia.com/v1/chat/completions'
               req = urllib.request.Request(url, json.dumps(body).encode(), {
@@ -55,10 +61,17 @@ jobs:
                   status = exc.code
               except (OSError, ValueError) as exc:
                   status = type(exc).__name__
-              print(f'{model} status={status} headers_s={headers} first_token_s={first} answer_s={answer} elapsed_s={elapsed()}', flush=True)
+              effort = body.get('reasoning_effort','default')
+              print(f'{model} effort={effort} status={status} headers_s={headers} first_token_s={first} answer_s={answer} elapsed_s={elapsed()}', flush=True)
               return answer is not None
 
           model = open('.github/scripts/nvidia-model').read().strip()
-          if not measure(model):
+          if os.environ.get('TEST_KIMI') == 'true':
+              from concurrent.futures import ThreadPoolExecutor
+              with ThreadPoolExecutor(max_workers=2) as pool:
+                  results = list(pool.map(lambda maximum: measure('moonshotai/kimi-k3.1-pro', maximum), (False, True)))
+              if not all(results):
+                  raise SystemExit('Kimi did not answer under both settings within 30 seconds.')
+          elif not measure(model):
               raise SystemExit('No answer text within the probe window.')
           PY
