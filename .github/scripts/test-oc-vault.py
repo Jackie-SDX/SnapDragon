@@ -86,7 +86,10 @@ class Recovery(TestCase):
                  for name, args, error in [
                      ("shell", {"workdir":"/private/opencode-agent-4812-1"}, "ENOENT /private/file"),
                      ("websearch", {}, "HTTP 402 payment required")]]
-        row, = v.inspect_calls([{"type":"user"},dict(type="assistant",content=tools)])
+        prior = dict(type="tool",name="shell",state=dict(status="completed",input=tools[0]["state"]["input"]))
+        _, row = v.inspect_calls([{"type":"user"},dict(type="assistant",content=[prior]),
+                                  {"type":"user"},dict(type="assistant",content=tools)])
+        self.assertEqual(row["shell_failed_prior_dir"], 1)
         for key in ("shell_errors","shell_pid_path","missing_path","websearch","payment"):
             self.assertEqual(row[key], 1)
         self.assertNotIn("private", json.dumps(row))

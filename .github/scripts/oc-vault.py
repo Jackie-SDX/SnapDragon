@@ -511,10 +511,12 @@ def inspect_calls(messages):
     # Only bounded counters leave the runner. Neither commands, arguments,
     # responses, user text nor model output belong in public diagnostics.
     turns = []
+    successful_dirs = set()
     for message in messages:
         if message.get("type") == "user":
+            previous_dirs = successful_dirs.copy()
             turns.append(dict(calls=0, errors=0, issue_reads=0, run_metadata=0,
-                              shell=0, shell_errors=0, shell_workdir=0, shell_pid_path=0,
+                              shell=0, shell_errors=0, shell_workdir=0, shell_pid_path=0, shell_failed_prior_dir=0,
                               missing_path=0, permission=0, bad_input=0, timeout=0, payment=0,
                               websearch=0, search_provider=0,
                               log_requests=0, profile_reads=0, composio=0, discovery=0, direct_search=0,
@@ -536,6 +538,10 @@ def inspect_calls(messages):
                 args = state.get("input") or {}
                 if isinstance(args, dict):
                     directory = str(args.get("workdir") or args.get("cwd") or "")
+                    if directory and state.get("status") == "completed":
+                        successful_dirs.add(directory)
+                    if state.get("status") == "error" and directory in previous_dirs:
+                        stats["shell_failed_prior_dir"] += 1
                     stats["shell_workdir"] += bool(directory)
                     stats["shell_pid_path"] += bool(re.search(r"/opencode-agent-\d+-\d+", directory))
             stats["websearch"] += part.get("name") == "websearch"
