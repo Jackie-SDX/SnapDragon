@@ -31,7 +31,11 @@ config.provider.nvidia = {
       // Endpoints use different controls. Super VL defaults to full effort
       // with thinking enabled and no medium_effort or token-budget override.
       ...(model === 'nvidia/nemotron-3.5-super-vl-120b-a12b' ?
-        {options:{chat_template_kwargs:{enable_thinking:true}}} : {}),
+        {
+          // NVIDIA catalog limits, shared by new and resumed sessions.
+          limit: {context: 1048576, output: 131072},
+          options: {chat_template_kwargs:{enable_thinking:true}}
+        } : {}),
       ...(model === 'moonshotai/kimi-k3.1-pro' ? {options:{reasoningEffort:'max'}} : {})
     }
   }

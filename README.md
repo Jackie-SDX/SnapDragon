@@ -106,11 +106,13 @@ The owner can use **Inspect** in recovery maintenance with an issue and run numb
 
 **Public repository notice.** Live model reasoning, tool activity, replies, checkpoint branches, the profile, journal metadata, lessons and intended deliverables are public. Protect credentials and third-party data. Actions masking and file checks cannot guarantee secrecy.
 
-## Provider delays
+## Model settings and provider delays
 
-Every `/oc` and `/opencode` request, including greetings and questions, runs the full OpenCode build agent with its tools, Composio and shared profile. [One file](.github/scripts/nvidia-model) pins the model for new and restored turns and both diagnostics. The current choice is [NVIDIA Nemotron 3.5 Super VL 120B A12B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16). The controller enables full thinking and sets no medium-effort flag or reasoning token budget.
+Every `/oc` and `/opencode` request, including greetings and questions, runs the full OpenCode build agent with its tools, Composio and shared profile. [One file](.github/scripts/nvidia-model) pins the model for new and restored turns and both diagnostics. The current choice is [NVIDIA Nemotron 3.5 Super VL 120B A12B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16). The controller enables full thinking and sets no medium-effort flag or reasoning token budget. For Super VL, OpenCode uses the [catalog](https://models.dev/api.json) window of 1,048,576 tokens including up to 131,072 output tokens. The hosted endpoint can impose a smaller limit. A larger window leaves room for long sessions without adding history to short requests.
 
 To switch back when Kimi recovers, replace the one line in `.github/scripts/nvidia-model` with `moonshotai/kimi-k3.1-pro`. That restores Kimi’s maximum reasoning effort. There is no scheduled change.
+
+**Candidates for later testing** stay out of the live request path. [Nemotron 3 Ultra 550B A55B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16) activates 55B parameters per token. The manual comparison enables thinking and `force_nonempty_content` for its tool calls. For the DeepSeek V4 family, recheck `opencode/deepseek-v4.1-flash-free` in the [live OpenCode catalog](https://opencode.ai/zen/v1/models) and verify current free terms, data handling and tool support before testing. That ID uses a separate provider and requires a provider configuration change. Neither candidate is an automatic fallback.
 
 Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.json` with the per-step timings in Actions. A heartbeat measures the runner. The first model event requires generated content or a tool call. A provider retry is logged separately. In the [December 19 probe](https://github.com/Jackie-SDX/SnapDragon/actions/runs/50518086811), NVIDIA returned HTTP 504 about every five minutes.
 

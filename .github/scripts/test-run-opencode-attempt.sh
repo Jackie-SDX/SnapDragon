@@ -155,7 +155,7 @@ fi
 grep -Fq -- '--standalone session import' "$tmp/isolation.log"
 grep -Fq -- '--standalone run' "$tmp/isolation.log"
 grep -Fq -- '--standalone session export' "$tmp/isolation.log"
-grep -Fq "$runner_temp/opencode-agent-" "$tmp/opencode-cwd"
+grep -Fxq "$runner_temp/opencode-agent-42" "$tmp/opencode-cwd"
 grep -Fq 'opencode --standalone session import' "$source_root/.github/scripts/run-opencode-attempt.sh"
 grep -Fq 'opencode --standalone session export' "$source_root/.github/scripts/run-opencode-attempt.sh"
 grep -Fq 'native_session_id=ses_mock_session' "$tmp/output"

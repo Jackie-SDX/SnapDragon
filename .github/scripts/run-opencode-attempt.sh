@@ -48,7 +48,14 @@ export OC_ISSUE_CONTEXT_INDEX_FILE="$runner_temp/oc-issue-context.index"
 export OC_ISSUE_CONTEXT_SEED_FILE="$runner_temp/oc-issue-context-seed.md"
 export OC_REFERENCE_CONTEXT_FILE="$runner_temp/oc-reference-context.md"
 export OC_TARGET_REPO="$GITHUB_REPOSITORY" OC_TARGET_BASE="${BASE_REF:-main}" OC_TARGET_BRANCH="${OC_SESSION_BRANCH:-}"
-agent_worktree="$runner_temp/opencode-agent-$$-$attempt"
+# Restored shell calls often reuse the absolute path from a previous turn.
+# Reserve an empty directory atomically. Never reuse or remove a busy worktree.
+issue_dir="${TARGET_NUMBER:-local}"
+[[ "$issue_dir" =~ ^[0-9]+$ ]] || issue_dir=local
+agent_worktree="$runner_temp/opencode-agent-$issue_dir"
+if ! mkdir -m 700 -- "$agent_worktree" 2>/dev/null; then
+  agent_worktree="$(mktemp -d "$agent_worktree.XXXXXXXX")" || exit 2
+fi
 agent_cwd="$agent_worktree"
 session_branch="$(printenv OC_SESSION_BRANCH || true)"
 native_session_id=""
@@ -77,7 +84,8 @@ cleanup() {
   if [[ -n "${heartbeat_pid:-}" ]]; then kill "$heartbeat_pid" 2>/dev/null || true; fi
   if [[ -n "${watchdog_pid:-}" ]]; then kill "$watchdog_pid" 2>/dev/null || true; fi
   [[ -n "$agent_worktree" && -d "$agent_worktree" ]] && {
-    git -C "$controller_root" worktree remove --force "$agent_worktree" >/dev/null 2>&1 || true
+    git -C "$controller_root" worktree remove --force "$agent_worktree" >/dev/null 2>&1 ||
+      rmdir -- "$agent_worktree" 2>/dev/null || true
   }
   if [[ -n "${bridge_pid:-}" ]]; then kill "$bridge_pid" 2>/dev/null || true; fi
   if [[ -n "${filter_pid:-}" ]]; then kill "$filter_pid" 2>/dev/null || true; fi

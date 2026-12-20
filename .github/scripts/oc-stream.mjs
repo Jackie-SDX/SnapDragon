@@ -85,7 +85,16 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
       if (code != null) detail.push('exit ' + code)
       if (s.time?.end != null && s.time.start != null) detail.push((s.time.end-s.time.start)/1000+'s')
       emit(clock + '✓ ', tool + ' completed' + (detail.length ? ' (' + detail.join(', ') + ')' : ''))
-    } else if (s.status === 'error') emit(clock + '✗ Error: ', tool + ' failed')
+    } else if (s.status === 'error') {
+      // Only emit fixed categories. Raw tool errors may contain sensitive data.
+      const error = String(s.error || '')
+      const detail = /\b402\b|payment required/i.test(error) ? ' (payment required on this route)'
+        : /ENOENT|no such file/i.test(error) ? ' (missing file or command)'
+        : /EACCES|permission denied/i.test(error) ? ' (permission denied)'
+        : /timed? ?out/i.test(error) ? ' (timeout)'
+        : tool === 'shell' && (i.workdir || i.cwd) ? ' (explicit working directory)' : ''
+      emit(clock + '✗ Error: ', tool + ' failed' + detail)
+    }
   }
   if (!main || !root) continue
   if (type === 'step_start') {

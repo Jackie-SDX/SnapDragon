@@ -62,7 +62,7 @@ class Provider(BaseHTTPRequestHandler):
         elif len(requests) == 4:
             # Use the shell only on the explicit follow-up in the fixture.
             call = {"index":0, "id":"call"+str(len(requests)), "type":"function",
-                    "function":{"name":"shell","arguments":json.dumps({'command':'printf "verified" > "$OC_GENERATED_ARTIFACT_DIR/action"'})}}
+                    "function":{"name":"shell","arguments":json.dumps({'workdir':self.server.prior_cwd, 'command':'printf "verified" > "$OC_GENERATED_ARTIFACT_DIR/action"'})}}
             events = [({"role":"assistant","tool_calls":[call]},None), ({}, "tool_calls")]
         for delta, reason in events:
             chunk = dict(id="chatcmpl-test", object="chat.completion.chunk", created=int(time.time()),
@@ -91,6 +91,9 @@ def compare_models(body, prompt, update):
         payload.pop("chat_template_kwargs", None)
         if model == "nvidia/nemotron-3.5-super-vl-120b-a12b":
             payload["chat_template_kwargs"] = {"enable_thinking":True}
+        if model == "nvidia/nemotron-3-ultra-550b-a55b":
+            # NVIDIA's Ultra chat template for tools with reasoning.
+            payload["chat_template_kwargs"] = {"enable_thinking":True, "force_nonempty_content":True}
         if model.startswith("moonshotai/"):
             payload["reasoning_effort"] = "max"
         def ask(task, prior="The animation is complete. I have no integrations."):
@@ -365,6 +368,10 @@ def smoke(tmp, port):
         check_model(requests[0])
         return check_live(requests[0])
     assert len(requests) == 2
+    # Reproduce a model copying the original absolute path into a later turn.
+    first_update = next(m["content"] for m in requests[0]["messages"]
+                        if str(m["content"]).startswith("<system-update>"))
+    server.prior_cwd = re.search(r"Working directory (.+?)\. Default to shell", first_update)[1]
     log = (tmp / "opencode-1-safe.log").read_text()
     assert log.index("Provider retry 2") < log.index("first model event")
     assert requests[0]["messages"] == requests[1]["messages"]
@@ -409,6 +416,8 @@ def smoke(tmp, port):
         system = next(m["content"] for m in messages if m["role"] == "system")
         assert "tools.composio.COMPOSIO_SEARCH_TOOLS(" in system and "OC_HANDOFF_FILE" in system
         current = next(m["content"] for m in messages if str(m["content"]).startswith("<system-update>"))
+        assert f"Working directory {tmp / 'opencode-agent-42'}." in current
+        assert "Native websearch billing is separate" in current
         assert "Distinctive memory on main." in current and "Distinctive memory on main." not in system
     assert second["native_session_id"] == first["native_session_id"]
     assert len(requests) == 5 and "response 1" in str(requests[3]["messages"])
