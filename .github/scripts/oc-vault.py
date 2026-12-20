@@ -458,6 +458,20 @@ def read_point(store, issue, run):
     return item
 
 
+def find_comments(issue, query):
+    """Search entire comment bodies while returning compact, citable matches."""
+    rows = [comment for page in pages(f"issues/{issue}/comments") for comment in page]
+    pattern = re.compile(re.escape(query), re.I)
+    hits = []
+    for comment in rows:
+        body = comment.get("body") or ""
+        match = pattern.search(body)
+        if match:
+            hits.append(dict(id=comment["id"], url=comment["html_url"],
+                             excerpt=body[max(0,match.start()-90):match.end()+210]))
+    return dict(scanned=len(rows), matches=hits)
+
+
 def collect_logs(tmp, issue, index):
     # One file per run (latest attempt). Never print raw logs to Actions.
     ids = set(index.get(str(issue), []))
@@ -565,6 +579,9 @@ if __name__ == "__main__":
     os.umask(0o077)
     action = sys.argv[1]
     tmp = Path(E["RUNNER_TEMP"])
+    if action == "comments":
+        print(json.dumps(find_comments(int(sys.argv[2]), " ".join(sys.argv[3:])), ensure_ascii=False))
+        sys.exit(0)
     if action == "logs":
         issue = int(sys.argv[2])
         index = (json.loads((Path(E["OC_KNOWLEDGE_DIR"]) / "runs.json").read_text())

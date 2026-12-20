@@ -81,6 +81,18 @@ class Recovery(TestCase):
         self.assertNotIn("private",json.dumps(stats))
         self.assertNotIn("example",json.dumps(stats))
 
+    def test_comment_search_reads_every_page(self):
+        first = [dict(id=n, html_url=f"https://example.org/#issuecomment-{n}", body="older") for n in range(100)]
+        last = dict(id=101, html_url="https://example.org/#issuecomment-101", body="A"*8000+"New build (r2).")
+        with patch.object(v, "gh", return_value=json.dumps([first, [last]])) as gh:
+            report = v.find_comments(42, "(R2)")
+            gh.assert_called_once_with("--paginate", "--slurp", "/repos/example/repo/issues/42/comments?per_page=100")
+        self.assertEqual(report["scanned"], 101)
+        hit, = report["matches"]
+        self.assertEqual(hit["url"], last["html_url"])
+        self.assertIn("(r2)", hit["excerpt"])
+        self.assertLess(len(hit["excerpt"]), 320)
+
     def test_log_coverage(self):
         def result(run, extra="", author="github-actions[bot]"):
             return dict(user=dict(login=author), body=f"<!-- oc-controller-result:run-{run}{extra} -->\nDone")

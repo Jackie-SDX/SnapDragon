@@ -56,7 +56,7 @@ export default {
       const update = [
         memory,
         'The next message is the current request. Earlier turns are context. A greeting by itself calls for a greeting.',
-        'Runner resources include shell, GitHub CLI and the issue log helper. For all run logs on an issue, shell can run python3 "$OC_VAULT" logs NUMBER with the issue number from the conversation.',
+        'GitHub shell helpers accept the issue number from the conversation. Search every page for comment permalinks with python3 "$OC_VAULT" comments NUMBER "phrase". Fetch all linked run logs with python3 "$OC_VAULT" logs NUMBER.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.'
       ].join('\n')
       if (latest >= 0) event.messages.splice(latest,0,{role:'system',content:[{type:'text',text:update}]})

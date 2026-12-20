@@ -47,6 +47,8 @@ The controller verifies the original blob SHA before saving profile edits and ch
 
 For deeper context the controller keeps a separate [searchable journal](https://github.com/Jackie-SDX/SnapDragon/tree/oc/ledger). The agent can search `$OC_KNOWLEDGE_DIR/lessons` and `$OC_KNOWLEDGE_DIR/tasks` with `rg` or `jq`. Project records can include public evidence links, versions, implementation details and tags. Run records include the request ID, timing, outcome, Git checkpoint and verified delivery locations. The agent reads relevant records on demand. Only the small profile is loaded into every prompt. `$OC_KNOWLEDGE_DIR/runs.json` maps issue numbers to indexed runs, including migrated sessions.
 
+For an exact comment link, `python3 "$OC_VAULT" comments NUMBER "phrase"` searches all pages in the current repository. It reports how many comments were scanned and returns matching IDs, permalinks and excerpts.
+
 For a run investigation, the agent can call `python3 "$OC_VAULT" logs NUMBER` on demand. It combines the index with paginated bot replies and downloads the latest attempt for each linked run into a temporary directory. `coverage.json` records missing runs. A failed or empty download gives a nonzero exit while keeping usable files. The agent should report which logs it actually examined and cite the evidence.
 
 **This file and its Git history are public.** Use only shareable preferences and technical notes. Pattern checks can miss sensitive information. Keep private additions in your own local copy.

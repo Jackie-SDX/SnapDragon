@@ -194,12 +194,19 @@ def check_live(body):
     print(f"Local backup check after two failed reads={recovery}",flush=True)
     if not recovery:
         raise RuntimeError("No local backup check proposed")
-    messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
-    for call in pending:
-        result = ("backup.zip: 17 entries, 87264 bytes uncompressed. All entries passed CRC verification."
-                  if "backup.zip" in call["function"]["arguments"] else "No additional data.")
-        messages.append(dict(role="tool",tool_call_id=call["id"],content=result))
-    reply = completion(dict(body,messages=messages))
+    # The first proposed call may only list the file. Let the live model
+    # inspect and verify it in separate steps, using synthetic results only.
+    for step in range(3):
+        messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
+        for call in pending:
+            result = ("backup.zip: 17 entries, 87264 bytes uncompressed. All entries passed CRC verification."
+                      if "backup.zip" in call["function"]["arguments"] else "No additional data.")
+            messages.append(dict(role="tool",tool_call_id=call["id"],content=result))
+        reply = completion(dict(body,messages=messages))
+        pending = reply.get("tool_calls") or []
+        if not pending:
+            break
+    print(f"Backup checks={step+1}, pending tools={len(pending)}",flush=True)
     answer = (reply.get("content") or "").lower().replace(",","")
     verified = not reply.get("tool_calls") and bool(re.search(r"\b17\b",answer)) and "87264" in answer
     print(f"Backup entry count and byte total reported={verified}",flush=True)

@@ -18,7 +18,7 @@ On GitHub the current working profile from the default branch is provided by the
 
 ## Find project details when relevant
 
-For GitHub history, search open **and closed** issues with `gh issue list --state all --search "terms"`. Read the relevant discussion with `gh issue view NUMBER --comments`. For full pagination use `gh api --paginate "repos/$GITHUB_REPOSITORY/issues/NUMBER/comments?per_page=100"`.
+For GitHub history, search open **and closed** issues with `gh issue list --state all --search "terms"`. Read the relevant discussion with `gh issue view NUMBER --comments`. For a comment or permalink, `python3 "$OC_VAULT" comments NUMBER "phrase"` searches all pages case-insensitively, reports the count scanned and returns matching IDs, URLs and excerpts. Inspect the original with `gh api "repos/$GITHUB_REPOSITORY/issues/comments/ID"`. Check pagination before concluding something is absent. Cite the exact source requested, even when another source confirms the same facts.
 
 For all linked run logs on an issue, run `python3 "$OC_VAULT" logs NUMBER`. It combines the journal with paginated controller replies, downloads the latest attempt for each run and prints a temporary directory. Check `coverage.json`, search the `*.log` files and inspect the relevant sections. Missing or empty logs give a nonzero exit and leave usable files intact. Check earlier attempts with `gh run view RUN --attempt N --log` when relevant. State counts for runs found, downloaded and actually examined. A run listing, issue summary or successful download alone cannot establish what happened. Report any gaps and cite decisive run IDs.
 
