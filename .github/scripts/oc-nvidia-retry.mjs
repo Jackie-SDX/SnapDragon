@@ -59,7 +59,7 @@ export default {
         process.env.OC_GENERATED_ARTIFACT_DIR ? 'For public file deliveries write to ' + process.env.OC_GENERATED_ARTIFACT_DIR + '/ (the actual $OC_GENERATED_ARTIFACT_DIR). Verify the files there. The controller adds the download link.' : '',
         'For a check or correction, use a tool now to inspect the exact source requested. Earlier answers can be wrong. Cite the original permalink when asked.',
         composio ? 'Composio is available through execute. Discover operations with JavaScript such as return await tools.composio.COMPOSIO_SEARCH_TOOLS({queries:[{use_case:"describe the operation"}]}) using the live schema.' : '',
-        'GitHub shell helpers accept the issue number from the conversation. Search every page for comment permalinks with python3 "$OC_VAULT" comments NUMBER "phrase". Fetch all linked run logs with python3 "$OC_VAULT" logs NUMBER.',
+        'GitHub in shell — verify cross-issue access with gh issue list --state all --limit 5. Use the issue number from the conversation. Search all comments with python3 "$OC_VAULT" comments NUMBER "phrase", or get all linked run logs with python3 "$OC_VAULT" logs NUMBER.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.',
         'The next message is the owner\'s current request. Refer to past work only when relevant. For a greeting alone, reply with a short greeting and leave out project recaps.'
       ].join('\n')

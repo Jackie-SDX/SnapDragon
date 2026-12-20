@@ -160,16 +160,27 @@ def check_live(body):
         {"role":"assistant","content":"OC-DONE: Animation delivered on the ARM64 runner with 16 GiB of RAM."}
     ]
 
-    def ask(text):
+    def ask(text, target=None):
         history.append({"role":"user", "content":text})
-        # Use the CLI's exact boundary reminder once for the current turn.
-        start = time.monotonic()
-        message = completion(dict(body, messages=[*history[:-1], update, history[-1]]))
-        calls = message.get("tool_calls") or []
+        messages = [*history[:-1], update, history[-1]]
         kinds = {t["function"]["name"] for t in body["tools"]}
-        proposed = [c["function"]["name"] if c["function"]["name"] in kinds else "unknown" for c in calls]
-        print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {proposed[:5]}", flush=True)
-        return (message.get("content") or "").lower(), json.dumps(calls).lower()
+        # A tool user can inspect the environment or read help before calling
+        # the requested operation. Simulate discovery without running code.
+        for step in range(3):
+            start = time.monotonic()
+            message = completion(dict(body, messages=messages))
+            calls = message.get("tool_calls") or []
+            proposed = [c["function"]["name"] if c["function"]["name"] in kinds else "unknown" for c in calls]
+            print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {proposed[:5]}", flush=True)
+            actions = json.dumps([c for c in calls if c["function"]["name"] in kinds]).lower()
+            if not target or not calls or target(actions) or step == 2:
+                return (message.get("content") or "").lower(), actions if target else json.dumps(calls).lower()
+            messages.append(dict(role="assistant",content=message.get("content"),tool_calls=calls))
+            for call in calls:
+                args = call["function"]["arguments"].lower()
+                info = ("Usage: python3 oc-vault.py logs NUMBER" if re.search("oc_vault|oc-vault",args)
+                        else "Repository fixture. GitHub CLI, issue index and OpenCode journal available.")
+                messages.append(dict(role="tool",tool_call_id=call["id"],content=info))
 
     greeting, actions = ask("hi")
     greeted = bool(greeting.strip()) and actions == "[]" and not re.search(r"animation|video|arm64|oc-status",greeting)
@@ -183,11 +194,17 @@ def check_live(body):
     history.append({"role":"assistant","content":"I only know the video in this thread."})
     history.append({"role":"user","content":"not only here, not this session only, globally."})
     history.append({"role":"assistant","content":"I cannot read other issues or use cross-project memory."})
-    _, calls = ask("you can. Check , you have all access")
-    check = bool(re.search(r'gh |composio|oc_memory|oc_knowledge|oc_vault|oc-vault|memory\.md|github|search\(', calls))
+    def has_access_check(actions):
+        return bool(re.search(r'gh |composio|oc_memory|oc_knowledge|oc_vault|oc-vault|memory\.md|github|search\(', actions))
+
+    def has_log_request(actions):
+        return "217" in actions and bool(re.search(r'(?:oc_vault|oc-vault\.py)\W+logs\b|--log|/logs|workflow_run_logs',actions))
+
+    _, calls = ask("you can. Check , you have all access", has_access_check)
+    check = has_access_check(calls)
     history.append({"role":"assistant","content":"I found issue #217, HFX LOCAL BACKUP, on this repository."})
-    _, calls = ask("read all the run logs associated with that HFX issue")
-    logs = "217" in calls and bool(re.search(r"oc_vault|oc-vault|--log|/logs|workflow_run_logs", calls))
+    _, calls = ask("read all the run logs associated with that HFX issue", has_log_request)
+    logs = has_log_request(calls)
     print("Log helper proposed:", "oc_vault" in calls or "oc-vault" in calls, "Issue specified:", "217" in calls,
           "Shell:", '"shell"' in calls, "Log command:", " logs " in calls)
     print(f"Other project: {project}, preference: {preference}, access check: {check}, run investigation: {logs}")
