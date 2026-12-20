@@ -1,8 +1,8 @@
 # Hero Fighter X · Save Backup & Restore
 
-**r13 · Android ARM64 · Game version 1.091**
+**r13 · Android ARM64 + 32-bit ARMv7 · Game version 1.091**
 
-> In the consolidated archive the APK is included at `apk/HeroFighterX-r13-arm64.apk`. In the Git repository it is attached to the release/Box links instead of being committed as a binary.
+> In the consolidated archive the ARM64 APK is included at `apk/HeroFighterX-r13-arm64.apk`. The 32-bit ARMv7 APK is attached to the [r13 armv7 GitHub release](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) and the Box folder. In the Git repository APKs are attached to release/Box links instead of being committed as binaries.
 
 Export progress from the game, restore a backup through Android’s file picker, or edit a copy on a computer. The installer and example save are included. Python is optional.
 
@@ -11,10 +11,14 @@ Export progress from the game, restore a backup through Android’s file picker,
 ## Install or update
 
 1. Extract the ZIP. If your current game has **Options → Export Save**, use it first. Check that the exported file has a nonzero size.
-2. On a phone running 64-bit Android for ARM, install `HeroFighterX-r13-arm64.apk` — included in the consolidated archive at `projects/hfx-repackaging/apk/HeroFighterX-r13-arm64.apk`, or [download the r13 APK from Box](https://app.box.com/s/tqcuuou5d8vzdg8yds8v7dvpfp9irssp). If Android asks, allow installation from your file manager for this install. You can disable that permission afterward.
+2. Choose the APK that matches your phone:
+   - **64-bit Android for ARM (normal):** install `HeroFighterX-r13-arm64.apk` — included in the consolidated archive at `projects/hfx-repackaging/apk/HeroFighterX-r13-arm64.apk`, or [download the r13 ARM64 APK from Box](https://app.box.com/s/tqcuuou5d8vzdg8yds8v7dvpfp9irssp).
+   - **Older 32-bit ARM phone (`armeabi-v7a`):** install `HeroFighterX-r13-armv7.apk` — [GitHub release `hfx-r13-armv7-2026-12-20`](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) · [Box folder](https://app.box.com/s/kcngszxwncztzhs4q6zypc44lkjrr9y9) · [build and emulator report](docs/32-bit-armv7.md). This build uses a fresh test signing key: **export your save first, then uninstall the old copy before installing it.** The ARM64 and ARMv7 builds cannot update each other in place.
+
+   If Android asks, allow installation from your file manager for this install. You can disable that permission afterward.
 3. Choose **Update** if offered, or **Install** for a new installation. Open the game and check your progress.
 
-An in-place update requires the same Android package and signing key. If Android reports a conflicting signature, stop and secure your progress before removing anything. Uninstalling or clearing app data can erase local saves. The APK requires `arm64-v8a`. A phone with a 32-bit Android system cannot run it.
+An in-place update requires the same Android package and signing key. If Android reports a conflicting signature, stop and secure your progress before removing anything. Uninstalling or clearing app data can erase local saves. The ARM64 APK requires `arm64-v8a`; the ARMv7 APK requires `armeabi-v7a` and is intended for older 32-bit phones. A phone with a 64-bit Android system should use the ARM64 build.
 
 ## Export a backup
 
@@ -56,6 +60,7 @@ Import [HeroFighterX-Level50.hfxsave](saves/HeroFighterX-Level50.hfxsave) to sta
 
 - [Save editor guide](../hfx-save-editor/README.md) covers the optional Python tool, automatic filenames, named edits, stage planning and recovery.
 - [Technical build guide](source/README-r13.md) covers the r13 source, rebuild steps and verification details.
+- [32-bit ARMv7 build](docs/32-bit-armv7.md) covers the older-phone APK, emulator launch check and SHA-256 checksums.
 - [Release notes and verification](docs/Release-notes.md) cover the fixes, restart codes and test results.
 - [R13 diff evidence](../swf-abc-diff/reports/hfx-r13-diff-2026-12-18/README.md) records the structural comparison and verification logs.
 - The consolidated archive's top-level `MANIFEST.json` and `SHA256SUMS.txt` list every file and checksum.

@@ -1,0 +1,60 @@
+[1/4] raw + reencode round-trips ...
+  PASS game raw round-trip
+  PASS game reencode round-trip
+  PASS patched raw round-trip
+  PASS patched reencode round-trip
+[2/4] body verification (baseline: original game ABC) ...
+  game ABC: 5099 bodies, 4 problem(s)
+    - method 989: jump at 0xc -> 0x86 not an instruction start
+    - method 1182: jump at 0x26 -> 0x12a not an instruction start
+    - method 1188: jump at 0xc -> 0x85 not an instruction start
+    - method 1219: jump at 0x26 -> 0x12a not an instruction start
+  NOTE: 4 pre-existing baseline quirk(s) tolerated (present in the original game ABC)
+[3/4] body verification (patched ABC) ...
+  patched ABC: 5181 bodies, 4 problem(s), 0 new vs baseline
+  PASS no new body problems vs baseline
+[4/4] structure + hook contract ...
+  PASS structure (methods=5652, instances=896, scripts=876)
+  PASS hook contract
+  PASS damage candidate (only hpDeducted int -> Number)
+VERIFY: PASS
+Note: android/hfx/restart/RestartSignal.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+I: Using Apktool 2.12.1 on HeroFighterX_FullVer-armv7.apk with 4 threads
+I: Baksmaling classes.dex...
+I: Copying raw resources...
+I: Copying raw manifest...
+I: Copying original files...
+I: Copying lib...
+I: Copying unknown files...
+I: Using Apktool 2.12.1 on HeroFighterX_FullVer-armv7.apk with 4 threads
+I: Checking whether resources have changed...
+I: Checking whether sources have changed...
+I: Smaling smali folder into classes.dex...
+I: Copying raw resources...
+I: Building apk file...
+I: Importing lib...
+I: Importing unknown files...
+I: Built apk into: /home/runner/work/_temp/opencode-agent-225/projects/hfx-repackaging/source/route-a/build/tmpnksvn2on/rebuilt.apk
+{'methods': 5652, 'instances': 896, 'scripts': 876, 'bodies': 5181, 'strings': 14764, 'multinames': 10088}
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=HFX Route A Test Build, OU=Research, O=SnapDragon
+Signer #1 certificate SHA-256 digest: 1a74a7434de6c095bcb9d3280f88d0ddcccd5304dd2e60e2eca0ca0a1b0987bf
+Signer #1 certificate SHA-1 digest: 90542776a67a8db8804b19e53abd5238baaf21fc
+Signer #1 certificate MD5 digest: de84f1816c1f83aaa5814e7be1c44dbd
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: e1bf02078dd2792dbb8a11427d2db3af5d8ea3c344d17ba7c8f9f754fcc39568
+Signer #1 public key SHA-1 digest: 710501a79d04063daad00fa658aacc6187eaa2f6
+Signer #1 public key MD5 digest: b3a7d8eaa25f689b999107296eb1bc6e
+WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/version-control-info.textproto not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+
+17b11ec2f086457c518e42064607298fb70e214b3a1e1305f9dbacc43346a6bb /home/runner/work/_temp/opencode-agent-225/projects/hfx-repackaging/source/route-a/build/HeroFighterX_RouteA-r13-armv7.apk

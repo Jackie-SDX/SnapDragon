@@ -1,0 +1,48 @@
+Date (UTC): 2026-12-20T22:02:42Z
+Host: Linux 7.0.0-1024-azure aarch64 GNU/Linux
+Emulator: redroid/redroid:15.0.0-latest (digest sha256:81889852444606824d33eb0232fa5813bce3f0993afe871785120af0d7c991ad)
+Android release: 15
+SDK: 35
+ABI list: arm64-v8a,armeabi-v7a,armeabi
+Display: Physical size: 720x1280
+Package:     primaryCpuAbi=armeabi-v7a     secondaryCpuAbi=null     versionCode=1091002 minSdk=21 targetSdk=36     versionName=1.091       dataDir=/data/user/0/air.com.martialstudio.herofighterx1 
+PID: 2408
+Process:  2408       03:20 air.com.martialstudio.herofighterx1
+Focus:   mCurrentFocus=Window{512c952 u0 air.com.martialstudio.herofighterx1/air.com.martialstudio.herofighterx1.AIRAppEntry}
+Ready ticket: 728f0af3-cd38-4420-bfab-ff88a1be9375
+
+Adobe AIR extension loads:
+12-20 21:59:23.205  2408  2408 I AdobeAIR: Loading extension com.milkmangames.extensions.CoreMobile on Android-ARM - SWF data 0x93d610c0
+12-20 21:59:23.207  2408  2408 I AdobeAIR: Loading extension com.adobe.ane.social on default - SWF data 0xe8640920
+12-20 21:59:23.207  2408  2408 I AdobeAIR: Loading extension com.chartboost.plugin.air on Android-ARM - SWF data 0xe8545c20
+12-20 21:59:23.209  2408  2408 I AdobeAIR: Loading extension com.jirbo.airadc.AirAdColony on Android-ARM - SWF data 0xa038eb60
+12-20 21:59:23.210  2408  2408 I AdobeAIR: Loading extension com.milkmangames.extensions.GoViral on Android-ARM - SWF data 0xc0cb0980
+12-20 21:59:23.212  2408  2408 I AdobeAIR: Loading extension com.milkmangames.extensions.AndroidIAB on Android-ARM - SWF data 0xe85ce2a0
+
+Error scan (FATAL EXCEPTION|AndroidRuntime|Process: air.com|has died|ANR in|SIGSEGV|SIGABRT|Error #|VerifyError|AS3):
+(no matches)
+
+=== cold launch (2026-12-20 21:59 UTC) ===
+12-20 21:59:22.893   294   312 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=air.com.martialstudio.herofighterx1/.AIRAppEntry} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-20 21:59:22.966  2408  2408 I AdobeAIR: No support for camera on this device
+12-20 21:59:23.095   294   319 I ActivityTaskManager: Displayed air.com.martialstudio.herofighterx1/.AIRAppEntry for user 0: +206ms
+12-20 21:59:23.205  2408  2408 I AdobeAIR: Loading extension com.milkmangames.extensions.CoreMobile on Android-ARM - SWF data 0x93d610c0
+12-20 21:59:23.207  2408  2408 I AdobeAIR: Loading extension com.adobe.ane.social on default - SWF data 0xe8640920
+12-20 21:59:23.207  2408  2408 I AdobeAIR: Loading extension com.chartboost.plugin.air on Android-ARM - SWF data 0xe8545c20
+12-20 21:59:23.209  2408  2408 I AdobeAIR: Loading extension com.jirbo.airadc.AirAdColony on Android-ARM - SWF data 0xa038eb60
+12-20 21:59:23.210  2408  2408 I AdobeAIR: Loading extension com.milkmangames.extensions.GoViral on Android-ARM - SWF data 0xc0cb0980
+12-20 21:59:23.212  2408  2408 I AdobeAIR: Loading extension com.milkmangames.extensions.AndroidIAB on Android-ARM - SWF data 0xe85ce2a0
+
+=== non-fatal SDK/GPU warnings ===
+      8 12-20 21:59:25.122  2408  2408 W SwiftShader: external/swiftshader/src/Vulkan/VkPhysicalDevice.cpp:675 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+      8 12-20 21:59:25.122  2408  2408 W SwiftShader: external/swiftshader/src/Vulkan/VkPhysicalDevice.cpp:675 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+      5 12-20 21:59:25.133  2408  2408 W SwiftShader: external/swiftshader/src/Vulkan/VkPhysicalDevice.cpp:675 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+      4 12-20 21:59:25.134  2408  2408 W SwiftShader: external/swiftshader/src/Vulkan/VkPhysicalDevice.cpp:675 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+      4 12-20 21:59:25.133  2408  2408 W SwiftShader: external/swiftshader/src/Vulkan/VkPhysicalDevice.cpp:675 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+      4 12-20 21:59:25.060  2408  2408 W System.err: java.lang.Exception: Chartboost Initialization error. Activity or appId or appSignature is invalid
+      3 12-20 21:59:25.134  2408  2408 W SwiftShader: external/swiftshader/src/Vulkan/VkPhysicalDevice.cpp:675 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+      2 12-20 21:59:25.061  2408  2408 W System.err: java.lang.Exception: Chartboost Initialization error. Activity or appId or appSignature is invalid
+      2 12-20 21:59:25.059  2408  2408 W System.err: java.lang.Exception: Chartboost Initialization error. Activity or appId or appSignature is invalid
+      1 12-20 21:59:25.446  2408  2408 W System.err: java.lang.Exception: Chartboost Initialization error. Activity or appId or appSignature is invalid
+      1 12-20 21:59:25.445  2408  2408 W System.err: java.lang.Exception: Chartboost Initialization error. Activity or appId or appSignature is invalid
+      1 12-20 21:59:25.079  2408  2408 W System.err: java.lang.NoSuchFieldException: No field sAndroidActivityWrapper in class Lair/com/martialstudio/herofighterx1/AIRAppEntry; (declaration of 'air.com.martialstudio.herofighterx1.AIRAppEntry' appears in /data/app/~~IA61B16R-2voGxq_wQgQ_A==/air.com.martialstudio.herofighterx1-MCy1GettUn9b0fWysSzdfw==/base.apk)

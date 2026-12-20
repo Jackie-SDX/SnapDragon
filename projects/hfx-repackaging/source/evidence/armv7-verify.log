@@ -1,0 +1,20 @@
+[1/4] raw + reencode round-trips ...
+  PASS game raw round-trip
+  PASS game reencode round-trip
+  PASS patched raw round-trip
+  PASS patched reencode round-trip
+[2/4] body verification (baseline: original game ABC) ...
+  game ABC: 5099 bodies, 4 problem(s)
+    - method 989: jump at 0xc -> 0x86 not an instruction start
+    - method 1182: jump at 0x26 -> 0x12a not an instruction start
+    - method 1188: jump at 0xc -> 0x85 not an instruction start
+    - method 1219: jump at 0x26 -> 0x12a not an instruction start
+  NOTE: 4 pre-existing baseline quirk(s) tolerated (present in the original game ABC)
+[3/4] body verification (patched ABC) ...
+  patched ABC: 5181 bodies, 4 problem(s), 0 new vs baseline
+  PASS no new body problems vs baseline
+[4/4] structure + hook contract ...
+  PASS structure (methods=5652, instances=896, scripts=876)
+  PASS hook contract
+  PASS damage candidate (only hpDeducted int -> Number)
+VERIFY: PASS
