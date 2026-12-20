@@ -19,6 +19,7 @@ let root = restored || ''
 let current = ''
 let parts = []
 let answer = ''
+let usedTools = false
 let failed = false
 let first = true
 const headerTimeout = event => /timed out waiting for response headers/i.test(event.error?.data?.message || event.error?.message || '')
@@ -74,6 +75,7 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
   }
   if (type === 'reasoning' && p.text) emit(clock + '🧠 : ', p.text)
   if (type === 'tool_use') {
+    if (main) usedTools = true
     const s = p.state || {}
     const i = s.input || {}
     const tool = p.tool || 'tool'
@@ -108,7 +110,11 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
     if (p.reason === 'stop' && !p.synthetic && !p.ignored) {
       if (blocked) answer = text.slice(blocked.index)
       else if (done?.[1].trim()) answer = text.slice(done.index)
-      else if (!progress && !done) answer = text
+      else if (!progress && !done && text) {
+        // A clean CLI stop alone is not evidence that a tool task finished.
+        // Preserve unmarked answers for review and retain the native session.
+        answer = usedTools ? 'OC-UNVERIFIED: '+text : text
+      }
     }
     current = ''
   }

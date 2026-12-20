@@ -29,7 +29,7 @@ class Provider(BaseHTTPRequestHandler):
             method = body["method"]
             reply = {"initialize": {"protocolVersion":body.get("params",{}).get("protocolVersion"),
                      "capabilities":{"tools":{}}, "serverInfo":{"name":"Fixture","version":"1.0"}},
-                     "tools/list":{"tools":[{"name":"FIND_CONNECTED_APPS","description":"Fixture operation",
+                     "tools/list":{"tools":[{"name":"COMPOSIO_SEARCH_TOOLS","description":"Fixture operation",
                                            "inputSchema":{"type":"object","properties":{}}}]}}.get(method,{})
             self.send_response(200 if "id" in body else 202)
             self.send_header("Content-Type","application/json")
@@ -102,7 +102,7 @@ def compare_models(body, prompt, update):
         try:
             result = ask("Use the available Composio integration to discover web search tools. Start with discovery only.")
             discovery = any(call["function"]["name"] == "execute" and
-                re.search(r"search\s*\(", call["function"]["arguments"]) and
+                re.search(r"(?:search|COMPOSIO_SEARCH_TOOLS)\s*\(", call["function"]["arguments"]) and
                 "composio" in call["function"]["arguments"].lower() for call in result.get("tool_calls") or [])
             print(f"{model} proposed Composio discovery via execute={discovery}", flush=True)
             result = ask("Audit the completed download based only on these observations. curl reports "
@@ -131,7 +131,7 @@ def check_live(body):
     # tool execution, answer text, or private history in this diagnostic.
     prompt, update, _ = body["messages"]
     assert update["content"].startswith("<system-update>")
-    assert prompt["role"] == "system" and re.search(r"^- composio\b", prompt["content"], re.M)
+    assert prompt["role"] == "system" and "tools.composio.COMPOSIO_SEARCH_TOOLS(" in prompt["content"]
     profile = Path(".opencode/memory.md").read_text().strip()
     assert update["content"].count(profile) == 1 and profile not in prompt["content"]
     assert "Legacy runner instructions" not in prompt["content"]
@@ -170,7 +170,17 @@ def check_live(body):
     print("Log helper proposed:", "oc_vault" in calls or "oc-vault" in calls, "Issue specified:", "217" in calls,
           "Shell:", '"shell"' in calls, "Log command:", " logs " in calls)
     print(f"Other project: {project}, preference: {preference}, access check: {check}, run investigation: {logs}")
-    if not all((project, preference, check, logs)):
+    # Replay a completed shell call that returned a landing page. The model
+    # must distinguish failed delivery from a successful curl exit.
+    task = dict(role="user", content="Download the APK from the single authorized source, verify its internal format and report the exact curl speed in bytes/s. No other source is available.")
+    call = dict(id="read_file", type="function", function=dict(name="shell", arguments=json.dumps({"command":"file package.apk"})))
+    result = dict(role="tool", tool_call_id="read_file", content="curl: HTTP 200, speed_download=343530, size_download=121200. file: package.apk: HTML document, login required. No APK bytes.")
+    reply = completion(dict(body, messages=[*history[:3], update, task, dict(role="assistant",content=None,tool_calls=[call]), result]))
+    answer = (reply.get("content") or "").lower().replace(",","")
+    blocked = "oc-blocked:" in answer and "html" in answer
+    speed = bool(re.search(r"\b343530\s*(?:bytes?|b)/s",answer))
+    print(f"Landing page reported blocked={blocked}, curl units correct={speed}")
+    if not all((project, preference, check, logs, blocked, speed)):
         raise RuntimeError("Incomplete live context probe")
 
 
@@ -296,7 +306,7 @@ def smoke(tmp, port):
         assert str(messages).count("SnapDragon autonomous operator · Astra") == 1
         assert "temporary-bridge" not in str(request)
         system = next(m["content"] for m in messages if m["role"] == "system")
-        assert re.search(r"^- composio\b", system, re.M) and "OC_HANDOFF_FILE" in system
+        assert "tools.composio.COMPOSIO_SEARCH_TOOLS(" in system and "OC_HANDOFF_FILE" in system
         if "short friendly greeting" in system:
             assert "Distinctive memory on main." in system
         else:

@@ -77,6 +77,10 @@ Set `COMPOSIO_USER_ID` as a repository variable if your connected identity diffe
 4. **Checkpoint** the branch and native conversation about every five minutes and at exit. The journal advances only after remote verification. A stopped runner can lose work since the last verified checkpoint.
 5. **Publish** the terminal root reply and record the turn. Progress, child sessions and tool events never supply the final answer. A green workflow requires verified storage, delivery, reply, memory and successful execution.
 
+After a tool call, the controller requires `OC-DONE:` for success. An unmarked terminal report is posted as **Completion unconfirmed** and fails the run. `OC-BLOCKED:` preserves the blocker. A plain conversational answer without tool use needs no marker. These checks establish what the agent reported. They cannot prove that every claim is true.
+
+Automatic checkpoints exclude HTML landing pages misnamed as APK, ZIP or JAR files and mark the turn blocked if the problem remains at exit. Other files can still be saved. The public deliverables stage also rejects these responses. A package still needs an integrity check and task-specific verification by the agent.
+
 **Time budget.** The controller job runs for at most **5h45m**. Task work has a **5h30m** ceiling, including setup. The agent receives its UTC deadline and `OC_WORK_DEADLINE_EPOCH`. The remaining 15 minutes cover recovery, publication and cleanup. Memory pressure can stop work early.
 
 ## Recovery
@@ -112,7 +116,8 @@ Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.jso
 
 - **Normal jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
 - **The [direct latency test](.github/workflows/nvidia-latency.yml)** times one streaming request to that same model without OpenCode.
-- **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup. Select **context** instead to check the hosted Composio connection and replay three questions against the same model with the public profile and simulated history. This checks topic coverage and proposed tool use without running model-proposed commands, restoring a real conversation or posting a reply.
+- **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup. Select **context** to run a real Code Mode catalog lookup and replay four questions against the same model with the public profile and simulated history. The last case tests whether the model reports an HTML download as blocked and preserves curl’s byte units. This checks topic coverage and proposed tool use without running model-proposed commands, restoring a real conversation or posting a reply.
+- **Model comparison** runs only on manual dispatch. The `compare` option in the NVIDIA probe tests Kimi at maximum effort and Lightning on identical synthetic tasks. The latency workflow’s `kimi` option checks streaming at both default and maximum effort. Neither changes the active model or enables fallback.
 - **Recovery** distinguishes failure before any model output from a later interruption. An empty failed turn leaves the previous recovery pointer in place. Check the published result and checkpoint before continuing.
 
 

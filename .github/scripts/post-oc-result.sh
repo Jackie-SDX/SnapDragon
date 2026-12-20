@@ -53,6 +53,8 @@ elif [[ "${A1:-}" == success && "$result" == completed && "$reason" == completed
   fi
 elif [[ "${A1:-}" == clarification && "$result" == awaiting-input && -s "$question_file" ]]; then
   answer="$(sanitize_response "$question_file")"
+elif [[ "$reason" == unverified && -s "$runner_temp/oc-unverified.md" ]]; then
+  result=unverified
 elif [[ "$reason" == blocked && -s "$runner_temp/oc-blocker.md" ]]; then
   result=blocked
 elif [[ "$reason" == timeout || "$reason" == memory_pressure ]]; then
@@ -96,6 +98,9 @@ case "$result" in
     next="reply with /oc and your decision"
     title="Clarification required"
     answer="$answer"$'\n\n'"Please $next." ;;
+  unverified)
+    title="Completion unconfirmed"
+    answer="The agent stopped after tool use without confirming completion. Its report follows."$'\n\n'"$(sanitize_response "$runner_temp/oc-unverified.md")" ;;
   blocked)
     title="Blocked"
     answer="$(sanitize_response "$runner_temp/oc-blocker.md")" ;;

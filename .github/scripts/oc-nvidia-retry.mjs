@@ -16,6 +16,17 @@ export default {
     if (greeting) ctx.tool.hook('execute.before', async () => {
       throw Error('The latest message is only a greeting. Reply directly. No action was requested.')
     })
+    // Show the router's real input schema on the first request. All other
+    // connected operations stay available through the same Code Mode catalog.
+    ctx.tool.transform(tools => {
+      for (const item of tools.list()) {
+        if (item.options?.namespace !== 'composio' || item.name !== 'COMPOSIO_SEARCH_TOOLS') continue
+        tools.update(item.id, tool => {
+          const current = tool.options.codemode
+          tool.options = {...tool.options,codemode:{...(typeof current === 'object' ? current : {}),pinned:true}}
+        })
+      }
+    })
     // Keep repo conventions and tools. Remove just the work branch's copy
     // of the controller playbook. The native transcript stays untouched.
     const protocol = read(process.env.OC_OPERATOR_INSTRUCTIONS)
@@ -54,14 +65,18 @@ export default {
       // Keep the owner message verbatim, including after compaction. Neither
       // the reminder nor the shared profile is written to the native session.
       const latest = event.messages.findLastIndex(m => m.role === 'user')
+      const router = event.system.some(p=>p.text.includes('tools.composio.COMPOSIO_SEARCH_TOOLS('))
       const update = [
         memory,
         'Current turn. Prior tasks and assistant claims are history. The next owner message sets the goal. Interpret corrections in context.',
         'Your runner is fresh. Your native conversation, shared owner profile ($OC_MEMORY_FILE), GitHub history and project journal ($OC_KNOWLEDGE_DIR) persist.',
         'For a general question about the owner, base your answer on the profile here. Include concrete projects across different fields and working preferences. Leave out runner hardware and job-specific restrictions.',
         'When asked to check, use a relevant tool now. Verify access before claiming or denying it.',
-        composio ? 'Composio is live in execute via search({namespace:"composio"}).' : 'Check available tools and GitHub CLI.',
-        'For all logs on an issue, resolve its number from the conversation, even across threads. Call shell with python3 "$OC_VAULT" logs followed by the actual numeric issue ID. Read the resulting files and report coverage. Run metadata is insufficient.',
+        router ? 'Composio is live. Call execute with JavaScript: return await tools.composio.COMPOSIO_SEARCH_TOOLS({queries:[{use_case:"describe the actual operation here"}]}). Use the schema shown above. Never call search as a standalone tool.' :
+          composio ? 'Use execute with JavaScript: return search({namespace:"composio"}). Never call search as a standalone tool.' : 'Check available tools and GitHub CLI.',
+        'Use the requested integration and check the result. For all logs on an issue, resolve its number from the conversation, even across threads. Call shell with python3 "$OC_VAULT" logs with the actual issue number.',
+        'Act on the request now. Install missing tools, use another public source if needed and verify the actual output. Leave unrelated projects out of the reply.',
+        'After tool use, finish with OC-DONE: plus the verified result or OC-BLOCKED: plus the unresolved part and evidence. Do not ask whether to do work already requested.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.'
       ].join('\n')
       if (latest >= 0) event.messages.splice(latest,0,{role:'system',content:[{type:'text',text:update}]})

@@ -45,6 +45,12 @@ try {
   assert.equal(run([start,progress,event('text',{text:'child'},'ses_child'),stop]),'')
   assert.equal(run([start,progress,answer,stop]),'OC-DONE: tested')
   assert.equal(run([start,event('text',{text:'first'}),event('text',{text:'second'}),stop]),'first\n\nsecond')
+  const use = event('tool_use',{tool:'shell',state:{status:'completed'}})
+  const report = event('text',{text:'I found a download page.'})
+  assert.equal(run([start,use,report,stop]), 'OC-UNVERIFIED: I found a download page.')
+  assert.equal(run([start,use,answer,stop]), 'OC-DONE: tested')
+  assert.equal(run([start,use,event('text',{text:'OC-BLOCKED: HTML'}),stop]), 'OC-BLOCKED: HTML')
+  assert.equal(run([start,use,progress,stop]), '')
   console.log('Only complete root answers survive terminal validation: OK')
 } finally {
   rmSync(root,{force:true,recursive:true})

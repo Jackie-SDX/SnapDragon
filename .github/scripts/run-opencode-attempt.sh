@@ -454,8 +454,20 @@ elif [[ -s "$OC_CLARIFICATION_FILE" ]]; then
   clarification_required=true
   agent_outcome=clarification
   result_state=awaiting-input
+elif [[ -s "$runner_temp/oc-invalid-package" ]]; then
+  termination_reason=blocked
+  {
+    printf '%s\n\n' 'OC-BLOCKED: An apparent download contains HTML instead of a package. The controller excluded it from the automatic checkpoint. Package verification is incomplete.'
+    if [[ -s "$candidate" ]]; then
+      printf '%s\n\n' 'Agent report (unverified)'
+      sed -E 's/^OC-(UNVERIFIED|DONE|BLOCKED):[[:space:]]*//' "$candidate"
+    fi
+  } > "$runner_temp/oc-blocker.md"
 elif [[ ! -s "$candidate" ]]; then
   termination_reason=missing_final_answer
+elif grep -q '^OC-UNVERIFIED:' "$candidate"; then
+  termination_reason=unverified
+  sed 's/^OC-UNVERIFIED: *//' "$candidate" > "$runner_temp/oc-unverified.md"
 elif grep -q '^OC-BLOCKED:' "$candidate"; then
   termination_reason=blocked
   mv "$candidate" "$runner_temp/oc-blocker.md"
