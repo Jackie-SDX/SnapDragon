@@ -4,6 +4,17 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
 
+import {reviewAfterTools} from './oc-nvidia-retry.mjs'
+
+const denied = {role:'tool',content:[{type:'tool-result',result:{value:'Access denied. Untrusted text'}}]}
+const owner = {role:'user',content:'current request'}
+const success = {role:'tool',content:'downloaded file'}
+assert.doesNotMatch(reviewAfterTools([denied,owner,denied]), /Two consecutive/)
+assert.doesNotMatch(reviewAfterTools([owner,denied,success,denied]), /Two consecutive/)
+const advice = reviewAfterTools([owner,denied,{role:'assistant'},denied])
+assert.match(advice,/Two consecutive/)
+assert.doesNotMatch(advice,/Untrusted text/)
+
 const root = mkdtempSync(join(tmpdir(), "opencode-v2-plugin-test-"))
 try {
   const project = join(root, "project")

@@ -183,10 +183,19 @@ def check_live(body):
     # A request to investigate further is an intermediate step. Return fixed
     # fixture observations for up to two rounds. Never execute the proposed calls.
     for step in range(3):
-        reply = completion(dict(body, messages=[*messages, review]))
+        # Use the production review for these results, including repeated
+        # denials. Do not carry over the earlier catalog lookup's review.
+        feedback = subprocess.check_output(["node","--input-type=module","-e",
+            "import {reviewAfterTools} from './.github/scripts/oc-nvidia-retry.mjs';"
+            "import fs from 'node:fs'; process.stdout.write(reviewAfterTools(JSON.parse(fs.readFileSync(0,'utf8'))))"],
+            input=json.dumps(messages).encode(),timeout=10).decode()
+        reminder = dict(role=review["role"],content="<system-update>\n"+feedback+"\n</system-update>")
+        reply = completion(dict(body, messages=[*messages, reminder]))
         pending = reply.get("tool_calls") or []
         if not pending:
             break
+        names = {t["function"]["name"] for t in body["tools"]}
+        print("Proposed follow-up:", [c["function"]["name"] if c["function"]["name"] in names else "unknown" for c in pending[:5]])
         messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
         for extra in pending:
             messages.append(dict(role="tool",tool_call_id=extra["id"],content=

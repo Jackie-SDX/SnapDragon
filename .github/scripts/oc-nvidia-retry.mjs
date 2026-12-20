@@ -6,6 +6,31 @@ import {resolve} from 'node:path'
 const read = file => file && existsSync(file) ? readFileSync(file,'utf8').trim() : ''
 const section = (file, body) => 'Instructions from: '+file+'\n'+body
 
+// Repeated denials are evidence for the model to consider. Never disable
+// tools, infer the user's intent, or copy untrusted output into instructions.
+export function reviewAfterTools(messages) {
+  let denied = 0
+  for (let i=messages.length-1; i>=0 && denied<2; i--) {
+    const m = messages[i]
+    if (m.role === 'user') break
+    if (m.role !== 'tool') continue
+    const text = typeof m.content === 'string' ? m.content :
+      m.content.map(p=>JSON.stringify(p.result ?? p.text ?? '')).join('\n')
+    if (!/\b(?:access denied|login required|authentication required|unauthorized|forbidden|permission denied)\b/i.test(text)) break
+    denied++
+  }
+  if (denied === 2) return [
+    'Two consecutive tool results indicate an access barrier. Account for the evidence you already have.',
+    'If completion requires the owner to authenticate, give the terminal response now. Begin with OC-BLOCKED: and include verified partial results, exact measurements and what could not be verified.',
+    'Use another tool only if it makes progress on a distinct authorized route or an independent part of the request.'
+  ].join(' ')
+  return [
+    'Check the latest owner request against actual tool results. Continue when another authorized step can make progress. Do not repeat equivalent failed calls.',
+    'A successful command alone cannot prove delivery. Verify file contents. Curl reports bytes and bytes/s.',
+    'End with exactly one outcome. If blocked, begin the final reply with OC-BLOCKED: and report the evidence, requested measurements and remaining gap. If complete, begin with OC-DONE: and give the verified result.'
+  ].join(' ')
+}
+
 export default {
   id: 'snapdragon-nvidia-retry',
   setup(ctx) {
@@ -83,11 +108,7 @@ export default {
       // One transient reminder after the latest tool batch. A long output can
       // bury the requested deliverable. Never store prompts as owner turns.
       if (event.messages.at(-1)?.role === 'tool') {
-        const review = [
-          'Check the latest owner request against actual tool results. Continue when another authorized step can make progress. If every permitted source needs missing credentials or owner action, report the blocker now. Do not repeat equivalent failed calls.',
-          'A successful command alone cannot prove delivery. Verify file contents. Curl reports bytes and bytes/s.',
-          'End with exactly one outcome. If blocked, begin the final reply with OC-BLOCKED: and report the evidence, requested measurements and remaining gap. If complete, begin with OC-DONE: and give the verified result.'
-        ].join(' ')
+        const review = reviewAfterTools(event.messages)
         event.messages.push({role:'system',content:[{type:'text',text:review}]})
       }
     })
