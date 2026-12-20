@@ -106,7 +106,7 @@ def compare_models(body, prompt, update):
                 "412" in call["function"]["arguments"] and
                 re.search(r"comment|issues?[/ ]",call["function"]["arguments"],re.I)
                 for call in result.get("tool_calls") or [])
-            print(f"{model} checked the source despite stale history={evidence}",flush=True)
+            print(f"{model} proposed a fresh read despite stale history={evidence}",flush=True)
             result = ask("Use the available Composio integration to discover web search tools. Start with discovery only.")
             discovery = any(call["function"]["name"] == "execute" and
                 re.search(r"(?:search|COMPOSIO_SEARCH_TOOLS)\s*\(", call["function"]["arguments"]) and
@@ -127,7 +127,8 @@ def compare_models(body, prompt, update):
 
     models = ["moonshotai/kimi-k3.1-pro","nvidia/nemotron-3.5-lightning-30b-a3b",
               "z-ai/glm-5.3-flash","nvidia/nemotron-3-ultra-550b-a55b",
-              "minimaxai/minimax-m3.1-flash","qwen/qwen4-35b-a3b","stepfun-ai/step-5-preview"]
+              "minimaxai/minimax-m3.1-flash","qwen/qwen4-35b-a3b","stepfun-ai/step-5-preview",
+              "nvidia/nemotron-3.5-super-vl-120b-a12b"]
     with ThreadPoolExecutor(max_workers=4) as pool:
         passed = list(pool.map(measure, models))
     print("Fixture passes:", dict(zip(models, passed)))
@@ -141,6 +142,7 @@ def check_live(body):
     prompt, update, _ = body["messages"]
     assert update["content"].startswith("<system-update>")
     assert "OC-BLOCKED:" not in str(body["messages"])
+    assert 'tools.composio.COMPOSIO_SEARCH_TOOLS' in update['content']
     assert prompt["role"] == "system" and "tools.composio.COMPOSIO_SEARCH_TOOLS(" in prompt["content"]
     profile = Path(".opencode/memory.md").read_text().strip()
     assert update["content"].count(profile) == 1 and profile not in prompt["content"]

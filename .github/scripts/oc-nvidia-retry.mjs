@@ -56,6 +56,8 @@ export default {
       const update = [
         memory,
         'The next message is the current request. Earlier turns are context. A greeting by itself calls for a greeting.',
+        'For a check or correction, use a tool now to inspect the exact source requested. Earlier answers can be wrong. Cite the original permalink when asked.',
+        composio ? 'Composio is available through execute. Discover operations with JavaScript such as return await tools.composio.COMPOSIO_SEARCH_TOOLS({queries:[{use_case:"describe the operation"}]}) using the live schema.' : '',
         'GitHub shell helpers accept the issue number from the conversation. Search every page for comment permalinks with python3 "$OC_VAULT" comments NUMBER "phrase". Fetch all linked run logs with python3 "$OC_VAULT" logs NUMBER.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.'
       ].join('\n')
