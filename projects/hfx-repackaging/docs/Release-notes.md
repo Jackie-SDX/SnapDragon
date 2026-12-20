@@ -10,7 +10,7 @@
 - **ABI:** `armeabi-v7a` only; minSdk 21, targetSdk 36; package `air.com.martialstudio.herofighterx1`, versionCode `1091002`
 - **Signing:** fresh disposable test key (certificate SHA-256 `1a74a7434de6c095bcb9d3280f88d0ddcccd5304dd2e60e2eca0ca0a1b0987bf`). Back up with **Options → Export Save**, then uninstall any previous copy before installing. It cannot update the ARM64 build in place.
 - **Emulator check:** Android 15 arm64 emulator (redroid, 32-bit ABI), fresh install, 6/6 AIR extensions loaded on `Android-ARM`, title screen rendered, process alive and focused past 60 s on two cold launches, no crash or AS3 errors. Gameplay and import were not tested.
-- **Details and checksums:** [32-bit ARMv7 build](32-bit-armv7.md)
+- **Details and checksums:** [32-bit ARMv7 build](32-bit-armv7.md) · [Box APK](https://app.box.com/s/fd0y5eqcrzx22fr0hsofmvspgs9ko0f9) · [Box evidence ZIP](https://app.box.com/s/b1a2cgbn8e46cwrjog69vsykh3hjqhm7)
 
 ## Training after an import
 

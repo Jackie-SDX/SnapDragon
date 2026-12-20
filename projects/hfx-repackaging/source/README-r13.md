@@ -162,7 +162,7 @@ zipalign -c -p 4 build/HeroFighterX_RouteA-r13-armv7.apk
 apksigner verify --verbose --print-certs build/HeroFighterX_RouteA-r13-armv7.apk
 ```
 
-The published armv7 build is 51,589,903 bytes with SHA-256 `17b11ec2f086457c518e42064607298fb70e214b3a1e1305f9dbacc43346a6bb`. Its SWF, `classes.dex` and `classes2.dex` match the ARM64 r13 hashes above; `lib/armeabi-v7a/libCore.so` is `2510a862bbb2be77eb89075c7c7e7f5406ac5d71f5c7acddcd1f38dae7c65d62`. See [32-bit ARMv7 build](../docs/32-bit-armv7.md) for the emulator launch evidence.
+The published armv7 build is 51,589,903 bytes with SHA-256 `17b11ec2f086457c518e42064607298fb70e214b3a1e1305f9dbacc43346a6bb`. Its SWF, `classes.dex` and `classes2.dex` match the ARM64 r13 hashes above; `lib/armeabi-v7a/libCore.so` is `2510a862bbb2be77eb89075c7c7e7f5406ac5d71f5c7acddcd1f38dae7c65d62`. See [32-bit ARMv7 build](../docs/32-bit-armv7.md) for the emulator launch evidence; download it from the [GitHub release](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) or [Box](https://app.box.com/s/fd0y5eqcrzx22fr0hsofmvspgs9ko0f9).
 
 ### Test commands
 

@@ -24,7 +24,7 @@ The same tree is shipped in the consolidated ZIP on Box and in the GitHub releas
   - SHA-256: `17b11ec2f086457c518e42064607298fb70e214b3a1e1305f9dbacc43346a6bb`
   - Package `air.com.martialstudio.herofighterx1`, version name `1.091`, version code `1091002`, ABI `armeabi-v7a` only
   - Signing certificate SHA-256: `1a74a7434de6c095bcb9d3280f88d0ddcccd5304dd2e60e2eca0ca0a1b0987bf` (fresh test key; export your save, then uninstall any previous copy before installing)
-  - [GitHub release `hfx-r13-armv7-2026-12-20`](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) · [build and emulator report](hfx-repackaging/docs/32-bit-armv7.md)
+  - [GitHub release `hfx-r13-armv7-2026-12-20`](https://github.com/Jackie-SDX/SnapDragon/releases/tag/hfx-r13-armv7-2026-12-20) · [Box APK](https://app.box.com/s/fd0y5eqcrzx22fr0hsofmvspgs9ko0f9) · [Box evidence ZIP](https://app.box.com/s/b1a2cgbn8e46cwrjog69vsykh3hjqhm7) · [build and emulator report](hfx-repackaging/docs/32-bit-armv7.md)
 - **User guide:** [`hfx-repackaging/README.md`](hfx-repackaging/README.md) (install/update, export/import, recovery)
 - **Technical guide:** [`hfx-repackaging/source/README-r13.md`](hfx-repackaging/source/README-r13.md)
 - **32-bit ARMv7 report:** [`hfx-repackaging/docs/32-bit-armv7.md`](hfx-repackaging/docs/32-bit-armv7.md)
