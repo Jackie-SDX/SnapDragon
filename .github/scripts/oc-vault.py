@@ -500,7 +500,8 @@ def inspect_calls(messages):
     for message in messages:
         if message.get("type") == "user":
             turns.append(dict(calls=0, errors=0, issue_reads=0, run_metadata=0,
-                              log_requests=0, profile_reads=0, composio=0))
+                              log_requests=0, profile_reads=0, composio=0, discovery=0, direct_search=0,
+                              execute=0, verifier_fetch=0, verifier_check=0, invalid_archive=0))
         if not turns or message.get("type") != "assistant":
             continue
         stats = turns[-1]
@@ -516,6 +517,13 @@ def inspect_calls(messages):
             stats["log_requests"] += bool(re.search(r"--log\b|(?:OC_VAULT|oc-vault\.py)\W+logs\b|/(?:logs|logs\.zip)\b|(?:fetch|download|get)_\w*logs", request, re.I))
             stats["profile_reads"] += bool(re.search(r"OC_MEMORY_FILE|OC_KNOWLEDGE_DIR|memory\.md", request))
             stats["composio"] += "composio" in request.lower()
+            stats["execute"] += part.get("name") == "execute"
+            stats["direct_search"] += part.get("name") == "search"
+            stats["discovery"] += part.get("name") == "execute" and "composio" in request.lower()
+            if re.search(r"ffdec|jpexs|jadx|apktool",request,re.I):
+                stats["verifier_check"] += 1
+                stats["verifier_fetch"] += bool(re.search(r"curl|wget|install|download|releases|urlretrieve",request,re.I))
+            stats["invalid_archive"] += bool(re.search(r"HTML document|not a zip file|end-of-central-directory",str(state.get("output","")),re.I))
     return turns[-5:]
 
 

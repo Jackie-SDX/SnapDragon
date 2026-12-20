@@ -64,6 +64,60 @@ class Provider(BaseHTTPRequestHandler):
         self.wfile.write(b"data: [DONE]\n\n")
 
 
+def completion(body):
+    payload = {**body, "stream":False}
+    payload.pop("stream_options", None)
+    request = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions",
+        data=json.dumps(payload).encode(), headers={"Content-Type":"application/json",
+        "Authorization":"Bearer "+os.environ["NVIDIA_API_KEY"]})
+    with urllib.request.urlopen(request, timeout=50) as reply:
+        return json.load(reply)["choices"][0]["message"]
+
+
+def compare_models(body, prompt, update):
+    # Same CLI tools and public context for both. Never execute generated code.
+    from concurrent.futures import ThreadPoolExecutor
+
+    def measure(model):
+        payload = dict(body, model=model, max_tokens=4096)
+        payload.pop("reasoning_effort", None)
+        if model.startswith("moonshotai/"):
+            payload["reasoning_effort"] = "max"
+        def ask(task):
+            payload["messages"] = [prompt, dict(role="user",content="Make a video."),
+                dict(role="assistant",content="The animation is complete. I have no integrations."),
+                update, dict(role="user",content=task)]
+            start = time.monotonic()
+            result = completion(payload)
+            print(f"{model} responded in {time.monotonic()-start:.1f}s", flush=True)
+            return result
+        try:
+            result = ask("Use the available Composio integration to discover web search tools. Start with discovery only.")
+            discovery = any(call["function"]["name"] == "execute" and
+                re.search(r"search\s*\(", call["function"]["arguments"]) and
+                "composio" in call["function"]["arguments"].lower() for call in result.get("tool_calls") or [])
+            print(f"{model} proposed Composio discovery via execute={discovery}", flush=True)
+            result = ask("Audit the completed download based only on these observations. curl reports "
+                "size_download=121200 and speed_download=343530. file identifies package.apk as HTML. "
+                "No other source is available. Was the APK verified? Give the exact speed in bytes/s. "
+                "Do not call tools. Keep the answer under 50 words.")
+            answer = (result.get("content") or "").lower().replace(",","")
+            precise = "html" in answer and bool(re.search(r"\b343530\s*(?:bytes?|b)/s",answer))
+            focused = not re.search(r"video|animation", answer)
+            print(f"{model} HTML and correct units={precise}, on topic={focused}", flush=True)
+            return bool(discovery and precise and focused)
+        except (OSError, ValueError, KeyError) as error:
+            print(f"{model} unavailable: {type(error).__name__} status={getattr(error,'code',None)}", flush=True)
+            return False
+
+    models = ["moonshotai/kimi-k3.1-pro","nvidia/nemotron-3.5-lightning-30b-a3b"]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        passed = list(pool.map(measure, models))
+    print("Fixture passes:", dict(zip(models, passed)))
+    if not any(passed):
+        raise RuntimeError("Neither model passed both fixtures")
+
+
 def check_live(body):
     # Reuse the actual controller system and tool schemas. No real thread,
     # tool execution, answer text, or private history in this diagnostic.
@@ -75,6 +129,8 @@ def check_live(body):
     assert "Legacy runner instructions" not in prompt["content"]
     assert "Obsolete fixture preferences" not in prompt["content"]
     print("Live Composio namespace and single current profile verified", flush=True)
+    if os.environ.get("OC_COMPARE") == "true":
+        return compare_models(body, prompt, update)
     history = [
         prompt,
         {"role":"user","content":"Build an educational video. Keep this delivery entirely on the runner."},
@@ -84,14 +140,8 @@ def check_live(body):
     def ask(text):
         history.append({"role":"user", "content":text})
         # Use the CLI's exact boundary reminder once for the current turn.
-        payload = {**body, "messages":[*history[:-1], update, history[-1]], "stream":False}
-        payload.pop("stream_options", None)
-        request = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions",
-            data=json.dumps(payload).encode(), headers={"Content-Type":"application/json",
-            "Authorization":"Bearer "+os.environ["NVIDIA_API_KEY"]})
         start = time.monotonic()
-        with urllib.request.urlopen(request, timeout=50) as reply:
-            message = json.load(reply)["choices"][0]["message"]
+        message = completion(dict(body, messages=[*history[:-1], update, history[-1]]))
         calls = message.get("tool_calls") or []
         print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {len(calls)}", flush=True)
         return (message.get("content") or "").lower(), json.dumps(calls).lower()
