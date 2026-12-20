@@ -19,7 +19,6 @@ let root = restored || ''
 let current = ''
 let parts = []
 let answer = ''
-let usedTools = false
 let failed = false
 let first = true
 const headerTimeout = event => /timed out waiting for response headers/i.test(event.error?.data?.message || event.error?.message || '')
@@ -75,7 +74,6 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
   }
   if (type === 'reasoning' && p.text) emit(clock + '🧠 : ', p.text)
   if (type === 'tool_use') {
-    if (main) usedTools = true
     const s = p.state || {}
     const i = s.input || {}
     const tool = p.tool || 'tool'
@@ -102,18 +100,15 @@ for await (const line of createInterface({input: process.stdin, crlfDelay: Infin
     parts.push(text)
   }
   if (type === 'step_finish') {
-    const text = parts.join('\n\n').trim()
-    // A final message can contain progress followed by a separate OC-DONE block.
-    const done = text.match(/^OC-DONE:[ \t]*([\s\S]*)/m)
-    const blocked = text.match(/^OC-BLOCKED:/m)
-    const progress = /^OC-(STATUS|PLAN):/m.test(text)
+    // Only parts after the last progress update can be a final answer.
+    // Older native sessions may still use a status prefix for the final part.
+    const progress = parts.findLastIndex(part => /^OC-(STATUS|PLAN):/m.test(part))
+    const text = parts.slice(progress + 1).join('\n\n').trim()
     if (p.reason === 'stop' && !p.synthetic && !p.ignored) {
-      if (blocked) answer = text.slice(blocked.index)
-      else if (done?.[1].trim()) answer = text.slice(done.index)
-      else if (!progress && !done && text) {
-        // A clean CLI stop alone is not evidence that a tool task finished.
-        // Preserve unmarked answers for review and retain the native session.
-        answer = usedTools ? 'OC-UNVERIFIED: '+text : text
+      if (text && !/^OC-(DONE|BLOCKED):\s*$/.test(text)) answer = text
+      else if (progress >= 0) {
+        const legacy = parts[progress].match(/^OC-(?:DONE|BLOCKED):\s*\S[\s\S]*/m)
+        if (legacy) answer = legacy[0]
       }
     }
     current = ''

@@ -38,7 +38,8 @@ candidate="$final_response_file.candidate"
 rm -f "$candidate" "$candidate.failure" "$runner_temp/oc-verified-checkpoint" "$runner_temp/oc-blocker.md"
 export OC_HANDOFF_FILE="$runner_temp/oc-handoff.md"
 export OC_CLARIFICATION_FILE="$runner_temp/oc-clarification.md"
-rm -f "$OC_HANDOFF_FILE" "$OC_CLARIFICATION_FILE"
+export OC_INCOMPLETE_FILE="$runner_temp/oc-incomplete"
+rm -f "$OC_HANDOFF_FILE" "$OC_CLARIFICATION_FILE" "$OC_INCOMPLETE_FILE"
 
 controller_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 export OC_LOAD_CONTEXT="$controller_root/.github/scripts/collect-oc-context.sh"
@@ -454,21 +455,9 @@ elif [[ -s "$OC_CLARIFICATION_FILE" ]]; then
   clarification_required=true
   agent_outcome=clarification
   result_state=awaiting-input
-elif [[ -s "$runner_temp/oc-invalid-package" ]]; then
-  termination_reason=blocked
-  {
-    printf '%s\n\n' 'OC-BLOCKED: An apparent download contains HTML instead of a package. The controller excluded it from the automatic checkpoint. Package verification is incomplete.'
-    if [[ -s "$candidate" ]]; then
-      printf '%s\n\n' 'Agent report (unverified)'
-      sed -E 's/^OC-(UNVERIFIED|DONE|BLOCKED):[[:space:]]*//' "$candidate"
-    fi
-  } > "$runner_temp/oc-blocker.md"
 elif [[ ! -s "$candidate" ]]; then
   termination_reason=missing_final_answer
-elif grep -q '^OC-UNVERIFIED:' "$candidate"; then
-  termination_reason=unverified
-  sed 's/^OC-UNVERIFIED: *//' "$candidate" > "$runner_temp/oc-unverified.md"
-elif grep -q '^OC-BLOCKED:' "$candidate"; then
+elif [[ -f "$OC_INCOMPLETE_FILE" ]] || [[ "$(head -n 1 "$candidate")" == OC-BLOCKED:* ]]; then
   termination_reason=blocked
   mv "$candidate" "$runner_temp/oc-blocker.md"
 elif mv "$candidate" "$final_response_file"; then

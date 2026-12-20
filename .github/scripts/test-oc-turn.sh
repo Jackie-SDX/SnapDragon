@@ -42,15 +42,21 @@ printf '%s\n' '{"type":"text","sessionID":"ses_local","part":{"messageID":"m1","
 if [[ -e "$RUNNER_TEMP/invalid" ]]; then
   echo '<!DOCTYPE html><html>download page</html>' > broken.apk
   echo 'useful partial work' > analysis.txt
-  printf '%s\n' '{"type":"text","sessionID":"ses_local","part":{"messageID":"m1","text":"OC-DONE: downloaded"}}'
+  touch "$OC_INCOMPLETE_FILE"
+  printf '%s\n' '{"type":"text","sessionID":"ses_local","part":{"messageID":"m1","text":"The source returned HTML. I saved the analysis."}}'
   printf '%s\n' '{"type":"step_finish","sessionID":"ses_local","part":{"messageID":"m1","reason":"stop"}}'
   exit 0
 fi
 if [[ -e "$RUNNER_TEMP/succeed" ]]; then
+  for n in 1 2; do
+    printf '%s\n' '{"type":"tool_use","sessionID":"ses_local","part":{"messageID":"m1","tool":"shell","state":{"status":"error","error":"Access denied"}}}'
+  done
+  printf '%s\n' '{"type":"tool_use","sessionID":"ses_local","part":{"messageID":"m1","tool":"shell","state":{"status":"completed"}}}'
+  echo '<html>old scratch</html>' > scratch.zip
   echo new > new-work
   git add new-work
   git commit -qm "agent-created commit"
-  printf '%s\n' '{"type":"text","sessionID":"ses_local","part":{"messageID":"m1","text":"OC-DONE: finished"}}'
+  printf '%s\n' '{"type":"text","sessionID":"ses_local","part":{"messageID":"m1","text":"Backup check finished."}}'
   printf '%s\n' '{"type":"step_finish","sessionID":"ses_local","part":{"messageID":"m1","reason":"stop"}}'
   exit 0
 fi
@@ -116,7 +122,9 @@ for outcome in failure success; do
   else
     [[ "$rc" == 0 && "$PHASE" == completed && "$OC_DURABLE_WORK" == true ]]
     [[ "$(git --git-dir="$HOME/origin" rev-parse oc/session-42)" == "$ATTEMPT_HEAD" && "$ATTEMPT_HEAD" != "$start_sha" ]]
-    grep -q 'finished' "$RUNNER_TEMP/comments"
+    grep -q 'Backup check finished' "$RUNNER_TEMP/comments"
+    grep -q 'excluded a file' "$RUNNER_TEMP/comments"
+    if git --git-dir="$HOME/origin" cat-file -e oc/session-42:scratch.zip 2>/dev/null; then exit 1; fi
     bash "$RUNNER_TEMP/status"
   fi
 done
@@ -133,13 +141,13 @@ jq -e '.native_session_id == "ses_local" and .last_run_id == "779"' "$OC_SESSION
 grep -q 'Updated and verified' "$RUNNER_TEMP/comments"
 jq -r .content "$RUNNER_TEMP/profile-upload" | base64 -d | cmp - "$RUNNER_TEMP/oc-memory.md"
 
-# A mislabeled landing page blocks even a claimed success. Other work survives.
+# The agent reports an incomplete result, while partial work still survives.
 touch "$RUNNER_TEMP/invalid"
 export OC_SESSION_START_SHA="$ATTEMPT_HEAD" GITHUB_RUN_ID=780 OC_REQUEST_MODE=request
 : >"$GITHUB_OUTPUT"
 if bash .github/scripts/run-opencode-attempt.sh 1 >"$RUNNER_TEMP/log" 2>&1; then exit 1; fi
 [[ "$(output agent_outcome)" == failure && "$(output termination_reason)" == blocked ]]
-grep -q 'HTML instead of a package' "$RUNNER_TEMP/oc-blocker.md"
+grep -q 'source returned HTML' "$RUNNER_TEMP/oc-blocker.md"
 git --git-dir="$HOME/origin" show oc/session-42:analysis.txt | grep -q 'useful partial work'
 if git --git-dir="$HOME/origin" cat-file -e oc/session-42:broken.apk 2>/dev/null; then exit 1; fi
 mkdir -p "$RUNNER_TEMP/oc-generated"
@@ -147,11 +155,10 @@ echo '<html>not an archive' > "$RUNNER_TEMP/oc-generated/asset.ZIP"
 if node .github/scripts/oc-deliverables.mjs >"$RUNNER_TEMP/check" 2>&1; then exit 1; fi
 grep -q 'package contains HTML' "$RUNNER_TEMP/check"
 : > "$GITHUB_OUTPUT"
-export A1=failure RESULT_STATE=failed TERMINATION_REASON=unverified GITHUB_RUN_ID=781
-echo 'Partial report' > "$RUNNER_TEMP/oc-unverified.md"
+export A1=failure RESULT_STATE=failed TERMINATION_REASON=blocked
 bash .github/scripts/post-oc-result.sh
 [[ "$(output phase)" == failed && "$(output captured)" != true ]]
-grep -q 'Completion unconfirmed' "$RUNNER_TEMP/comments"
-grep -q 'Partial report' "$RUNNER_TEMP/comments"
+grep -q 'Incomplete' "$RUNNER_TEMP/comments"
+grep -q 'source returned HTML' "$RUNNER_TEMP/comments"
 SH
 echo 'Continuation, remote checkpoint, delivery and final status: OK'

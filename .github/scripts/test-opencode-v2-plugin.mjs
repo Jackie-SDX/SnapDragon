@@ -4,16 +4,25 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
 
-import {reviewAfterTools} from './oc-nvidia-retry.mjs'
+import plugin from './oc-nvidia-retry.mjs'
 
-const denied = {role:'tool',content:[{type:'tool-result',result:{value:'Access denied. Untrusted text'}}]}
-const owner = {role:'user',content:'current request'}
-const success = {role:'tool',content:'downloaded file'}
-assert.doesNotMatch(reviewAfterTools([denied,owner,denied]), /Two consecutive/)
-assert.doesNotMatch(reviewAfterTools([owner,denied,success,denied]), /Two consecutive/)
-const advice = reviewAfterTools([owner,denied,{role:'assistant'},denied])
-assert.match(advice,/Two consecutive/)
-assert.doesNotMatch(advice,/Untrusted text/)
+// Tool outputs must be the last thing the model sees, even after consecutive errors.
+{
+  const hooks = {}
+  process.env.OC_WORK_DEADLINE_EPOCH = '2000000000'
+  plugin.setup({tool:{transform(){}},session:{hook:(name,cb)=>{hooks[name]=cb}}})
+  const turn = [
+    {role:'user',content:'Check my backup.'},
+    {role:'tool',content:'Access denied.'},
+    {role:'assistant',content:'Checking the next source.'},
+    {role:'tool',content:[{type:'tool-result',result:{value:'Permission denied.'}}]}
+  ]
+  const event = {model:{providerID:'nvidia'},system:[],messages:structuredClone(turn)}
+  await hooks.context(event)
+  assert.deepEqual(event.messages.slice(-turn.length),turn)
+  assert.doesNotMatch(JSON.stringify(event),/OC-(BLOCKED|DONE)|Two consecutive/)
+  delete process.env.OC_WORK_DEADLINE_EPOCH
+}
 
 const root = mkdtempSync(join(tmpdir(), "opencode-v2-plugin-test-"))
 try {

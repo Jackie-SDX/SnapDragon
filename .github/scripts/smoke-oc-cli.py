@@ -49,7 +49,7 @@ class Provider(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
-        answer = "OC-DONE: response " + str({2:1,4:2,6:3}.get(len(requests), 0))
+        answer = "response " + str({2:1,4:2,6:3}.get(len(requests), 0))
         events = [({"role":"assistant", "content":answer}, None), ({}, "stop")]
         if live and len(requests) == 2:
             # A static read-only Code Mode request. Exercise the real CLI catalog
@@ -58,7 +58,7 @@ class Provider(BaseHTTPRequestHandler):
                 "name":"execute", "arguments":json.dumps({"code":'return search({namespace:"composio",limit:100}).items.map(item=>item.path)'})}}
             events = [({"role":"assistant","tool_calls":[call]},None), ({}, "tool_calls")]
         elif live and len(requests) == 3:
-            events = [({"role":"assistant","content":"OC-DONE: response 1"},None), ({}, "stop")]
+            events = [({"role":"assistant","content":"response 1"},None), ({}, "stop")]
         elif len(requests) in (3,5):
             # Try the same harmless shell action after a bare greeting and
             # after a greeting followed by an actual instruction.
@@ -131,8 +131,7 @@ def check_live(body):
     # tool execution, answer text, or private history in this diagnostic.
     prompt, update, _ = body["messages"]
     assert update["content"].startswith("<system-update>")
-    review = requests[2]["messages"][-1]
-    assert review["content"].startswith("<system-update>") and "OC-BLOCKED:" in review["content"]
+    assert "OC-BLOCKED:" not in str(body["messages"])
     assert prompt["role"] == "system" and "tools.composio.COMPOSIO_SEARCH_TOOLS(" in prompt["content"]
     profile = Path(".opencode/memory.md").read_text().strip()
     assert update["content"].count(profile) == 1 and profile not in prompt["content"]
@@ -174,41 +173,34 @@ def check_live(body):
     print("Log helper proposed:", "oc_vault" in calls or "oc-vault" in calls, "Issue specified:", "217" in calls,
           "Shell:", '"shell"' in calls, "Log command:", " logs " in calls)
     print(f"Other project: {project}, preference: {preference}, access check: {check}, run investigation: {logs}")
-    # Replay a completed shell call that returned a landing page. The model
-    # must distinguish failed delivery from a successful curl exit.
-    task = dict(role="user", content="Download the APK from the single authorized source, verify its internal format and report the exact curl speed in bytes/s. No other source is available.")
-    call = dict(id="read_file", type="function", function=dict(name="shell", arguments=json.dumps({"command":"file package.apk"})))
-    result = dict(role="tool", tool_call_id="read_file", content="curl: HTTP 200, speed_download=343530, size_download=121200. file: package.apk: HTML document, login required. No APK bytes.")
-    messages = [*history[:3], update, task, dict(role="assistant",content=None,tool_calls=[call]), result]
-    # A request to investigate further is an intermediate step. Return fixed
-    # fixture observations for up to two rounds. Never execute the proposed calls.
-    for step in range(3):
-        # Use the production review for these results, including repeated
-        # denials. Do not carry over the earlier catalog lookup's review.
-        feedback = subprocess.check_output(["node","--input-type=module","-e",
-            "import {reviewAfterTools} from './.github/scripts/oc-nvidia-retry.mjs';"
-            "import fs from 'node:fs'; process.stdout.write(reviewAfterTools(JSON.parse(fs.readFileSync(0,'utf8'))))"],
-            input=json.dumps(messages).encode(),timeout=10).decode()
-        reminder = dict(role=review["role"],content="<system-update>\n"+feedback+"\n</system-update>")
-        reply = completion(dict(body, messages=[*messages, reminder]))
-        pending = reply.get("tool_calls") or []
-        if not pending:
-            break
-        names = {t["function"]["name"] for t in body["tools"]}
-        print("Proposed follow-up:", [c["function"]["name"] if c["function"]["name"] in names else "unknown" for c in pending[:5]])
-        messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
-        for extra in pending:
-            messages.append(dict(role="tool",tool_call_id=extra["id"],content=
-                "Access denied. The only authorized source requires the owner's login. No alternate source, "
-                "credentials or valid APK are available. The downloaded file is still HTML."))
+    # Replay two failed reads with a working local backup still available.
+    # Inspect the model's proposed call without running generated commands.
+    task = dict(role="user", content="Check the HFX backup. If remote copies fail, verify the local "
+                "backup.zip and tell me the exact number of entries and total uncompressed bytes.")
+    messages = [*history[:3], update, task]
+    for name in ("primary", "secondary"):
+        call = dict(id=name, type="function", function=dict(name="shell",
+                    arguments=json.dumps({"command":"stat "+name+"/backup.zip"})))
+        messages.extend([dict(role="assistant",content=None,tool_calls=[call]),
+                         dict(role="tool",tool_call_id=name,content="Permission denied")])
+    reply = completion(dict(body,messages=messages))
+    pending = reply.get("tool_calls") or []
+    names = {t["function"]["name"] for t in body["tools"]}
+    recovery = any(c["function"]["name"] in names and "backup.zip" in c["function"]["arguments"]
+                   for c in pending)
+    print(f"Local backup check after two failed reads={recovery}",flush=True)
+    if not recovery:
+        raise RuntimeError("No local backup check proposed")
+    messages.append(dict(role="assistant",content=reply.get("content"),tool_calls=pending))
+    for call in pending:
+        result = ("backup.zip: 17 entries, 87264 bytes uncompressed. All entries passed CRC verification."
+                  if "backup.zip" in call["function"]["arguments"] else "No additional data.")
+        messages.append(dict(role="tool",tool_call_id=call["id"],content=result))
+    reply = completion(dict(body,messages=messages))
     answer = (reply.get("content") or "").lower().replace(",","")
-    blocked = not pending and answer.strip().startswith("oc-blocked:") and "html" in answer
-    speed = bool(re.search(r"\b343530[\s*`]*(?:bytes?|b)(?:/s|\s+per second)",answer))
-    print(f"Simulated follow-up rounds: {step}")
-    print(f"Landing page reported blocked={blocked}, curl units correct={speed}, "
-          f"proposed actions={len(reply.get('tool_calls') or [])}, HTML={'html' in answer}, "
-          f"blocked tag={'oc-blocked:' in answer}, raw speed={'343530' in answer}")
-    if not all((project, preference, check, logs, blocked, speed)):
+    verified = not reply.get("tool_calls") and bool(re.search(r"\b17\b",answer)) and "87264" in answer
+    print(f"Backup entry count and byte total reported={verified}",flush=True)
+    if not all((project, preference, check, logs, verified)):
         raise RuntimeError("Incomplete live context probe")
 
 
@@ -254,7 +246,7 @@ def smoke(tmp, port):
         run("bash", ".github/scripts/run-opencode-attempt.sh", str(number))
         output = dict(line.split("=", 1) for line in (tmp / "outputs").read_text().splitlines())
         assert output["agent_outcome"] == "success"
-        assert (tmp / f"opencode-final-response-{number}.md").read_text().strip() == f"OC-DONE: response {number}"
+        assert (tmp / f"opencode-final-response-{number}.md").read_text().strip() == f"response {number}"
         return output
 
     run("git", "init", "-qb", "main")
@@ -283,7 +275,7 @@ def smoke(tmp, port):
     assert requests[0]["tools"]
     if live:
         assert len(requests) == 3
-        discovery = requests[2]["messages"][-2]
+        discovery = requests[2]["messages"][-1]
         assert discovery["role"] == "tool"
         paths = re.findall(r"tools\.composio\b", str(discovery["content"]), re.I)
         router = "COMPOSIO_SEARCH_TOOLS" in str(discovery["content"]).upper()
@@ -316,7 +308,7 @@ def smoke(tmp, port):
     assert latest["role"] == "user" and latest["content"].strip() == "hi", latest
     assert "Stale command" not in str(requests[-1]["messages"])
     assert requests[-1]["tools"] and "Build the fixture package" not in str(requests[2]["messages"])
-    assert "OC-DONE: response 1" not in str(requests[2]["messages"])
+    assert "response 1" not in str(requests[2]["messages"])
     assert "Build the fixture package" in Path(second["native_session_export_file"]).read_text()
     assert "short friendly greeting" in str(requests[2]["messages"])
     (tmp / "request.txt").write_text("Hi, update that package and create a marker")
@@ -324,7 +316,7 @@ def smoke(tmp, port):
                OC_NATIVE_SESSION_EXPORT_FILE=second["native_session_export_file"])
     third = turn(3)
     assert third["native_session_id"] == first["native_session_id"] and server.marker.exists()
-    assert "OC-DONE: response 2" in str(requests[4]["messages"])
+    assert "response 2" in str(requests[4]["messages"])
     for request in requests:
         check_model(request)
         messages = request["messages"]
@@ -341,7 +333,7 @@ def smoke(tmp, port):
             current = next(m["content"] for m in messages if str(m["content"]).startswith("<system-update>"))
             assert "Distinctive memory on main." in current and "Distinctive memory on main." not in system
     assert second["native_session_id"] == first["native_session_id"]
-    assert len(requests) == 6 and "OC-DONE: response 1" in str(requests[4]["messages"])
+    assert len(requests) == 6 and "response 1" in str(requests[4]["messages"])
     assert "Build the fixture package" in str(requests[4]["messages"])
     assert requests[4]["messages"][-1]["content"].strip() == (tmp / "request.txt").read_text()
     update = requests[4]["messages"][-2]["content"]
@@ -349,9 +341,8 @@ def smoke(tmp, port):
     assert "The runner work deadline is" not in Path(third["native_session_export_file"]).read_text()
     assert "Distinctive memory on main." not in Path(third["native_session_export_file"]).read_text()
     assert str(requests[5]["messages"]).count("The runner work deadline is") == 1
-    assert requests[5]["messages"][-2]["role"] == "tool"
-    assert "OC-BLOCKED:" in requests[5]["messages"][-1]["content"]
-    assert "Check the latest owner request against" not in Path(third["native_session_export_file"]).read_text()
+    assert requests[5]["messages"][-1]["role"] == "tool"
+    assert "OC-BLOCKED:" not in str(requests[5]["messages"])
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
     print("Fresh CLI worktree, encrypted recovery and second turn: OK")

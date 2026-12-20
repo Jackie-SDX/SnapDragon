@@ -53,8 +53,6 @@ elif [[ "${A1:-}" == success && "$result" == completed && "$reason" == completed
   fi
 elif [[ "${A1:-}" == clarification && "$result" == awaiting-input && -s "$question_file" ]]; then
   answer="$(sanitize_response "$question_file")"
-elif [[ "$reason" == unverified && -s "$runner_temp/oc-unverified.md" ]]; then
-  result=unverified
 elif [[ "$reason" == blocked && -s "$runner_temp/oc-blocker.md" ]]; then
   result=blocked
 elif [[ "$reason" == timeout || "$reason" == memory_pressure ]]; then
@@ -98,11 +96,8 @@ case "$result" in
     next="reply with /oc and your decision"
     title="Clarification required"
     answer="$answer"$'\n\n'"Please $next." ;;
-  unverified)
-    title="Completion unconfirmed"
-    answer="The agent stopped after tool use without confirming completion. Its report follows."$'\n\n'"$(sanitize_response "$runner_temp/oc-unverified.md")" ;;
   blocked)
-    title="Blocked"
+    title="Incomplete"
     answer="$(sanitize_response "$runner_temp/oc-blocker.md")" ;;
   checkpointed)
     status=active
@@ -139,8 +134,11 @@ if [[ -n "$memory_note" ]]; then
 fi
 if [[ -n "$checkpoint" ]]; then
   answer+=$'\n\n'"Verified checkpoint on ${OC_SESSION_BRANCH:-session branch} · [$checkpoint]($GITHUB_SERVER_URL/$repo/commit/$checkpoint)"
-elif [[ "$result" != completed ]]; then
+elif [[ "$result" != completed && -n "$head" && "$head" != "${OC_SESSION_START_SHA:-}" ]]; then
   answer+=$'\n\n'"No new controller checkpoint was verified on the remote."
+fi
+if [[ -s "$runner_temp/oc-invalid-package" ]]; then
+  answer+=$'\n\nThe automatic checkpoint excluded a file containing an HTML page in place of a package.'
 fi
 if [[ "$result" != completed && -s "$OC_HANDOFF_FILE" ]]; then
   note="$(sanitize_response "$OC_HANDOFF_FILE")"
