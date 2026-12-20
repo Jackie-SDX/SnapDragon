@@ -34,3 +34,21 @@ config.provider.nvidia = {
   }
 }
 writeFileSync(file,JSON.stringify(config),{mode:0o600})
+
+// OpenCode loads project files AFTER OPENCODE_CONFIG. Older SnapDragon
+// branches still register a local mcp-remote process. Override only our
+// connector in the last runtime layer. Env/argv contain paths, never headers.
+const bridge = config.mcp?.composio
+if (bridge?.type === 'remote') {
+  const dir = file+'.bridge'
+  mkdirSync(dir,{mode:0o700})
+  let index = 0
+  function ref(value) {
+    const name = join(dir,String(index++))
+    writeFileSync(name,value,{mode:0o600,flag:'wx'})
+    return '{file:'+name+'}'
+  }
+  const headers = Object.fromEntries(Object.entries(bridge.headers || {}).map(([k,v])=>[k,ref(v)]))
+  const composio = {...bridge,url:ref(bridge.url),headers}
+  writeFileSync(join(dir,'overlay.json'),JSON.stringify({mcp:{composio}}),{mode:0o600})
+}

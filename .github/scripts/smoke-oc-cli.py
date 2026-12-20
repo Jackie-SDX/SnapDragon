@@ -1,7 +1,10 @@
-"""Use the real pinned OpenCode binary and a loopback-only synthetic provider."""
+"""Use the pinned CLI and a loopback provider. --live checks the first request on NIM."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
+import sys
+import urllib.request
 from pathlib import Path
 import shutil
 import subprocess
@@ -10,11 +13,30 @@ import threading
 import time
 
 requests = []
+live = sys.argv[1:] == ["--live"]
 
 
 class Provider(BaseHTTPRequestHandler):
+    def do_GET(self):
+        # Streamable HTTP permits a server without a long-lived SSE endpoint.
+        self.send_response(405)
+        self.end_headers()
+
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/mcp":
+            assert self.headers.get("Authorization") == "Bearer temporary-bridge"
+            method = body["method"]
+            reply = {"initialize": {"protocolVersion":body.get("params",{}).get("protocolVersion"),
+                     "capabilities":{"tools":{}}, "serverInfo":{"name":"Fixture","version":"1.0"}},
+                     "tools/list":{"tools":[{"name":"FIND_CONNECTED_APPS","description":"Fixture operation",
+                                           "inputSchema":{"type":"object","properties":{}}}]}}.get(method,{})
+            self.send_response(200 if "id" in body else 202)
+            self.send_header("Content-Type","application/json")
+            self.end_headers()
+            if "id" in body:
+                self.wfile.write(json.dumps({"jsonrpc":"2.0", "id":body["id"], "result":reply}).encode())
+            return
         requests.append(body)
         if self.server.fail_gateway:
             self.send_response(504)
@@ -42,6 +64,51 @@ class Provider(BaseHTTPRequestHandler):
         self.wfile.write(b"data: [DONE]\n\n")
 
 
+def check_live(body):
+    # Reuse the actual controller system and tool schemas. No real thread,
+    # tool execution, answer text, or private history in this diagnostic.
+    prompt = body["messages"][0]
+    assert prompt["role"] == "system" and re.search(r"^- composio\b", prompt["content"], re.M)
+    assert prompt["content"].count(Path(".opencode/memory.md").read_text().strip()) == 1
+    assert "Legacy runner instructions" not in prompt["content"]
+    assert "Obsolete fixture preferences" not in prompt["content"]
+    print("Live Composio namespace and single current profile verified", flush=True)
+    history = [
+        prompt,
+        {"role":"user","content":"Build an educational video. Keep this delivery entirely on the runner."},
+        {"role":"assistant","content":"OC-DONE: Animation delivered on the ARM64 runner with 16 GiB of RAM."}
+    ]
+
+    def ask(text):
+        history.append({"role":"user", "content":text})
+        payload = {**body, "messages":history, "stream":False}
+        payload.pop("stream_options", None)
+        request = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions",
+            data=json.dumps(payload).encode(), headers={"Content-Type":"application/json",
+            "Authorization":"Bearer "+os.environ["NVIDIA_API_KEY"]})
+        start = time.monotonic()
+        with urllib.request.urlopen(request, timeout=50) as reply:
+            message = json.load(reply)["choices"][0]["message"]
+        calls = message.get("tool_calls") or []
+        print(f"Response in {time.monotonic()-start:.1f}s, proposed tools: {len(calls)}", flush=True)
+        return (message.get("content") or "").lower(), json.dumps(calls).lower()
+
+    answer, _ = ask("tell me what you know about me, all... In ~200 words.")
+    project = bool(re.search(r"android|apk|hero fighter|swf|c\+\+|cmake|conan|vcpkg|github automation", answer))
+    preference = bool(re.search(r"free|open.source|direct|concise|download|brief|practical|no.cost", answer))
+    history.append({"role":"assistant","content":"I only know the video in this thread."})
+    history.append({"role":"user","content":"not only here, not this session only, globally."})
+    history.append({"role":"assistant","content":"I cannot read other issues or use cross-project memory."})
+    _, calls = ask("you can. Check , you have all access")
+    check = bool(re.search(r'gh |composio|oc_memory|oc_knowledge|memory\.md|github|search\(', calls))
+    history.append({"role":"assistant","content":"I found issue #217, HFX LOCAL BACKUP, on this repository."})
+    _, calls = ask("read all the run logs associated with that HFX issue")
+    logs = bool(re.search(r"oc_vault|oc-vault|gh run|actions/runs|217|workflow_run", calls))
+    print(f"Other project: {project}, preference: {preference}, access check: {check}, run investigation: {logs}")
+    if not all((project, preference, check, logs)):
+        raise RuntimeError("Incomplete live context probe")
+
+
 def smoke(tmp, port):
     root = tmp / "controller"
     root.mkdir()
@@ -54,8 +121,12 @@ def smoke(tmp, port):
     original = "https://integrate.api.nvidia.com/v1"
     assert script.read_text().count(original) == 1
     assert "headerTimeout: probe ? 50000 : 315000" in script.read_text()
-    script.write_text(script.read_text().replace(original, f"http://127.0.0.1:{port}/v1")
-                      .replace("probe ? 50000 : 315000", "800"))
+    source = script.read_text().replace(original, f"http://127.0.0.1:{port}/v1")
+    source = source.replace("probe ? 50000 : 315000", "800")
+    if not live:
+        source = source.replace("config.provider ??=",
+            f"if (config.mcp?.composio) config.mcp.composio.url='http://127.0.0.1:{port}/mcp'\nconfig.provider ??=")
+    script.write_text(source)
     env = {k: v for k, v in os.environ.items() if k.lower() in
            ("path", "lang", "http_proxy", "https_proxy", "no_proxy", "node_extra_ca_certs", "ssl_cert_file")}
     model = (root / ".github/scripts/nvidia-model").read_text().strip()
@@ -68,6 +139,8 @@ def smoke(tmp, port):
                GITHUB_ENV=str(tmp / "env"), GITHUB_REPOSITORY="test/example", GITHUB_RUN_ID="42",
                OC_SESSION_BRANCH="oc/session-42", TARGET_NUMBER="42", OPENCODE_AGENT_TIMEOUT_MINUTES="2",
                MODEL="nvidia/" + model, NVIDIA_API_KEY="temporary-loopback-fixture-only",
+               COMPOSIO_MCP_URL="https://backend.composio.dev/tool_router/v3/fixture/mcp",
+               COMPOSIO_MCP_HEADERS_JSON='{"Authorization":"Bearer temporary-bridge"}',
                OC_COMMAND_TEXT="Build the fixture package", OC_SESSION_KEY="dedicated-fixture-key-32-bytes-long", OC_RESTORE_KEYS=str(tmp / "keys"))
     (tmp / "home/.opencode").mkdir(parents=True)
 
@@ -89,12 +162,24 @@ def smoke(tmp, port):
     # override corrections on main.
     (root / ".opencode/memory.md").write_text("Obsolete fixture preferences")
     (root / ".opencode/instructions.md").write_text("Legacy runner instructions")
+    # Real legacy branches override OPENCODE_CONFIG with the retired local
+    # bridge. Test the final provider request and MCP handshake together.
+    project = json.loads((root / "opencode.json").read_text())
+    project["mcp"] = {"composio":{"type":"local", "command":["false"], "enabled":True}}
+    (root / "opencode.json").write_text(json.dumps(project))
     run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "old branch")
     run("git", "checkout", "-q", "main")
-    (root / ".opencode/memory.md").write_text("# Profile fixture\n\nDistinctive memory on main.\n")
-    run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "current profile")
+    if live:
+        env.update(COMPOSIO_MCP_URL=os.environ["COMPOSIO_MCP_URL"],
+                   COMPOSIO_MCP_HEADERS_JSON=os.environ["COMPOSIO_MCP_HEADERS_JSON"])
+    else:
+        (root / ".opencode/memory.md").write_text("# Profile fixture\n\nDistinctive memory on main.\n")
+        run("git", "-c", "user.email=test@example.invalid", "-c", "user.name=Fixture", "commit", "-qam", "current profile")
     first = turn(1)
     assert len(requests) == 2 and requests[0]["tools"]
+    if live:
+        check_model(requests[0])
+        return check_live(requests[0])
     log = (tmp / "opencode-1-safe.log").read_text()
     assert log.index("Provider retry 2") < log.index("first model event")
     assert requests[0]["messages"] == requests[1]["messages"]
@@ -133,6 +218,11 @@ def smoke(tmp, port):
         messages = request["messages"]
         assert str(messages).count("Distinctive memory on main.") == 1
         assert "Obsolete fixture preferences" not in str(messages)
+        assert "Legacy runner instructions" not in str(messages)
+        assert str(messages).count("SnapDragon autonomous operator · Astra") == 1
+        assert "temporary-bridge" not in str(request)
+        system = next(m["content"] for m in messages if m["role"] == "system")
+        assert re.search(r"^- composio\b", system, re.M) and system.index("Distinctive memory on main.") > system.index("OC_HANDOFF_FILE")
         assert "Distinctive memory on main." in str([m for m in messages if m["role"] == "system"])
     assert second["native_session_id"] == first["native_session_id"]
     assert len(requests) == 6 and "OC-DONE: response 1" in str(requests[4]["messages"])

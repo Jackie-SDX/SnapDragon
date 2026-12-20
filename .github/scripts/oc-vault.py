@@ -3,6 +3,7 @@
 Write immutable draft assets first, verify GitHub's digest, then commit the small
 index. A killed worker cannot move the pointer to a local or incomplete file.
 """
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -259,8 +260,22 @@ class Store:
                     # One Git process per group instead of one per prior turn.
                     self.ledger.git("checkout-index", "--prefix="+str(knowledge)+"/", "--",
                                     *[p for p in paths if re.fullmatch(r"(lessons|tasks)/[0-9-]+(?:-live)?[.]json",p)])
+            (knowledge / "runs.json").write_text(json.dumps(self.run_index(), sort_keys=True))
             print("OC_KNOWLEDGE_DIR="+str(knowledge), file=out)
             print("OC_LESSON_FILE="+str(self.tmp / "oc-lesson.json"), file=out)
+
+    def run_index(self):
+        # Include migrated history and failed runs with a task but no snapshot.
+        runs = {}
+        for prefix, pattern in [
+            ("threads", r"threads/(\d+)/(?:legacy-)?(\d+)-.*\.json"),
+            ("tasks", r"tasks/(\d+)-(\d+)-.*\.json"),
+        ]:
+            for name in self.ledger.files(prefix):
+                match = re.fullmatch(pattern, name)
+                if match:
+                    runs.setdefault(match[1], set()).add(int(match[2]))
+        return {issue:sorted(ids) for issue, ids in runs.items()}
 
     def retrieve(self, run, attempt, dest):
         # Join only the indexed parts, in manifest order. Never auto-extract a
@@ -443,6 +458,41 @@ def read_point(store, issue, run):
     return item
 
 
+def collect_logs(tmp, issue, index):
+    # One file per run (latest attempt). Never print raw logs to Actions.
+    ids = set(index.get(str(issue), []))
+    for page in pages(f"issues/{issue}/comments"):
+        for comment in page:
+            if (comment.get("user") or {}).get("login") != "github-actions[bot]":
+                continue
+            marker = re.match(r"<!-- oc-controller-result:run-(\d+)(?: attempt-\d+)? -->", comment.get("body") or "")
+            if marker:
+                ids.add(int(marker[1]))
+    folder = Path(tempfile.mkdtemp(prefix=f"oc-logs-{issue}-", dir=tmp))
+
+    def fetch(run):
+        dest = folder / f"{run}.log"
+        with dest.open("xb") as stream, (folder / f"{run}.err").open("xb") as err:
+            try:
+                result = subprocess.run(["gh", "run", "view", str(run), "--repo", E["GITHUB_REPOSITORY"],
+                                         "--log"], stdout=stream, stderr=err, timeout=180)
+                if result.returncode == 0 and stream.tell():
+                    return True
+            except subprocess.TimeoutExpired:
+                err.write(b"Timed out fetching run logs\n")
+        dest.unlink()
+        return False
+
+    runs = sorted(ids)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        missing = [run for run, ok in zip(runs, pool.map(fetch, runs)) if not ok]
+    report = dict(runs=runs, unavailable=missing, downloaded=len(runs)-len(missing))
+    (folder / "coverage.json").write_text(json.dumps(report))
+    print(f"Downloaded {report['downloaded']}/{len(runs)} linked runs (latest attempts) to {folder}. "
+          "Inspect coverage.json and read the relevant log contents before reporting findings.")
+    return report
+
+
 def inspect_calls(messages):
     # Only bounded counters leave the runner. Neither commands, arguments,
     # responses, user text nor model output belong in public diagnostics.
@@ -463,7 +513,7 @@ def inspect_calls(messages):
             request = part.get("name","") + " " + json.dumps(state.get("input",{}))
             stats["issue_reads"] += bool(re.search(r"gh issue (?:view|list)|/issues(?:/|\?)", request))
             stats["run_metadata"] += bool(re.search(r"gh run (?:view|list)|/actions/(?:runs|jobs)", request))
-            stats["log_requests"] += bool(re.search(r"--log\b|/(?:logs|logs\.zip)\b|(?:fetch|download|get)_\w*logs", request, re.I))
+            stats["log_requests"] += bool(re.search(r"--log\b|(?:OC_VAULT|oc-vault\.py)\W+logs\b|/(?:logs|logs\.zip)\b|(?:fetch|download|get)_\w*logs", request, re.I))
             stats["profile_reads"] += bool(re.search(r"OC_MEMORY_FILE|OC_KNOWLEDGE_DIR|memory\.md", request))
             stats["composio"] += "composio" in request.lower()
     return turns[-5:]
@@ -502,8 +552,15 @@ def restore_point(store, issue, run):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    store = Store(Path(E["RUNNER_TEMP"]))
     action = sys.argv[1]
+    tmp = Path(E["RUNNER_TEMP"])
+    if action == "logs":
+        issue = int(sys.argv[2])
+        index = (json.loads((Path(E["OC_KNOWLEDGE_DIR"]) / "runs.json").read_text())
+                 if E.get("OC_KNOWLEDGE_DIR") else Store(tmp).run_index())
+        report = collect_logs(tmp, issue, index)
+        sys.exit(1 if report["unavailable"] or not report["runs"] else 0)
+    store = Store(tmp)
     if action == "prepare":
         store.prepare()
     elif action in ("heartbeat", "final"):

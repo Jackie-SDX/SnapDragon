@@ -60,6 +60,7 @@ class Recovery(TestCase):
         fresh.mkdir()
         other = v.Store(fresh)
         other.prepare()
+        self.assertEqual(json.loads((fresh / "oc-knowledge/runs.json").read_text()), {"42":[101]})
         self.assertEqual(self.plain.read_bytes(), (fresh / "previous.json").read_bytes())
         self.assertNotIn("private example", other.ledger.git("show", ":threads/42/latest.json"))
         self.blobs[1] += b"tampered"
@@ -79,6 +80,24 @@ class Recovery(TestCase):
         self.assertEqual(stats[-1]["issue_reads"],1)
         self.assertNotIn("private",json.dumps(stats))
         self.assertNotIn("example",json.dumps(stats))
+
+    def test_log_coverage(self):
+        def result(run, extra="", author="github-actions[bot]"):
+            return dict(user=dict(login=author), body=f"<!-- oc-controller-result:run-{run}{extra} -->\nDone")
+
+        def fetch(cmd, stdout, **kwargs):
+            self.assertEqual(cmd[-1],"--log")
+            if cmd[3] != "105":
+                stdout.write(b"private fixture\n")
+            return subprocess.CompletedProcess(cmd, int(cmd[3] == "104"))
+
+        comments = [[result(101), result(999,author="someone")], [result(102," attempt-2"),result(104),result(105)]]
+        with patch.object(v, "pages", return_value=comments), patch.object(v.subprocess, "run", fetch):
+            report = v.collect_logs(self.tmp, 42, {"42":[101,103], "43":[500]})
+        self.assertEqual(report, dict(runs=[101,102,103,104,105], unavailable=[104,105], downloaded=3))
+        folder = next(self.tmp.glob("oc-logs-*"))
+        self.assertEqual(sorted(p.stem for p in folder.glob("*.log")), ["101","102","103"])
+        self.assertEqual(report, json.loads((folder / "coverage.json").read_text()))
 
     def test_legacy_user_wrappers(self):
         old = {"info":{"id":"ses_example", "time":{"created":1,"updated":2}, "projectID":"global"},

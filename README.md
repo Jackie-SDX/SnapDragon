@@ -45,7 +45,9 @@ Upload `memory.md` to another assistant to share working preferences, communicat
 
 The controller verifies the original blob SHA before saving profile edits and checks the remote bytes afterwards. Automatic edits can append one verified lesson. Explicit edits can revise the whole profile up to 8 KiB. Those turns share the native session, too.
 
-For deeper context the controller keeps a separate [searchable journal](https://github.com/Jackie-SDX/SnapDragon/tree/oc/ledger). The agent can search `$OC_KNOWLEDGE_DIR/lessons` and `$OC_KNOWLEDGE_DIR/tasks` with `rg` or `jq`. Project records can include public evidence links, versions, implementation details and tags. Run records include the request ID, timing, outcome, Git checkpoint and verified delivery locations. The agent reads relevant records on demand. Only the small profile is loaded into every prompt.
+For deeper context the controller keeps a separate [searchable journal](https://github.com/Jackie-SDX/SnapDragon/tree/oc/ledger). The agent can search `$OC_KNOWLEDGE_DIR/lessons` and `$OC_KNOWLEDGE_DIR/tasks` with `rg` or `jq`. Project records can include public evidence links, versions, implementation details and tags. Run records include the request ID, timing, outcome, Git checkpoint and verified delivery locations. The agent reads relevant records on demand. Only the small profile is loaded into every prompt. `$OC_KNOWLEDGE_DIR/runs.json` maps issue numbers to indexed runs, including migrated sessions.
+
+For a run investigation, the agent can call `python3 "$OC_VAULT" logs NUMBER` on demand. It combines the index with paginated bot replies and downloads the latest attempt for each linked run into a temporary directory. `coverage.json` records missing runs. A failed or empty download gives a nonzero exit while keeping usable files. The agent should report which logs it actually examined and cite the evidence.
 
 **This file and its Git history are public.** Use only shareable preferences and technical notes. Pattern checks can miss sensitive information. Keep private additions in your own local copy.
 
@@ -92,6 +94,12 @@ The [journal](https://github.com/Jackie-SDX/SnapDragon/tree/oc/ledger) contains 
 2. Run **OpenCode recovery maintenance → rotate** on `main`. Each entry is downloaded, authenticated, resealed and downloaded again for verification. Both keys are accepted while the index changes. Leave both in place and retry after any failure.
 3. After successful verification, set `OC_SESSION_KEY` to the staged value. Check a resumed turn and its recorded key ID before clearing `OC_NEXT_SESSION_KEY`. Keep the old key privately if you need older backup copies. GitHub Actions secrets cannot be read back through Settings.
 
+### Checking capabilities and evidence
+
+On older session branches the controller prioritizes the current playbook, profile and hosted Composio connection while retaining the native conversation and project files. Check the `[OC] Context` line for what reached OpenCode. A visible Composio namespace means the CLI discovered tools. Check account access for the specific operation.
+
+The owner can use **Inspect** in recovery maintenance with an issue and run number to check tool-request counts for up to five recent turns in a verified snapshot. These pattern matches help diagnose missing checks. They cannot prove a successful read. **Logs** takes an issue number and checks linked log availability. Neither operation moves the restore point or prints transcript or log contents.
+
 **Public repository notice.** Live model reasoning, tool activity, replies, checkpoint branches, the profile, journal metadata, lessons and intended deliverables are public. Protect credentials and third-party data. Actions masking and file checks cannot guarantee secrecy.
 
 ## Provider delays
@@ -104,7 +112,7 @@ Compare `setup_seconds`, `first_event_seconds` and `attempt_seconds` in `run.jso
 
 - **Normal jobs** allow 315 seconds for response headers and one retry on HTTP 504 or a header timeout. Two slow failures can take about 10½ minutes. A successful stream can continue within the full work budget. Other errors keep OpenCode’s native retry policy.
 - **The [direct latency test](.github/workflows/nvidia-latency.yml)** times one streaming request to that same model without OpenCode.
-- **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup.
+- **The [manual NVIDIA probe](.github/workflows/nvidia-probe.yml)** runs only on dispatch. It checks the catalog, then makes a small generation request without retries. The header timeout is 50 seconds and the CLI command has a 60-second deadline, separate from setup. Select **context** instead to check the hosted Composio connection and replay three questions against the same model with the public profile and simulated history. This checks topic coverage and proposed tool use without running model-proposed commands, restoring a real conversation or posting a reply.
 - **Recovery** distinguishes failure before any model output from a later interruption. An empty failed turn leaves the previous recovery pointer in place. Check the published result and checkpoint before continuing.
 
 

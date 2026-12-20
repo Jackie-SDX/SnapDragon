@@ -81,6 +81,7 @@ cleanup() {
   }
   if [[ -n "${filter_pid:-}" ]]; then kill "$filter_pid" 2>/dev/null || true; fi
   rm -f "$opencode_config_file"
+  rm -rf -- "$opencode_config_file.bridge"
   rm -f "$fifo" "$display_fifo"
 }
 trap cleanup EXIT
@@ -175,6 +176,9 @@ if [[ "$model_name" == nvidia/* ]]; then
     exit 1
   fi
   node "$controller_root/.github/scripts/configure-oc-nvidia.mjs" "$opencode_config_file" || exit 1
+  if [[ -s "$opencode_config_file.bridge/overlay.json" ]]; then
+    opencode_isolated_env+=("OPENCODE_CONFIG_CONTENT=$(cat "$opencode_config_file.bridge/overlay.json")")
+  fi
   echo "[OC] Reasoning enabled for $model_name. One retry on HTTP 504 or response header timeout."
 fi
 
@@ -201,6 +205,8 @@ if [[ "$job_start_epoch" =~ ^[0-9]+$ ]]; then
   echo "$((start_epoch-job_start_epoch))" > "$runner_temp/oc-setup-seconds"
   echo "[OC] Setup including dependency install and import: $((start_epoch-job_start_epoch))s"
 fi
+export OC_CONTEXT_REPORT="$runner_temp/oc-context-report.json"
+rm -f "$OC_CONTEXT_REPORT"
 export OC_FIRST_EVENT_FILE="$runner_temp/oc-first-event-seconds"
 rm -f "$OC_FIRST_EVENT_FILE"
 export OC_WORK_DEADLINE_EPOCH=$((start_epoch + effective_timeout_seconds))
@@ -383,6 +389,9 @@ touch "$runner_temp/oc-heartbeat-stop"
 kill "$watchdog_pid" 2>/dev/null || true
 wait "$heartbeat_pid" "$watchdog_pid" 2>/dev/null || true
 heartbeat_pid="" watchdog_pid=""
+if [[ -s "$OC_CONTEXT_REPORT" ]]; then
+  jq -r '"[OC] Context · shared profile=\(.profile == true) · current playbook=\(.playbook == true) · Composio advertised=\(.composio == true)"' "$OC_CONTEXT_REPORT"
+fi
 native_session_id="$(cat "$native_session_id_file")"
 memory_pressure_stop=false
 [[ -f "$memory_stop_file" ]] && memory_pressure_stop=true

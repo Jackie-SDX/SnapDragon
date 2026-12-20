@@ -4,7 +4,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [migrate, rotate, restore, inspect]
+        options: [migrate, rotate, restore, inspect, logs]
         default: migrate
         required: true
       replace_verified:
@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       issue:
-        description: Thread number for restore or read-only inspection
+        description: Thread number for restore, inspect or logs
         type: string
       source_run:
         description: Original run ID for restore or read-only inspection
@@ -48,7 +48,11 @@ jobs:
           echo "df2551f1e95cb7f2a2582643303693faf09d0cda16689d5f9f7b1ff380bdd170  $RUNNER_TEMP/oc.tar.gz" | sha256sum --check -
           tar -xzf "$RUNNER_TEMP/oc.tar.gz" -C "$RUNNER_TEMP" opencode
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check availability of linked run logs
+        if: inputs.operation == 'logs'
+        run: python3 .github/scripts/oc-vault.py logs "$TARGET_NUMBER"
       - name: Verify and index recovery files
+        if: inputs.operation != 'logs'
         id: vault
         env:
           OPERATION: ${{ inputs.operation }}
