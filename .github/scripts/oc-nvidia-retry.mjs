@@ -40,8 +40,9 @@ export default {
         measured = true
       }
       if (protocol) event.system.push({text:protocol})
-      if (profile) event.system.push({text:'Current cross-project owner profile from the default branch:\n'+profile})
+      const memory = profile ? 'Shared owner profile from the default branch (first person refers to the owner):\n'+profile : ''
       if (greeting) {
+        if (memory) event.system.push({text:memory})
         // Only change this outbound request. OpenCode retains every native
         // message for the next turn, including the greeting and reply.
         const latest = event.messages.findLastIndex(m => m.role === 'user')
@@ -54,12 +55,13 @@ export default {
       // the reminder nor the shared profile is written to the native session.
       const latest = event.messages.findLastIndex(m => m.role === 'user')
       const update = [
+        memory,
         'Current turn. Prior tasks and assistant claims are history. The next owner message sets the goal. Interpret corrections in context.',
         'Your runner is fresh. Your native conversation, shared owner profile ($OC_MEMORY_FILE), GitHub history and project journal ($OC_KNOWLEDGE_DIR) persist.',
-        'When the question concerns the owner, use their actual preferences AND multiple projects from the shared profile. Separate the person from the last job and runner. Never generalize project restrictions.',
+        'For a general question about the owner, base your answer on the profile here. Include concrete projects across different fields and working preferences. Leave out runner hardware and job-specific restrictions.',
         'When asked to check, use a relevant tool now. Verify access before claiming or denying it.',
         composio ? 'Composio is live in execute via search({namespace:"composio"}).' : 'Check available tools and GitHub CLI.',
-        'For issue-wide run logs, start with shell: python3 "$OC_VAULT" logs NUMBER. Inspect the downloaded files and report coverage. Metadata alone cannot prove log contents.',
+        'For all logs on an issue, resolve its number from the conversation, even across threads. Call shell with python3 "$OC_VAULT" logs followed by the actual numeric issue ID. Read the resulting files and report coverage. Run metadata is insufficient.',
         'The runner work deadline is ' + new Date(Number(process.env.OC_WORK_DEADLINE_EPOCH)*1000).toISOString() + '.'
       ].join('\n')
       if (latest >= 0) event.messages.splice(latest,0,{role:'system',content:[{type:'text',text:update}]})

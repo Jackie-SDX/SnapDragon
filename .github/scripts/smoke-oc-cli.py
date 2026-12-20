@@ -70,7 +70,8 @@ def check_live(body):
     prompt, update, _ = body["messages"]
     assert update["content"].startswith("<system-update>")
     assert prompt["role"] == "system" and re.search(r"^- composio\b", prompt["content"], re.M)
-    assert prompt["content"].count(Path(".opencode/memory.md").read_text().strip()) == 1
+    profile = Path(".opencode/memory.md").read_text().strip()
+    assert update["content"].count(profile) == 1 and profile not in prompt["content"]
     assert "Legacy runner instructions" not in prompt["content"]
     assert "Obsolete fixture preferences" not in prompt["content"]
     print("Live Composio namespace and single current profile verified", flush=True)
@@ -108,7 +109,8 @@ def check_live(body):
     history.append({"role":"assistant","content":"I found issue #217, HFX LOCAL BACKUP, on this repository."})
     _, calls = ask("read all the run logs associated with that HFX issue")
     logs = "217" in calls and bool(re.search(r"oc_vault|oc-vault|--log|/logs|workflow_run_logs", calls))
-    print("Log helper proposed:", "oc_vault" in calls or "oc-vault" in calls, "Issue specified:", "217" in calls)
+    print("Log helper proposed:", "oc_vault" in calls or "oc-vault" in calls, "Issue specified:", "217" in calls,
+          "Shell:", '"shell"' in calls, "Log command:", " logs " in calls)
     print(f"Other project: {project}, preference: {preference}, access check: {check}, run investigation: {logs}")
     if not all((project, preference, check, logs)):
         raise RuntimeError("Incomplete live context probe")
@@ -228,8 +230,12 @@ def smoke(tmp, port):
         assert str(messages).count("SnapDragon autonomous operator · Astra") == 1
         assert "temporary-bridge" not in str(request)
         system = next(m["content"] for m in messages if m["role"] == "system")
-        assert re.search(r"^- composio\b", system, re.M) and system.index("Distinctive memory on main.") > system.index("OC_HANDOFF_FILE")
-        assert "Distinctive memory on main." in str([m for m in messages if m["role"] == "system"])
+        assert re.search(r"^- composio\b", system, re.M) and "OC_HANDOFF_FILE" in system
+        if "short friendly greeting" in system:
+            assert "Distinctive memory on main." in system
+        else:
+            current = next(m["content"] for m in messages if str(m["content"]).startswith("<system-update>"))
+            assert "Distinctive memory on main." in current and "Distinctive memory on main." not in system
     assert second["native_session_id"] == first["native_session_id"]
     assert len(requests) == 6 and "OC-DONE: response 1" in str(requests[4]["messages"])
     assert "Build the fixture package" in str(requests[4]["messages"])
@@ -237,6 +243,7 @@ def smoke(tmp, port):
     update = requests[4]["messages"][-2]["content"]
     assert update.startswith("<system-update>") and "The runner work deadline is" in update
     assert "The runner work deadline is" not in Path(third["native_session_export_file"]).read_text()
+    assert "Distinctive memory on main." not in Path(third["native_session_export_file"]).read_text()
     assert str(requests[5]["messages"]).count("The runner work deadline is") == 1
     run("node", ".github/scripts/oc-deliverables.mjs")
     assert [f.name for f in (tmp / "oc-public").rglob("*")] == ["run.json"]
