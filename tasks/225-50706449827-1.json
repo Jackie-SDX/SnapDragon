@@ -1,0 +1,20 @@
+{
+  "agent_outcome": "success",
+  "attempt": "1",
+  "attempt_seconds": 369,
+  "checkpoint_sha": null,
+  "controller_sha": "5e5c2f0b42110d206d403f5a946032b8d04b7309",
+  "deliverables": 0,
+  "deliveries": [],
+  "delivery_digest": null,
+  "first_event_seconds": 9,
+  "issue": 225,
+  "omitted": 0,
+  "run_id": "50706449827",
+  "schema_version": 2,
+  "setup_seconds": 29,
+  "start_sha": "226db824d3730ea4a09530047f50ee38fe8919db",
+  "termination": "completed",
+  "trigger": "7898463490",
+  "version": "2.6.4"
+}
