@@ -1,0 +1,30 @@
+{
+  "agent_outcome": "failure",
+  "attempt": "1",
+  "attempt_seconds": 3200,
+  "checkpoint_sha": null,
+  "controller_sha": "5e5c2f0b42110d206d403f5a946032b8d04b7309",
+  "deliverables": 2,
+  "deliveries": [
+    {
+      "asset_id": 924152541,
+      "bytes": 671485,
+      "expires_at": null,
+      "release_id": 489532934,
+      "retention": "draft-release",
+      "saved": "2026-12-22T21:57:06Z",
+      "sha256": "b5ca9598a8d23dfe93db1025b484ae21dbdc0caad40cbd3a5bbb76ba12b967b6"
+    }
+  ],
+  "delivery_digest": "63053c14e4786a0aa8a97bdd12df8bd7f3dd7032b0079abfacff3e549300596a",
+  "first_event_seconds": 11,
+  "issue": 225,
+  "omitted": 0,
+  "run_id": "51169114147",
+  "schema_version": 2,
+  "setup_seconds": 34,
+  "start_sha": "226db824d3730ea4a09530047f50ee38fe8919db",
+  "termination": "failed",
+  "trigger": "7967582539",
+  "version": "2.6.4"
+}
