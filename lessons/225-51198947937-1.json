@@ -1,0 +1,12 @@
+{
+  "evidence": "NSC 307 notes build (issue #225, release nsc307-expanded-notes-pdf-2026-12-22): global line-height 1.45→1.42 and list-margin trims removed the Part 5 orphan page (64→63 pages) but the Part 4 spill stayed on p29; compacting that page's table (.pem-table 8.15→8.05 pt, row padding 3.9→3.4 px) plus changing a tall protein flowchart TD→LR removed it (63→62 pages, 38/38 TOC links resolved via pikepdf /Dests).",
+  "lesson": "When a Chromium paged-HTML book leaves a near-empty orphan page before a forced page break, trim that page's own table padding/line-height or wording instead of global leading: global tightening reflows earlier pages and the savings can be absorbed before the spill. Find the spill with per-page pdftotext word counts, confirm bottom whitespace with pdftotext -bbox yMax, then re-verify heading anchors, named destinations and footer page counts.",
+  "project": "SnapDragon/NSC study-notes PDF pipeline",
+  "tags": [
+    "pdf",
+    "chromium",
+    "playwright",
+    "layout",
+    "snapdragon"
+  ]
+}
