@@ -1,0 +1,16 @@
+{
+  "asset_id": 925086423,
+  "attempt": 1,
+  "bytes": 153135315,
+  "expires_at": null,
+  "issue": 225,
+  "key_id": "0dd24894d1cc50efd77f2d8f",
+  "phase": "heartbeat",
+  "release_id": 489532934,
+  "retention": "draft-release",
+  "run": 51215227457,
+  "saved": "2026-12-23T01:44:00Z",
+  "sha256": "d80655d478f087bd7038e5afb12db15c9a31c7e4c4c78931dc0241e6a135ef24",
+  "sid": "ses_d6acb476cffeA8wjoWsjZFmae1",
+  "trigger": "7974426276"
+}
