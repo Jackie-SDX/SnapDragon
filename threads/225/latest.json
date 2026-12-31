@@ -1,7 +1,7 @@
 {
-  "asset_id": 980400785,
+  "asset_id": 980418604,
   "attempt": 1,
-  "bytes": 261102069,
+  "bytes": 262153156,
   "expires_at": null,
   "issue": 225,
   "key_id": "0dd24894d1cc50efd77f2d8f",
@@ -9,8 +9,8 @@
   "release_id": 489532934,
   "retention": "draft-release",
   "run": 53043406634,
-  "saved": "2026-12-31T21:52:37Z",
-  "sha256": "a34113b1aedc4429aafc739966f0ad76ef92d312d1e991c5230aa2013820354a",
+  "saved": "2026-12-31T21:57:41Z",
+  "sha256": "13f1bfa05d9b011a03860690dcd726bc6e62778d0971f11714781cb3a2a5ead7",
   "sid": "ses_d6acb476cffeA8wjoWsjZFmae1",
   "trigger": "8266198900"
 }
